@@ -99,7 +99,8 @@ abstract abstract* align align* alignat alignat* aligned alignedat array
 bibliography blockquote bmatrix bmatrix* Bmatrix Bmatrix* cases cases* center
 description description* displaymath document enumerate enumerate* enumerate*
 eqnarray eqnarray* equation equation* figure figure* filecontents flushleft
-flushright gather gather* gathered grid list longtable math matrix matrix*
+flushright gather gather* gathered grid itemize itemize* list longtable math
+matrix matrix*
 minipage multline multline* pmatrix pmatrix* picture proof quotation quote
 quotation scope smallmatrix smallmatrix* split subequations tabular tabular*
 table table* tabularx thebibliography theindex titlepage trivlist verbatim
@@ -432,24 +433,32 @@ class Normalizer:
         return self._tidy(body)
 
     # -- document-level material ---------------------------------------
+    #: commands that take no argument.  Only the name goes: eating a following
+    #: ``{..}`` or ``[..]`` deletes content (``\noindent{\bf Step 1.}`` lost the
+    #: heading, ``\quad [x]`` lost the interval).
     BARE_DROP = (
         "maketitle", "tableofcontents", "appendix", "frontmatter",
-        "mainmatter", "bibliography", "bibliographystyle", "printindex",
-        "listoffigures", "listoftables", "thispagestyle", "pagestyle",
-        "vspace", "hspace", "vskip", "hskip", "kern", "rule", "phantom",
-        "hphantom", "vphantom", "protect", "relax", "ignorespaces",
-        "unskip", "null", "strut", "linebreak", "nolinebreak", "bigskip",
-        "medskip", "smallskip", "noindent", "indent", "centering",
-        "raggedright", "raggedleft", "selectfont", "normalsize", "small",
-        "footnotesize", "scriptsize", "tiny", "large", "Large", "LARGE",
-        "huge", "Huge", "bfseries", "itshape", "rmfamily", "sffamily",
-        "ttfamily", "mdseries", "upshape", "scshape", "slshape",
-        "rm", "it", "bf", "em", "sf", "tt", "sc", "sl", "cal", "bold",
-        "footnote", "thanks", "color", "index", "glossary", "hfil", "vfil",
-        "normalfont", "global", "relax", "and", "quad", "qquad", "endgraf",
-        "refstepcounter", "stepcounter", "appendices", "newpage", "clearpage",
-        "samepage", "protect", "noindent", "nonumber", "notag", "allowbreak",
-        "qed", "qedhere", "endproof", "endproofqed",
+        "mainmatter", "printindex", "listoffigures", "listoftables",
+        "linebreak", "nolinebreak", "null", "strut", "bigskip", "medskip",
+        "smallskip", "noindent", "indent", "centering", "raggedright",
+        "raggedleft", "selectfont", "normalsize", "small", "footnotesize",
+        "scriptsize", "tiny", "large", "Large", "LARGE", "huge", "Huge",
+        "bfseries", "itshape", "rmfamily", "sffamily", "ttfamily", "mdseries",
+        "upshape", "scshape", "slshape", "rm", "it", "bf", "em", "sf", "tt",
+        "sc", "sl", "cal", "bold", "hfil", "vfil", "normalfont", "global",
+        "relax", "and", "quad", "qquad", "endgraf", "appendices", "newpage",
+        "clearpage", "samepage", "protect", "nonumber", "notag", "allowbreak",
+        "ignorespaces", "unskip", "qed", "qedhere", "endproof", "endproofqed",
+        "boldmath", "unboldmath", "fussy", "sloppy", "raggedbottom",
+        "flushbottom",
+    )
+
+    #: commands whose whole argument list is document machinery
+    BARE_ONE = (
+        "vspace", "hspace", "rule", "phantom", "hphantom", "vphantom",
+        "footnote", "thanks", "color", "index", "glossary", "thispagestyle",
+        "pagestyle", "bibliography", "bibliographystyle", "refstepcounter",
+        "stepcounter",
     )
 
     #: front-matter commands: their arguments are names and addresses, never a
@@ -463,10 +472,47 @@ class Normalizer:
     UNWRAP_ONE = ("ensuremath", "enquote", "emph", "textnormal")
 
     def _drop_bare(self, body: str) -> str:
+        for cmd in self.BARE_ONE:
+            body = self._drop_arg_cmd(body, cmd)
         for cmd in self.BARE_DROP:
-            body = re.sub(r"\\" + cmd + r"(?![A-Za-z])(\s*\[[^\]]*\])?"
-                          r"(\s*\{[^{}]*\})?", " ", body)
+            body = re.sub(r"\\" + cmd + r"(?![A-Za-z])", " ", body)
+        # boxes: keep the content, drop the size.  Early, because a drawing
+        # inside a box must still be reachable by the environment pass.
+        for cmd in ("scalebox", "resizebox", "raisebox"):
+            body = self._unwrap_last_arg(body, cmd)
         return body
+
+    @staticmethod
+    def _drop_arg_cmd(body: str, cmd: str, limit: int = 3) -> str:
+        """Drop ``\\cmd`` and the groups attached to it, nesting included.
+
+        A regex with ``[^{}]*`` stops at the first nested brace, so
+        ``\\footnote{see \\emph{x}}`` used to leave the command name behind.
+        """
+        pat = re.compile(r"\\" + cmd + r"(\*?)(?![A-Za-z])\s*")
+        pos = 0
+        while True:
+            m = pat.search(body, pos)
+            if not m:
+                return body
+            i = m.end()
+            n = 0
+            while n < limit:
+                j = i
+                while j < len(body) and body[j] in " \t\n":
+                    j += 1
+                if j < len(body) and body[j] in "{[":
+                    end = L.find_group_end(body, j)
+                    if end is None:
+                        break
+                    i = end
+                    n += 1
+                    continue
+                break
+            if n == 0:
+                i = m.end()                    # nothing to drop: just the name
+            body = body[:m.start()] + " " + body[i:]
+            pos = m.start()
 
     #: definition commands.  Their effect is already in the macro table; left in
     #: the body they would be re-expanded on a second pass, which is how the
@@ -475,7 +521,8 @@ class Normalizer:
     DEF_CMDS = ("newcommand", "renewcommand", "providecommand",
                 "DeclareMathOperator", "DeclareRobustCommand", "newtheorem",
                 "newenvironment", "renewenvironment", "newif", "newlength",
-                "newcount", "newdimen", "newbox", "newsavebox", "newtoks",
+                "newcount", "newcounter", "newdimen", "newbox", "newsavebox",
+                "newtoks",
                 "DeclareMathSymbol", "DeclareMathAlphabet", "DeclareSymbolFont",
                 "DeclareMathDelimiter", "DeclareMathAccent", "newfont",
                 "NewDocumentCommand", "RenewDocumentCommand",
@@ -489,7 +536,9 @@ class Normalizer:
         for _ in range(6):
             before = body
             for cmd in self._def_cmds:
-                pat = re.compile(r"\\" + cmd + r"\*?\s*")
+                # ``(?![A-Za-z])``: \newcount must not match inside \newcounter,
+                # which used to leave ``er{claim}`` in the text
+                pat = re.compile(r"\\" + re.escape(cmd) + r"\*?(?![A-Za-z])\s*")
                 pos = 0
                 while True:
                     m = pat.search(body, pos)
@@ -518,7 +567,7 @@ class Normalizer:
                     body = body[:m.start()] + " " + body[i:]
                     pos = m.start()
             for cmd in ("def", "gdef", "edef", "xdef"):
-                pat = re.compile(r"\\" + cmd + r"\s*\\[A-Za-z@]+")
+                pat = re.compile(r"\\" + cmd + r"(?![A-Za-z])\s*\\[A-Za-z@]+")
                 m = pat.search(body)
                 while m:
                     i = m.end()
@@ -534,14 +583,14 @@ class Normalizer:
                     self.stats["definition_dropped:" + cmd] += 1
                     body = body[:m.start()] + " " + body[i:]
                     m = pat.search(body)
-            m = re.search(r"\\let\s*\\[A-Za-z@]+\s*=?\s*", body)
+            m = re.search(r"\\let(?![A-Za-z])\s*\\[A-Za-z@]+\s*=?\s*", body)
             while m:
                 i = m.end()
                 if i < len(body) and body[i] == "\\":
                     i = L.skip_control_sequence(body, i)
                 self.stats["definition_dropped:let"] += 1
                 body = body[:m.start()] + " " + body[i:]
-                m = re.search(r"\\let\s*\\[A-Za-z@]+\s*=?\s*", body)
+                m = re.search(r"\\let(?![A-Za-z])\s*\\[A-Za-z@]+\s*=?\s*", body)
             if body == before:
                 return body
         return body
@@ -550,12 +599,28 @@ class Normalizer:
     XYMATRIX_RE = re.compile(r"\\xymatrix\*?(?![A-Za-z])")
     IFTHEN_RE = re.compile(r"\\ifthenelse\s*")
 
-    def _ifthenelse(self, body: str) -> str:
-        """``\\ifthenelse{test}{yes}{no}`` -> the ``yes`` branch.
+    #: tests whose value is visible in the source, without running TeX
+    ISEMPTY_RE = re.compile(r"\\isempty\s*\{(.*)\}\s*\Z", re.S)
+    EQUAL_RE = re.compile(r"\\equal\s*\{([^{}]*)\}\s*\{([^{}]*)\}\s*\Z", re.S)
 
-        Same policy as ``L.resolve_conditionals``: when the test cannot be
-        evaluated, keep the first branch.  A malformed call is skipped, not
-        fatal -- one bad site must not leave the rest of the body untouched.
+    def _decide_test(self, test: str) -> Optional[int]:
+        """1 or 2 when the test can be evaluated here, else None."""
+        t = test.strip()
+        m = self.EQUAL_RE.match(t)
+        if m:
+            return 1 if m.group(1).strip() == m.group(2).strip() else 2
+        m = self.ISEMPTY_RE.match(t)
+        if m:
+            return 1 if not m.group(1).strip() else 2
+        return None
+
+    def _ifthenelse(self, body: str) -> str:
+        """``\\ifthenelse{test}{yes}{no}`` -> the branch the test selects.
+
+        ``\\isempty{..}`` and ``\\equal{..}{..}`` are read from the source;
+        otherwise the first branch is kept, as ``L.resolve_conditionals`` does.
+        Always taking the first branch dropped real content: 358 of 969 calls
+        in the sample choose the second one.
         """
         pos = 0
         for _ in range(400):
@@ -577,9 +642,15 @@ class Normalizer:
             if len(args) < 2:
                 pos = m.end()                  # keep looking after this one
                 continue
-            body = body[:m.start()] + " " + args[1] + body[i:]
-            pos = m.start() + 1 + len(args[1])
-            self.stats["ifthenelse_first_branch"] += 1
+            choice = self._decide_test(args[0])
+            pick = args[choice] if choice is not None and len(args) > choice \
+                else args[1]
+            if choice is not None:
+                self.stats["ifthenelse_decided"] += 1
+            else:
+                self.stats["ifthenelse_first_branch"] += 1
+            body = body[:m.start()] + " " + pick + body[i:]
+            pos = m.start() + 1 + len(pick)
         return body
 
     def _stash_xymatrix(self, body: str) -> str:
@@ -598,6 +669,21 @@ class Normalizer:
                 if i >= len(body) or body[i] != "@":
                     break
                 j = i + 1
+                if j < len(body) and body[j] == "!":
+                    # ``@!C`` / ``@!R``: force the column/row spacing
+                    j += 1
+                    while j < len(body) and body[j].isalpha():
+                        j += 1
+                    i = j
+                    continue
+                if j < len(body) and body[j] in "({":
+                    close = ")" if body[j] == "(" else "}"
+                    g = L.find_group_end(body, j) if close == "}" else \
+                        body.find(close, j)
+                    if g is None or g < 0:
+                        break
+                    i = g + 1
+                    continue
                 while j < len(body) and body[j].isalpha():
                     j += 1
                 if j < len(body) and body[j] == "=":
@@ -656,9 +742,12 @@ class Normalizer:
         nargs, default, beg, end = self.env_decls[name]
         b = macros.expand(beg, 4)
         e = macros.expand(end, 4)
+        # The end code alone always looks like a stray close (``\end{theorem}``
+        # closes what the begin code opened), so the two halves have to be
+        # examined together.  Reading them apart made rule 2 fire zero times.
         opened, b_stray = L.env_stack(b)
-        closed, e_stray = L.env_stack(e)
-        if b_stray or e_stray or not opened or list(reversed(opened)) != closed:
+        whole, w_stray = L.env_stack(b + "\x00" + e)
+        if b_stray or w_stray or not opened or whole:
             self.stats["declared_env_kept:" + name] += 1
             return body
         pat = re.compile(r"\\begin\s*\{" + re.escape(name) + r"\}")
@@ -673,6 +762,8 @@ class Normalizer:
             i = m.end()
             args: List[str] = []
             if default is not None:
+                # ``\newenvironment{x}[n][d]``: the first of the n arguments is
+                # optional and its default stands in when the option is absent
                 j = i
                 while j < len(body) and body[j] in " \t\n":
                     j += 1
@@ -682,6 +773,8 @@ class Normalizer:
                         continue
                     args.append(body[j + 1: g - 1])
                     i = g
+                else:
+                    args.append(default)
             while len(args) < nargs:
                 k = i
                 while k < len(body) and body[k] in " \t\n":
@@ -712,7 +805,10 @@ class Normalizer:
     def _bracket_displays(self, body: str) -> str:
         """``\\[...\\]`` and ``$$...$$`` are displays, not environments."""
         def repl(m):
-            inner, label, tag = self._hoist(m.group(1))
+            # _hoist returns (label, tag, body) -- unpacking it in this order
+            # used to put the formula before \begin{display} and leave the
+            # environment empty in more than half of all displays
+            label, tag, inner = self._hoist(m.group(1))
             self.stats["display_bracket"] += 1
             return "\n%s%s\\begin{display}%s\\end{display}\n" % (
                 label, tag, inner.strip())
@@ -833,6 +929,12 @@ class Normalizer:
         spec = parse_label_option(opt)
         head = "\\begin{list}{%s}" % env.rstrip("*")
         items = self._split_items(inner)
+        # a paper's own begin code may have written \begin{list}{label}{settings};
+        # that settings group is not an item
+        items = [p for p in items
+                 if not re.fullmatch(r"\s*\{\s*\\(?:setlength|addtolength|"
+                                     r"renewcommand|setcounter)[^{}]*"
+                                     r"(?:\{[^{}]*\}[^{}]*)*\}\s*", p)]
         labelled = env.startswith("enumerate") or env == "description"
         pieces: List[str] = []
         n = 0
@@ -919,6 +1021,40 @@ class Normalizer:
                 return body
             body = body[:m.start()] + body[m.end(): end - 1] + body[end:]
 
+    def _unwrap_last_arg(self, body: str, name: str) -> str:
+        """``\\scalebox{0.7}{x}`` -> ``x`` (drop the size, keep the content).
+
+        As a META command the whole call went, so a drawing wrapped in
+        ``\\scalebox`` vanished and left an empty display behind.
+        """
+        pat = re.compile(r"\\" + name + r"(?![A-Za-z])\s*")
+        pos = 0
+        while True:
+            m = pat.search(body, pos)
+            if not m:
+                return body
+            i = m.end()
+            groups: List[Tuple[int, int]] = []
+            while True:
+                j = i
+                while j < len(body) and body[j] in " \t\n":
+                    j += 1
+                if j < len(body) and body[j] == "{":
+                    end = L.find_group_end(body, j)
+                    if end is None:
+                        break
+                    groups.append((j + 1, end - 1))
+                    i = end
+                    continue
+                break
+            if len(groups) < 2:
+                pos = m.end()
+                continue
+            s, e = groups[-1]
+            body = body[:m.start()] + body[s:e] + body[i:]
+            pos = m.start()
+            self.stats["unwrap:" + name] += 1
+
     def _commands(self, body: str) -> str:
         # one reference form: \eqref{x}, \cref{x}, \autoref{x} -> \ref{x}
         for old in ("eqref", "cref", "Cref", "autoref", "cites"):
@@ -932,12 +1068,27 @@ class Normalizer:
             if body != before:
                 self.stats["unwrap:" + name] += 1
         body = re.sub(r"\\(?:left|right|middle)\s*\.", "", body)
-        # <dimen> glued to a command: \mkern2mu, \hskip 3pt, \kern-0.5em
-        body, k = re.subn(r"\\(?:mkern|kern|hskip|vskip|mskip)\s*-?[\d.]+\s*"
-                          r"(?:mu|pt|em|ex|cm|mm|in|sp|pc|bp|dd|cc)\b",
-                          " ", body)
+        # <dimen> glued to a command: \mkern2mu, \kern 5pt, \vskip .2truein,
+        # \vskip\baselineskip.  No \b after the unit: in ``\kern 5ptT`` the unit
+        # and the following letter are both word characters.
+        body, k = re.subn(
+            r"\\(?:mkern|kern|hskip|vskip|mskip)\s*"
+            r"(?:"                                        # the value
+            r"-?[\d.]+\s*(?:mu|pt|em|ex|cm|mm|in|sp|pc|bp|dd|cc"
+            r"|true(?:pt|in|cm|mm))?(?![A-Za-z])"
+            r"|\\[A-Za-z@]+"                              # \baselineskip
+            r")?"
+            r"(?:\s*(?:plus|minus)\s*-?[\d.]+\s*(?:mu|pt|em|ex|cm|mm|in"
+            r"|fil+|true(?:pt|in|cm|mm))?)*",
+            " ", body)
         if k:
             self.stats["dimen_removed"] += k
+        # a row break with a vertical skip: \\[3pt] -> \\ ; the length is layout,
+        # and left in place it becomes text inside the display
+        body, k = re.subn(r"\\\\\s*\[-?[\d.]+\s*(?:pt|em|ex|cm|mm|in|mu|sp|pc"
+                          r"|bp|dd|cc)\]", r"\\\\", body)
+        if k:
+            self.stats["rowskip_removed"] += k
         for old, new in self.aliases.items():
             body, k = re.subn(r"\\" + re.escape(old) + r"(?![A-Za-z])",
                               "\\\\" + new, body)
@@ -1017,6 +1168,109 @@ We have
 """
 
 
+def _toy_cases() -> List[Tuple[str, str, str, "callable"]]:
+    """Regression cases: ``(name, preamble, body, predicate on the output)``.
+
+    Each one is a defect found by reading the code and running it, not by the
+    fixed-point or vocabulary checks -- neither of those can see content that
+    moves to the wrong place or disappears.
+    """
+    return [
+        ("dyadic display keeps its content",
+         "", "Text $$a=b$$ more.",
+         lambda o: "\\begin{display}a=b\\end{display}" in o),
+        ("\\[..\\] keeps its content",
+         "", "Text \\[x=y\\] more.",
+         lambda o: "\\begin{display}x=y\\end{display}" in o),
+        ("no empty display", "",
+         "$$a$$ and $$b$$ and \\[c\\]",
+         lambda o: "\\begin{display}\\end{display}" not in o),
+        ("no-arg command keeps a following group",
+         "", "\\noindent{\\bf Step 1.} We show the claim.",
+         lambda o: "Step 1." in o and "claim" in o),
+        ("no-arg command keeps a following bracket",
+         "", "$x \\in A, \\quad [x] = [y]$.",
+         lambda o: "[x] = [y]" in o),
+        ("\\qquad keeps a braced group",
+         "", "$$f(x)=0 \\qquad {\\rm if}\\ x<0$$",
+         lambda o: "if" in o and "x<0" in o),
+        ("argument-taking command drops its argument",
+         "", "Text \\vspace{3mm} more.",
+         lambda o: "3mm" not in o and "more" in o),
+        ("unbraced dimension goes away",
+         "", "$a \\hskip 3pt b \\kern-0.4ex c$.",
+         lambda o: "3pt" not in o and "0.4ex" not in o),
+        ("declarer alias does not cut a longer command",
+         "\\newcommand{\\nc}{\\newcommand}",
+         "\\nc{\\Hom}{\\operatorname{Hom}} $A \\ncong B$ and $\\Hom(A,B)$.",
+         lambda o: "\\ncong" in o and "\\operatorname{Hom}" in o),
+        ("declarer alias for \\renewcommand does not cut \\rceil",
+         "\\newcommand{\\rc}{\\renewcommand}",
+         "$\\lceil x \\rceil = 3$.",
+         lambda o: "\\lceil x \\rceil = 3" in o),
+        ("declarer alias still defines the macro",
+         "\\newcommand{\\nc}{\\newcommand}",
+         "\\nc{\\R}{\\mathbb{R}} $\\R$.",
+         lambda o: "\\mathbb{R}" in o and "\\R" not in o and "\\nc" not in o),
+        ("\\newcount does not cut \\newcounter",
+         "", "\\newcounter{claim} Text after.",
+         lambda o: "Text after." in o and "er{claim}" not in o),
+        ("\\let swap does not merge phi and varphi",
+         "\\let\\temp\\phi \\let\\phi\\varphi \\let\\varphi\\temp",
+         "$\\phi + \\varphi$.",
+         lambda o: "\\phi" in o and "\\varphi" in o),
+        ("\\let of an undefined target still expands",
+         "\\let\\R\\mathbb", "$\\R$.",
+         lambda o: "\\mathbb" in o),
+        ("declared environment: begin code opens one",
+         "\\newenvironment{thm}{\\begin{theorem}}{\\end{theorem}}",
+         "\\begin{thm} Let $x$. \\end{thm}",
+         lambda o: "\\begin{statement}{theorem}" in o and "{thm}" not in o),
+        ("declared environment: optional argument given",
+         "\\newenvironment{pf}[1][Proof]{\\begin{proof}[#1]}{\\end{proof}}",
+         "\\begin{pf}[Proof of A] Let $x$. \\end{pf}",
+         lambda o: "Proof of A" in o and "{pf}" not in o),
+        ("declared environment: optional argument omitted",
+         "\\newenvironment{pf}[1][Proof]{\\begin{proof}[#1]}{\\end{proof}}",
+         "\\begin{pf} Let $x$. \\end{pf}",
+         lambda o: "{pf}" not in o and "Let" in o),
+        ("declared environment: begin code opens nothing stays",
+         "\\newenvironment{note}[1]{#1.}{}",
+         "\\begin{note}{Careful} Text. \\end{note}",
+         lambda o: "\\begin{note}" in o and "Careful" in o and "Text." in o),
+        ("standard name is never expanded",
+         "\\renewenvironment{itemize}{\\begin{list}{$\\bullet$}{}"
+         "}{\\end{list}}",
+         "\\begin{itemize}\\item a\\end{itemize}",
+         lambda o: "\\begin{list}{itemize}" in o and "bullet" not in o),
+        ("\\ifthenelse with \\isempty: argument present",
+         "\\newcommand{\\norm}[2][]{\\ifthenelse{\\isempty{#1}}"
+         "{\\|#2\\|}{\\|#2\\|_{#1}}}",
+         "$\\norm[p]{x}$.", lambda o: "_{p}" in o),
+        ("\\ifthenelse with \\isempty: argument absent",
+         "\\newcommand{\\norm}[2][]{\\ifthenelse{\\isempty{#1}}"
+         "{\\|#2\\|}{\\|#2\\|_{#1}}}",
+         "$\\norm{x}$.", lambda o: "_{" not in o),
+        ("\\ifthenelse with \\equal",
+         "\\newcommand{\\k}[1]{\\ifthenelse{\\equal{#1}{a}}{one}{other}}",
+         "$\\k{a} \\k{b}$.", lambda o: "one" in o and "other" in o),
+        ("\\xymatrix with a @! option",
+         "", "$$\\xymatrix@!C{A \\ar[r] & B}$$",
+         lambda o: "\\begin{diagram}{xymatrix}" in o),
+        ("\\xymatrix with a @R= dimension",
+         "", "$$\\xymatrix@R=3mm{A \\ar[r] & B}$$",
+         lambda o: "\\begin{diagram}{xymatrix}" in o),
+        ("\\scalebox around a drawing keeps the drawing",
+         "", "\\[\\scalebox{0.7}{\\begin{tikzpicture}\\draw (0,0);"
+         "\\end{tikzpicture}}\\]",
+         lambda o: "\\begin{diagram}{tikzpicture}" in o
+         and "\\begin{display}\\end{display}" not in o),
+        ("front matter is dropped whole",
+         "", "\\author{A. Person}\\title{On \\emph{X}} Text.",
+         lambda o: "Person" not in o and "Text." in o),
+    ]
+
+
 def self_test() -> int:
     n = Normalizer()
     out = n.normalize(_sample())
@@ -1034,11 +1288,27 @@ def self_test() -> int:
         ("float dropped", "figure" not in out and "caption" not in out),
         ("document stripped", "documentclass" not in out),
     ]
-    again = n.normalize(out)
+
+    def wrap(pre: str, body: str) -> str:
+        return ("\\documentclass{article}\n%s\n\\begin{document}\n%s\n"
+                "\\end{document}\n" % (pre, body))
+
+    for name, pre, body, ok in _toy_cases():
+        try:
+            got = Normalizer().normalize(wrap(pre, body))
+            verdict = bool(ok(got))
+        except Exception as exc:                  # noqa: BLE001
+            got, verdict = "EXCEPTION %r" % exc, False
+        checks.append((name, verdict))
+        if not verdict:
+            print("  %-46s FAIL\n      in : %s\n      out: %s"
+                  % (name, body, got.replace("\n", " / ")))
+
+    again = Normalizer().normalize(out)
     checks.append(("idempotent", again == out))
     bad = [name for name, ok in checks if not ok]
     for name, ok in checks:
-        print("  %-22s %s" % (name, "ok" if ok else "FAIL"))
+        print("  %-46s %s" % (name, "ok" if ok else "FAIL"))
     if bad:
         print("\n--- output was ---\n" + out)
         print("FAILED: " + ", ".join(bad))

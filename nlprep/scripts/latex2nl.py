@@ -174,7 +174,7 @@ META_CMDS = (
     "newtheorem", "usepackage", "documentclass", "setlength", "addtolength",
     "newcommand*", "renewcommand*", "pagestyle", "thispagestyle",
     "bibliographystyle", "bibliography", "include", "input", "includeonly",
-    "scalebox", "resizebox", "setcounter", "addtocounter",
+    "setcounter", "addtocounter",
     "addcontentsline", "addtocontents",
 )
 
@@ -513,7 +513,9 @@ class MacroTable:
             self.envs.add(m.group(1))
 
     def _parse_alias(self, text: str, alias: str, declarer: str) -> None:
-        a = r"\\" + re.escape(alias) + r"\*?\s*\{?\s*\\([A-Za-z@]+)\s*\}?\s*"
+        # ``(?![A-Za-z])``: an alias ``\nc`` must not match inside ``\ncong``
+        a = (r"\\" + re.escape(alias) + r"(?![A-Za-z])\*?\s*\{?\s*"
+             r"\\([A-Za-z@]+)\s*\}?\s*")
         if declarer in ("DeclareMathOperator",):
             for m in re.finditer(a + r"\{", text):
                 end = find_group_end(text, m.end() - 1)
@@ -545,10 +547,23 @@ class MacroTable:
         return found
 
     def _resolve_lets(self) -> None:
+        """Turn ``\\let\\a\\b`` into a substitution, when that is faithful.
+
+        Two situations defeat a textual substitution and must be left alone:
+
+        * the paper defines the target itself, so ``\\let`` captured whatever
+          meaning was in force at that line, not the final one;
+        * the ``\\let`` lines form a cycle (``\\let\\temp\\phi \\let\\phi\\varphi
+          \\let\\varphi\\temp`` swaps two symbols).  Substituting one name by
+          the other would merge the two -- exactly what must not happen to
+          ``\\phi`` and ``\\varphi`` -- so a cycle is dropped whole.
+        """
+        aliases = {a for a, _t in self._lets}
+        targets = {t for _a, t in self._lets}
+        tangled = aliases & targets
         for alias, target in self._lets:
-            # only when the paper does not define the target itself: otherwise
-            # \let would have captured the meaning in force at that point, which
-            # a textual substitution cannot reproduce
+            if alias in tangled or target in tangled:
+                continue
             if alias not in self.macros and target not in self.macros:
                 self.macros[alias] = (0, "\\" + target, None)
 
