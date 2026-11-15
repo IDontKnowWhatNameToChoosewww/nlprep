@@ -372,6 +372,7 @@ class Normalizer:
         self._diagrams: List[str] = []
         self.env_decls: Dict[str, EnvDecl] = {}
         self._def_cmds: Tuple[str, ...] = self.DEF_CMDS
+        self._skip_aliases: set = set()
 
     # -- entry ----------------------------------------------------------
     def normalize(self, tex: str, style_paths: List[str] = ()) -> str:
@@ -412,6 +413,13 @@ class Normalizer:
             for name, decl in read_env_decls(sty).items():
                 self.env_decls.setdefault(name, decl)
         self._def_cmds = tuple(self.DEF_CMDS) + tuple(macros.decl_aliases)
+        # An alias must not rewrite a name the paper defines itself:
+        # lacromay.sty writes
+        # ``\newcommand{\mathbb}[1]{\protect\text{$\protect\Bbb{#1}$}}``, so
+        # aliasing ``\Bbb`` to ``\mathbb`` recreates the very call that produced
+        # it and the text grows by one wrapper per pass.
+        self._skip_aliases = {old for old, new in self.aliases.items()
+                              if new in macros.macros}
         preamble, body = L.split_document(tex)
         defined = set(macros.macros) | set(macros.decl_aliases) | set(
             re.findall(r"\\(?:def|gdef|edef|xdef|let)\s*\\([A-Za-z@]+)", tex))
@@ -475,7 +483,7 @@ class Normalizer:
         for cmd in self.BARE_ONE:
             body = self._drop_arg_cmd(body, cmd)
         for cmd in self.BARE_DROP:
-            body = re.sub(r"\\" + cmd + r"(?![A-Za-z])", " ", body)
+            body = re.sub(r"\\" + cmd + r"(?![A-Za-z@])", " ", body)
         # boxes: keep the content, drop the size.  Early, because a drawing
         # inside a box must still be reachable by the environment pass.
         for cmd in ("scalebox", "resizebox", "raisebox"):
@@ -489,7 +497,7 @@ class Normalizer:
         A regex with ``[^{}]*`` stops at the first nested brace, so
         ``\\footnote{see \\emph{x}}`` used to leave the command name behind.
         """
-        pat = re.compile(r"\\" + cmd + r"(\*?)(?![A-Za-z])\s*")
+        pat = re.compile(r"\\" + cmd + r"(\*?)(?![A-Za-z@])\s*")
         pos = 0
         while True:
             m = pat.search(body, pos)
@@ -538,7 +546,7 @@ class Normalizer:
             for cmd in self._def_cmds:
                 # ``(?![A-Za-z])``: \newcount must not match inside \newcounter,
                 # which used to leave ``er{claim}`` in the text
-                pat = re.compile(r"\\" + re.escape(cmd) + r"\*?(?![A-Za-z])\s*")
+                pat = re.compile(r"\\" + re.escape(cmd) + r"\*?(?![A-Za-z@])\s*")
                 pos = 0
                 while True:
                     m = pat.search(body, pos)
@@ -567,7 +575,7 @@ class Normalizer:
                     body = body[:m.start()] + " " + body[i:]
                     pos = m.start()
             for cmd in ("def", "gdef", "edef", "xdef"):
-                pat = re.compile(r"\\" + cmd + r"(?![A-Za-z])\s*\\[A-Za-z@]+")
+                pat = re.compile(r"\\" + cmd + r"(?![A-Za-z@])\s*\\[A-Za-z@]+")
                 m = pat.search(body)
                 while m:
                     i = m.end()
@@ -583,14 +591,14 @@ class Normalizer:
                     self.stats["definition_dropped:" + cmd] += 1
                     body = body[:m.start()] + " " + body[i:]
                     m = pat.search(body)
-            m = re.search(r"\\let(?![A-Za-z])\s*\\[A-Za-z@]+\s*=?\s*", body)
+            m = re.search(r"\\let(?![A-Za-z@])\s*\\[A-Za-z@]+\s*=?\s*", body)
             while m:
                 i = m.end()
                 if i < len(body) and body[i] == "\\":
                     i = L.skip_control_sequence(body, i)
                 self.stats["definition_dropped:let"] += 1
                 body = body[:m.start()] + " " + body[i:]
-                m = re.search(r"\\let(?![A-Za-z])\s*\\[A-Za-z@]+\s*=?\s*", body)
+                m = re.search(r"\\let(?![A-Za-z@])\s*\\[A-Za-z@]+\s*=?\s*", body)
             if body == before:
                 return body
         return body
@@ -1027,7 +1035,7 @@ class Normalizer:
         As a META command the whole call went, so a drawing wrapped in
         ``\\scalebox`` vanished and left an empty display behind.
         """
-        pat = re.compile(r"\\" + name + r"(?![A-Za-z])\s*")
+        pat = re.compile(r"\\" + name + r"(?![A-Za-z@])\s*")
         pos = 0
         while True:
             m = pat.search(body, pos)
@@ -1090,7 +1098,9 @@ class Normalizer:
         if k:
             self.stats["rowskip_removed"] += k
         for old, new in self.aliases.items():
-            body, k = re.subn(r"\\" + re.escape(old) + r"(?![A-Za-z])",
+            if old in self._skip_aliases:
+                continue
+            body, k = re.subn(r"\\" + re.escape(old) + r"(?![A-Za-z@])",
                               "\\\\" + new, body)
             if k:
                 self.stats["alias:%s->%s" % (old, new)] += k
@@ -1222,6 +1232,16 @@ def _toy_cases() -> List[Tuple[str, str, str, "callable"]]:
         ("\\let of an undefined target still expands",
          "\\let\\R\\mathbb", "$\\R$.",
          lambda o: "\\mathbb" in o),
+        ("a name is not a prefix of a longer name ending in @",
+         "\\newcommand{\\foo}{A}\\newcommand{\\foo@}{B}",
+         "$\\foo@ x \\foo$.",
+         lambda o: "\\foo@" in o and "A" in o),
+        ("an alias does not rewrite a name the paper defines",
+         "\\newcommand{\\mathbb}[1]{\\mathrm{#1}}\\let\\Bbb\\mathbb",
+         "$\\mathbb{n}$.", lambda o: "\\mathrm{n}" in o),
+        ("a self-referential definition does not grow",
+         "\\def\\text#1{\\text{$#1$}}", "$\\text{n}$.",
+         lambda o: o.count("\\text") <= 1),
         ("declared environment: begin code opens one",
          "\\newenvironment{thm}{\\begin{theorem}}{\\end{theorem}}",
          "\\begin{thm} Let $x$. \\end{thm}",

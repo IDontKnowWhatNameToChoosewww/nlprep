@@ -514,7 +514,7 @@ class MacroTable:
 
     def _parse_alias(self, text: str, alias: str, declarer: str) -> None:
         # ``(?![A-Za-z])``: an alias ``\nc`` must not match inside ``\ncong``
-        a = (r"\\" + re.escape(alias) + r"(?![A-Za-z])\*?\s*\{?\s*"
+        a = (r"\\" + re.escape(alias) + r"(?![A-Za-z@])\*?\s*\{?\s*"
              r"\\([A-Za-z@]+)\s*\}?\s*")
         if declarer in ("DeclareMathOperator",):
             for m in re.finditer(a + r"\{", text):
@@ -568,14 +568,77 @@ class MacroTable:
                 self.macros[alias] = (0, "\\" + target, None)
 
     # -- expansion ------------------------------------------------------
+    def _cyclic_names(self) -> set:
+        """Macros that (directly or through others) call themselves.
+
+        ``lacromay.sty`` writes ``\\newcommand{\\mathbb}[1]{\\protect\\text{$\\protect\\Bbb{#1}$}}``
+        and ``\\Bbb`` points back at ``\\mathbb``; substituting either one wraps
+        the argument once more on every pass, so the text grows without limit.
+        Neither macro refers to *itself*, so the cycle has to be found in the
+        graph, not by looking at one body.
+        """
+        refs = {name: set(re.findall(r"\\([A-Za-z@]+)", spec[1]))
+                for name, spec in self.macros.items()}
+        index: Dict[str, int] = {}
+        low: Dict[str, int] = {}
+        on: set = set()
+        stack: List[str] = []
+        out: set = set()
+        counter = [0]
+
+        def strong(root: str) -> None:
+            index[root] = low[root] = counter[0]
+            counter[0] += 1
+            stack.append(root)
+            on.add(root)
+            work = [(root, iter(sorted(refs[root])))]
+            while work:
+                node, it = work[-1]
+                pushed = False
+                for w in it:
+                    if w not in refs:
+                        continue
+                    if w not in index:
+                        index[w] = low[w] = counter[0]
+                        counter[0] += 1
+                        stack.append(w)
+                        on.add(w)
+                        work.append((w, iter(sorted(refs[w]))))
+                        pushed = True
+                        break
+                    if w in on:
+                        low[node] = min(low[node], index[w])
+                if pushed:
+                    continue
+                work.pop()
+                if work:
+                    parent = work[-1][0]
+                    low[parent] = min(low[parent], low[node])
+                if low[node] == index[node]:
+                    comp = []
+                    while True:
+                        w = stack.pop()
+                        on.discard(w)
+                        comp.append(w)
+                        if w == node:
+                            break
+                    if len(comp) > 1 or node in refs[node]:
+                        out.update(comp)
+
+        for name in refs:
+            if name not in index:
+                strong(name)
+        return out
+
     def expand(self, text: str, rounds: int = 8) -> str:
+        cyclic = self._cyclic_names()
         for _ in range(rounds):
             before = text
             for name, spec in self.macros.items():
-                if "@" in name:
-                    # LaTeX internals (\@ifstar, \tagform@).  Inlining them
-                    # hands their private tokens to the cleanup passes, which
-                    # then chew on text no reader ever wrote.
+                if "@" in name or name in cyclic:
+                    # ``@``: LaTeX internals (\@ifstar, \tagform@) -- inlining
+                    # them hands private tokens to the cleanup passes.
+                    # cyclic: substituting would grow the text on every pass.
                     continue
                 nargs, body, default = spec
                 text = self._expand_one(text, name, nargs, body, default)
@@ -586,7 +649,7 @@ class MacroTable:
     @staticmethod
     def _expand_one(text: str, name: str, nargs: int, body: str,
                     default: Optional[str] = None) -> str:
-        pat = re.compile(r"\\" + re.escape(name) + r"(?![A-Za-z])")
+        pat = re.compile(r"\\" + re.escape(name) + r"(?![A-Za-z@])")
         if nargs == 0 and default is None:
             return pat.sub(lambda _m: body, text)
         out: List[str] = []
