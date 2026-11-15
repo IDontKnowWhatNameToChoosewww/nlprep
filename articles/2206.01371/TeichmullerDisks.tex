@@ -1,0 +1,184 @@
+\section{Convergence to Teichmuller disks}\label{sec:convergence:TeichDisks}
+In this section, we introduce two models of harmonic dual disks, both of which will converge to Teichm\"uller disks.
+
+
+
+Let $Y_{s,\theta}$ be the hyperbolic surface such that $\Hopf(X,Y_{s,\theta})=se^{2i\theta}\Phi$. Let $\lambda_\theta$ be the horizontal foliation of $e^{2i\theta}\Phi$.
+\begin{enumerate}
+ \item[\textbf{M1.}] Let
+      $$\HDD_{X,\Phi,s}=\bigcup_{0\leq\theta\leq\pi} \HDR_{Y_{s,\theta},\lambda_{\theta}}$$
+      denote the (variable target) harmonic map dual disk.
+  \item[\textbf{M2.}]   Let
+      $$ \widehat{\HDD}_{X,\Phi,s}=\bigcup_{-\pi/2< \theta< \pi/2}\HDR_{Y_s,\lambda_\theta}$$
+      denote the (fixed target) harmonic map dual disk.
+\end{enumerate}
+In both versions, there is a dependence of the lamination $\lambda_\theta$ on $\theta$.
+In the first version $\bf{M1}$, the family of terminal points $Y_{s,\theta}$ also changes with $\theta$, while in the second version ${\bf M2}$, there is a single target surface $Y_s$, and the dependence on $\theta$ is only in the lamination.
+
+ Let $\TD_{X,\Phi}$ be the Teich\"muller disk determined by $X$ and $\Phi$; i.e. the complex line in $\T(S)$ comprising surfaces whose Teich\"muller differentials from a given base point $X$ are all complex multiples of
+ $\Phi$ on $X$.
+ Let $ h_a:\mathcal{QT}(S)\to \mathcal{QT}(S)$  be the horocyclic flow on the quadratic differential bundle $\mathcal{QT}(S) \to \mathcal{T}(S)$ corresponding to the lower triang{ular} matrix 
+ $$\left\{\begin{pmatrix}
+     1 & 0 \\
+     a & 1
+   \end{pmatrix}:a\in\R\right\}.$$
+   The horocycle flow acts in the standard way on $\R^2$ once we define charts from the Riemann surface to $\R^2$ by using natural coordinates. Given a Riemann surface $X$ and a holomorphic quadratic differential $\Phi$ on $X$, we choose local coordinates $z=x+iy$ so that $\Phi=dz^2$. With this coordinate,  the Teichm\"uller ray $\TR_{X,\Phi}$ may be interpreted as a family of Riemann surfaces underlying the quadratic differentials $\Phi_s:=(s^{1/2}dx+s^{-1/2}dy)^2$. For $a\in\R$, we denote by $h_a(\TR_{X,\Phi})$ the family of Riemann surfaces underlying $h_a(\Phi_s)$ for $s\geq1$.
+   Let $$\TD^{h}_{X,\Phi}:=\bigcup_{a\in\R}h_a(\TR_{X,\Phi})$$ 
+   be  the Teichm\"uller horodisk, which is the union of the horocyclic translates of $\TR_{X,\Phi}$.
+
+\begin{theorem}\label{thm:convergence:disks}
+   $\HDD_{X,\Phi,s}$ locally uniformly converges to the Teichm\"uller disk $\TD_{X,\Phi}$. $\widehat{\HDD}_{X,\Phi,s}$ locally uniformly converges to the Teichm\"uller horodisk $\TD^{h}_{X,\Phi}$.
+\end{theorem}
+
+Before proving Theorem \ref{thm:convergence:disks}, we state a lemma we will need, deferring its proof to the end of this section.
+
+\begin{lemma}\label{lem:length:Ys:theta}
+  Let $Y_s\in \HR_{X,\Phi}$ and let $\lambda_\theta$ be the horizontal foliation of $e^{2i\theta}\Phi$. Let $\delta>0$ be a constant which  is smaller than half of the shortest distance between zeros of $\Phi$. Then there exists ${s_0}>0$, which depends only on $\delta$, such that for $s > s_0$, we have
+  $$ \ell_{Y_s}(\lambda_\theta)\leq 2\sqrt{s}i(\lambda_{\pi/2},\lambda_\theta)+
+  96(g-1)\delta^2\sqrt{s}+\|\Phi\|.$$
+\end{lemma}
+
+\begin{proof}[Proof of Theorem \ref{thm:convergence:disks}]
+  The proof is almost the same as the proof of Theorem \ref{thm:HR:HDR:limit}.
+
+  (1) Convergence of $\HDD_{X,\Phi,s}$.
+  Let $X_{s,t,\theta}$ be the Riemann surface such that the maximal stretch lamination of the harmonic map $X_{s,t,\theta}\to Y_{s,\theta}$ is $s^{1/2}t \lambda_\theta$. Let $\Phi_{s,t,\theta}$ be the Hopf differential of $X_{s,t,\theta}\to Y_{s,\theta}$. Then the Hopf differential of $\widetilde{X}_{s,t,\theta}\to T_{\sqrt{s}t,\theta}$ is $-\widetilde{\Phi}_{s,t,\theta}$, the lift of $-\Phi_{s,t,\theta}$.
+  Therefore,
+  \begin{eqnarray*}
+  % \nonumber % Remove numbering (before each equation)
+    &&E(X_{s,t,\theta}, T_{\lambda_{\theta+\pi/2}}\times T_{t\lambda_\theta})\\
+    &=& E(X_{s,t,\theta},T_{{\lambda_{\theta+\pi/2}}})+
+    E(X_{s,t,\theta},T_{{t\lambda_\theta}})\\
+    &\leq&
+     E(X_{s,t,\theta},s^{-1}Y_{s,\theta})+
+    E(X_{s,t,\theta},T_{{t\lambda_\theta}})
+    \qquad (\text{by Lemma \ref{lem:energy:tree}})\\
+    &=& s^{-1}E(X_{s,t,\theta},Y_{s,\theta})+
+    s^{-1}E(X_{s,t,\theta},T_{{\sqrt{s}t\lambda_\theta}})\\
+    &=& s^{-1}E(X_{s,t,\theta},Y_{s,\theta})+
+    2s^{-1} \| \Phi_{s,t,\theta} \|\\
+    &\leq & s^{-1}(\ell_{Y_{s,\theta}}(\sqrt{s}t\lambda_{\theta})+C)
+    +s^{-1}(\ell_{Y_{s,\theta}}(\sqrt{s}t\lambda_{\theta})+C)\qquad
+   (\text{by Lemma }\ref{lem:hyplength:quadraticnorm})\\
+    &=& 2s^{-1} t \ell_{Y_{s,\theta}}(\sqrt{s}\lambda_{\theta})+2s^{-1} C\\
+    &\leq & 2s^{-1} t(2 \|\Phi_{1,s,\theta}\|+C)+2s^{-1}C \qquad\qquad\text{by Lemma \ref{lem:hyplength:quadraticnorm}}  \\
+    &=&4t\|\Phi_{1,1,\theta}\|+ 2s^{-1}C(t+1) \\
+    &=&4t\|\Phi\|+ 2s^{-1}C(t+1).
+  \end{eqnarray*}
+  Therefore, $ \lim\limits_{s\to\infty}E(X_{s,t,\theta}, T_{\lambda_{\theta+\pi/2}}\times T_{t\lambda_\theta})\leq 4t\|\Phi\|=4\i(\lambda_{\theta+\pi/2},t\lambda_\theta)$.
+  It then follows from Lemma \ref{lem:proper:E:alpha:beta} that $ X_{s,t,\theta}$ converges to the Riemann surface
+  $ X_{\infty,t,\theta}\in\TD_{X,\Phi}$ underlying the quadratic differential $\Psi_{t,\theta}$ whose horizontal and vertical measured foliations are $t\lambda_\theta$ and $\lambda_{\theta+\pi/2}$.
+
+  By considering a function similar to the one defined in (\ref{eq:comparison:psi}), we see that for any fixed $t>0$, the convergence is uniform in $(t,\theta)\in [1,t_0]\times [0,2\pi]$.
+
+  \bigskip
+  (2) Convergence of  $\widehat{\HDD}_{X,\Phi,s}$.
+   Let $\widehat{X}_{s,t,\theta}$ be the Riemann surface such that the maximal stretch lamination of the harmonic map $\widehat X_{s,t,\theta}\to Y_{s}$ is $s^{1/2}t \lambda_\theta$.  Let $\widehat\Phi_{s,t,\theta}$ be the Hopf differential of $X_{s,t,\theta}\to Y_{s}$.
+  Then
+  \begin{eqnarray*}
+  % \nonumber % Remove numbering (before each equation)
+    &&E(\widehat X_{s,t,\theta}, T_{\lambda_{\pi/2}}\times T_{t\lambda_\theta}) \\
+    &=& E(\widehat X_{s,t,\theta},T_{{\lambda_{\pi/2}}})+
+    E(\widehat X_{s,t,\theta},T_{{t\lambda_\theta}})\\
+    &\leq&
+     E(\widehat X_{s,t,\theta},s^{-1}Y_{s})+
+    E(X_{s,t,\theta},T_{{t\lambda_\theta}})\qquad
+   (\text{by Lemma }\ref{lem:energy:tree})\\
+     &=& s^{-1}E(X_{s,t,\theta},Y_{s})+
+    s^{-1}E(X_{s,t,\theta},T_{{\sqrt{s}t\lambda_\theta}})\\
+    &=& s^{-1}E(X_{s,t,\theta},Y_{s})+
+    2s^{-1} \| \widehat \Phi_{s,t,\theta} \|\\
+    &\leq & s^{-1}(\ell_{Y_{s}}(\sqrt{s}t\lambda_{\theta})+C)
+    +s^{-1}(\ell_{Y_{s}}(\sqrt{s}t\lambda_{\theta})+C)\qquad
+   (\text{by Lemma }\ref{lem:hyplength:quadraticnorm})\\
+   &=&2s^{-1/2}t\ell_{Y_{s}}(\lambda_\theta)+2s^{-1}C(t+1).
+  \end{eqnarray*}
+  Combined with  Lemma \ref{lem:length:Ys:theta}, this implies that for any $\delta$ which is smaller than half of the shortest distance between zeros of $\Phi$, there exists ${s_0(\delta)}>0$, which depends  only on $\delta$, such that for $s> s_0$, we have
+  \[  E(\widehat X_{s,t,\theta}, T_{\lambda_{\pi/2}}\times T_{t\lambda_\theta})\leq
+  4i(\lambda_{\pi/2},t\lambda_\theta)+192(g-1)\delta^2t
+  +2ts^{-1/2}\|\Phi\|+2s^{-1}C(t+1).\]
+Combining Lemma \ref{lem:proper:E:alpha:beta} and the arbitrariness of $\delta$, we see that as $s\to\infty$, we have that
+   $E(\widehat X_{s,t,\theta}, T_{\lambda_{\pi/2}}\times T_{t\lambda_\theta})$ converges to $4i(\lambda_{\pi/2},t\lambda_\theta)$  uniformly in $(t,\theta)\in[1,t_0]\times(-\pi/2,\pi/2)$.
+   Let $\widehat X_{\infty,t,\theta}\in{\TD^h_{X,\Phi}}$ be
+  the Riemann surface  underlying the quadratic differential $\widehat{\Phi}_{t,\theta}$ whose horizontal and vertical measured foliations are $t\lambda_\theta$ and $\lambda_{\pi/2}$.
+  It then follows from Lemma \ref{lem:proper:E:alpha:beta} that $\widehat X_{s,t,\theta}$ converge to $\widehat X_{\infty,t,\theta}\in\TD^h_{X,\Phi}$.
+   By considering a function similar to the one defined in (\ref{eq:comparison:psi}), we see that for any fixed $t_0>0$, the convergence is uniform in $(t,\theta)\in [1,t_0]\times (-\pi/2,2\pi/2)$.
+\end{proof}
+
+
+
+\begin{proof}[Proof of Lemma \ref{lem:length:Ys:theta}]
+  Let $\delta>0$ be a fixed constant which is smaller than half of the shortest distance between zeros of $\Phi$.
+  For a zero $z_j$ of $e^{2i\theta}\Phi$ which is of order $n_j$, let $\mathscr{P}_j$ be a horizontal-vertical $(2n_j)$-polygon of $e^{2i\theta}\Phi$ around $z_j$ such that   every horizontal  segment and every vertical segment  of $\partial \mathscr{P_j}$ have the same $|\Phi|$-length $2\delta$. In particular, the $|\Phi|$-distance from $z_j$ to $\partial\mathscr P_j$ is $\delta$.
+  Next, we decompose the horizontal foliation $F_\theta$ of $e^{2i\theta}\Phi$ outside the union $\cup_{j}\mathscr{P}_j$ into rectangles $\mathscr{R}_i$. Therefore,
+  $$ F_\theta=\left(\cup_i (F_\theta\cap \mathscr{R}_i)\right)\bigcup \left(\cup_j (F_\theta\cap \mathscr{P}_j)\right). $$
+
+  The hyperbolic length of leaves of
+    $(F_{\theta}\cap \mathscr P_j)$ on $Y_s$ is not convenient to estimate. To overcome this, we need a modification. Notice that  the critical  leaves of  $F_\theta\cap\mathscr P_j$ decompose $\mathscr P_j$ into several rectangles $\{R_{jk}\}_{1\leq k\leq n_j}$, where $n_j$ is the order of the zero $z_j$ of $\Phi$.    We homotope (relative to its endpoints) each non-critical leaf $L$ of  $F_\theta\cap\mathscr P_j$ to a curve $L'$ which is contained in the boundary  $\partial R_{jk}\cap\partial \mathscr P_j$. Equivalently, $L\cup L'$ is the boundary of   the component of ${R}_{jk}\backslash L$ whose closure does not contain the zero $z_j$ of $\Phi$.
+   Then the lengths of $L'$ and $\partial R_{ji}\cap \partial{\mathscr P}_j$  satisfy
+   $$ \mathrm{Length}_{Y_s}(L')\leq \mathrm{Length}_{Y_s}(\partial R_{jk}\cap \partial{\mathscr P}_j)$$
+   where we use the fact that $L'\subset \partial R_{ji}\cap \partial\mathscr{P}_i$.
+     Let $\mathrm{Length}_{Y_s}(F_{\theta}\cap \mathscr{R}_{jk})$ be the hyperbolic length of the leaves of the foliation $F_{\theta}$ restricted to $\mathscr{R}_{jk}$, integrated over the induced transverse measure of the family of leaves. Then we have
+    \begin{equation}\label{eq:Pj:Rij}
+        \mathrm{Length}_{Y_s}(F_{\theta}\cap \mathscr{R}_{jk})\leq \delta \cdot \mathrm{Length}_{Y_s}(\partial R_{jk}\cap \partial{\mathscr P}_j).
+    \end{equation}
+    Let $\mathrm{Length}_{Y_s}(F_{\theta}\cap \mathscr{R}_i)$ be the hyperbolic length of the leaves of the foliation $F_{\theta}$ restricted to $\mathscr{R}_i$, integrated over the induced transverse measure of the family of leaves.
+    By definition, $\ell_{Y_s}(\lambda_\theta)$ is the $Y_s$-length of geodesic representatives of leaves of $F_\theta$, integrated over the induced  transverse measure of family of leaves.
+   Hence, 
+   \begin{eqnarray}
+   \nonumber
+   \ell_{Y_s}(\lambda_\theta)
+   &\leq& \sum_i \mathrm{Length}_{Y_s}(F_\theta\cap \mathscr{R}_i)+ \sum_j  \mathrm{Length}_{Y_s}(F_\theta\cap \mathscr{P}_j)\\
+     \nonumber
+   &=& \sum_i \mathrm{Length}_{Y_s}(F_\theta\cap \mathscr{R}_i)+ \sum_j  \sum_{1\leq k\leq n_j} \mathrm{Length}_{Y_s}(F_\theta\cap R_{jk})\\
+     \nonumber
+   &\overset{(\text{by \eqref{eq:Pj:Rij}})}{\leq}& \sum_i \mathrm{Length}_{Y_s}(F_\theta\cap \mathscr{R}_i)+ \sum_j  \delta \sum_{1\leq k\leq n_j} \mathrm{Length}_{Y_s}(\partial R_{jk}\cap \partial\mathscr{P}_j)
+   \\
+   &=&  \sum_i \mathrm{Length}_{Y_s}(F_\theta\cap \mathscr{R}_i)+\delta \sum_j \mathrm{Length}_{Y_s}(\partial\mathscr{P}_j). \label{eq:length:lambda:theta}
+   \end{eqnarray}
+
+
+  Recall that with respect to the canonical coordinate of $\Phi$, the hyperbolic metric on $Y_s$ can be expressed as:
+  \begin{eqnarray}
+    \nonumber ds_Y^2&=&2s(\cosh \G(z,s)+1)d x^2+2s(\cosh \G(z,s)- 1)d y^2\\
+    &=&
+    4sd x^2+2s(\cosh \G(z,s)- 1)(d x^2+d y^2),\label{eq:metric:Ys}
+  \end{eqnarray}
+  where $\G(z,s)=\log (1/|\nu(z,s)|)$ and $\nu(z,s)$ is the Beltrami differential of the harmonic map $X\to Y_s$.
+  By Lemma \ref{lem:Minsky:decay}, we see that there exists $\mathbf{s_0}>1$, such that for every $s>\mathbf{s_0}$ and every $z\in \overline{X\backslash(\cup_j \mathscr P_j)}$, we have
+  \begin{equation}\label{eq:s:cosh:G}
+      2s(\cosh\G(z,s)-1)<1.
+  \end{equation}
+
+
+  Let $w_i$ and $h_i$ be respectively the horizontal width and vertical height of $\mathscr{R}_i$ with respect to $e^{2i\theta}\Phi$.
+  Combining  (\ref{eq:metric:Ys}) and (\ref{eq:s:cosh:G}), we see that
+  \begin{eqnarray}
+  \nonumber\mathrm{Length}_{Y_s}(F_\theta\cap \mathscr{R}_i)
+  &\leq& \left(2\sqrt{s}w_i \cos\theta + w_i\right) h_i\\
+  \nonumber
+  &=& 2\sqrt{s}i(F_{\pi/2}\cap \mathscr{R}_i, F_\theta\cap \mathscr{R}_i) + w_ih_i\\
+  &=&2\sqrt{s}i(F_{\pi/2}\cap \mathscr{R}_i, F_\theta\cap \mathscr{R}_i) + \|\Phi\|_{\mathscr{R}_i}.
+  \label{eq:length:Ri}
+  \end{eqnarray}
+
+  Recall that $\partial\mathscr{P}_j$ consists of $n_j$  horizontal arcs and $n_j$ vertical arcs with respect to $e^{2i\theta}\Phi$. Moreover, every such arc has the same $|\Phi|$-length $\delta$. Hence by  (\ref{eq:metric:Ys}) and (\ref{eq:s:cosh:G}),
+  \begin{eqnarray}
+  % \nonumber % Remove numbering (before each equation)
+  \nonumber && \mathrm{Length}_{Y_s}(\partial\mathscr{P}_j)\\
+  \nonumber  &\leq& n_j \left(2\sqrt{s}\delta\cos\theta+
+  2\delta \right)+
+  n_j \left(2\sqrt{s}\delta\sin\theta+
+  2\delta\right)\\
+  &\leq& 8n_j\sqrt{s}\delta. \label{eq:length:Pj}
+  \end{eqnarray}
+
+
+   Combining (\ref{eq:length:lambda:theta}), (\ref{eq:length:Ri}), and (\ref{eq:length:Pj}), we have
+ \begin{eqnarray*}
+    \ell_{Y_s}(\lambda_\theta)&\leq &2\sqrt{s}i(F_{\pi/2}, F_\theta) + \| \Phi\| +\sum_j 8n_j\delta^2\sqrt{s}
+   \\
+   &\leq& 2\sqrt{s}i(F_{\pi/2}, F_\theta) +\| \Phi\| + 96(g-1)\delta^2\sqrt{s},
+  \end{eqnarray*}
+  where the last inequality follows from the fact $\sum_j n_j\leq 12(g-1)$.
+\end{proof}

@@ -1,0 +1,131 @@
+\section{Refined Center Manifold and Proof of Proposition \ref{p:contact}} \label{s:supercm}
+
+In this section we prove Proposition \ref{p:contact}. In order to do that we will first specify some additional conditions on the choice of parameters in \cite[Assumptions 17.5, 17.10, and 17.11]{DLHMS}.
+
+\subsection{Additional conditions on the parameters}
+Let $\delta_2$ be fixed as in \cite[Assumption 17.10]{DLHMS} and let 
+\begin{equation}\label{eq:param1}
+\delta:=\min\{\delta_2,1-4\delta_2\}\,.
+\end{equation}
+Let $\varepsilon_1>0$ be as in Proposition \ref{p:decay-improved} corresponding to this choice of $\delta$ and choose $\eta=\eta(m,p,N_0)>0$ such that
+\begin{equation}\label{eq:param2}
+\eta=c_g\, 2^{-N_0}\,,
+\end{equation}
+where $c_g>0$ is a geometric constant to be defined later and $N_0$ is the parameter in \cite[Assumption 17.11]{DLHMS}.
+
+
+\begin{lemma}[Geometric decay in cubes]\label{lem:geom_decay}
+Assume that $T, \Sigma$, and the parameters $\beta_2, \delta_2, M_0$ satisfy \cite[Assumptions 17.5, 17.10, and 17.11]{DLHMS}. There exist  positive constants $c_g=c_g(m,p)$, $N_0=N_0(m,p,M_0)$, $C_g=C_g(N_0,m,p)$ with the following property. Assume that $C_h$ and $C_e$ satisfy \cite[Assumption 17.11]{DLHMS}, and let, in addition, $\delta$ be as in \eqref{eq:param1}. Following the Whitney decomposition of \cite[Definition 17.12]{DLHMS} assume that for some cube $L\in \sC^j$, $j\geq N_0$, there exists $q_0=(x_0,y_0)\in \sing_f(T)\cap \bB_\eta$ with 
+\begin{equation}\label{e:corona}
+|x_0-x_L|\leq 128\,\sqrt{m}\,\ell(L)\,\,.
+\end{equation}
+Then there exists $\eps_2=\eps_2(\delta, N_0,m,p)$ such that, following the notation of \cite[Eq. (17.8)]{DLHMS}, if $\bmo\leq \eps_2^2$ and $\eta=c_g2^{-N_0}$, then
+\begin{gather}
+\bE^{no} (T, \B_L) \leq C_g \, \bmo\, \ell (L)^{2-2\delta_2}\,,\label{eq:geometric_decay1}\\
+\bh (T, \B_L) \leq C_g \,\bmo^{\sfrac{1}{2}} \ell (L)^{1+\beta_2} \,. \label{eq:geometric_decay2}  
+\end{gather}
+\end{lemma}
+
+\begin{proof} Let $\varepsilon_2$ to be suitably chosen later. We notice that, by \cite[Eq. (17.8)]{DLHMS},
+\[
+    \bE^{no}(T, \bB_{6\sqrt{m}}, \pi_0)+ (6\sqrt{m})^2\,\bA^2< \bmo \leq \eps_2^2 \,, 
+\]
+and moreover, by \cite[Lemma 17.8]{DLHMS},
+\begin{equation}\label{e:preheight2}
+\bh(T, \bC_{5\sqrt{m}}(0,\pi_0))\leq C_0\, \bmo^{\sfrac1{2m}} \,,
+\end{equation}
+so that, upon choosing $\varepsilon_2$ sufficiently small, the assumptions of Proposition \ref{p:decay-improved} are satisfied with $4\rho=6\sqrt{m}$ and we have for every $0<r\leq \sqrt{m}/8$
+\begin{align}
+&\bE^{no} (T, \bB_r, \pi_0) \leq \bE^{no} (T, \bC_r (0, \pi_0)) \leq C \,r^{2-2\delta}\bmo\, .
+\end{align}
+Then observe that, by our choice of $\eta$, we have that
+\begin{align*} 
+\bE^{no} (T, \B_{C_0\,2^{-N_0}}(q))
+        &\leq  \bE^{no} (T, \B_{C_0\,2^{-N_0}}(q), \pi_0)\\
+        &\leq C_0^{-m}(6\sqrt{m}2^{N_0})^{m} \bE^{no} (T, \bB_{6\sqrt{m}},\pi_0)\leq C_g\, \bmo\, \quad \mbox{for every $q \in \bB_\eta$},
+\end{align*}
+where $C_g=C_g(m,p,N_0)$ will change from line to line in the coming estimates. This implies that, up to choosing $\eps_2$ sufficiently small, depending on $N_0,m,p$, the assumptions of Theorem \ref{t:uniqueness-tangent-plane} are satisfied in $\B_{C_02^{-N_0}}(q)$ for $q \in \bB_\eta \cap \Sing_f (T)$, and so we can estimate, with the usual notation for $\pi(q)$,
+\[
+\bE^{no}(T,\B_{2^{-1}C_02^{-N_0}}(q), \pi(q))\leq C\, \left(\bE^{no} (T, \B_{C_0\,2^{-N_0}}(q))+(6\sqrt{m})^2\,\bA^2\right) \\ 
+\leq C_g\,\bmo\,,
+\]
+so that
+\begin{align}\label{eq:planetilt}
+ |\pi(q)-\pi_0|_{no}^2 \leq C \left(\bE^{no} (T, \B_{C_0\,2^{-N_0}}(q), \pi(q))+\bE^{no} (T, \B_{C_0\,2^{-N_0}}(q), \pi_0) \right) 
+ \le C_g\,\bmo\,.
+\end{align}
+Combining \eqref{e:preheight2} with this estimate we obtain
+\begin{equation}\label{e:preheight3}
+\bh(T, \bC_{C_0\,2^{-N_0}}(q,\pi(q)))\leq \bh(T, \bC_{5\sqrt{m}}(0,\pi_0))+ C\,|\pi_0-\pi(q)|_{no}\leq C_g\, \bmo^{\sfrac1{2m}}\,.
+\end{equation}
+Choosing $\eps_2=\eps_2(N_0, \delta,m,p)$ sufficiently small, we can then apply Proposition \ref{p:decay-improved} at every point $q\in \sing_f\cap \bB_\eta$ to obtain, for every $0<r<\sfrac{1}{32} \,C_0\,2^{-N_0}$,
+\begin{gather}
+    \bE^{no}(T, \bB_r(q),\pi(q))\leq \bE^{no}(T, \bC_r(q,\pi(q)))\leq C_g\,\bmo\,r^{2-2\delta}\,,\label{eq:dec_exc_atq}\\
+    \bh(T, \bB_r(q),\pi(q))\leq \bh(T, \bC_r(q,\pi(q)))\leq C_g\,\bmo^{\sfrac12}\,r^{2-\delta}\,.\label{eq:height_exc_atq}
+\end{gather}
+In particular, combining \eqref{eq:height_exc_atq} and \eqref{eq:planetilt}, for $p=(x,y) \in \spt(T)\cap \B_{C_02^{-N_0}}(q)$ and $q=(x_q,y_q)$, we get
+\begin{align*} 
+|y-y_q|
+    &\le |\p^\perp_{\pi_0}(p-q)|\le
+    |\p^\perp_{\pi(q)}(p-q)|+|\pi_0-\pi(q)|_{no}\,|p-q|\\
+    &\le C_g\,\bmo^{\sfrac12}\, |p-q|
+\end{align*}
+that is choosing $\eps_2$ sufficiently small
+\begin{equation}\label{eq:key_est}
+  |y-y_q|\leq C_g \bmo^{\sfrac12} |x-x_q|\qquad \forall p=(x,y) \in \spt(T)\cap \B_{C_02^{-N_0}}(q). 
+\end{equation}
+
+The conclusion of the proof is a straightforward consequence of \eqref{eq:dec_exc_atq}, \eqref{eq:height_exc_atq} and \eqref{eq:key_est}. Indeed combining \eqref{eq:key_est}, \eqref{e:corona} and the fact that $q\in \bB_\eta$, together with our choice of $\eta$, we have
+\begin{equation}\label{eq:key_cont}
+    \bB_L\subset \bB_{C_0\ell(L)}(q_0)\,.
+\end{equation}
+Then, using \eqref{eq:dec_exc_atq}, we have
+\[
+\bE^{no}(T,\bB_L) \le C_0^m \bE^{no}(T,\bB_{C_0\ell(L)}(q_0)) \le C_g\,\bmo\, \ell(L)^{2-2\delta}\,.
+\]
+Moreover, using this we have
+\[
+|\pi_L-\pi(q_0)|_{no}^2 \le C_0 (\bE^{no}(T,\bB_L) + \bE^{no}(T,\bB_L, \pi(q_0))) \le C_g\,\bmo\, \ell(L)^{2-2\delta}\,\]
+so that, from \eqref{eq:height_exc_atq} we conclude
+\[
+\bh(T,\bB_L)\le \bh(T,\bB_{C_0\ell(L)}(q_0),\pi(q_0)) + C\,\ell(L)\,|\pi_L - \pi(q_0)|_{no}\le C_g\,\bmo^{\sfrac12}\, \ell(L)^{2-\delta}\,.
+\]
+In particular \eqref{eq:geometric_decay1} and \eqref{eq:geometric_decay2} are satisfied.
+\end{proof}
+
+Now we can specify the additional conditions on the parameters $N_0, C_e, C_h, \eps_2$ in the construction of the center manifold which are needed to prove Proposition \ref{p:contact}.
+
+
+\begin{ipotesi}\label{a:parameters_fine_cm}
+We assume that
+\begin{enumerate}
+    \item $N_0$ is larger than $C(\beta_2,\delta_2,M_0)$ as in \cite[Assumption 17.11]{DLHMS} and as in Lemma \ref{lem:geom_decay}.
+    \item $C_e$ is larger than $C(\beta_2,\delta_2,M_0,N_0)$ as in \cite[Assumption 17.11]{DLHMS} and than $C_g$ in Lemma \ref{lem:geom_decay}.
+    \item $C_h$ is larger than $C(\beta_2,\delta_2,M_0,N_0,C_e)$ as in \cite[Assumption 17.11]{DLHMS} and than $C_g$ in Lemma \ref{lem:geom_decay}.
+\item  $\eps_2$ is smaller than a positive constant $c(\beta_2, \delta_2, M_0, N_0, C_e, C_h)$ and as in Lemma \ref{lem:geom_decay}.
+\end{enumerate}
+\end{ipotesi}
+
+\subsection{Proof or Proposition \ref{p:contact}}
+
+Proposition \ref{p:contact} is a straightforward consequence of our choice of the parameters in Assumption \ref{a:parameters_fine_cm} and Lemma \ref{lem:geom_decay}.
+
+\medskip
+
+To prove \eqref{e:fine_cm1}, suppose by contradiction that there exists $q_0=(x_0,y_0)\in \sing_f (T)\cap\bB_\eta$ such that $q\notin \Phi(\Gamma)$. Then, by definition of $\Gamma$ in the Whitney refining procedure of \cite[Definition 17.12]{DLHMS}, there exist $j\geq N_0$ and $L \in \mathscr{C}^j$ such that \eqref{e:corona} holds and
+\[
+L\in \sW^j=\sW_e^j\cup \sW_h^j\cup \sW_n^j \,.
+\]
+If $L\in \sW_e^j\cup \sW_h^j$, then the assumptions of Lemma \ref{lem:geom_decay} are clearly satisfied by $L$ and so either \eqref{eq:geometric_decay1} or \eqref{eq:geometric_decay2} contradict the stopping assumption for cubes in $W^j_e$ or $W_h^j$ respectively. If $L\in \sW^j_n$, then there must exist an ancestor $\tilde L \in W^k_e\cup W^k_h$, $N_0\leq k<j$. Then 
+$$
+|x_{\tilde L}-x_0|\leq 4\sqrt{m} \sum_{i=k}^j {2^{-i}}\leq 4\sqrt{m} \,\ell(\tilde L)\,
+$$
+so that $\tilde L$ again satisfies the assumptions of Lemma \ref{lem:geom_decay}, thus a contradiction.
+
+\medskip
+
+To prove \eqref{e:fine_cm2}, we assume by contradiction that there is $L\in \sW^j$ such that $\ell(L)>\frac{1}{64\sqrt{m}}\,\dist(x_0,L)$, then we have
+\[
+|x_L-x_0|\leq \dist(x_q,L)+2\sqrt{m}\ell(L)\leq 128\sqrt{m}\ell(L)\,,
+\]
+so that we are in the same assumption as in the previous part of the proof and the contradiction follows in the same way. \qed

@@ -1,0 +1,206 @@
+We give a short elementary proof of Norine's antipodal-coloring theorem: every red-blue edge coloring of a hypercube in which antipodal edges have opposite colors contains a monochromatic path joining antipodal vertices.
+For an integer MATH1, the cube graph MATH2 has vertex set MATH3; two vertices are adjacent when they differ in exactly one coordinate.
+For MATH4, write MATH5.
+The vertices MATH6 and MATH7 are called antipodal, and the antipodal edge of MATH8 is MATH9.
+A red-blue edge coloring is called antipodal if every edge has the opposite color to its antipodal edge.
+Norine's conjecture, posed in 2008 and discussed by Feder and Subi REF1, asks whether every antipodal edge coloring of a cube contains a monochromatic path joining antipodal vertices.
+Wu and Yang REF2 proved the following statement.
+Let MATH10.
+Suppose that the edges of MATH11 are colored red or blue, and every edge has the opposite color to its antipodal edge.
+Then some vertex MATH12 is joined to MATH13 by a red path.
+Taking the antipodal image of a red path gives a blue path between the same two vertices, so either color can be specified in the conclusion.
+A stronger question asks for a monochromatic antipodal geodesic: a path that changes every coordinate exactly once and therefore has length MATH14.
+Theorem REF3 concerns the existence of an antipodal path of unrestricted length.
+Several earlier results addressed structural restrictions on the coloring.
+Feder and Subi REF4 proved that an arbitrary red-blue edge coloring has a monochromatic antipodal path if there is no square whose edge colors alternate red, blue, red, blue.
+Soltész REF5 weakened this restriction and studied related questions for graphs equipped with an automorphism.
+Feder and Subi also formulated the stronger conjecture that every red-blue edge coloring of MATH15 has an antipodal path with at most one color change.
+For an antipodal coloring, such a path can be converted into a monochromatic antipodal walk by taking the antipodal image of one of its two monochromatic parts.
+Removing repeated vertices then gives the required path.
+Finite-dimensional cases were established by a combination of structural arguments and computation.
+West and Wise REF6 proved the stronger geodesic conclusion for MATH16.
+Frankston and Scheinerman REF7 used Boolean satisfiability (SAT) solvers to verify the conjecture for MATH17.
+Kirchweger, Peitl, Subercaseaux, and Szeider REF8 subsequently extended the verification to MATH18, including the geodesic version.
+Another line of work studies long monochromatic geodesics and antipodal geodesics with few color changes.
+Leader and Long REF9 proved that a subgraph of MATH19 with average degree MATH20 contains a geodesic of length at least MATH21.
+In particular, every red-blue edge coloring contains a monochromatic geodesic of length at least MATH22.
+For antipodal geodesics in arbitrary red-blue edge colorings, Dvořák REF10 obtained an upper bound of MATH23 on the number of color changes.
+Kirchweger et al. REF11 improved this to MATH24, and Hollom REF12 subsequently proved the sublinear bound MATH25.
+Topological methods provide a further approach.
+Džavoronok REF13 used a criterion for triangulated MATH26-complexes to establish monochromatic antipodal connectivity for certain classes of cube colorings.
+The proof of Wu and Yang REF14 treats all antipodal colorings by deriving an equivariant chain map from an assumed counterexample and ruling it out with a chain-level Borsuk-Ulam obstruction.
+This paper is motivated by the search for a short proof in which the parity argument is expressed through explicit finite counts.
+We retain the component labeling and parity framework of Wu and Yang REF15, and formulate the argument using convex hulls of path labels and nested linear subspaces.
+Under an assumed counterexample, the first intersection count is one and the last is zero.
+We show that consecutive counts have the same parity.
+The local identity reduces to the fact that a nondegenerate closed line segment has two endpoints, whereas a ray has one.
+Summing these identities, pairing coordinate orders, and counting face incidences gives the contradiction.
+All of these steps are proved directly using elementary linear algebra, convexity, and counting.
+The paper is organised as follows.
+Section REF16 introduces the component labels and intersection counts, proves the rank bound needed to handle convex hulls containing the origin, and establishes the local parity identity by counting the endpoints of a line segment or a ray.
+Section REF17 combines this identity with cancellations among monotone paths and a count of face incidences to show that consecutive intersection counts have the same parity, completing the proof of Theorem REF18.
+Assume, for a contradiction, that no vertex is joined to its antipode by a red path.
+Let MATH27 be the vertex sets of the connected components of the spanning subgraph of MATH28 consisting of the red edges, including isolated vertices.
+Define MATH29 and MATH30.
+This map is well defined because every vertex belongs to exactly one of the sets MATH31.
+Thus MATH32 is the index of the red component containing MATH33.
+In particular, MATH34 if and only if MATH35 are joined by a red path, allowing a path of length zero when MATH36.
+The assumption says exactly that MATH37.
+Choose MATH38 and put MATH39.
+Let MATH40 be projection onto the first MATH41 coordinates.
+The additional coordinates allow both coordinate indices and component numbers to belong to MATH42.
+Label a vertex MATH43 of MATH44 by the ordered pair MATH45.
+These labels satisfy the following three facts:
+The two entries of MATH46 are distinct, by REF19.
+If MATH47, then MATH48.
+Adjacent vertices have the same first entry or the same second entry.
+Indeed, an original red edge preserves the first entry of MATH49.
+An original blue edge preserves the second entry, because its antipodal edge is red.
+An edge in an additional coordinate preserves both entries.
+Let MATH50 be the standard basis of MATH51, and set MATH52 and MATH53.
+If MATH54, define MATH55.
+Thus MATH56 and MATH57.
+All these vectors belong to the finite set MATH58.
+We now construct counts of intersections with nested subspaces MATH59.
+Only intersections away from MATH60 will be counted.
+This makes the beginning and end of the argument transparent: the initial count is one, whereas the final count is zero.
+The proof consists of showing that the parity cannot change between them.
+For a finite set of vectors, its convex hull is the set of their linear combinations with nonnegative coefficients summing to one.
+Its linear span is the set of all their linear combinations.
+Choose linear maps MATH61 such that, for every independent tuple MATH62 from MATH63, with MATH64, MATH65.
+Here and below, independent means linearly independent.
+Such maps exist.
+Fix a basis of MATH66 and express the maps by their coefficients in that basis.
+There are finitely many determinant conditions.
+Each determinant is a polynomial that is not identically zero: for a given independent tuple, one can choose linear maps whose values on that tuple form the identity matrix.
+The product of these polynomials is therefore not identically zero, so one can choose coefficients at which every determinant is nonzero.
+We record the precise property supplied by this choice.
+If MATH67 is an MATH68-dimensional subspace spanned by vectors from MATH69, then MATH70.
+To check this, choose a basis of MATH71 from MATH72 and apply REF20 to the appropriate number of basis vectors.
+For MATH73 the map is zero.
+In particular, it is injective on MATH74 when MATH75.
+Define MATH76 and MATH77, with MATH78.
+These subspaces have dimensions MATH79, so MATH80.
+An MATH81-face of MATH82 is obtained by fixing MATH83 coordinates and allowing the remaining MATH84 coordinates to vary.
+A monotone path in this face starts with all free coordinates equal to MATH85 and changes each free coordinate once from MATH86 to MATH87.
+Let MATH88 be the set of such paths in a face MATH89.
+It has MATH90 elements.
+For a MATH91-face there is one path, consisting of its single vertex.
+A path MATH92 determines the convex hull MATH93.
+Let MATH94 be the family of MATH95-faces whose fixed bits, read in increasing coordinate order, are MATH96.
+Choosing the free coordinates determines exactly one such face, so MATH97.
+The central count is MATH98.
+The symbol MATH99 denotes the number of elements of a finite set.
+In other words, MATH100 is the number of pairs MATH101 with MATH102 and MATH103 such that the convex hull of the vectors MATH104, as MATH105 ranges over the vertices of MATH106, contains a nonzero point of MATH107 for MATH108.
+The endpoint values now follow directly from the definition.
+The family MATH109 consists of the single vertex MATH110.
+Since MATH111 and MATH112, we have MATH113.
+Since MATH114, there is no nonzero intersection to count at the other end, then MATH115.
+It therefore remains to prove just one assertion:
+MATH116.
+If we establish REF21, then MATH117, a contradiction.
+The remainder of the proof establishes REF22.
+We first isolate the consequence of the condition on adjacent labels.
+Its purpose is to control the cases in which a path's convex hull contains the origin.
+Let MATH118 be pairs in MATH119, with MATH120.
+Suppose consecutive pairs have the same first entry or the same second entry, and put MATH121.
+If MATH122, then MATH123.
+Let MATH124 and MATH125.
+Reading the pairs in order, the first pair contributes two to MATH126, and each subsequent pair contributes at most one, because it shares its first or second entry with the preceding pair.
+Thus MATH127.
+Choose MATH128 such that MATH129 and MATH130.
+For any MATH131 with MATH132, comparing the MATH133 and MATH134 coordinates gives MATH135 and MATH136.
+Since MATH137, we obtain MATH138, and therefore MATH139.
+All MATH140 have zero coordinates outside MATH141 and have coordinate sum zero, so MATH142.
+For a MATH143-step monotone path, this says MATH144.
+Indeed, if a convex hull contains MATH145, its affine span is the linear span of its vertices.
+Here MATH146 means the dimension of that affine span.
+Thus a path convex hull containing the origin must have smaller dimension than its MATH147-dimensional parameter simplex.
+We will use the following particular consequence: for MATH148 consecutive path vectors of rank at least MATH149, the convex hull does not contain MATH150.
+This is what prevents an exception at the origin in the next counting identity.
+For MATH151, define MATH152.
+This is the positive halfspace within MATH153 specified by MATH154.
+For a tuple MATH155 in MATH156, define MATH157.
+This is the only meaning of MATH158: it records an intersection on one specified side of MATH159.
+No function MATH160 is needed.
+Let MATH161 and MATH162.
+If these vectors are dependent, their convex hull has no nonzero intersection with MATH163.
+If they are independent, any intersection with MATH164 is a single nonzero point, has strictly positive coefficients in the convex combination, and satisfies MATH165.
+Consequently, MATH166.
+If the vectors are dependent, their span has dimension at most MATH167.
+By REF23, a vector in that span annihilated by MATH168 must be zero.
+Thus the span meets MATH169 only at MATH170.
+Suppose they are independent.
+Write a point of the convex hull as MATH171, where MATH172 and MATH173.
+For this point to lie in MATH174, its coefficients must satisfy MATH175 and MATH176.
+The homogeneous equations have a one-dimensional kernel by REF24.
+If a nonnegative solution exists, normalizing its coordinate sum determines it uniquely.
+None of its coefficients can vanish.
+Otherwise MATH177 would lie in the span of at most MATH178 vectors.
+Since MATH179, REF25 would then force MATH180.
+This is impossible for a normalized combination of independent vectors.
+Finally, if MATH181, then MATH182, and REF26 would again force MATH183.
+Thus an intersection, when present, has exactly one of the two signs for MATH184.
+Negating all vectors reverses that sign.
+This proves REF27.
+For an MATH185-face MATH186, MATH187, let MATH188.
+Write MATH189.
+Taking antipodes and reversing the vertex order sends MATH190 bijectively to MATH191.
+Since MATH192 and the convex hull does not depend on vertex order, REF28 gives MATH193.
+This identity explains why antipodal symmetry is useful: counting both positive sides is exactly counting every nonzero intersection with MATH194.
+The following lemma is the local reason why the parity in REF29 is preserved.
+A hat denotes deletion of a position; equal vectors at different positions are still treated separately.
+Let MATH195, and let MATH196, MATH197, where MATH198 and consecutive pairs MATH199 have the same first or second entry.
+Put MATH200 if MATH201, and put MATH202 otherwise.
+Then MATH203.
+Put MATH204.
+If MATH205, both sides vanish by REF30.
+Otherwise Lemma REF31 gives MATH206.
+Define MATH207 and MATH208 and MATH209.
+By REF32, MATH210 has rank MATH211.
+Thus MATH212 defines an affine line.
+Every feasible point has at least MATH213 positive coordinates.
+Indeed, otherwise REF33 would force MATH214, contradicting MATH215.
+The same argument shows that, if exactly MATH216 coordinates are positive, the corresponding vectors are independent.
+Consequently, every finite endpoint of MATH217 has exactly one zero coordinate.
+Conversely, at a feasible point with one zero coordinate, the corresponding square submatrix of MATH218 is invertible by REF34.
+The affine line therefore meets that coordinate hyperplane at exactly one point, which is an endpoint.
+Moreover, MATH219 cannot be a singleton: with at most one zero coordinate, a small move along the line is possible in at least one direction.
+Normalizing an endpoint's coefficients to sum to one gives a deletion tuple counted by MATH220.
+Conversely, dividing the coefficients of a convex combination counted by MATH221 by its positive MATH222-value gives a feasible point with one zero coordinate.
+Hence the left side of REF35 counts precisely the finite endpoints of MATH223.
+Since the full convex hull excludes zero, we have MATH224 if and only if MATH225 contains a nonzero nonnegative vector MATH226.
+Every such MATH227 is strictly positive.
+Otherwise it uses at most MATH228 vectors, so REF36 and MATH229 imply MATH230, contradicting the exclusion of zero from the convex hull.
+If MATH231, adding sufficiently large multiples of MATH232 to any solution of MATH233 makes all coordinates positive.
+Since MATH234 is one-dimensional, MATH235 is therefore a ray and has one finite endpoint.
+If MATH236, every nonzero vector in MATH237 has both positive and negative coordinates.
+Thus MATH238 is empty or bounded.
+Being a closed convex subset of a line and never a singleton, it is empty or a nondegenerate closed segment, with zero or two endpoints.
+The number of finite endpoints is therefore odd exactly when MATH239, proving REF37.
+A facet of a MATH240-face is a contained MATH241-face.
+For every MATH242-face MATH243, where MATH244, MATH245.
+Apply Lemma REF38, with MATH246, to each monotone path in MATH247 and sum.
+Consecutive labels have a common entry, as required by the lemma.
+On the left, deleting an internal vertex is paired with exchanging the two coordinate changes immediately before and after that vertex.
+The paired paths have exactly the same vertex sequence after deletion, so their contributions cancel modulo two.
+Deleting the first vertex leaves a monotone path in a facet whose new fixed coordinate is MATH248.
+Deleting the last leaves one in a facet whose new fixed coordinate is MATH249.
+Every monotone path in a facet extends uniquely in the corresponding way.
+Thus precisely the left side of REF39 remains.
+The right side is the number of nonzero intersections specified in the proposition.
+It remains to check that the selected families MATH250 have the required boundary counts.
+For MATH251, a MATH252-face MATH253 is a facet of an odd number of faces from MATH254 if and only if MATH255 or MATH256.
+Read the fixed bits of MATH257 as a binary string of length MATH258.
+A containing face in MATH259 is obtained by freeing one of these coordinates.
+We therefore count the deletions that leave an alternating string starting with MATH260.
+If the original string alternates starting with MATH261, only deleting the last bit works.
+If it alternates starting with MATH262, only deleting the first works.
+Otherwise, a successful deletion must remove a member of the unique equal adjacent pair; deleting either member leaves the same string.
+Thus in this case there are either zero or two successful deletions.
+The count is odd exactly for the two alternating strings, which describe MATH263 and MATH264.
+For MATH265, sum Proposition REF40 over MATH266.
+By the definition of MATH267, MATH268.
+Lemma REF41 identifies exactly the terms with odd multiplicity.
+Hence MATH269, where the final equality is REF42.
+This proves REF43 and completes the proof of Theorem REF44.

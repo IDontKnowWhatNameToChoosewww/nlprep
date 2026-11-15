@@ -1,0 +1,317 @@
+\appendix
+  \section{
+ Existence for the  generalized Jenkins-Serrin problem}\label{sec:appendix}
+  
+  A principal tool in this paper was an extension of the Jenkins-Serrin theory for minimal graphs in Euclidean three-space with asymptotic boundary values to minimal graphs over hyperbolic surfaces with boundary which took values in real trees, also with asymptotic boundary values.  The uniqueness theory of such graphs was described in Theorem~\ref{thm:minimalgraph:uniqueness} and used throughout the paper.
+  In this appendix, we prove the existence part of this general Jenkins-Serrin problem; this plays a more minor role in our arguments --- only appearing in the proof of Lemma~\ref{lem:analyticity1}---and since the proof is rather lengthy, we relegate it to an appendix. The proof is somewhat involved, but as it turns on the structures of the foliations of the Hopf differentials, it also provides for some further development of the more technical themes of this paper.  We begin with the statement of the main result; recall Definition~\ref{def:admissibleTree:general} of \enquote{admissible dual tree} and the subsequent construction of \enquote{admissible partial boundary map}  from Section~\ref{sec:GeneralizedJenkinsSerrin}.
+   \begin{theorem}\label{thm:minimalgraph:existence}
+    Let $Y$ be a crowned hyperbolic surface.  Let ${T}$ be an admissible dual tree. Then there exists a $\pi_1(Y)$-equivariant minimal graph in $\widetilde{Y}\times {T}$ with a prescribed admissible partial boundary map.
+    \end{theorem}
+    
+      
+    The idea of the proof is to first construct a sequence of harmonic maps $X_n \to W$ to a fixed closed surface $W$ consisting of copies of $Y$ which have been glued together, with  controlled horizontal foliations of the associated Hopf differentials.  The domains $X_n$ for the approximating harmonic maps are found by demanding that the Hopf differentials have approximating maximal stretch laminations.  We then prove that the limit of any convergent subsequence  gives an equivariant minimal graph in $\widetilde{Y}\times T$ (and in fact a unique one by Theorem \ref{thm:minimalgraph:uniqueness}).  The proof will be divided into two cases:
+    \begin{enumerate}
+        \item[Case I:] $Y$ has no crown ends, and the measured foliation defining $T$ consists of half-infinite cylinders corresponding to  boundary components of $Y$ and compactly supported subfoliations;
+        \item[Case II:] the general case. 
+    \end{enumerate}
+     
+     Here the division is entirely for expositional reasons: the basic structure of the argument will be apparent in the technically simpler Case I. Case II extends the technique to a more complicated setting.
+     
+  Now, the foliations on surfaces that arise in (lifts of) minimal surfaces over (lifts of) crowned surfaces have several qualitative types: (i) they can be closed curves, or (ii) they can be part of a half-plane adjacent to a boundary leaf of a crown, or (iii) they can be a strip of bounded width with an end tending to an ideal point in a crown or an end spiralling around a boundary curve, or (iv) the leaves can be none of these: in the latter case, the leaves may be collecting into a compact portion of the surface. Of course, the technical heart of the proof comprises checking that the limiting Hopf differential on the limiting surface $X_\infty$ has the desired trajectory structure. One crucial estimate is a bound on the diameter of the \enquote{compact part}, but one also needs to make sure that the leaves, in each end, limit in the expected way.
+   
+ \subsection{Case I: Geodesic boundary}
+ Let $F$ be the measured foliation on $Y$ whose lift to the universal cover defines $T$. Suppose that $F$ 
+ consists of $a$ half-infinite cylinders $\{A_i\}_{1\leq i\leq a}$ with core curves $\{\alpha_i\}_{1\leq i\leq a}$ -- which are also the boundary components of $Y$ -- and $b$ compactly supported subfoliations $\{B_i\}_{1\leq i\leq b}$.  (In this particular model case, we may take $b=1$, but we retain the notation for the more general case.)
+ Let $\beta_i$ be the measured lamination corresponding to $B_i$. 
+ 
+   Let $W$ be a closed hyperbolic surface obtained by gluing an isometric copy ${Y}'$ of $Y$ to $Y$ along $\partial Y$ in a way that preserves the orientation of the two copies.  (This choice of orientation is not important for this case, but will be important in Case II, so we introduce it here.)
+ Let $\beta'$ be the copy of $\beta\in\MF(Y)$ on $Y'$.  Consider the measured foliation  $\mu_n:=2n\sum_i \alpha_i+\beta+{\beta}'\in \MF(W)$.  Let $X_n\in \T(W)$ be the Riemann surface such that the horizontal foliation of the Hopf differential of the harmonic map $f_n:X_n\to W$ is $\mu_n$; as usual, this is guaranteed by \cite{Wolf1998}. Equivalently, the universal cover $\widetilde{X_n}$ of $X_n$ is the unique minimal graph in $\widetilde{W}\times T_n$ where $T_n$ is the tree dual to $\widetilde{\mu_n}$.
+
+ Next we decompose $X_n$ as $A_{1,n}\cup \cdots \cup A_{k,n}\cup B_{n}\cup {B}'_{n}$ according to the horizontal foliation of $\Phi_n:=\Hopf(f_n)$, where $A_{i,n}$ is the maximal flat cylinder corresponding to the curve $\alpha_i$ and $B_{n}$ (resp. ${B}'_{n}$) is the (precompact) subsurface corresponding to $\beta$ (resp. ${\beta}'$). In particular, the width of $A_{i,n}$ is $2n$ for all $i$.  By Lemma \ref{lem:hyplength:quadraticnorm}, we see that for each $A_{i,n}$ and $B_n$, we have 
+ \begin{eqnarray}\label{eq:area:B}
+ 2n\ell_{W}(\alpha_i)-C\leq &2\left\| \Phi_n\left|_{A_{i,n}}\right.\right\|& \leq 2n\ell_{W}(\alpha_i)+C,\\\notag
+   \ell_{W}(\beta)-C\leq &2\left\| \Phi_n\left|_{B_{n}}\right.\right\|& \leq \ell_{W}(\beta)+C,\\\notag
+   \ell_{W}(\beta')-C\leq &2\left\| \Phi_n\left|_{{B}'_{n}}\right.\right\|& \leq \ell_{W}(\beta')+C,
+ \end{eqnarray}
+ where $C$ is a constant depending on the topology of $W$.
+
+ Let  $\overline{B_{n}}\subset X_n$ be the closure of $B_{n}$.
+ \begin{lemma}\label{lem:diameter:bound}
+   There exists a constant $D>0$ depending on $W$ such that for any $n>1$, the diameters of  $\overline{B_{n}}$ and $\overline{B_{n}'}$ are at most $D$ with respect to the $|\Phi_n|$-metric.
+ \end{lemma}
+ \begin{proof}
+   We demonstrate the proof for $\{\overline{B_n}\}$. The proof of $\{\overline{B_n}'\}$ is similar.
+   Suppose to the contrary that there exists a subsequence of $\{\overline{B_{n}}\}_{n\geq1}$ whose diameter goes to infinity. Without loss of generality, we may assume this subsequence is $\overline{B_{n}}$ itself.
+
+   The area bound (\ref{eq:area:B}) of $B_{n}$ implies that the injectivity radius of every point of $B_{n}$ is at most $D_1$ for some constant $D_1$ depending on $W$. Recall that $\Phi_n$ has at most $2|\chi(W)|$ zeros. The assumption that the diameter of  $\overline{B_{n}}$ goes to infinity implies that there exists $p_n\in B_{n}$ such that
+   $$ d_n:=\mathrm{dist}(p_n,\mathbf{Sing}(\Phi_n))\to\infty, $$
+   where $\mathbf{Sing}(\Phi_n)$ is the zero set of $\Phi_n$ and $\mathrm{dist}(\cdot,\cdot)$ represents the $|\Phi_n|$-distance. By
+   \cite[Lemma 5.1]{MasurSmillie1991}, the point $p_n$ is contained in some smooth closed regular geodesic $\eta_n$ with length $\ell(\eta_n)<2D_1$.  Then any point of $\eta_n$ has distance at least $d_n-2D_1$ from $\mathbf{Sing}(\Phi_n)$. By \cite[Lemma 5.2]{MasurSmillie1991}, we see that the (maximal) cylinder $C'_n$ containing $\eta_n$ has width at least $2d_n-4D_1$. Therefore, there exists a subcylinder $C_n\subset C_n'$, with $p_n \in C_n$, of width $2d_n-4D_1-2R$ such that every point of $C_n$ is of distance at least $R$ to $\mathbf{Sing}(\Phi_n^d)$. (Of course, the constant $R$ here will refer to the constant in Minsky's region $\mathscr{P}_R$.)  
+
+   Next, we claim that $C_n\subset B_{n}$.  Otherwise, suppose to the contrary that $C_n$ is not contained in $B_n$, then $C_n$  would intersect some $A_{i,n}$ because $\cup_ i A_{i,n}$ separates $B_n$ and $B_n'$.  Since $C_n$ intersects both $B_n$ and $A_{i,n}$, it follows that $C_n$ is not horizontal.  Let $q\in A_{i,n}\cap C_n$. Then the closed geodesic $\gamma_q\subset A_{i,n}$ which contains $q$ (and is a core curve of $A_{i,n}$) would cross $C_n$ because $C_n$ is not horizontal. This implies the $|\Phi_n|$-length $\gamma_q$ is at least the width of $C_n$ which goes to infinity. Thus, the circumference of $A_{i,n}$ also goes to infinity. On the other hand, recall that, by the construction of the measured foliation $\mu_n$, the width of $A_{i,n}$ is $2n$.  Let $\delta_{i,n}$ be the core curve of $A_{i,n}$ which is of distance $n$ from the boundary of $A_{i,n}$. Then by Minsky's estimate together with the fact that $A_{i,n}$ is horizontal, we see that the $|\Phi_n|$-length of $\delta_{i,n}$ converges to $\ell_{W}(\alpha_i)/2$ as $n\to\infty$. This implies that the circumference of $A_{i,n}$ also converges to $\ell_{W}(\alpha_i)/2$ as $n\to\infty$, which yields a contradiction.
+
+
+
+   The extremal length of $\eta_n$ on $B_{n}$ satisfies:
+   $$ \Ext_{B_{n}}(\eta_n)\leq \frac{1}{\mathrm{Mod}(C_n)}\leq \frac{2D_1}{2d_n-4D_1-2R}. $$
+   By Theorem \ref{thm:Minsky:energy}, we see that
+   \begin{eqnarray*}
+   % \nonumber % Remove numbering (before each equation)
+     E(f_n\left|\right._{B_{n}})&\geq & \frac{1}{2}\frac{\ell_{W}^2(\eta_n)}
+   {\Ext_{B_{n}}(\eta_n)}\\
+   &\geq & \frac{(\mathrm{Syst}(W))^2(2d_n-4D_1-2R)}{4D_1},
+   \end{eqnarray*}
+   which goes to infinity as $n\to\infty$. This contradicts (\ref{eq:area:B}) because $ E(f_n\left|\right._{B_{n}})\leq 2\|\Phi_n|_{B_{1,n}}\|+2\pi|\chi(W)|$.
+ \end{proof}
+
+
+ \begin{proof}[Proof of Theorem \ref{thm:minimalgraph:existence} Case I]
+     Let $z_n$ be a zero of $\Phi_n$ in $B_n$. By Lemma \ref{lem:diameter:bound}, the subset $B_n$ is contained in the Minsky polygonal region $P_R$ of $X_n$ for $R>D$.
+     By  Lemma \ref{lem:inj:lowerbound}, we see that the sequence of pointed flat surfaces $(X_n,\Phi_n, z_n)$ contains a subsequence which converges to pointed singular flat surface $(X_\infty,\Phi_\infty,z_\infty)$; here the flat metric $|\Phi_\infty|$ is induced by a meromorphic quadratic differential $\Phi_\infty$ which has a pole of order two at the pinching locus of $\alpha_i$, for each $i$. Moreover, by Lemma \ref{lem:diameter:bound},  the horizontal foliation of $\Phi_\infty$ consists of $a$ half-infinite cylinders $\{A_{i,\infty}\}_{1\leq i\leq a}$ with core curve $\{\alpha_i\}_{1\leq i\leq a}$, and the compactly supported measured foliation $\beta$. 
+    Namely, the horizontal foliation of $\Phi_\infty$ (on the limit surface $X_{\infty}$) is equivalent to the measured foliation $F$, whose lift to the universal cover defines $T$.
+
+
+     Up to a subsequence, we see that $\widetilde{f}_n:(\widetilde{X_n},\widetilde{p_n})\to \widetilde{W}$ converges to a harmonic map $\widetilde{f_\infty}:(\widetilde{X_\infty},
+     \widetilde{p})\to \widetilde{W}$.     Notice that the image of a core curve of  $A_i$ under $f_\infty:X\to W$ arbitrarily closely approximates the geodesic representative of $\alpha_i$ on $W$ (as the distance of the core curve from the compact part grows large). Hence the image $\widetilde{f_\infty}(\widetilde{X_\infty})$ is exactly the lift $\widetilde Y$ of $Y$. Namely, $\widetilde{X_\infty}$ is an equivariant minimal graph in the product $\widetilde{Y}\times T$. 
+ \end{proof}
+
+
+     \subsection{Case II: general case}
+     Let $F$ be the measured foliation on $Y$ whose universal cover defines $T$ by duality.    Suppose that $F$ comprises $a$ half-infinite cylinders $\{A_i\}_{1\leq i\leq a}$ foliated by closed leaves,
+     $k$ half-planes $\{G_j\}_{1\leq j\leq k}$, $m$  bi-infinite strips $\{V_j\}_{1\leq j\leq m}$, and  $b$ compactly support subfoliations $\{B_i\}_{1\leq i\leq b}$.
+  Notice that a bi-infinite strip may spiral around some half-infinite cylinder of $F$ that is not foliated by closed leaves (this will correspond to a second order pole, with non-real residue, of the limit meromorphic differential $\Phi_\infty$ to be constructed at the end of the proof). Let $\{A_{a+i}\}_{1\leq i\leq s}$ be the set of half-infinite cylinders of $F$ that are not foliated by closed leaves.
+  Correspondingly, $Y$ contains $a+s$ geodesic boundary components $\alpha_i$ corresponding to half-infinite cylinders $A_i$, and $k$ ideal geodesic boundary arcs $\gamma_j$ corresponding to half-planes $G_j$, as well as $m$ ideal geodesic arcs $\xi_j$ corresponding to $V_j$, and $b$ compactly supported measured laminations $\beta_i$ corresponding to $B_i$.
+
+    We start with the construction of a closed hyperbolic surface which consists of four copies of $Y$.   We first take a copy $Y'$ of $Y$ and then glue it back to $Y$ with a "shear" of amount $ t \neq 0$ along every ideal geodesic arc $\gamma_i$. This yields a hyperbolic surface $\widetilde{Y}$ with $2a+2s+k$ boundary components $\alpha_1,\alpha_1',\cdots,\alpha_{a+s},\alpha_{a+s}'$ and $\delta_1,\cdots,\delta_k$, where $\alpha_i'$ is the geodesic boundary component of the copy ${Y}'$ corresponding to $\alpha_i$, and where $\delta_i$ is the boundary component obtained by the shearing along the ideal geodesic arc $\gamma_i$ of $Y\subset \widetilde{Y}$.   Moreover, the $  t$-shearing along each ideal geodesic yields that all of $\delta_i$ have the same length $ |2t|$ (all that is important here is the length of each boundary component of $\widetilde{Y}$ is positive).  We then get a closed hyperbolic surface $W$ that is obtained by gluing an isometric copy $\widetilde{Y}'$ of $\widetilde Y$ to $\widetilde Y$ in an orientation-preserving way along each geodesic boundary component.  Notice that $W$ consists of four copies of $Y$. We denote these four copies by $Y,Y',Y'',Y'''$ such that the projection map $W\to \widetilde{Y}$ sends $Y$ and $Y''$ (resp. $Y'$ and $Y''')$ to $Y$ (resp. $Y'$).  Each of $\alpha_i,\gamma_i,\xi_i, \beta_i$ gives a copy on $Y',Y'',Y'''$, denoted by $\alpha_i',\alpha_i'',
+    \alpha_i'''$; $\gamma_i',\gamma_i'',\gamma_i'''$; $\xi_i',\xi_i'',\xi_i'''$ and $\beta_i',\beta_i'',\beta_i'''$. Because of the gluing process, each of the pairs $\{\gamma_i,\gamma_i'\}$, $\{\gamma_i'',\gamma_i'''\}$, $\{\alpha_i,\alpha_i''\}$, $\{\alpha_i',\alpha_i'''\}$ are identified on $W$. Let $\gamma_i,\widehat{\gamma}_i,\alpha_i,{\alpha}'_i$ be the resulting geodesics on $W$.    Consider the geodesic lamination $\mu$:
+    \begin{eqnarray*}
+    \mu:=&&\left( \bigcup_{1\leq i\leq a+s}(\alpha_i\cup{\alpha}'_i)\right) \bigcup\left(\bigcup_{1\leq i\leq k}(\gamma_i\cup\widehat\gamma_i)\right)\bigcup\left(\bigcup_{1\leq i\leq k}\delta_i\right)\\
+    &&\bigcup\left(\bigcup_{1\leq j\leq m}(\xi_j\cup\xi_j'\cup\xi_j''\cup\xi_j''')\right)
+    \bigcup\left(\bigcup_{1\leq j\leq b}(\beta_j\cup\beta_j'\cup\beta_j''\cup\beta_j''')\right).
+    \end{eqnarray*}
+    The sublamination
+    $$    \left( \bigcup_{1\leq i\leq a+s}(\alpha_i\cup{\alpha}'_i)\right) \bigcup\left(\bigcup_{1\leq i\leq k}(\gamma_i\cup\widehat\gamma_i)\right)\bigcup\left(\bigcup_{1\leq i\leq k}\delta_i\right)$$ cuts $W$ into four components which are exactly $Y,Y',Y'',Y'''$.
+
+
+
+
+    Now we construct a sequence of measured laminations on $W$ whose supports converge to that of $\mu$.
+     Notice that both $\gamma_i$  and $\widehat{\gamma}_i$ spiral around two of $\{\delta_1,\cdots,\delta_k\}$, say $\delta_{i1}$ and $\delta_{i2}$. Let $^\perp\gamma_i$ (resp. $^\perp\widehat\gamma_i$)  be the (open) geodesic arc on $W\backslash(\delta_1\cup\cdots\cup\delta_k)$ whose closure is orthogonal to both $\delta_{i1}$ and $\delta_{i2}$ and which is freely homotopic to $\gamma_i$ (resp. $\widehat{\gamma}_i$). (Here, in the universal cover, we have that a lift of $^\perp\gamma_i$ connects lifts of $\delta_{i1}$ and $\delta_{i2}$ while a lift of $\gamma_i$ might be the common asymptotic to those lifts of $\delta_{i1}$ and $\delta_{i2}$.)  We then close up $^\perp\gamma_i$ and $^\perp\widehat\gamma_i$ using subarcs of $\delta_{i1}$ and $\delta_{i2}$. Denote the resulting simple closed curve by $\gamma_{i,0}$.  Applying the same operation to  the   pairs $\{\xi_i,\xi_i''\}$ and $\{\xi_i',\xi_i'''\}$, we get simple closed curves $\xi_{i,0}$ and $\xi_{i,0}'$. The closing up process is chosen so that the geodesic representatives of $\{\gamma_{i,0},\xi_{j,0},\xi_{j,0}'\}_{1\leq i\leq k,1\leq j\leq m}$ are pairwise disjoint.
+
+    For each of  $\delta_l$,  $\alpha_{a+r}$, and ${\alpha}'_{a+r}$,  let $T_{\delta_l}^n$,  $ T^n_{\alpha_{a+r}}$  and $ {T}^n_{{\alpha}'_{a+r}}$  be respectively the $n$ times right or left Dehn twists about  $\delta_l$,  $\alpha_{a+r}$, and ${\alpha}'_{a+r}$,  where the direction right or left is chosen according to the spiralling direction of $\{\gamma_i,\xi_{j}\}_{1\leq i\leq k,1\leq j\leq m}$ around $\delta_l$.
+    Let
+    \begin{eqnarray*}
+    % \nonumber % Remove numbering (before each equation)
+     \gamma_{i,n}&:=&{T}^{n}_{{\alpha}'_{a+s}}\circ\cdots \circ {T}^{n}_{{\alpha}'_{a+1}}\circ {T}^{n}_{{\alpha}_{a+s}}\circ\cdots \circ {T}^{n}_{{\alpha}_{a+1}}\circ {T}^{n}_{\delta_k}\circ\cdots \circ {T}^{n}_{\delta_1}(\gamma_{i,0}),\\
+     \xi_{j,n}&:=&{T}^{n}_{{\alpha}'_{a+s}}\circ\cdots \circ {T}^{n}_{{\alpha}'_{a+1}}\circ {T}^{n}_{{\alpha}_{a+s}}\circ\cdots \circ {T}^{n}_{{\alpha}_{a+1}}\circ {T}^{n}_{\delta_k}\circ\cdots \circ {T}^{n}_{\delta_1}(\xi_{j,0}),\\
+     \xi'_{j,n}&:=&{T}^{n}_{\alpha'_{a+s}}\circ\cdots \circ {T}^{n}_{{\alpha}'_{a+1}}\circ {T}^{n}_{{\alpha}_{a+s}}\circ\cdots \circ {T}^{n}_{{\alpha}_{a+1}}\circ {T}^{n}_{\delta_k}\circ\cdots \circ {T}^{n}_{\delta_1}(\xi'_{j,0}).
+     \end{eqnarray*}
+     Then as $n\to\infty$, the geodesic representatives of $\gamma_{i,n}$, $\xi_{j,n}$, and $\xi_{j,n}'$ converge respectively to the closures of $\gamma_i\cup\widehat{\gamma}_i$, $\xi_j\cup\xi_j''$, and $\xi_j'\cup\xi_j'''$. (This is elementary hyperbolic geometry, as the lifts of the curves $\gamma_{i,n}$, $\xi_{j,n}$, and $\xi_{j,n}'$ to the hyperbolic plane have unique limits, hence the ones specified.)
+     In particular, as $n\to\infty$, the geodesic representative of $\sum_{i=1}^{k}\gamma_{i,n}+
+     \sum_{j=1}^{m}(\xi_{j,n}+\xi_{j.n}')$ converges to
+     \begin{eqnarray*}
+     &&\left( \bigcup_{1\leq i\leq s}(\alpha_{a+i}\cup{\alpha}'_{a+i})\right) \bigcup\left(\bigcup_{1\leq i\leq k}(\gamma_i\cup\widehat\gamma_i)\right)\bigcup\left(\bigcup_{1\leq i\leq k}\delta_i\right)\\
+    &&\bigcup\left(\bigcup_{1\leq j\leq m}(\xi_j\cup\xi_j'\cup\xi_j''\cup\xi_j''')\right).
+    \end{eqnarray*}
+
+
+
+
+    The desired sequence of measured laminations $\mu_n$ on $W$ is defined as:
+      \begin{eqnarray*}
+    \mu_n:=&& n\sum_{1\leq i\leq a}(\alpha_i+{\alpha}_i') +n\sum_{1\leq i\leq k}\gamma_{i,n}\\
+    &&+\textbf{w}_j\sum_{1\leq j\leq m}(\xi_{j,n}+\xi_{j,n}')
+    +\sum_{1\leq j\leq b}(\beta_j+\beta_j'+\beta_j''+\beta_j'''),
+    \end{eqnarray*}
+     where $\mathbf{w}_j$ is the width of the horizontal strip $I_j$ of $\Phi$ corresponding to $\xi_j$. Compare the constructions  of $\mu$  and $\mu_n$. It is clear that as $n\to\infty$, the support of $\mu_n$ converges to that of $\mu$.
+
+
+
+     Let $X_n\in\T(W)$ be the Riemann surface such that the horizontal measured foliation of the Hopf differential $\Phi_n$ of the harmonic map $f_n:X_n\to W$ is equivalent to $\mu_n$. (Again, this follows from \cite{Wolf1998}, .cf subsection~\ref{subsec:minimalsuspension}.) 
+     We decompose $X_n$ according to the realization of  components of $\mu_n$ by  the horizontal foliation of $\Phi_n$  as in Table \ref{tab:corresondence}, where we list the subsurfaces in the second row corresponding to the subfoliations in the first row.
+      \begin{table}[h]
+       \centering
+       \begin{tabular}{|c|c|c|c|c|}
+         \hline
+         % after \\: \hline or \cline{col1-col2} \cline{col3-col4} ...
+         subfoliations of $\mu_n$& $\alpha_i,{\alpha}'_i$&
+         $\gamma_{i,n}$ &$\xi_{j,n},\xi_{j,n}'$
+         &$\beta_j,\beta_j',\beta_j'',\beta_j'''$ \\
+         \hline
+         subsurfaces of $X_n$&$A_{i,n},{A}'_{i,n}$&
+         $G_{i,n}$&$V_{j,n},V_{j,n}'$& $B_{j,n},B_{j,n}',B_{j,n}'',B_{j,n}'''$ \\
+         \hline
+       \end{tabular}
+       \caption{\small{Correspondence between subfoliations of $\mu_n$ and subsurfaces of $X_n$.}}\label{tab:corresondence}
+     \end{table}
+
+     The remainder of this subsection considers the convergence of the family of harmonic maps $f_n:X_n\to W$, in a certain sense. We start with the following lemma, which is an analogue of Lemma \ref{lem:diameter:bound}.
+
+
+
+
+
+
+      \begin{lemma}\label{lem:diameter:bound:general}
+   There exists a constant $D>0$ depending on $W$ such that for any $n>1$ and any $1\leq j\leq b$, the diameter of each of $\overline{B_{j,n}}$, $\overline{B_{j,n}'}$, $\overline{B_{j,n}''}$,$\overline{B_{j,n}'''}$ is at most $D$ with respect to the $|\Phi_n|$-metric.
+ \end{lemma}
+
+    \begin{proof}
+       We demonstrate the proof for the family $\{\overline{B_{j,n}}\}_{n\geq1}$. The proofs for the other three families are exactly the same. Suppose to the contrary that there exists a subsequence of $\{\overline{B_{j,n}}\}_{n\geq1}$ whose diameter goes  to infinity, say $\{\overline{B_{1,n}}\}_{n\geq1}$. Without loss of generality, we may assume this subsequence is  $\overline{B_{1,n}}$ itself. As in the proof of Lemma \ref{lem:diameter:bound}, there exists a sequence of  flat cylinders $C_n$ (not necessary maximal) meeting $\overline{B_{1,n}}$ such that
+       \begin{itemize}
+         \item the circumference of $C_n$  is less than some constant $D_1$;
+         \item the width of $C_n$ is bigger than $2d_n-4D_1-2R$;
+         \item every point of $C_n$ is of distance at least $R$ from the zero set of $\Phi_n$,
+       \end{itemize}
+       where $\{d_n\}$ is a divergent positive sequence and $R$ is a sufficiently large constant.
+
+       Next, we claim that $C_n\subset B_{1,n}$ for sufficiently large $n$. Otherwise the boundary of $B_{1,n}$, being a union of saddle connections, would cross $C_n$. Then $\partial B_{1,n}\cap C_n$ has $\Phi_n$-length at least the width of $C_n$ which is bigger than $2d_n-4D_1 - 2R$. On the other hand, by the third property of $C_n$ mentioned above, every point of $\partial B_{1,n}\cap C_n$ is of distance at least $R$ from the zero set of $\Phi$. By Minsky's estimate, the image of  $\partial B_{1,n}\cap C_n$ is very close to the geodesic representative of the horizontal foliation $\mu_n$ of $\Phi_n$ on $W$. Hence by (\ref{eq:pullback:metric}),
+       $$ \ell_W([\partial B_{1,n}])\geq \left|\partial B_{1,n}\cap C_n\right|_{|\Phi_n|}\geq 2d_n-4D_1 -2R$$
+       which goes to infinity as $n\to\infty$.  Combining \ref{thm:Minsky:traintrack} with the first and the third property of $C_n$ mentioned above, we see that the image of the core curve $\eta_n$  of $C_n$ on $W$ has length bounded from above.  Since there are only finitely many such curves, we may assume, up to a subsequence, that $\eta_n$ belongs to a fixed homotopy class.  On the other hand, note that the image on $W$ of the core curve $\eta_n$  of $C_n$ has length bounded from below. Hence,  there exists a constant $\theta\in [0,\pi/2)$ such that each closed leaf of $C_n$ is of angle at most $\theta$ with the horizontal direction.  So the image of each closed leaf of $C_n$ is contained in the $\epsilon$ neighbourhood of  the geodesic representative of $\eta_n$, and the image of $\partial B_{1,n}\cap C_n$ spirals around the geodesic representative of $\eta_n$.  (Recall that $\beta_n$ belongs a fixed homotopy class as mentioned above.) Since  the support of $\mu_n$ converges to the support of $\mu$, this implies that the core curve $\eta_n$ of $C_n$ is contained in $\mu$, meaning that $C_n$ is a horizontal cylinder.  But each horizontal cylinder of $\Phi_n$ is either disjoint from $B_{1,n}$ or identical to $B_{1,n}$.  Therefore, $C_n\subset B_{1,n}$.
+
+       The remaining part of  the proof is exactly the same as that of Lemma \ref{lem:diameter:bound}.
+    \end{proof}
+
+
+
+
+
+
+
+
+     \begin{proof}[Proof of Theorem \ref{thm:minimalgraph:existence} Case II] 
+      Let $z_{i,n}$ be a zero of $\Phi_n$ in $B_{i,n}$. By Lemma \ref{lem:diameter:bound:general}, the compact set $B_{i,n}$ is contained in the polygonal region $P_R$ of $X_n$ for $R>D$.
+     By  Lemma \ref{lem:inj:lowerbound} and \cite[Theorem A.3.1]{McMullen1989}, we see that the sequence of the pointed flat surfaces $(X_n,\Phi_n, z_{i,n})$  contains a subsequence which converges to a singular flat surface $(X_{i,\infty},\Phi_{i,\infty}, z_{i,\infty})$  induced by some meromorphic quadratic differential $\Phi_{i,\infty}$.
+     Moreover, the sequence of harmonic maps $f_n:X_n\to W$ (sub)converges to a limit harmonic map $f_{i,\infty}:X_{i,\infty}\to W$ with Hopf differential $\Phi_{i,\infty}$.
+
+
+     \vskip 5pt
+     \textbf{Step 1. Classification of possible contributions  to $(X_{i,\infty},\Phi_{i,\infty})$ from $A_{j,n},A_{j,n}'$, $G_{j,n}$, $V_{j,n}$, $V_{j,n}'$. }
+     Since the height of $A_{j,n}$ goes to infinity for each $j$ as $n\to\infty$, the circumference of $A_{j,n}$ converges to $\ell_W(\alpha_j)/2$ by Minsky's estimate. This means that the \text{possible contribution} of  $A_{j,n}$ to $(X_{i,\infty},\Phi_{i,\infty})$ is a half-infinite horizontal cylinder. Similarly, the \text{possible contribution} of each of  $A_{j,n}'$ to $(X_{i,\infty},\Phi_{i,\infty})$ is also a half-infinite horizontal cylinder.
+
+     Notice that since the height of $G_{j,n}$ also goes to infinity as $n\to \infty$, the image of the core curve $\gamma_{j,n}$ under $f_n:X_n\to W$ is approximately the geodesic representative of $\gamma_{j,n}$ on $W$. Recall that as $n\to\infty$, the curves $\gamma_{j,n}$ converge to the union of $\gamma_j \cup \widehat\gamma_j$ and the two closed curves from $\{\delta_i\}$ to which they spiral. Therefore,  as $n\to\infty$,  the circumference of $G_{j,n}$ for each $j$ converges to $\ell_W(\gamma_{j})/2$ which is infinite.  This means that the \text{possible contribution} of $G_{j,n}$  to $(X_{i,\infty},\Phi_{i,\infty})$ is a half-plane.
+
+
+    As for $V_{j,n}$, by Lemma \ref{lem:hyplength:quadraticnorm}, we get
+     $$2\|\Phi_n|_{V_{j,n}}\|\geq \ell_W(\xi_{j,n}) -C, $$
+     which diverges as $n\to\infty$.
+     Combining this with the fact that the height of $V_{j,n}$  is always $\mathbf{w}_j$, we see that for each $i$, the circumference  $\ell(V_{j,n})$ of $V_{j,n}$ diverges as $n\to\infty$. This implies that  the \text{possible contribution} of $V_{j,n}$  to $(X_{i,\infty},\Phi_{i,\infty})$ is an infinite  strip  with height $\mathbf{w}_j$. Similarly,  the \text{possible contribution} of $V_{j,n}'$  to $(X_{i,\infty},\Phi_{i,\infty})$ is also an infinite  strip of  height $\mathbf{w}_j$.
+
+      \vskip 5pt
+      \textbf{Step 2. Showing that  $f_{i,\infty}(X_{i,\infty})$ is disjoint from any of $$\{\alpha_l,\alpha_l',\gamma_j,
+      \widehat{\gamma}_j:1\leq l\leq a+s, 1\leq j\leq k\}.$$ }
+      
+      We first show that $\alpha_l\cap f_{i,\infty}(X_{i,\infty})=\emptyset$ for $1\leq l\leq a$. (As a reminder, these first $a$ geodesics come from purely horizontal cylinders -- there is no spiraling of the horizontal foliation.) Let $L_{l,n}$ be the central core curve of $A_{l,n}$, namely the core curve whose distance to $\partial A_{i,n}$ is $n/2$. Then by Theorem \ref{thm:Minsky:traintrack}, we see that $f_n(L_{l,n})$ converges to $\alpha_l$ as $n\to\infty$.  Now suppose that $\alpha_l\cap f_{i,\infty}(X_{i,\infty})\neq \emptyset$. Let $p $  be a point in the intersection set. 
+      Then there exists a neighbourhood $U$ of $p$ with $U\subset f_{i,\infty}(X_{i,\infty})$. Since $f_n:X_n\to W$ converges to $f_{i,\infty}:X_{i,\infty}\to W$, it follows that there exists small neighbourhoods $U_n\subset X_n$ with $f_n(U_n)\subset U$ and also with $U_n$ approximating some fixed region in $X_{i,\infty}$ and hence at a uniformly bounded distance from the zeroes of $\Phi_n$.   On the other hand, the discussion above implies that there exists a sequence of points $p_n\in L_{l,n}$  whose distance to the zeros of $\Phi_n$ diverges such that $f_n(p_n)\to p\in\alpha_l$. In particular, $f_n(p_n)\in f_n(U_n)$ but $p_n\notin U_n$.  This contradicts the fact that $f_n$ is a homeomorphism, proving that $\alpha_l\cap f_{i,\infty}(i,\infty)=\emptyset$ for $1\leq l\leq a$.   Taking similar core curves of $A_{l,n}'$ and $G_{j,n}$ we see that $\alpha_l'\cap f_{i,\infty}(i,\infty)=\emptyset$ for $1\leq l\leq a$ and $(\gamma_j\cup \widehat{\gamma}_j)\cap f_{i,\infty}(i,\infty)=\emptyset $ for $1\leq j\leq k$. 
+      
+      It remains to show that $(\alpha_{a+l}\cup\alpha_{a+l}')\cap f_{i,\infty}(X_{i,\infty})=\emptyset$ for $1\leq l\leq s$.
+      Recall that, by the way we constructed the curves $\xi_{j,n}$ and $\xi'_{j,n}$, the Hausdorff limit of $\bigcup_{j=1}^m (\xi_{j,n}\cup\xi'_{j,n})$ contains $\bigcup_{l=1}^{s}(\alpha_{a+l}\cup{\alpha}'_{a+l})$.
+      This implies that for each $\alpha_{a+l}$ and ${\alpha}'_{a+l}$  with $1\leq l\leq s$, there exists $1\leq j_l\leq k$ such that  
+      $ \alpha_{a+l} $ and $\alpha_{a+l}'$ are respectively contained in the 
+      Hausdorff limit of $\xi_{j_l,n}$ and $\xi_{j_l,n}'$ as $n\to\infty$.  Consider the corresponding cylinders $V_{j_l,n}$ and $V_{j_l,n}'$. By Step 1 we know that both of their circumferences  diverge to infinity as $n\to\infty$. Now, combining Theorem \ref{thm:Minsky:polygon}, Lemma \ref{lem:inj:lowerbound} and the fact that $V_{j_l,n}$ and $V_{j_l,n}'$ have fixed width $\mathbf{w}_{j_l}$, we see that for any $R>R_0$, there exists $c>0$  such that each of $V_{j_l,n}$ and $V_{j_l,n}'$ crosses the Minsky's polygonal region $\mathscr{P}_R$ at most $c$ times. 
+   Consider the intersection $\mathscr{P}_R\cap V_{j_l,n}$ (resp. $\mathscr{P}_R\cap V_{j_l,n}'$). By Theorem \ref{thm:Minsky:polygon}, the area of $\mathscr{P}_R$ is at most $CR^2$, and the horizontal segments of $\partial \mathscr{P}_R$ have length at most $K_1R$. Combining with the fact that both  $ V_{j_l,n}$ and $ V_{j_l,n}'$ has fixed width $\mathbf{w}_{j_l}$, we see that  the lengths of horizontal leaves of every component of $\mathscr{P}_R\cap V_{j_l,n}$ (resp. $\mathscr{P}_R\cap V_{j_l,n}'$) are bounded above by some constant $C_1$. (Here we apply the area bound to substrips of $V_{j_l,n}$ that are contained in the interior of $\mathscr{P}_R$ and the boundary estimate to substrips of $V_{j_l,n}$ that only meet the boundary $\partial\mathscr{P}_R$; the two bounds together yield the uniform bound $C_1$.)  Therefore, the central core curve of $V_{j_l,n}$ ($V_{j_l,n}'$)  has total length at least $\ell(V_{j_l,n})-cC_1$ (resp. $\ell(V_{j_l,n}')-cC_1$) outside $\mathscr{P}_R$, where $\ell(V_{j_l,n})$ and $\ell(V_{j_l,n}')$ are respectively the $\Phi_n$-circumferences of $V_{j_l,n}$ and $V_{j_l,n}'$.  
+      This then implies that for sufficiently large $n$, the central core curve of $V_{j_l,n}$ (reps.  $V_{j_l,n}'$) contains a subsegment   of length at least $\frac{\ell(V_{j_l,n})}{c}-C_1$ (resp. $\frac{\ell(V_{j_l,n}')}{c}-C_1$) which is contained in the complement $X_n\setminus\mathscr{P}_R$ of $\mathscr{P}_R$.
+      By Theorem \ref{thm:Minsky:traintrack}, the images of these segments are contained in the $\epsilon_R$-neighbourhood of, and are nearly parallel to, $\xi_{j_l,n}\cup \xi_{j_l,n}'$ which converges to $\xi_{j_l}\cup \xi_{j_l}'\cup\xi_{j_l}''\cup \xi_{j_l}'''\cup \alpha_{a+l}\cup \alpha_{a+l}'$ as $n\to\infty$: here we have chosen $R$ so that $\epsilon_R$ is sufficiently small.   Since both $\ell(V_{j_l,n})$ and $\ell(V_{j_l,n}')$ diverge, it follows that $\alpha_{a+l}\cup \alpha_{a+l}'$ is contained in the Hausdorff limit of the images of these segments. 
+      Now suppose that $(\alpha_{a+l}\cup\alpha_{a+l}')\cap f_{i,\infty}(X_{i,\infty})\neq \emptyset$. Similarly to our previous argument, let $p$  be a point in the intersection set.
+      Then there exists a neighbourhood $U$ of $p$ with $U\subset f_{i,\infty}(X_{i,\infty})$. Since $f_n:X_n\to W$ converges to $f_{i,\infty}:X_{i,\infty}\to W$, it follows that there exists small neighbourhoods $U_n\subset X_n$ with $f_n(U_n)\subset U$ but with $U_n$ at uniformly bounded distance from the zeroes of $\Phi_n$.   On the other hand, the discussion above implies that there exists a sequence of points $p_n$ in the union of the central core curves of $V_{j_l,n}$ and $V_{j_l,n}'$ whose distance to the zeros of $\Phi_n$ diverges such that $f_n(p_n)\to p\in\alpha_l\cup\alpha_l'$. In particular, $f_n(p_n)\in f_n(U_n)$ but $p_n\notin U_n$.  This contradicts the fact that $f_n$ is a homeomorphism, proving that $(\alpha_{a+l}\cup\alpha_{a+l}')\cap f_{i,\infty}(X_{i,\infty})=\emptyset$ for $1\leq l\leq s$.
+   
+    
+ Similarly, we see that $f_{i,\infty}(X_{i,\infty})\cap \gamma_j=\emptyset$ and $f_{i,\infty}(X_{i,\infty})\cap \widehat{\gamma}_j=\emptyset$ for $1\leq j\leq k$.
+     
+           \vskip 5pt
+     \textbf{Step 3. Showing that the image $f_{i,\infty}(X_{i,\infty})$  is exactly one of  $Y,Y',Y''$ , and $Y'''$.} Recall that $\Phi_{i,\infty}$ is a meromorphic differential with infinite area. Let $p$ be a pole of $\Phi_{i,\infty}$ of order at least two.
+
+      
+
+      If $p$ has order at least three, then there exists a neighbourhood $U(p)$ near $p$ such that  $(X_{i,\infty},\Phi_{i,\infty})$ is realized as a union of half-planes and strips. It follows from Step 1 that every such half-plane is a limit of  $\{G_{j,n}\}_{g\geq1,1\leq j\leq k}$  and that every strip is a limit of $\{V_{j,n}, V_{j,n}'\}_{n\geq 1, 1\leq j\leq m}$.   By Theorem \ref{thm:Minsky:traintrack}, the neighbourhood  $U(p)$ is mapped by $f_{i,\infty}$ to a crown end whose ideal geodesic arcs are a subset of $\{\gamma_j\}_{1\leq j\leq m}$.
+   
+     If $p$ is a second order pole with real residue, then a neighborhood of $p$ defines a horizontal  half-infinite cylinder  $C(p)$  near $p$. By the analysis in Step 1, we see that this cylinder is a limit of    $\{A_{j,n}, A_{j,n}'\}_{n\geq1,1\leq j\leq a}$. By Theorem \ref{thm:Minsky:traintrack}, the  image $f_{i,\infty}(C(p))$  is an one-sided neighbourhood of some curve in $\{\alpha_l,\alpha_l'\}_{1\leq l\leq a}$. 
+   
+   
+    If $p$ is a second order pole with non-real complex residue, this provides for a non-horizontal half-infinite cylinder $C$ near $p$. Let $\omega_d\subset C$ be the core curve whose distance to the compact boundary of $C$ is $d$.  If $C$ is vertical, then by Theorem \ref{thm:Minsky:traintrack} we see that the length of $f_{i,\infty}(\omega_d)\subset W$ converges to zero as $d\to\infty$. This contradicts the fact that $W$ is a closed hyperbolic surface with the shortest closed geodesic having positive length.
+
+       We are left with the case that $C$ is neither horizontal nor vertical.  Let $s$ be the slope of $C$. Then $0<|s|<\infty$. Since $C$ is not horizontal, there exists some horizontal infinite strip crossing it. By step 1, every such strip is the limit of  $\{V_{j,n},V_{j,n}'\}_{n\geq1}$. Without loss of generality, we assume that it is the limit of $\{V_{j,n}\}_{n\geq1}$.  Let $\ell(C)$ be the circumference of $C$. Recall that $(X_{i,\infty},\Phi_{i,\infty},z_{i,\infty})$ is a limit of $(X_n,\Phi_n,z_n)$. There exists a non-horizontal cylinder $C_n$ on $X_n$  satisfying the following:
+      \begin{itemize}
+          \item The slope $s_n$ of $C_n$ converges to $s$ as $n\to\infty$.
+          \item The circumference $\ell(C_n)$ of $C_n$ converges to $\ell(C)$ as $n\to\infty$.
+          \item The width $w_n$ goes to infinity as $n\to\infty$.
+          \item The core curve of $C_n$ is homotopic to that of $C$ (because $f_n$ is homotopic to the identity).
+          \item The cylinder $V_{j,n}$  crosses $C_n$ for sufficiently large $n$ (because the limit of $V_{j,n}$ crosses $C$).
+      \end{itemize}
+       Combining the five properties of $C_n$ mentioned above and Theorem \ref{thm:Minsky:traintrack}, we see that 
+             for large $n$, the image $f_n(C_n)$ on $W$ meets a neighbourhood of the closed geodesic on $W$ homotopic to the core curve of $C$. Moreover, the image $f_n(\xi_{j,n})$ spirals around this geodesic nearly $\frac{w_n }{\ell(C_n)/|s_n| }$ times (recall that $\xi_{j,n}$ is the core curve of $V_{j,n}$). As $n\to\infty$, the limit of $f_n(\xi_{j,n})$ spirals infinitely many times around the geodesic homotopic to the core curve of $C$. Since $f_n$ is homotopic to the identity, the limit of $\xi_{j,n}$ also spirals infinitely many times around the geodesic homotopic to the core curve of $C$. On the other hand, by the construction of $\xi_{j,n}$ we know that the only curves around which $\xi_{j,n}$ spirals infinitely many times is some curve in $\{\alpha_{a+l},\alpha_{a+l}',\delta_j\}_{1\leq l\leq s, 1\leq j\leq k}$. Therefore, the core curve of $C$ is homotopic to some curve in $\{\alpha_{a+l},\alpha_{a+l}',\delta_j\}_{1\leq l\leq s, 1\leq j\leq k}$. It then follows from Theorem \ref{thm:Minsky:traintrack} that $f_{i,\infty}(C)$ is a one-sided neighbourhood of this curve.
+
+
+       
+
+
+
+
+      Summarizing  the above discussion in this step, we see that the image $f_{i,\infty}(X_{i,\infty})$ is a crowned surface bounded by some curves from $\{\alpha_l,\alpha_l',\gamma_j,\widehat{\gamma}_j,\delta_j:1\leq l\leq a+s,1\leq j\leq k\}$. Combining this with Step 2, we see that  $f_{i,\infty}(X_{i,\infty})$ is one of  $Y,Y'$ $Y''$ and $Y'''$, the four components of the complement of 
+     $$    \left( \bigcup_{1\leq i\leq a+s}(\alpha_i\cup{\alpha}'_i)\right) \bigcup\left(\bigcup_{1\leq i\leq k}(\gamma_i\cup\widehat\gamma_i)\right)\bigcup\left(\bigcup_{1\leq i\leq k}\delta_i\right).$$
+      
+      
+
+
+
+
+
+
+    \vskip 5pt
+    \textbf{Step 4. Determining the horizontal foliation of $\Phi_\infty$. }
+    For any $1\leq i\leq b$, by Step 1 and Step 3, we see that   $\Phi_{i,\infty}$ contains a compactly supported foliation $B_i$ corresponding to the lamination $\beta_i$ and that the image of  $f_{i,\infty}:(X_{i,\infty},\Phi_{i,\infty})\to W$ is $Y$ since $\beta_i\subset Y$ (and not one of the copies $Y'$, $Y''$ or $Y'''$). 
+    Since  $\beta_i\subset Y$ (and, again, not one of the copies $Y'$, $Y''$ or $Y'''$) for all $i=1,2,\cdots,b$, 
+    we then see that we may apply a diagonal argument and choose a sequence of points $z_n \in \cup_{1\leq i\leq b}\overline{B_{i,n}} \subset X_{n}$ so that there exists a subsequence of $f_n:(X_n,\Phi_n,z_n)\to W$ which converges to a harmonic map $f_\infty:(X_\infty,\Phi_\infty,z_\infty) \to Y$ such that the  horizontal foliation of the Hopf differential $\Phi_\infty$ contains all of the laminations $\beta_1,\cdots,\beta_b$.
+    By Step 1, we see that the horizontal foliation of $\Phi_\infty$ contains $a$ half-infinite cylinders corresponding to $\{A_{i,n}\}_{1\leq i\leq a}$, $k$ half-planes corresponding to $\{G_{j,n}\}_{1\leq j\leq k}$, and $b$ compactly supported foliations corresponding to $\{B_{j,n}\}_{1\leq j\leq b,}$. It remains to
+    consider the contributions from $\{V_{j,n},V_{j,n}'\}_{1\leq j\leq m}$ and $\{B_{j,n}',B_{j,n}'',B_{j,n}'''\}_{1\leq j\leq b}$.
+
+
+    By the construction of $\xi_{j,n}$ for each $1\leq j\leq m$,  (the geodesic representative of) the image of the core curve $\xi_{j,n}$ of $V_{j,n}$ converges to the union of $\xi_j\cup \xi_j''$ and the closed geodesics to which they spiral; this becomes clear when one lifts the families to $\H^2$. Combined with the fact that $\xi_j\subset Y$,  this means that some portion of $V_{j,n}$ survives in  $\Phi_\infty$. By Step 1, the contribution from $\{V_{j,n}\}_{n\geq1}$ is an infinite strip. Consequently, the horizontal foliation of $\Phi_\infty$ contains $m$ strips corresponding to $\{V_{j,n}\}_{1\leq j\leq m}$. On the other hand, if $\Phi_\infty$ contains some contribution from $\{V_{j,n}'\}_{n\geq 1}$, then by Step 1 this contribution is an infinite strip whose image on $W$ contains curves homotopic to  $\gamma_i'$ or $\gamma_i'''$; recall that we have identified $\gamma_i'''$ and $\gamma_i''$.  But neither $\gamma_i'$  nor $\gamma_i'''$ is homotopic to some curve  contained in $Y$. Hence the horizontal foliation of $\Phi_\infty$ contains no contribution from any of  $\{V_{j,n}'\}_{1\leq j\leq m,n\geq 1}$.
+
+    Finally, suppose that the horizontal foliation of $\Phi_\infty$ contains some contribution from  $\{\beta_j',\beta_j'',\beta_j'''\}_{1\leq j\leq b,n\geq1},$ say $\beta_j'$. Then by Lemma \ref{lem:diameter:bound:general}, it contains the whole of $\beta_j'$. Correspondingly, $Y=f_\infty(X_\infty)$ contains $f_\infty(\beta_j')$, which is homotopic to $\beta_j'$ (on $Y'$). 
+    This contradicts the fact that $\beta_j'$ is contained in $Y'$ instead of $Y$. Therefore, the horizontal foliation of $\Phi_\infty$ does not contain any contribution from $\{\beta_j',\beta_j'',\beta_j'''\}_{1\leq j\leq b,n\geq1}$.
+   
+   Summarizing the discussion above, we see that the horizontal foliation of $\Phi_{i,\infty}$ consists of $a$ half-infinite cylinders corresponding to $\{\alpha_i\}_{1\leq i\leq a}$, $k$ half-planes corresponding to $\{\gamma_j\}_{1\leq j\leq k}$, $m$ bi-infinite strips corresponding to $\{\xi_j\}_{1\leq j\leq m}$ and $b$ compactly supported foliations corresponding to $\{\beta_j\}_{1\leq j\leq b}$.
+   
+      \vskip5pt
+     \textbf{Step 5. Constructing a minimal graph.} By Step 4, we know  that the horizontal foliation of $\Phi_{\infty}$ consists of $a$ half-infinite cylinders corresponding to $\{\alpha_i\}_{1\leq i\leq a}$, $k$ half-planes corresponding to $\{\gamma_j\}_{1\leq j\leq k}$, $m$ bi-infinite strips corresponding to $\{\xi_j\}_{1\leq j\leq m}$ and $b$ compactly supported foliations corresponding to $\{\beta_j\}_{1\leq j\leq b}$. In other words,
+    the horizontal foliation of $\Phi_\infty$  is equivalent to the measured foliation $F$, whose lift to the universal cover defines $T$. Therefore, $X_\infty$ is a minimal graph in $\widetilde{Y}\times T$. This completes the proof.
+     \end{proof}
+
+    \remark In the above proof, we implicitly assume that the measured foliation $F$ has non-trivial compact components.   If the measured foliation $F$ has no compact component (i.e. the foliation comprises only half-infinite cylinders, half-planes, and infinite strips), then we simply take $z_n$ to be an arbitrary zero of $\Phi_n$. 
+
+For the convenience of reference, we also summarize the construction in this appendix as follows:
+
+\begin{proposition}\label{prop:appendix:convergence}
+     For any crowned hyperbolic surface $Y$ and any admissuble measured foliation $F$ on $Y$, there exist
+      \begin{itemize}
+          \item a closed hyperbolic surface $W$ and a chain recurrent geodesic lamination $\lambda$ on $W$ such that $W\backslash\lambda$ is the union of two or four isometric copies of ${Y}$, and
+          \item a sequence of Riemann surfaces $X_n\in\T(W)$ and harmonic diffeomorphisms $f_n:X_n\to W$ homotopic to the identity which converges to a harmonic diffeomorphism $f_\infty:X_\infty\to W\backslash\lambda$ (in the sense of Definition \ref{defn:limitharmonicmap}) from some punctured Riemann surface $X_\infty$, such that
+         on each component $X_\infty'$ of $X_\infty$, the horizontal measured foliation of the Hopf differential of $f_\infty|_{X_\infty'}:X_\infty'\to Y$  is equivalent to $F$.
+      \end{itemize}
+\end{proposition}
+
+
+
+   The ideas in this section also lead to the following characterization of Thurston stretch lines.
+   \begin{corollary}
+    \label{cor:Thurston:harmonic:stretch}
+    Let $Y\in\T(S)$ be a hyperbolic surface and $\lambda$ be a maximal geodesic lamination. 
+    Let $\SR_{Y,\lambda}$ be the Thurston stretch line determined by $Y$ and $\lambda$. Then  $\SR_{Y,\lambda}$ is a harmonic stretch line if and only if $\lambda$ is chain-recurrent.
+   \end{corollary}
+    \begin{proof}
+     Suppose that $\SR_{Y,\lambda}$ is a harmonic stretch line. Then by definition, there exists a sequence of harmonic map rays $\HR_{X_n,Y}$ for some $X_n\in\T(S)$ that converges to $\SR_{Y,\lambda}$ as $n\to\infty$. 
+     
+     By Lemma  \ref{lem:precompactness}, the sequence of harmonic maps $f_n:X_n\to Y$ (sub)converges to a harmonic diffeomorphism $f_\infty:X_\infty\to Y\setminus \mu$ for some chain-recurrent lamination $\mu\subset \lambda'$.
+     Since by assumption $\SR_{Y,\lambda}$ is the limit of $\HR_{X_n,Y}$, we see by Proposition \ref{prop:limit:HR:PSL}(ii) that $\SR_{Y,\lambda}$ is the  piecewise harmonic stretch line constructed from $f_\infty:X_\infty\to Y\setminus \mu$ in Theorem \ref{thm:generalized:stretchmap}. In particular, the harmonic stretch line $\SR_{Y,\lambda}$ maximally stretches exactly $\mu$. Therefore, $\mu=\lambda$. This implies that $\lambda$ is chain-recurrent.
+     
+     
+    
+     
+     
+     Now we turn to the other direction. Suppose that $\lambda$ is chain-recurrent. Then there exists a sequence of multicurves $\alpha_n$ which converges to $\lambda$ in the Hausdorff topology (on the set of geodesic laminations on $Y$), as $n\to\infty$. 
+     Let $X_n$ be the Riemann surface such that the horizontal foliation of the Hopf differential of the harmonic map $X_n\to Y$ is $n\alpha_n$. Let $\HR_{X_n,Y}$ be the corresponding harmonic map ray. By Lemma \ref{lem:precompactness}, we see that $\{\HR_{X_n,Y}\}_{n\geq1}$ contains a subsequence which converges to some harmonic stretch line $\HSR$. 
+     Applying the idea of the proof of Theorem  \ref{thm:minimalgraph:existence}, we conclude  that the limiting harmonic stretch line $\HSR$ maximally stretches along $\lambda$. The assumption that $\lambda$ is maximal then implies that $\HSR=\SR_{Y,\lambda}$ (cf. Lemma \ref{lem:id:PSR:SR}).
+    \end{proof}
+
+   

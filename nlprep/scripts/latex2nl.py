@@ -1,0 +1,2790 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""latex2nl.py -- LaTeX 数学论文 -> 解析器可读的纯文本 + 公式表
+
+Pipeline position
+-----------------
+    paper.tex
+        |  [this script]
+        v
+    sentences.txt / sentences.jsonl / formulas.json / unresolved.log
+        |
+        +--> DepCCG   (CCG derivation, optional ccg2lambda)
+        +--> SPRING   (AMR graph)
+        |
+        +--> formula parser (separate stage, reads formulas.json)
+                then splice formula trees back at the MATH placeholders
+
+What this script does
+---------------------
+1. Removes LaTeX markup that carries no propositional content (preamble,
+   bibliography, cross-reference machinery, typographic accents, ...).
+2. Lifts every formula out of the prose into a table and leaves a placeholder
+   token (``MATH1``) at the original position, so the sentence still parses.
+3. Records the *role* of each formula (term / proposition / constraint /
+   sequence / modifier / piecewise) because the formula parser and the
+   splice-back step need it, and because DepCCG's CLI in this checkout cannot
+   accept per-token category constraints.
+4. Writes every judgement it could not make to ``unresolved.log`` instead of
+   guessing silently.
+
+The script does not attempt to understand the mathematics: it never rewrites
+a formula, never evaluates anything, never reorders arguments. Anything that
+needs a symbol table or a type checker is flagged for a later stage.
+
+Usage
+-----
+    python3 latex2nl.py paper.tex -o out/
+    python3 latex2nl.py --self-test
+
+Outputs (in the directory given by -o)
+--------------------------------------
+    sentences.txt      one sentence per line, in document order
+    sentences.jsonl    per-sentence metadata
+    formulas.json      the formula table
+    unresolved.log     items that need review before feeding the parsers
+
+Only the Python standard library is used.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import tempfile
+import unicodedata
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional, Sequence, Tuple
+
+# --------------------------------------------------------------------------
+# constants
+# --------------------------------------------------------------------------
+
+#: environments that hold display mathematics
+MATH_ENVS = (
+    "equation", "equation*", "align", "align*", "gather", "gather*",
+    "multline", "multline*", "displaymath", "eqnarray", "eqnarray*",
+    "flalign", "flalign*",
+)
+
+#: environments whose content is one proposition-level unit
+UNIT_ENVS = (
+    "theorem", "proposition", "lemma", "claim", "corollary", "observation",
+    "question", "remark", "conjecture", "definition", "problem", "proof",
+    "abstract",
+)
+
+#: environments that belong to a formula; they must never be unwrapped
+MATH_INNER_ENVS = (
+    "cases", "dcases", "rcases", "array", "matrix", "pmatrix", "bmatrix",
+    "vmatrix", "Vmatrix", "smallmatrix", "split", "aligned", "alignedat",
+    "gathered", "alignat", "alignat*", "subequations", "multlined",
+    # drawing environments: a formula may hold a diagram
+    "tikzcd", "tikzpicture", "xy",
+)
+
+#: environments whose items are enumerated separately
+LIST_ENVS = ("enumerate", "itemize", "description")
+
+#: environments dropped wholesale
+DROP_ENVS = (
+    "thebibliography", "picture", "tikzpicture", "comment", "verbatim",
+    "filecontents", "filecontents*", "theindex",
+    # floats: captions and table cells are not the argument of the paper
+    "table", "table*", "tabular", "tabular*", "figure", "figure*",
+)
+
+#: sectioning commands, outermost first
+HEADING_CMDS = ("section", "subsection", "subsubsection", "paragraph",
+                "subparagraph")
+
+#: accent commands -> combining character
+ACCENTS = {
+    "'": "\u0301", "`": "\u0300", "^": "\u0302", '"': "\u0308",
+    "~": "\u0303", "=": "\u0304", ".": "\u0307", "u": "\u0306",
+    "v": "\u030c", "H": "\u030b", "c": "\u0327", "k": "\u0328",
+    "b": "\u0331", "r": "\u030a",
+}
+
+#: abbreviations that must not end a sentence.  Latin and reference forms are a
+#: closed set in practice; add one here and both the sentence splitter and the
+#: tokeniser pick it up, so the two can no longer drift apart.
+ABBREVIATIONS = (
+    "e.g.", "i.e.", "cf.", "c.f.", "et al.", "resp.", "vs.", "w.r.t.", "s.t.",
+    "no.",
+    "Thm.", "Lem.", "Prop.", "Cor.", "Def.", "Fig.", "Eq.", "Sec.", "Ex.",
+    "viz.", "a.k.a.", "N.B.", "esp.", "incl.", "approx.", "ca.", "pp.",
+    "vol.", "ed.", "trans.", "w.l.o.g.", "i.i.d.", "a.s.", "a.e.",
+)
+
+#: the forms that can appear as one token: keep every single word entry, plus
+#: the tail of each multi-word one ("et al." -> "al.")
+TOKEN_ABBREVIATIONS = sorted(
+    {a for a in ABBREVIATIONS if " " not in a}
+    | {a.split()[-1] for a in ABBREVIATIONS if " " in a},
+    key=len, reverse=True)
+
+#: relation control sequences, mapped to the symbol stored in the table
+REL_COMMANDS = {
+    "le": "\u2264", "leq": "\u2264", "leqslant": "\u2264", "lt": "<",
+    "ge": "\u2265", "geq": "\u2265", "geqslant": "\u2265", "gt": ">",
+    "ne": "\u2260", "neq": "\u2260", "equiv": "\u2261",
+    "in": "\u2208", "notin": "\u2209", "ni": "\u220b",
+    "subseteq": "\u2286", "subset": "\u2282", "subsetneq": "\u228a",
+    "supseteq": "\u2287", "supset": "\u2283", "supsetneq": "\u228b",
+    "nsubseteq": "\u2288", "nsupseteq": "\u2289",
+    "approx": "\u2248", "sim": "\u223c", "simeq": "\u2243",
+    "cong": "\u2245", "asymp": "\u224d",
+    "mid": "\u2223", "nmid": "\u2224",
+    "ll": "\u226a", "gg": "\u226b",
+    "preceq": "\u2aaf", "succeq": "\u2ab0",
+    "models": "\u22a8", "vdash": "\u22a2",
+}
+REL_LITERALS = {"=": "=", "<": "<", ">": ">"}
+
+#: words that introduce a binding/constraint use of a formula
+CONSTRAINT_TRIGGERS = {
+    "for", "let", "suppose", "assume", "with", "where", "any", "every",
+    "each", "choose", "given", "integer", "real", "number", "positive",
+    "negative", "nonnegative", "finite", "subspace", "map", "function",
+}
+
+#: verbs that make the sentence a definition rather than an assertion
+DEFINITION_VERBS = {"let", "put", "define", "write", "set", "denote",
+                    "choose", "call"}
+ASSUMPTION_VERBS = {"suppose", "assume"}
+
+#: sentinel for a hard sentence break inside a block
+HARD_BREAK = "\x00"
+#: sentinel protecting a period that does not end a sentence
+PROTECTED_DOT = "\x01"
+
+#: delimiter commands that open/close a group for depth tracking
+OPEN_DELIMS = {"left", "bigl", "Bigl", "biggl", "Biggl", "big", "Big"}
+CLOSE_DELIMS = {"right", "bigr", "Bigr", "biggr", "Biggr"}
+
+PLACEHOLDER_RE = re.compile(r"\b(MATH\d+|REF\d+)\b")
+
+#: control words whose arguments are pure document machinery
+META_CMDS = (
+    "newcommand", "renewcommand", "providecommand", "DeclareMathOperator",
+    "newtheorem", "usepackage", "documentclass", "setlength", "addtolength",
+    "newcommand*", "renewcommand*", "pagestyle", "thispagestyle",
+    "bibliographystyle", "bibliography", "include", "input", "includeonly",
+    "scalebox", "resizebox", "setcounter", "addtocounter",
+    "addcontentsline", "addtocontents",
+)
+
+#: \usepackage[a,b]{x,y}
+USE_PACKAGE_RE = re.compile(r"\\(?:usepackage|RequirePackage)\s*"
+                            r"(?:\[[^\]]*\])?\s*\{([^}]*)\}")
+
+#: TeX conditionals.  ``\ifdefined\SHOWPROOFS`` is how a paper switches whole
+#: blocks on and off; left in place, each one becomes a "sentence".
+IF_TOKEN_RE = re.compile(
+    r"\\(ifdefined|ifx|ifnum|ifdim|ifcase|iftrue|iffalse|ifodd|ifvmode"
+    r"|ifhmode|ifmmode|else|fi)(?![A-Za-z])")
+IF_OPENERS = {"ifdefined", "ifx", "ifnum", "ifdim", "ifcase", "iftrue",
+              "iffalse", "ifodd", "ifvmode", "ifhmode", "ifmmode"}
+IF_NAME_RE = re.compile(r"\s*\\([A-Za-z@]+)")
+
+
+def resolve_conditionals(text: str, defined) -> str:
+    """Keep the branch TeX would keep and drop the markers.
+
+    Only ``\\ifdefined`` can be decided here; the other tests are left as
+    "take the first branch", which is what a reader of the source sees.
+    """
+    m = IF_TOKEN_RE.search(text)
+    if not m or m.group(1) not in IF_OPENERS:
+        return text
+    keep, body_start = True, m.end()
+    if m.group(1) == "ifdefined":
+        nm = IF_NAME_RE.match(text, m.end())
+        if nm:
+            keep, body_start = defined(nm.group(1)), nm.end()
+    depth, else_pos, else_end, end_pos, end_end = 1, None, None, None, None
+    for t in IF_TOKEN_RE.finditer(text, body_start):
+        cmd = t.group(1)
+        if cmd in IF_OPENERS:
+            depth += 1
+        elif cmd == "else":
+            if depth == 1 and else_pos is None:
+                else_pos, else_end = t.start(), t.end()
+        else:
+            depth -= 1
+            if depth == 0:
+                end_pos, end_end = t.start(), t.end()
+                break
+    if end_pos is None:
+        # Unbalanced inside this fragment (the matching \fi may sit in a part
+        # that was already cut).  Keeping the raw \if/\else/\fi tokens makes the
+        # result depend on how much text surrounds them, so a second pass can
+        # decide differently -- that is how a fixed point was lost.  Keep every
+        # branch's text but drop the markers: stable, and nothing disappears.
+        return IF_TOKEN_RE.sub(" ", text)
+    if keep:
+        inner = text[body_start: else_pos if else_pos is not None else end_pos]
+    else:
+        inner = text[else_end: end_pos] if else_end is not None else ""
+    return (text[: m.start()] + resolve_conditionals(inner, defined)
+            + resolve_conditionals(text[end_end:], defined))
+
+
+# --------------------------------------------------------------------------
+# datatypes
+# --------------------------------------------------------------------------
+
+
+@dataclass
+class Unit:
+    """A proposition-level chunk of the document."""
+
+    uid: str
+    env: str
+    section: str
+    title: Optional[str]
+    body: str
+
+
+@dataclass
+class FormulaRecord:
+    """One entry of the formula table."""
+
+    id: str
+    raw: str
+    expanded: str
+    kind: str                      # inline | display | ref
+    role: str                      # term | proposition | constraint |
+                                   # sequence | modifier | piecewise
+    env: Optional[str] = None
+    label: Optional[str] = None
+    affix: Optional[str] = None
+    trailing_punct: str = ""
+    side_conditions: List[str] = field(default_factory=list)
+    text_slots: List[dict] = field(default_factory=list)
+    top_relation: Optional[dict] = None
+    flags: List[str] = field(default_factory=list)
+    unit: Optional[str] = None
+    context_before: str = ""
+    context_after: str = ""
+    ref_target: Optional[str] = None
+    ref_kind: Optional[str] = None
+
+    def to_dict(self) -> dict:
+        return dict(self.__dict__)
+
+
+@dataclass
+class Span:
+    """A stretch of math found in a text block."""
+
+    start: int
+    end: int
+    kind: str                      # inline | display
+    body: str
+    env: Optional[str] = None
+    label: Optional[str] = None
+
+
+@dataclass
+class Sentence:
+    sid: str
+    text: str
+    unit: str
+    env: str
+    section: str
+    title: Optional[str]
+    speech_act: str
+    formulas: List[str] = field(default_factory=list)
+    tokens: List[str] = field(default_factory=list)
+    words: int = 0
+    flags: List[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict:
+        return dict(self.__dict__)
+
+
+# --------------------------------------------------------------------------
+# low level TeX helpers
+# --------------------------------------------------------------------------
+
+
+def strip_comments(tex: str) -> str:
+    """Drop ``%`` comments, keeping escaped ``\\%``."""
+    out = []
+    for line in tex.splitlines():
+        i = 0
+        cut = len(line)
+        while True:
+            j = line.find("%", i)
+            if j == -1:
+                break
+            if j > 0 and line[j - 1] == "\\":
+                i = j + 1
+                continue
+            cut = j
+            break
+        out.append(line[:cut])
+    return "\n".join(out)
+
+
+def split_document(tex: str) -> Tuple[str, str]:
+    """Return ``(preamble, body)``."""
+    m = re.search(r"\\begin\{document\}", tex)
+    if not m:
+        return "", tex
+    preamble = tex[: m.start()]
+    end = re.search(r"\\end\{document\}", tex[m.end():])
+    body = tex[m.end(): m.end() + end.start()] if end else tex[m.end():]
+    return preamble, body
+
+
+def find_group_end(text: str, open_idx: int) -> Optional[int]:
+    """Index just past the group opened at ``open_idx`` (``{`` or ``[``)."""
+    if open_idx >= len(text) or text[open_idx] not in "{[(":
+        return None
+    opener = text[open_idx]
+    closer = {"{": "}", "[": "]", "(": ")"}[opener]
+    depth = 0
+    i = open_idx
+    n = len(text)
+    while i < n:
+        c = text[i]
+        if c == "\\":
+            i += 2
+            continue
+        if c == opener:
+            depth += 1
+        elif c == closer:
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    return None
+
+
+def find_env_end(text: str, after_begin: int, env: str) -> Optional["re.Match[str]"]:
+    """Find the ``\\end{env}`` matching a begin that ended at ``after_begin``."""
+    begin_re = re.compile(r"\\begin\{" + re.escape(env) + r"\}")
+    end_re = re.compile(r"\\end\{" + re.escape(env) + r"\}")
+    depth = 0
+    i = after_begin
+    while True:
+        mb = begin_re.search(text, i)
+        me = end_re.search(text, i)
+        if me is None:
+            return None
+        if mb is not None and mb.start() < me.start():
+            depth += 1
+            i = mb.end()
+        else:
+            if depth == 0:
+                return me
+            depth -= 1
+            i = me.end()
+
+
+def skip_control_sequence(text: str, i: int) -> int:
+    """Advance past ``\\cmd`` plus one directly attached optional/mandatory group."""
+    j = i + 1
+    n = len(text)
+    if j < n and text[j].isalpha():
+        while j < n and text[j].isalpha():
+            j += 1
+    else:
+        return min(j + 1, n)          # \\, \{, \%, \  ...
+    while j < n and text[j] == "*":
+        j += 1
+    if j < n and text[j] in "[{":
+        k = find_group_end(text, j)
+        if k:
+            return k
+    return j
+
+
+# --------------------------------------------------------------------------
+# macro expansion
+# --------------------------------------------------------------------------
+
+
+def xparse_nargs(spec: str) -> int:
+    """How many arguments an xparse argument spec asks for.
+
+    ``m`` is mandatory, ``o``/``O{..}`` optional, ``s``/``t`` are stars; only
+    mandatory and optional ones consume an argument we can substitute.
+    """
+    return len(re.findall(r"[moOv]", spec))
+
+
+#: declaration forms besides ``\newcommand``: ``(regex, kind)``.  ``kind`` says
+#: how to read the arguments: ``"plain"`` = one group, ``"op"`` = a group used
+#: as operator name, ``"xparse"`` = an xparse argument spec instead of a count.
+DECL_FORMS = (
+    ("newcommand", "plain", re.compile(
+        r"\\(?:re)?newcommand\*?\s*\{?\s*\\([A-Za-z@]+)\s*\}?\s*"
+        r"(?:\[(\d)\])?\s*(?:\[([^\]]*)\])?\s*\{")),
+    ("DeclareRobustCommand", "plain", re.compile(
+        r"\\DeclareRobustCommand\*?\s*\{?\s*\\([A-Za-z@]+)\s*\}?\s*"
+        r"(?:\[(\d)\])?\s*(?:\[([^\]]*)\])?\s*\{")),
+    ("DeclareMathOperator", "op", re.compile(
+        r"\\DeclareMathOperator\*?\s*\{?\s*\\([A-Za-z@]+)\s*\}?\s*\{")),
+)
+
+#: xparse's shorthand: ``\NewDocumentCommand{\x}{mm}{body}``
+XPARS_NEW_RE = re.compile(
+    r"\\(?:New|Renew|Declare|Provide)DocumentCommand\s*\{?\s*"
+    r"\\([A-Za-z@]+)\s*\}?\s*\{([^{}]*)\}")
+
+#: the paper may name a declarer and then use that name: ``\nc{\Hom}{...}``
+DECLARERS = ("newcommand", "renewcommand", "providecommand", "def", "gdef",
+             "edef", "xdef", "DeclareMathOperator", "DeclareRobustCommand",
+             "NewDocumentCommand", "RenewDocumentCommand",
+             "DeclareDocumentCommand", "ProvideDocumentCommand")
+
+
+class MacroTable:
+    """Collects ``\\newcommand`` and the other ways a paper defines a macro."""
+
+    NEWCMD_RE = DECL_FORMS[0][2]
+    DECLOP_RE = DECL_FORMS[2][2]
+    THEOREM_RE = re.compile(r"\\newtheorem\*?\s*\{\s*([A-Za-z*]+)\s*\}")
+    #: ``\def\x#1#2{..}`` -- the parameter text sits between name and body
+    DEF_RE = re.compile(r"\\(?:g|e|x)?def\s*\\([A-Za-z@]+)((?:[ \t]*#[1-9])*)"
+                        r"\s*\{")
+    #: ``\let\x\y`` / ``\let\x=\y``
+    LET_RE = re.compile(r"\\let\s*\\([A-Za-z@]+)\s*=?\s*\\([A-Za-z@]+)")
+
+    def __init__(self) -> None:
+        #: name -> (nargs, replacement body, default for the optional first arg)
+        self.macros: Dict[str, Tuple[int, str, Optional[str]]] = {}
+        #: environments declared by \newtheorem, i.e. theorem-like blocks
+        self.envs: set = set()
+        #: paper-defined aliases of a declarer, e.g. ``nc`` for ``newcommand``
+        self.decl_aliases: Dict[str, str] = {}
+        self._lets: List[Tuple[str, str]] = []
+
+    # -- parsing --------------------------------------------------------
+    def parse(self, text: str) -> None:
+        self._parse_once(text)
+        for _ in range(3):
+            found = self._find_decl_aliases()
+            if not found:
+                break
+            self.decl_aliases.update(found)
+            self._parse_once(text)
+        self._resolve_lets()
+
+    def _parse_once(self, text: str) -> None:
+        for _name, kind, pat in DECL_FORMS:
+            for m in pat.finditer(text):
+                end = find_group_end(text, m.end() - 1)
+                if end is None:
+                    continue
+                body = text[m.end(): end - 1]
+                if kind == "op":
+                    self.macros[m.group(1)] = (
+                        0, "\\operatorname{" + body + "}", None)
+                    continue
+                nargs = int(m.group(2) or 0)
+                default = m.group(3)
+                self.macros[m.group(1)] = (nargs, body, default)
+        for m in XPARS_NEW_RE.finditer(text):
+            end = find_group_end(text, m.end() - 1)
+            if end is None:
+                continue
+            self.macros[m.group(1)] = (
+                xparse_nargs(m.group(2)), text[m.end(): end - 1], None)
+        for m in self.DEF_RE.finditer(text):
+            end = find_group_end(text, m.end() - 1)
+            if end is None:
+                continue
+            self.macros[m.group(1)] = (
+                len(re.findall(r"#[1-9]", m.group(2))),
+                text[m.end(): end - 1], None)
+        for alias, declarer in self.decl_aliases.items():
+            self._parse_alias(text, alias, declarer)
+        for m in self.LET_RE.finditer(text):
+            self._lets.append((m.group(1), m.group(2)))
+        for m in self.THEOREM_RE.finditer(text):
+            self.envs.add(m.group(1))
+
+    def _parse_alias(self, text: str, alias: str, declarer: str) -> None:
+        a = r"\\" + re.escape(alias) + r"\*?\s*\{?\s*\\([A-Za-z@]+)\s*\}?\s*"
+        if declarer in ("DeclareMathOperator",):
+            for m in re.finditer(a + r"\{", text):
+                end = find_group_end(text, m.end() - 1)
+                if end is not None:
+                    self.macros[m.group(1)] = (
+                        0, "\\operatorname{" + text[m.end(): end - 1] + "}", None)
+            return
+        pat = re.compile(a + r"(?:\[(\d)\])?\s*(?:\[([^\]]*)\])?\s*\{")
+        for m in pat.finditer(text):
+            end = find_group_end(text, m.end() - 1)
+            if end is None:
+                continue
+            nargs = int(m.group(2) or 0)
+            default = m.group(3)
+            if default is not None and not nargs:
+                nargs = 1
+            self.macros[m.group(1)] = (nargs, text[m.end(): end - 1], default)
+    def _find_decl_aliases(self) -> Dict[str, str]:
+        found = {}
+        for name, spec in list(self.macros.items()):
+            nargs, body, default = spec
+            b = body.strip()
+            if (nargs == 0 and default is None and b.startswith("\\")
+                    and "#" not in b and b[1:] in DECLARERS
+                    and name not in self.decl_aliases):
+                found[name] = b[1:]
+        for alias in found:
+            self.macros.pop(alias, None)
+        return found
+
+    def _resolve_lets(self) -> None:
+        for alias, target in self._lets:
+            # only when the paper does not define the target itself: otherwise
+            # \let would have captured the meaning in force at that point, which
+            # a textual substitution cannot reproduce
+            if alias not in self.macros and target not in self.macros:
+                self.macros[alias] = (0, "\\" + target, None)
+
+    # -- expansion ------------------------------------------------------
+    def expand(self, text: str, rounds: int = 8) -> str:
+        for _ in range(rounds):
+            before = text
+            for name, spec in self.macros.items():
+                if "@" in name:
+                    # LaTeX internals (\@ifstar, \tagform@).  Inlining them
+                    # hands their private tokens to the cleanup passes, which
+                    # then chew on text no reader ever wrote.
+                    continue
+                nargs, body, default = spec
+                text = self._expand_one(text, name, nargs, body, default)
+            if text == before:
+                break
+        return text
+
+    @staticmethod
+    def _expand_one(text: str, name: str, nargs: int, body: str,
+                    default: Optional[str] = None) -> str:
+        pat = re.compile(r"\\" + re.escape(name) + r"(?![A-Za-z])")
+        if nargs == 0 and default is None:
+            return pat.sub(lambda _m: body, text)
+        out: List[str] = []
+        pos = 0
+        for m in pat.finditer(text):
+            out.append(text[pos: m.start()])
+            i = m.end()
+            args: List[str] = []
+            ok = True
+            if default is not None:
+                j = i
+                while j < len(text) and text[j] in " \t\n":
+                    j += 1
+                if j < len(text) and text[j] == "[":
+                    end = find_group_end(text, j)
+                    if end is None:
+                        ok = False
+                    else:
+                        args.append(text[j + 1: end - 1])
+                        i = end
+                if ok and not args:
+                    args.append(default)      # the optional argument is absent
+            need = nargs - len(args) if default is not None else nargs
+            for _ in range(max(0, need)):
+                while i < len(text) and text[i] in " \t\n":
+                    i += 1
+                if i < len(text) and text[i] == "{":
+                    end = find_group_end(text, i)
+                    if end is None:
+                        ok = False
+                        break
+                    args.append(text[i + 1: end - 1])
+                    i = end
+                else:
+                    ok = False
+                    break
+            if not ok:
+                out.append(m.group(0))
+                pos = m.end()
+                continue
+            repl = body
+            for k, a in enumerate(args, start=1):
+                repl = repl.replace("#%d" % k, a)
+            out.append(repl)
+            pos = i
+        out.append(text[pos:])
+        return "".join(out)
+
+
+# --------------------------------------------------------------------------
+# text cleanup
+# --------------------------------------------------------------------------
+
+
+#: ``\begin{x}`` / ``\end{x}`` as a token, for deciding what a piece of code
+#: leaves open
+ENV_TOKEN_RE = re.compile(r"\\(begin|end)\s*\{([A-Za-z@*]+)\}")
+
+
+def env_stack(text: str) -> Tuple[List[str], List[str]]:
+    """Return ``(still open, closed without an opener)`` for a fragment."""
+    stack: List[str] = []
+    stray: List[str] = []
+    for m in ENV_TOKEN_RE.finditer(text):
+        if m.group(1) == "begin":
+            stack.append(m.group(2))
+        elif stack and stack[-1] == m.group(2):
+            stack.pop()
+        else:
+            stray.append(m.group(2))
+    return stack, stray
+
+
+#: control symbols such as \'e.  A non-letter after the backslash cannot start
+#: a control word, so these are unambiguous
+ACCENT_SYMBOL_RE = re.compile(r"\\(['`\"^~=.])\s*\{?([A-Za-z])\}?")
+#: letter accents.  A bare \u, \b, \c ... is a control word far more often
+#: than an accent (\begin!), so braces or whitespace are required here
+ACCENT_LETTER_RE = re.compile(
+    r"\\([uvHckbr])\s*(?:\{([A-Za-z])\}|\s([A-Za-z]))")
+
+
+def apply_accents(text: str) -> str:
+    def repl(m: "re.Match[str]") -> str:
+        acc = ACCENTS.get(m.group(1))
+        if acc is None:
+            return m.group(0)
+        base = m.group(2) or m.group(3)
+        return unicodedata.normalize("NFC", base + acc)
+
+    text = ACCENT_SYMBOL_RE.sub(repl, text)
+    text = ACCENT_LETTER_RE.sub(repl, text)
+    return text
+
+
+#: purely typographic commands: their argument is prose, so a formula inside
+#: them must still be found and lifted
+FORMAT_CMDS = ("emph", "textit", "textbf", "textsc", "textsl", "textup",
+               "texttt", "textnormal", "underline", "mbox", "hbox")
+
+
+def unwrap_formatting(text: str) -> str:
+    """``\\emph{x}`` -> ``x`` for purely typographic commands."""
+    cmds = FORMAT_CMDS
+    changed = True
+    while changed:
+        changed = False
+        for cmd in cmds:
+            m = re.search(r"\\" + cmd + r"\s*\{", text)
+            if not m:
+                continue
+            end = find_group_end(text, m.end() - 1)
+            if end is None:
+                continue
+            text = text[: m.start()] + text[m.end(): end - 1] + text[end:]
+            changed = True
+    return text
+
+
+#: commands that only say how a display may break across pages.  Written as a
+#: declaration or wrapped around the display: \allowdisplaybreaks{ \begin{align}
+LAYOUT_WRAPPERS = ("allowdisplaybreaks",)
+
+
+def unwrap_layout(text: str) -> str:
+    """Remove a layout wrapper and keep what its braces hold.
+
+    Left in place, the math scanner skips the group as the command's argument
+    and the display inside reaches the sentence stream as raw LaTeX.
+    """
+    for cmd in LAYOUT_WRAPPERS:
+        pat = re.compile(r"\\" + cmd + r"(?![A-Za-z])\s*(?:\[[^\]]*\])?")
+        pos = 0
+        while True:
+            m = pat.search(text, pos)
+            if not m:
+                break
+            pos = m.start()
+            if text.startswith("{", m.end()):
+                end = find_group_end(text, m.end())
+                if end is not None:
+                    # strip: the newline after "{" must not join the one
+                    # before the command into a paragraph break
+                    text = (text[: m.start()]
+                            + text[m.end() + 1: end - 1].strip() + text[end:])
+                    continue
+            text = text[: m.start()] + " " + text[m.end():]
+    return text
+
+
+def drop_command_with_arg(text: str, cmds: Sequence[str]) -> str:
+    for cmd in cmds:
+        while True:
+            m = re.search(r"\\" + re.escape(cmd) + r"(?![A-Za-z])\s*(\[[^\]]*\])?\s*\{",
+                          text)
+            if not m:
+                break
+            end = find_group_end(text, m.end() - 1)
+            if end is None:
+                break
+            text = text[: m.start()] + " " + text[end:]
+    return text
+
+
+def drop_command_all_args(text: str, cmds: Sequence[str]) -> str:
+    """Remove ``\\cmd`` together with every brace/bracket group attached to it."""
+    for cmd in cmds:
+        pat = re.compile(r"\\" + re.escape(cmd) + r"(?![A-Za-z])")
+        while True:
+            m = pat.search(text)
+            if not m:
+                break
+            i = m.end()
+            while i < len(text) and text[i] in " \t\n":
+                i += 1
+            while i < len(text) and text[i] in "[{":
+                end = find_group_end(text, i)
+                if end is None:
+                    break
+                i = end
+                while i < len(text) and text[i] in " \t\n":
+                    i += 1
+            text = text[: m.start()] + " " + text[i:]
+    return text
+
+
+def normalize_dashes_quotes(text: str) -> str:
+    text = text.replace("---", "-").replace("--", "-")
+    text = text.replace("``", '"').replace("''", '"')
+    text = text.replace("~", " ")
+    text = text.replace("\\%", "%").replace("\\&", "&")
+    text = text.replace("\\_", "_").replace("\\#", "#").replace("\\$", "$")
+    text = text.replace("\\\\", " ").replace("\\ ", " ")
+    text = text.replace("{}", "")
+    return text
+
+
+def collapse_ws(text: str) -> str:
+    return re.sub(r"[ \t\r\f\v]+", " ", text).strip()
+
+
+def split_sentences(text: str) -> List[str]:
+    """Split prose into sentences, protecting abbreviations and initials."""
+    t = text
+    for ab in ABBREVIATIONS:
+        t = re.sub(r"(?<![A-Za-z])" + re.escape(ab),
+                   ab[:-1] + PROTECTED_DOT, t)
+    t = re.sub(r"\b([A-Z])\.(?=\s+[A-Z])", r"\1" + PROTECTED_DOT, t)
+    t = re.sub(r"(?<=\d)\.(?=\d)", PROTECTED_DOT, t)
+    parts = re.split(r"(?<=[.!?])\s+", t)
+    return [p.replace(PROTECTED_DOT, ".").strip() for p in parts if p.strip()]
+
+
+#: separator inside a boundary signature; the two halves are the text on either
+#: side of the full stop, so the signature survives renumbering
+BOUNDARY_SEP = " ‖ "
+
+#: answers for "is this full stop the end of a sentence?"
+BOUNDARY_ANSWERS = ("split", "join")
+
+BOUNDARY_INSTRUCTIONS = (
+    "Each item is one full stop that the splitter treated as the end of a "
+    "sentence, although the next word does not start with a capital letter. "
+    "Answer 'split' when it really is the end of a sentence (a short last "
+    "sentence, an abbreviation, a symbol), 'join' when the two halves are one "
+    "sentence (the stop belongs to an abbreviation the list does not know, or "
+    "the author broke the sentence). 'before' and 'after' are the two halves; "
+    "'sig' is how the pipeline recognises the same stop next time."
+)
+
+
+def boundary_sig(left: str, right: str, width: int = 32) -> str:
+    return (collapse_ws(left)[-width:] + BOUNDARY_SEP
+            + collapse_ws(right)[:width])
+
+
+def join_boundary(left: str, right: str) -> str:
+    """Glue two halves back together, dropping a full stop that was not one."""
+    left = left.rstrip()
+    if left.endswith("."):
+        left = left[:-1].rstrip()
+    return left + " " + right.lstrip()
+
+
+def _starts_sentence(text: str) -> bool:
+    """A capital letter, or a bracket in front of one.
+
+    "(See Figure 3.)" and "(Note that ...)" open sentences just as "See does";
+    only a lower-case first word is evidence that the previous full stop was
+    not the end of a sentence.
+    """
+    t = text.lstrip()
+    while t[:1] in ("(", "[", "«", "“", '"'):
+        t = t[1:].lstrip()
+    return bool(t[:1].isupper())
+
+
+# --------------------------------------------------------------------------
+# tokenisation
+# --------------------------------------------------------------------------
+
+#: one pass over a sentence; every non-space character is matched exactly once,
+#: so ``"".join(tokens)`` reproduces the sentence with whitespace removed.
+#: Order matters: placeholders and hyphenated compounds must win over plain
+#: words, otherwise ``MATH95-face`` would be split into three tokens.
+TOKEN_RE = re.compile(r"""
+      MATH\d+(?:-[^\W\d_]+)*          # placeholder, optionally with its affix
+    | REF\d+
+    | (?:%(abbr)s)(?![^\W\d_])        # abbreviation as one token
+    | [^\W\d_]+(?:-[^\W\d_]+)+        # red-blue
+    | [^\W\d_]+['\u2019]s(?![^\W\d_])  # Norine's -> Norine | 's handled below
+    | [^\W\d_]+
+    | \d+(?:[.,]\d+)*
+    | [^\w\s]
+""" % {"abbr": "|".join(re.escape(a) for a in TOKEN_ABBREVIATIONS)}, re.X)
+
+POSSESSIVE_RE = re.compile(r"^([^\W\d_]+)(['\u2019]s)$")
+
+
+def tokenize(sentence: str) -> List[str]:
+    """PTB-like tokenisation, tuned for this pipeline.
+
+    * ``MATH7`` / ``MATH7-face`` / ``REF3`` stay single tokens, so the formula
+      table can be spliced back position by position;
+    * hyphenated compounds stay single tokens (CCGbank treats them so);
+    * possessives are split into ``Norine`` + ``'s``;
+    * every other punctuation mark becomes its own token.
+    """
+    out: List[str] = []
+    for tok in TOKEN_RE.findall(sentence):
+        m = POSSESSIVE_RE.match(tok)
+        if m:
+            out.append(m.group(1))
+            out.append(m.group(2))          # keep the apostrophe the paper uses
+        else:
+            out.append(tok)
+    # Fallback for abbreviations that are not in ABBREVIATIONS: sentence
+    # splitting already happened, so only the final period of a sentence can be
+    # the sentence period.  Any other period belongs to the token before it
+    # ("J. Smith", "al.").  This is what keeps an unknown abbreviation from
+    # turning into a spurious full stop.
+    for i in range(len(out) - 1):
+        if out[i] == "." and i and out[i - 1][-1:] not in ",;:.!?":
+            out[i - 1] += "."
+            out[i] = ""
+    return [t for t in out if t]
+
+
+# --------------------------------------------------------------------------
+# math scanning
+# --------------------------------------------------------------------------
+
+
+def find_math_spans(text: str) -> List[Span]:
+    """Locate ``$..$``, ``$$..$$``, ``\\(..\\)``, ``\\[..\\]`` and display envs."""
+    spans: List[Span] = []
+    i, n = 0, len(text)
+    while i < n:
+        c = text[i]
+
+        if c == "\\":
+            nxt = text[i + 1] if i + 1 < n else ""
+            if nxt == "[":
+                end = text.find("\\]", i + 2)
+                if end == -1:
+                    break
+                spans.append(Span(i, end + 2, "display", text[i + 2: end]))
+                i = end + 2
+                continue
+            if nxt == "(":
+                end = text.find("\\)", i + 2)
+                if end == -1:
+                    break
+                spans.append(Span(i, end + 2, "inline", text[i + 2: end]))
+                i = end + 2
+                continue
+            if nxt == "$":                       # escaped dollar: literal text
+                i += 2
+                continue
+            m = re.match(r"\\begin\{([A-Za-z]+\*?)\}", text[i:])
+            if m and m.group(1) in MATH_ENVS:
+                env = m.group(1)
+                after = i + m.end()
+                em = find_env_end(text, after, env)
+                if em is None:
+                    i = after
+                    continue
+                spans.append(Span(i, em.end(), "display",
+                                  text[after: em.start()], env=env))
+                i = em.end()
+                continue
+            name_m = re.match(r"\\([A-Za-z]+)", text[i:])
+            if name_m and name_m.group(1) in FORMAT_CMDS:
+                # skip the name only: \textbf{Property $(i)$} holds a formula
+                i += name_m.end()
+                continue
+            i = skip_control_sequence(text, i)
+            continue
+
+        if c == "$":
+            if text.startswith("$$", i):
+                end = text.find("$$", i + 2)
+                if end == -1:
+                    break
+                spans.append(Span(i, end + 2, "display", text[i + 2: end]))
+                i = end + 2
+                continue
+            j = i + 1
+            while j < n:
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == "$":
+                    break
+                j += 1
+            if j >= n:
+                break
+            spans.append(Span(i, j + 1, "inline", text[i + 1: j]))
+            i = j + 1
+            continue
+
+        i += 1
+
+    for s in spans:
+        for lm in re.finditer(r"\\label\{([^}]*)\}", s.body):
+            s.label = lm.group(1)
+            break
+        if s.label:
+            s.body = re.sub(r"\\label\{[^}]*\}", " ", s.body).strip()
+        # tag placement, no content: \raisetag{1.2\baselineskip}
+        if "\\raisetag" in s.body:
+            s.body = re.sub(r"\\raisetag\s*\{[^{}]*\}", " ", s.body).strip()
+    return spans
+
+
+def strip_math(text: str) -> str:
+    """Return the text with every math span deleted (used for label lookup)."""
+    out: List[str] = []
+    cursor = 0
+    for span in find_math_spans(text):
+        out.append(text[cursor: span.start])
+        cursor = span.end
+    out.append(text[cursor:])
+    return "".join(out)
+
+
+#: things that may follow the last punctuation mark of a display without being
+#: part of the mathematics: the end of an inner block, a tag switch
+TRAILER = r"(?:\\end\{[A-Za-z]+\*?\}|\\notag|\\nonumber)"
+TRAILING_PUNCT_RE = re.compile(r"([.,;])((?:\s*" + TRAILER + r")*)\s*$")
+
+
+def strip_trailing_punct(body: str) -> Tuple[str, str]:
+    """Take the sentence punctuation off the end of a formula.
+
+    ``... x. \\end{split}`` ends in a full stop just as ``... x.`` does; the
+    closing ``\\end`` is put back.
+    """
+    body = body.rstrip()
+    m = TRAILING_PUNCT_RE.search(body)
+    if m:
+        return body[: m.start()].rstrip() + m.group(2), m.group(1)
+    return body, ""
+
+
+SIDE_RE = re.compile(r"^(.*?)\\(?:quad|qquad)\s*(\([^()]*\))$", re.S)
+SIDE_MARK_RE = re.compile(r"[<>=]|\\le(?![A-Za-z])|\\ge(?![A-Za-z])"
+                          r"|\\ne(?![A-Za-z])|\\in(?![A-Za-z])")
+
+
+def split_side_condition(core: str) -> Tuple[str, Optional[str]]:
+    """Split a trailing ``\\quad(1\\le i\\le d)`` range condition off a formula."""
+    m = SIDE_RE.match(core.strip())
+    if not m:
+        return core, None
+    tail = m.group(2)
+    if not SIDE_MARK_RE.search(tail):
+        return core, None
+    return m.group(1).strip(), tail
+
+
+#: \\text{...} inside a formula: natural language used as a relation, a guard or
+#: a branch label.  It gets its own placeholder, same idea as MATH7 itself.
+#: The whole \\text<variant> family belongs here: papers use \\textup{Ric} as an
+#: upright operator name, which is text, not mathematics.
+TEXT_CMD_RE = re.compile(
+    r"\\(?:text|textrm|textup|textsl|textsf|texttt|textnormal|textbf|textit"
+    r"|textsc|mbox)\s*\{")
+
+#: what a phrase inside \\text{...} does in its formula.  The choice needs only
+#: the formula around it, so it is judged once per phrase and kept in
+#: data/slot_roles.json, not guessed by a growing table in this file.
+SLOT_ANSWERS = (
+    "condition",        # the condition in {x | condition}
+    "proposition",      # a whole statement, e.g. between two \iff
+    "predicate",        # a verb or relation: "has rank", "is mapped to"
+    "predicate_part",   # the preposition of a predicate: "on"
+    "guard",            # the "if" of an implication
+    "consequent",       # the "then" of an implication
+    "scope",            # a quantifier: "for", "for all"
+    "connective",       # "and", "or"
+    "restriction",      # "where"
+    "default",          # "otherwise"
+    "label",            # a name inside a subscript, not a statement
+    "text",             # running words that carry no formula structure
+)
+
+SLOT_TABLE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               os.pardir, "data", "slot_roles.json")
+
+SLOT_INSTRUCTIONS = (
+    "Each item is one phrase that a paper wrote inside \\text{...} in a "
+    "formula. Decide what it does in that formula: 'condition' when it is the "
+    "condition of {x | ...}, 'proposition' when it is a whole statement such "
+    "as one side of an \\iff, 'predicate' for a verb or relation such as 'has "
+    "rank' or 'is mapped to', 'guard'/'consequent' for the two halves of an "
+    "if-then, 'scope' for a quantifier, 'connective' for and/or, 'restriction' "
+    "for 'where', 'default' for 'otherwise', 'label' for a name used inside a "
+    "subscript, 'text' for running words that carry no structure. 'sig' is the "
+    "normalised phrase, so the same answer is reused in other papers."
+)
+
+
+def slot_key(raw: str) -> str:
+    """The identity of a phrase: spacing and ``~`` do not count.
+
+    A phrase that holds mathematics keeps its case: ``$E$`` and ``$e$`` are
+    different things, while ``For all`` and ``for all`` are not.
+    """
+    key = re.sub(r"\s+", " ", raw.replace("~", " ")).strip()
+    return key if "$" in key else key.lower()
+
+
+def classify_text_slot(raw: str, roles: Optional[Dict[str, str]] = None) -> str:
+    return (roles or {}).get(slot_key(raw), "unclassified")
+
+
+#: a bare word of two or more characters, no space anywhere inside the braces
+OPERATOR_NAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9]+\Z")
+
+
+def is_operator_name(raw: str, roles: Optional[Dict[str, str]] = None) -> bool:
+    """``\\textup{Ric}`` is a name set upright, not a phrase.
+
+    Two things separate it from ``\\text{ on }`` or ``\\text{for every }``:
+    people who write English inside a formula put the spaces inside the braces,
+    and the word is not one already judged to be a phrase.  A single letter is
+    left alone: ``\\textbf{v}`` is a bold symbol, not an operator.
+    """
+    return bool(OPERATOR_NAME_RE.match(raw)) \
+        and classify_text_slot(raw, roles) == "unclassified"
+
+
+def extract_text_slots(body: str, promoted: Optional[List[str]] = None,
+                       roles: Optional[Dict[str, str]] = None
+                       ) -> Tuple[str, List[dict]]:
+    """Replace every ``\\text{...}`` by ``<TXT n>`` and record it.
+
+    The point is the same as the outer MATH placeholders: keep the position in
+    the formula, keep the raw phrasing in the table, and never let an English
+    phrase be silently treated as a mathematical symbol.
+
+    The converse case is handled here too: an upright *name* becomes
+    ``\\operatorname{name}`` and stays in the formula, reported in ``promoted``.
+    """
+    slots: List[dict] = []
+    out: List[str] = []
+    cursor = 0
+    while True:
+        m = TEXT_CMD_RE.search(body, cursor)
+        if not m:
+            out.append(body[cursor:])
+            break
+        end = find_group_end(body, m.end() - 1)
+        if end is None:
+            out.append(body[cursor:])
+            break
+        out.append(body[cursor: m.start()])
+        raw = body[m.end(): end - 1]
+        if is_operator_name(raw, roles):
+            out.append("\\operatorname{%s}" % raw)
+            if promoted is not None:
+                promoted.append(raw)
+            cursor = end
+            continue
+        slots.append({
+            "index": len(slots) + 1,
+            "raw": raw,
+            "key": slot_key(raw),
+            "role": classify_text_slot(raw, roles),
+            "before": "".join(out)[-30:],
+            "after": body[end: end + 30],
+        })
+        out.append("<TXT%d>" % len(slots))
+        cursor = end
+    return "".join(out), slots
+
+
+#: the placeholder extract_text_slots leaves behind
+SLOT_RE = re.compile(r"<TXT(\d+)>")
+
+
+def _scan_depth(body: str) -> List[Tuple[int, int, str]]:
+    """Tokens that sit at brace depth 0: (pos, end, kind)."""
+    out: List[Tuple[int, int, str]] = []
+    depth = 0
+    i, n = 0, len(body)
+    while i < n:
+        c = body[i]
+        if c == "\\":
+            m = re.match(r"\\([A-Za-z]+)", body[i:])
+            if not m:
+                i += 2
+                continue
+            name = m.group(1)
+            if name in OPEN_DELIMS:
+                out.append((i, i + m.end(), "left"))
+                depth += 1
+                i += m.end()
+                continue
+            if name in CLOSE_DELIMS:
+                depth = max(0, depth - 1)
+                out.append((i, i + m.end(), "right"))
+                i += m.end()
+                continue
+            if depth == 0:
+                out.append((i, i + m.end(), name))
+            i += m.end()
+            continue
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth = max(0, depth - 1)
+        elif c == "<" and SLOT_RE.match(body, i):
+            # a text slot, not the relations "<" and ">"
+            m = SLOT_RE.match(body, i)
+            if depth == 0:
+                out.append((i, m.end(), "TXT" + m.group(1)))
+            i = m.end()
+            continue
+        elif depth == 0 and (c in "=<>" or c in ",;"):
+            out.append((i, i + 1, c))
+        i += 1
+    return out
+
+
+def top_level_relations(body: str,
+                        slots: Optional[Sequence[dict]] = None) -> List[dict]:
+    """Relations at depth 0, in order of appearance.
+
+    A text slot whose role is ``predicate`` ("has rank", "facet of") is the
+    relation of its formula and is returned as one; every other slot is skipped.
+    """
+    predicates = {str(s["index"]): s["raw"].strip() for s in slots or ()
+                  if s.get("role") == "predicate"}
+    found: List[dict] = []
+    for pos, end, kind in _scan_depth(body):
+        if kind in REL_COMMANDS:
+            found.append({"pos": pos, "end": end, "op": "\\" + kind,
+                          "symbol": REL_COMMANDS[kind]})
+        elif kind in REL_LITERALS:
+            if pos > 0 and body[pos - 1] == ":":      # ":=" is a binder
+                continue
+            found.append({"pos": pos, "end": end, "op": kind,
+                          "symbol": REL_LITERALS[kind]})
+        elif kind[:3] == "TXT" and kind[3:] in predicates:
+            found.append({"pos": pos, "end": end, "op": body[pos:end],
+                          "symbol": predicates[kind[3:]]})
+    return found
+
+
+def count_top_level(body: str, token: str) -> int:
+    return sum(1 for _p, _e, k in _scan_depth(body) if k == token)
+
+
+def _starts_row(text: str, i: int) -> bool:
+    """True when position ``i`` is the first thing on an alignment row.
+
+    ``\\\\ & \\qquad + ...`` uses the space as indentation for a continued line,
+    not as a gap between two statements.
+    """
+    j = i
+    while j > 0 and text[j - 1] in " \t\n&":
+        j -= 1
+    return text.endswith("\\\\", 0, j)
+
+
+def split_top_level(text: str, sep: str) -> List[str]:
+    """Split on ``sep`` occurrences that sit at depth 0.
+
+    Depth counts braces, ``\\left``/``\\right`` and ``\\begin``/``\\end``: a
+    ``split``, ``aligned`` or ``cases`` block is one piece, whatever spacing it
+    uses inside.
+    """
+    depth = 0
+    parts: List[str] = []
+    start = 0
+    i, n = 0, len(text)
+    while i < n:
+        c = text[i]
+        if c == "\\":
+            m = re.match(r"\\([A-Za-z]+)", text[i:])
+            name = m.group(1) if m else ""
+            if name in OPEN_DELIMS or name == "begin":
+                depth += 1
+            elif name in CLOSE_DELIMS or name == "end":
+                depth = max(0, depth - 1)
+            elif depth == 0 and text.startswith(sep, i) \
+                    and not _starts_row(text, i):
+                parts.append(text[start:i])
+                i += len(sep)
+                start = i
+                continue
+            i += m.end() if m else 2
+            continue
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth = max(0, depth - 1)
+        i += 1
+    parts.append(text[start:])
+    return parts
+
+
+# --------------------------------------------------------------------------
+# formula classification
+# --------------------------------------------------------------------------
+
+IDENT_RE = re.compile(r"[A-Za-z](?:_(?:\{[^{}]*\}|[A-Za-z0-9]))*")
+
+
+def is_simple_identifier(s: str) -> bool:
+    return bool(IDENT_RE.fullmatch(s.strip()))
+
+
+def last_word_prefix(before: str) -> str:
+    m = re.search(r"([A-Za-z][A-Za-z\-']*)[^A-Za-z]*$", before)
+    return m.group(1).lower() if m else ""
+
+
+def classify_role(body: str, kind: str, before: str, after: str,
+                  slots: Optional[Sequence[dict]] = None
+                  ) -> Tuple[str, List[str], Optional[dict]]:
+    """Decide what the formula is doing in its sentence."""
+    flags: List[str] = []
+    rels = top_level_relations(body, slots)
+
+    top = None
+    if rels:
+        last = rels[-1]
+        top = {
+            "symbol": last["symbol"],
+            "lhs": body[: last["pos"]].strip(),
+            "rhs": body[last["end"]:].strip(),
+        }
+        if len(rels) > 1:
+            flags.append("relation_chain")
+
+    if "\\begin{cases}" in body:
+        return "piecewise", flags + ["piecewise"], top
+    # the slots have been lifted out by now; what is left is a \text{ whose
+    # braces do not balance.  \textstyle is a size switch, not text.
+    if TEXT_CMD_RE.search(body):
+        flags.append("has_text")
+    if re.search(r"\\(?:left|right)(?![A-Za-z])", body):
+        # \rightarrow and \rightsquigarrow are not sized delimiters
+        flags.append("big_delimiter")
+    if re.search(r"\\(sum|prod|int|oint|bigcup|bigcap)(?![A-Za-z])", body):
+        flags.append("binder_operator")
+
+    # hyphenated modifier: "$i$-face", "$r$-dimensional"
+    if after.startswith("-") and len(after) > 1 and after[1].isalpha():
+        return "modifier", flags + ["hyphen_affix"], top
+
+    if rels:
+        last = rels[-1]
+        lhs = body[: last["pos"]]
+        rhs = body[last["end"]:]
+        neighbour = last_word_prefix(before)
+        if neighbour in CONSTRAINT_TRIGGERS and (is_simple_identifier(lhs)
+                                                 or is_simple_identifier(rhs)):
+            return "constraint", flags + ["constraint_from_trigger"], top
+        return "proposition", flags, top
+
+    if count_top_level(body, "\\ldots") or count_top_level(body, ",") >= 2:
+        return "sequence", flags + ["list_syntax"], top
+
+    if re.fullmatch(r"[A-Za-z]{2,}", body.strip()):
+        flags.append("implicit_product_or_application")
+
+    return "term", flags, top
+
+
+LEXICON_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            os.pardir, "data", "latex_lexicon.json")
+
+
+def lexicon_commands() -> set:
+    """Every command the LaTeX layer knows, read from its one table.
+
+    The two files used to keep separate lists and drifted: ``\\wedge`` and
+    ``\\simeq`` had a category in the lexicon but were reported as unknown
+    here.  Reading the table keeps a single source of truth.
+    """
+    try:
+        with open(LEXICON_PATH, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    names = set()
+    for entries in (data.get("commands") or {}).values():
+        names.update(entries)
+    return names
+
+
+LEXICON_COMMANDS = lexicon_commands()
+
+
+def unknown_commands(body: str) -> List[str]:
+    """Commands in a formula that neither the word table nor LaTeX explains.
+
+    ``data/latex_lexicon.json`` is the only list.  There used to be a second,
+    hardcoded list here; it drifted from the table (``\\wedge`` and
+    ``\\simeq`` had a category but were still reported) and, once the table
+    was read, held nothing the table did not.
+    """
+    out = []
+    for m in re.finditer(r"\\([A-Za-z]+)", body):
+        name = m.group(1)
+        if name in LEXICON_COMMANDS:
+            continue
+        out.append("\\" + name)
+    return sorted(set(out))
+
+
+def classify_speech_act(sentence: str) -> str:
+    words = re.findall(r"[A-Za-z]+", sentence)
+    if not words:
+        return "assertion"
+    head = words[0].lower()
+    second = words[1].lower() if len(words) > 1 else ""
+    if head in DEFINITION_VERBS:
+        return "definition"
+    if head in ASSUMPTION_VERBS:
+        return "assumption"
+    if head == "we" and second in DEFINITION_VERBS | ASSUMPTION_VERBS:
+        return "definition" if second in DEFINITION_VERBS else "assumption"
+    return "assertion"
+
+
+# --------------------------------------------------------------------------
+# main converter
+# --------------------------------------------------------------------------
+
+
+class LatexToNL:
+    def __init__(self,
+                 proposition_form: str = "bare",
+                 max_words: int = 90,
+                 merge_display: bool = True,
+                 split_qquad: bool = True,
+                 keep_standalone: bool = True,
+                 tok_mode: str = "ptb",
+                 sentence_answers: Optional[Dict[str, str]] = None,
+                 style_paths: Optional[Sequence[str]] = None,
+                 base_dir: str = ".",
+                 slot_roles: Optional[Dict[str, str]] = None) -> None:
+        self.proposition_form = proposition_form
+        self.max_words = max_words
+        self.merge_display = merge_display
+        self.split_qquad = split_qquad
+        self.keep_standalone = keep_standalone
+        self.tok_mode = tok_mode
+
+        self.macros = MacroTable()
+        self.style_paths = list(style_paths or ())
+        self.base_dir = base_dir
+        #: style files that were actually read
+        self.styles: List[str] = []
+        #: names the paper defines, for \ifdefined
+        self.defined_names: set = set()
+        #: phrase -> role for phrases inside \text{...}
+        self.slot_roles: Dict[str, str] = dict(
+            load_slot_roles() if slot_roles is None else slot_roles)
+        #: phrases still without a role; for the answer file
+        self.slots_pending: List[dict] = []
+        self._slot_seen: Dict[str, dict] = {}
+        #: environments unwrapped because they were not known
+        self.unwrapped_envs: Dict[str, int] = {}
+        #: theorem-like environments: the built-in ones plus \newtheorem
+        self.unit_envs: Tuple[str, ...] = tuple(UNIT_ENVS)
+        self.formulas: List[FormulaRecord] = []
+        self.sentences: List[Sentence] = []
+        self.unresolved: List[str] = []
+        #: upright names read as operators, e.g. \textup{Ric}; one per use
+        self.operator_names: List[str] = []
+        #: boundary signature -> "split" | "join"
+        self.sentence_answers: Dict[str, str] = dict(sentence_answers or {})
+        #: full stops whose sentence role is not obvious; for the answer file
+        self.boundaries: List[dict] = []
+        self._boundary_seen: Dict[str, dict] = {}
+        self._boundaries_joined = 0
+        self._answers_used: set = set()
+        self._math_count = 0
+        self._ref_count = 0
+        self._unit_count = 0
+        self._sentence_count = 0
+
+    # -- ids ------------------------------------------------------------
+    def _next_math_id(self) -> str:
+        self._math_count += 1
+        return "MATH%d" % self._math_count
+
+    def _next_ref_id(self) -> str:
+        self._ref_count += 1
+        return "REF%d" % self._ref_count
+
+    def _note(self, where: str, what: str) -> None:
+        self.unresolved.append("%s: %s" % (where, what))
+
+    # -- entry point ----------------------------------------------------
+    def convert(self, tex: str) -> Dict[str, object]:
+        tex = strip_comments(tex)
+        self.macros.parse(tex)
+        preamble, body = split_document(tex)
+        self._load_styles(preamble)
+        extra = [e for e in sorted(self.macros.envs) if e not in UNIT_ENVS]
+        if extra:
+            self.unit_envs = tuple(UNIT_ENVS) + tuple(extra)
+        # conditionals first: \ifdefined\SHOWPROOFS must be decided before the
+        # macro table turns \SHOWPROOFS into nothing
+        self.defined_names = set(self.macros.macros) | set(
+            re.findall(r"\\(?:def|gdef|edef|xdef|let)\s*\\([A-Za-z@]+)", tex))
+        body = resolve_conditionals(body, self.defined_names.__contains__)
+        # expansion next: a wrapper macro (\makebibliography) hides document
+        # machinery that _drop_meta has to see
+        body = self.macros.expand(body)
+        body = self._drop_meta(body)
+        body = self._unwrap_unknown_envs(body)
+
+        for unit in self._segment(body):
+            self._process_unit(unit)
+        self._resolve_boundary_sids()
+
+        names: Dict[str, int] = {}
+        for name in self.operator_names:
+            names[name] = names.get(name, 0) + 1
+        return {
+            "sentences": [s.to_dict() for s in self.sentences],
+            "formulas": [f.to_dict() for f in self.formulas],
+            "unresolved": list(self.unresolved),
+            "operator_names": names,
+            "sentence_boundaries": list(self.boundaries),
+            "boundaries_joined": self._boundaries_joined,
+            "answers_unused": sorted(set(self.sentence_answers)
+                                     - self._answers_used),
+            "styles": [os.path.basename(p) for p in self.styles],
+            "unwrapped_envs": dict(self.unwrapped_envs),
+            "slots_pending": list(self.slots_pending),
+        }
+
+    # -- stage: let the paper define its own vocabulary -----------------
+    def _load_styles(self, preamble: str) -> None:
+        """Read the local ``.sty`` files the paper loads.
+
+        A paper's theorem environments and operator macros usually live in a
+        package file, not in the ``.tex``: without this, ``\\begin{notation}``
+        reaches the sentence stream as text and ``\\Ext`` is an unknown
+        command.  Only files that sit next to the document (or were named on
+        the command line) are read; the standard packages stay untouched.
+        """
+        names = []
+        for m in USE_PACKAGE_RE.finditer(preamble):
+            names.extend(n.strip() for n in m.group(1).split(",") if n.strip())
+        paths = [os.path.join(self.base_dir, n + ".sty") for n in names]
+        paths.extend(self.style_paths)
+        seen = set()
+        for path in paths:
+            if not path or path in seen or not os.path.exists(path):
+                continue
+            seen.add(path)
+            try:
+                with open(path, encoding="utf-8", errors="replace") as fh:
+                    self.macros.parse(fh.read())
+                self.styles.append(path)
+            except OSError:
+                continue
+
+    def _unwrap_unknown_envs(self, body: str) -> str:
+        """Keep the content of an environment this script does not know.
+
+        A paper may load its theorem environments from a package file that is
+        not available; leaving ``\\begin{notation}`` in the text turns each one
+        into a "sentence".  The default here is the safe one: an unknown
+        environment is a container, so its markers go and its content stays as
+        its own paragraph.
+        """
+        known = (set(MATH_ENVS) | set(MATH_INNER_ENVS) | set(self.unit_envs)
+                 | set(LIST_ENVS) | set(DROP_ENVS))
+        begin_re = re.compile(r"\\begin\{([A-Za-z]+\*?)\}")
+        while True:
+            for m in begin_re.finditer(body):
+                env = m.group(1)
+                if env in known:
+                    continue
+                em = find_env_end(body, m.end(), env)
+                if em is None:
+                    body = body[: m.start()] + "\n\n" + body[m.end():]
+                else:
+                    body = (body[: m.start()] + "\n\n"
+                            + body[m.end(): em.start()] + "\n\n"
+                            + body[em.end():])
+                self.unwrapped_envs[env] = self.unwrapped_envs.get(env, 0) + 1
+                break
+            else:
+                return body
+
+    # -- stage: drop document-level material ----------------------------
+    def _drop_meta(self, body: str) -> str:
+        body = drop_command_with_arg(body, ("thanks", "footnote"))
+        body = drop_command_all_args(body, META_CMDS)
+        body = unwrap_layout(body)
+        for cmd in ("maketitle", "tableofcontents", "newpage", "clearpage",
+                    "noindent", "centering", "small", "large", "normalsize",
+                    "bfseries", "itshape", "par", "hfill", "vfill",
+                    "bigskip", "medskip", "smallskip", "leavevmode",
+                    "allowbreak", "appendix", "frontmatter", "mainmatter"):
+            body = re.sub(r"\\" + cmd + r"(?![A-Za-z])(\s*\{[^{}]*\})?", " ", body)
+        for env in DROP_ENVS:
+            while True:
+                m = re.search(r"\\begin\{" + re.escape(env) + r"\}", body)
+                if not m:
+                    break
+                em = find_env_end(body, m.end(), env)
+                if em is None:
+                    body = body[: m.start()]
+                    break
+                body = body[: m.start()] + " " + body[em.end():]
+        return body
+
+    # -- stage: segmentation -------------------------------------------
+    def _segment(self, body: str) -> List[Unit]:
+        chunks: List[Tuple[str, str]] = []
+        heading_re = re.compile(r"\\(" + "|".join(HEADING_CMDS) + r")\*?\s*\{")
+        pos = 0
+        stack: Dict[str, str] = {}
+        current = ""
+        for m in heading_re.finditer(body):
+            chunks.append((current, body[pos: m.start()]))
+            end = find_group_end(body, m.end() - 1)
+            if end is None:
+                pos = m.end()
+                continue
+            title = self._clean_heading(body[m.end(): end - 1])
+            level = HEADING_CMDS.index(m.group(1))
+            for k in list(stack):
+                if HEADING_CMDS.index(k) >= level:
+                    del stack[k]
+            stack[m.group(1)] = title
+            ordered = sorted(stack.items(),
+                             key=lambda kv: HEADING_CMDS.index(kv[0]))
+            current = " > ".join(t for _k, t in ordered)
+            pos = end
+        chunks.append((current, body[pos:]))
+
+        units: List[Unit] = []
+        for section, chunk in chunks:
+            units.extend(self._units_in_chunk(chunk, section))
+        return units
+
+    def _clean_heading(self, title: str) -> str:
+        title = drop_command_with_arg(title, ("cite", "label"))
+        title = re.sub(r"\\(?:eq|auto|page)?ref\{([^}]*)\}", r"\1", title)
+        title = unwrap_formatting(title)
+        title = apply_accents(title)
+        title = normalize_dashes_quotes(title)
+        return collapse_ws(title)
+
+    def _units_in_chunk(self, chunk: str, section: str) -> List[Unit]:
+        units: List[Unit] = []
+        begin_re = re.compile(r"\\begin\{(" + "|".join(self.unit_envs) + r")\}")
+        cursor = 0
+        pos = 0
+        last_claim = ""
+        while True:
+            m = begin_re.search(chunk, pos)
+            if not m:
+                break
+            units.extend(self._prose_units(chunk[cursor: m.start()], section))
+            env = m.group(1)
+            after = m.end()
+            title = None
+            if chunk[after: after + 1] == "[":
+                end = find_group_end(chunk, after)
+                if end:
+                    title = self._clean_heading(chunk[after + 1: end - 1])
+                    after = end
+            em = find_env_end(chunk, after, env)
+            if em is None:
+                pos = after
+                continue
+            content = chunk[after: em.start()]
+            self._unit_count += 1
+            # a \label inside display maths names the equation, not the unit,
+            # so only labels in the surrounding prose can name a unit
+            plain = strip_math(content)
+            lm = re.search(r"\\label\{([^}]*)\}", plain)
+            label = lm.group(1) if lm else None
+            uid = label or "%s#%d" % (env, self._unit_count)
+            if env == "proof" and title is None and last_claim:
+                title = "proof of " + last_claim
+            pieces = self._split_items(content)
+            if len(pieces) > 1:
+                for k, piece in enumerate(pieces, start=1):
+                    units.append(Unit("%s/item%d" % (uid, k), env, section,
+                                      title, piece))
+            else:
+                units.append(Unit(uid, env, section, title, content))
+            if env != "proof":
+                last_claim = uid
+            cursor = em.end()
+            pos = em.end()
+        units.extend(self._prose_units(chunk[cursor:], section))
+        return [u for u in units if collapse_ws(u.body)]
+
+    def _prose_units(self, text: str, section: str) -> List[Unit]:
+        units: List[Unit] = []
+        for kind, content in self._blocks(text):
+            if kind == "item":
+                self._unit_count += 1
+                units.append(Unit("prose#%d/item" % self._unit_count, "item",
+                                  section, None, content))
+                continue
+            for para in re.split(r"\n\s*\n+", content):
+                if not collapse_ws(para):
+                    continue
+                self._unit_count += 1
+                units.append(Unit("prose#%d" % self._unit_count, "prose",
+                                  section, None, para))
+        return units
+
+    def _blocks(self, text: str) -> List[Tuple[str, str]]:
+        """Split prose into ``("prose"|"item", text)``, consuming list envs.
+
+        A list usually sits in the middle of a paragraph, so the text before
+        and after it stays prose while each ``\\item`` becomes its own block.
+        """
+        blocks: List[Tuple[str, str]] = []
+        pat = re.compile(r"\\begin\{(" + "|".join(LIST_ENVS)
+                         + r")\}\s*(?:\[[^\]]*\])?")
+        pos = 0
+        while True:
+            m = pat.search(text, pos)
+            if not m:
+                break
+            if collapse_ws(text[pos: m.start()]):
+                blocks.append(("prose", text[pos: m.start()]))
+            env = m.group(1)
+            em = find_env_end(text, m.end(), env)
+            if em is None:
+                pos = m.end()
+                continue
+            inner = text[m.end(): em.start()]
+            for piece in re.split(r"\\item(?![A-Za-z])", inner):
+                if collapse_ws(piece):
+                    blocks.append(("item", piece))
+            pos = em.end()
+        if collapse_ws(text[pos:]):
+            blocks.append(("prose", text[pos:]))
+        return blocks
+
+    def _split_items(self, content: str) -> List[str]:
+        """Split an ``enumerate``/``itemize`` body into item texts."""
+        env_m = re.search(r"\\begin\{(" + "|".join(LIST_ENVS)
+                          + r")\}\s*(?:\[[^\]]*\])?", content)
+        if not env_m:
+            return [content]
+        env = env_m.group(1)
+        em = find_env_end(content, env_m.end(), env)
+        if em is None:
+            return [content]
+        inner = content[env_m.end(): em.start()]
+        parts = [p for p in re.split(r"\\item(?![A-Za-z])", inner)
+                 if collapse_ws(p)]
+        tail = content[em.end():]
+        if collapse_ws(re.sub(r"\\end\{" + re.escape(env) + r"\}", "", tail)):
+            parts.append(tail)
+        return parts if parts else [content]
+
+    # -- stage: one unit -> sentences -----------------------------------
+    def _process_unit(self, unit: Unit) -> None:
+        out, records = self._rewrite(unit.body, unit)
+        for rec in records:
+            rec.unit = unit.uid
+        self.formulas.extend(records)
+        out = re.sub(r"[ \t]*\n[ \t]*", " ", out)
+        for chunk in out.split(HARD_BREAK):
+            for sent in self._join_sentences(split_sentences(chunk), unit):
+                if not sent:
+                    continue
+                if not re.search(r"[A-Za-z]{2,}", sent):
+                    continue
+                self._sentence_count += 1
+                ids = [m.group(1) for m in PLACEHOLDER_RE.finditer(sent)]
+                toks = sent.split() if self.tok_mode == "space" else tokenize(sent)
+                if "".join(toks) != re.sub(r"\s+", "", sent):
+                    self._note("s%d" % self._sentence_count,
+                               "tokenisation is not lossless; check this line "
+                               "before feeding the parsers")
+                words = len(toks)
+                flags = ["too_long_for_spring"] if words > self.max_words else []
+                self.sentences.append(Sentence(
+                    sid="s%d" % self._sentence_count, text=sent, unit=unit.uid,
+                    env=unit.env, section=unit.section, title=unit.title,
+                    speech_act=classify_speech_act(sent),
+                    formulas=ids, tokens=toks, words=words, flags=flags,
+                ))
+
+    def _join_sentences(self, parts: Sequence[str], unit: Unit) -> List[str]:
+        """Undo wrong sentence breaks, and list the ones that need a person.
+
+        A break whose next word starts with a capital is taken as given: in
+        these papers that is a real sentence boundary, whether or not the
+        author wrote a full stop.  A break before a lower-case word is the
+        doubtful kind: the stop may belong to an abbreviation the list does not
+        know, or the author may have split one sentence in two.  Those go to
+        ``sentence_todo.json``; an answered ``join`` merges them here.
+        """
+        out: List[str] = []
+        for raw in parts:
+            sent = collapse_ws(raw)
+            if not sent:
+                continue
+            if out:
+                left = out[-1]
+                sig = boundary_sig(left, sent)
+                answer = self.sentence_answers.get(sig)
+                if answer is not None:
+                    self._answers_used.add(sig)
+                if answer is None and not _starts_sentence(sent):
+                    self._record_boundary(sig, left, sent, unit)
+                if answer == "join":
+                    out[-1] = join_boundary(left, sent)
+                    self._boundaries_joined += 1
+                    continue
+            out.append(sent)
+        return out
+
+    def _record_boundary(self, sig: str, left: str, right: str,
+                         unit: Unit) -> None:
+        if sig in self._boundary_seen:
+            self._boundary_seen[sig]["count"] += 1
+            return
+        item = {
+            "sig": sig,
+            "unit": unit.uid,
+            "before": collapse_ws(left)[-80:],
+            "after": collapse_ws(right)[:80],
+            "count": 1,
+            "default": "split",
+            "answer": None,
+        }
+        self._boundary_seen[sig] = item
+        self.boundaries.append(item)
+
+    def _resolve_boundary_sids(self) -> None:
+        """Attach sentence ids once every sentence has its number."""
+        for item in self.boundaries:
+            tail, _sep, head = item["sig"].partition(BOUNDARY_SEP)
+            item["sid_before"] = item["sid_after"] = None
+            for i in range(len(self.sentences) - 1):
+                if (self.sentences[i].text.endswith(tail)
+                        and self.sentences[i + 1].text.startswith(head)):
+                    item["sid_before"] = self.sentences[i].sid
+                    item["sid_after"] = self.sentences[i + 1].sid
+                    break
+
+    def _clean_segment(self, text: str) -> str:
+        """Clean prose that sits outside math spans."""
+        # spacing and page machinery, starred or not: \vspace*{0.2in} was
+        # reaching the sentence stream as a "sentence" of its own
+        text = re.sub(r"\\(?:vspace|hspace|vskip|hskip|kern|rule)\*?"
+                      r"\s*(?:\{[^{}]*\}|\d+\s*[A-Za-z]{2})", " ", text)
+        # a container marker left in prose is a nesting leftover: the content
+        # is already here, only the \begin/\end pair is noise
+        text = re.sub(r"\\(?:begin|end)\s*\{[^{}]*\}\s*(?:\[[^\]]*\])?", " ",
+                      text)
+        text = re.sub(r"\\item(?![A-Za-z])\s*(?:\[[^\]]*\])?", " ", text)
+        # "\ " is a plain space, and so is a backslash that ends a line; both
+        # survive as a stray backslash otherwise
+        text = re.sub(r"\\\s", " ", text)
+        text = drop_command_with_arg(text, ("index", "footnote", "label"))
+
+        def ref_repl(m: "re.Match[str]") -> str:
+            rid = self._next_ref_id()
+            self.formulas.append(FormulaRecord(
+                id=rid, raw=m.group(0), expanded=m.group(0), kind="ref",
+                role="term", ref_target=m.group(2), ref_kind=m.group(1),
+            ))
+            return rid
+
+        text = re.sub(r"\\(eqref|ref|autoref|cref)\{([^}]*)\}", ref_repl, text)
+
+        def cite_repl(m: "re.Match[str]") -> str:
+            rid = self._next_ref_id()
+            self.formulas.append(FormulaRecord(
+                id=rid, raw=m.group(0), expanded=m.group(0), kind="ref",
+                role="term", ref_target=m.group(2), ref_kind="cite",
+            ))
+            return rid
+
+        # a citation is a cross-reference: dropping it leaves a hole in the
+        # sentence ("we refer the reader to  for details")
+        text = re.sub(r"\\(cite[pt]?|nocite|parencite|textcite|autocite"
+                      r"|citeauthor|citeyear|citep|citet)\*?\s*"
+                      r"(?:\[[^\]]*\]\s*){0,2}\{([^}]*)\}", cite_repl, text)
+        text = re.sub(r"\\(url|href)\s*\{([^}]*)\}", lambda m: m.group(2), text)
+        return text
+
+    # -- stage: formula -> placeholder ----------------------------------
+    def _rewrite(self, text: str, unit: Unit) -> Tuple[str, List[FormulaRecord]]:
+        spans = find_math_spans(text)
+        records: List[FormulaRecord] = []
+        out: List[str] = []
+        cursor = 0
+
+        for span in spans:
+            out.append(self._clean_segment(text[cursor: span.start]))
+            before = "".join(out)[-120:]
+            after = text[span.end: span.end + 40]
+            body = span.body.strip()
+            if not body:
+                cursor = span.end
+                continue
+
+            recs = self._make_records(body, span, before, after)
+            records.extend(recs)
+            if not recs:
+                cursor = span.end
+                continue
+
+            prefix = ""
+            tail = "".join(out).rstrip()
+            standalone = (not self.merge_display) or (not tail) or tail[-1] in ".!?:"
+            if span.kind == "display" and standalone and self.keep_standalone:
+                prefix = HARD_BREAK
+
+            placeholder = " and ".join(r.id for r in recs)
+            if len(recs) == 1 and recs[0].role == "proposition" \
+                    and self.proposition_form == "holds":
+                placeholder += " holds"
+
+            affix = recs[0].affix if len(recs) == 1 else None
+            if affix:
+                placeholder += affix
+                cursor = span.end + len(affix)
+            else:
+                cursor = span.end
+
+            trailing = recs[-1].trailing_punct or ""
+            break_after = False
+            if span.kind == "display":
+                break_after, drop = self._display_end(text[span.end:], trailing,
+                                                      recs[-1])
+                if drop:
+                    trailing = ""
+            out.append(prefix + placeholder + trailing)
+            if break_after:
+                out.append(HARD_BREAK)
+
+        out.append(self._clean_segment(text[cursor:]))
+        joined = "".join(out)
+        joined = drop_command_with_arg(joined, ("label",))
+        joined = unwrap_formatting(joined)
+        joined = apply_accents(joined)
+        joined = normalize_dashes_quotes(joined)
+        joined = re.sub(r" +([,;.!?:])", r"\1", joined)
+        return joined, records
+
+    def _record_slot(self, fid: str, slot: dict) -> None:
+        """One phrase that needs a role, deduplicated by the phrase itself."""
+        key = slot.get("key") or slot_key(slot["raw"])
+        item = self._slot_seen.get(key)
+        if item is None:
+            item = {
+                "sig": key,
+                "raw": re.sub(r"\s+", " ", slot["raw"]).strip(),
+                "context": re.sub(r"\s+", " ", slot.get("before", "")
+                                  + "<TXT>" + slot.get("after", ""))[-80:],
+                "formula": fid,
+                "count": 1,
+                "answer": None,
+            }
+            self._slot_seen[key] = item
+            self.slots_pending.append(item)
+        else:
+            item["count"] += 1
+
+    def _display_end(self, rest: str, trailing: str,
+                     rec: FormulaRecord) -> Tuple[bool, bool]:
+        """Does a display formula end its sentence?  (break, drop the mark)
+
+        The character after the formula answers the question; the punctuation
+        inside the formula is what the author wrote and is the fallback.  They
+        disagree about three times in two thousand displays, and both signals
+        are kept so the disagreement can be reviewed.
+        """
+        m = re.search(r"[^\s~]", rest)
+        nxt = rest[m.start()] if m else ""
+        if not nxt:
+            return False, False          # end of the paragraph: nothing to cut
+        if nxt.isupper():
+            # a new sentence.  A comma here means the author joined two
+            # sentences with the wrong mark.
+            if trailing and trailing in ",;":
+                rec.flags.append("mark_dropped")
+                self._note(rec.id, "a new sentence follows but the display ends "
+                                   "with %r; the mark is dropped" % trailing)
+                return True, True
+            return True, False
+        if nxt.islower():
+            # the sentence goes on.  A full stop here was not the end of one.
+            if trailing == ".":
+                rec.flags.append("mark_dropped")
+                self._note(rec.id, "the sentence continues in lower case but the "
+                                   "display ends with '.'; the mark is dropped")
+                return False, True
+            return False, False
+        # an inline formula, a number, a bracket, a reference: the character
+        # says nothing, so the author's punctuation decides
+        if trailing and trailing in ".!?":
+            return True, False
+        if trailing and trailing in ",;":
+            return False, False
+        rec.flags.append("sentence_end_unclear")
+        self._note(rec.id, "display ends without punctuation and an inline "
+                           "formula follows; sentence boundary not decided")
+        return False, False
+
+    def _make_records(self, body: str, span: Span, before: str,
+                      after: str) -> List[FormulaRecord]:
+        """Turn one math span into one or several table records."""
+        parts: List[str] = [body]
+        side: List[str] = []
+        terminal = ""
+
+        if span.kind == "display" and self.split_qquad:
+            raw_parts = [p.strip() for p in split_top_level(body, "\\qquad")]
+            raw_parts = [p for p in raw_parts if p]
+            if len(raw_parts) > 1:
+                last = raw_parts[-1]
+                core_last, punct_last = strip_trailing_punct(last)
+                if core_last.startswith("(") and core_last.endswith(")") \
+                        and len(core_last) > 2:
+                    side.append(core_last)
+                    terminal = punct_last
+                    raw_parts = raw_parts[:-1]
+                cleaned: List[str] = []
+                for k, piece in enumerate(raw_parts):
+                    core, punct = strip_trailing_punct(piece)
+                    if k == len(raw_parts) - 1 and not terminal:
+                        terminal = punct
+                    if core:
+                        cleaned.append(core)
+                if cleaned:
+                    parts = cleaned
+
+        records: List[FormulaRecord] = []
+        for idx, part in enumerate(parts):
+            core, punct = strip_trailing_punct(part)
+            if not core:
+                continue
+            # a commutative diagram is one opaque object: keep the record so the
+            # sentence still has a placeholder, but do not parse the drawing
+            diagram = bool(re.search(
+                r"\\(?:xymatrix\b|begin\{(?:tikzcd|tikzpicture|xy)\})", core))
+            if diagram:
+                core = "\\operatorname{diagram}"
+            core, extra_side = split_side_condition(core)
+            if extra_side:
+                side.append(extra_side)
+            pid = self._next_math_id()
+            core, raw_slots = extract_text_slots(core, self.operator_names,
+                                                 self.slot_roles)
+            text_slots = [{
+                "id": "%s.t%d" % (pid, s["index"]),
+                "raw": s["raw"],
+                "role": s["role"],
+                "before": s["before"].strip(),
+                "after": s["after"].strip(),
+            } for s in raw_slots]
+            for s in raw_slots:
+                if s["role"] == "unclassified":
+                    self._record_slot(pid, s)
+            role, flags, top = classify_role(core, span.kind, before, after,
+                                             raw_slots)
+            if diagram:
+                role, flags = "term", ["diagram"]
+            affix = None
+            if role == "modifier":
+                m = re.match(r"-([A-Za-z]+)", after)
+                if m:
+                    affix = "-" + m.group(1)
+            if idx == len(parts) - 1:
+                punct = terminal or punct
+            rec = FormulaRecord(
+                id=pid, raw=part, expanded=core, kind=span.kind, role=role,
+                env=span.env, label=span.label, affix=affix,
+                trailing_punct=punct if idx == len(parts) - 1 else "",
+                side_conditions=list(side) if idx == len(parts) - 1 else [],
+                text_slots=text_slots,
+                top_relation=top, flags=list(flags),
+                context_before=re.sub(r"\s+", " ", normalize_dashes_quotes(
+                    before.replace(HARD_BREAK, " "))).strip()[-80:],
+                context_after=re.sub(r"\s+", " ", normalize_dashes_quotes(
+                    after.replace(HARD_BREAK, " "))).strip()[:80],
+            )
+            unknown = unknown_commands(core)
+            if unknown:
+                rec.flags.append("unknown_cmd:" + ",".join(unknown))
+                self._note(pid, "formula uses commands not understood: "
+                                + ", ".join(unknown))
+            vague = [s for s in text_slots if s["role"] == "unclassified"]
+            if vague:
+                rec.flags.append("text_slot_unclassified")
+                self._note(pid, "text slot(s) with no role hint: " + ", ".join(
+                    "%s=%r" % (s["id"], s["raw"].strip()) for s in vague))
+            if "has_text" in flags:
+                self._note(pid, "leftover \\text{...} that could not be lifted "
+                                "into a text slot")
+            if "piecewise" in flags:
+                self._note(pid, "piecewise definition; needs a cases node")
+            # a bare run of letters ("xy", "Cf") is a question for the word
+            # table, not a defect: lexicon.py exports it like any other
+            # juxtaposition, so it must not also be reported here
+            if "big_delimiter" in flags and top and top["symbol"] == "=":
+                self._note(pid, "set-builder or large bracket: relation inside "
+                                "the brackets was treated as opaque")
+            records.append(rec)
+        return records
+
+
+# --------------------------------------------------------------------------
+# output
+# --------------------------------------------------------------------------
+
+
+def write_boundary_todo(items: List[dict], path: str) -> None:
+    payload = {
+        "instructions": BOUNDARY_INSTRUCTIONS,
+        "allowed_answers": list(BOUNDARY_ANSWERS),
+        "answer_meaning": {
+            "split": "the full stop ends a sentence",
+            "join": "it does not; the two halves are one sentence",
+        },
+        "meta": {"items": len(items),
+                 "sentences": len({i.get("sid_before") for i in items
+                                   if i.get("sid_before")})},
+        "items": items,
+    }
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+
+def load_boundary_answers(path: str) -> Dict[str, str]:
+    """Read a boundary answer file; refuse anything outside the answer set."""
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    items = data.get("items") if isinstance(data, dict) else data
+    if not isinstance(items, list):
+        raise ValueError("%s: expected a list under 'items'" % path)
+    answers: Dict[str, str] = {}
+    for item in items:
+        sig, answer = item.get("sig"), item.get("answer")
+        if not sig or not answer:
+            continue
+        if answer not in BOUNDARY_ANSWERS:
+            raise ValueError("%s: %r is not one of %s (sig %r)"
+                             % (path, answer, list(BOUNDARY_ANSWERS), sig))
+        answers[sig] = answer
+    return answers
+
+
+def load_slot_roles(path: str = SLOT_TABLE_PATH) -> Dict[str, str]:
+    """The committed phrase -> role table, shared by every paper."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    roles = data.get("roles") if isinstance(data, dict) else data
+    return {k: v for k, v in (roles or {}).items() if v in SLOT_ANSWERS}
+
+
+def write_slot_todo(items: List[dict], path: str) -> None:
+    payload = {
+        "instructions": SLOT_INSTRUCTIONS,
+        "allowed_answers": list(SLOT_ANSWERS),
+        "answer_meaning": {k: v for k, v in zip(
+            SLOT_ANSWERS, ("the condition in {x | ...}", "a whole statement",
+                           "a verb or relation", "the preposition of one",
+                           "the 'if' of an implication",
+                           "the 'then' of an implication",
+                           "a quantifier", "and / or", "'where'", "'otherwise'",
+                           "a name inside a subscript",
+                           "running words, no structure"))},
+        "meta": {"items": len(items),
+                 "occurrences": sum(i.get("count", 1) for i in items)},
+        "items": items,
+    }
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+
+def merge_slot_answers(path: str, table_path: str = SLOT_TABLE_PATH
+                       ) -> Tuple[int, List[Tuple[str, str]]]:
+    """Fold an answered slot list into the shared table; (applied, rejected)."""
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    items = data.get("items") if isinstance(data, dict) else data
+    if not isinstance(items, list):
+        raise ValueError("%s: expected a list under 'items'" % path)
+    try:
+        with open(table_path, encoding="utf-8") as fh:
+            table = json.load(fh)
+    except (OSError, ValueError):
+        table = {}
+    if not isinstance(table, dict) or "roles" not in table:
+        table = {"_about": "Phrase -> role for text inside formulas. Each "
+                           "answer needs only the formula around the phrase.",
+                 "allowed_answers": list(SLOT_ANSWERS),
+                 "roles": table if isinstance(table, dict) else {}}
+    applied, rejected = 0, []
+    for item in items:
+        sig, answer = item.get("sig"), item.get("answer")
+        if not sig or not answer:
+            continue
+        if answer not in SLOT_ANSWERS:
+            rejected.append((sig, answer))
+            continue
+        table["roles"][sig] = answer
+        applied += 1
+    with open(table_path, "w", encoding="utf-8") as fh:
+        json.dump(table, fh, ensure_ascii=False, indent=2, sort_keys=False)
+        fh.write("\n")
+    return applied, rejected
+
+
+def write_outputs(result: Dict[str, object], out_dir: str,
+                  write_tokens: bool = True) -> Dict[str, str]:
+    os.makedirs(out_dir, exist_ok=True)
+    paths = {
+        "sentences": os.path.join(out_dir, "sentences.txt"),
+        "jsonl": os.path.join(out_dir, "sentences.jsonl"),
+        "formulas": os.path.join(out_dir, "formulas.json"),
+        "unresolved": os.path.join(out_dir, "unresolved.log"),
+    }
+    if write_tokens:
+        paths["tokens"] = os.path.join(out_dir, "sentences.tok.txt")
+    sentences = result["sentences"]
+    with open(paths["sentences"], "w", encoding="utf-8") as f:
+        for s in sentences:
+            f.write(s["text"] + "\n")
+    if write_tokens:
+        with open(paths["tokens"], "w", encoding="utf-8") as f:
+            for s in sentences:
+                f.write(" ".join(s["tokens"]) + "\n")
+    with open(paths["jsonl"], "w", encoding="utf-8") as f:
+        for s in sentences:
+            f.write(json.dumps(s, ensure_ascii=False) + "\n")
+    with open(paths["formulas"], "w", encoding="utf-8") as f:
+        json.dump(result["formulas"], f, ensure_ascii=False, indent=2)
+    with open(paths["unresolved"], "w", encoding="utf-8") as f:
+        for line in result["unresolved"]:
+            f.write(line + "\n")
+    return paths
+
+
+# --------------------------------------------------------------------------
+# self test (synthetic snippets only; never reads a .tex file)
+# --------------------------------------------------------------------------
+
+
+def _self_test() -> int:
+    failures = 0
+
+    def check(name: str, cond: bool, detail: str = "") -> None:
+        nonlocal failures
+        if cond:
+            print("  ok   %s" % name)
+        else:
+            failures += 1
+            print("  FAIL %s   %s" % (name, detail))
+
+    def run(tex: str, **kw: object) -> Dict[str, object]:
+        return LatexToNL(**kw).convert(tex)  # type: ignore[arg-type]
+
+    def table(res: Dict[str, object]) -> Dict[str, dict]:
+        return {f["id"]: f for f in res["formulas"]}  # type: ignore[index]
+
+    m_boundary_sig = boundary_sig
+
+    print("[1] constraint vs term")
+    r = run(r"For an integer $d\ge1$, the cube graph $Q_d$ has vertex set "
+            r"$\{0,1\}^d$.")
+    forms = table(r)
+    check("one sentence", len(r["sentences"]) == 1, str(r["sentences"]))
+    check("$d\\ge1$ is a constraint",
+          forms["MATH1"]["role"] == "constraint", forms["MATH1"]["role"])
+    check("constraint split",
+          forms["MATH1"]["top_relation"]["lhs"] == "d"
+          and forms["MATH1"]["top_relation"]["symbol"] == "\u2265",
+          str(forms["MATH1"]["top_relation"]))
+    check("$Q_d$ is a term", forms["MATH2"]["role"] == "term",
+          forms["MATH2"]["role"])
+    check("no dollar left", "$" not in r["sentences"][0]["text"],
+          r["sentences"][0]["text"])
+
+    print("[2] hyphenated modifier")
+    r = run(r"An $i$-face of $Q_K$ is obtained by fixing coordinates.")
+    forms = table(r)
+    check("modifier role", forms["MATH1"]["role"] == "modifier",
+          forms["MATH1"]["role"])
+    check("affix kept", forms["MATH1"]["affix"] == "-face",
+          str(forms["MATH1"]["affix"]))
+    check("token in text", "MATH1-face" in r["sentences"][0]["text"],
+          r["sentences"][0]["text"])
+
+    print("[3] display merges into the sentence")
+    r = run("For $x\\in\\{0,1\\}^d$, write\n\\[\n \\bar x=(1-x_1,\\ldots,"
+            "1-x_d).\n\\]\nThe vertices $x$ and $\\bar x$ are called "
+            "antipodal.")
+    texts = [s["text"] for s in r["sentences"]]
+    check("two sentences", len(texts) == 2, str(texts))
+    check("display merged", "write MATH2." in texts[0], texts[0])
+
+    print("[4] \\qquad splits a multi-formula display")
+    r = run("Let $e_1,\\ldots,e_K$ be the standard basis, and set\n\\[\n"
+            " W=\\left\\{z:\\sum_{a=1}^K z_a=0\\right\\}, \\qquad d=K-1.\n\\]\n")
+    check("three formulas", len(r["formulas"]) == 3, str(len(r["formulas"])))
+    check("joined with and", " and " in r["sentences"][-1]["text"],
+          r["sentences"][-1]["text"])
+    check("set-builder not split",
+          "\\qquad" not in str(table(r)["MATH2"]["expanded"]),
+          str(table(r)["MATH2"]["expanded"]))
+
+    print("[5] trailing parenthetical becomes a side condition")
+    r = run("We claim that\n\\begin{equation}\\label{eq:goal}\n"
+            " c_{i-1}\\equiv c_i\\pmod2\\qquad(1\\le i\\le d).\n\\end{equation}\n")
+    eqs = [f for f in r["formulas"] if f["kind"] == "display"]
+    check("one display record", len(eqs) == 1, str(len(eqs)))
+    check("label recorded", eqs[0]["label"] == "eq:goal", str(eqs[0]["label"]))
+    check("side condition captured",
+          bool(eqs[0]["side_conditions"])
+          and "1\\le i" in eqs[0]["side_conditions"][0],
+          str(eqs[0]["side_conditions"]))
+    check("terminal punctuation kept",
+          r["sentences"][-1]["text"].endswith("."),
+          r["sentences"][-1]["text"])
+
+    print("[6] macro expansion")
+    r = run("\\newcommand{\\R}{\\mathbb R}\nThe maps $\\ell:W\\to\\R$ exist.")
+    check("macro expanded", "\\mathbb R" in r["formulas"][0]["expanded"],
+          r["formulas"][0]["expanded"])
+    check("definition line dropped",
+          "newcommand" not in str(r["sentences"]),
+          str(r["sentences"]))
+
+    print("[7] citations, refs, accents")
+    r = run("Solt\\'esz~\\cite{Soltesz} proved this in Theorem~\\ref{thm:main}.")
+    txt = r["sentences"][0]["text"]
+    check("citation gone", "Soltesz" not in txt, txt)
+    check("accent applied", "Solt\u00e9sz" in txt, txt)
+    check("ref placeholder", "REF1" in txt, txt)
+    refs = [f for f in r["formulas"] if f["kind"] == "ref"]
+    check("ref target", bool(refs) and refs[0]["ref_target"] == "thm:main",
+          str(refs))
+
+    print("[8] abbreviations do not split")
+    r = run("Let $x$ be a vertex, e.g. $x=(0,1)$. Then $x$ is fine.")
+    check("two sentences", len(r["sentences"]) == 2,
+          str([s["text"] for s in r["sentences"]]))
+
+    print("[9] theorem environment labelling")
+    r = run("\\section{Main}\n\\begin{theorem}[Norine]\n\\label{thm:main}\n"
+            "Let $n\\ge2$. Then some vertex $y$ is joined to $\\bar y$.\n"
+            "\\end{theorem}\n")
+    s0 = r["sentences"][0]
+    check("unit id from label", s0["unit"] == "thm:main", s0["unit"])
+    check("env recorded", s0["env"] == "theorem", s0["env"])
+    check("section recorded", s0["section"] == "Main", s0["section"])
+    check("speech act definition", s0["speech_act"] == "definition",
+          s0["speech_act"])
+
+    print("[10] enumerate items are separate units")
+    r = run("\\begin{lemma}\n\\begin{enumerate}\n\\item The entries are "
+            "distinct.\n\\item If $q(x)=(a,b)$, then $q(\\bar x)=(b,a)$.\n"
+            "\\end{enumerate}\n\\end{lemma}\n")
+    check("one sentence per item", len(r["sentences"]) == 2,
+          str([s["text"] for s in r["sentences"]]))
+    check("item units differ",
+          r["sentences"][0]["unit"] != r["sentences"][1]["unit"])
+
+    print("[11] bibliography dropped")
+    r = run("Text $x$.\n\\begin{thebibliography}{10}\n\\bibitem{a} A. Author, "
+            "Title, 2020.\n\\end{thebibliography}\n")
+    check("no bib sentence",
+          all("Author" not in s["text"] for s in r["sentences"]),
+          str([s["text"] for s in r["sentences"]]))
+
+    print("[12] unknown command reported")
+    r = run("We have $\\weirdop(x)=0$.")
+    check("unresolved logged", any("\\weirdop" in u for u in r["unresolved"]),
+          str(r["unresolved"]))
+
+    print("[12b] \\text{} inside a formula becomes a text slot")
+    r = run("If $q(x)=(a,b)$, then $u\\mapsto\\ell(u)\\ \\text{has rank }h"
+            "\\text{ on }U$.")
+    f = [x for x in r["formulas"] if x["text_slots"]][0]
+    check("two slots", len(f["text_slots"]) == 2, str(f["text_slots"]))
+    check("placeholder in formula", "<TXT1>" in f["expanded"], f["expanded"])
+    check("role of 'has rank'", f["text_slots"][0]["role"] == "predicate",
+          f["text_slots"][0]["role"])
+    check("raw kept", f["text_slots"][0]["raw"].strip() == "has rank",
+          f["text_slots"][0]["raw"])
+    check("no manual-review note",
+          not any("embeds natural language" in u for u in r["unresolved"]),
+          str(r["unresolved"]))
+
+    print("[12c] an upright name is an operator, not a text slot")
+    r = run("We have $\\textup{Ric}(S)\\ge 0\\quad\\text{for every } S"
+            "\\in C_{\\textup{PIC}}$ and $\\textbf{v}=0$ and $n\\text{ even}$.")
+    f = r["formulas"][0]
+    check("name kept in formula", "\\operatorname{Ric}(S)" in f["expanded"],
+          f["expanded"])
+    check("label kept in subscript", "C_{\\operatorname{PIC}}" in f["expanded"],
+          f["expanded"])
+    check("phrase is still a slot",
+          [s["raw"] for s in f["text_slots"]] == ["for every "],
+          str(f["text_slots"]))
+    check("raw untouched", "\\textup{Ric}" in f["raw"], f["raw"])
+    check("names reported", r["operator_names"] == {"Ric": 1, "PIC": 1},
+          str(r["operator_names"]))
+    check("single letter left alone",
+          len(r["formulas"][1]["text_slots"]) == 1, str(r["formulas"][1]))
+    check("word with a space inside the braces left alone",
+          [s["raw"] for s in r["formulas"][2]["text_slots"]] == [" even"],
+          str(r["formulas"][2]))
+
+    print("[12c2] text slots are judged per phrase, from a data file")
+    r = run("We have $\\text{for all } i$ and $\\text{~or~}$ and "
+            "$\\text{whatever it takes}$.")
+    f = r["formulas"]
+    check("a judged phrase gets its role",
+          [s["role"] for s in f[0]["text_slots"]] == ["scope"],
+          str(f[0]["text_slots"]))
+    check("~ is the same as a space",
+          [s["role"] for s in f[1]["text_slots"]] == ["connective"],
+          str(f[1]["text_slots"]))
+    pend = r["slots_pending"]
+    check("an unjudged phrase is listed once",
+          len(pend) == 1 and pend[0]["sig"] == "whatever it takes"
+          and pend[0]["count"] == 1, str(pend))
+    r = run("A $\\text{odd phrase}$ then $\\text{odd phrase}$.")
+    check("the same phrase is listed once with a count",
+          len(r["slots_pending"]) == 1
+          and r["slots_pending"][0]["count"] == 2, str(r["slots_pending"]))
+    r = run("A $\\text{odd phrase}$.", slot_roles={"odd phrase": "predicate"})
+    check("a supplied answer is used",
+          r["formulas"][0]["text_slots"][0]["role"] == "predicate"
+          and not r["slots_pending"], str(r["formulas"][0]["text_slots"]))
+    with tempfile.TemporaryDirectory() as d:
+        p, table = os.path.join(d, "todo.json"), os.path.join(d, "t.json")
+        write_slot_todo(r["slots_pending"] or [{
+            "sig": "odd phrase", "raw": "odd phrase", "answer": "predicate"}], p)
+        data = json.load(open(p, encoding="utf-8"))
+        for item in data["items"]:
+            item["answer"] = "condition"
+        json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        applied, rejected = merge_slot_answers(p, table)
+        check("answers fold into the table",
+              applied == 1 and not rejected
+              and load_slot_roles(table).get("odd phrase") == "condition",
+              str((applied, rejected, load_slot_roles(table))))
+
+    print("[12d] a text slot is not the relations < and >")
+    r = run("We get \\[ f(x)\\quad\\text{for every } x. \\] Also "
+            "$u\\mapsto\\ell(u)\\ \\text{has rank }h\\text{ on }U$ and "
+            "$\\textstyle{\\sum_i a_i}=1$.")
+    f = r["formulas"]
+    check("slot alone gives no relation", f[0]["role"] == "term"
+          and "relation_chain" not in f[0]["flags"], str(f[0]))
+    check("predicate slot is the relation",
+          f[1]["role"] == "proposition"
+          and f[1]["top_relation"]["symbol"] == "has rank"
+          and f[1]["top_relation"]["rhs"].startswith("h"), str(f[1]))
+    check("\\textstyle is not leftover text",
+          "has_text" not in f[2]["flags"] and not r["unresolved"],
+          str(f[2]["flags"]) + str(r["unresolved"]))
+
+    print("[12e] multi-line displays stay whole")
+    r = run("We get\n\\allowdisplaybreaks{\n\\begin{align}\n a &= b, \\\\\n"
+            " c &= d.\n\\end{align}}\nNext we stop.")
+    texts = [s["text"] for s in r["sentences"]]
+    check("wrapped display is lifted", texts == ["We get MATH1.",
+                                                 "Next we stop."], str(texts))
+    r = run("We get\n\\begin{equation}\\begin{split} a &= b + c \\\\ "
+            "& \\qquad + d. \\end{split}\\end{equation}\nNext we stop.")
+    f = r["formulas"]
+    check("split block is one record", len(f) == 1
+          and "\\begin{split}" in f[0]["expanded"]
+          and f[0]["expanded"].rstrip().endswith("\\end{split}"), str(f))
+    check("full stop found before \\end", f[0]["trailing_punct"] == "."
+          and "period_added" not in f[0]["flags"]
+          and "d." not in f[0]["expanded"], str(f[0]))
+    r = run("We get\n\\begin{align} a &= b \\\\ &\\qquad + c, \\notag "
+            "\\end{align}\nwhere $c$ is big.")
+    texts = [s["text"] for s in r["sentences"]]
+    check("row-leading \\qquad is indentation",
+          len([x for x in r["formulas"] if x["kind"] == "display"]) == 1,
+          str(r["formulas"]))
+    check("comma before \\notag keeps the sentence going",
+          texts == ["We get MATH1, where MATH2 is big."], str(texts))
+    r = run("We get \\[ a=b, \\qquad c=d. \\]")
+    check("a real \\qquad still separates two statements",
+          len(r["formulas"]) == 2, str(r["formulas"]))
+
+    print("[12e2] \\ifdefined blocks, and diagrams")
+    r = run("\\documentclass{article}\n\\newcommand*{\\SHOWPROOFS}{}\n"
+            "\\begin{document}\n"
+            "A first claim.\n\\ifdefined\\SHOWPROOFS\nProof of it.\n\\fi\n"
+            "A second claim.\n\\ifdefined\\SHOWDETAIL\nHidden detail.\n\\fi\n"
+            "\\end{document}\n")
+    texts = [s["text"] for s in r["sentences"]]
+    check("defined block kept, undefined dropped",
+          texts == ["A first claim.", "Proof of it.", "A second claim."],
+          str(texts))
+    r = run("\\ifdefined\\A\none\n\\else\ntwo\n\\fi\n")
+    check("the else branch wins when the name is undefined",
+          [s["text"] for s in r["sentences"]] == ["two"],
+          str([s["text"] for s in r["sentences"]]))
+    r = run("We have\n\\[\\begin{tikzcd} A \\arrow[r] & B \\end{tikzcd}\\]\n"
+            "and that is all.")
+    f = r["formulas"]
+    check("tikzcd becomes one diagram record",
+          len(f) == 1 and "diagram" in f[0]["flags"]
+          and f[0]["expanded"] == "\\operatorname{diagram}",
+          str(f))
+    check("no unknown command from the drawing",
+          not any("arrows" in u for u in r["unresolved"]),
+          str(r["unresolved"]))
+
+    print("[12f] what ends the sentence after a display")
+    r = run("We say that $T$ is PIC if\n\\begin{equation} Z(T)\\ge 0 \\end{equation}\n"
+            "for every frame $F$.")
+    check("no punctuation, lower case: one sentence",
+          [s["text"] for s in r["sentences"]]
+          == ["We say that MATH1 is PIC if MATH2 for every frame MATH3."],
+          str([s["text"] for s in r["sentences"]]))
+    check("nothing added, nothing to review",
+          "period_added" not in r["formulas"][1]["flags"] and not r["unresolved"],
+          str(r["formulas"][1]["flags"]) + str(r["unresolved"]))
+
+    r = run("We compute\n\\begin{equation} x = 1 \\end{equation}\n"
+            "Taking traces we get $y$.")
+    check("no punctuation, capital: split without adding a period",
+          [s["text"] for s in r["sentences"]]
+          == ["We compute MATH1", "Taking traces we get MATH2."],
+          str([s["text"] for s in r["sentences"]]))
+
+    r = run("We prove that\n\\begin{equation} x = 1. \\end{equation}\n"
+            "for every frame.")
+    check("full stop but lower case: kept in one sentence",
+          [s["text"] for s in r["sentences"]]
+          == ["We prove that MATH1 for every frame."],
+          str([s["text"] for s in r["sentences"]]))
+    check("dropped mark flagged and logged",
+          "mark_dropped" in r["formulas"][0]["flags"]
+          and any("lower case" in u for u in r["unresolved"]),
+          str(r["formulas"][0]["flags"]) + str(r["unresolved"]))
+    check("the mark stays in the record",
+          r["formulas"][0]["trailing_punct"] == ".", str(r["formulas"][0]))
+
+    r = run("We bound $a$ and $b$\n\\begin{align} a &\\le b, \\end{align}\n"
+            "Summing over $i$ we get $c$.")
+    check("comma but capital: split",
+          [s["text"] for s in r["sentences"]]
+          == ["We bound MATH1 and MATH2 MATH3",
+              "Summing over MATH4 we get MATH5."],
+          str([s["text"] for s in r["sentences"]]))
+    check("the comma does not reach the text",
+          "," not in r["sentences"][0]["text"],
+          r["sentences"][0]["text"])
+
+    r = run("We have\n\\[ x = 1 \\]\n$y$ is positive.")
+    check("inline formula next: undecided, logged",
+          "sentence_end_unclear" in r["formulas"][0]["flags"]
+          and any("not decided" in u for u in r["unresolved"]),
+          str(r["formulas"][0]["flags"]) + str(r["unresolved"]))
+
+    r = run("We compute\n\\[ x = 1 \\]")
+    check("nothing follows: no mark invented",
+          [s["text"] for s in r["sentences"]] == ["We compute MATH1"]
+          and "period_added" not in r["formulas"][0]["flags"],
+          str([s["text"] for s in r["sentences"]]))
+
+    print("[12g] a full stop before a lower-case word is sent to review")
+    tex = ("We use the notation $x$ and so on. this half starts lower case "
+           "and continues.")
+    r = run(tex)
+    b = r["sentence_boundaries"]
+    check("one doubtful break recorded", len(b) == 1, str(b))
+    check("the stopping point is kept", len(r["sentences"]) == 2,
+          str([s["text"] for s in r["sentences"]]))
+    check("default answer is split", b[0]["default"] == "split"
+          and b[0]["answer"] is None, str(b[0]))
+
+    sig = m_boundary_sig("We use the notation MATH1 and so on.",
+                         "this half starts lower case and continues.")
+    check("signature is built from the two halves", b[0]["sig"] == sig,
+          "%r != %r" % (b[0]["sig"], sig))
+
+    r = run(tex, sentence_answers={sig: "join"})
+    check("answer join merges the two halves",
+          [s["text"] for s in r["sentences"]]
+          == ["We use the notation MATH1 and so on this half starts lower case "
+              "and continues."],
+          str([s["text"] for s in r["sentences"]]))
+    check("nothing left to review", not r["sentence_boundaries"],
+          str(r["sentence_boundaries"]))
+
+    r = run("We use $x$. This half starts upper case.")
+    check("a capital after the stop is not reviewed",
+          not r["sentence_boundaries"] and len(r["sentences"]) == 2,
+          str(r["sentence_boundaries"]))
+
+    r = run("We stop here. (See Figure 3 for the rest.) Then we go on.")
+    check("a bracket then a capital is a sentence start too",
+          not r["sentence_boundaries"], str(r["sentence_boundaries"]))
+
+    r = run("This is one sentence. and again. This is one sentence. and again.")
+    check("repeated signature counted once",
+          len(r["sentence_boundaries"]) == 1
+          and r["sentence_boundaries"][0]["count"] == 2,
+          str(r["sentence_boundaries"]))
+
+    print("[12h] the boundary answer file")
+    r = run("We use the notation $x$ and so on. this half continues.")
+    check("one item to answer", len(r["sentence_boundaries"]) == 1,
+          str(r["sentence_boundaries"]))
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "sentence_todo.json")
+        write_boundary_todo(r["sentence_boundaries"], p)
+        got = load_boundary_answers(p)
+        check("round trip without answers is empty", got == {}, str(got))
+        data = json.load(open(p, encoding="utf-8"))
+        check("allowed answers listed", data["allowed_answers"] == ["split",
+                                                                   "join"],
+              str(data.get("allowed_answers")))
+        for item in data["items"]:
+            item["answer"] = "join"
+        json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        check("answers load by signature",
+              list(load_boundary_answers(p).values()) == ["join"],
+              str(load_boundary_answers(p)))
+        for item in data["items"]:
+            item["answer"] = "unsure"
+        json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        try:
+            load_boundary_answers(p)
+            ok = False
+        except ValueError:
+            ok = True
+        check("an answer outside the set is refused", ok, "no error raised")
+
+    print("[13] long sentence flagged")
+    r = run("Let $x$ be " + " ".join(["very"] * 100) + " long.")
+    check("spring flag set",
+          any("too_long_for_spring" in s["flags"] for s in r["sentences"]),
+          str([s["flags"] for s in r["sentences"]]))
+
+    print("[14] proposition form option")
+    r = run("We have $p(y)\\ne p(\\bar y)$.", proposition_form="holds")
+    check("holds appended", "MATH1 holds" in r["sentences"][0]["text"],
+          r["sentences"][0]["text"])
+
+    print("[15] tokenisation")
+    r = run(r"An $i$-face of Norine's cube, e.g. $Q_K$, is red-blue.")
+    toks = r["sentences"][0]["tokens"]
+    check("placeholder with affix kept whole", "MATH1-face" in toks, str(toks))
+    check("hyphenated compound kept whole", "red-blue" in toks, str(toks))
+    check("possessive split", "Norine" in toks and "'s" in toks, str(toks))
+    check("abbreviation one token", "e.g." in toks, str(toks))
+    check("punctuation separate", "," in toks and "." in toks, str(toks))
+    check("round trip",
+          "".join(toks) == re.sub(r"\s+", "", r["sentences"][0]["text"]),
+          str(toks))
+    check("tokens on every sentence",
+          all(s["tokens"] for s in r["sentences"]))
+    r = run("Kirchweger et al. improved this to $O(n)$, and Hollom did too.")
+    toks = r["sentences"][0]["tokens"]
+    check("et al. keeps its dot", "al." in toks and "." not in toks[:-1],
+          str(toks))
+    check("et al. does not split the sentence", len(r["sentences"]) == 1,
+          str([s["text"] for s in r["sentences"]]))
+    r = run("We need $x$ such that $f(x)=0$, and $y$ s.t. $g(y)=1$.")
+    toks = r["sentences"][0]["tokens"]
+    check("s.t. is one token", "s.t." in toks, str(toks))
+    r = run("Cited after J. Smith and co., see w.l.o.g. the case $n=1$.")
+    toks = r["sentences"][0]["tokens"]
+    check("unknown abbreviation keeps its dot",
+          "J." in toks and toks.count(".") == 1, str(toks))
+
+    print()
+    if failures:
+        print("%d check(s) failed" % failures)
+        return 1
+    print("all checks passed")
+    return 0
+
+
+# --------------------------------------------------------------------------
+# cli
+# --------------------------------------------------------------------------
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Turn a LaTeX maths paper into plain sentences plus a "
+                    "formula table for DepCCG / SPRING.")
+    parser.add_argument("tex", nargs="?", help="input .tex file")
+    parser.add_argument("-o", "--out", default="nlprep_out",
+                        help="output directory (default: nlprep_out)")
+    parser.add_argument("--proposition-form", choices=("bare", "holds"),
+                        default="bare",
+                        help="leave a propositional placeholder bare (MATH7) "
+                             "or add a verb (MATH7 holds)")
+    parser.add_argument("--max-words", type=int, default=90,
+                        help="flag sentences longer than this; SPRING drops "
+                             "input above 100 words")
+    parser.add_argument("--no-merge-display", action="store_true",
+                        help="never merge display maths into the sentence")
+    parser.add_argument("--no-split-qquad", action="store_true",
+                        help="keep a multi-formula display as one record")
+    parser.add_argument("--no-tok", action="store_true",
+                        help="do not write sentences.tok.txt (the "
+                             "space-separated token stream)")
+    parser.add_argument("--tok-mode", choices=("ptb", "space"), default="ptb",
+                        help="'ptb' splits punctuation off (matches CCGbank); "
+                             "'space' splits on whitespace only")
+    parser.add_argument("--limit", type=int, default=0,
+                        help="print the first N sentences on stdout")
+    parser.add_argument("--sentence-todo", metavar="PATH", default=None,
+                        help="where to write the doubtful sentence breaks "
+                             "(default: <out>/sentence_todo.json)")
+    parser.add_argument("--merge-sentence-answers", metavar="PATH",
+                        help="answer file for the doubtful sentence breaks")
+    parser.add_argument("--slot-todo", metavar="PATH", default=None,
+                        help="phrases inside \\text{...} that still need a "
+                             "role (default: <out>/slot_todo.json)")
+    parser.add_argument("--merge-slot-answers", metavar="PATH",
+                        help="answered slot list; folded into data/slot_roles.json")
+    parser.add_argument("--slot-table", metavar="PATH", default=SLOT_TABLE_PATH,
+                        help="phrase -> role table (default: data/slot_roles.json)")
+    parser.add_argument("--style", action="append", metavar="PATH",
+                        default=[],
+                        help="extra .sty file; the ones loaded by the paper "
+                             "from its own directory are read automatically")
+    parser.add_argument("--self-test", action="store_true",
+                        help="run built-in checks on synthetic snippets")
+    args = parser.parse_args(argv)
+
+    if args.self_test:
+        return _self_test()
+    if not args.tex:
+        parser.error("no input file given (or use --self-test)")
+
+    with open(args.tex, "r", encoding="utf-8") as f:
+        tex = f.read()
+
+    answers = {}
+    if args.merge_sentence_answers:
+        answers = load_boundary_answers(args.merge_sentence_answers)
+    if args.merge_slot_answers:
+        used, rejected = merge_slot_answers(args.merge_slot_answers,
+                                            args.slot_table)
+        for sig, answer in rejected:
+            print("rejected slot answer %r: %r is not one of %s"
+                  % (sig, answer, list(SLOT_ANSWERS)))
+        print("slot answers folded into %s: %d"
+              % (os.path.basename(args.slot_table), used))
+    conv = LatexToNL(
+        proposition_form=args.proposition_form,
+        max_words=args.max_words,
+        merge_display=not args.no_merge_display,
+        split_qquad=not args.no_split_qquad,
+        tok_mode=args.tok_mode,
+        sentence_answers=answers,
+        style_paths=args.style,
+        base_dir=os.path.dirname(os.path.abspath(args.tex)),
+        slot_roles=load_slot_roles(args.slot_table),
+    )
+    result = conv.convert(tex)
+    paths = write_outputs(result, args.out, write_tokens=not args.no_tok)
+
+    print("sentences : %d" % len(result["sentences"]))
+    print("formulas  : %d" % len(result["formulas"]))
+    print("unresolved: %d" % len(result["unresolved"]))
+    if answers:
+        print("boundaries joined from answers: %d" % result["boundaries_joined"])
+        for sig in result["answers_unused"]:
+            print("  unused answer: %r" % sig)
+    if result.get("styles"):
+        print("style files read: " + ", ".join(result["styles"]))
+    if result.get("unwrapped_envs"):
+        print("environments unwrapped: " + ", ".join(
+            "%s x%d" % kv for kv in sorted(result["unwrapped_envs"].items(),
+                                           key=lambda kv: -kv[1])))
+    todo_path = args.sentence_todo or os.path.join(args.out,
+                                                   "sentence_todo.json")
+    pending = [b for b in result["sentence_boundaries"] if not b.get("answer")]
+    if pending:
+        write_boundary_todo(result["sentence_boundaries"], todo_path)
+        print("sentence breaks to judge: %d -> %s" % (len(pending), todo_path))
+    elif os.path.exists(todo_path):
+        os.remove(todo_path)
+    slot_path = args.slot_todo or os.path.join(args.out, "slot_todo.json")
+    if result["slots_pending"]:
+        write_slot_todo(result["slots_pending"], slot_path)
+        print("text slots to judge: %d phrases (%d uses) -> %s"
+              % (len(result["slots_pending"]),
+                 sum(i["count"] for i in result["slots_pending"]), slot_path))
+    elif os.path.exists(slot_path):
+        os.remove(slot_path)
+    names = result.get("operator_names") or {}
+    if names:
+        # a judgement the script made on its own: show it, so a wrong one
+        # (an English word taken for a name) is seen at a glance
+        print("upright names read as operators: " + ", ".join(
+            "%s x%d" % kv for kv in sorted(names.items(),
+                                           key=lambda kv: (-kv[1], kv[0]))))
+    for label, path in paths.items():
+        print("  %-10s %s" % (label, path))
+
+    if args.limit:
+        print()
+        for s in result["sentences"][: args.limit]:
+            print("%-6s %s" % (s["sid"], s["text"]))
+            print("       %s" % " ".join(s["tokens"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,205 @@
+
+
+
+\section{An \enquote{Exponential map} for Thurston's metric} \label{sec:exponential}
+
+ The goal of this section is to consider the \enquote{visual boundary} of the Thurston metric (Theorem  \ref{thm:exponentialmap}), and define two distinct versions of a Thurston geodesic flow.
+ 
+ Recall that a harmonic stretch line is a limit of a sequence of harmonic map rays.  By Theorem \ref{thm:unique:HSR}, for any two distinct hyperbolic surfaces $Y, Z\in \T(S)$, there is a unique  harmonic stretch line proceeding from $Y$ to $Z$. Here we extend this to the following, where a {\it harmonic stretch ray} is a  ray contained in some harmonic stretch line with the induced orientation (Recall that a harmonic stretch line admits a canonical orientation).
+ \begin{theorem}
+ \label{thm:uniqueness:HSR:ray}
+ 
+ For any  hyperbolic surface $Y\in \T(S)$ and any projective measured lamination $[\beta]\in\PML(S)$, there is a unique  harmonic stretch ray from $Y$ which converges to $[\beta]$ in the Thurston compactification.
+ \end{theorem}
+ 
+  {\it Convention.} In the remainder of this section, to simplify the notation, we will denote the dual tree $(T_\beta,2d)$  by $T_\beta$. 
+ 
+  %==================
+  %===================
+ \subsection{Optimal equivariant Lipschitz maps to trees} 
+ \label{sec:stretchline:end}
+ Let $\beta$ be a representative of $[\beta]\in\PMF(S)=\PML(S)$. Let $T_\beta$ be the dual tree of the lift to the universal cover of $\beta$.
+  Let $L$ be the least Lipschitz constant of equivariant (surjective) maps from the universal cover $\widetilde{Y}$ to $T_\beta$. Then  
+ \begin{equation}\label{eq:lower:lip}
+     L\geq \sup_{\mu\in\ML(S)}\frac{2i(\beta,\mu)}{\ell_Y(\mu)},
+ \end{equation} 
+ where the convention on the metric on the (dual) tree $T_{\beta}$ implies that lengths on the tree are measured by the intersection number $2i(\beta,\mu)$.
+ (Later we will see that the two quantities are actually equal.)  For each $0<t<L^{-1}$, consider the energy difference function $E(\cdot,Y)-t^2 E(\cdot,T_\beta)$ on $\T(S)$.   Tholozan's argument (cf. the proof of Lemma~\ref{lem:equal:enery}) gives a unique minimizer $X_t \in\T(S)$.  Moreover, for each $0<r<L^{-1}$, the vertical foliation of $\Hopf(X_r,Y)$ is exactly $r\beta$.  Letting $r\to L^{-1}$ and using Lemma \ref{lem:precompactness} , we obtain a convergent subsequence $f_n: X_{r_n}\to Y$ which converges to a harmonic diffeomorphism $f_\infty:X_\infty \to Y\setminus \lambda$ for some chain-recurrent lamination $\lambda$. Correspondingly, the push forward of the vertical foliation of $\Hopf(f_\infty)$ via $f_\infty$  extends to a measured foliation on $Y$ which is exactly $L^{-1}\beta$, viewed  as the limit of ${r_n}\beta$ as $n\to\infty$. Therefore, by Proposition \ref{prop:convergencestretchlines:PML}, the piecewise harmonic stretch line determined by $f_\infty$ converges to $[\beta]\in\PML(S)$.  
+ 
+ 
+ Recall that in terms of the natural coordinates of $\Hopf(f_\infty)$ ($\Hopf(f_\infty)=dz^2$),  the pullback of the hyperbolic metric on $Y\setminus\lambda$ via $f_\infty$ to $X_\infty$ is 
+ $$  2(\cosh\G+1)dx^2+2(\cosh\G-1)dy^2$$
+ where $\G=\log(1/|\nu|)$ and $\nu$  is the Beltrami differential of $f_\infty$ (see (\ref{eq:pullback:metric:2})). Let $\pi:\widetilde{X_\infty}\to L^{-1} T_\beta$ be the projection map along leaves of vertical foliations of $\Hopf(\widetilde{f_\infty})$.  By the definition of $T_\beta$,  the pullback metric of $T_\beta$  on $\widetilde{X_\infty}$ via $\pi$ is exactly $4dx^2$.
+ Then the composition map $\pi\circ \widetilde{f_\infty}^{-1}:\widetilde{Y}\setminus\widetilde{\lambda}\to L^{-1}T_\beta$ is a Lipschitz map with (pointwise) Lipschitz constant $\sqrt{2/({\cosh\G+1})}<1$. Moreover, by Lemma \ref{lem:Minsky:decay}, the (pointwise) Lipschitz constant of $\pi\circ \widetilde{f_\infty}^{-1}$ along horizontal leaves tends to $1$ as the distance to zeros of $\Hopf(\widetilde{f_\infty})$ goes to infinity.  Therefore, $\pi\circ \widetilde{f_\infty}^{-1}:\widetilde{Y}\setminus\widetilde{\lambda}\to L^{-1} T_\beta$ extends to 
+  a Lipschitz map $\widetilde{Y}\to T_\beta$ whose restriction to  the  geodesic lamination $\widetilde{\lambda}$ is an affine map of factor $L$ and which has (pointwise) Lipschitz constant strictly less than $L$ outside $\widetilde{\lambda}$. 
+ Since $\lambda$, the projection of $\widetilde{\lambda}$ to $Y$, is chain-recurrent, there exists a sequence of multicurves $\mu_n$ whose support converges to $\lambda$ in the Hausdorff topology. Consequently,  
+ $$\lim_{n\to\infty}\frac{2i(\beta,\mu_n)}{\ell_Y(\mu_n)}=L.$$ 
+ Combining this with (\ref{eq:lower:lip}), we see that 
+ $$ L=\sup_{\mu\in\ML(S)}\frac{2i(\beta,\mu)}{\ell_Y(\mu)}. $$ 
+  Moreover, this implies that every optimal Lipschitz map from $\widetilde{Y} $ to $T_\beta$ would maximally stretch $\widetilde{\lambda}$.  We define $\widetilde{\lambda}$ to be the \textit{maximally stretched lamination} from $Y$ to $T_\beta$, denoted by $\Lambda(Y,T_\beta)$.  
+  
+  Using an argument analogous to the proof of Proposition \ref{prop:ad:existence}, we see that the family of harmonic map rays $\HR_{X_r,Y}$ determined by the harmonic  map $f_r:X_r\to Y$ contains a sequence which converges to a  harmonic stretch line, as $r$ approaches $L^{-2}$.  
+  
+ In the remainder of this section, we set $L:=\sup\limits_{\mu\in\MF(S)}\frac{2i(\beta,\mu)}{\ell_Y(\mu)}$.
+ We summarize the above discussion in the first two statements in the following, while the third statement follows (as discussed) from Proposition \ref{prop:convergencestretchlines:PML}.
+ \begin{proposition}\label{prop:optimallip:trees}
+ Let $Y\in\T(S)$ and $\beta\in\MF(S)$. Let $T_\beta$ be the tree dual to the lift of $\beta$ to the universal cover $\widetilde{S}$. Then we have the following.
+ \begin{itemize}
+     \item There exists a  harmonic stretch ray $\HSR_{Y,\beta}$ which starts at $Y$ and which maximally stretches along the maximally stretched lamination $\Lambda(Y,T_\beta)$.
+    \item There exists an equivariant  Lipschitz map $f:\widetilde{Y}\to T_\beta$ whose restriction to the maximally stretched lamination $\Lambda(Y,T_\beta)$ is an affine map of factor $L$ and which has (pointwise) Lipschitz constant strictly less than $L$ outside $\Lambda(Y,T)$. 
+    \item The ray $\HSR_{Y,\beta}$ converges to $[\beta]$ in Thurston's compactification.
+ \end{itemize} 
+ \end{proposition}
+  
+ 
+ 
+ \remark In \cite{Tabak1985}, Tabak proved that the push forward of $\Hopf(f_t:X_t\to Y)$ is a subsonic $\rho$-holomorphic quadratic differential on $Y$ with $\rho:Y\times[0,1/4)\to \R$ defined by $\rho(y,r)=(1-4r)^{-1/2}$.  In \cite{Sibner1970}, Sibner-Sibner proved a nonliear Hodge-De Rham theorem which states that for any measured foliation $\beta\in\MF(S)$, there exists a threshold value $t_0>0$ such that for all $0<t<t_0$, there exists a unique subsonic $\rho$-holomorphic quadratic  differential whose vertical foliation is $t\beta$. The discussion above gives a different proof of Sibner-Sibner's result for the very specific $\rho$ defined above  and  describes explicitly $L^{-1}$ as the threshold value of $\beta$.
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ %=====================
+ %=====================
+ \subsection{Admissible triples of $(Y,T_\beta)$}
+ Having established the maximally stretched lamination $\widetilde{\lambda}$ from $\widetilde{Y}$ to $T_\beta$, we are now in a position to consider admissible triples for $\widetilde{Y}$ and $T_\beta$, in the same way as in Section \ref{subsec:admissible:triples}.  Combining the construction of harmonic stretch lines and the discussion in Section \ref{sec:stretchline:end}, we see that every harmonic stretch ray which starts at $Y$ and which converges to $[\beta]\in\PML(S)$ in Thurston's compactification gives an optimal equivariant Lipschitz map $f:\widetilde{Y}\to T_\beta$ whose restriction to  $\widetilde{\lambda}$ is an affine map of factor $L$ and which has (pointwise) Lipschitz constant strictly less than $L$ outside $\widetilde{\lambda}$. 
+ 
+ \begin{definition}\label{def:ad:triples:trees}
+  A triple $(X,\tilde{f},\tilde{h})$ is said to be \textit{admissible} if the following hold:
+  \begin{enumerate}[(i)]
+       \item $X$ is a punctured Riemann surface (possibly disconnected);
+       \item  $\tilde{f}:\widetilde{X}\to \widetilde{Y}\backslash\widetilde{\lambda}$  is an equivariant harmonic diffeomorphism   and $\tilde{h}:\widetilde{X}\to L^{-1} T_\beta$ is an equivariant harmonic map with meromorphic Hopf differentials satisfying $\Hopf(\tilde{f})=\Hopf(\tilde{h})$;
+       \item the piecewise harmonic stretch line defined by the quotient map $f:X\to Y\setminus\lambda$ of $\tilde{f}:\widetilde{X}\to \widetilde{Y}\backslash\widetilde{\lambda}$ is a harmonic stretch line. 
+    \end{enumerate}
+\end{definition}
+ \remark By Proposition \ref{prop:convergencestretchlines:PML}, item (ii) implies  that the harmonic stretch line defined by $f:X\to Y\setminus \lambda$ converges to $[\beta]\in\PML(S)$. Moreover, the composition map $\tilde{h}\circ \tilde{f}^{-1}$ extends to an equivariant 1-Lipschitz  map from $\widetilde{Y}$ to $T_\beta$. 
+ 
+  \begin{definition}
+   Two admissible triples $(\widetilde{X},\tilde{f},\tilde{h})$ and $(\widetilde{X}',\tilde{f}',\tilde{h}')$  of $(Y,T_\beta)$ are said to be \textit{equivalent} if there exists a conformal map $\eta: \widetilde{X}\to \widetilde{X}'$ such that $\tilde{f}=\tilde{f}'\circ\eta$. 
+ \end{definition}
+  By Proposition \ref{prop:optimallip:trees}, there exists at least one admissible triple. Applying the same  argument as in Section \ref{subsec:uniqueness}, we have
+ \begin{proposition}\label{prop:ad:uniqueness:tree}
+  Let $Y\in\T(S)$ and $\beta\in\MF(S)$. Let $T_\beta$ be the tree dual to the lift of $\beta$ to the universal cover $\widetilde{S}$. Then all admissible triples of $(\widetilde{Y},T_\beta)$
+  are equivalent.
+  \end{proposition} 
+ \begin{proof}
+ The proof is similar to that of Proposition \ref{prop:ad:uniqueness}, with $(Y,Z)$ replaced by $(\widetilde{Y},T_\beta)$.
+ \end{proof}
+ 
+  \begin{proof}[Proof of Theorem \ref{thm:uniqueness:HSR:ray}]
+ The existence part follows from Proposition \ref{prop:optimallip:trees}. The uniqueness part follows from adapting the proof of Lemma \ref{lem:ad:stretch} and Proposition \ref{prop:ad:uniqueness:tree}.
+ \end{proof}
+ 
+
+  \begin{proof}[Proof of Theorem \ref{thm:exponentialmap}]
+   The first part follows from Theorem \ref{thm:uniqueness:HSR:ray}.
+   
+   For the second part, we need to show that these harmonic stretch rays are either disjoint (away from their origin $Y$) or coincide, and we must also show that the union of the harmonic stretch rays covers the \tec space. That the union of the harmonic stretch rays covers $\T(S)$ follows basically from Theorem \ref{thm:unique:geodesic}: 
+   given a point $Z \in \T(S)$, we take the harmonic stretch segment from $Y$ to $Z$ and extend it to a proper ray in $\T(S)$ by scaling the Hopf differential on the corresponding domain $X_{\infty}$ (.cf as found via an admissible triple). This harmonic stretch ray converges to a unique point on $\PML(S)$ by Proposition~\ref{prop:convergencestretchlines:PML}, and hence is a leaf of the foliation. That the harmonic stretch rays from $Y$ either coincide or are disjoint away from $Y$ is the content of Theorem~\ref{thm:unique:geodesic}, since if two harmonic stretch lines from $Y$ intersected at a point $Z \in \T(S)$, they would coincide on the harmonic stretch segment $[Y,Z]$ from $Y$ to $Z$  and hence extend beyond $Z$ identically.
+   
+   Finally, the third statement, that the harmonic stretch rays terminating at a point $[\eta] \in \PML(s)$ also foliate if we let the initial point $Y$ vary in $\T(S)$, follows easily from the disjointness and surjectivity arguments of the previous paragraph.
+  \end{proof}
+  
+  
+  %%%%======================
+  %%%%======================
+ \subsection{\enquote{Exponential map} rays}\label{sec:cont:exp}
+
+ \begin{definition}
+  Given $Y\in\T(S)$ and $[\beta]\in \PMF(S)$, the harmonic map ray that starts at $Y$ and converges to $[\beta]$ in the Thurston compactification (.cf Theorem \ref{thm:uniqueness:HSR:ray}) is called an \emph{exponential map ray}, denoted by $\ESR_{Y,[\beta]}$.  
+ \end{definition}
+
+\begin{remark}
+The standard usage of the term \enquote{exponential map} in Riemannian geometry refers to a map from the tangent space at a base point to a neighborhood of that point which solves the initial value problem for geodesics with the data from the tangent space at that base point. The result is a ray structure on that neighborhood. Here we use the term \enquote{exponential map} in terms of that resulting ray structure, but not in the sense of a map from rays in a tangent space to arcs from a base point. 
+\end{remark}
+ 
+ Using the same argument as in the proof of Proposition \ref{prop:continuity}, we have  the following:
+  \begin{proposition}
+\label{prop:continuity2}
+Let $Y\in\T(S)$ and $[\eta]\in\PML(S)$. Assume that $Y_n\in\T(S)$ and $[\eta_n]\in\PML(S)$ are such that $\lim\limits_{n\to\infty}Y_n=Y$ and $\lim\limits_{n\to\infty}[\eta_n]=[\eta]$. Then the exponential map ray 
+$\ESR_{Y_n,[\eta_n]}$ converges to the exponential map ray $\ESR_{Y,[\eta]}$ locally uniformly as $n\to\infty$.
+ \end{proposition}
+ 
+ As a direct consequence, we obtain the following analog of Theorem \ref{thm:maximally:stretched:lamination}:
+ \begin{proposition}
+ \label{prop:maximally:stretched:lamination}
+ Let $Y\in\T(S)$ and $\eta\in\ML(S)$. Assume that $Y_n\in\T(S)$ and $\eta_n\in\ML(S)$ such that $\lim\limits_{n\to\infty}Y_n=Y$ and $\lim\limits_{n\to\infty}\eta_n=\eta$.  Let $\Lambda(Y_n,\eta_n)$  (resp. $\Lambda(Y,\eta)$) be the maximally stretched lamination from $Y_n$ to $T_{\eta_n}$ (resp. from $Y$ to $T_\eta$). Then $\Lambda(Y,T_\eta)$ contains any geodesic lamination in the limit set (in the Hausdorff topology) of $\Lambda(Y_n,T_{\eta_n})$.
+ \end{proposition}
+ \begin{proof}
+ Let $Z_n$ be a point in the exponential map ray $\ESR_{Y_n,[\eta_n]}$ such that $d_{Th}(Y_n,Z_n)=1$ and that $\ESR_{Y_n,[\eta_n]}$  proceeds from $Y_n$ to $Z_n$.  Let $Z$ be a point in the exponential map ray $\ESR_{Y,[\eta]}$ such that $d_{Th}(Y,Z)=1$ and that $\ESR_{Y,[\eta]}$  proceeds from $Y$ to $Z$. By Proposition \ref{prop:continuity2}, we see that $Z_n$ converges to $Z$ as $n\to\infty$.  Notice that $\Lambda(Y_n,T_{\eta_n})=\Lambda(Y_n,Z_n)$ and $\Lambda(Y,T_\eta)=\Lambda(Y,Z)$. The proposition now follows from Theorem \ref{thm:maximally:stretched:lamination}.
+ \end{proof}
+
+
+  \subsection{A comment on the infinitesimal exponential map}
+We prove
+ \begin{proposition} \label{prop:existence-exponential-lines}
+ 	Let $v \in T_Y\T(S)$ be a tangent vector to \tec space at $Y\in \T(S)$. Then there is a harmonic stretch line tangent to $v$ through $Y$.
+ \end{proposition}
+ 
+ The reader may recall that we had referred to this result in Remark~\ref{rmk:exp}.
+ 
+ \begin{proof}
+ 
+ 	It is well-known (see, e.g. \cite{SchoenYau1979} or \cite{Wolf1998}) the the total energy function $E(\cdot)= E(\cdot, Y): \T(S) \to \R$, which records the total energy $E(X,Y)$ from a surface $X$ to the surface $Y$, is a proper function on the \tec space $\T(S)$; this function has a unique critical point at $Y\in \T(S)$, where the Hessian $\Hess(E)$ is positive definite.  Indeed, Tromba \cite{Tromba87}, \cite[Theorem 3.1.3]{Tromba} shows that $\Hess E$ at $Y\in \T(S)$ is a multiple of the Weil-Petersson metric on $\T(S)$, say $\Hess E = c_0 \Hess d_{WP}^2$ for some (universal) $c_0>0$, and thus $E = c_0 d_{WP}^2 + o(d_{WP}^2)$ in a small neighborhood of $Y \in \T(S)$, where $d_{WP}$ is the Weil-Petersson metric.
+ 	
+ 	We consider a small \enquote{level sphere} $S(\epsilon)$ in $\T(S)$ on which the Energy $E(X,Y)$ has value $E(Y,Y) + \epsilon$. There is a standard pairing between tangent and cotangent spaces to \tec space, given by integration of Beltrami differentials and holomorphic quadratic differentials; in terms of that pairing, the Hopf differential $\Hopf(X,Y)$ then has kernel tangent to $S(\epsilon)$, as $dE_{|X}$ is a multiple of the Hopf differential $\Hopf(X,Y)$. We focus on the harmonic map rays from such points $X \in S(\epsilon)$ through $Y$.
+ 	
+ These rays are of course tangent to (the duals of) the Hopf differentials through $X$, but there is another distinguished curve from $X$ and passing through $Y$: this is the Weil-Petersson geodesic from $X$ to $Y$.  As $S(\epsilon)$ links $Y$ in $\T(s)$, the tangent vectors to these geodesics fill the unit tangent sphere $T^1_Y\T(S)$ at $Y\in \T(s)$ to the \tec space $\T(S)$: this is because the exponential map from $Y$ surjects onto any hypersurface linking $Y$. Indeed, because $c_0 d_{WP}^2$ and $E$ agree to order $o(\epsilon^2)$, we see that $S(\epsilon)$ is Weil-Petersson convex for small $\epsilon$, and hence the map from $S(\epsilon)$ to $T^1_Y\T(S)$ which records tangent vectors to the Weil-Petersson   geodesics to $Y$ has degree one.
+ 
+ We wish to relate the harmonic map rays to the Weil-Petersson  geodesics: here we recall \cite{Wolf1989} that, analogously to the Tromba result just described, the harmonic map rays from $X$ are  Weil-Petersson  geodesics at $X$ so that the two rays agree in $C^1$ up to an error of $o(\epsilon)$.  Thus the harmonic map rays from $X \in S(\epsilon)$ to $Y$ agree in $C^1$ with the  Weil-Petersson   geodesics from $X \in S(\epsilon)$ to $Y$ to an error of $o(\epsilon)$. Thus the differential of the map from the normal bundle to $S(\epsilon)$ to $T^1_Y\T(S)$ is the identity, up to an error of $o(1)$: we conclude that the map, to $T^1_Y\T(S)$, of tangents to harmonic map rays from $S(\epsilon)$  has the same degree as the map (described just above) to the tangent vectors to the Weil-Petersson  geodesics from $S(\epsilon)$ to $Y$. In particular, that map from normal bundle to $S(\epsilon)$ to $T^1_Y\T(S)$ has degree one.
+ 
+ Finally, we exhaust $\T(S)$ by energy level spheres.  These form a continuous family, so the rays from any of these level spheres have the same degree, as a map from the normal bundle to the sphere to $T^1_Y\T(S)$.  So, choose $v \in T^1_Y\T(S)$: we can find a diverging family $X_t \in \T(S)$ so that the harmonic map ray from $X_t$ through $Y$ is tangent to $v \in T^1_Y\T(S)$. Then Theorem~\ref{thm:HR:limit:geodesic} provides for a subsequential limit of these rays which is a Thurston geodesic and, as a locally uniform limit of smooth curves, converges in $C^1$, and hence passes through $v \in T^1_Y\T(S)$.
+  \end{proof}
+ \color{black}
+
+ %===================
+  %===================
+  \subsection{Two versions of geodesic flow of Thurston metric}
+  \label{sec:geodesic:flow}
+  In this subsection, we define two versions of the geodesic flow of the Thurston metric. The first version is defined using the exponential map obtained in this section. The second version is defined using Theorem \ref{thm:HR:SR}.
+  
+  
+  The exponential map we obtained in this section allows us to define a Thurston geodesic flow  $$\psi_t: \T(S)\times \PML(S)\longrightarrow \T(S)\times\PML(S)$$
+  as follows.
+   For each pair $(Y,[\lambda])\in \T(S)\times\PML(S)$, let $\ESR_{Y}^{[\lambda]}:[1,\infty)\to\T(S)$ be the harmonic stretch ray which starts at $Y$ and converges to $[\lambda]\in\PML(S)$. Then we define the flow $\psi_t$ by setting $\psi_t(Y,[\lambda]):=(\ESR_{Y}^{[\lambda]}(e^{2t}), [\lambda])$: that this flow is well-defined follows from the second paragraph in Theorem~\ref{thm:exponentialmap}. In particular, every $\psi$-orbit is a harmonic stretch line. Moreover, it follows from  Theorem \ref{thm:exponentialmap} that every harmonic stretch line appears as a $\psi$-orbit.
+  
+ 
+ We next define a second version of the Thurston geodesic flow  
+ $$\phi_t:\T(S)\times\PML(S)\to  \T(S)\times \PML(S).$$
+ For each pair $(Y,[\lambda])\in\T(S)\times\PML(S)$, let $\HSR_{Y,[\lambda]}:[1,\infty)\to\T(S)$ be the harmonic stretch ray obtained as the limit of harmonic map rays $\HR_{X_t,Y}$ where $X_t$ degenerates along the harmonic map dual ray $\HDR_{Y,\lambda}$(Theorem \ref{thm:HR:SR}). We then define the flow $\phi_t$ by setting $\phi_t(Y,[\lambda])=(\HSR_{Y,[\lambda]}(e^{2t}),[\lambda])$. 
+ In particular,   every $\phi$-orbit is a harmonic stretch line. However, $\phi$-orbits are \enquote{rare} in the following sense.   For any non-uniquely ergodic lamination $\lambda$, the projection to $\T(S)$ of the orbit of $(Y, [\lambda])$ under $\phi_t$ is independent of the transverse measure of $\lambda$ (by Lemma \ref{lem:dual:tree} and Theorem \ref{thm:minimalgraph:uniqueness}). Moreover, by \cite[Theorem 10.7]{Thurston1998}, for any $Y$ and any simple {\it closed} curve $\lambda$, the set $\mathscr{Z}_{Y,\lambda}$, which  consists of surfaces $Z\in\T(S)$ such that the maximally stretched lamination from $Y$ to $Z$ is $\lambda$, is an open subset of $\T(S)$. Consequently, for any fixed $Y\in\T(S)$, the union of projection of the $\phi$ orbits of $(Y,[\lambda])$, as $[\lambda]$ varies in $\PML(S)$, is a proper subset of $\T(S)$. 
+
+  Concerning the continuity of  both flows, we have
+ \begin{proposition}\label{prop:flow:continuity} 	The $\psi_t$-flow is continuous while  the $\phi_t$-flow is not.
+ \end{proposition}
+ \begin{proof}
+ 	That the $\psi_t$-flow is continuous  follows from Proposition \ref{prop:continuity2}.  To see that $\phi_t$ is not continuous, consider two disjoint simple closed curves $\alpha$ and $\beta$. Let  $\lambda_n=\alpha+\frac{1}{n}\beta$. Then $\lambda_n\to \alpha$ in $\ML(S)$. Notice that in the forward direction,  the orbit path $\{\phi_t(X,\alpha):t\in\R\}$ maximally stretches exactly along $\alpha$,  while   the orbit path $\{\phi_t(X,\lambda_n):t\in\R\}_n$ maximally stretches exactly along $\alpha\cup\beta$  for every $n\geq1$. By Theorem \ref{thm:maximally:stretched:lamination}, as $n\to\infty$,  the orbit paths $\{\phi_t(X,\lambda_n):t\in\R\}_n$ does not converge to the orbit path $\{\phi_t(X,\alpha):t\in\R\}$. In particular, $\phi_t$ is not continuous at $(X,\alpha)$.
+ \end{proof}
+ 
+ 
+ How does the earthquake flow interact with the second version $\phi_t$ of the Thurston geodesic flow? Do they define an action of the upper triangular subgroup of $SL(2,\R)$?
+ From the construction of piecewise harmonic stretch lines in Section \ref{sec:stretchline:construction}, we know that the translates of harmonic stretch lines by the earthquake flow are piecewise harmonic stretch lines.  Here we show that they are also harmonic stretch lines.
+
+ \begin{proposition}\label{prop:compatibility}
+ Let $\mathbf{R}$ be a harmonic stretch line in $\T(S)$ which maximally stretches along a measured geodesic lamination $\lambda$. Let $\mathcal{E}_{\lambda}(\mathbf{R})$ be a translate of $\mathbf{R}$ by an earthquake directed by $\lambda$. Then $\mathcal{E}_{\lambda}(\mathbf{R})$ is also a harmonic stretch line.
+ \end{proposition}
+ \begin{proof}
+ Let $Y,Z\in \mathbf{R}$ be two hyperbolic surfaces such that $\mathbf{R}$ proceeds from $Y$ to $Z$. Then by Theorem \ref{thm:unique:geodesic},
+  there exists a sequence of harmonic maps $f_n:X_n\to Y$ with $X_n\in\T(S)$ which converges to a harmonic map $f:X\to Y\setminus \lambda$ from a punctured surface $X$ and that $(X,f)$ defines $\mathbf{R}$ in the sense of Theorem \ref{thm:generalized:stretchmap}. Let $\lambda_n$ be the horizontal measured foliation of $\Hopf(f_n)$. Let $X_n'$ be the unique Riemann surface in $\T(S)$ such that the Hopf differential of the harmonic map $f_n':X_n'\to \mathcal{E}_{\lambda}(Y) $ is also $\lambda_n$ (\cite{Wolf1998}).  By Lemma \ref{lem:precompactness}, the sequence of maps   $\{f_n'\}$ contains a  convergent subsequence, still denoted by  $\{f_n'\}$ for simplicity. Let $f':X'\to \mathcal{E}_{\lambda}(Y)\setminus\lambda'$ be the limit harmonic diffeomorphism. Then, since $\lambda_n$ limits on both $\lambda$ and $\lambda'$, we have that $\lambda=\lambda'$ (as geodesic laminations). Moreover, the horizontal foliations of $\Hopf(f)$ and $\Hopf(f')$ are the same. It then follows from Theorem \ref{thm:minimalgraph:uniqueness} --- using the identification $Y\backslash\lambda=\mathcal{E}_\lambda(Y)\backslash\lambda'=\mathcal{E}_\lambda(Y)\backslash\lambda$ --- that $X'=X$ and $f'=f$. In particular, $\mathcal{E}_\lambda(\mathbf{R})$ is a  harmonic stretch line defined by $f'$.
+ \end{proof}
+ \begin{remark}
+  As a direct consequence, the earthquake flow and the \enquote{Thurston geodesic flow} $\phi_t$ are compatible, and hence define an action of the upper triangular subgroup of $SL(2,\R)$. More precisely,  let 
+  $$a_t=\begin{pmatrix}
+     e^t & 0 \\
+      0& e^{-t}
+   \end{pmatrix}, 
+   ~h_r=\begin{pmatrix} 
+     1 & r \\
+      0& 1
+   \end{pmatrix}.  $$
+   We define $a_t(\lambda,Y):=\phi_t(\lambda,Y)$ and $h_r(\lambda,Y):=(\lambda,\mathcal{E}_{r\lambda}(Y))$.
+    \end{remark}

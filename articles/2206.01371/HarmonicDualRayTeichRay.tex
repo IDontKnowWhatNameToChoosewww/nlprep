@@ -1,0 +1,122 @@
+\section{Convergence to Teichmuller rays} \label{sec:convergence:TeichRays}
+
+
+Let $X\in\T(S)$ be a fixed Riemann surface and $\Phi$ be a holomorphic quadratic differential on $X$. Let $\HR_{X,\Phi}$ be the harmonic map  ray defined by $X$ and $\Phi$. For $s\geq0$, let $Y_s=\HR_{X,\Phi}(s)\in \HR_{X,\Phi}$ be the hyperbolic surface such that the Hopf differential of the harmonic map from $X$ to $Y_s$ is $s\Phi$. Let $T_h$ be the $\R$-tree dual to the horizontal measured foliation of $\tilde{\Phi}$, the lift of $\Phi$ to the universal cover $\tilde{X}$. Then $\tilde{X}$ is the minimal surface in $\tilde{Y}_s\times (T_h,2s^{1/2}d)$, also a rescaled minimal surface  in $s^{-1/2}\tilde{Y}_s\times (T_h,2d)$. As $s\to\infty$, $\tilde{X}$ is exactly the minimal surface in $T_v\times T_h$, where $T_v$ is the $\R$-tree dual to the vertical measured foliation of $\widetilde\Phi$. Let $X_{s,t}\in \HDR_{Y_s,\sqrt{s}\lambda}$ be such that $\Hor (\Hopf(X_{s,t}\to Y_s)=t\sqrt{s}\lambda$.
+ Then $X_{s,1}\equiv X$  for all $s>0$. The goal of this section is to prove the following:
+ 
+ 
+ 
+ \begin{theorem}\label{thm:HR:HDR:limit}
+   For any fixed $X$ and $\lambda$, as $s\to\infty$, the family of harmonic map dual rays 
+  \[\HDR_{Y_s,\sqrt{s}\lambda}:[1,\infty)\to\T(S)\]
+  \color{black}
+    locally uniformly converge to the Teichm\"uller geodesic ray $\TR_{X,\Phi}:[1,\infty)\to \T(S)$ with $\Hor(\Phi)=\lambda$.
+ \end{theorem}
+  {\it Convention.} In the remainder of this section, to simplify the notation, we will denote the dual tree $(T_\eta,2d)$  by $T_\eta$. 
+  
+ \subsection{Minimal surfaces in the product of trees} 
+ Let $\alpha$ and $\beta$ be a pair of transverse measured foliations on the closed surface $S$, that is, for any homotopically nontrivial simple closed curve $\gamma$ we have $i(\alpha,\gamma)+i(\beta,\gamma)>0$.  By \cite[Theorem 5.1]{GardinerMasur1991}, there exists a unique holomorphic quadratic differential $\Psi$ whose  horizontal and vertical measured foliations are $\alpha$ and $\beta$  respectively.  Let $T_\alpha$ and $T_\beta$ be respectively the dual trees of $\alpha$ and $\beta$. Define the energy map  $E(\bullet,T_\alpha\times T_\beta):\T(S)\longrightarrow \R$ which associates to $Z\in\T(S)$ the (equivariant) energy of the equivariant harmonic map $\tilde{Z}\to T_\alpha\times  T_\beta$: the integral of the energy density over a fundamental domain of $\widetilde Z$ under the Fuchsian group defining $Z$ (see \cite[Page 111]{Wolf1996}). 
+ 
+ \begin{lemma}\label{lem:proper:E:alpha:beta}
+ The function 
+  $E(\bullet,T_\alpha\times T_\beta):\T(S)\longrightarrow \R$ is  proper. Moreover,
+  \[E(Z,T_\alpha\times T_\beta)\geq 4\|\Psi\|,\]
+     where the equality holds if and only if $Z$ is the underlying Riemann surface of the quadratic differential $\Psi$.
+    \end{lemma}
+    \begin{proof}
+    Recall  that
+      $E(Z,T_\alpha\times T_\beta)=E(Z,T_\alpha)+E(Z,T_\beta)=2\Ext_Z(\alpha)+2\Ext_Z(\beta)$, where the second equation follows from \eqref{eq:energy:tree}.
+      The properness  then follows from  the fact that
+      $\Ext_Z(\alpha)+\Ext_Z(\beta)$ is a proper function over $\T(S)$.
+      Moreover,
+     \begin{eqnarray*}
+     % \nonumber % Remove numbering (before each equation)
+       &&\Ext_Z(\alpha)+\Ext_Z(\beta)\\
+        &\geq& 2 \sqrt{ \Ext_Z(\alpha)\cdot\Ext_Z(\beta)} \\
+        &\geq &2i(\alpha,\beta)\qquad\qquad\qquad (\text{by \cite[Theorem 5.1]{GardinerMasur1991}})\\
+        &=&2\|\Psi\|,
+     \end{eqnarray*}
+     where the equalities hold if and only if
+     \begin{itemize}
+      \item $\Ext_Z(\alpha)=\Ext_Z(\beta)$,
+       \item $Z$ is the underlying Riemann surface of $\Psi$.
+     \end{itemize}
+ \end{proof}
+
+
+   \subsection{Estimating the energy of harmonic maps to  trees}
+ For any $Z\in\T(S)$ and each measured foliation $\mu$ on $Z$,  we denote by $E(Z,T_\mu)$ the equivariant energy of the harmonic map from $\tilde{Z}$ to the dual tree of the lift of $\mu$. By \eqref{eq:energy:tree}, we have $E(Z,T_\mu)=2\Ext_{Z}(\mu)$.  
+  \begin{lemma}\label{lem:energy:tree}
+    Let $Y_s\in \HR_{X,\Phi}$. Let $\bar{\lambda}$ be the vertical measured lamination of $\Phi$. Then for any $Z\in\T(S)$,
+  we have $E(Z,T_{\bar{\lambda}})\leq E(Z,s^{-1}Y_s)$, where $E(Z,s^{-1}Y_s)$ is the energy of the harmonic diffeomorphism from $Z$ to $s^{-1}Y_s$ (see Section \ref{subsec:harmonic:map}).
+  \end{lemma}
+  
+  \begin{proof}
+     We define a family of equivariant projection maps:
+ \[j_s: s^{-1}\tilde{Y}_s\longrightarrow T_{\bar{\lambda}}\]
+  as follows. Recall that on the natural coordinates of $\Phi$ on $X$, the hyperbolic metric on $Y_s$ can be written as:
+  \[ f^*_s Y_s= 2s(\cosh \G(z,s)+1)\d x^2+2s(\cosh \G(z,s)- 1)\d y^2,\]
+  where $f_s: X\to Y_s$ is the unique harmonic map.
+  Let $j_s: s^{-1}\tilde{Y}_s\longrightarrow T_{\bar{\lambda}}$ be the projection map along the vertical leaves of $\tilde{\Phi}$, the lift of $\Phi$ to $\tilde{X}$.
+  Then $j_s$ collapses the vertical leaves while it scales the horizontal leaves by a factor of $\sqrt{\frac{2}{\cosh\G(z,s)+1}}<1$ at $f_s(z)\in \tilde{Y}_s$ (with respect to the hyperbolic metric on $\tilde{Y}_s$).  
+
+  Let $F_s:\tilde Z\to s^{-1}\tilde Y_s$ be the harmonic map, then
+  $$ E(Z,T_{\bar\lambda})\leq E(j_s\circ F_s) \leq E(F_s) =
+  E(Z,s^{-1}Y_s).$$
+  \end{proof}
+
+
+
+  \subsection{Proof of Theorem \ref{thm:HR:HDR:limit}}
+  \begin{proof}[Proof of Theorem \ref{thm:HR:HDR:limit}]
+  Let $\bar\lambda$ be the vertical measured lamination of $\Phi$.
+  Let $\Phi_{s,t}$ be the Hopf differential of $X_{s,t}\to Y_s$. Then the Hopf differential of $\widetilde{X}_{s,t}\to T_{\sqrt{s}t\lambda}$ is $-\widetilde{\Phi}_{s,t}$, the lift of $-\Phi_{s,t}$. Consider the equivariant harmonic map $\tilde{X}_{s,t}\to T_{\bar{\lambda}} \times tT_\lambda$. By Lemma \ref{lem:energy:tree}, we have
+    \begin{eqnarray}
+    % \nonumber % Remove numbering (before each equation)
+     \nonumber    &&E(X_{s,t},T_{\bar{\lambda}}\times T_{t\lambda})\\
+     \nonumber
+    &=& E(X_{s,t},T_{\bar{\lambda}})+
+    E(X_{s,t},T_{{t\lambda}})\\
+   \nonumber  &{\leq}&
+     E(X_{s,t},s^{-1}Y_s)+
+    E(X_{s,t},T_{{t\lambda}})
+    \qquad\qquad ({{\text{by Lemma } \ref{lem:energy:tree}}})
+    \\
+   \nonumber  &=&
+    s^{-1}E(X_{s,t},Y_s) +s^{-1}E(X_{s,t},T_{\sqrt{s}t\lambda})\\
+    \nonumber   &=& s^{-1}E(X_{s,t},Y_s)+2s^{-1}\|\Phi_{s,t}\|\\
+   \nonumber   &\leq & s^{-1}(\ell_{Y_s}(\sqrt{s}t\lambda)+C)+s^{-1}(\ell_{Y_s}(\sqrt{s}t\lambda)+C)\qquad
+   (\text{by Lemma }\ref{lem:hyplength:quadraticnorm})\\
+  \nonumber   &{=}&  2s^{-1}\left(t\ell_{Y_s}(\sqrt{s}\lambda)+C\right) \qquad\qquad\qquad \\
+  \nonumber   &{\leq}&  2s^{-1}  (2t\|s\Phi\|+tC)+C)
+  \qquad\qquad\qquad ({{\text{by Lemma } \ref{lem:hyplength:quadraticnorm}}})\\
+    &=&4t  \|\Phi\|+2s^{-1}C(t+1). \label{eq:energy:Xst}
+     \end{eqnarray}
+     
+    Combined with Lemma \ref{lem:proper:E:alpha:beta}, this implies that for any fixed $t$, $E(X_{s,t},T_{\bar{\lambda}}\times T_{t\lambda})\to 4t\|\Phi\|=4i(\bar{\lambda},t\lambda)$, as $s\to \infty$.
+     It then follows from Lemma \ref{lem:proper:E:alpha:beta}  that
+     $X_{s,t}\to \TR_{\Phi}(t)$, as $s\to\infty.$
+
+     \vskip 5pt
+     To see the locally uniform convergence, consider the function $\psi:[0,\infty)\to [0,\infty)$ defined as following. Let $X_{\infty,t}\in \TR_{X,\Phi}$ be the Riemann surface underlying the quadratic differential whose horizontal and vertical measured foliations are $t\lambda$ and $\bar{\lambda}$, respectively. Then for any  $Z\in\T(S)$, we have
+      $E(Z,T_{\bar{\lambda}}\times T_{t\lambda})
+     \geq E(X_{\infty,t},T_{\bar{\lambda}}\times T_{t\lambda})$. 
+     For any $t_0\geq 1$, let
+     \begin{equation}\label{eq:comparison:psi}
+       \psi_{t_0}(r)=\max_{1\leq t\leq t_0}\max\{d_T(Z,X_{\infty,t}): E(Z,T_{\bar{\lambda}}\times T_{t\lambda})
+     -E(X_{\infty,t},T_{\bar{\lambda}}\times T_{t\lambda})\leq r\}.
+     \end{equation}
+     Then $\psi$ is continuous and increasing in $r$.
+     By (\ref{eq:energy:Xst}), we see that,
+     \begin{eqnarray*}
+     % \nonumber % Remove numbering (before each equation)
+      &&  E(X_{s,t},T_{\bar{\lambda}}\times T_{t\lambda})
+     -E(X_{\infty,t},T_{\bar{\lambda}}\times T_{t\lambda})\\ &\leq &
+     2s^{-1}C(t_0+1)\to 0, \text{ as } s\to\infty.
+     \end{eqnarray*}
+     Then
+     \[d_T(X_{s,t},X_{\infty,t})\leq \psi_{t_0} \left(2s^{-1}C(t_0+1)\right)\to 0\]
+     uniformly in $t\in[1,t_0]$ as $s\to \infty$. 
+  \end{proof}
+
+

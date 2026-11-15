@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "key": "xy",
+      "answer": "label",
+      "source": "llm",
+      "note": "the edge named by its two endpoints, l.64"
+    }
+  ]
+}

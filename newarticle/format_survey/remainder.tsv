@@ -1,0 +1,424 @@
+env	papers	occurrences	table_class
+document	5612	5720	document
+abstract	5346	5357	text_block
+proof	5216	129386	statement
+equation	4864	209425	display
+enumerate	4295	42721	list
+align*	3777	91412	display
+itemize	3625	27081	list
+thebibliography	3219	3244	bibliography
+cases	2771	16107	grid
+equation*	2736	61155	display
+align	2725	63689	display
+array	2257	19522	grid
+figure	1962	12367	float
+center	1651	8300	text_block
+split	1440	23751	inner_display
+pmatrix	1296	16338	grid
+aligned	1201	14942	inner_display
+tikzpicture	1165	15327	diagram
+eqnarray*	1062	9213	display
+tabular	927	3526	float
+eqnarray	820	6537	display
+tikzcd	809	11640	diagram
+multline*	786	4634	display
+multline	639	3711	display
+matrix	524	4118	grid
+comment	483	2465	drop
+table	478	1180	float
+smallmatrix	432	3764	grid
+gather*	418	2357	display
+bmatrix	389	4233	grid
+minipage	334	1560	float
+gather	292	1954	display
+scope	254	3843	
+gathered	234	1678	inner_display
+description	205	511	list
+picture	204	1335	diagram
+quote	180	350	text_block
+CD	176	998	
+displaymath	168	5417	display
+biblist	167	170	bibliography
+bibdiv	154	155	bibliography
+list	143	301	
+subfigure	143	1299	float
+subequations	130	1273	display
+alignat*	118	270	inner_display
+small	85	276	
+appendix	82	82	
+alignat	69	207	inner_display
+flushright	67	83	text_block
+subarray	66	737	
+flushleft	61	86	text_block
+longtable	58	143	float
+remark	56	615	statement
+lemma	50	678	statement
+dcases	48	301	grid
+flalign*	48	1253	display
+overpic	47	492	
+vmatrix	46	226	grid
+quotation	44	59	text_block
+definition	43	428	statement
+footnotesize	41	99	
+diagram	40	314	
+ytableau	40	600	
+corollary	39	193	statement
+proposition	38	357	statement
+theorem	38	315	statement
+trivlist	37	63	
+xy	36	477	
+appendices	35	35	
+example	34	152	statement
+flalign	33	1352	display
+alignedat	32	136	inner_display
+multicols	31	83	
+scriptsize	31	96	
+axis	30	84	
+verbatim	28	97	drop
+psmallmatrix	28	220	
+keyword	27	27	
+prop	27	279	statement
+restatable	26	100	
+centering	25	98	
+frontmatter	25	25	
+pspicture	24	157	diagram
+reptheorem	22	54	
+cor	21	125	statement
+tiny	20	154	
+algorithm	20	58	statement
+samepage	20	55	
+wrapfigure	19	30	float
+multlined	19	97	inner_display
+figure*	18	38	float
+color	18	53	
+claim	18	83	statement
+conjecture	18	34	statement
+defn	18	107	statement
+landscape	17	30	
+question	16	42	statement
+thm	15	99	statement
+sloppypar	15	37	
+lem	15	179	statement
+spacing	15	21	
+em	14	118	
+adjustbox	14	45	
+cases*	14	55	
+bsmallmatrix	14	115	
+compactenum	13	67	
+compactitem	13	174	
+adjustwidth	13	25	
+mdframed	13	32	
+tabularx	12	15	
+framed	12	20	
+notation	12	33	statement
+algorithmic	12	33	
+turn	11	20	
+enumerate*	11	37	list
+pgfonlayer	11	70	
+bibsection	11	11	
+IEEEeqnarray*	11	59	
+lrbox	10	45	
+title	10	10	
+blockarray	10	60	
+section	10	64	
+subsection	10	83	
+math	10	44	
+footnote	9	38	
+author	9	11	
+block	9	50	
+varwidth	9	32	
+rem	9	67	statement
+tcolorbox	9	22	
+sideways	8	16	
+matrix*	8	23	
+Bmatrix	8	36	
+Large	7	15	
+acknowledgements	7	7	
+inparaenum	7	26	
+xymatrix	7	34	diagram
+rmk	7	86	
+NoHyper	7	143	
+problem	6	16	statement
+altabstract	6	6	
+Definition	6	35	
+Proposition	6	35	
+table*	6	8	float
+numcases	6	8	
+knot	6	214	
+large	6	14	
+forest	6	117	
+titlepage	5	5	
+tabular*	5	7	float
+fact	5	8	statement
+convention	5	7	
+Lemma	5	43	
+bf	5	22	
+subnumcases	5	10	
+dcases*	5	19	
+tabu	5	6	
+filecontents*	5	5	drop
+pmatrix*	5	28	
+pNiceMatrix	5	8	
+sseqdata	5	26	
+lstlisting	5	22	
+remark*	4	21	
+tabbing	4	5	
+dmath*	4	10	
+Corollary	4	16	
+it	4	81	
+setting	4	9	
+ex	4	29	
+Verbatim	4	15	
+CJK*	4	4	
+rm	4	17	
+bfseries	4	12	
+Theorem	4	23	
+Proof	4	35	
+IEEEeqnarray	4	19	
+paragraph	4	12	
+pspicture*	3	88	
+observation	3	4	statement
+itemize*	3	4	list
+assumption	3	8	statement
+theo	3	25	
+xalignat*	3	3	
+upshape	3	7	
+conj	3	4	statement
+remarks	3	4	statement
+rcases	3	10	grid
+bmatrix*	3	3	
+sseqpage	3	6	
+repcorollary	3	7	
+restatable*	3	12	
+bNiceMatrix	3	105	
+displayquote	3	4	
+NiceArray	3	12	
+exercise	3	3	statement
+tableofcontents	2	2	
+bibliography	2	2	bibliography
+newthm	2	2	
+verse	2	2	text_block
+Example	2	29	
+beweis	2	2	
+lemm	2	21	
+defi	2	22	
+coro	2	9	
+centerline	2	3	
+par	2	51	
+texdraw	2	6	
+otherlanguage	2	2	
+SCfigure	2	3	
+caption	2	2	
+leftbar	2	4	
+psset	2	17	
+Small	2	2	
+lclaim	2	2	
+sseq	2	8	
+rotate	2	4	
+Young	2	2	
+exam	2	6	
+item	2	6	
+displaystyle	2	15	
+sidewaystable	2	2	
+main	2	4	
+TAB	2	4	
+sidewaysfigure	2	2	
+Def	2	16	
+aug	2	2	
+asparaenum	2	2	
+addmargin	2	4	
+floatrow	2	3	
+setup	2	2	
+prooftree	2	7	
+thanks	2	2	
+description*	2	3	
+rcases*	2	2	
+hypothesis	2	2	
+BMAT	2	3	
+pgfinterruptboundingbox	2	3	
+slide	2	2	
+CJK	2	3	
+repTheorem	2	2	
+repCorollary	2	6	
+itheorem	2	3	
+ack	2	2	
+itshape	2	2	
+filecontents	2	2	drop
+quest*	2	2	
+bNiceArray	2	2	
+replemma	2	2	
+equs	2	158	
+circuitikz	2	5	
+refcontext	2	2	
+subtable	2	6	
+vNiceMatrix	2	17	
+exerciseT	2	2	
+exampleT	2	2	
+construction	2	2	statement
+tblr	2	4	
+biblist*	2	2	
+asydef	1	1	
+psinputs	1	1	
+pdfpic	1	1	
+quoting	1	1	
+defthm	1	1	
+psfrags	1	3	
+Rmq	1	1	
+repdefinition	1	1	
+Remark	1	6	
+binom	1	1	
+tikzoverlay	1	2	
+tikzmath	1	20	
+tikzequation	1	6	
+enonce*	1	1	
+setlength	1	7	
+Dynkin	1	5	
+fleqn	1	1	
+bpf	1	1	
+bpfms	1	1	
+questions	1	4	
+psclip	1	11	
+usediagstyle	1	3	
+repconj	1	1	
+clm	1	1	
+result	1	1	
+normalsize	1	2	
+repclaim	1	1	
+theorem*	1	1	statement
+rema	1	7	
+labelledenu	1	1	
+shaded	1	41	
+alltt	1	1	
+date	1	1	
+customthm	1	3	
+customcor	1	1	
+keywords	1	1	
+eefn	1	1	
+eiagram	1	1	
+hint	1	1	
+repprop	1	1	
+details	1	1	
+MAT	1	1	
+boxedverbatim	1	1	
+defprop	1	2	
+caveat	1	1	
+tangle	1	98	
+tangles	1	5	
+def	1	2	
+squisheddiagram	1	2	
+pro	1	2	statement
+note	1	2	
+ExerciseList	1	1	
+subappendices	1	1	
+Conjecture	1	1	
+ejemplos	1	1	
+polaraxis	1	1	
+data	1	2	
+proof*	1	2	
+sc	1	2	
+IEEEeqnarraybox	1	2	
+huge	1	6	
+uppercase	1	2	
+wrap	1	1	
+allowdisplaybreaks	1	20	
+frame	1	1	
+remit	1	1	
+exit	1	1	
+Cstr	1	6	
+Lem	1	9	
+Prf	1	16	
+Rem	1	26	
+Prop	1	3	
+Expl	1	4	
+Not	1	2	
+Thm	1	1	
+Cor	1	3	
+dCor	1	5	
+Qstn	1	1	
+Problem	1	1	
+corol	1	6	
+repthm	1	3	
+customcri	1	1	
+eg	1	2	
+observe	1	1	
+LARGE	1	1	
+doublespace	1	3	
+normalfont	1	1	
+sjsp	1	1	
+iconjecture	1	3	
+enuma	1	9	
+n	1	1	
+customprop	1	1	
+Sbox	1	1	
+openquestion	1	1	
+theorema	1	2	
+theoremb	1	2	
+conjecturec	1	1	
+warning	1	1	statement
+longtable*	1	1	
+outline	1	2	
+situation	1	2	
+repProposition	1	3	
+dg	1	1	
+medsize	1	36	
+beamercolorbox	1	3	
+thm*	1	1	
+rem*	1	1	
+ass	1	4	
+lpic	1	6	
+pMatrix	1	18	
+theoremalpha	1	4	
+equ	1	360	
+rootSystem	1	1	
+pNiceArray	1	3	
+emph	1	1	
+bsubitem	1	54	
+bcontribution	1	54	
+bhost	1	54	
+bissue	1	37	
+bbook	1	6	
+behost	1	5	
+beditedbook	1	6	
+empheq	1	2	
+DispWithArrows	1	1	
+genericthm	1	1	
+subsubsection	1	5	
+caution	1	2	
+wraptable	1	1	
+NiceMatrix	1	15	
+notat	1	1	
+defin	1	1	
+thmx	1	2	
+corx	1	1	
+centerpict	1	1	
+arabicenumerate	1	1	
+dynkinDiagram	1	16	
+psmallmatrix*	1	2	
+NiceTabular	1	1	
+longtblr	1	1	
+thmA	1	1	
+thmB	1	1	
+thmC	1	1	
+thmD	1	1	
+conventions	1	2	
+prf	1	39	
+examples	1	1	
+exs	1	1	
+subcaptionblock	1	2	
+icorollary	1	4	
+proofref	1	1	
+restatement	1	1	
+asy	1	2	
+rems	1	4	
+montobo	1	4	
+tpic	1	2	
+tpic*	1	2	
+BVerbatim	1	1	
+verb	1	1	
+mathpar	1	1	
+raggedright	1	1	
+Bmatrix*	1	2	
+repintrothm	1	3	
+threeparttable	1	1	
+corr	1	1	
+deff	1	1	

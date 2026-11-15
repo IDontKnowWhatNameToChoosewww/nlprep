@@ -1,0 +1,221 @@
+\section{Almost monotonicity of the frequency function and blow-up} \label{s:monot}
+
+\subsection{Proof of Proposition \ref{p:almost-monot}}
+In this section we prove Proposition \ref{p:almost-monot}. The main point is that, thanks to \eqref{e:fine_cm2}, the estimates of Proposition \cite[Proposition 26.4]{DLHMS} apply to $\bH (q,r)$ and $\bD (q, r)$ whenever $q\in {\rm Sing}_f (T) \cap \bB_\eta$ and $r\leq 1$. Indeed, \eqref{e:fine_cm2} corresponds to \cite[Eq. (25.5)]{DLHMS}, which is the only condition on the radius $r$ used in the proof of \cite[Proposition 26.4]{DLHMS}. We report here the relevant estimates, and in order to do so we need to introduce the following additional quantities.
+
+\begin{definition}\label{d:funzioni_ausiliarie}
+Fix $q\in \mathcal{M}$.
+We let $\partial_{\hat r}$ denote the derivative with respect to arclength along geodesics emanting from $q$ and we set
+\begin{align}
+&\bE (q,r) := - \int_\cM \phi'\left(\textstyle{\frac{d(p,q)}{r}}\right)\,\sum_{i=1}^Q \langle
+N_i(p), \partial_{\hat r} N_i (p)\rangle\, dp\,  ,\\
+&\bG (q, r) := - \int_{\cM} \phi'\left(\textstyle{\frac{d(p,q)}{r}}\right)\,d(p,q) \left|\partial_{\hat r} N (p)\right|^2\, dp\,,\\
+\quad\mbox{and}\quad
+&\bSigma (q,r) :=\int_\cM \phi\left(\textstyle{\frac{d(p,q)}{r}}\right)\, |N|^2(p)\, dp\, .
+\end{align}
+\end{definition}
+
+We are now ready to state the counterpart of \cite[Proposition 26.4]{DLHMS} (cf. also \cite[Proposition 3.5]{DLS_Blowup}). For reasons which will become clear later, we need some additional estimates and some refined assumptions. 
+
+\begin{proposition}[First variation estimates]\label{p:variation}
+For every $\gamma_3$ sufficiently small and every positive $c_0\leq 1$ there are constants $C = C (\gamma_3, c_0)>0$ and $\varepsilon_3 (\gamma_3)>0$ with the following properties. First of all, the following estimate holds for every $q\in \mathcal{M}\cap \bB_1$ and every $r\in ]0,1]$:
+\begin{equation}\label{e:H'bis}  
+\left|\bH' (q,r) - \textstyle{\frac{m-1}{r}}\, \bH (q,r) - \textstyle{\frac{2}{r}}\,\bE(q,r)\right|\leq  C \bH (q,r)\, .
+\end{equation}
+Next the following inequalities hold for every $q\in {\rm Sing}_f (T)\cap \bB_\eta$ and a.e. $r\in ]0,1]$ such that $\bI (q,r) \geq c_0$:
+\begin{align}
+\left|\bD (q,r)  - r^{-1} \bE (q,r)\right| &\leq C \bD (q,r)^{1+\gamma_3} + C \eps_3^2 \,\bSigma (q,r),\label{e:out}\\
+\left| \bD'(q,r) - \textstyle{\frac{m-2}{r}}\, \bD(q,r) - \textstyle{\frac{2}{r^2}}\,\bG (q,r)\right| &\leq
+C \bD (q,r)+ C \bD (q,r)^{\gamma_3} \bD' (q,r)\nonumber\\
+&\qquad + C r^{-1}\bD(q,r)^{1+\gamma_3},\label{e:in}\\
+\bSigma (q,r) +r\,\bSigma'(q,r) &\leq C  \, r^2\, \bD (q,r)\, \leq C r^{2+m} \eps_3^{2}\,.\label{e:Sigma1}
+\end{align}
+Finally, the following inequality holds for every $q\in {\rm Sing}_f (T)\cap \bB_\eta$ and a.e. $r\in ]0,1]$ such that $\bI (q,r) \leq c_0^{-1}$:
+\begin{equation}\label{e:out-with-H}
+\left|\bD (q,r)  - r^{-1} \bE (q,r)\right| \leq C (r^{-1} \bH (q,r))^{1+\gamma_3} + C \eps_3^2 \,r \bH (q,r)\, .
+\end{equation}
+\end{proposition}
+
+\begin{proof} The inequality \eqref{e:H'bis} is stated in \cite[Proposition 26.4]{DLHMS} under the additional assumption that $q=0$ and that the radii $r$ satisfy $\bI (0,r) \geq 1$. However it can be easily seen that the proof given in \cite[Section 3.1]{DLS_Blowup} is valid for every $q\in \bB_1$ and every radius $r$: it is written for the case of $N$ being classical multivalued, but the case of $\mathscr{A}_Q$-valued $N$ is a routine modification. Next, the inequalities \eqref{e:out}, \eqref{e:in}, and \eqref{e:Sigma1} are claimed in \cite[Proposition 26.4]{DLHMS} under the assumption $q=0$ and the further restriction that $\bI (0,r) \geq 1$. The latter assumption is just needed to bound $\bH (q,r)$ with $r \bD (q,r)$ and the weaker version $\bI (q,r) \geq c_0$ will simply give $\bH (q,r) \leq c_0^{-1} r \bD (q,r)$, which in turn will just imply the desired inequalities with a constant $C$ which depends on $c_0$ as well. As for substituting $0$ with any $q\in \bB_\eta$, the proof of \eqref{e:Sigma1} is in fact valid for every $q$ (cf. \cite[Lemma 3.6]{DLS_Blowup}) while the arguments needed to show \eqref{e:out} and \eqref{e:in} given in \cite[Section 4]{DLS_Blowup} only use the condition \eqref{e:fine_cm2}, which is valid for $q\in {\rm Sing}_f (T)\cap\bB_\eta$. 
+
+We finally come to \eqref{e:out-with-H}. Observe first that, by \cite[Lemma 3.6]{DLS_Blowup}, 
+\begin{equation}\label{e:use-H}
+\bSigma (q,r) \leq C_0 r^2 \bD(q,r) + C_0 r \bH (q,r) \leq C c_0^{-1} r\bH (q,r)\, ,
+\end{equation}
+for some geometric constant $C_0$, where in the last inequality we have used $\bI (q,r) \leq c_0^{-1}$ (again the proof in \cite{DLS_Blowup} is given for $\mathcal{A}_Q$-valued maps, but the $\mathscr{A}_Q$-valued case requires minor adjustments). Next, the arguments given in \cite[Section 4.3]{DLS_Blowup} imply in fact
+\begin{equation}\label{e:more-general}
+\left|\bD (q,r)  - r^{-1} \bE (q,r)\right| \leq C (\bD (q,r) + \bSigma (q,r))^{1+\gamma_3} + C \eps_3^2 \bSigma (q,r)\, ,
+\end{equation}
+from which \eqref{e:out-with-H} will follow using \eqref{e:use-H}.
+As for the validity of \eqref{e:more-general}, we can just use the arguments in \cite[Section 4.3]{DLS_Blowup} after showing that, when dropping any control on $\bI (q,r)$ (but keeping the information \eqref{e:fine_cm2}), \cite[Eq. (4.9)]{DLS_Blowup} and \cite[Eq. (4.11)]{DLS_Blowup} can in fact be substituted with the more general 
+\begin{align}
+\sum_i \left(\inf_{\mathcal{B}^i} \mathbf{m}_0 \varphi_r\right) \ell_i^{m+2+\gamma_2/4} &\leq C_0 (\bD (q,r) + \bSigma (q,r))\\
+\sup_i \mathbf{m}_0^t \left[\ell_i^t +\left(\inf_{\mathcal{B}^i} \varphi_r\right)^{t/2}\ell_i^{t/2}\right]
+&\leq C(t) \bD(q,r)^{\gamma (t)}\, .
+\end{align}
+A simple inspection of the proof given in \cite[Lemma 4.5]{DLS_Blowup} shows that it indeed gives the latter two more general inequalities (cf. \cite[Eq. (4.12) and Eq. (4.13)]{DLS_Blowup}), while the assumption $\bI (q,r)\geq 1$ is only used at the end to bound the term $\bSigma (q,r)$ with $r^2 \bD (q,r)$. 
+\end{proof}
+
+\begin{lemma}\label{l:frequency well posedness}
+There exist $0<\bar \eta<\eta(p,m)$, $\bar r > 0$, and $\bar C > 0$ such that $\mathbf{I}(q,r) \leq \bar C$ for every $q \in \mathbf{S}_f = \Sing_f(T) \cap \overline{\bB}_{\bar\eta}$ and for every $0 < r \leq \bar r$.
+\end{lemma}
+
+\begin{proof}
+\textit{Step I:} By the same proof as in \cite[Theorem 3.2]{DLS_Blowup}, we observe that there exists a geometric constant $C_0>0$ such that for every $q \in \Sing_f (T) \cap \bB_\eta \subset \mathcal M$ and for every $[a,b]\subset [0, 1]$ with $\bH|_{[a,b]}>0$ we have
+\begin{equation}\label{e:freq_upper_bd}
+    \bI(q,a)\leq C_0(1+ \bI(q,b))\,,
+\end{equation}
+so that in particular 
+\begin{equation}\label{e:h_up_bd}
+    a\,\bD(q,a)\leq C_0(1+ \bI(q,b))\,\bH(q,a)\,.
+\end{equation}
+
+\medskip
+
+\textit{Step II:} We next claim that for every $q \in \Sing_f (T) \cap \bB_{\eta}$ there exists $r_q >0 $ such that $\bI(q,r)$ is well defined for every $0<r<r_q$. Indeed, first observe that there exists $0<r_q<1$ such that $\bH(q,r_q)>0$, otherwise $\bH(q,r)=0$ for every $r\in (0,1)$ and therefore $T\res \bB_1(q)=Q\a{\cM}$ so that $q$ would be a regular point, which is a contradiction. Analogously, we have that if $\bH(q,s)>0$ then
+\begin{equation}\label{e:freq_well_def}
+    \bH(q,r)>0\qquad \forall r\in (0, s]\,,
+\end{equation}
+since, if not, we can let $r_*$ be the largest radius smaller than $s$ such that $\bH(q,r_*)=0$, and then by \eqref{e:h_up_bd} we would have
+\[
+r_*\,\bD(q,r_*)\leq C_0(1+ \bI(q,s))\,\bH(q,r_*)=0
+\]
+so that once again $T\res \bB_{r_*}(q)=Q\a{\cM}$, a contradiction.
+
+\textit{Step III:} From the continuity of $q \mapsto \bH(q,r_0)$ we deduce that there exists $\bar \eta>0$ such that $\bH(q,r_0)\geq \bH(0,r_0)/2>0$ for every $q\in \Sing_f(T) \cap \overline{\bB}_{\bar\eta}$ and therefore by Step II we have that for every $q\in\Sing_f(T) \cap \overline{\bB}_{\bar\eta}$  
+\begin{equation}\label{e:freq_well_def_from_zero}
+    \bH(q,r)>0\qquad \forall r\in (0, r_0]\,,
+\end{equation}
+Applying \eqref{e:freq_upper_bd} with $b=\bar r:=r_0$, we then have
+\begin{equation}
+    \bI(q,r)\leq C_0(1+ \bI(q,\bar r))= C_0\left(1+ \frac{\bar r \, \bD(q,\bar r)}{\bH(q,\bar r)}\right)\leq C_0\left(1+ \frac{2\bar r\,\bD(0,2(\bar r+\bar\eta))}{\bH(0,\bar r)}\right)
+\end{equation}
+for every $q\in\Sing_f(T) \cap \overline{\bB}_{\bar\eta}$ and for every $0<r\leq \bar r$.
+\end{proof}
+
+
+We next follow the computations in \cite{DLHMS} (cf. \cite{DLS_Blowup}) and make them slightly more precise to prove the following. 
+
+
+
+\begin{lemma}\label{l:almost_monot}
+There is a constant $\gamma \in \left(0,1\right)$ with the following property. For every $c_0>0$ there is a positive $C$ depending on $c_0$ and on the constant $\bar C$ of Lemma \ref{l:frequency well posedness} such that the following holds. There exist functions $\Lambda=\Lambda(q,r)$ and $\Xi = \Xi(q,r)$ such that $0<\Lambda(q,r) \leq C\,r^\gamma$ and $0<\Xi(q,r) \leq C\, \bD^\gamma(q,r)$ on $\mathbf{S}_f \times \left(0,\bar r \right]$ and
+\begin{equation} \label{almost monotonicity wlb}
+\frac{d}{dr} \Big(\exp(\Lambda(q,r)) \bI (q,r) + \Xi(q,r)\Big) \geq 0   
+\end{equation}
+for every $q\in \mathbf{S}_f$ and for every $0 < r \leq \bar r$ such that $\bI (q,r) \geq c_0$.
+\end{lemma}
+
+\begin{proof}
+In order to ease the notation, we drop the dependence on $q \in \mathbf{S}_f$ from all quantities. We compute, for a.e. $r \in \left( 0, \bar r \right]$ such that $\bI(r) \geq c_0$: 
+\begin{align*}
+    \bI'(r)
+        &=\frac{r\,\bD'(r)}{\bH(r)}+\frac{\bD(r)}{\bH(r)}-\frac{r\,\bD(r)\,\bH'(r)}{\bH^2(r)}\\
+        &\stackrel{\eqref{e:H'bis} \& \eqref{e:in}}{\geq}\frac{r}{\bH(r)}\left(\frac{m-2}{r}\bD(r)+\frac2{r^2}\bG(r)-C\,\bD(r)-C\,\bD^{\gamma_3}(r)\,\bD'(r)-\frac{C}r \bD^{1+\gamma_3}(r) \right)\\
+        &\qquad\qquad+\frac{\bD(r)}{\bH(r)}-\frac{r\,\bD(r)}{\bH^2(r)}\,\left(\frac{m-1}{r}\,\bH(r)+\frac2{r}\bE(r)+C\,\bH(r)\right)\\
+        &= \frac{2}{r}\left(\frac{\bG(r)}{\bH(r)}-\frac{r\,\bE(r)\,\bD(r)}{\bH^2(r)} \right) -C\,\bI(r)-C\,\frac{\bD^{\gamma_3}(r)}{r}\,\bI(r)-C\, \frac{r\,\bD^{\gamma_3}(r)\,\bD'(r)}{\bH(r)}\\
+        & \stackrel{\eqref{e:out-with-H}}{\geq} \frac{2}{r}\left(\frac{\bG(r)}{\bH(r)}-\frac{\bE^2(r)}{\bH^2(r)} \right) -C \frac{\bE(r)\,\bD^{\gamma_3}(r)}{r\,\bH(r)}-C\,\frac{\bE(r)}{\bH(r)} \\
+       & \qquad\qquad-C\,\bI(r)-C\,\frac{\bD^{\gamma_3}(r)}{r}\,\bI(r)-C\, \frac{r\,\bD^{\gamma_3}(r)\,\bD'(r)}{\bH(r)}\\
+        &\geq -C \frac{\bE(r)\,\bD^{\gamma_3}(r)}{r\,\bH(r)}-C\,\frac{\bE(r)}{\bH(r)} -C\,\bI(r)-C\,\frac{\bD^{\gamma_3}(r)}{r}\,\bI(r)-C\, \frac{r\,\bD^{\gamma_3}(r)\,\bD'(r)}{\bH(r)}\\
+        &\geq -C\,\left(1+\frac{\bD^{\gamma_3}(r)}{r}\right)\,\bI(r)-C\, \bD^{\gamma_3-1}(r)\,\bD'(r)\,,
+\end{align*}
+where in the second inequality we used \eqref{e:out-with-H} and $\bI(r) \geq c_0$ to estimate $r^{-1}\bH(r) \leq c_0^{-1}\,\bD(r)$, in the third inequality we used the Cauchy-Schwarz inequality, and in the fourth inequality we used \eqref{e:out} and \eqref{e:Sigma1} to estimate
+$$
+\frac12 \,\bD(r)\leq \frac{\bE(r)}{r}\leq 2\,\bD(r)\,.
+$$
+
+Setting
+\[
+\lambda(r) := C\, \left( 1 + \frac{\bD^{\gamma_3}(r)}{r} \right)\,, \qquad \xi(r) := C\,\bD^{\gamma_3-1}(r) \,\bD'(r)\,,
+\]
+we have then showed that $\bI(r)$ satisfies, at almost all radii $r$ where $\bI(r) \geq c_0$, the differential inequality
+\[
+\bI' \geq -\lambda\,\bI - \xi\,,
+\]
+so that we immediately conclude that, at such values of $r$:
+\[
+\frac{d}{dr} \left( \exp\left( \int_0^r \lambda(s)\,ds \right) \, \bI(r) + \int_0^r \xi(\tau) \,\exp\left( \int_0^\tau \lambda(s)\,ds \right)  \,d\tau  \right) \geq 0\,.
+\]
+
+The conclusion follows setting
+\[
+\Lambda(r) := \int_0^r \lambda(s)\,ds\,, \qquad \qquad \Xi(r) := \int_0^r \xi(\tau) \,\exp(\Lambda(\tau))  \,d\tau\,,
+\]
+and observing that, since $\bD(s) \leq \varepsilon_3^2\,s^m \leq s$ (see e.g. \eqref{e:Sigma1}) we have
+\[
+\Lambda(r) = C\, \int_0^r \left(1+\frac{\bD^{\gamma_3}(s)}{s}\right)\,ds\leq C\,r^{\gamma_3}\,,
+\]
+and
+\[
+\Xi (r) \leq C\,\int_0^r \bD^{\gamma_3-1}(s)\,\bD'(s)\, ds = C\, \bD^{\gamma_3}(r)\,.\qedhere
+\]
+\end{proof}
+
+In order to complete the proof of Proposition \ref{p:almost-monot}, it suffices to show that $\bI (q,r) \geq c_0$ for some positive constant $c_0$. This will be accomplished in the following lemma. 
+
+\begin{lemma}\label{l:remove_assumption}
+There is $r_0 >0$ with the property that $\bI (q, r)\geq \frac{5}{4}$ for every $q \in \mathbf{S}_f$ and every $0<r\leq r_0$.
+\end{lemma}
+\begin{proof} In order to simplify our notation we drop the dependence on $q \in \mathbf{S}_f$. Consider the function $\bOmega (r):= \max \left\{\bI (r), \frac{1}{2}\right\}$. We notice first that, by standard measure theory, $\bOmega$ has derivative $\bOmega'(r)=0$ for a.e. $r$ such that $\bI(r) = \frac12$. By Lemma \ref{l:almost_monot} we have
+\[
+\frac{d}{dr} \Big(\exp(\Lambda(r))\bOmega (r) + \Xi(r)\Big)\geq 0 \qquad \mbox{on $\left\{\bI > \frac{1}{2}\right\}$}\,,
+\]
+whereas a.e. on $\left\{\bI \leq \frac12\right\}$ it holds
+\[
+\frac{d}{dr} \Big(\exp(\Lambda(r))\bOmega (r) + \Xi(r)\Big) = \Lambda'(r) \exp(\Lambda(r)) \bOmega(r) + \Xi'(r) = \exp(\Lambda(r)) \, \left( \lambda(r) \bOmega(r) + \xi(r) \right) \geq 0\,.
+\]
+In particular we easily conclude from the properties of $\Lambda$ and $\Xi$ that, if $r_0$ is chosen sufficiently small, then 
+\[
+\bOmega (\sigma) \leq \frac{9}{8} \bOmega (s) + \frac{1}{32} \qquad \forall \sigma \leq s \leq r_0\, .
+\]
+Thus, if for some $s\leq r_0$ we have $\bI (s)\leq \frac{5}{4}$, then $\bI (\sigma)\leq \bOmega (\sigma) \leq \frac{46}{32}$ for every $0<\sigma \leq s$.
+
+We now compute 
+\[
+\frac{d}{dr} \left( \ln \frac{\bH (r)}{r^{m-1}} \right) = \frac{\bH' (r)}{\bH (r)} - \frac{m-1}{r} = \frac{2}{r} \frac{\bE (r)}{\bH (r)} + {\rm O}(1) = \frac{2\bI(r)}{r} + {\rm O}(r^{\gamma-1})
+\]
+where in the second identity we have used \eqref{e:H'bis}, and in the third identity we have used \eqref{e:out-with-H} together with the estimate $\bH(r) \leq C\, r^{m+1}$. For $r\in ]0,s]$, using $\bI (r) \leq \frac{46}{32}$ we then conclude $\frac{d}{dr} \left(\ln \frac{\bH (r)}{r^{m-1}}\right) \leq \frac{46}{16r} + C r^{\gamma-1}$ and hence, choosing $s_1\leq s$ sufficiently small we can estimate
+\[
+\frac{d}{dr} \left( \ln \frac{\bH (r)}{r^{m-1}}\right) \leq \frac{31}{8r} \qquad \forall 0<r\leq s_1\,.
+\]
+Integrating the latter inequality between $r$ and $s_1$ we conclude 
+\[
+\frac{\bH (s_1)}{s^{m+3-1/8}_1} \leq \frac{\bH (r)}{r^{m+3-1/8}}\, .
+\]
+In particular we infer 
+\begin{equation}\label{e:from-above}
+\bH (r) \geq c\, r^{m+3-1/8}
+\end{equation} 
+for some positive constant $c$ and every sufficiently small $r$. Note however that, by the decay in Proposition \ref{p:decay-improved}, it is easy to see that for every positive $\delta>0$ and every $q\in \mathbf{S}_f$ there is a constant $C(\delta)$ such that 
+\[
+\|N\|_{L^\infty (\mathcal{B}_r (q))} \leq C r^{2-\delta}\, .
+\]
+In particular we conclude 
+\begin{equation}\label{e:from-below}
+\bH (r) \leq C r^{m+3-\delta}\, .
+\end{equation}
+Since \eqref{e:from-above} and \eqref{e:from-below} are not compatible, we conclude that the premise, i.e. the existence of an $s\leq r_0$ at which $\bI (s)\leq \frac{5}{4}$, is incorrect. 
+\end{proof}
+
+\subsection{Proof of Proposition \ref{p:blow-up}} We are now ready to prove Proposition \ref{p:blow-up}. First of all we remark that the conclusions (i) and (ii) follow immediately from \cite[Theorem 28.2]{DLHMS}. The only differences that must be taken into account are the following:
+\begin{itemize}
+    \item The maps $N^b_k$ examined in \cite[Theorem 28.2]{DLHMS} are defined over possibly different tangent spaces $T_{q_k} \mathcal{M}_k$ due to the fact that the center manifolds might actually change in that case. However the situation that all points $q_k$ coincide with a single point $q$ and all center manifolds $\mathcal{M}_k$ coincide with a single center manifold $\mathcal{M}$ is included in the statement of \cite[Theorem 28.2]{DLHMS}, so that our situation is just a particular case. \item The normalization of the maps $N^b_k$ is different and it is given in \cite[Theorem 28.2]{DLHMS} by
+\[
+N^b_k (x) := \frac{N (\mathbf{e} (q, r_k x))}{\left( r_k^{1-m} \mathbf{H} (q,r)\right)^{\sfrac{1}{2}}}\, . 
+\]
+Since however Proposition \ref{p:almost-monot} implies that the limit
+\[
+\lim_{k\to\infty} \frac{r_k^{2-m} \mathbf{D} (q,r)}{r_k^{1-m} \bH (q,r)}
+\]
+exists and it is finite and positive, the limit $N^b_\infty$ of the $N^b_k$ and the limit $\bar N$ of the $N_{q,r_k}$ differ only by a positive scaling factor. 
+\item The strong convergence in $W^{1,2}$ is not stated in \cite[Theorem, 28.2]{DLHMS}, but however it is a direct consequence of the argument given for its $\Dir$-minimality, which shows that 
+\[
+\Dir(f,B_{3/2}) \geq \limsup_{k \to \infty} \Dir(N^b_k,B_{3/2})
+\]
+for every competitor $f\in W^{1,2} (B_{3/2})$ with $f|_{\partial B_{3/2}}= N^b_\infty|_{\partial B_{3/2}}$. Since we can use directly $f= \bar N$ in the latter comparison, we conclude that the Dirichlet energies of $N_{q,r_k}$ converge to the Dirichlet energy of $\bar N$, which in turn implies the strong $W^{1,2}$ convergence by standard arguments. 
+\end{itemize}
+Observe next that the strong $W^{1,2}$-convergence implies as well that 
+\[
+\frac{\rho \int |D\bar N|^2 \phi (\rho^{-1} |x|)}{- \int |x|^{-1} \phi' (\rho^{-1} |x|) |\bar N|^2} = \bI (q,0) \qquad \mbox{for all $\rho\in ]0,1[$}\,.
+\]
+In particular by \cite[Theorem 9.2]{DLHMS_linear} we infer (iii). Finally (iv) is a consequence of Theorem \ref{thm:linear-what-is-needed} and the lower bound $\bI (q,0)\geq \frac{5}{4}$ given by Lemma \ref{l:remove_assumption}. \qed

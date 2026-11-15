@@ -1,0 +1,217 @@
+\section{Convergence to stretch-earthquake disks} \label{sec:convergence:Stretch-EarthquakeDisk}
+
+We recall some basic facts about earthquake deformations. For more details, we refer to \cite[Section II]{Kerckhoff1983} (see also  \cite{Kerckhoff1983b} and \cite{mirzakhani2008ergodic}). Let 
+ $\mu\alpha$ be a weighted simple closed geodesic on $X$. The \emph{time $s$ earthquake} $\mathcal{E}^s_{\mu\alpha}(X)$ of $X$ is defined to be the hyperbolic surface obtained from $X$ by twisting left by a distance $s\mu{\color{red}\ell_X(\alpha)}$ along $\alpha$. The weight $\mu$ determines the speed of twisting. This construction extends to general measured laminations as follows. For a measured geodesic lamination $\lambda$, let $\mu_i\alpha_i$ be a sequence of weighted simple closed geodesics that converges to $\lambda$ in $\ML(S)$. The \emph{time $s$ earthquake} $\mathcal{E}^s_{\lambda}(X)$ of $X$ is defined as the limit surface of $\mathcal{E}^s_{\mu_i\alpha_i}(X)$. It is a non-trivial fact that the limit exists and is independent of the choice of the approximating sequence $\mu_i\alpha_i$ (\cite[Corollary 2.5]{Kerckhoff1983}). 
+
+   \begin{definition}[Stretch-earthquake disk]
+   Let $Y\in\T(S)$  be a hyperbolic surface and $\lambda\in \ML(S)$ a measured foliation/lamination. Let $\PSL_{Y,\lambda}$ be the piecewise harmonic stretch line obtained from Theorem \ref{thm:HR:SR} as the limit of harmonic map rays $\HR_{X_t,Y}$ where $X_t$ diverges along the harmonic map dual ray $\HDR_{Y,\lambda}$.  Let $\mathcal{E}^s_{\lambda}(Y)$ be the surface obtained from $Y$ by acting by a time $s$ (left) earthquake along $\lambda$. Define the stretch-earthquake disk $\mathbf{SED}(Y,\lambda)$ of $(Y,\lambda)$ to be the set:
+   \begin{equation*}
+     \bigcup_{-\infty<s<+\infty}\PSL_{\mathcal{E}^s_{\lambda}(Y),\lambda}(0,+\infty).
+   \end{equation*}
+ \end{definition}
+ 
+ 
+ 
+ \begin{definition}[Hopf differential disk]
+   Define the Hopf differential disk $\mathbf{HDD}(X,\Phi)$ of $(X,\Phi)$ to be the set
+   \begin{equation*}
+     \bigcup_{-\pi\leq \theta\leq \pi} \HR_{X,e^{\i\theta}\Phi}(0,\infty).
+   \end{equation*}
+ \end{definition}
+
+ Let $X_t\in\HDR_{Y,\lambda}$ be the Riemann surface such that the horizontal foliation of  $\Hopf(X_t,Y)=\Phi_t$ is $t\lambda$.
+ Let $Y(t,r,s)$ be the hyperbolic surface such that $\Hopf(X_t,Y(t,r,s))=re^{i\frac{s}{2t}}\Phi_t$ and $Y_r=\PSL_{Y,\lambda}(r)\in \PSL_{Y,\lambda}$.
+ 
+The goal of this section is to prove Theorem~\ref{thm:Hopfdisk:limit1}, which we restate here.
+
+
+
+ \begin{theorem}\label{thm:Hopfdisk:limit}
+    Let $Y\in\T(S)$  be a hyperbolic surface and $\lambda\in \ML(S)$ a measured foliation/lamination. Let $X_t\in\HDR_{Y,\lambda}$ be as described above.
+    
+    
+    Then the family of Hopf differential disks $(\mathbf{HDD}(X_t,\Phi_t),Y)$ with base point $Y$ locally uniformly converges to the stretch-earthquake disk $(\mathbf{SED}(Y,\lambda),Y)$ with base point $Y$. Namely, for any prescribed $\mathbf{s}>0$ and $0<\mathbf{r}<\mathbf{r}'$, the point
+    $ Y(t,r,s)$  converges to $\mathcal{E}^s_{\lambda}(Y_r)$, uniformly in $(r,s)\in[\mathbf{r},\mathbf{r}']\times [-\mathbf{s},\mathbf{s}]$, as $t\to\infty$.
+ \end{theorem}
+
+
+ Recall that the family of harmonic maps $f_t:X_t\to Y$ converges to the harmonic map $f_\infty:X_\infty\to Y$ with $\Hopf(f_\infty)=\Phi_\infty$, where $\Phi_\infty$ is the union of half-infinite cylinders and half-planes (Lemma \ref{lem:hopf:limit}). 
+
+   The proof of  Theorem  \ref{thm:Hopfdisk:limit} relies on a generalization of shearing coordinates of $\T(S)$,  namely the shear-shape coordinates of $\T(S)$ developed by Calderon-Farre (\cite{CalderonFarre2021}).
+
+
+
+ 
+ \subsection{Shearing}
+\label{sec:hss}
+In order to glue crowned hyperbolic surfaces, one needs a foliation transverse to the boundary of crowned surfaces. Thurston \cite{Thurston1998} uses the horocycle foliation (where the crowned hyperbolic surfaces are ideal triangles), Calderon and Farre \cite{CalderonFarre2021} use the orthogeodesic foliation. Here we use the extended foliation of the vertical foliation of Hopf differentials as in the construction of piecewise harmonic stretch lines.
+
+In this subsection, we will construct \emph{shear-shape cocycles} of $\lambda$ using the vertical foliation of Hopf differentials, following the ideas and constructions of Calderon-Farre. 
+
+\subsubsection{Extended vertical foliations}\label{sec:extended:vertical:foliation:11}
+
+Let $Y\in\T(S)$ be an arbitrary hyperbolic surface and let $\lambda$ be a measured geodesic lamination on $Y$. Let $\eta$ be the admissible measured foliation (Definition \ref{def:admissibility:general}) on $Y\backslash\lambda$ that comprises half-infinite cylinders foliated by closed leaves parallel to closed geodesic boundary components of $Y\backslash\lambda$ and half-planes foliated by bi-infinite leaves parallel to ideal boundary geodesics of $Y\backslash\lambda$. Note that $\eta$ is determined by $\lambda$. By Theorem \ref{thm:unique:eta}, there exists a unique (possibly disconnected) punctured Riemann surface $X_\infty$, homeomorphic to $Y\backslash\lambda$, and a unique harmonic diffeomorphism $f_\infty:X_\infty\to Y\backslash\lambda$, homotopic to the identity map, such that the pushforward to $Y\backslash\lambda$ of the horizontal measured foliation of the Hopf differential of $f_\infty$ is measure equivalent to $\lambda$. By Lemma \ref{lem:glue:foliation} and Lemma \ref{lem:intersection:extend}, the pushforward to $Y\backslash\lambda$ of the vertical foliation of the Hopf differential of $f_\infty$ extends to a unique measured foliation $\beta_Y$ on $Y$ which is transverse to $\eta$ and $\lambda$ and intersects $\lambda$ orthogonally at every intersection point.  
+
+\begin{quote}
+  \it   In the remainder of this section, for any $Z\in\T(S)$, whenever we mention $\eta$ and $\beta$ on $Z\backslash\lambda$, we mean (unless otherwise stated) their realization on $Z\backslash\lambda$ as the pushforward by $f_\infty$ of the horizontal foliation and vertical foliation of the Hopf differential of $f_\infty$ (where $X_\infty$, $f_{\infty}$, and $\Hopf{f_{\infty}}$ refer to $Z$ and $\lambda$).
+\end{quote}
+ 
+Let $\T(S\backslash \lambda)$ be the \tec space of crowned hyperbolic surfaces homeomorphic to $S\backslash\lambda$.  Let $\MF(\lambda)\subset \MF(S)$ be the  subset of measured foliations transverse to $\lambda$. 
+The construction above  defines a map 
+\begin{equation}\label{eq:pi:vert}
+    \pi_{\lambda} :\T(S)\to \T(S\backslash \lambda)\times \MF(\lambda)
+\end{equation}
+ which sends $Z\in\T(S)$ to the pair $(Z\backslash\lambda,\beta_Z)$.  Notice that $\beta_Z$ prescribes identifications for gluing both the leaves of $\beta_Z|_{Z\setminus \lambda}$ as well as the components of $Z\backslash \lambda$ across $\lambda$.    
+To describe the gluing process, we introduce an analogue of the \textit{shear-shape cocycle} developed by \cite{CalderonFarre2021} using pointed geodesics.
+
+
+\subsubsection{Dual arc systems} We start with the definition of dual arc systems.  
+Let $Y,\lambda$ and $\eta$ be as above. Let $\pi_{\lambda}(Y)=(Y\backslash\lambda,\beta_Y)$. For simplicity, we denote $\beta_Y$ by $\beta$. Recall that every leaf of $\beta|_{Y\backslash\lambda}$ approaching $\partial Y\subset\lambda$ hits $\partial {Y\backslash\lambda}$ orthogonally (Lemma \ref{lem:intersection:extend}). For every leaf segment $e$ of $\eta$ that connects a pair of singular points of $\eta$ (a \emph{\enquote{saddle connection of $\eta$}}), there exists a strip $\mathrm{Strip}_e$ of $\beta|_{Y\backslash\lambda}$ foliated by regular leaves of $\beta|_{Y\backslash\lambda}$ that intersect $e$ orthogonally and approaches a pair of boundary geodesics of $\partial ({Y\backslash\lambda})$ orthogonally. Let $c_e$ be the height of $\mathrm{Strip}_e$. Then by Lemma \ref{lem:intersection:extend} we see that $c_e$ is half the hyperbolic length of the projection of $\mathrm{Strip}_e$ to a boundary geodesic of ${Y\backslash\lambda}$ along leaves of $\beta|_{Y\backslash\lambda}$.  Note that any two leaves of $\beta|_{Y\backslash\lambda}$ in $\mathrm{Strip}_e$ are homotopic rel $\partial ({Y\backslash\lambda})$. Let $\alpha_e$ be the regular leaf of $\beta|_{Y\backslash\lambda}$ that cuts $\mathrm{Strip}_e$ into two substrips of equal height. The \textit{dual arc system} $\underline{\alpha}({Y\backslash\lambda})$ of ${Y\backslash\lambda}$ is defined to be the union $\cup_e\alpha_e$ where $e$ ranges over all saddle connections of $\eta$. Define the \emph{weighted dual arc system} as the formal sum:
+  \[\underline{A}({Y\backslash\lambda}):=\sum_{e} c_e \alpha_e,\]
+  where $e$ ranges over all saddle connections of $\eta$. Notice that $\eta$ has finitely many saddle connections.
+    The dual arc system cuts ${Y\backslash\lambda}$ into pieces, each of which contains exactly one singularity of $\eta$ (here $\eta$ and $\beta|_{Y\backslash\lambda}$ have the same set of singularities). 
+  Following Caldron-Farre, we call each such piece a \emph{hexagon}, no matter its shape. Let $\mathbf{H}$ be the set of hexagons of ${Y\backslash\lambda}$. 
+
+ 
+
+\subsubsection{Pointed geodesics and shear}\label{sec:pointed:geodesics}  Let $\widetilde{Z}$, $\widetilde{Y\backslash\lambda}$, $\widetilde{\beta}$, $\widetilde{\eta}$, and $\widetilde{\mathbf{H}}$ be respectively the lifts of $Z$, $Y\backslash\lambda, \beta,\eta,\mathbf{H}$. 
+  We now define a family of base points associated to the boundary leaves of $\widetilde{\lambda}$. Let $H_v\in\widetilde{\mathbf H}$ be  a hexagon with a singular point $v$ of $\widetilde{\beta|_{Y\backslash\lambda}}$. For a boundary leaf  $g_v$ of $\widetilde{\lambda}$ intersecting $\partial H_v$, define $p_v$ to be the  projection of $v$ to $g$ along the half-infinite critical leaf of $\widetilde{\beta|_{Y\backslash\lambda}}$ that starts at $v$ and approaches $g$. The pair $(g_v,p_v)$ is called a \textit{pointed geodesic}.
+  For any pair of hexagons $H_v,H_w\in\widetilde{\mathbf H}$ belonging to distinct components of $\widetilde{Y\backslash\lambda}$, there is a unique geodesic $g_v$ intersecting $\partial H_v$ that separates $v$ from $w$. Symmetrically, there is a unique geodesic $g_w$ intersecting $\partial H_w$ that separates $w$ from $v$. The pair $(g_v,p_v)$ and $(g_w,p_w)$ is said to be \emph{simple} if  $g_v$ and $g_w$ are connected by a regular leaf segment $\xi_v^w$ (not unique) of $\widetilde{\beta}$ such that for each component $\Omega$ (intersecting $\xi_v^w$) of $\widetilde{Y\backslash\lambda}$ , the segment $\xi_v^w$ cuts out a cusp region from $\Omega$. Let $q_v$ (resp. $q_w)$ be the intersection point between $g_v$ (resp. $g_w$) and $\xi_v^w$. The \emph{shear} $\sigma_\lambda(Y)(v,w)$  among $H_v$ and $H_w$ is defined to be the sum of the signed distance from $p_v\in g_v$ to $q_v\in g_v$ along $g_v$ and the signed distance from $p_w\in g_w$ to $q_w\in g_w$ along $g_w$, with respect to the orientations of $g_v$ and $g_w$ induced from the orientation of $\widetilde{Y\backslash\lambda}$.  
+
+\subsubsection{Weighted system}\label{sec:weighted:system}
+   Let $\tau$ be an \emph{$\epsilon$ train track} of $\lambda$, that is, a train track which carries $\lambda$ and which is contained in the $\epsilon $ neighbourhood of $\lambda$ such that $Y\backslash\lambda$ and $Y\backslash\tau$ have the same topological type. The orientation of $Y$ induces an orientation for each component of $Y\backslash\lambda$. A {\it standard smoothing}  train track $\tau_{\underline{\alpha}}$ of $\tau\cup\underline{\alpha}({Y\backslash\lambda})$ is a smoothing at each intersection point $\tau\cap \underline{\alpha}({Y\backslash\lambda})$ so that the incoming tangent vector corresponding to  $\underline{\alpha}({Y\backslash\lambda})$ points in the positive direction with respect to the boundary orientation of $Y\backslash \lambda$ (see \cite[Figure 12 on page 2049]{CalderonFarre2021}).  
+ The shears among simple pairs of pointed geodesics defined as above define a \emph{weighted system} $\mathbf{w}(Y)$ of $\tau_{\underline{\alpha}}$ as follows.
+ \begin{itemize}
+   \item To each branch corresponding to a component $\alpha$ of $\underline{\alpha}$, assign the weight to be the height of the strip of $\beta|_{Y\backslash\lambda}$ foliated by leaves parallel to $\alpha$.
+   \item To each branch $b$ which is not a component of $\underline{\alpha}$, choose a lift $\widetilde{b}$ of $b$. Let $H_v,H_w\in \widetilde{\mathbf H}$ be the pair of hexagons adjacent to $\widetilde{b}$ and set the weight to be $\sigma_\lambda(Y)(v,w)$.
+ \end{itemize}
+  The proof that $\mathbf{w}(Y)$ satisfies the switch condition of $\tau_{\underline{\alpha}}$ is identical to the proof of \cite[Lemma 13.6]{CalderonFarre2021}.  The advantage of working with weighted systems is that each weighted system is determined by the weight of branches, whose number is uniformly bounded in terms of the topology of $Y$. This finiteness will be used later in the proof of locally uniform convergence. 
+  
+  
+  
+  
+  \subsubsection{Shear-shape cocycle}\label{sec:ss:cocycle}
+By \cite[Proposition 7.13 and Proposition 9.5]{CalderonFarre2021}, each weighted system of $\tau_{\underline{\alpha}}$ defines a shear-shape cocycle $(\underline{A}({Y\backslash\lambda}),\sigma)$ in the sense of \cite[Definition 7.11]{CalderonFarre2021}, where $\sigma$ is a function which assigns to every arc $k$ transverse to $\lambda$ and disjoint from $\underline{\alpha}:=\cup \alpha_i$  a real number $\sigma(k)$, satisfying the following axioms:
+    \begin{enumerate}[(1)]
+      \item (support): If $k$ does not intersect $\lambda$, then  $\sigma(k)=0$.
+      \item (transverse invariance): If $k$ and $k'$ are isotopic transverse to $\lambda$  and disjoint from $\underline{\alpha}$ then $\sigma(k)=\sigma(k')$.
+      \item (finite additivity): If $k=k_1\cup k_2$ where $k_i$ have disjoint interiors then $\sigma(k)=\sigma(k_1)+\sigma(k_2)$.
+      \item ($\underline{A}$-compatibility): Suppose that $k$ is transverse to $\lambda$ and isotopic rel endpoints to some arc which may be written as $t_i\cup l$, where $t_i$ is an arc which meets $\alpha_i$ exactly once and is disjoint from $\lambda\cup \underline{\alpha}\backslash\{\alpha_i\}$,  and $l$ is an arc transverse to $\lambda$ and disjoint from $\underline{\alpha}$. Then the loop $k\cup t_i\cup l$ encircles a unique point $p$ of $\lambda\cap \underline{\alpha}$, and $$ \sigma(k)=\sigma(l)+\epsilon c_i $$
+          where $\epsilon$ denotes the winding number of $k\cup t_i\cup l$ about $p$, where the loop is oriented so that the edges are traversed $k$ then $t_i$ then $l$ (see \cite[Figure 9 on page 2038]{CalderonFarre2021}).
+    \end{enumerate}
+    
+    Applying verbatim the argument in the proof of \cite[Lemma 13.9]{CalderonFarre2021}, we see that the resulting  shear-shape cocycle is independent of the choice of $\tau_{\underline{\alpha}}$.  This defines a map 
+    \begin{align*}
+        \Pi_\lambda:\T(S)&\to \T(S\backslash\lambda)\times\mathcal{SH}(\lambda)\\
+        Y &\mapsto (Y\setminus \lambda, (\underline{A}(Y\backslash\lambda),\sigma_\lambda(Y)))
+    \end{align*}
+    where $\mathcal{SH}(\lambda)$ is the space of shear-shape cocycles of $\lambda$. 
+    \begin{proposition}\label{prop:cocycle:injective}
+        The map $\Pi_\lambda:\T(S)\to \T(S\backslash\lambda)\times\mathcal{SH}(\lambda)$ is homeomorphic onto its image.
+    \end{proposition}
+ \begin{proof}
+ We first show that $\Pi_\lambda$ is injective.
+    Suppose that there are $Z,Z'\in\T(S)$ such that $\Pi_{\lambda}(Z')=\Pi_\lambda(Z)$, then by the computation of monodromy in the proof of Theorem \ref{thm:generalized:stretchmap}, we see that $Z$ and $Z'$ have the same monodromy group, so they are equal. Another proof is to construct an equivariant isometry from the universal cover $\widetilde{Z}$ to $\widetilde{Z'}$ by following the argument as in the proof of \cite[Lemma 11]{Bonahon1996} or \cite[Proposition 13.12]{CalderonFarre2021} (except for the second paragraph there because we include $\T(S\backslash\lambda)$ in the codomain of the map $\sigma_\lambda$).
+
+    Next, note that $\Pi_\lambda$ is clearly continuous. 
+    For the inverse map $\Pi_\lambda^{-1}:\Pi_\lambda(\T(S))\to \T(S)$ from the image $\Pi_\lambda(\T(S))$, we reconstruct the hyperbolic surface $Z$ from the components $Z\backslash\lambda\in\T(S\backslash\lambda)$ of the complement of $\lambda$ and the shear-shape cocycle $(\underline{A}(Z\backslash\lambda),\sigma_\lambda(Z))\in\mathcal{SH}(\lambda)$ via a canonical construction: as mentioned in Section \ref{sec:extended:vertical:foliation:11}, the crowned surface $Z\backslash\lambda$ and the admissible foliation $\eta$ (determined by $\lambda$) on $Z\backslash\lambda$ gives a unique vertical foliation $\beta|_{Z\backslash\lambda}$ on $Z\backslash\lambda$. Then the function $\sigma_\lambda(Z)$ provides the data for gluing the components of $\beta|_{Z\backslash\lambda}$ across $\lambda$ to get a unique measured foliation $\beta_Z$ on the whole surface; using that extension of the foliation $\beta_Z$, we then glue together components of $Z\backslash\lambda$ in a way similar to the method we used in the construction of a piecewise harmonic stretch line (cf. subsection~\ref{subsec:construction:PSL}).  The computation of monodromy in the proof of Theorem \ref{thm:generalized:stretchmap} then implies that the inverse map $\Pi_\lambda^{-1}:\Pi_\lambda(\T(S))\to \T(S)$  is also continuous. Therefore, the map $\Pi_\lambda$ is homeomorphic onto its image $\Pi_\lambda(\T(S))$.
+ \end{proof}
+  Let
+  \begin{eqnarray*}
+      \hat{\sigma}_\lambda:\T(S)&\to&\mathcal{SH}(\lambda) \\
+      Y&\mapsto & (\underline{A}(Y\backslash\lambda),\sigma_\lambda(Y))
+  \end{eqnarray*}
+ be the composed map $\T(S)\to \T(S\backslash\lambda)\times\mathcal{SH}(\lambda)\to\mathcal{SH}(\lambda)$, where the second map is the projection map.
+  
+ 
+ 
+ \subsection{
+Proof of Theorem \ref{thm:Hopfdisk:limit} } 
+In view of the map $\Pi_{\lambda}:\T(S)\to\T(S\backslash\lambda)\times \mathcal{SH}(\lambda)$,  any limit of $Y(t,r,s)$, as $t\to\infty$,  is described by a crowned surface and a shear-shape cocycle of $\lambda$ which encodes the shearing between the components of the limit crowned surface.
+
+
+
+  \begin{lemma}[shape convergence] \label{lem:shape:convergence} $Y(t,r,s)\backslash\lambda$ converges to $Y_r\backslash \lambda$, locally uniformly in $(r,s)\in[\mathbf{r},\mathbf{r}']
+ \times[-\mathbf{s},\mathbf{s}]$, as $t\to\infty$.
+  \end{lemma}
+
+
+\begin{proof}
+
+Recall that $\Hopf(X_t,Y(t,r,s))=e^{i\frac{s}{2t}}\Hopf (X_t,Y(t,r,0))=re^{i\frac{s}{2t}}\Phi_t$, where $\Phi_t=\Hopf(X_t,Y)$. By (\ref{eq:quadratic:norm},\ref{eq:Bochner:H}), we see that the energy density $\mathbf{e}$, which is defined to be $\mathcal{H}+\mathcal{L}$ in the notations introduced in (\ref{eq:quadratic:norm},\ref{eq:Bochner:H}), satisfies:
+\[\mathbf{e}(X_t,Y(t,r,s))=\mathbf{e}(X_t,Y(t,r,0)).\]
+The pullback of the hyperbolic metric $\rho(t,r,s)$ of $Y(t,r,s)$  to $X_t$ via the  harmonic map $f_{t,r,s}:X_t\to Y(t,r,s)$ is:
+\[(f_{t,r,s})^*\rho(t,r,s)=re^{i\frac{s}{2t}}\Phi_t +\overline{re^{i\frac{s}{2t}}\Phi_t }+\sigma_t\mathbf{e}(X_t,Y(t,r,s)),\]
+where $\sigma_t$ is the hyperbolic metric on $X_t$.
+This gives
+\[(f_{t,r,s})^*\rho(t,r,s)-(f_{t,r,0})^*\rho(t,r,0)=
+r(e^{i\frac{s}{2t}}-1)\Phi_t +\overline{r(e^{i\frac{s}{2t}}-1)\Phi_t }.\]
+Combining this with the fact that  $\Phi_t$ converges to $\Phi_\infty$,  uniformly on compact subsets of $X_\infty\overset{homeo}{\sim}{Y\backslash\lambda}$,   as $t\to\infty$, we see that on any compact   subset of $Y\backslash\lambda$, we have $Y(t,r,s)$ converges to $Y_r$ uniformly in $(r,s)\in[\mathbf{r},\mathbf{r}']
+ \times[-\mathbf{s},\mathbf{s}]$ as $t\to\infty$. Since any crowned hyperbolic surface is determined by its truncation (i.e. removing a small neighbourhood for each cusp) and each truncation is of arbitrary small distance to compact subsets of the crowned surface, so $Y(t,r,s)\backslash\lambda$ itself converges to $Y_r\backslash\lambda$ uniformly in $(r,s)\in[\mathbf{r},\mathbf{r}']
+ \times[-\mathbf{s},\mathbf{s}]$ as $t\to\infty$.
+ \end{proof}
+
+ 
+  \begin{lemma}[shear-shape convergence]\label{lem:shear:convergence}
+  The shear-shape cocycle $\hat \sigma_\lambda({Y(t,r,s)})$ converges to $\hat \sigma_\lambda(\mathcal{E}^t_\lambda (Y_r))$ uniformly in $(r,s)\in[\mathbf{r},\mathbf{r}']
+ \times[-\mathbf{s},\mathbf{s}]$ as $t\to\infty$. 
+   \end{lemma}
+
+ \begin{proof}
+  Notice that the set of dual arc systems
+  $\{\underline{\alpha}( Y_r\backslash\lambda): r\in[\mathbf{r},\mathbf{r}']\}$ is a finite set. The locally uniform convergence of $Y(t,r,s)\backslash\lambda$ to $Y_r\backslash\lambda$ in $(r,s)\in [\mathbf{r},\mathbf{r}']\times [-\mathbf{s},\mathbf{s}]$ as $t\to \infty$ then implies that
+  $$\{\underline{\alpha}(Y(t,r,s)\backslash\lambda):
+  t>T_0,r\in[\mathbf{r},\mathbf{r}'],
+  s\in [-\mathbf{s},\mathbf{s}] \}$$ is a  also finite and that the weighted dual arc system $\underline{A}(Y(t,r,s)\backslash\lambda)$ uniformly converges to the weighted dual arc system $\underline{A}(Y_r\backslash\lambda)$ for $r\in[\mathbf{r},\mathbf{r}']$. To prove the lemma, we may assume that the set above contains exactly one element, say the dual arc system $\underline{\alpha}$.
+
+  Next, we calculate the transverse cocycle  $\sigma_\lambda(Y(t,r,s))$ of $Y(t,r,s)$  with respect to $\lambda$, using the train-track coordinates of transverse cocycles described in Section \ref{sec:weighted:system}.  We begin with a preliminary discussion in the setting where $s=0$, and then extend the analysis to the case where $s \neq 0$.
+
+For the analysis, we fix a convenient choice of scale $R_t$ for the Minsky region $\mathscr{P}_{R_t}(\Phi_t)$. In particular, let $R_t:=t^{1/4}$. By Lemma \ref{lem:TT:approximation}, for any $\epsilon>0$, there exists $T_0>0$ such that for any $t>T_0$, the train track $\tau_{t,R_t}$ in $Y$  corresponding to $X_t\backslash\mathscr{P}_{R_t}(\Phi_t)$ carries $\lambda$ and is contained in the $\epsilon$ neighbourhood of $\lambda$. Lift everything to the universal cover.  Together with the dual arc system $\underline{\alpha}$, this train-track gives a finite coordinatization of $\sigma_\lambda(Y(t,r,s))$, which consists of a finite collection of simple pairs of (sufficiently close) pointed geodesics, denoted by $\mathscr G$. Let $((g_v,p_v),(g_w,p_w))\in\mathscr G$ be such a simple pair of pointed geodesics with $p_v\in g_v$ and $p_w\in g_w$ being the base points.
+ Let $\beta$ be the extended vertical foliation on $Y$ of $\Phi_\infty$ (which is also the measured foliation in $\MF_{\eta}(\lambda)$ given by the map $\pi_{\lambda}(Y)$ in \eqref{eq:pi:vert}). 
+  Since $(g_v,p_v)$ and $(g_w,p_w)$ are (sufficiently close) simple pairs,  there exists a curve $ k_{vw}$ on $\widetilde{Y}$ that is a concatenation of a (horizontal) leaf segment $ k_{vw}^1$ of $g_v$ from $p_v$ to some point $q_v$, a (vertical) leaf segment $\xi_{v}^w$ of $\beta$ from $q_v$ to some point $q_w\in g_w$, and a (horizontal) leaf segment $k_{vw}^2$ of $g_w$ from $q_w$ to $p_w$. Hence, by definition, we have
+  \begin{eqnarray*}
+    &&\sigma_{\lambda}(Y_r)((g_v,p_v),(g_w,p_w))\\
+    &=&\sigma_\lambda(Y_r)(k_{vw})
+   \\ 
+  &=&  2\sqrt{r}  \sum_{j=1}^2\epsilon_j\cdot i(k_{vw}^j,\beta)
+  \end{eqnarray*}
+  where $\epsilon_j\in\{\pm1\}$ depends on the oriented distance along $g_v$ from $p_v$ to $q_v$ (resp. along $g_w$ from $p_w$ to $q_w$).
+  
+  Now, by Theorem \ref{thm:Minsky:traintrack} and Lemma \ref{lem:TT:approximation}, we could exponentially closely approximate
+  $(g_v,p_v)$ and $(g_w,p_w)$ by a family of pointed $\Phi_t$-horizontal leaves $(g_v(t),p_v(t))$ and $(g_w(t),p_w(t))$, and exponentially closely approximate 
+  $k_{vw}$ by the image of a family of $\Phi_t$-polygonal curves $k_{vw}(t)$ on $\widetilde{Y}$ that is a concatenation of a horizontal leaf segment $k_{vw}^1(t)$ of $g_v(t)$ from $p_v(t)$ to some point $q_v(t)$, a vertical leaf segment $\xi_{v}^w(t)$  from $q_v(t)$ to some point $g_w(t)$, and a horizontal leaf segment $k_{vw}^2(t)$ of $g_w(t)$ from $q_w(t)$ to $p_w(t)$; here we may choose $k_{vw}(t)$ in the complement of $\mathscr{P}_{R_t}(X_t)$ as $\lambda$ is in the complement of the image of $\mathscr{P}_{R_t}(X_t)$. \color{black} Then, from Theorem~\ref{thm:Minsky:traintrack}, because the leaves of $\lambda$ are well-approximated by images of $\Phi_t$-horizontal arcs, with distances along $\lambda$ well-approximated by $4\Phi_t$-horizontal lengths (outside of the polygonal region $\mathscr{P}_{R_t}(X_t)$), we may estimate that 
+  \begin{eqnarray*}
+    &&\sigma_{\lambda}(Y(t,r,0))((g_v,p_v),(g_w,p_w))\\
+    &=&\sigma_\lambda(Y(t,r,0)(k_{vw}) 
+   \\ &=&2\sqrt{r}  \sum_{j=1}^2\epsilon_j\cdot {i(k_{vw}^j(t),\mathrm{Vert(\Phi_t)})}(1+O(\exp(-brR_t)))
+  \\
+  &\to &  2\sqrt{r}  \sum_{j=1}^2\epsilon_j\cdot {i(k_{vw}^j,\beta)} \qquad (\text{as }t\to\infty)\\
+  &=&\sigma_{\lambda}(Y_r)((g_v,p_v),(g_w,p_w))
+  \end{eqnarray*}
+   where  $b$ in the third line above is the constant from Theorem \ref{thm:Minsky:traintrack} and  $\epsilon_j\in\{\pm1\}$ depends on the oriented distance along $g_v$ from $p_v$ to $q_v$ (resp. along $g_w$ from $p_w$ to $q_w$).
+   The final equality is by substituting the results of the previous displayed computation.
+ 
+
+
+We now consider the effect of a non-zero \enquote{rotation factor} $s\neq 0$. 
+By Lemma \ref{lem:TT:approximation}, for $t$ sufficiently large, the image of $X_t\backslash\mathscr{P}_{2R_t}(\Phi_t)$ under the harmonic map $X_t\to Y(t,r,s)$ is a thickened train track 
+that carries $\lambda$ and is contained in the $\epsilon$ neighbourhood of $\lambda$ (here we use the fact $\mathrm{Hor}(\Phi_t)=t\lambda$).
+  Notice that for any fixed $\mathbf{s}>0$ (and as usual, for $t$ sufficiently large), the complement $X_t\backslash\mathscr{P}_{R_t}(e^{is/2t}\Phi_t)$ contains  $X_t\backslash\mathscr{P}_{2R_t}(\Phi_t)$ for $-\mathbf{s}\leq s\leq \mathbf{s}$. 
+  Hence, the image of $X_t\backslash\mathscr{P}_{R_t}(e^{is/2t}\Phi_t)$  under the harmonic map $X_t\to Y(t,r,s)$, which is contained in the $\epsilon$ neighbourhood of the geodesic lamination $\mathrm{Hor}(e^{is/2t}\Phi_t)$ by Theorem \ref{thm:Minsky:traintrack},   is also a thickened train track carrying $\lambda$. Therefore,
+  \begin{eqnarray*}
+   && \sigma_{\lambda}(Y(t,r,s))((g_v,p_v),(g_w,p_w)))\\&=&
+  \sigma_\lambda(Y(t,r,s))(k_{vw})\\  &=&2\sqrt{r}\left(\sum_{j=1}^2\epsilon_j\cdot i(k_{vw}^j(t),\Vert(\Phi_t))\cos\frac{s}{2t} +  i(k_{vw}(t),\mathrm{Hor}(\Phi_t))\sin\frac{s}{2t}\right)(1+O(\exp(-brR_t)))\\
+  &\to&  2\sqrt{r}  \sum_{j=1}^2\epsilon_j\cdot i(k_{vw}^j,{\beta})+s\sqrt{r} i(k_{vw},{\lambda}) \quad (\text{as }t\to\infty)\\&=& \sigma_\lambda(Y_r)((g_v,p_v),(g_w,p_w)) +s\sqrt{r} i(k_{vw},{\lambda}).
+  \end{eqnarray*}
+  This means that $$\sigma_\lambda(Y(t,r,s)\to \sigma_\lambda(\mathcal{E}^s_{\lambda}( Y_r))$$ as $t\to\infty$. The finiteness of the pairs of oriented geodesics then implies that the convergence is locally uniform in $(r,s)\in[\mathbf{r},\mathbf{r}']\times [-\mathbf{s},\mathbf{s}]$.
+ \end{proof}
+
+
+
+ \begin{proof}[Proof of Theorem \ref{thm:Hopfdisk:limit}] The theorem now follows from Proposition \ref{prop:cocycle:injective},  Lemma \ref{lem:shape:convergence} and Lemma \ref{lem:shear:convergence}.
+ \end{proof}
+
+
+
+
+

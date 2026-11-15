@@ -1,0 +1,3750 @@
+{
+  "readings": [
+    "apply",
+    "multiply",
+    "label",
+    "index"
+  ],
+  "summary": {
+    "formulas": 1702,
+    "symbols": 115,
+    "decided_by_latex_layer": {
+      "const ident": 4,
+      "factor before operator": 14,
+      "number ident": 5,
+      "number paren": 1,
+      "paren const": 4,
+      "paren paren": 3,
+      "prefix application": 28,
+      "struct paren": 21
+    },
+    "constructions": 131,
+    "settled_by_paper": 52,
+    "settled": 131,
+    "open": 0
+  },
+  "constructions": {
+    "h_· · h_·": {
+      "form": "ident ident",
+      "left": "h_·",
+      "right": "h_·",
+      "context": "top",
+      "count": 223,
+      "sites": [
+        "MATH32",
+        "MATH34",
+        "MATH35",
+        "MATH37",
+        "MATH39",
+        "MATH42",
+        "MATH44",
+        "MATH47",
+        "MATH49",
+        "MATH329",
+        "MATH335",
+        "MATH338",
+        "MATH342",
+        "MATH344",
+        "MATH345",
+        "MATH348",
+        "MATH350",
+        "MATH352",
+        "MATH353",
+        "MATH354",
+        "MATH355",
+        "MATH356",
+        "MATH357",
+        "MATH360",
+        "MATH362",
+        "MATH579",
+        "MATH586",
+        "MATH593",
+        "MATH594",
+        "MATH596",
+        "MATH597",
+        "MATH598",
+        "MATH609",
+        "MATH610",
+        "MATH612",
+        "MATH613",
+        "MATH614",
+        "MATH813",
+        "MATH819",
+        "MATH821",
+        "MATH823",
+        "MATH851",
+        "MATH854",
+        "MATH856",
+        "MATH861",
+        "MATH862",
+        "MATH864",
+        "MATH908",
+        "MATH910",
+        "MATH917",
+        "MATH921",
+        "MATH922",
+        "MATH931",
+        "MATH932",
+        "MATH934",
+        "MATH940",
+        "MATH945",
+        "MATH948",
+        "MATH949",
+        "MATH956",
+        "MATH965",
+        "MATH967",
+        "MATH972",
+        "MATH973",
+        "MATH978",
+        "MATH1007",
+        "MATH1013",
+        "MATH1020",
+        "MATH1023",
+        "MATH1026",
+        "MATH1031",
+        "MATH1034",
+        "MATH1038",
+        "MATH1042",
+        "MATH1071",
+        "MATH1072",
+        "MATH1073",
+        "MATH1074",
+        "MATH1075",
+        "MATH1076",
+        "MATH1079",
+        "MATH1080",
+        "MATH1084",
+        "MATH1088",
+        "MATH1090",
+        "MATH1092",
+        "MATH1110",
+        "MATH1112",
+        "MATH1113",
+        "MATH1115",
+        "MATH1117",
+        "MATH1118",
+        "MATH1120",
+        "MATH1121",
+        "MATH1122",
+        "MATH1124",
+        "MATH1127",
+        "MATH1194",
+        "MATH1195",
+        "MATH1196",
+        "MATH1203",
+        "MATH1206",
+        "MATH1209",
+        "MATH1213",
+        "MATH1264",
+        "MATH1266",
+        "MATH1269",
+        "MATH1272",
+        "MATH1311",
+        "MATH1314",
+        "MATH1321",
+        "MATH1323",
+        "MATH1326",
+        "MATH1336",
+        "MATH1337",
+        "MATH1338",
+        "MATH1385",
+        "MATH1386",
+        "MATH1387",
+        "MATH1394",
+        "MATH1435",
+        "MATH1438",
+        "MATH1484",
+        "MATH1486",
+        "MATH1514",
+        "MATH1517",
+        "MATH1519",
+        "MATH1525",
+        "MATH1527",
+        "MATH1533",
+        "MATH1534",
+        "MATH1535",
+        "MATH1539",
+        "MATH1547",
+        "MATH1551",
+        "MATH1553",
+        "MATH1555",
+        "MATH1558",
+        "MATH1560",
+        "MATH1562",
+        "MATH1563",
+        "MATH1565",
+        "MATH1566",
+        "MATH1568",
+        "MATH1570",
+        "MATH1573",
+        "MATH1574",
+        "MATH1575",
+        "MATH1577",
+        "MATH1584",
+        "MATH1585",
+        "MATH1588",
+        "MATH1590",
+        "MATH1591",
+        "MATH1592",
+        "MATH1595",
+        "MATH1632",
+        "MATH1633",
+        "MATH1635",
+        "MATH1637",
+        "MATH1659",
+        "MATH1668",
+        "MATH1669",
+        "MATH1676",
+        "MATH1678",
+        "MATH1682",
+        "MATH1689",
+        "MATH1690"
+      ],
+      "example": "d_2(h_j) = h_0h_{j-1}^2 \\neq 0, \\ <TXT1> \\ j",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "d_· (…": {
+      "form": "ident paren",
+      "left": "d_·",
+      "right": "(",
+      "context": "top",
+      "count": 206,
+      "sites": [
+        "MATH32",
+        "MATH163",
+        "MATH168",
+        "MATH169",
+        "MATH171",
+        "MATH176",
+        "MATH193",
+        "MATH205",
+        "MATH218",
+        "MATH256",
+        "MATH262",
+        "MATH266",
+        "MATH271",
+        "MATH275",
+        "MATH278",
+        "MATH293",
+        "MATH329",
+        "MATH331",
+        "MATH333",
+        "MATH335",
+        "MATH338",
+        "MATH350",
+        "MATH352",
+        "MATH353",
+        "MATH362",
+        "MATH363",
+        "MATH364",
+        "MATH365",
+        "MATH368",
+        "MATH384",
+        "MATH385",
+        "MATH386",
+        "MATH387",
+        "MATH388",
+        "MATH389",
+        "MATH390",
+        "MATH393",
+        "MATH394",
+        "MATH395",
+        "MATH421",
+        "MATH426",
+        "MATH520",
+        "MATH521",
+        "MATH535",
+        "MATH579",
+        "MATH586",
+        "MATH609",
+        "MATH612",
+        "MATH613",
+        "MATH733",
+        "MATH743",
+        "MATH750",
+        "MATH758",
+        "MATH760",
+        "MATH769",
+        "MATH775",
+        "MATH776",
+        "MATH788",
+        "MATH790",
+        "MATH798",
+        "MATH800",
+        "MATH802",
+        "MATH804",
+        "MATH810",
+        "MATH811",
+        "MATH813",
+        "MATH819",
+        "MATH821",
+        "MATH823",
+        "MATH825",
+        "MATH827",
+        "MATH829",
+        "MATH834",
+        "MATH837",
+        "MATH839",
+        "MATH840",
+        "MATH845",
+        "MATH850",
+        "MATH851",
+        "MATH853",
+        "MATH854",
+        "MATH856",
+        "MATH858",
+        "MATH861",
+        "MATH864",
+        "MATH887",
+        "MATH889",
+        "MATH901",
+        "MATH908",
+        "MATH921",
+        "MATH931",
+        "MATH945",
+        "MATH956",
+        "MATH976",
+        "MATH978",
+        "MATH980",
+        "MATH991",
+        "MATH993",
+        "MATH994",
+        "MATH998",
+        "MATH1007",
+        "MATH1013",
+        "MATH1026",
+        "MATH1030",
+        "MATH1034",
+        "MATH1038",
+        "MATH1039",
+        "MATH1042",
+        "MATH1046",
+        "MATH1047",
+        "MATH1057",
+        "MATH1058",
+        "MATH1059",
+        "MATH1061",
+        "MATH1063",
+        "MATH1064",
+        "MATH1065",
+        "MATH1066",
+        "MATH1067",
+        "MATH1068",
+        "MATH1071",
+        "MATH1072",
+        "MATH1073",
+        "MATH1074",
+        "MATH1075",
+        "MATH1076",
+        "MATH1080",
+        "MATH1081",
+        "MATH1084",
+        "MATH1086",
+        "MATH1088",
+        "MATH1090",
+        "MATH1092",
+        "MATH1098",
+        "MATH1110",
+        "MATH1112",
+        "MATH1117",
+        "MATH1124",
+        "MATH1127",
+        "MATH1157",
+        "MATH1161",
+        "MATH1165",
+        "MATH1185",
+        "MATH1187",
+        "MATH1194",
+        "MATH1196",
+        "MATH1200",
+        "MATH1206",
+        "MATH1209",
+        "MATH1213",
+        "MATH1215",
+        "MATH1219",
+        "MATH1220",
+        "MATH1224",
+        "MATH1230",
+        "MATH1231",
+        "MATH1235",
+        "MATH1237",
+        "MATH1249",
+        "MATH1251",
+        "MATH1254",
+        "MATH1257",
+        "MATH1262",
+        "MATH1264",
+        "MATH1266",
+        "MATH1269",
+        "MATH1272",
+        "MATH1315",
+        "MATH1321",
+        "MATH1326",
+        "MATH1328",
+        "MATH1438",
+        "MATH1444",
+        "MATH1469",
+        "MATH1486",
+        "MATH1487",
+        "MATH1510",
+        "MATH1534",
+        "MATH1544",
+        "MATH1560",
+        "MATH1602",
+        "MATH1603",
+        "MATH1607",
+        "MATH1611",
+        "MATH1699",
+        "MATH1700",
+        "MATH1701"
+      ],
+      "example": "d_2(h_j) = h_0h_{j-1}^2 \\neq 0, \\ <TXT1> \\ j",
+      "reading": "apply",
+      "source": "arrow_decl:MATH18",
+      "default": "apply"
+    },
+    "h_· · x_·": {
+      "form": "ident ident",
+      "left": "h_·",
+      "right": "x_·",
+      "context": "top",
+      "count": 148,
+      "sites": [
+        "MATH1311",
+        "MATH1314",
+        "MATH1316",
+        "MATH1321",
+        "MATH1323",
+        "MATH1326",
+        "MATH1331",
+        "MATH1332",
+        "MATH1333",
+        "MATH1334",
+        "MATH1335",
+        "MATH1336",
+        "MATH1337",
+        "MATH1338",
+        "MATH1356",
+        "MATH1357",
+        "MATH1358",
+        "MATH1376",
+        "MATH1380",
+        "MATH1383",
+        "MATH1384",
+        "MATH1385",
+        "MATH1386",
+        "MATH1387",
+        "MATH1390",
+        "MATH1391",
+        "MATH1394",
+        "MATH1396",
+        "MATH1413",
+        "MATH1433",
+        "MATH1434",
+        "MATH1435",
+        "MATH1438",
+        "MATH1441",
+        "MATH1442",
+        "MATH1444",
+        "MATH1445",
+        "MATH1447",
+        "MATH1449",
+        "MATH1451",
+        "MATH1452",
+        "MATH1458",
+        "MATH1461",
+        "MATH1463",
+        "MATH1464",
+        "MATH1468",
+        "MATH1469",
+        "MATH1485",
+        "MATH1486",
+        "MATH1487",
+        "MATH1494",
+        "MATH1495",
+        "MATH1500",
+        "MATH1501",
+        "MATH1504",
+        "MATH1508",
+        "MATH1510",
+        "MATH1514",
+        "MATH1516",
+        "MATH1517",
+        "MATH1519",
+        "MATH1525",
+        "MATH1527",
+        "MATH1533",
+        "MATH1534",
+        "MATH1537",
+        "MATH1541",
+        "MATH1544",
+        "MATH1547",
+        "MATH1551",
+        "MATH1552",
+        "MATH1573",
+        "MATH1574",
+        "MATH1575",
+        "MATH1578",
+        "MATH1579",
+        "MATH1583",
+        "MATH1584",
+        "MATH1585",
+        "MATH1586",
+        "MATH1588",
+        "MATH1590",
+        "MATH1591",
+        "MATH1592",
+        "MATH1593",
+        "MATH1595",
+        "MATH1596",
+        "MATH1597",
+        "MATH1598",
+        "MATH1600",
+        "MATH1601",
+        "MATH1602",
+        "MATH1603",
+        "MATH1607",
+        "MATH1608",
+        "MATH1611",
+        "MATH1612",
+        "MATH1614",
+        "MATH1615",
+        "MATH1617",
+        "MATH1623",
+        "MATH1624",
+        "MATH1627",
+        "MATH1631",
+        "MATH1632",
+        "MATH1633",
+        "MATH1635",
+        "MATH1637",
+        "MATH1639",
+        "MATH1642",
+        "MATH1644",
+        "MATH1659",
+        "MATH1660",
+        "MATH1661",
+        "MATH1662",
+        "MATH1665",
+        "MATH1668",
+        "MATH1669",
+        "MATH1676",
+        "MATH1678",
+        "MATH1682",
+        "MATH1690"
+      ],
+      "example": "h_1h_4x_{109,12} & \\in \\mathrm{Ext}_A^{14, 1",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\lambda · h_·": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "h_·",
+      "context": "top",
+      "count": 81,
+      "sites": [
+        "MATH586",
+        "MATH593",
+        "MATH609",
+        "MATH610",
+        "MATH612",
+        "MATH613",
+        "MATH614",
+        "MATH819",
+        "MATH821",
+        "MATH823",
+        "MATH850",
+        "MATH851",
+        "MATH856",
+        "MATH858",
+        "MATH861",
+        "MATH864",
+        "MATH931",
+        "MATH936",
+        "MATH938",
+        "MATH940",
+        "MATH948",
+        "MATH951",
+        "MATH969",
+        "MATH1026",
+        "MATH1031",
+        "MATH1331",
+        "MATH1336",
+        "MATH1356",
+        "MATH1376",
+        "MATH1380",
+        "MATH1385",
+        "MATH1468",
+        "MATH1469",
+        "MATH1485",
+        "MATH1486",
+        "MATH1487",
+        "MATH1500",
+        "MATH1508",
+        "MATH1519",
+        "MATH1525",
+        "MATH1533",
+        "MATH1534",
+        "MATH1544",
+        "MATH1551",
+        "MATH1579",
+        "MATH1583",
+        "MATH1584",
+        "MATH1586",
+        "MATH1588",
+        "MATH1593",
+        "MATH1596",
+        "MATH1600",
+        "MATH1601",
+        "MATH1614",
+        "MATH1617",
+        "MATH1623",
+        "MATH1631",
+        "MATH1632",
+        "MATH1639",
+        "MATH1676"
+      ],
+      "example": "d_2(h_4) = \\lambda h_0h_3^2, \\ d_3(h_0h_4)",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "E_· (…": {
+      "form": "ident paren",
+      "left": "E_·",
+      "right": "(",
+      "context": "top",
+      "count": 72,
+      "sites": [
+        "MATH23",
+        "MATH135",
+        "MATH152",
+        "MATH155",
+        "MATH159",
+        "MATH160",
+        "MATH162",
+        "MATH164",
+        "MATH165",
+        "MATH170",
+        "MATH174",
+        "MATH175",
+        "MATH184",
+        "MATH203",
+        "MATH216",
+        "MATH252",
+        "MATH254",
+        "MATH259",
+        "MATH263",
+        "MATH268",
+        "MATH272",
+        "MATH282",
+        "MATH301",
+        "MATH402",
+        "MATH422",
+        "MATH423",
+        "MATH438",
+        "MATH447",
+        "MATH455",
+        "MATH510",
+        "MATH512",
+        "MATH515",
+        "MATH524",
+        "MATH528",
+        "MATH530",
+        "MATH540",
+        "MATH543",
+        "MATH546",
+        "MATH555",
+        "MATH559",
+        "MATH563",
+        "MATH569",
+        "MATH570",
+        "MATH574",
+        "MATH576",
+        "MATH597",
+        "MATH695",
+        "MATH696",
+        "MATH719",
+        "MATH735",
+        "MATH736",
+        "MATH740",
+        "MATH742",
+        "MATH747",
+        "MATH749",
+        "MATH826",
+        "MATH830",
+        "MATH843",
+        "MATH844",
+        "MATH875",
+        "MATH1234",
+        "MATH1695"
+      ],
+      "example": "E_r^{*,*}(X)",
+      "reading": "apply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\pi_· · S": {
+      "form": "ident ident",
+      "left": "\\pi_·",
+      "right": "S",
+      "context": "top",
+      "count": 72,
+      "sites": [
+        "MATH17",
+        "MATH479",
+        "MATH933",
+        "MATH937",
+        "MATH940",
+        "MATH946",
+        "MATH948",
+        "MATH950",
+        "MATH952",
+        "MATH962",
+        "MATH966",
+        "MATH967",
+        "MATH968",
+        "MATH1114",
+        "MATH1115",
+        "MATH1119",
+        "MATH1120",
+        "MATH1277",
+        "MATH1281",
+        "MATH1284",
+        "MATH1288",
+        "MATH1291",
+        "MATH1292",
+        "MATH1293",
+        "MATH1298",
+        "MATH1332",
+        "MATH1337",
+        "MATH1357",
+        "MATH1367",
+        "MATH1386",
+        "MATH1424",
+        "MATH1446",
+        "MATH1447",
+        "MATH1448",
+        "MATH1451",
+        "MATH1454",
+        "MATH1461",
+        "MATH1464",
+        "MATH1471",
+        "MATH1479",
+        "MATH1480",
+        "MATH1482",
+        "MATH1492",
+        "MATH1493",
+        "MATH1499",
+        "MATH1509",
+        "MATH1514",
+        "MATH1516",
+        "MATH1517",
+        "MATH1531",
+        "MATH1572",
+        "MATH1574",
+        "MATH1584",
+        "MATH1600",
+        "MATH1601",
+        "MATH1612",
+        "MATH1614",
+        "MATH1617",
+        "MATH1623",
+        "MATH1631",
+        "MATH1632",
+        "MATH1640",
+        "MATH1647",
+        "MATH1651",
+        "MATH1656",
+        "MATH1659",
+        "MATH1661",
+        "MATH1665",
+        "MATH1668"
+      ],
+      "example": "ongrightarrow \\pi_{t-s} {S^0}",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\nu · X": {
+      "form": "ident ident",
+      "left": "\\nu",
+      "right": "X",
+      "context": "top",
+      "count": 69,
+      "sites": [
+        "MATH472",
+        "MATH507",
+        "MATH508",
+        "MATH510",
+        "MATH517",
+        "MATH528",
+        "MATH530",
+        "MATH532",
+        "MATH534",
+        "MATH558",
+        "MATH559",
+        "MATH561",
+        "MATH563",
+        "MATH569",
+        "MATH570",
+        "MATH571",
+        "MATH572",
+        "MATH574",
+        "MATH576",
+        "MATH618",
+        "MATH626",
+        "MATH642",
+        "MATH702",
+        "MATH707",
+        "MATH710",
+        "MATH719",
+        "MATH730",
+        "MATH734",
+        "MATH735",
+        "MATH740",
+        "MATH742",
+        "MATH747",
+        "MATH749",
+        "MATH773",
+        "MATH774",
+        "MATH838",
+        "MATH843",
+        "MATH844",
+        "MATH868",
+        "MATH872",
+        "MATH875",
+        "MATH1156",
+        "MATH1159",
+        "MATH1163",
+        "MATH1174",
+        "MATH1177",
+        "MATH1179",
+        "MATH1183",
+        "MATH1190",
+        "MATH1234"
+      ],
+      "example": "\\nu X\\xrightarrow{\\nu f}\\nu Y\\xrightarrow{\\n",
+      "reading": "apply",
+      "source": "arrow_decl:MATH467",
+      "default": "multiply"
+    },
+    "e (…": {
+      "form": "ident paren",
+      "left": "e",
+      "right": "(",
+      "context": "top",
+      "count": 67,
+      "sites": [
+        "MATH641",
+        "MATH642",
+        "MATH868",
+        "MATH872",
+        "MATH875",
+        "MATH878",
+        "MATH880",
+        "MATH882",
+        "MATH883",
+        "MATH889",
+        "MATH892",
+        "MATH903",
+        "MATH983",
+        "MATH986",
+        "MATH987",
+        "MATH989",
+        "MATH993",
+        "MATH994",
+        "MATH996",
+        "MATH998",
+        "MATH999",
+        "MATH1000",
+        "MATH1001",
+        "MATH1003",
+        "MATH1016",
+        "MATH1064",
+        "MATH1065",
+        "MATH1066",
+        "MATH1067",
+        "MATH1154",
+        "MATH1155",
+        "MATH1156",
+        "MATH1159",
+        "MATH1163",
+        "MATH1169",
+        "MATH1174",
+        "MATH1179",
+        "MATH1184",
+        "MATH1187",
+        "MATH1190",
+        "MATH1191",
+        "MATH1217",
+        "MATH1221",
+        "MATH1222",
+        "MATH1224",
+        "MATH1230",
+        "MATH1233",
+        "MATH1235",
+        "MATH1247",
+        "MATH1249",
+        "MATH1251",
+        "MATH1256",
+        "MATH1259"
+      ],
+      "example": "e(f)+e(g)+e(h)=1",
+      "reading": "apply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\lambda […": {
+      "form": "ident paren",
+      "left": "\\lambda",
+      "right": "[",
+      "context": "top",
+      "count": 54,
+      "sites": [
+        "MATH1175",
+        "MATH1332",
+        "MATH1337",
+        "MATH1357",
+        "MATH1386",
+        "MATH1435",
+        "MATH1447",
+        "MATH1461",
+        "MATH1464",
+        "MATH1514",
+        "MATH1516",
+        "MATH1517",
+        "MATH1533",
+        "MATH1535",
+        "MATH1539",
+        "MATH1547",
+        "MATH1553",
+        "MATH1567",
+        "MATH1568",
+        "MATH1570",
+        "MATH1573",
+        "MATH1574",
+        "MATH1577",
+        "MATH1584",
+        "MATH1588",
+        "MATH1590",
+        "MATH1592",
+        "MATH1595",
+        "MATH1601",
+        "MATH1612",
+        "MATH1623",
+        "MATH1632",
+        "MATH1635",
+        "MATH1642",
+        "MATH1646",
+        "MATH1647",
+        "MATH1651",
+        "MATH1656",
+        "MATH1659",
+        "MATH1660",
+        "MATH1661",
+        "MATH1665",
+        "MATH1668",
+        "MATH1669",
+        "MATH1670",
+        "MATH1674",
+        "MATH1675"
+      ],
+      "example": "mbda^{l_1}x])=\\lambda^{r'-1}[y]",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "apply"
+    },
+    "Z_· (…": {
+      "form": "ident paren",
+      "left": "Z_·",
+      "right": "(",
+      "context": "top",
+      "count": 53,
+      "sites": [
+        "MATH542",
+        "MATH546",
+        "MATH549",
+        "MATH550",
+        "MATH555",
+        "MATH559",
+        "MATH563",
+        "MATH566",
+        "MATH569",
+        "MATH570",
+        "MATH575",
+        "MATH577",
+        "MATH721",
+        "MATH723",
+        "MATH740",
+        "MATH742",
+        "MATH747",
+        "MATH749",
+        "MATH808",
+        "MATH843",
+        "MATH875",
+        "MATH877",
+        "MATH878",
+        "MATH881",
+        "MATH882",
+        "MATH982",
+        "MATH983",
+        "MATH995",
+        "MATH996",
+        "MATH999",
+        "MATH1019",
+        "MATH1021",
+        "MATH1044",
+        "MATH1045",
+        "MATH1154",
+        "MATH1184",
+        "MATH1216",
+        "MATH1217",
+        "MATH1223",
+        "MATH1234",
+        "MATH1241",
+        "MATH1248",
+        "MATH1255",
+        "MATH1256",
+        "MATH1260"
+      ],
+      "example": "Z_r^{s,t}(X)",
+      "reading": "apply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "B_· (…": {
+      "form": "ident paren",
+      "left": "B_·",
+      "right": "(",
+      "context": "top",
+      "count": 48,
+      "sites": [
+        "MATH539",
+        "MATH547",
+        "MATH551",
+        "MATH552",
+        "MATH555",
+        "MATH559",
+        "MATH563",
+        "MATH566",
+        "MATH569",
+        "MATH570",
+        "MATH575",
+        "MATH577",
+        "MATH721",
+        "MATH723",
+        "MATH742",
+        "MATH747",
+        "MATH758",
+        "MATH760",
+        "MATH769",
+        "MATH775",
+        "MATH776",
+        "MATH781",
+        "MATH784",
+        "MATH788",
+        "MATH790",
+        "MATH794",
+        "MATH797",
+        "MATH809",
+        "MATH843",
+        "MATH875",
+        "MATH877",
+        "MATH878",
+        "MATH903",
+        "MATH983",
+        "MATH1000",
+        "MATH1001",
+        "MATH1003",
+        "MATH1047",
+        "MATH1155",
+        "MATH1187",
+        "MATH1191",
+        "MATH1234"
+      ],
+      "example": "B_r^{s,t}(X)",
+      "reading": "apply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "h_· · d_·": {
+      "form": "ident ident",
+      "left": "h_·",
+      "right": "d_·",
+      "context": "top",
+      "count": 42,
+      "sites": [
+        "MATH329",
+        "MATH338",
+        "MATH342",
+        "MATH345",
+        "MATH347",
+        "MATH348",
+        "MATH352",
+        "MATH353",
+        "MATH357",
+        "MATH359",
+        "MATH360",
+        "MATH362",
+        "MATH579",
+        "MATH586",
+        "MATH593",
+        "MATH613",
+        "MATH813",
+        "MATH819",
+        "MATH821",
+        "MATH823",
+        "MATH969",
+        "MATH976",
+        "MATH978",
+        "MATH1039",
+        "MATH1042",
+        "MATH1081",
+        "MATH1086",
+        "MATH1090",
+        "MATH1092",
+        "MATH1117",
+        "MATH1120"
+      ],
+      "example": "d_1^\\eta(h_5d_0) = h_1h_5d_0",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\mathrm H · \\mathbb F_·": {
+      "form": "ident ident",
+      "left": "\\mathrm H",
+      "right": "\\mathbb F_·",
+      "context": "top",
+      "count": 32,
+      "sites": [
+        "MATH22",
+        "MATH79",
+        "MATH80",
+        "MATH82",
+        "MATH88",
+        "MATH91",
+        "MATH92",
+        "MATH114",
+        "MATH115",
+        "MATH117",
+        "MATH120",
+        "MATH126",
+        "MATH149",
+        "MATH241",
+        "MATH460",
+        "MATH463",
+        "MATH466",
+        "MATH473",
+        "MATH474",
+        "MATH478",
+        "MATH527",
+        "MATH537",
+        "MATH624",
+        "MATH635",
+        "MATH638",
+        "MATH690",
+        "MATH692",
+        "MATH701"
+      ],
+      "example": "\\mathrm{H}{\\mathbb F}_2",
+      "reading": "label",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "h_· · p": {
+      "form": "ident ident",
+      "left": "h_·",
+      "right": "p",
+      "context": "top",
+      "count": 29,
+      "sites": [
+        "MATH921",
+        "MATH923",
+        "MATH931",
+        "MATH936",
+        "MATH938",
+        "MATH940",
+        "MATH945",
+        "MATH948",
+        "MATH951",
+        "MATH1013",
+        "MATH1022",
+        "MATH1023",
+        "MATH1026",
+        "MATH1031",
+        "MATH1034",
+        "MATH1073",
+        "MATH1074",
+        "MATH1127",
+        "MATH1196",
+        "MATH1200",
+        "MATH1201",
+        "MATH1206",
+        "MATH1209",
+        "MATH1213",
+        "MATH1264",
+        "MATH1266",
+        "MATH1269",
+        "MATH1272"
+      ],
+      "example": "(h_0h_4^2) = h_0 p",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\Sigma · \\nu": {
+      "form": "ident ident",
+      "left": "\\Sigma",
+      "right": "\\nu",
+      "context": "top",
+      "count": 27,
+      "sites": [
+        "MATH476",
+        "MATH477",
+        "MATH534",
+        "MATH571",
+        "MATH618",
+        "MATH626",
+        "MATH639",
+        "MATH642",
+        "MATH702",
+        "MATH707",
+        "MATH730",
+        "MATH734",
+        "MATH838",
+        "MATH868",
+        "MATH872",
+        "MATH1156",
+        "MATH1159",
+        "MATH1169",
+        "MATH1179"
+      ],
+      "example": "\\Sigma^{s-w}\\nu (S^w)",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\mathrm{AF} (…": {
+      "form": "ident paren",
+      "left": "\\mathrm{AF}",
+      "right": "(",
+      "context": "top",
+      "count": 27,
+      "sites": [
+        "MATH144",
+        "MATH146",
+        "MATH237",
+        "MATH242",
+        "MATH276",
+        "MATH295",
+        "MATH296",
+        "MATH302",
+        "MATH307",
+        "MATH309",
+        "MATH311",
+        "MATH320",
+        "MATH324",
+        "MATH325",
+        "MATH616",
+        "MATH623",
+        "MATH643",
+        "MATH880"
+      ],
+      "example": "\\mathrm{AF}(f)",
+      "reading": "apply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\Delta · e_·": {
+      "form": "ident ident",
+      "left": "\\Delta",
+      "right": "e_·",
+      "context": "top",
+      "count": 26,
+      "sites": [
+        "MATH1321",
+        "MATH1533",
+        "MATH1534",
+        "MATH1535",
+        "MATH1539",
+        "MATH1553",
+        "MATH1555",
+        "MATH1558",
+        "MATH1560",
+        "MATH1562",
+        "MATH1563",
+        "MATH1565",
+        "MATH1566",
+        "MATH1568",
+        "MATH1570",
+        "MATH1573",
+        "MATH1574",
+        "MATH1575",
+        "MATH1577"
+      ],
+      "example": "_{94,8} + h_6(\\Delta e_1 + C_0 + h_0^6h_5^2)",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\lambda · \\eta": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "\\eta",
+      "context": "top",
+      "count": 25,
+      "sites": [
+        "MATH94",
+        "MATH1288",
+        "MATH1291",
+        "MATH1302",
+        "MATH1305",
+        "MATH1335",
+        "MATH1337",
+        "MATH1384",
+        "MATH1386",
+        "MATH1392",
+        "MATH1404",
+        "MATH1434",
+        "MATH1447",
+        "MATH1461",
+        "MATH1464",
+        "MATH1514",
+        "MATH1516",
+        "MATH1517",
+        "MATH1522",
+        "MATH1568",
+        "MATH1573"
+      ],
+      "example": "\\lambda \\eta \\theta_5^2 = 0",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\pi_· (…": {
+      "form": "ident paren",
+      "left": "\\pi_·",
+      "right": "(",
+      "context": "top",
+      "count": 24,
+      "sites": [
+        "MATH235",
+        "MATH236",
+        "MATH246",
+        "MATH247",
+        "MATH248",
+        "MATH250",
+        "MATH508",
+        "MATH528",
+        "MATH530",
+        "MATH532",
+        "MATH1130",
+        "MATH1133",
+        "MATH1139",
+        "MATH1143",
+        "MATH1145",
+        "MATH1146",
+        "MATH1162",
+        "MATH1163",
+        "MATH1164",
+        "MATH1166",
+        "MATH1167",
+        "MATH1172",
+        "MATH1174"
+      ],
+      "example": "[x]\\in F_s\\pi_*(X)",
+      "reading": "apply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\lambda · y": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "y",
+      "context": "top",
+      "count": 22,
+      "sites": [
+        "MATH521",
+        "MATH733",
+        "MATH741",
+        "MATH743",
+        "MATH758",
+        "MATH775",
+        "MATH776",
+        "MATH798",
+        "MATH804",
+        "MATH837",
+        "MATH839",
+        "MATH889",
+        "MATH892",
+        "MATH993",
+        "MATH1064",
+        "MATH1067",
+        "MATH1185",
+        "MATH1187",
+        "MATH1230",
+        "MATH1235",
+        "MATH1251"
+      ],
+      "example": "d_r(x)=\\lambda^{r-1}y",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "h_· (…": {
+      "form": "ident paren",
+      "left": "h_·",
+      "right": "(",
+      "context": "top",
+      "count": 20,
+      "sites": [
+        "MATH37",
+        "MATH39",
+        "MATH1321",
+        "MATH1444",
+        "MATH1533",
+        "MATH1534",
+        "MATH1535",
+        "MATH1539",
+        "MATH1553",
+        "MATH1560",
+        "MATH1562",
+        "MATH1563",
+        "MATH1566",
+        "MATH1568",
+        "MATH1570",
+        "MATH1573",
+        "MATH1575",
+        "MATH1577"
+      ],
+      "example": "h_2h_4, \\ h_1h_j \\ (j \\geq 3), \\ h_j^2 \\ (j",
+      "reading": "apply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\lambda · \\alpha_·": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "\\alpha_·",
+      "context": "top",
+      "count": 19,
+      "sites": [
+        "MATH1447",
+        "MATH1476",
+        "MATH1499",
+        "MATH1503",
+        "MATH1516",
+        "MATH1517",
+        "MATH1522",
+        "MATH1523",
+        "MATH1530",
+        "MATH1569",
+        "MATH1573",
+        "MATH1574",
+        "MATH1576",
+        "MATH1587",
+        "MATH1588",
+        "MATH1589"
+      ],
+      "example": "x_{124,8}] + \\lambda^6 \\alpha_2 && \\in \\pi_",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\lambda · x": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "x",
+      "context": "top",
+      "count": 18,
+      "sites": [
+        "MATH746",
+        "MATH750",
+        "MATH760",
+        "MATH769",
+        "MATH775",
+        "MATH788",
+        "MATH800",
+        "MATH804",
+        "MATH1157",
+        "MATH1163",
+        "MATH1174",
+        "MATH1175",
+        "MATH1181",
+        "MATH1185",
+        "MATH1617",
+        "MATH1621"
+      ],
+      "example": "\\lambda^{n+1-r}x",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\eta · \\theta_·": {
+      "form": "ident ident",
+      "left": "\\eta",
+      "right": "\\theta_·",
+      "context": "top",
+      "count": 14,
+      "sites": [
+        "MATH94",
+        "MATH1288",
+        "MATH1291",
+        "MATH1292",
+        "MATH1302",
+        "MATH1305",
+        "MATH1420",
+        "MATH1422",
+        "MATH1430",
+        "MATH1431",
+        "MATH1436",
+        "MATH1439",
+        "MATH1568",
+        "MATH1573"
+      ],
+      "example": "\\lambda \\eta \\theta_5^2 = 0",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "C (…": {
+      "form": "ident paren",
+      "left": "C",
+      "right": "(",
+      "context": "top",
+      "count": 13,
+      "sites": [
+        "MATH659",
+        "MATH660",
+        "MATH667",
+        "MATH668",
+        "MATH680",
+        "MATH681",
+        "MATH687",
+        "MATH688"
+      ],
+      "example": "C(\\tilde{\\eta^3}), \\ C(\\lambda\\tilde{\\eta^3}",
+      "reading": "apply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\nu · Y": {
+      "form": "ident ident",
+      "left": "\\nu",
+      "right": "Y",
+      "context": "top",
+      "count": 13,
+      "sites": [
+        "MATH472",
+        "MATH618",
+        "MATH626",
+        "MATH642",
+        "MATH734",
+        "MATH736",
+        "MATH868",
+        "MATH872",
+        "MATH875",
+        "MATH1156",
+        "MATH1166",
+        "MATH1169",
+        "MATH1179"
+      ],
+      "example": "htarrow{\\nu f}\\nu Y\\xrightarrow{\\nu g} \\nu Z",
+      "reading": "apply",
+      "source": "arrow_decl:MATH467",
+      "default": "multiply"
+    },
+    "\\Delta · h_·": {
+      "form": "ident ident",
+      "left": "\\Delta",
+      "right": "h_·",
+      "context": "top",
+      "count": 12,
+      "sites": [
+        "MATH331",
+        "MATH333",
+        "MATH1311",
+        "MATH1319",
+        "MATH1414",
+        "MATH1415",
+        "MATH1419",
+        "MATH1427",
+        "MATH1467",
+        "MATH1470",
+        "MATH1472",
+        "MATH1701"
+      ],
+      "example": "d_2^\\eta(\\Delta h_1g) = d_0l",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "f (…": {
+      "form": "ident paren",
+      "left": "f",
+      "right": "(",
+      "context": "top",
+      "count": 11,
+      "sites": [
+        "MATH236",
+        "MATH250",
+        "MATH322",
+        "MATH325",
+        "MATH326",
+        "MATH430",
+        "MATH431",
+        "MATH432",
+        "MATH453"
+      ],
+      "example": "f([x])\\in F_{s+1}\\pi_*(Y)",
+      "reading": "apply",
+      "source": "arrow_decl:MATH108",
+      "default": "apply"
+    },
+    "h_· · g": {
+      "form": "ident ident",
+      "left": "h_·",
+      "right": "g",
+      "context": "top",
+      "count": 11,
+      "sites": [
+        "MATH331",
+        "MATH1311",
+        "MATH1319",
+        "MATH1414",
+        "MATH1415",
+        "MATH1419",
+        "MATH1427",
+        "MATH1467",
+        "MATH1470",
+        "MATH1472",
+        "MATH1701"
+      ],
+      "example": "2^\\eta(\\Delta h_1g) = d_0l",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "x_· […": {
+      "form": "ident paren",
+      "left": "x_·",
+      "right": "[",
+      "context": "top",
+      "count": 11,
+      "sites": [
+        "MATH1602",
+        "MATH1603",
+        "MATH1607",
+        "MATH1676",
+        "MATH1678",
+        "MATH1682"
+      ],
+      "example": "^{q, E_2}(h_1 x_{121,7} [4] + x_{126,8}[0] +",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "M · d_·": {
+      "form": "ident ident",
+      "left": "M",
+      "right": "d_·",
+      "context": "top",
+      "count": 10,
+      "sites": [
+        "MATH1624",
+        "MATH1625",
+        "MATH1642",
+        "MATH1643",
+        "MATH1646",
+        "MATH1647",
+        "MATH1648",
+        "MATH1651",
+        "MATH1656",
+        "MATH1659"
+      ],
+      "example": "h_6 M d_0 & \\in \\mathrm{Ext}_A^{11,122+11},",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\lambda · x'": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "x'",
+      "context": "top",
+      "count": 10,
+      "sites": [
+        "MATH790",
+        "MATH840",
+        "MATH843",
+        "MATH994",
+        "MATH1224",
+        "MATH1234",
+        "MATH1235",
+        "MATH1239",
+        "MATH1242",
+        "MATH1246"
+      ],
+      "example": "delta_n}_{r'}(\\lambda^{n+1-r'}x')\\equiv y'\\m",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\nu · Z": {
+      "form": "ident ident",
+      "left": "\\nu",
+      "right": "Z",
+      "context": "top",
+      "count": 10,
+      "sites": [
+        "MATH472",
+        "MATH626",
+        "MATH642",
+        "MATH1156",
+        "MATH1159",
+        "MATH1162",
+        "MATH1164",
+        "MATH1167",
+        "MATH1169",
+        "MATH1172"
+      ],
+      "example": "tarrow{\\nu g} \\nu Z",
+      "reading": "apply",
+      "source": "arrow_decl:MATH467",
+      "default": "multiply"
+    },
+    "\\pi_· · X": {
+      "form": "ident ident",
+      "left": "\\pi_·",
+      "right": "X",
+      "context": "top",
+      "count": 10,
+      "sites": [
+        "MATH113",
+        "MATH122",
+        "MATH186",
+        "MATH206",
+        "MATH220",
+        "MATH436",
+        "MATH441",
+        "MATH452",
+        "MATH693",
+        "MATH1094"
+      ],
+      "example": "f_*: \\pi_*X \\to \\pi_*Y",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\pi_· · f": {
+      "form": "ident ident",
+      "left": "\\pi_·",
+      "right": "f",
+      "context": "top",
+      "count": 10,
+      "sites": [
+        "MATH122",
+        "MATH123",
+        "MATH135",
+        "MATH436",
+        "MATH441",
+        "MATH693",
+        "MATH695"
+      ],
+      "example": "X\\xrightarrow{\\pi_*f} \\pi_*Y\\to 0",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "f […": {
+      "form": "ident paren",
+      "left": "f",
+      "right": "[",
+      "context": "top",
+      "count": 10,
+      "sites": [
+        "MATH196",
+        "MATH209",
+        "MATH223",
+        "MATH291",
+        "MATH295",
+        "MATH300",
+        "MATH372",
+        "MATH375",
+        "MATH378",
+        "MATH380"
+      ],
+      "example": "f[x]\\in \\{y\\}",
+      "reading": "apply",
+      "source": "arrow_decl:MATH108",
+      "default": "apply"
+    },
+    "h_· · M": {
+      "form": "ident ident",
+      "left": "h_·",
+      "right": "M",
+      "context": "top",
+      "count": 10,
+      "sites": [
+        "MATH1624",
+        "MATH1625",
+        "MATH1642",
+        "MATH1643",
+        "MATH1646",
+        "MATH1647",
+        "MATH1648",
+        "MATH1651",
+        "MATH1656",
+        "MATH1659"
+      ],
+      "example": "h_6 M d_0 & \\in \\mathrm{Ext}_A^{11,122+11},",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\lambda · \\tilde \\eta": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "\\tilde \\eta",
+      "context": "top",
+      "count": 9,
+      "sites": [
+        "MATH658",
+        "MATH659",
+        "MATH667",
+        "MATH668",
+        "MATH681"
+      ],
+      "example": "\\lambda \\tilde{\\eta^3} \\in \\pi_{3,5}, \\ \\ \\h",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\nu (…": {
+      "form": "ident paren",
+      "left": "\\nu",
+      "right": "(",
+      "context": "top",
+      "count": 8,
+      "sites": [
+        "MATH476",
+        "MATH477",
+        "MATH658",
+        "MATH659",
+        "MATH661",
+        "MATH1674"
+      ],
+      "example": "\\Sigma^{s-w}\\nu (S^w)",
+      "reading": "apply",
+      "source": "arrow_decl:MATH467",
+      "default": "apply"
+    },
+    "F_· · \\pi_·": {
+      "form": "ident ident",
+      "left": "F_·",
+      "right": "\\pi_·",
+      "context": "top",
+      "count": 7,
+      "sites": [
+        "MATH235",
+        "MATH236",
+        "MATH246",
+        "MATH247",
+        "MATH248",
+        "MATH250"
+      ],
+      "example": "[x]\\in F_s\\pi_*(X)",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\Sigma · X": {
+      "form": "ident ident",
+      "left": "\\Sigma",
+      "right": "X",
+      "context": "top",
+      "count": 7,
+      "sites": [
+        "MATH459",
+        "MATH483",
+        "MATH622",
+        "MATH626",
+        "MATH640",
+        "MATH642",
+        "MATH1156"
+      ],
+      "example": "xrightarrow{h}\\Sigma X",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\eta […": {
+      "form": "ident paren",
+      "left": "\\eta",
+      "right": "[",
+      "context": "top",
+      "count": 7,
+      "sites": [
+        "MATH1335",
+        "MATH1337",
+        "MATH1384",
+        "MATH1386",
+        "MATH1434",
+        "MATH1514",
+        "MATH1573"
+      ],
+      "example": "\\lambda^3 \\eta [h_0^2x_{124,8}]",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\eta · \\alpha_·": {
+      "form": "ident ident",
+      "left": "\\eta",
+      "right": "\\alpha_·",
+      "context": "top",
+      "count": 7,
+      "sites": [
+        "MATH1473",
+        "MATH1476",
+        "MATH1517",
+        "MATH1522",
+        "MATH1573"
+      ],
+      "example": "\\eta \\alpha_2",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\lambda · \\bar y": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "\\bar y",
+      "context": "top",
+      "count": 7,
+      "sites": [
+        "MATH1161",
+        "MATH1164",
+        "MATH1165",
+        "MATH1167",
+        "MATH1171",
+        "MATH1172",
+        "MATH1173"
+      ],
+      "example": "1}}_r(\\bar x)=\\lambda^{m_1}\\bar y",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\mathrm{Ext}_· (…": {
+      "form": "ident paren",
+      "left": "\\mathrm{Ext}_·",
+      "right": "(",
+      "context": "top",
+      "count": 7,
+      "sites": [
+        "MATH17",
+        "MATH26",
+        "MATH512",
+        "MATH664",
+        "MATH689",
+        "MATH1019",
+        "MATH1021"
+      ],
+      "example": "E_2^{s,t} = \\mathrm{Ext}^{s, t}_A(\\mathbb{F}",
+      "reading": "apply",
+      "source": "tuple_arg:MATH17",
+      "default": "apply"
+    },
+    "\\pi_· · Y": {
+      "form": "ident ident",
+      "left": "\\pi_·",
+      "right": "Y",
+      "context": "top",
+      "count": 6,
+      "sites": [
+        "MATH113",
+        "MATH122",
+        "MATH436",
+        "MATH437",
+        "MATH441",
+        "MATH693"
+      ],
+      "example": "*: \\pi_*X \\to \\pi_*Y",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "e_· · \\Delta": {
+      "form": "ident ident",
+      "left": "e_·",
+      "right": "\\Delta",
+      "context": "top",
+      "count": 6,
+      "sites": [
+        "MATH1414",
+        "MATH1415",
+        "MATH1419",
+        "MATH1467",
+        "MATH1470",
+        "MATH1472"
+      ],
+      "example": "mbda^9 \\cdot [e_0 \\Delta h_6 g]",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "C · \\hat f": {
+      "form": "ident ident",
+      "left": "C",
+      "right": "\\hat f",
+      "context": "top",
+      "count": 5,
+      "sites": [
+        "MATH636",
+        "MATH639",
+        "MATH645",
+        "MATH648",
+        "MATH649"
+      ],
+      "example": "C\\hat f\\simeq \\nu Cf",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "C · f": {
+      "form": "ident ident",
+      "left": "C",
+      "right": "f",
+      "context": "top",
+      "count": 5,
+      "sites": [
+        "MATH459",
+        "MATH636",
+        "MATH639",
+        "MATH648",
+        "MATH651"
+      ],
+      "example": "xrightarrow{g}Cf\\xrightarrow{h}\\Sigma X",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\lambda · y'": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "y'",
+      "context": "top",
+      "count": 5,
+      "sites": [
+        "MATH788",
+        "MATH840",
+        "MATH994",
+        "MATH1224",
+        "MATH1249"
+      ],
+      "example": "r-r'}x)\\equiv \\lambda^{r-n-1}y'\\mod B_{r'-1}",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "h_· · x": {
+      "form": "ident ident",
+      "left": "h_·",
+      "right": "x",
+      "context": "top",
+      "count": 5,
+      "sites": [
+        "MATH851",
+        "MATH854",
+        "MATH856",
+        "MATH861",
+        "MATH864"
+      ],
+      "example": "_5) = \\lambda h_0^2 x",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "p […": {
+      "form": "ident paren",
+      "left": "p",
+      "right": "[",
+      "context": "top",
+      "count": 5,
+      "sites": [
+        "MATH371",
+        "MATH378",
+        "MATH379",
+        "MATH1196",
+        "MATH1200"
+      ],
+      "example": "p[x]\\in \\{z\\}",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "C · \\eta": {
+      "form": "ident ident",
+      "left": "C",
+      "right": "\\eta",
+      "context": "top",
+      "count": 4,
+      "sites": [
+        "MATH659",
+        "MATH661",
+        "MATH664",
+        "MATH689"
+      ],
+      "example": ") \\simeq \\nu (C\\eta^3), \\ C(\\lambda^3\\tilde{",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\lambda · e_·": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "e_·",
+      "context": "top",
+      "count": 4,
+      "sites": [
+        "MATH850",
+        "MATH853",
+        "MATH1467",
+        "MATH1472"
+      ],
+      "example": "3^{\\delta_2} (\\lambda e_1) = \\lambda h_1 t",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\mathrm H · \\mathbb F_·  [subscript]": {
+      "form": "ident ident",
+      "left": "\\mathrm H",
+      "right": "\\mathbb F_·",
+      "context": "subscript",
+      "count": 4,
+      "sites": [
+        "MATH465",
+        "MATH467",
+        "MATH491",
+        "MATH493"
+      ],
+      "example": "\\mathrm{Syn}_{\\mathrm{H}{\\mathbb F}_2}",
+      "reading": "index",
+      "source": "llm",
+      "default": "index"
+    },
+    "d_· · x": {
+      "form": "ident ident",
+      "left": "d_·",
+      "right": "x",
+      "context": "top",
+      "count": 4,
+      "sites": [
+        "MATH251",
+        "MATH529",
+        "MATH1155",
+        "MATH1191"
+      ],
+      "example": "d_i^fx=0",
+      "reading": "apply",
+      "source": "arrow_decl:MATH18",
+      "default": "multiply"
+    },
+    "g · \\Delta": {
+      "form": "ident ident",
+      "left": "g",
+      "right": "\\Delta",
+      "context": "top",
+      "count": 4,
+      "sites": [
+        "MATH1311",
+        "MATH1319",
+        "MATH1427",
+        "MATH1701"
+      ],
+      "example": "24+10},\\\\ g^4\\Delta h_1g & \\in \\mathrm{E",
+      "reading": "apply",
+      "source": "arrow_decl:MATH420",
+      "default": "multiply"
+    },
+    "C · \\tilde f": {
+      "form": "ident ident",
+      "left": "C",
+      "right": "\\tilde f",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH644",
+        "MATH647",
+        "MATH652"
+      ],
+      "example": "C\\tilde f",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "M · h_·": {
+      "form": "ident ident",
+      "left": "M",
+      "right": "h_·",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH335",
+        "MATH350",
+        "MATH355"
+      ],
+      "example": "(h_3^2 h_5) = Mh_1",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\lambda · d_·": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "d_·",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH604",
+        "MATH775",
+        "MATH971"
+      ],
+      "example": "\\lambda d_0",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\lambda · y_·": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "y_·",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH1065",
+        "MATH1066",
+        "MATH1067"
+      ],
+      "example": "}_l(x_\\infty)=\\lambda^{l-e(f)} y_\\infty",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\nu · C": {
+      "form": "ident ident",
+      "left": "\\nu",
+      "right": "C",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH636",
+        "MATH639",
+        "MATH648"
+      ],
+      "example": "C\\hat f\\simeq \\nu Cf",
+      "reading": "apply",
+      "source": "arrow_decl:MATH467",
+      "default": "multiply"
+    },
+    "\\nu · \\Sigma": {
+      "form": "ident ident",
+      "left": "\\nu",
+      "right": "\\Sigma",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH626",
+        "MATH642",
+        "MATH1156"
+      ],
+      "example": "\\Sigma^{0,-1}\\nu \\Sigma X=\\Sigma^{1,0}\\nu X",
+      "reading": "apply",
+      "source": "arrow_decl:MATH467",
+      "default": "multiply"
+    },
+    "\\nu · f": {
+      "form": "ident ident",
+      "left": "\\nu",
+      "right": "f",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH472",
+        "MATH620",
+        "MATH626"
+      ],
+      "example": "X\\xrightarrow{\\nu f}\\nu Y\\xrightarrow{\\nu g}",
+      "reading": "apply",
+      "source": "arrow_decl:MATH467",
+      "default": "multiply"
+    },
+    "\\theta_· […": {
+      "form": "ident paren",
+      "left": "\\theta_·",
+      "right": "[",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH1568",
+        "MATH1573",
+        "MATH1574"
+      ],
+      "example": "lambda^3 \\eta \\theta_5 [\\Delta e_1 +C_0+h_0^",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "f_· (…": {
+      "form": "ident paren",
+      "left": "f_·",
+      "right": "(",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH247",
+        "MATH248",
+        "MATH250"
+      ],
+      "example": "f_1([x])\\in F_{s+1}\\pi_*(X_1)",
+      "reading": "apply",
+      "source": "arrow_decl:MATH113",
+      "default": "apply"
+    },
+    "g (…": {
+      "form": "ident paren",
+      "left": "g",
+      "right": "(",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH432",
+        "MATH451"
+      ],
+      "example": "g([y])=g(f([x]))=0",
+      "reading": "apply",
+      "source": "arrow_decl:MATH420",
+      "default": "apply"
+    },
+    "h_· · t": {
+      "form": "ident ident",
+      "left": "h_·",
+      "right": "t",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH850",
+        "MATH853",
+        "MATH858"
+      ],
+      "example": "_1) = \\lambda h_1 t",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "i · d_·": {
+      "form": "ident ident",
+      "left": "i",
+      "right": "d_·",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH392",
+        "MATH397",
+        "MATH483"
+      ],
+      "example": "g=id_Z",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "q · f": {
+      "form": "ident ident",
+      "left": "q",
+      "right": "f",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH375",
+        "MATH378",
+        "MATH380"
+      ],
+      "example": "qf[x]",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "A · F": {
+      "form": "ident ident",
+      "left": "A",
+      "right": "F",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH378"
+      ],
+      "example": "AF(gp[x])=AF(qf[x])\\ge s+n+k",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "F (…": {
+      "form": "ident paren",
+      "left": "F",
+      "right": "(",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH378"
+      ],
+      "example": "AF(gp[x])=AF(qf[x])\\ge s+n+k",
+      "reading": "apply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\Sigma · S": {
+      "form": "ident ident",
+      "left": "\\Sigma",
+      "right": "S",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH477",
+        "MATH1622"
+      ],
+      "example": "^{-1})\\to \\nu(\\Sigma S^{-1})=S^{0,0}",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\alpha […": {
+      "form": "ident paren",
+      "left": "\\alpha",
+      "right": "[",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH1101",
+        "MATH1105"
+      ],
+      "example": "\\alpha[x']",
+      "reading": "apply",
+      "source": "arrow_decl:MATH1093",
+      "default": "apply"
+    },
+    "\\delta_· (…": {
+      "form": "ident paren",
+      "left": "\\delta_·",
+      "right": "(",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH1164",
+        "MATH1173"
+      ],
+      "example": "\\delta_{r'-1}([\\bar x])\\in \\{\\lambda^{m_1}\\b",
+      "reading": "apply",
+      "source": "arrow_decl:MATH818",
+      "default": "apply"
+    },
+    "\\hat g_· (…": {
+      "form": "ident paren",
+      "left": "\\hat g_·",
+      "right": "(",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH1167",
+        "MATH1173"
+      ],
+      "example": "\\hat g_{m_1+1}([y])\\in \\{\\lambda^{m_1}\\bar y",
+      "reading": "apply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\hat h_· (…": {
+      "form": "ident paren",
+      "left": "\\hat h_·",
+      "right": "(",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH1163",
+        "MATH1175"
+      ],
+      "example": "\\hat h_{r'-1}([\\bar x])\\in \\{\\lambda^{l_1}x\\",
+      "reading": "apply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\lambda · \\tilde h": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "\\tilde h",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH630",
+        "MATH632"
+      ],
+      "example": "\\nu h=\\lambda^k\\tilde h",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\lambda · x_·": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "x_·",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH1063",
+        "MATH1066"
+      ],
+      "example": "delta_X}_r(x)=\\lambda^{r-n}x_\\infty",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\mathbb F_· […": {
+      "form": "ident paren",
+      "left": "\\mathbb F_·",
+      "right": "[",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH510",
+        "MATH583"
+      ],
+      "example": ",*}(X)\\otimes \\mathbb{F}_2[\\lambda]",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\mathbb F_· \\{…": {
+      "form": "ident paren",
+      "left": "\\mathbb F_·",
+      "right": "\\{",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH596",
+        "MATH597"
+      ],
+      "example": "^{3,17} \\cong \\mathbb{F}_2\\{h_0h_3^2\\}",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\mathbb R · P": {
+      "form": "ident ident",
+      "left": "\\mathbb R",
+      "right": "P",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH73",
+        "MATH74"
+      ],
+      "example": "\\mathbb{R}P^\\infty",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\nu · g": {
+      "form": "ident ident",
+      "left": "\\nu",
+      "right": "g",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH472",
+        "MATH626"
+      ],
+      "example": "Y\\xrightarrow{\\nu g} \\nu Z",
+      "reading": "apply",
+      "source": "arrow_decl:MATH467",
+      "default": "multiply"
+    },
+    "\\nu · h": {
+      "form": "ident ident",
+      "left": "\\nu",
+      "right": "h",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH627",
+        "MATH630"
+      ],
+      "example": "\\nu h=\\lambda \\hat h",
+      "reading": "apply",
+      "source": "arrow_decl:MATH467",
+      "default": "multiply"
+    },
+    "\\pi_· · Z": {
+      "form": "ident ident",
+      "left": "\\pi_·",
+      "right": "Z",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH436",
+        "MATH441"
+      ],
+      "example": "tarrow{\\pi_*g}\\pi_*Z",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\pi_· · g": {
+      "form": "ident ident",
+      "left": "\\pi_·",
+      "right": "g",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH436",
+        "MATH441"
+      ],
+      "example": "Y\\xrightarrow{\\pi_*g}\\pi_*Z",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "c · m": {
+      "form": "ident ident",
+      "left": "c",
+      "right": "m",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH826",
+        "MATH830"
+      ],
+      "example": "), \\hspace{0.5cm} y\\in E_2^{s+r,t+r-1}(X)",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "d_· · \\bar x": {
+      "form": "ident ident",
+      "left": "d_·",
+      "right": "\\bar x",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH1148",
+        "MATH1150"
+      ],
+      "example": "d^{h,E_{r'}}_{l}\\bar x=x",
+      "reading": "apply",
+      "source": "arrow_decl:MATH18",
+      "default": "multiply"
+    },
+    "d_· · h_·": {
+      "form": "ident ident",
+      "left": "d_·",
+      "right": "h_·",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH1689",
+        "MATH1690"
+      ],
+      "example": "d_5 h_0^{24}h_6=h_0^2P^6d_0",
+      "reading": "apply",
+      "source": "arrow_decl:MATH18",
+      "default": "multiply"
+    },
+    "d_· · y": {
+      "form": "ident ident",
+      "left": "d_·",
+      "right": "y",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH367",
+        "MATH1153"
+      ],
+      "example": "d^{q}_{k-1} y=0",
+      "reading": "apply",
+      "source": "arrow_decl:MATH18",
+      "default": "multiply"
+    },
+    "g · p": {
+      "form": "ident ident",
+      "left": "g",
+      "right": "p",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH378",
+        "MATH379"
+      ],
+      "example": "AF(gp[x])=AF(qf[x])\\ge s+n+k",
+      "reading": "apply",
+      "source": "arrow_decl:MATH420",
+      "default": "multiply"
+    },
+    "h_· […": {
+      "form": "ident paren",
+      "left": "h_·",
+      "right": "[",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH1194",
+        "MATH1196"
+      ],
+      "example": "0^{h, E_2}(h_0h_4^2[4]) = h_0h_4^2",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "h_· · B_·": {
+      "form": "ident ident",
+      "left": "h_·",
+      "right": "B_·",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH1484",
+        "MATH1486"
+      ],
+      "example": "x_{123,11}+h_0h_6B_4) \\ \\operatorname{in} \\",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "B · P": {
+      "form": "ident ident",
+      "left": "B",
+      "right": "P",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH506"
+      ],
+      "example": "BP_*BP",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "B · P_·": {
+      "form": "ident ident",
+      "left": "B",
+      "right": "P_·",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH506"
+      ],
+      "example": "BP_*BP",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "C · \\nu": {
+      "form": "ident ident",
+      "left": "C",
+      "right": "\\nu",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH659"
+      ],
+      "example": "ta^3}) \\simeq C\\nu(\\eta^3)",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "Cf": {
+      "form": "bare word",
+      "left": "Cf",
+      "right": "",
+      "context": "bare",
+      "count": 1,
+      "sites": [
+        "MATH651"
+      ],
+      "example": "Cf",
+      "reading": "label",
+      "source": "llm",
+      "default": "label",
+      "note": "one object, the cofiber of f"
+    },
+    "H_· · X": {
+      "form": "ident ident",
+      "left": "H_·",
+      "right": "X",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH625"
+      ],
+      "example": "0\\to H_*X\\xrightarrow{H_*f} H_*Y\\xrightarrow",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "H_· · Y": {
+      "form": "ident ident",
+      "left": "H_·",
+      "right": "Y",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH625"
+      ],
+      "example": "htarrow{H_*f} H_*Y\\xrightarrow{H_*g} H_*Z\\to",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "H_· · Z": {
+      "form": "ident ident",
+      "left": "H_·",
+      "right": "Z",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH625"
+      ],
+      "example": "htarrow{H_*g} H_*Z\\to 0",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "H_· · f": {
+      "form": "ident ident",
+      "left": "H_·",
+      "right": "f",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH625"
+      ],
+      "example": "X\\xrightarrow{H_*f} H_*Y\\xrightarrow{H_*g} H",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "H_· · g": {
+      "form": "ident ident",
+      "left": "H_·",
+      "right": "g",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH625"
+      ],
+      "example": "Y\\xrightarrow{H_*g} H_*Z\\to 0",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "P · d_·": {
+      "form": "ident ident",
+      "left": "P",
+      "right": "d_·",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1689"
+      ],
+      "example": "^{24}h_6=h_0^2P^6d_0",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "P_· · B": {
+      "form": "ident ident",
+      "left": "P_·",
+      "right": "B",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH506"
+      ],
+      "example": "BP_*BP",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\Sigma · \\hat h": {
+      "form": "ident ident",
+      "left": "\\Sigma",
+      "right": "\\hat h",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH626"
+      ],
+      "example": "Z\\xrightarrow{\\Sigma^{0,-1}\\hat h} \\Sigma^{0",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\beta · g": {
+      "form": "ident ident",
+      "left": "\\beta",
+      "right": "g",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1693"
+      ],
+      "example": "d_3 v_2^{16}=\\beta^5g",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\hat f_· (…": {
+      "form": "ident paren",
+      "left": "\\hat f_·",
+      "right": "(",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1175"
+      ],
+      "example": "), \\\\ \\hat f_r([\\lambda^{l_1}x])=\\la",
+      "reading": "apply",
+      "source": "arrow_decl:MATH872",
+      "default": "apply"
+    },
+    "\\lambda (…": {
+      "form": "ident paren",
+      "left": "\\lambda",
+      "right": "(",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1484"
+      ],
+      "example": "\\lambda^4(x_{123,11,2}+x_{123,11}+h_0h_6B_4)",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "apply"
+    },
+    "\\lambda · \\hat h": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "\\hat h",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH627"
+      ],
+      "example": "\\nu h=\\lambda \\hat h",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\lambda · \\theta_·": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "\\theta_·",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1574"
+      ],
+      "example": "x_{124,8}] = \\lambda^3 \\theta_5 [\\Delta e_1",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\lambda · g": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "g",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1427"
+      ],
+      "example": "\\lambda^{20} g^4 \\Delta h_1 g",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\lambda · x''": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "x''",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1249"
+      ],
+      "example": "-1}}_{n-a'-b}(\\lambda^{a'} x'')=\\lambda^{n-b",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\lambda · y''": {
+      "form": "ident ident",
+      "left": "\\lambda",
+      "right": "y''",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH998"
+      ],
+      "example": "{r-1-a}}(x')= \\lambda^{n-a-b-e(f)}y''",
+      "reading": "apply",
+      "source": "arrow_decl:MATH571",
+      "default": "multiply"
+    },
+    "\\mathbb F_· · X": {
+      "form": "ident ident",
+      "left": "\\mathbb F_·",
+      "right": "X",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH474"
+      ],
+      "example": "o {\\mathrm{H}{\\mathbb F}_2}_*X\\xrightarrow{{",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\mathbb F_· · Y": {
+      "form": "ident ident",
+      "left": "\\mathbb F_·",
+      "right": "Y",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH474"
+      ],
+      "example": "} {\\mathrm{H}{\\mathbb F}_2}_*Y\\xrightarrow{{",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\mathbb F_· · Z": {
+      "form": "ident ident",
+      "left": "\\mathbb F_·",
+      "right": "Z",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH474"
+      ],
+      "example": "} {\\mathrm{H}{\\mathbb F}_2}_*Z\\to 0",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\mathbb F_· · f": {
+      "form": "ident ident",
+      "left": "\\mathbb F_·",
+      "right": "f",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH474"
+      ],
+      "example": "w{{\\mathrm{H}{\\mathbb F}_2}_*f} {\\mathrm{H}{",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\mathbb F_· · g": {
+      "form": "ident ident",
+      "left": "\\mathbb F_·",
+      "right": "g",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH474"
+      ],
+      "example": "w{{\\mathrm{H}{\\mathbb F}_2}_*g} {\\mathrm{H}{",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\mathcal D (…": {
+      "form": "ident paren",
+      "left": "\\mathcal D",
+      "right": "(",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH498"
+      ],
+      "example": "\\mathcal{D}(A_*<TXT1>)",
+      "reading": "apply",
+      "source": "llm",
+      "default": "apply"
+    },
+    "\\pi_· · C": {
+      "form": "ident ident",
+      "left": "\\pi_·",
+      "right": "C",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH688"
+      ],
+      "example": "\\pi_{*,*}C(\\tilde{\\eta^3})/\\lambda",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "\\rho (…": {
+      "form": "ident paren",
+      "left": "\\rho",
+      "right": "(",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1175"
+      ],
+      "example": "\\rho ([\\lambda^{l_1}x])=\\hat h_{r'-1}([\\bar",
+      "reading": "apply",
+      "source": "arrow_decl:MATH572",
+      "default": "apply"
+    },
+    "d_· · e_·": {
+      "form": "ident ident",
+      "left": "d_·",
+      "right": "e_·",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1701"
+      ],
+      "example": "ta h_1g+<TXT1>d_0^2e_0gB_4",
+      "reading": "apply",
+      "source": "arrow_decl:MATH18",
+      "default": "multiply"
+    },
+    "d_· · l": {
+      "form": "ident ident",
+      "left": "d_·",
+      "right": "l",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH331"
+      ],
+      "example": "Delta h_1g) = d_0l",
+      "reading": "apply",
+      "source": "arrow_decl:MATH18",
+      "default": "multiply"
+    },
+    "d_· · v_·": {
+      "form": "ident ident",
+      "left": "d_·",
+      "right": "v_·",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1693"
+      ],
+      "example": "d_3 v_2^{16}=\\beta^5g",
+      "reading": "apply",
+      "source": "arrow_decl:MATH18",
+      "default": "multiply"
+    },
+    "d_· · x'": {
+      "form": "ident ident",
+      "left": "d_·",
+      "right": "x'",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH785"
+      ],
+      "example": "d_{r'}x'=y'",
+      "reading": "apply",
+      "source": "arrow_decl:MATH18",
+      "default": "multiply"
+    },
+    "e_· · g": {
+      "form": "ident ident",
+      "left": "e_·",
+      "right": "g",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1701"
+      ],
+      "example": "1g+<TXT1>d_0^2e_0gB_4",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "g · B_·": {
+      "form": "ident ident",
+      "left": "g",
+      "right": "B_·",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1701"
+      ],
+      "example": "<TXT1>d_0^2e_0gB_4",
+      "reading": "apply",
+      "source": "arrow_decl:MATH420",
+      "default": "multiply"
+    },
+    "h_· · P": {
+      "form": "ident ident",
+      "left": "h_·",
+      "right": "P",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1689"
+      ],
+      "example": "5 h_0^{24}h_6=h_0^2P^6d_0",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "h_· · c_·": {
+      "form": "ident ident",
+      "left": "h_·",
+      "right": "c_·",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH333"
+      ],
+      "example": "g_2) = \\Delta h_2c_1",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "h_· · g_·": {
+      "form": "ident ident",
+      "left": "h_·",
+      "right": "g_·",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH333"
+      ],
+      "example": "d_3^\\eta(h_1g_2) = \\Delta h_2c_1",
+      "reading": "multiply",
+      "source": "llm",
+      "default": "multiply"
+    },
+    "j_· (…": {
+      "form": "ident paren",
+      "left": "j_·",
+      "right": "(",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH1146"
+      ],
+      "example": "c=j_3(v)\\in \\pi_n(Z\\wedge X')",
+      "reading": "apply",
+      "source": "arrow_decl:MATH1147",
+      "default": "apply"
+    }
+  },
+  "operators": {
+    "in": 16,
+    "diagram": 14,
+    "AF": 4,
+    "ker": 3,
+    "coker": 3,
+    "Sp": 2,
+    "essential": 1,
+    "implies": 1
+  },
+  "unknown_commands": {},
+  "symbols": {
+    "h_·": {
+      "count": 811,
+      "first": "MATH1"
+    },
+    "\\lambda": {
+      "count": 480,
+      "first": "MATH94",
+      "declared": "function@MATH571"
+    },
+    "d_·": {
+      "count": 370,
+      "first": "MATH18",
+      "declared": "function@MATH18"
+    },
+    "n": {
+      "count": 340,
+      "first": "MATH9"
+    },
+    "f": {
+      "count": 331,
+      "first": "MATH108",
+      "declared": "function@MATH108"
+    },
+    "r": {
+      "count": 314,
+      "first": "MATH18"
+    },
+    "t": {
+      "count": 264,
+      "first": "MATH17"
+    },
+    "E_·": {
+      "count": 262,
+      "first": "MATH11"
+    },
+    "X": {
+      "count": 249,
+      "first": "MATH21"
+    },
+    "s": {
+      "count": 229,
+      "first": "MATH17"
+    },
+    "x": {
+      "count": 191,
+      "first": "MATH163"
+    },
+    "x_·": {
+      "count": 191,
+      "first": "MATH1057"
+    },
+    "S": {
+      "count": 177,
+      "first": "MATH7"
+    },
+    "y": {
+      "count": 146,
+      "first": "MATH163"
+    },
+    "\\pi_·": {
+      "count": 141,
+      "first": "MATH14"
+    },
+    "\\nu": {
+      "count": 128,
+      "first": "MATH467",
+      "declared": "function@MATH467"
+    },
+    "Y": {
+      "count": 97,
+      "first": "MATH108"
+    },
+    "a": {
+      "count": 92,
+      "first": "MATH203"
+    },
+    "\\eta": {
+      "count": 86,
+      "first": "MATH94"
+    },
+    "\\mathrm{AF}": {
+      "count": 79,
+      "first": "MATH144"
+    },
+    "m": {
+      "count": 72,
+      "first": "MATH171"
+    },
+    "w": {
+      "count": 72,
+      "first": "MATH365"
+    },
+    "r'": {
+      "count": 69,
+      "first": "MATH571"
+    },
+    "\\theta_·": {
+      "count": 68,
+      "first": "MATH14"
+    },
+    "e": {
+      "count": 67,
+      "first": "MATH641"
+    },
+    "B_·": {
+      "count": 64,
+      "first": "MATH539"
+    },
+    "Z_·": {
+      "count": 61,
+      "first": "MATH542"
+    },
+    "g": {
+      "count": 58,
+      "first": "MATH331",
+      "declared": "function@MATH420"
+    },
+    "\\delta_·": {
+      "count": 57,
+      "first": "MATH702",
+      "declared": "function@MATH818"
+    },
+    "p": {
+      "count": 57,
+      "first": "MATH257"
+    },
+    "\\mathbb F_·": {
+      "count": 51,
+      "first": "MATH5"
+    },
+    "b": {
+      "count": 50,
+      "first": "MATH829"
+    },
+    "x'": {
+      "count": 49,
+      "first": "MATH203"
+    },
+    "k": {
+      "count": 46,
+      "first": "MATH4"
+    },
+    "\\alpha_·": {
+      "count": 45,
+      "first": "MATH1446"
+    },
+    "j": {
+      "count": 44,
+      "first": "MATH9"
+    },
+    "\\hat f_·": {
+      "count": 41,
+      "first": "MATH871",
+      "declared": "function@MATH872"
+    },
+    "y'": {
+      "count": 39,
+      "first": "MATH213"
+    },
+    "\\Delta": {
+      "count": 38,
+      "first": "MATH331"
+    },
+    "\\Sigma": {
+      "count": 37,
+      "first": "MATH459"
+    },
+    "\\mathrm H": {
+      "count": 36,
+      "first": "MATH22"
+    },
+    "e_·": {
+      "count": 36,
+      "first": "MATH850"
+    },
+    "Z": {
+      "count": 34,
+      "first": "MATH119"
+    },
+    "A": {
+      "count": 33,
+      "first": "MATH17"
+    },
+    "C": {
+      "count": 31,
+      "first": "MATH459"
+    },
+    "\\mathrm{Ext}_·": {
+      "count": 31,
+      "first": "MATH17"
+    },
+    "E": {
+      "count": 29,
+      "first": "MATH135"
+    },
+    "l": {
+      "count": 29,
+      "first": "MATH331"
+    },
+    "C_·": {
+      "count": 26,
+      "first": "MATH1321"
+    },
+    "m_·": {
+      "count": 22,
+      "first": "MATH1149"
+    },
+    "h": {
+      "count": 20,
+      "first": "MATH459"
+    },
+    "q": {
+      "count": 20,
+      "first": "MATH367"
+    },
+    "a'": {
+      "count": 18,
+      "first": "MATH1222"
+    },
+    "f_·": {
+      "count": 17,
+      "first": "MATH113",
+      "declared": "function@MATH113"
+    },
+    "M": {
+      "count": 16,
+      "first": "MATH169"
+    },
+    "\\tilde \\eta": {
+      "count": 16,
+      "first": "MATH653"
+    },
+    "i": {
+      "count": 16,
+      "first": "MATH34"
+    },
+    "\\hat f": {
+      "count": 15,
+      "first": "MATH636",
+      "declared": "function@MATH868"
+    },
+    "\\rho": {
+      "count": 15,
+      "first": "MATH572",
+      "declared": "function@MATH572"
+    },
+    "B": {
+      "count": 13,
+      "first": "MATH155"
+    },
+    "l_·": {
+      "count": 12,
+      "first": "MATH1149"
+    },
+    "\\delta": {
+      "count": 11,
+      "first": "MATH704",
+      "declared": "function@MATH730"
+    },
+    "\\bar x": {
+      "count": 10,
+      "first": "MATH1148"
+    },
+    "\\mathrm{syn}": {
+      "count": 10,
+      "first": "MATH508"
+    },
+    "\\rho_·": {
+      "count": 10,
+      "first": "MATH702"
+    },
+    "\\bar y": {
+      "count": 9,
+      "first": "MATH1150"
+    },
+    "\\mathbb Z": {
+      "count": 9,
+      "first": "MATH968"
+    },
+    "z": {
+      "count": 9,
+      "first": "MATH364"
+    },
+    "F_·": {
+      "count": 7,
+      "first": "MATH235"
+    },
+    "\\alpha": {
+      "count": 7,
+      "first": "MATH1093",
+      "declared": "function@MATH1093"
+    },
+    "d": {
+      "count": 7,
+      "first": "MATH312"
+    },
+    "X_·": {
+      "count": 6,
+      "first": "MATH239"
+    },
+    "\\hat h": {
+      "count": 6,
+      "first": "MATH626"
+    },
+    "\\tau": {
+      "count": 6,
+      "first": "MATH499",
+      "declared": "function@MATH499"
+    },
+    "s_·": {
+      "count": 6,
+      "first": "MATH735"
+    },
+    "y_·": {
+      "count": 6,
+      "first": "MATH1059"
+    },
+    "H_·": {
+      "count": 5,
+      "first": "MATH625"
+    },
+    "c": {
+      "count": 5,
+      "first": "MATH826"
+    },
+    "P": {
+      "count": 4,
+      "first": "MATH73"
+    },
+    "V": {
+      "count": 4,
+      "first": "MATH1134"
+    },
+    "\\hat g_·": {
+      "count": 4,
+      "first": "MATH1165"
+    },
+    "\\hat h_·": {
+      "count": 4,
+      "first": "MATH1157"
+    },
+    "\\mathrm{Syn}_·": {
+      "count": 4,
+      "first": "MATH465"
+    },
+    "\\tilde f": {
+      "count": 4,
+      "first": "MATH618",
+      "declared": "function@MATH618"
+    },
+    "r''": {
+      "count": 4,
+      "first": "MATH572"
+    },
+    "t_·": {
+      "count": 4,
+      "first": "MATH735"
+    },
+    "w_·": {
+      "count": 4,
+      "first": "MATH735"
+    },
+    "y''": {
+      "count": 4,
+      "first": "MATH998"
+    },
+    "W": {
+      "count": 3,
+      "first": "MATH119"
+    },
+    "X'": {
+      "count": 3,
+      "first": "MATH1133"
+    },
+    "\\hat \\eta": {
+      "count": 3,
+      "first": "MATH658"
+    },
+    "\\hat g": {
+      "count": 3,
+      "first": "MATH642"
+    },
+    "\\tilde h": {
+      "count": 3,
+      "first": "MATH629"
+    },
+    "\\widehat S": {
+      "count": 3,
+      "first": "MATH499"
+    },
+    "v": {
+      "count": 3,
+      "first": "MATH1140"
+    },
+    "F": {
+      "count": 2,
+      "first": "MATH378"
+    },
+    "Y'": {
+      "count": 2,
+      "first": "MATH1130"
+    },
+    "Z'": {
+      "count": 2,
+      "first": "MATH1139"
+    },
+    "\\mathbb C": {
+      "count": 2,
+      "first": "MATH81"
+    },
+    "\\mathbb R": {
+      "count": 2,
+      "first": "MATH73"
+    },
+    "\\mathrm{Sp}": {
+      "count": 2,
+      "first": "MATH467"
+    },
+    "j_·": {
+      "count": 2,
+      "first": "MATH1146",
+      "declared": "function@MATH1147"
+    },
+    "n_·": {
+      "count": 2,
+      "first": "MATH1149"
+    },
+    "x''": {
+      "count": 2,
+      "first": "MATH1248"
+    },
+    "A_·": {
+      "count": 1,
+      "first": "MATH498"
+    },
+    "J": {
+      "count": 1,
+      "first": "MATH1692"
+    },
+    "P_·": {
+      "count": 1,
+      "first": "MATH506"
+    },
+    "\\%": {
+      "count": 1,
+      "first": "MATH8"
+    },
+    "\\beta": {
+      "count": 1,
+      "first": "MATH1693"
+    },
+    "\\mathcal D": {
+      "count": 1,
+      "first": "MATH498"
+    },
+    "\\mathit{tmf}": {
+      "count": 1,
+      "first": "MATH1694"
+    },
+    "\\mathrm{cl}": {
+      "count": 1,
+      "first": "MATH520"
+    },
+    "c_·": {
+      "count": 1,
+      "first": "MATH333"
+    },
+    "g_·": {
+      "count": 1,
+      "first": "MATH333"
+    },
+    "v_·": {
+      "count": 1,
+      "first": "MATH1693"
+    }
+  }
+}

@@ -1,0 +1,505 @@
+title	papers	kind
+theorem	5413	theorem
+lemma	5250	lemma
+proposition	4877	proposition
+remark	4668	remark
+corollary	4449	corollary
+definition	4085	definition
+example	2314	example
+conjecture	1176	conjecture
+question	737	question
+claim	572	claim
+notation	565	notation
+problem	269	problem
+assumption	217	assumption
+	205	
+construction	186	construction
+fact	166	fact
+convention	144	
+remarks	140	remark
+observation	127	observation
+main theorem	100	theorem
+theorem a	88	theorem
+examples	82	example
+theorem b	81	theorem
+hypothesis	64	
+acknowledgements	62	
+title	61	
+warning	55	warning
+theorem c	50	theorem
+sublemma	39	
+acknowledgments	34	
+acknowledgement	33	
+algorithm	32	algorithm
+condition	32	assumption
+setup	29	
+theorem d	25	theorem
+step	24	
+case	24	
+proof	18	proof
+setting	18	
+assumptions	15	assumption
+acknowledgment	15	
+notations	15	notation
+recollection	14	
+definition proposition	13	definition
+note	13	
+theorem e	13	theorem
+open problem	13	problem
+theorem definition	12	theorem
+property	11	
+terminology	11	
+facts	10	fact
+summary	10	
+lemme	10	
+situation	10	
+variant	10	
+proposition definition	9	proposition
+assertion	9	
+theorem f	9	theorem
+lemma definition	8	lemma
+conclusion	8	
+caution	8	
+definitions	8	definition
+open question	8	question
+corollary b	8	corollary
+exercise	8	exercise
+reminder	7	
+scholium	7	
+corollaire	7	
+key lemma	6	lemma
+subclaim	6	
+illustration	6	
+remarque	6	
+result	6	
+statement	6	
+addendum	5	
+cautionary example	5	example
+reduction	5	
+refinement	5	
+comment	5	
+triviality	5	
+important notation	5	notation
+prototype quasifibration	5	
+riemann hilbert problem	5	problem
+questions	5	question
+problems	5	problem
+definition theorem	5	definition
+standing assumption	5	assumption
+axiom	5	
+th eor eme	5	
+discussion	5	
+organization	5	
+conventions	5	
+main lemma	5	lemma
+principle	4	
+conditions	4	assumption
+conjecture a	4	conjecture
+theorem g	4	theorem
+recall	4	
+explanation	4	
+proposition and definition	4	proposition
+goal	4	
+computation	4	
+digression	3	
+description	3	
+corollary d	3	corollary
+recipe	3	
+exemple	3	
+procedure	3	
+aside	3	
+solution	3	
+corollary c	3	corollary
+key observation	3	observation
+application	3	
+hypotheses	3	
+context	3	
+definition and lemma	3	definition
+counterexample	3	counterexample
+guess	3	guess
+rh problem	3	problem
+expectation	3	
+definition lemma	3	definition
+figure	2	
+a	2	
+sub lemma	2	lemma
+inductive hypothesis	2	
+complement	2	
+theorem bv	2	theorem
+metatheorem	2	
+d e finition	2	
+th e or e me	2	
+ansatz	2	
+theorem mainthm	2	theorem
+theorem i	2	theorem
+main result	2	
+exemples	2	
+conjecture b	2	conjecture
+main problem	2	problem
+meta conjecture	2	conjecture
+theorem thm main	2	theorem
+the assumptions	2	assumption
+theorem h	2	theorem
+strategy	2	
+standing hypothesis	2	
+classification	2	
+slogan	2	
+set up	2	
+consequence	2	
+conventions and notation	2	notation
+corollary a	2	corollary
+porism	2	
+three remarks	2	remark
+discussion of the proofs old and new	2	proof
+historical survey	2	
+sketch	2	
+subcase	2	
+synopsis	2	
+non example	2	example
+théorème	2	
+theorem conjecture	1	theorem
+structure theorem	1	theorem
+important convention	1	
+regularity conjecture	1	conjecture
+running example	1	example
+addendum to theorem ohio	1	theorem
+addendum to theorem montana	1	theorem
+example and proposition	1	example
+nexus	1	
+comments	1	
+connes sullivan conjecture zimmer s theorem	1	conjecture
+example definition	1	example
+iterative lemma	1	lemma
+basic assumption	1	assumption
+cofibrancy condition	1	assumption
+proposition bpv	1	proposition
+theorem efs	1	theorem
+theorem bpv	1	theorem
+mass distribution principle	1	
+theorem ktv	1	theorem
+theorem blmv	1	theorem
+criterion	1	
+logarithmic lemma	1	lemma
+matching problem	1	problem
+balancing condition	1	assumption
+dictionary	1	
+definition convention	1	definition
+proof of theorem	1	proof
+extension problem	1	problem
+compatibility condition	1	assumption
+historic remark	1	remark
+counter example	1	example
+change of notation	1	notation
+ingredient	1	
+main theorem a	1	theorem
+main theorem d	1	theorem
+main theorem c	1	theorem
+main theorem b	1	theorem
+theorem on maximal minors	1	theorem
+theorem on sub maximal pfaffians	1	theorem
+desideratum	1	
+standing notation	1	notation
+rationality conjecture for flag	1	conjecture
+euler class one conjecture	1	conjecture
+fully marked surface theorem	1	theorem
+theorem disjointsurfaces	1	theorem
+hamilton tian conjecture	1	conjecture
+general example	1	example
+proposition prop and theorem thm g	1	proposition
+lemma ii	1	lemma
+theorem iii	1	theorem
+theorem ii	1	theorem
+lemma i	1	lemma
+corollary i	1	corollary
+definition and proposition	1	definition
+inverse dynamical problem	1	problem
+inverse spectral problem	1	problem
+notational remark	1	remark
+vista	1	
+manin s conjecture	1	conjecture
+temporary remark	1	remark
+historical remarks	1	remark
+conjecture conj	1	conjecture
+sorite	1	
+false lemma	1	lemma
+uniform scale lemma	1	lemma
+applications	1	
+kirwan surjectivity problem	1	problem
+proposition propositionapgcontractibilitylowsteps	1	proposition
+theorem ultimothm	1	theorem
+proposition prophomotequivsufconditions	1	proposition
+proposition propcontracibilitysufconditions	1	proposition
+general principle	1	
+alternative	1	
+q	1	
+attention	1	
+hypothesis h f	1	
+check	1	
+lemme bisimplicial	1	
+task	1	
+namedparagraph	1	
+proposition c	1	proposition
+theorem athm cgammaspb restated	1	theorem
+theorem athm connectivity	1	theorem
+rost nilpotence principle	1	
+definition example	1	definition
+pt lemma	1	lemma
+theorem thm nonrat	1	theorem
+lemma construction	1	lemma
+organisation	1	
+proposition construction	1	proposition
+mapping analysis lemma	1	lemma
+example s	1	example
+corollary of proof	1	corollary
+denotation	1	
+krein wiener theorem	1	theorem
+szeg o theorem	1	theorem
+de branges theorem	1	theorem
+assumption b	1	assumption
+assumption a	1	assumption
+corollary thm main	1	corollary
+corollary thm qlogmesh	1	corollary
+theorem thm qbancon	1	theorem
+theorem thm qlogmesh	1	theorem
+theorem thm qinterlacing	1	theorem
+theorem thm binterlacing	1	theorem
+syzygies conjecture for algebraic cobordism	1	conjecture
+sch onflies condition	1	assumption
+additional assumption	1	assumption
+remarques	1	
+defintion	1	
+fixed context	1	
+postscript remark	1	remark
+def i nition	1	
+main conclusions	1	
+hermite pad e approximation problem	1	problem
+intuition	1	
+white cm	1	
+analyst s traveling salesman theorem	1	theorem
+proclaim	1	
+theorem thm dl rel	1	theorem
+conjecture conj bm	1	conjecture
+theorem thm abm becurv	1	theorem
+theorem thm lichn	1	theorem
+proposition b	1	proposition
+proposition a	1	proposition
+proposition finitepointsoncurves	1	proposition
+d finition	1	
+th or me	1	
+indice	1	
+definition and theorem	1	definition
+dpurb remark	1	remark
+dpurb corollary	1	corollary
+dpurb lemma	1	lemma
+dpurb proposition	1	proposition
+basic question	1	question
+conjecture c n	1	conjecture
+quasi definition	1	definition
+first metatheorem	1	
+ma	1	
+asumption	1	
+main theorem revisited	1	theorem
+notation and convention	1	notation
+local form of theorem a	1	theorem
+excercises	1	
+the pointwise ergodic theorem	1	theorem
+restatement of proposition	1	proposition
+restatement of lemma	1	lemma
+expected lemma	1	lemma
+rational rigidity principle	1	
+gamma conjecture i	1	conjecture
+data	1	
+definition corollary	1	definition
+remark definition	1	remark
+glossary of notation	1	notation
+cz algorithm	1	algorithm
+main application	1	
+finite cork theorem	1	theorem
+picture	1	
+abuse of notation	1	notation
+proof of theorem x y birat	1	proof
+corollary definition	1	corollary
+thesis	1	
+d light bulb theorem	1	theorem
+hypothetical theorem	1	theorem
+assumption w l o g	1	assumption
+caveat	1	
+khinchin s theorem	1	theorem
+model problem	1	problem
+note to self	1	
+main question	1	question
+theorem klinearkakeyathm	1	theorem
+conditional theorem	1	theorem
+key property	1	
+formula	1	
+property s	1	
+glennie s identity theorem	1	theorem
+macdonnald s theorem	1	theorem
+garland lepowski theorem	1	theorem
+shirshov s theorem	1	theorem
+shirshov cohn theorem	1	theorem
+cohn s reversible theorem	1	theorem
+schreier kurosh cohn theorem	1	theorem
+glennie s theorem	1	theorem
+generalized hilbert s third problem	1	problem
+initial guess	1	guess
+perspective	1	
+rule	1	
+recursion step	1	
+recursive construction	1	construction
+optimistic conjecture	1	conjecture
+definition notation	1	definition
+main assumptions	1	assumption
+work in progress	1	
+bergeron venkatesh conjecture	1	conjecture
+l uck conjecture	1	conjecture
+singer conjecture	1	conjecture
+temporary definition	1	definition
+popa s question	1	question
+jung s theorem	1	theorem
+technical lemma	1	lemma
+observations	1	observation
+theorem zariski s theorem	1	theorem
+five remarks	1	remark
+dirichlet s corollary	1	corollary
+dirichlet s theorem	1	theorem
+theorems a and b	1	theorem
+workflow	1	
+move	1	
+operation	1	
+convension	1	
+non degeneracy assumption	1	assumption
+framework	1	
+weiss question w	1	question
+definiton	1	
+standing hypotheses sh	1	
+linearization hypothesis	1	
+prop recog princ and prop recog princ bis	1	proposition
+definition and remark	1	definition
+abc theorem abc	1	theorem
+parametrizations of nilpotent varieties	1	
+framed preprojective algebras	1	
+mirkovi c vilonen polytopes and generalized preprojective algebras	1	
+corollary l	1	corollary
+theorem k	1	theorem
+corollary m	1	corollary
+theorem j	1	theorem
+proof of theorem t firstmain	1	proof
+proof of theorem t semiclassicalcomponents	1	proof
+proof of theorem t losevrefined	1	proof
+proof of proposition multisection	1	proof
+proof of theorem thm	1	proof
+entry	1	
+conjectures	1	conjecture
+cm theorem	1	theorem
+cm remark	1	remark
+cm problem	1	problem
+cm lemma	1	lemma
+cm corollary	1	corollary
+cm conjecture	1	conjecture
+cm definition	1	definition
+cm assumption	1	assumption
+cm example	1	example
+cm proposition	1	proposition
+billiard rigidity theorem	1	theorem
+current support theorem	1	theorem
+proof of claim	1	proof
+toral deligne simpson problem	1	problem
+cuspidalization conjecture	1	conjecture
+section conjecture	1	conjecture
+birational section conjecture	1	conjecture
+a abcen b cen	1	
+a avjp vjp	1	
+a amvtay mvtay	1	
+a aefbi efi	1	
+reparametrization lemma	1	lemma
+black lemma	1	lemma
+black property	1	
+black remark	1	remark
+black example	1	example
+black theorem	1	theorem
+black definition	1	definition
+black corollary	1	corollary
+schur siegel smyth trace problem	1	problem
+key property kp	1	
+conjecture problem m de la salle	1	conjecture
+daydream	1	
+thm det form	1	theorem
+parametrisation	1	
+sketch of the proof	1	proof
+theorem thm main kab	1	theorem
+main corollary	1	corollary
+notation and conventions	1	notation
+proviso	1	
+theorem b for pgl n	1	theorem
+labourie conjecture	1	conjecture
+theorem fmp	1	theorem
+proposal	1	
+hörmander s theorem	1	theorem
+mckay navarro conjecture	1	conjecture
+maeda s conjecture	1	conjecture
+induction	1	
+verification	1	
+ehresmann schein nambooripad theorem	1	theorem
+matching angle hypothesis	1	
+bogomolny schmit conjecture	1	conjecture
+bootstrap ansatz	1	
+method	1	
+définition	1	
+the book algorithm	1	algorithm
+nonnegativity theorem theorem thm main	1	theorem
+qusetion	1	
+conjecture d	1	conjecture
+the regularization lemma	1	lemma
+kopell s lemma	1	lemma
+szekeres theorem	1	theorem
+the interpolation lemma	1	lemma
+general assumptions	1	assumption
+theorem rectboundthm informal version	1	theorem
+proposition maximalfnbdnonconcentrated informal version	1	proposition
+corollary cor twistcor	1	corollary
+theorem thm schoenfliesball	1	theorem
+corollary cor kawauchidisks	1	corollary
+proposition classnaturality	1	proposition
+proposition holmorph	1	proposition
+boone higman conjecture	1	conjecture
+scholie	1	
+proposition pretzel	1	proposition
+theory	1	
+objective	1	
+properties	1	
+remark corollary	1	remark
+reduction theorem	1	theorem
+main conjecture	1	conjecture
+local global conjecture for continued fraction alphabets	1	conjecture
+zaremba s conjecture	1	conjecture
+l space knot conjecture	1	conjecture
+conjeture	1	
+fake theorem	1	theorem
+choice of a	1	
+theorem bb	1	theorem
+finstar algorithm	1	algorithm
+scaling algorithm	1	algorithm
+presentation lemma	1	lemma
+proof of theorem thm weakregular	1	proof
+induction hypothesis	1	
+type	1	
+speculation	1	
+lemma and definition	1	lemma
+todo	1	
+mainthm sf rigid	1	
+thm finite quotients with marked subgroups	1	theorem
+mainthm sf non rigid	1	
+maincor almost rigid	1	
+mainthm almost rigid	1	
+theorem r	1	theorem
+theorem ww	1	theorem
+generic regularity hypothesis	1	
+philosophy	1	
+main definition	1	definition
+rewriting fact	1	fact
+assumption h	1	assumption
+ditor s problem	1	problem
+the	1	
+theorem l	1	theorem
+key properties	1	

@@ -1,0 +1,542 @@
+\section{The generalized Jenkins-Serrin problem}\label{sec:GeneralizedJenkinsSerrin}
+In this section, we consider minimal surfaces in ${M}\times T$ where $M$ is a hyperbolic surface and $T$ is a tree satisfying some conditions. The story begins with the Scherk's example (\cite{Scherk1835,JS66}), which is a minimal graph over a square in $\mathbb R^2$ with boundary values $\pm \infty$ alternately, \enquote{the Dirichlet problem with infinite boundary values}. This was generalized to minimal graphs over $2n$-gons in $\mathbb R^2$ in \cite{JS66} and over ideal $2n$-gons in $\mathbb H^2$ in \cite{NR02}. (In \cite{JS66} and \cite{NR02,NR07}, the domains also allow strictly convex arcs as part of the boundary.) In these cases, the surface $M$ is a polygon with an even number of edges and the tree $T$ is simply the real axis $\mathbb R$. For our purpose, we need to consider the case where $M$ is the universal cover of a \enquote{hyperbolic crowned surface} and $T$ is a tree dual to some measured foliation. In particular, by extending to trees (which may not admit a folding to a real line), we extend the scope of the results to include the case where $M$ is a hyperbolic ideal polygon with an odd number of edges. This section concerns the uniqueness problem of minimal graphs (see Theorem \ref{thm:minimalgraph:uniqueness}). The existence problem will be addressed in Appendix~\ref{sec:appendix} (see Theorem \ref{thm:minimalgraph:existence}).
+
+
+\subsection{Minimal graphs over domains in $\H^2$}\label{subsec:minimal:graph}
+In this subsection, we collect some results about the minimal graphs over domains in $\H^2$. For more details, we refer to \cite{NR02}.
+Consider the unit disk model of $\mathbb{H}^2$. Denote by $(x_1,x_2,x_3)$ the coordinates on the product $\H^2\times \R$. The metric on $\H^2\times \R$ is
+$$ d\sigma^2=\frac{dx_1^2+dx_2^2}{F} +dx_3^2$$
+where $$F=\left(\frac{1-x_1^2-x_2^2}{2}\right)^2.$$
+Let $D\subset \H^2$ be a hyperbolic domain. The graph of a function $u:D\to \R$ is \textit{minimal} if and only if satisfies the \textit{minimal surface equation}:
+  \begin{equation}\label{eq:MSE}
+    \mathrm{div}\left(\frac{\nabla u}{\tau_u}\right) =0,
+  \end{equation}
+ where $\tau_u=\sqrt{1+|\nabla u|^2}$, and $\nabla u$ and $\mathrm{div}$ are the  gradient and divergence with respect to $\H^2$.
+
+ Let $u$ be a solution of the minimal surface equation. It is clear that the differential
+  \begin{equation}\label{eq:dual:differential}
+    du^*:=\frac{F( u_1dx_2-u_2 dx_1)}{\tau_u}
+  \end{equation}  is closed
+  on $D$, where
+  $u_i:=\frac{\partial u}{\partial x_i}$. Locally, we may then define a function $u^*$ on $D$, uniquely up to an additive constant, the \textit{conjugate function} of $u$.
+ Geometrically, we can interpret $du^*$ as follows. Let $U\subset D$ be a subdomain and $\alpha\subset \partial U$ a boundary arc with arc length parametrization $s$ such that the domain is on the left. Then
+ $$ \int_\alpha du^*=\int_\alpha\left<\frac{\nabla u}{\tau_u},\nu\right> ds$$
+ where $\nu$ is the outward unit conormal to $U$ along $\alpha$. (The integral $\int_\alpha du^*$ is called the \textit{flux} of $u$ across $\alpha$.) In particular,
+  \begin{equation}\label{eq:u-integral}
+    \int_\alpha \left| du^*\right|\leq |\alpha|,
+  \end{equation} where $|\alpha|$ is the hyperbolic length of $\alpha$. 
+
+  Suppose $\gamma\subset\H^2$ is a geodesic segment. Consider the infinite strip bounded by the two geodesics which are orthogonal to $\gamma$ and which pass through the endpoints of $\gamma$. For each $\epsilon>0$, there are two level curves contained in this strip each of which consists of points of distance $\epsilon$ to $\gamma$.  Each of these two level curves is said to be an $\epsilon$-translate of $\gamma$. 
+  We need the following estimate from \cite[Lemma 1]{NR02}, which we state slightly differently here. Geometrically, this lemma says that the tangent planes near \enquote{divergence points} are almost vertical.
+
+ \begin{theorem}[\cite{NR02} Lemma 1, see also \cite{CollinRosenberg2010} Flux theorem]\label{thm:flux:theorem}
+ Let $D\subset \H^2$ be a convex domain. Let $\alpha\subset\partial D$ be a compact geodesic arc. Let  $\alpha_\epsilon\subset D$ be an $\epsilon$-translate of $\alpha$. Let $u:D\to \R$ be a solution of the minimal surface equation (\ref{eq:MSE}).
+ \begin{itemize}
+   \item  If $u|_\alpha=+\infty$, then  \begin{enumerate}
+        \item
+         $\left<\frac{\nabla u}{\tau_u},\nu\right>$  converges uniformly to 1 as $\epsilon\to0$, where $\nu$ is the unit  field normal to $\alpha_\epsilon$ and pointing toward $\alpha$;
+         \item $\lim\limits_{\epsilon\to0} \int_{\alpha_\epsilon} du^*=|\alpha|$,    where $|\alpha|$ is the hyperbolic length of $\alpha$.
+         \end{enumerate}
+   \item If $u|_\alpha=-\infty$, then \begin{enumerate}
+        \item[(3)]
+         $\left<\frac{\nabla u}{\tau_u},\nu\right>$  converges uniformly to $-1$ as $\epsilon\to0$, where $\nu$ is the unit  field normal to $\alpha_\epsilon$ and pointing toward $\alpha$;
+         \item[(4)] $\lim\limits_{\epsilon\to0} \int_{\alpha_\epsilon} du^*=-|\alpha|$,    where $|\alpha|$ is the hyperbolic length of $\alpha$.
+         \end{enumerate}
+ \end{itemize}
+ \end{theorem}
+
+\subsection{Minimal graphs in $M\times T$}
+\label{subsec:minimal:graph2}
+Given a measured foliation $F$ on a crowned hyperbolic surface $Y$, the \emph{critical graph} of $F$ is the union of critical leaves that either connect singularities of $F$ or leave all compacta of $F$. In particular, the critical graph does not include half-infinite but precompact critical leaves. (Compare Definition \ref{def:critical:graph}.)
+\begin{definition}[Admissible foliations]\label{def:admissibility:general} 
+   A measured foliation $F$ on $Y$ is said to be \textit{admissible} if it satisfies the following properties. 
+  \begin{enumerate}[(I)]
+      \item   Each component in the complement of the critical graph of $F$ is either (i) precompact, or (ii) a half-infinite cylinder foliated by closed leaves homotopic to a closed boundary geodesic, or (iii) an infinite strip of finite height foliated by homotopically nontrivial bi-infinite leaves such that each end of the strip either spirals around a closed boundary geodesic or is asymptotic to an ideal point of a crown end, or (iv) a half-plane foliated by bi-infinite leaves parallel to a single ideal geodesic boundary arc. 
+      \item Each closed boundary geodesic $Y$ is either parallel to the closed leaves of one half-infinite cylinder component of $F$ or is 
+      the (spiral) limit of (at least) one infinite strip component of $F$, in the sense that each leaf in the strip limits on the closed boundary geodesic.
+      \item Each ideal geodesic boundary arc of $Y$ is parallel to the bi-infinite leaves of one half-plane component of $F$.
+      \item Each ideal point of a crown end of $Y$ is asymptotic to (at least) one half-infinite critical leaf.
+  \end{enumerate}   
+\end{definition}
+\begin{remark}
+ An admissible measured foliation $F$ on a crowned hyperbolic surface $Y$ has finitely many precompact components, finitely many half-infinite cylinders (at most the number of closed boundary geodesics of $Y$), finitely many infinite strips (since strips are pairwise disjoint), and finitely many half-planes (the same number as that of ideal boundary geodesic arcs of crown ends).  Accordingly, an admissible measured foliation has only a finite number of vertices/singularities, each of finite valence.
+\end{remark}
+ 
+
+
+
+
+
+\begin{definition}[Admissible dual trees]\label{def:admissibleTree:general}
+Let $Y$ be a crowned hyperbolic surface.
+The (metric)  tree dual to the lift of an admissible measured foliation on $Y$ to the universal cover $\widetilde{Y}$  is said to be an \textit{admissible dual tree}.
+\end{definition}
+
+\begin{remark}
+ Note that the lift of a proper path to a boundary curve or a crown projects to a half-infinite path in the tree.
+\end{remark}
+
+
+   Let $T$ be the dual tree of the lift of some admissible measured foliation $F$ on $Y$.  Let $\iota:\widetilde{Y}\to T$ be the projection map along leaves of  $\widetilde{F}$.
+  Consider the boundary behaviour of $\iota$. If $p\in \widetilde{Y}$ approaches some point on a lift of an ideal boundary geodesic arc, then $\iota(p)$ goes to infinity along a half-infinite ray dual to the lift of the half-infinite plane of $F$ given by item (III) of Definition \ref{def:admissibility:general}. If $p$ approaches some point on a lift of a closed boundary geodesic that is parallel to the closed leaves of a half-infinite cylinder of $F$, then $\iota(p)$ goes to infinity along a half-infinite ray dual to the lift of that half-infinite cylinder. If $p$ approaches some point on a lift of a closed boundary geodesic that is spiralled towards by (finitely many) infinite strips of $F$, then $\iota(p)$ goes to infinity along a half-infinite ray dual to the lift of those strips.  Here, distinct lifts of these strips induce adjoining finite segments in the tree which collect to form a single half-infinite ray; this ray is the image in the tree of the lift of a neighborhood of a finite subsegment of the boundary (compare Lemma~\ref{lem:Hopf:differential}(iv).). Let $\partial _{hi}T\subset \partial T$ be the subset of the Gromov boundary $\partial T$ of $T$, which consists of ends determined by the three types of half-infinite rays mentioned above.  In summary, the map $\iota$ induces a \emph{partial boundary map} $\partial \iota:\partial_{ibg} \widetilde{Y}\to \partial_{hi} T$, where $\partial_{ibg}\widetilde{Y}$ is the union of the lift of closed boundary geodesics and ideal boundary geodesic arcs of $Y$. Note that any other admissible measured foliation $F'$ equivalent to $F$ differs from $F$ by an isotopy followed by a sequence of Whitehead moves, that is, splitting or collapsing singularities of admissible measured foliations. Hence the partial boundary map $\partial \iota$ is independent of the choice of $F$ in its equivalence class.    A partial boundary map $\partial_{ibg}\widetilde{Y}\to \partial _{hi}T$ is said to be an \textit{admissible partial boundary map} if it is the partial boundary map of some projection map $\widetilde{Y}\to T$ along the leaves of an admissible measured foliation. 
+  
+    \begin{remark}\label{rmk:boundary:map}
+     Here the map $\iota$ is not defined on the Gromov boundary of $\widetilde{Y}$. For instance, it is not defined at any boundary cusp of $\widetilde{Y}$. In fact, for any sequence of points ${p_i}\in \widetilde{Y}$ converging to a boundary cusp bounded by two ideal geodesic boundary arcs $\gamma^\pm$, the accumulation set of the image sequence $\iota(p_i)$ could be the bi-infinite geodesic on $T$ containing the two half-infinite edges corresponding to the two ideal geodesic boundary arcs $\gamma^\pm$. What we actually need (and describe) is the behavior of $\iota$ as one approaches an ideal geodesic boundary arc of $\widetilde{Y}$. 
+ \end{remark} 
+   
+   Our main result in this section is the following uniqueness result, which we will rely on in places in order to show the well-definedness of some limits of sequences. 
+
+
+
+
+ \begin{theorem}\label{thm:minimalgraph:uniqueness}
+ Let $Y$ be a crowned hyperbolic surface.  Let $T$ be an admissible dual tree. Then there exists at most one  $\pi_1(Y)$-equivariant minimal graph in $\widetilde{Y}\times T$ over $\widetilde{Y}$ with a prescribed admissible partial boundary map. 
+ \end{theorem}
+
+
+Here a \emph{minimal graph} in $\widetilde{Y}\times T$ over $\widetilde{Y}$ is a map $u:\widetilde{Y}\to T$ that satisfies the following  properties.
+\begin{itemize}
+    \item There is a discrete set $\{p_i\}\subset \widetilde Y$ of singular points such that for any $p\neq p_i$, there exists a neighbourhood $U\subset \widetilde{Y}$ of $p$, an interval $I\subset \R$, and an isometric embedding $j:I\to T$ such that: (i) $u(U)\subset j(I)$,  and (ii) the composition map $j^{-1}\circ u: U\to I$ satisfies the \emph{minimal surface equation} \eqref{eq:MSE}.
+\item  At each singular point $p_i$, 
+   there exists a neighborhood $U$ of $p_i$ disjoint from any other singular point, a $k$-valence star $V$ of finite total length ($3\leq k<\infty$), and an isometric embedding $j:V\to T$ that sends the center of $V$ to  $u(p_i)$ such that:  (i) $u(U)\subset j(V)$, and (ii)  the composition map $j^{-1}\circ u:U\to V$ is a projection map along leaves of a (singular) measured foliation on $U$ whose leaf space is isometric to $V$.
+
+\item Moreover, the projection maps $(z, u(z)) \mapsto z$ and $(z, u(z)) \mapsto u(z)$, from the graph of $u$ in $\widetilde{Y} \times T$ to either factor, are harmonic. 
+\end{itemize}
+
+In light of the discussion in subsection  \ref{subsec:minimalsuspension}, such a minimal graph induces an (equivariant) conformal and harmonic product map from $\widetilde{X}$ to the product $\widetilde{Y} \times T$, where $\widetilde{X}$ is the conformal structure induced on the image $\{(p,u(p))\in\widetilde{Y} \times T\}$.
+
+ 
+We briefly describe the organization of the proof. Of course, we want to compare the minimal graphs of two maps from $\tilde{Y}$ to $T$, say $u:\tilde{Y}\to T$ and $v:\tilde{Y}\to T$. The proof is divided into two steps. In the first step, we  prove that the distance function $\distfunction$ is bounded and the supremum is realized at some point. The idea of this step is to fix a point $p \in \tilde{Y}$ which is not a zero of any Hopf differential, and then, for any $q$, consider the distances
+ \[\mathbf{u}(q):=u(q)-u(p),~~\mathbf{v}(q):=v(q)-v(p).\]
+These distances are not well-defined in a tree, but we are principally interested in a form 
+$\widetilde\Psi=
+ (\mathbf{u}-\mathbf{v})d(\mathbf{u}^*-\mathbf{v}^*)$, and we find that this form is well-defined on a neighbourhood of $\widetilde{\partial {Y}}$ and descends to a neighborhood of $\partial Y$.
+ Analyzing the level sets of $\distfunction$ near $\partial Y$, we also find that   $d\mathbf{u}^*-d\mathbf{v}^*$ is \enquote{nearly well defined}  on simply connected domains near $\partial Y$ (regardless of the number of ideal geodesics of each crown end), and on cylindrical domains near crown ends which have an even number of ideal geodesics, which will then turn out to be the only case which remains. 
+ Estimating these forms,  and applying Stokes' theorem, we prove that $\distfunction$ is bounded and the supremum is realizable. In the second step, we prove that $\distfunction$ is identically zero, using the maximum principle and the fact that harmonic maps are conformal at zeros of Hopf differentials.
+ This concludes the outline.
+We now describe the argument more precisely.
+
+
+
+    
+    
+\begin{remark}\label{rmk:polygon:ADT}
+ The existence problem about the equivariant minimal graphs in $\widetilde{Y}\times T$ will be addressed in  the Appendix, see Theorem \ref{thm:minimalgraph:existence}.  As a direct consequence, we are able to parametrize harmonic diffeomorphisms from the complex plane to any ideal hyperbolic $n$-gon, using trees with $n$ half-infinite prongs (and no vertices of valence one).  Let $P$ be an ideal hyperbolic $n$-gon.   Let $\mathrm{ADT}(P)$ be the set of admissible dual trees of $P$. Then there is a bijection between $\mathrm{ADT}(P)$ and the set of harmonic diffeomorphisms from $\C$ to $P$. From \cite[Theorem 3.3]{MulasePenkava} or \cite[Proposition 3.5]{GuptaWolf2016}, it follows that $\mathrm{ADT}(P)$ is homeomorphic to $\R^{n-3}$. (Consider the admissible tree $T_0$ with only one vertex and $n$ half-infinite prongs. Then every other admissible dual tree of $P$ is obtained from $T_0$ by replacing the vertex with a metric tree,  a \enquote{metric expansion} of $T_0$. In other words, the set $\mathrm{ADT}(P)$ is the set of metric expansions of $T_0$.)   
+\end{remark}
+
+ For $u: \tilde{Y} \to T$ the equivariant map from $\tilde{Y}$ to $T$, we let $\tilde{X}$ be the Riemann surface underlying the graph $(z, u(z))$, and we let $\tilde{f}: \tilde{X} \to \tilde{Y}$ be the equivariant projection map $(z, u(z)) \mapsto z$ from $\tilde{X}$ to $\tilde{Y}$, and we set $f:X \to Y$ its descent. 
+
+  Let $\{a_i,c_j\}$ be the set of punctures of $X$ labeled in such a way that $a_i$  corresponds to the closed geodesic boundary $\alpha_i$ of $Y$ while  $c_j$  corresponds to the crown end $C_j$ of $Y$. Then we have the following.
+\begin{lemma}\label{lem:Hopf:differential}
+   \begin{enumerate}[(i)]
+     \item Each puncture $a_i$ is a pole of order two, with residue of non-vanishing real part, of $\Hopf(f)$ and $c_j$ is a pole of order $k_j$ of $\Hopf(f)$, where $k_j\geq 3$ is the number of ideal geodesics contained in the boundary of the crown end $C_j$.
+     \item The tree $T$ is the dual tree to the horizontal measured foliation of $\Hopf(\tilde{f})$.
+     \item Let $\gamma$ be an arbitrary ideal geodesic in $\partial Y$. Then for any lift $\tilde\gamma$ and any compact subsegment $I\subset \tilde{\gamma}$,   there is a convex domain $U\subset \widetilde{Y}$ with $I \subset\partial U$ such that $u(U)$ is
+      contained in a single half-infinite edge of $T$ and that $u(p)\to\infty $ as $p\to I$.
+     \item Let $\alpha$ be an arbitrary closed geodesic loop in $\partial Y$. Then for any lift $\tilde\alpha$ and any compact subsegment $I\subset \tilde{\alpha}$,   there is a convex domain $U\subset \widetilde{Y}$ with $I \subset\partial U$ and a geodesic ray $r:[0,+\infty)\to T$ such that $u(U)$ is
+      contained in the image of $r$ and that $u(p)\to\infty $ as $p\to I$.
+        \end{enumerate}
+ \end{lemma}
+ Here the phrasing that $u(p)\to\infty $ as $p\to I$ means that $u(p)$ leaves all compact sets in the half-infinite (half-closed) edge of $T$ as $p$ approaches the segment $I$. 
+  \begin{proof}
+ The first two items follow from \cite{Gupta2017} except for the statement that the residue at $a_i$ has non-vanishing real part.
+ Suppose that the residue at some $a_i$ is purely imaginary then the  half-infinite cylinder corresponding to $a_i$ is vertical. Let $\omega_d$ be the core curve whose distance to the compact boundary of this half-infinite cylinder is exactly $d$.  By Theorem \ref{thm:Minsky:traintrack}, the length of image $f(\omega_d)$ under the harmonic map $f:X\to Y$ converges to zero as $d\to\infty$. This contradicts the fact that the length of non-trivial simple closed curves on  $Y$ have a uniform lower bound away from zero. Hence the residue can not be purely imaginary.
+
+
+
+ For the third item, let $U' \subset \widetilde{X}$ be the half-plane (cf. also \cite{Gupta2017}) corresponding to $\widetilde{\gamma}$. Then $\widetilde{\gamma}\subset \partial \widetilde{f}(U') $ and  $u(\widetilde{f}(U'))$ is contained in the half-infinite edge of $T$ corresponding to $\widetilde{\gamma}$. We may choose $U$ to be a convex domain of $\widetilde{f}(U')$ with $I\subset \partial U$.
+
+
+ It remains to show the fourth item. By the first item of this lemma, we know that the puncture corresponding to $\alpha$ is a second order pole of $\Phi$. (Here, from the first statement, the residue of this second order pole has non-vanishing real part. In the following argument, the non-vanishing of the real part of the residue will play no role; note that the assumption that $\alpha$ has positive length precludes the case of a purely imaginary residue.) This gives a half-infinite cylinder $C$ in the flat metric $|\Phi|$ (which is horizontal if and only $\Phi$ has purely real residue at this puncture).  Let $\widetilde{C}$ be a lift of $C$ corresponding to $\widetilde{\alpha}$. Then $\tilde{f}(\widetilde{C})$ is a simply connected domain of $\widetilde{Y}$ with $\tilde{\alpha}\subset \partial \tilde{f}(\widetilde{C})$. Moreover, $u(\tilde{f}(\widetilde{C}))$ is a geodesic ray with $u(p)\to\infty$ as $p\in \tilde{f}(\widetilde{C}) $ approaches $\tilde{\alpha}$. We may choose $U$ to be a convex domain  of $\widetilde{f}(\widetilde{C})$ with $I\subset \partial U$.
+\end{proof}
+
+\subsection{Two differentials}
+\label{subsec:two:differentials}
+ 
+  
+Recall that $u:\widetilde{Y}\to T$ and $v:\widetilde{Y}\to T$ are two $\pi_1(Y)$-equivariant minimal graphs in $\widetilde{Y}\times T$ with the same admissible partial boundary map.
+
+ Let $\widetilde{X}_u$ be the graph of $u:\widetilde{Y}\to T$ in $\widetilde{Y}\times T$, and $\widetilde{f}_u:
+    \widetilde{X}\to \widetilde{Y}$ the equivariant projection map which is harmonic. Then $T$ is dual to the horizontal measured foliation of $\Hopf(\widetilde f_u)$. Let  $f_u$ be  the projection map descended from  $\widetilde{f}_u$.  Consider the map $v:\widetilde{Y}\to T$. Define $\widetilde{X}_v$ and $\widetilde{f}_v$ similarly. Then $T$ is also dual to the horizontal measured foliation of $\Hopf(\widetilde{f}_v)$. Let $X_u=\widetilde{X}_u/\pi_1(Y)$ $X_v=\widetilde{X}_v/\pi_1(Y)$ be the quotient surfaces. Then the horizontal measured foliations $\Hor(\Hopf(f_u))$ and $\Hor(\Hopf(f_v))$ of $\Hopf(f_u)$ and $\Hopf(f_v)$ respectively are topologically equivalent. Let $F_u=f_u(\Hor(\Hopf(f_u)))$ and $F_v=f_v(\Hor(\Hopf(f_v)))$ be the associated measured foliations on $Y$. Since $f_u$ and $f_v$ are both homotopic to the identity, it follows  that $F_u$ and $F_v$ differ by an isotopy and Whitehead moves.  Let $\Sing(u)$ be the set of singular points of $F_u$ and $\Crit(u)$ be the union of critical leaves of $F_u$.   Let $\Reg(u)$ be the complement of $\Crit(u)\cup\Sing(u)$ in ${Y}$. Let $\Regt(u),\Critt(u),\Singt(u)$ be respectively the lifts to $\widetilde{Y}$ of $\Reg(u),\Crit(u),\Sing(u)$. 
+    Then 
+    \begin{itemize}
+        \item 
+     $\Regt(u)$ is the subset of points $p\in \widetilde{Y}$ such that $u(p)$ is not a vertex of $T$;
+    \item $\Critt(u)$ is the subset of points $p\in \widetilde{Y}$ such that $u(p)$ is  a vertex of $T$ but $p$ admits a neighbourhood whose image under $u$ is a geodesic segment;
+    \item $\Singt(u)$ is the subset of points $p\in \widetilde{Y}$ such that $u(p)$ is vertex and $p$ admits a neighbourhood  whose image under $u$ is a star with $m\geq 3$ edges/prongs. 
+     \end{itemize}
+     Let $\Sing(v)$, $\Crit(v)$,  $\Reg(v)$, $\Singt(v)$, $\Critt(v)$, and $\Regt(v)$ be similarly defined.
+ 
+  We now begin our analysis of how the horizontal measured foliations $F_u$ and $F_v$ align, and the implications for the maps $u$ and $v$.
+  
+ \begin{lemma}\label{lem:reg:geodesic}
+     Let $p\in\Regt(u)\cap \Regt(v)$. Then there exists a neighbourhood $U\subset\widetilde{Y}$ of $p$ such that the convex hull of $u(U)\cup v(U)$ is a geodesic. 
+     \end{lemma}
+     \begin{proof}
+     Let $U$ be a neighbourhood of $p$ such that $u(U)$ and $v(U)$ are both geodesic segments. Let $\Hull(U)$ be the convex hull of $u(U)\cup v(U)$ in $T$. If $\Hull(U)$ is a geodesic segment, then we are done. Otherwise, the assumption that neither $u(p)$ nor $v(p)$ is a vertex of $T$ implies that there exists a subdomain $U'\ni p$ such that $u(U')\cup v(U')$ avoids the (discrete set of) points of $\Hull(U)$ which have valence at least three. It then follows that the convex hull of $u(U')\cup v(U')$ is a geodesic segment in $T$.
+     \end{proof}
+ 
+ 
+
+ 
+
+ Consider the minimal graphs $u: \widetilde{Y}\to T$ and $v: \widetilde{Y}\to T$. If there exists a folding $\xi:T\to \R$ (cf. \cite{Farb-Wolf} or \cite{Morgan-Otal}) then we can compare $u$ and $v$ by considering the difference $\xi\circ u-\xi\circ v$. Theorem \ref{thm:minimalgraph:uniqueness} then follows directly from  the argument  in the proof of step 6 (uniqueness) of \cite[Theorem 3]{NR02}. But such a folding does not exist in general. Nevertheless, the observation below (Lemma~\ref{lem:Psi:definition}) allows us to get past this obstruction. 
+
+  Let $p\in\Regt(u)\cap \Regt(v)$. Let  $U\subset\widetilde{Y}$  be a neighbourhood of $p$ such that the convex hull of $u(U)\cup v(U)$ is a geodesic, which is denoted by $\mathbf{L}$, (Lemma \ref{lem:reg:geodesic}). 
+  We notice that this geodesic admits two orientations; we pick one of these. Now, let us define two functions $\mathbf{u}$ and $\mathbf{v}$ on $U$ as follows.
+  For each $q\in U$, let
+ \[\mathbf{u}(q):=u(q)-u(p),~~\mathbf{v}(q):=v(q)-v(p)\]
+ be respectively the oriented distance from $u(p)$ to $u(q)$ and from $v(p)$ to $v(q)$; here we may measure distance along the geodesic we have constructed. Let $ \mathbf u^*$, $ \mathbf v^*$, $ d\mathbf{u}^*$  and  $ d\mathbf v^*$ be  defined as in (\ref{eq:dual:differential}). Notice that both $\mathbf{u}-\mathbf{v}$ and $d(\mathbf{u}^*-\mathbf{v}^*)$ are independent on the particular choice of $p\in U$. If we reverse the orientation of the geodesic $\mathbf{L}$, then  $\mathbf{u}-\mathbf{v}$ differs by a negative sign, so does $d(\mathbf{u}^*-\mathbf{v}^*)$. This implies that the differential $(\mathbf{u}-\mathbf{v})d(\mathbf{u}^*-\mathbf{v}^*)$
+ is independent on the choice of the orientation of $\mathbf{L}$. Therefore, we obtain a well defined differential $\widetilde\Psi$  on $\Regt(u)\cap \Regt(v)= \widetilde{Y}-u^{-1}(u(\widetilde{\Sing}(u)))\cup v^{-1}(v(\widetilde{\Sing}(v)))$, the complementary region of the union of the preimages of the vertices of $T$ by $u$ and $v$. Locally, the differential $\widetilde{\Psi}$  can be represented as
+ $(\mathbf{u}-\mathbf{v})d(\mathbf{u}^*-\mathbf{v}^*)$.
+
+
+ Notice that $\widetilde{\Psi}$ is not closed in general. In fact, we have
+  \begin{eqnarray}
+  % \nonumber % Remove numbering (before each equation)
+  \nonumber d \widetilde{\Psi}&=&
+    \left[(\mathbf{u}_1-\mathbf{v}_1) \left( \frac{\mathbf{u}_1}{\tau_{\mathbf{u}}}-
+     \frac{\mathbf{v}_1}{\tau_{\mathbf{v}}} \right)+
+     (\mathbf{u}_2-\mathbf{v}_2) \left( \frac{\mathbf{u}_2}{\tau_{\mathbf{u}}}-
+     \frac{\mathbf{v}_2}{\tau_{\mathbf{v}}} \right)\right]dx_1dx_2\\
+     &=&\left(\frac{\tau_{\mathbf{u}}
+     +\tau_{\mathbf{v}}}{2}\right)\left[
+     \left( \frac{\mathbf{u}_1}{\tau_{\mathbf{u}}}-
+     \frac{\mathbf{v}_1}{\tau_{\mathbf{v}}} \right)^2
+     +\left( \frac{\mathbf{u}_2}{\tau_{\mathbf{u}}}-
+     \frac{\mathbf{v}_2}{\tau_{\mathbf{v}}} \right)^2
+     + \frac{1}{F}\left( \frac{1}{\tau_{\mathbf{u}}}-
+     \frac{1}{\tau_{\mathbf{v}}} \right)^2
+     \right]dx_1dx_2 \label{eq:dPsi}
+  \end{eqnarray}
+  where $\mathbf{u}_i=\frac{\partial\mathbf{u}}{\partial x_i}$, $\mathbf{v}_i=\frac{\partial\mathbf{v}}{\partial x_i}$, $\tau_\mathbf{u}$ and $\tau_\mathbf{v}$ are defined in \eqref{eq:MSE}; the second identity is taken from \cite[Page 280]{NR02}.
+
+ 
+
+
+ 
+ We first extend the domain of definition of $\widetilde{\Psi}$ to the lift of a cylindrical neighbourhood of $\partial Y$.
+ 
+ 
+
+
+
+  \begin{lemma}\label{lem:Psi:definition}
+    Let $C$ be a  closed geodesic loop boundary component or crown end of $Y$. There exists a cylindrical neighbourhood $U$ of $C$ such that the following holds. 
+    \begin{enumerate}[(i)]
+        \item The differential  $\widetilde{\Psi}$ is well defined on the lift of $U$ to the universal cover and descends to a differential $\Psi$ on $U$.
+        \item For any simple arc $\eta$ of $U$ which cuts $U$ into a simply connected domain, the restriction of $u$ and $v$ to $U\setminus \eta$ are minimal graphs in $\H^2\times \R$.
+    \end{enumerate}
+  \end{lemma}
+  \begin{proof} 
+    Notice that $Y$ may have geodesic boundary components or crown ends.     To prove the Lemma, it suffices to find a cylindrical neighbourhood for each boundary component which satisfies the two mentioned properties. 
+    
+    Let $\alpha$ be an arbitrary geodesic boundary loop of  $Y$. Let $I\subset \widetilde{\alpha}$ be a segment of a lift $\widetilde{\alpha}$ of $\alpha$ to $\widetilde{Y}$ with $\ell(I)>\ell(\alpha)$. Then by item (iv) in Lemma \ref{lem:Hopf:differential}, we see that there exists a convex neighbourhood $U_I\subset \widetilde{Y}$ of $I$ with $I\subset\partial U_I$ and a geodesic ray $r:[0,+\infty)\to T$ such that 
+    \begin{itemize}
+        \item both $u(U_I)$ and $v(U_I)$ are contained in the image of $r$,
+        \item  $u(p)\to\infty$ and $v(p)\to\infty$, as $p\to I$.
+    \end{itemize}
+     By the definition of $\widetilde{\Psi}$, we see that $\widetilde{\Psi}$ is well defined on any point in $U_I$. Any cylindrical subdomain of the quotient of $U_I$, which admits $\alpha$ as a boundary component, satisfies the conditions (i,ii).
+    
+    
+    
+
+    Now we move on to consider the case of crown ends. Let $C$ be a crown end with ideal geodesic boundary arcs $\gamma_1,\cdots,\gamma_k$ labelled cyclically.  
+    Let $\widetilde{X}_u$ and $\widetilde{X}_v$ be respectively the minimal graphs of $u:\widetilde{Y}\to T$ and $v:\widetilde{Y}\to T$. Let $f_u:\widetilde{X}_u\to \widetilde{Y}$ and $f_v:\widetilde{X}_u\to \widetilde{Y}$ be the harmonic projection maps described at the outset of this subsection. Consider the horizontal foliations $\Hor(\Hopf(f_u))$ and $\Hor(\Hopf(f_v))$ of the Hopf differentials of $f_u$ and $f_v$, respectively.  Recall that $\Crit(u)\subset Y$ is the image under $f_u$ of the critical leaves of $\Hor(\Hopf(f_u))$, which is also the preimage of the vertices of $T$ under $u$. Of course, $\Crit(v)$ is defined similarly. For the cusp $P_i$ bounded  by $\gamma_i$ and $\gamma_{i+1}$, there exists a cusp neighbourhood $W_i$ such that $W_i\cap (\Crit(u)\cup\Crit(v))$
+    consists of half-infinite simple arcs approaching the cusp $P_i$. Observe that these arcs are contained in the interior of $W_i$. We may take smaller cusp neighbourhoods so that for any $i\neq j$, we have that $W_i$ and $W_j$ are disjoint.  We may then take $U$ to be  a cylindrical neighbourhood of the crown $C$ such that
+    \begin{itemize}
+      \item[(a)] $\partial {U}\cap \mathrm{int}({W_i})$ is connected and nonempty,
+      \item[(b)] $(\Crit(u)\cap U) \subset \cup_i {W_i}$ and $(\Crit(v)\cap {U}) \subset \cup_i {W_i}$.
+    \end{itemize}
+    In particular, this proves  item (ii). It remains to prove (i).    Let $\widetilde{W_i}$ be a connected component of the lift of $W_i$ to the universal cover $\widetilde{Y}$. Then 
+    for each $W_i$, we have that the images $u(W_i)=v(W_i)$, which is isometric to the real line $\R$ (by applying Lemma~\ref{lem:Hopf:differential}(iii) twice). By the definition of $\widetilde{\Psi}$, we see that it is well defined on $\widetilde{W_i}$, and so $\tilde{\Psi}$ descends to a differential $\Psi$ on $W_i$. 
+    
+    Consider the complementary components of $\Crit(u)\cup \Crit(v)$ in $U$. For each $\gamma_i$, there exists exactly one of these components, say $R_i$, which contains $\gamma_i$ in the boundary. Let $\widetilde{R_i}$ be a connected component of the lift of $R_i$ to the universal cover $\widetilde{Y}$. Let $\widetilde{\gamma_i}$ be a lift of $\gamma_i$ which is contained in $\partial \widetilde{R_i}$. 
+    Let $e_i$ be the half-infinite edge,   corresponding to the leaves of $\Hor(\Hopf(f_u))$, or equivalently $\Hor(\Hopf(f_v))$, in the half-plane parallel to $\widetilde{\gamma_i}$, of $T$ (here the finite endpoint of $e_i$ corresponds to the critical leaf of $\Hor(\Hopf(f_u))$, or equivalently $\Hor(\Hopf(f_v))$, bounding the half plane parallel to $\widetilde{\gamma_i}$). Then both  $u(\widetilde{R_i})$ and   $v(\widetilde{R_i})$ are contained in $e_i$. By the definition of $\widetilde{\Psi}$, we see that it is well defined on $\widetilde{R_i}$, which descends to a differential $\Psi$ on $R_i$.
+    Since $U=\cup_i(R_i\cup W_i)$, it follows that $\Psi$ is well defined on $U$, and that $\widetilde{\Psi}$ is well defined on $\widetilde{U}$. This finishes the proof.
+  \end{proof}  
+  
+  
+  
+  
+  If a crown end $C$ consists of an even number of ideal geodesic arcs $\gamma_1,\cdots,\gamma_{2n}$, then we can say a bit more about  $u$ and $v$ as follows. Let $\Hor(\Hopf(f_u))$ and $\Hor(\Hopf(f_v))$ be as defined in the above proof (see also the beginning of Section \ref{subsec:two:differentials}). Let $U$ and $R_i$ also be as defined in the above proof. Then the restriction to $U$ of both $F_u:=f_u(\Hor(\Hopf(f_u)))$ and $F_v:=f_v(\Hor(\Hopf(f_v)))$ are orientable. We choose one orientation which induces the same orientation on $R_i\subset U$.  Each choice of orientation yields  two 1-forms $\omega_u$ and $\omega_v$ on $U$, defined by $F_u|_U$ and $F_v|_U$, respectively. For each cusp $P_i$ of $C$, recalling section~\ref{subsec:meromorphic:leaves}, 
+  let $\mathrm{Strip}_i(u)$ (resp. $\mathrm{Strip}_i(v)$) be the  restriction to the cusp region $W_i$ (mentioned in the proof of Lemma \ref{lem:Psi:definition}) of the union of those (possibly degenerate) closed infinite-strips of $F_u$ (resp. $F_v$) that approach $P_i$.  The heights of $\mathrm{Strip}_i(u)$ and $\mathrm{Strip}_i(v)$ are determined by $T$, hence are equal. Let $h_i\geq0$ be the height. Then for any oriented simple closed curve $\alpha$ in $U$, we have 
+\begin{equation}\label{eq:int:omega:alpha}
+      \int_\alpha \omega_u=\int_\alpha \omega_v= a\sum_{i=1}^{2n} (-1)^{i}h_i, 
+  \end{equation}
+  where $a\in\{1,-1\}$ depends on the orientation we select for the  foliations on $U$ as well as the orientation of $\alpha$. In other words, both $u$ and $v$ induce functions from $U$ to $\R/ (h\Z)$, where $h=\sum_{i=1}^{2n} (-1)^{i}h_i$. In particular, this implies that both $u-v$ and $du^*-dv^*$ are well defined on $U$. We summarize the discussion below.  
+  \begin{lemma}
+  \label{lem:conjugate:differential}
+    Suppose that $C$ is  a crown end of $Y$ which  consists of an even number of ideal geodesic arcs. Let $U$ be the cylindrical neighbourhood of $C$ obtained from Lemma \ref{lem:Psi:definition}. Let $F_u$ and $F_v$ be defined as above.   Then there are compatible choices of orientations of the restriction $F_u|_U$ and $F_v|_U$ so that both $u-v$ and $du^*-dv^*$ are well defined on $U$. 
+  \end{lemma}
+  
+   For any crown end with $k$ ideal geodesic arcs $\gamma_1,\cdots,\gamma_k$, where $k$ is not necessarily an even number, we have the following more general result. We continue with the notations as above. Recall that $h_i$ is the height of the strip of $F_u|_U$  approaching the cusp $P_i$, which is also the height of the strip of $F_v|_U$  approaching the cusp $P_i$. 
+     Consider the measured foliations $F_u$. Let $\mathrm{HP}_i(u)$ be the half plane corresponding to the ideal geodesic arc $\gamma_i$.  Consider the half-infinite strip $\mathrm{Strip}_i(u)$ of $F_u$ approaching $P_i$ (constructed in the paragraph above \eqref{eq:int:omega:alpha}). Let $\mathbf{G}$ the leaf space of $F_u|_{\cup_i(\mathrm{HP}_i(u)\cup \mathrm{Strip}_i(u))}$, i.e. the restriction of $F_u$ to $\cup_i(\mathrm{HP}_i\cup \mathrm{Strip}_i(u))$. (Informally, then, the graph $\mathbf{G}$ is a collection of half-infinite prongs attached to a circle.) 
+Let $E_i$ be the half-infinite edge of $\mathbf{G}$ dual to $\mathrm{HP}_i(u)$. Let $Q_i$ be the vertex of $E_i$, and $\overline{Q_iQ_{i+1}}$ be the finite edge of $\mathbf{G}$ dual to $\mathrm{Strip}_i(u)$. [Here our notation allows $\overline{Q_iQ_{i+1}}$ to be degenerate, i.e. of zero length, so that some successive such edges $\overline{Q_iQ_{i+1}}$ might coincide (when all the strips incident to some successive cusps are degenerate).] Then the orientation of $Y$ induces a cyclic order of all edges of $\mathbf{G}$ as follows:
+   \begin{equation}
+    \label{eq:edge:cyclicorder1}
+     E_1,\overline{Q_1Q_2}, E_2, \overline{Q_2Q_3},\cdots, E_k, \overline{Q_kQ_1}, E_1,
+  \end{equation}
+   In particular, the orientation of $Y$ induces not only a cyclic order of the half-infinite edges corresponding to the successive finite edges of the graph $\mathbf{G}$ but also a cyclic order of edges incident at any common vertex of $\mathbf{G}$. 
+  Moreover, the map $u:\widetilde{Y}\to T$ descends to a map $u_U:U\to \mathbf{G}$.   Considering the foliation $F_v$ similarly, we get a similarly defined map $v_U:U\to \mathbf{G}$.
+  In summary, we have the following.
+  
+  \begin{lemma}
+  \label{lem:maps:graph}
+    Let  $C$ be a crown end with $k$ ideal geodesic arcs $\gamma_1,\cdots,\gamma_k$. Let $\mathbf{G}$ be the graph defined as above. Then $u$ and $v$ descend to maps $u_U:U\to \mathbf{G}$ and $v_U:U\to \mathbf{G}$, respectively. 
+  \end{lemma}
+  
+ 
+\subsection{Boundedness of $\distfunction$}
+\label{subsec:bounded:dist}
+
+We next apply the structure theory of the previous subsection to find that, for the Jenkins-Serrin maps we are studying, any pair of them have their maximum distance realized at (the lift of) an interior point of $Y$. Here we see the importance of ensuring that $\Psi$ is well-defined in Lemma~\ref{lem:Psi:definition}, as we are allowed to then use Stokes theorem, and especially the sign of the expression for $d\Psi$ in \eqref{eq:dPsi} in our computations. The subsection is devoted to a proof of the following Lemma.
+
+  \begin{lemma}\label{lem:uv:localconstant}
+  
+  Let $u: \widetilde{Y}\to T$ and $v: \widetilde{Y}\to T$ be two minimal graphs sharing the same admissible partial boundary map. Then there exists a point  $p\in \widetilde Y$  which realizes the supremum of the distance function on $\widetilde Y$, i.e. 
+   $$ \dist(u(p),v(p))=
+   \sup_{q\in \widetilde Y}
+   \dist(u(q),v(q)). $$
+  \end{lemma}
+  \begin{proof}
+  Let $U$ be the union of the cylinder neighbourhoods of $\partial Y$ obtained in Lemma \ref{lem:Psi:definition}. Set $K:=Y\setminus U$. Then $K$ is a compact subset. Notice that the distance function $\distfunction$ descends to $Y$.  Suppose to the contrary that the conclusion (of the lemma) does not hold.  Then we have 
+    \begin{equation}
+        \label{eq:strictlyless}
+        \max\limits_{p\in  K} \mathrm{dist}(u(p),v(p))< \sup\limits_{p\in  Y} \mathrm{dist}(u(p),v(p)).
+    \end{equation}
+    Let $M$ be an arbitrary  constant such that $$\max_{p\in K} \mathrm{dist}(u(p),v(p))< M < \sup_{p\in Y} \mathrm{dist}(u(p),v(p)).$$
+    In particular, $M>0$. Consider a component $\Omega$ of  
+    $$\{p\in Y:\mathrm{dist}(u(p),v(p))>M\}.
+    $$ 
+    It is clear that $\Omega\subset U$, as the points in the complement of $U$ in $Y$ have images at distance less than $M$. In the following, we shall show that  $\mathrm{dist}(u(p),v(p))\equiv M$ on $\Omega$. The arbitrariness of $M$ then implies that 
+    $$ \max\limits_{p\in K} \mathrm{dist}(u(p),v(p))= \sup\limits_{p\in Y} \mathrm{dist}(u(p),v(p)),$$
+    which contradicts (\ref{eq:strictlyless}). 
+    
+    
+    Consider the topology of $\Omega$. There are three possibilities:
+    \begin{enumerate}[(i)]
+        \item  $\Omega$ is simply connected and $\overline{\Omega}$ is contained in the interior of $U$,
+        \item  $\Omega$ is simply connected but $\overline{\Omega}$ is not contained in the interior of $U$, 
+     \item $\Omega$ is multiconnected.
+    \end{enumerate}
+       
+       \vskip 5pt
+      \textbf{Case (i)}: $\Omega$ is simply connected and $\overline{\Omega}$ is contained in the interior of $U$. Then we may take $u$ and $v$ as functions valued in $\R$ with signs chosen so that $u-v=M$ on $\partial\Omega$. Therefore,  since both $du^*$ and $dv^*$ are locally well-defined closed differentials, we have
+         $\int_{\partial \Omega}\Psi=M\int_{\partial \Omega}(du^*-dv^*)=0.$
+    Combining (\ref{eq:dPsi}) and the Stokes theorem, we see that $\nabla u=\nabla v$ on $\Omega$. Hence $u-v$ is a constant function over $\Omega$, which is exactly $M$  since $u-v=M$ on $\partial \Omega$. (Note that the proof here relies on the assumption that the distance function is identically $M$ on $\partial \Omega$ and avoids the value $M$ in $\Omega$, but does not rely on the specific assumption that $\dist(u(p),v(p))>M$ for $p\in \Omega$. So the conclusion still holds if $\dist(u(p),v(p))<M$ for $p\in \Omega$ and $\dist(u(p),v(p))=M$ for $p\in \partial\Omega$. This observation will be used in case (iii-b).)
+
+    \vskip 5pt
+      \textbf{Case (ii)}:
+    $\Omega$ is simply connected but $\overline{\Omega}$ is not contained in the interior of $U$. 
+   We approximate $\Omega$ by a domain $\Omega^{\delta,\epsilon}$ which is slightly separated from $\partial Y$, and we then prove that the error used in the approximation is negligible.
+    Notice that  any consecutive pair of ideal geodesics $\gamma_i,\gamma_{i+1}$  in the crown end $\mathcal{C}$ are asymptotic, and hence determines a point at infinity which we denoted by $P_i$. Let $\delta$ be a  small positive constant to be determined. Let $F^\delta_{i}$ be a neighbourhood of $P_i$ which is bounded by segments in $\gamma_i$, $\gamma_{i+1}$, and a horocyclic arc centered at $P_i$ with length $\delta$. Let $\gamma_i^\delta:=\gamma_i\cap  \partial ( \Omega-(\cup_i F_i^\delta))$. Let $\epsilon$ be another small constant.  Let $\Omega^{\delta,\epsilon}\subset \Omega-(\cup_i F_i^\delta)$ be the subsurface in $\Omega$ consisting of points whose distance to the boundary of $Y$ is at least $\epsilon$. The boundary $\partial \Omega^{\delta,\epsilon}$ consists of  arcs $\gamma_{i}^{\delta,\epsilon}$ corresponding to $\gamma_i$,  arcs $h_{i}^{\delta,\epsilon}$ contained in the horocycle boundary of $F_i^\delta$, and a subarc $\omega^{\delta,\epsilon}$ of $\partial\Omega\cap U$. 
+    In particular, \begin{equation}\label{eq:horocycle}
+     |h_{i}^{\delta,\epsilon}|<\delta
+   \end{equation} for each $i=1,2,\cdots, k$.   Since both $u$ and $v$ are well-defined functions over $\Omega$ with values in $\R$,
+   \begin{equation} \label{eq:Psi:duv}
+      \int_{\partial \Omega\cap U} \Psi =M\int_{\partial \Omega\cap U}(du^*-dv^*), ~ ~     \int_{\omega^{\delta,\epsilon}} \Psi =M\int_{\omega^{\delta,\epsilon}}(du^*-dv^*).
+   \end{equation}
+ Combining with the fact that both $du^*$ and $dv^*$ are closed differentials on $\Omega$, we see that
+   \begin{eqnarray}
+   \label{eq:Psi:Omega1}
+     &&\int_{\omega^{\delta,\epsilon}} (du^*-dv^*) +\sum_{i=1}^{k}
+   \int_{\gamma_i^{\delta,\epsilon}} (du^*-dv^*)
+   +\sum_{i=1}^{k}
+   \int_{h_i^{\delta,\epsilon}}(du^*-dv^*)\\
+   \nonumber
+   &=&\int_{\Omega^{\delta,\epsilon}}d(du^*-dv^*)\\
+   &=&0. \nonumber
+   \end{eqnarray}
+
+
+    First, we consider the integration over $h_i^{\delta,\epsilon}$, 
+   \begin{eqnarray}\label{eq:flux:horocycle}
+     \nonumber\left|\int_{h_i^{\delta,\epsilon}}(du^*-dv^*)\right|&\leq & \int_{h_i^{\delta,\epsilon}} (
+   |d\mathbf{u}^*|+|d\mathbf{v}^*|)\\
+   \nonumber&\leq & \int_{h_i^{\delta,\epsilon}} 2 ds \qquad\qquad(\text{by (\ref{eq:u-integral}) })
+   \\
+   \nonumber&=&2 |h_i^{\delta,\epsilon}|\\
+   & <&2\delta, \qquad\qquad\text{ (by (\ref{eq:horocycle})) }
+   \end{eqnarray}
+
+  We move on to consider $\int_{\gamma_i^{\delta,\epsilon}}(du^*-dv^*)$.
+   Notice that $u$ and $v$ can be viewed as minimal graphs in $\H^2\times \R$ with $u|_{\gamma_i}=+\infty$ and $v|_{\gamma_i}=+\infty$.   Combining this with Theorem \ref{thm:flux:theorem}, we see  that for any $\eta>0$, we may choose $\epsilon$ small enough so that
+   \begin{equation}\label{eq:grad}
+     \left|\left<\frac{\nabla u}{\tau_u},\nu\right>-1\right|<\eta~~\text{ and }
+     \left|\left<\frac{\nabla v}{\tau_v},\nu\right>-1\right|<\eta
+   \end{equation}
+   on the lift $\gamma_i^{\delta,\epsilon}$, where $\nu$ is the unit normal field of $\gamma_i^{\delta,\epsilon}$ pointing toward $\gamma_i$.   Hence
+   \begin{eqnarray}
+   \nonumber
+     \left|\int_{\gamma_i^{\delta,\epsilon}}(du^*-dv^*)\right|
+     &=&
+      \left|\int_{\gamma_i^{\delta,\epsilon}}  \left(\left<\frac{\nabla u}{\tau_u},\nu\right>-\left<\frac{\nabla v}{\tau_v},\nu\right>\right)ds \right|\\
+    \nonumber &=&\left|\int_{\gamma_i^{\delta,\epsilon}} \left((\left<\frac{\nabla u}{\tau_u},\nu\right>-1)-(\left<\frac{\nabla v}{\tau_v},\nu\right>-1)\right)ds \right|\\
+   \nonumber  &\leq & \int_{\gamma_i^{\delta,\epsilon}} \left(\left|\left<\frac{\nabla u}{\tau_u},\nu\right>-1\right|+
+     \left|\left<\frac{\nabla v}{\tau_v},\nu\right>-1\right|\right)ds\\
+   \nonumber  &\leq & \int_{\gamma_i^{\delta,\epsilon}} 2\eta \qquad\qquad\text{by (\ref{eq:grad}) }\\
+     &\leq & 2\eta (|\gamma_i^\delta|+2\epsilon). \label{eq:flux:gamma}
+   \end{eqnarray}
+
+
+   Combining  (\ref{eq:Psi:duv}), (\ref{eq:Psi:Omega1}), (\ref{eq:flux:horocycle}) (\ref{eq:flux:gamma}), we get
+    \begin{equation*}
+    \label{eq:Psi:Omega}
+     \left|
+         \int_{\omega^{\delta,\epsilon}} \Psi\right| \leq \sum_{i=1}^k2M\delta+\sum_{i=1}^k 2M\eta(|\gamma_i^\delta|+2\epsilon).
+   \end{equation*}
+   Letting  $\epsilon\to 0$, we have
+   \begin{equation*}
+    \lim_{\epsilon\to0} \left|
+     \int_{\omega^{\delta,\epsilon}} \Psi\right|\leq  \sum_{i=1}^{k}2M\eta |\gamma_i^\delta|+ \sum_{i=1}^{k}2M\delta.
+   \end{equation*}
+   The arbitrariness of $\eta$ then implies that
+    \begin{equation*}\label{eq:limit:integral:Psi:M}
+    \lim_{\epsilon\to0} \left|\int_{\omega^{\delta,\epsilon}}\Psi\right|\leq 2kM\delta.
+   \end{equation*}
+ Therefore,
+ \begin{equation}
+     \label{eq:int:psi:ii}
+     \left|\int_{\partial \Omega\cap U}\Psi\right|
+ =\lim_{\delta\to0}\lim_{\epsilon\to0} \left|\int_{\omega^{\delta,\epsilon}}\Psi\right|=0.
+ \end{equation}      
+
+
+\medskip
+ It remains to show that the distance function is constant. Suppose to the contrary that the distance function is not constant. Then $M<\sup_{p\in \Omega}\dist(u(p),v(p))$. Let $M'$ be a constant with $M<M'<\sup_{p\in \Omega}\dist(u(p),v(p))$. Consider a component $\Omega'$ of $\{p\in \Omega:\dist(u(p),v(p))>M'\}$. If $\Omega'$ admits a boundary component that encloses a disc in $\Omega$, then by case (i), we see that the distance function is a constant on $\Omega'$. This contradicts the definition of $\Omega'$. Hence, the distance function is constant. If  $\Omega'$ admits a boundary component $\partial \Omega'\cap U$ which intersects $\cup_i\gamma_i$, then by the discussion as for  \eqref{eq:int:psi:ii}, we know that $\int_{\partial\Omega'\cap U}\Psi=0$. Consider the region $A$ in $\Omega$ bounded by $\partial \Omega \cap U$ and $\partial \Omega'\cap U$. Approximating $\partial A\cap (\cup_i \gamma_i)$ similarly as above and applying the Stokes theorem to the approximating regions using (\ref{eq:dPsi}), we see that the distance function on $A$ is a constant. This contradicts the assumption that $\dist(u(p),v(p))=M$ for $p\in \partial \Omega\cap U$ while $\dist(u(p),v(p))=M'>M$ for $p\in \partial \Omega'\cap U$. Hence, the distance function is constant on $\Omega$.  (Note that the proof here relies on the assumption that the distance function is identically $M$ on $\partial \Omega\cap U$ and avoids the value $M$ in $\Omega$, but does not rely on the specific assumption that $\dist(u(p),v(p))>M$ for $p\in \Omega$. So the conclusion still holds if $\dist(u(p),v(p))<M$ for $p\in \Omega$ and $\dist(u(p),v(p))=M$ for $p\in \partial\Omega\cap U$. This observation, along with the analogous observation we made at the end of the discussion of case (i), will be used in case (iii-b).)
+
+  \vskip 5pt
+      \textbf{Case (iii)}:
+  $\Omega$ is multiconnected. 
+  Let $\zeta$ be a boundary component of $\Omega$. Since $U$ is a cylinder, there are two subcases: either $\zeta$ is homotopic to the core curve of $U$ or it encloses a simply connected domain in $U$. 
+  
+  \textbf{Case (iii-a)}:  $\zeta$ is homotopic to the core curve of $U$.
+ By Lemma \ref{lem:maps:graph}, we see that $u$ and $v$ descend to two maps, say  $u_U:U\to \mathbf{G}$
+  and $v_U:U\to \mathbf{G}$, from $U$ to the graph $\mathbf{G}$. Notice that the cyclic order of the vertices $\{Q_i\}$ of $\mathbf{G}$ induces a cyclic order of all edges of $\mathbf{G}$ as follows: 
+  \begin{equation}
+     \label{eq:edge:cyclicorder}
+     E_1,\overline{Q_1Q_2}, E_2, \overline{Q_2Q_3},\cdots, E_k, \overline{Q_kQ_1}, E_1,
+  \end{equation}
+  where $E_i$ is the half-infinite edge attached to $Q_i$.
+   If some edge $\overline{Q_iQ_{i+1}}$ has length zero, then we remove it from the above list, meaning that $E_i$ and $E_{i+1}$ are now consecutive.   Consider the restrictions $u_U:\zeta\to \mathbf{G}$ and $v_U:\zeta\to \mathbf{G}$.  
+   
+    For any point $p$ in the cusp neighbourhood $W_i$ (defined in the proof of Lemma \ref{lem:Psi:definition}), we see that both $u(p)$ and $v(p)$ are contained in the union $E_i\cup \overline{Q_iQ_{i+1}}\cup E_{i+1}$: this union is isometric to $\R$. Therefore, $d_{\mathbf{G}}(u_U(p),v_U(p))=\mathrm{dist}(u(p),v(p))$ for any $p\in W_i$. 
+   Recall from the last paragraph of the proof of Lemma \ref{lem:Psi:definition} that there is a component $R_i$ of  $U\setminus(\Crit(u)\cup\Crit(v))$ which contains $\gamma_i$ in the boundary. In particular, for any point $p\in R_i$, we see that both $u(p)$ and $v(p)$ are contained in the half-infinite edge $E_i$. This implies that $d_{\mathbf{G}}(u_U(p),v_U(p))=\mathrm{dist}(u(p),v(p))$ for any $p\in R_i$. Hence  $d_{\mathbf{G}}(u_U(p),v_U(p))=\mathrm{dist}(u(p),v(p))$ for any $p\in U $ because $U=\cup_i( R_i\cup W_i)$. In particular, this equation of distances holds on $\zeta$.  
+   For each $i$, let $p_i$ be a point in $R_i\cap \zeta$. Combining the discussion above and the  assumption that $\distfunction$ is identically $M>0$  on $\zeta$ and the fact that $d_{\mathbf{G}}(u_U(\cdot),v_U(\cdot))=\mathrm{dist}(u(\cdot),v(\cdot))$ on $\zeta$, 
+   we see that 
+   $d_{\mathbf{G}}(u_U(p_i),Q_i)-d_{\mathbf{G}}(v_U(p_i),Q_i)$ is well-defined and has signs which are alternatively $+$ and $-$ with $i$. 
+   
+   In particular, this implies that $\mathbf{G}$ has even number of edges. Correspondingly, the crown end $C$ in consideration also has an even number of ideal geodesic arcs.
+   
+   
+    It then follows from Lemma \ref{lem:conjugate:differential} that there are compatible choices of orientations of the restrictions  $F_u|_U$ and $F_v|_U$ so that both $u-v$ and $du^*-dv^*$ are well-defined on $U$. We choose an orientation of $F_u|_U$ so that $u-v=M$ on $\zeta$.   Applying a similar argument as in case (ii) we see that $\int_{\zeta}(du^*-dv^*)=0$. Hence $\int_\zeta\Psi=M\int_{\zeta}(du^*-dv^*)=0.$
+   
+   
+  To prove that the distance function is a constant over $\Omega$, let $M''>M$ be a constant which is close enough to $M$ such that $\Omega'':=\{p\in\Omega:\dist(u(p),v(p))>M''\}$ admits a boundary component say $\partial \Omega''\cap \Omega$ which is homotopic to $\partial \Omega\cap U$. The discussion in the previous paragraphs yields that $\int_{\partial\Omega''\cap \Omega}\Psi=0$. Applying  Stokes theorem to the cylinder region bounded by $\partial \Omega\cap U$ and $\partial \Omega''\cap \Omega$ and using (5.4) we see that the distance function is a constant on this cylinder region. This contradicts the assumption that the distance function is $M$ on  $\partial\Omega\cap U$ but is $M''>M$ on $\partial \Omega''\cap \Omega$. Hence the distance function is constant over $\Omega$. 
+
+  
+  \textbf{Case (iii-b)}: $\zeta$  encloses a simply connected domain $V$ on $U$. In particular, the distance function is strictly less than $M$ on $V$ and identically $M$ on $\partial V\cap U$. The arguments in case (i) and case (ii) still hold (see the notes at the end of the proof of case (i) and case (ii)). Hence, similarly to case (i) and case (ii), we see that the distance function is constant on $V$. 
+  For any $r\geq M$, Let $\Omega_r$ be the component of $\{p\in \Omega: \dist(u(p),v(p))>r\}$ that admits a  complementary component, say $V_r$, which contains $V$. Let $\mathbf r$ be the supremum of $r\geq M$ such that $V_r$ is simply connected. Then for each $r<\mathbf r$, we see that the distance function is constant on $V_r$. By continuity, the distance function is constant on the closure $\overline{V_\mathbf{r}}$. On the other hand, the definition of $\mathbf{r}$ implies that 
+ for each $r>\mathbf{r}$, the complementary component $V_r$, as it contains the non-simply connected $V_\mathbf{r}$ that is homotopic to the cylinder $U\supset \Omega$, is itself not simply connected.  Then the discussion in case (iii-a) implies that the distance function is constant on $\Omega_r$, so is also constant on the union $\cup_{r>\mathbf{r}} \Omega_r $. Note that 
+ $\Omega= \cup_{r>\mathbf{r}} \Omega_r \cup (\overline{V_\mathbf{r}}\cap \Omega)$.
+ In summary, the distance function is constant on $\Omega$. This completes the proof.
+   \end{proof}
+  
+   \subsection{Generalized maximum principle}
+ \label{subsec:generalized:maximum:principle} 
+ We continue with the notations $X_u$, $X_v$, $f_u:X_u\to Y$, $f_v:X_v\to Y$,  $\Sing(u)$, $\Crit(u)$,  $\Reg(u)$, $\Singt(u)$, $\Critt(u)$,  $\Regt(u)$, $\Sing(v)$, $\Crit(v)$,  $\Reg(v)$, $\Singt(v)$, $\Critt(v)$, and $\Regt(v)$ introduced in the beginning of Section \ref{subsec:two:differentials}. 
+ 
+ 
+
+ Recall that
+    \begin{itemize}
+        \item 
+     $\Regt(u)$ is the subset of points $p\in \widetilde{Y}$ such that $u(p)$ is not a vertex of $T$;
+    \item $\Critt(u)$ is the subset of points $p\in \widetilde{Y}$ such that $u(p)$ is  a vertex of $T$ but admit a neighbourhood whose image under $u$ is a geodesic segment;
+    \item $\Singt(u)$ is the subset of points $p\in \widetilde{Y}$ such that $u(p)$ is vertex and admit a neighbourhood  whose image under $u$ is a star with $m\geq 3$ edges/prongs. 
+     \end{itemize}
+     
+     
+     
+     
+     
+ 
+  \begin{lemma}\label{lem:equi-angle}  Let $p\in Y$ be a point. 
+  \begin{enumerate}[(a)]
+      \item  If $p\in Y\setminus\Sing(u)$, then there exists a neighbourhood $\Omega$ of $p$ such that the component through $p$ of the projection of $u^{-1}(u(p))$ into $\Omega$  cuts $\Omega$ into two sectors, each of which bounds an angle of $\pi$ at $p$.
+      
+      \item If $p\in\Sing(u)$ is a singular point such that $u(p)$ is a vertex of valence $m\geq3$.  Then there is a neighbourhood $\Omega\subset Y$ of $p$ such that the component through $p$ of the projection of $u^{-1}(u(p))$ into $\Omega$
+      cuts $\Omega$ into $m$ sectors, each of which bounds an angle of $2\pi/m$ at $p$.
+  \end{enumerate}
+  Similar conclusions also hold for $\Sing(v)$. 
+  \end{lemma} 
+  \begin{proof}
+    Let $f_u:X_u\to Y$ be the harmonic map from the (closed) minimal graph to $Y$.     Consider the horizontal foliation of the Hopf differential $\Hopf(f_u)$ near $f_u^{-1}(p)$. 
+    
+    For  statement (a), there exists a neighbourhood $\Omega'\subset X_u$ of $f_u^{-1}(p)$ such that the component of $f_u^{-1}\circ u^{-1}(u(p))\cap \Omega'$ containing $f_u^{-1}(p)$ is a smooth curve crossing $\Omega'$. Since $f_u$ is a diffeomorphism, we see that  $\Omega:=f_u(\Omega')$ is cut out by  the component of $u^{-1}(u(p))\cap \Omega$ containing $p$  into two sectors, each of which bounds an angle of $\pi$ at $p$. 
+    
+    For statement (b), there exists a neighbourhood $\Omega'$ of $f_u^{-1}(p)$ cut out by    the component of $f_u^{-1}\circ u^{-1}(u(p))\cap \Omega'$ containing $f^{-1}_u(p)$  into $m$ sectors, each of which bounds an angle of $2\pi/m$ at   $f_u^{-1}(p)$ (\cite[Section 6]{Strebel1984}). Since $f_u$ is conformal  at  $f_u^{-1}(p)$ (because the Beltrami differential of $f_u$ is zero at $f_u^{-1}(p)$), it follows that $\Omega:=f_u(\Omega')$ is cut out by the component of $u^{-1}(u(p))\cap \Omega$ containing $p$ into $m$ sectors, each of which bounds an angle of $2\pi/m$ at $p$. 
+  \end{proof}
+  
+  \begin{lemma}[{generalized maximum principle}]
+  \label{lem:generalized:maximum:principle}
+ Let $u: \widetilde{Y}\to T$ and $v: \widetilde{Y}\to T$ be two minimal graphs. If there exists a point  $p\in \widetilde Y$  which realizes the supremum of the distance function on $\widetilde{Y}$, i.e. 
+   $$ \dist(u(p),v(p))=
+   \sup_{q\in \widetilde Y}
+   \dist(u(q),v(q))$$
+   then $u=v$.
+ \end{lemma}
+ 
+ \begin{remark}
+ We will apply this lemma in the case when the two maps $u$ and $v$ share an admissible partial boundary map, but, as we do not need that hypothesis in the proof, we state the result in a more general form.
+ \end{remark}
+ 
+\begin{proof}
+ Let $q$ be an arbitrary point on $Y$. Consider the images of a neighbourhood of $q$ under $u$ and $v$. There are two possibilities.  
+  \begin{enumerate}[(a)]
+  \item for any neighbourhood $\Omega$ of $q$,  the convex hull of $u(\Omega)\cup v(\Omega)$ is not a geodesic.
+      \item $q$ admits a neighbourhood $\Omega$ such that the convex hull of $u(\Omega)\cup v(\Omega)$ is a geodesic segment.
+  \end{enumerate}
+  Notice that any singular point $q\in \Sing(u)\cup\Sing(v)$  satisfies the condition (a).  Moreover, the subset of points satisfying the condition (b) is a proper open subset of $Y$, while the subset of points satisfying the condition (a) is a nonempty closed subset of $Y$.
+  
+  \vskip5pt
+  \textbf{Case (a):}  for any neighbourhood $\Omega$ of $p$,  the convex hull of $u(\Omega)\cup v(\Omega)$ is not a geodesic. Let $\Omega$ be a small neighbourhood of $p$ such that both $u(\Omega) $ and $v(\Omega)$ are stable, meaning that smaller neighbourhoods  share the same image as $\Omega$, up to isotopies in $T$ fixing $u(p)$ and $v(p)$ respectively. Suppose that $u(\Omega)$ and $v(\Omega)$ are respectively stars with $m_u\geq 2$ and $m_v\geq 2$ edges, where we take respectively $u(p)$ and $v(p)$ as the vertices of the stars.     Let $\{\Omega_i(u):1\leq i\leq m_u\}$  be the set of complementary sectors in $\Omega$ of the connected locus of $u^{-1}(u(p))\cap \Omega$  containing $p$. Let  $\{\Omega_j(v):1\leq j\leq m_v\}$) be defined similarly.  There is a one-to-one correspondence between $\{\Omega_i(u)\}$ (resp. $\{\Omega_j(v)\}$ ) and the edges of $u(\Omega)$ (resp. $v(\Omega)$). 
+  
+  
+ 
+
+  
+Suppose $u(p)\neq v(p)$ and $m_u=m_v=2$.  There are two subcases depending on whether the convex hull of $u(\Omega)\cup v(\Omega)$ is a tripod or not. If it is not a tripod, then any point $q$ in the nonempty set $\left(\Omega_1(u)\cup \Omega_2(u)\right)\cap \left(\Omega_1(v)\cup\Omega_2(v)\right)$ satisfies $d(u(q),v(q))>d(u(p),v(p))$, contradicting the assumption that $p$ attains the supremum of $\distfunction$ over $Y$.
+  If the convex hull of $u(\Omega)\cup v(\Omega)$ is a tripod, then exactly one of $u(p)$ and $v(p)$  is a vertex of valence three of this tripod (since $v(p)\neq u(p)$). Without loss of generality, we may assume that $u(p)$ is the vertex. Then there exists one of  $\{\Omega_1(v),\Omega_2(v)\}$, say $\Omega_1(v)$, such that any point $q$ in $\Omega_1(v)\cap \left(\Omega_1(u)\cup\Omega_2(u)\right)$, which is nonempty by Lemma \ref{lem:equi-angle}, satisfies $d(u(q),v(q))>d(u(p),v(p))$, contradicting the assumption that $p$ attains the supremum of $\distfunction$ over $Y$.
+  
+  
+Suppose $u(p)\neq v(p)$ and either $m_u$ or $m_v$ is bigger than 2. Without loss of generality, we may assume that $m_u>2$.   Consider the stars $u(\Omega)$ and $v(\Omega)$. There exists at most one (open) edge of $u(\Omega)$, say $u(\Omega_1)$, such that any point of this edge to $v(\Omega)$ is strictly less than $d(u(p),v(p))$. Similarly, there exists  at most one (open) edge of $v(\Omega)$, say $v(\Omega_1)$, such that the distance of any point of this edge  to $u(\Omega)$ is strictly less than $d(u(p),v(p))$.  In particular, if 
+  \begin{equation}
+      \label{eq:Omega:uv}
+      \left(\cup_{2\leq i\leq m_u}   \Omega_i(u)\right)\cap \left(\cup_{2\leq j\leq m_v} \Omega_j(v) \right)\neq \emptyset,
+  \end{equation}
+   then any point in this set  satisfies  
+  $d(u(q),v(q))>d(u(p),v(p))$, contradicting the assumption that $p$ attains the supremum of $\distfunction$ over $Y$. Next, we shall prove (\ref{eq:Omega:uv}).   By Lemma \ref{lem:equi-angle}, the set $\Omega_1(u)$ bounds an angle of $2\pi/m_u\leq 2\pi/3$ while $\Omega_1(v)$ bounds an angle of $2\pi/m_v\leq \pi$. It follows that the closures (in $\Omega$) $\overline{\cup_{2\leq i\leq m_u} \Omega_i(u)}$ and  $\overline{\cup_{2\leq i\leq m_v} \Omega_i(v)}$ are sectors based at $p$ of angles at least $\frac{4\pi}{3}$ and $\pi$, respectively. Consequently, the intersection set $$\overline{\cup_{2\leq i\leq m_u}   \Omega_i(u)}\cap\overline{ \cup_{2\leq j\leq m_v} \Omega_j(v)} $$ has positive measure. On the other hand, the complement of ${\cup_{2\leq i\leq m_u} \Omega_i(u)}$ in $\overline{\cup_{2\leq i\leq m_u} \Omega_i(u)}$ is contained in $\Crit(u)\cap \Omega$, and hence has measure zero. Similarly, the complement of ${\cup_{2\leq i\leq m_v} \Omega_i(v)}$ in $\overline{\cup_{2\leq i\leq m_v} \Omega_i(v)}$ also has measure zero.   
+  Therefore, 
+  $$\cup_{2\leq i\leq m_v}   \Omega_i(u)\cap \cup_{2\leq j\leq m_v} \Omega_j(v) \neq \emptyset,$$ completing the proof of (\ref{eq:Omega:uv}).
+  
+  The discussion above excludes the possibility that $u(p)\neq v(p)$. Therefore, $u(p)=v(p)$. In particular, $d(u(p),v(p))=0$. The assumption that $p$  attains the supremum of $\distfunction$ over $Y$ implies that $\distfunction\equiv0$  on $Y$. Hence $u=v$.
+  
+  
+  \textbf{Case (b):}  $p$ admits a neighbourhood $\Omega$ such that the convex hull of $u(\Omega)\cup v(\Omega)$ is a geodesic segment. We notice that this geodesic admits two orientations; we pick one of these. This allows us to define two functions $\mathbf{u}$ and $\mathbf{v}$ on $\Omega$ as follows:
+ \[\mathbf{u}(q):=u(q)-u(p),~~\mathbf{v}(q):=v(q)-v(p),~~\forall q\in \Omega.\] 
+ In other words, both $\mathbf{u}$ and $\mathbf{v}$, restricted to $\Omega$, may be viewed as minimal graphs in $\H^2\times \R$ over a bounded simply connected domain. The  maximum principle then implies that the distance function $\distfunction$ is a constant on $\Omega$. Then, again by the  maximum principle, we see that the distance function $\distfunction$  is a constant over the whole component, say $\Theta$, of the subset of points satisfying condition (b) which contains $p$.  By continuity, the distance function is also a constant over the closure $\overline{\Theta}$ of $\Theta$. On the other hand, any point in the (interior) boundary $\partial\Theta\cap Y$, which is nonempty,  satisfies the condition (a). It then follows from \textbf{Case (a)} that $u=v$.  This completes the proof.
+\end{proof} 
+  
+  \subsection{Finishing the proof of Theorem \ref{thm:minimalgraph:uniqueness}} 
+   \begin{proof}[Proof of Theorem \ref{thm:minimalgraph:uniqueness}] The theorem now follows from  Lemma \ref{lem:uv:localconstant} and Lemma \ref{lem:generalized:maximum:principle}.
+   \end{proof}
+  
+
+
+  
+
+
+
+  

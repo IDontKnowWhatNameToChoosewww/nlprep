@@ -1,0 +1,1314 @@
+In this paper, we prove a wall-crossing formula for MATH1-stable quasimaps to GIT quotients conjectured by Ciocan-Fontanine and Kim, for all targets in all genera, including the orbifold case.
+We prove that stability conditions in adjacent chambers give equivalent invariants, provided that both chambers are stable.
+In the case of genus-zero quasimaps with one marked point, we compute the invariants in the left-most stable chamber in terms of the small MATH2-function.
+Using this we prove that the quasimap MATH3-functions are on the Lagrangian cone of the Gromov-Witten theory.
+The proofs are based on virtual localization on a master space, obtained via some universal construction on the moduli of weighted curves.
+The fixed-point loci are in one-to-one correspondence with the terms in the wall-crossing formula.
+In this section we briefly review the theory of quasimaps to GIT quotients and state the main theorems.
+We refer the reader to REF1 for more details.
+For a smooth projective variety MATH4, the Gromov-Witten theory studies the moduli space MATH5 of degree-MATH6 stable maps into MATH7 from an MATH8-marked nodal curve of genus MATH9.
+This moduli space is a proper Deligne-Mumford stack and carries a virtual fundamental class.
+The Gromov-Witten invariants are defined by integrating certain cohomology classes against this virtual fundamental class.
+Let MATH10 be the substack where the domain curve is smooth.
+In some cases, there are other natural compactifications of MATH11 that produce other invariants, which are closely related to the Gromov-Witten invariants.
+For a large class of GIT quotients of affine varieties, the theory of MATH12-stable quasimaps to them were developed in REF2, unifying and generalizing many previous constructions REF3.
+Examples of those targets include smooth complete intersections in toric Deligne-Mumford stacks, type-MATH13 flag varieties and Nakajima quiver varieties.
+The theory depends on a stability parameter MATH14.
+The space of stability conditions has a wall-and-chamber structure, with only finitely many walls once the degree of the quasimap is fixed.
+Roughly speaking, as MATH15 gets larger, the domain curve is allowed to "bubble out" more rational components and the quasimap is closer to being a map.
+We write MATH16 (resp. MATH17) for the chamber where MATH18 is sufficiently small (resp. large).
+For MATH19, one obtains the Gromov-Witten theory (i.e. stable maps); for MATH20, one obtains the theory of stable quotients in the case of Grassmannians REF4.
+The goal of this paper is to compare the invariants from different chambers.
+A main motivation for the quasimap theory is the Mirror Conjecture.
+At least for the quintic threefold, the generating function of MATH21-stable quasimap invariants is precisely the holomorphic limit of the MATH22-model partition function in REF5 (c.f. REF6).
+Using quasimap wall-crossing, the holomorphic anomaly equations for the formal quintic and some other examples have been proven in REF7.
+A second motivation is that the MATH23-stable quasimap invariants can be easier to compute in some cases, due to simpler domain curves.
+It has been used to prove the genus-MATH24 and genus-MATH25 mirror theorems for the quintic threefold REF8 (c.f. REF9).
+The situation is especially nice when the genus is MATH26.
+In that case we consider the invariants with one marked point.
+For MATH27 in the left-most stable chamber, the domain curves are irreducible, and thus the moduli spaces are much simpler.
+Those invariants can be easily computed in terms of the MATH28-function.
+We hope this will be helpful for computing the genus-MATH29 invariants when the standard localization technique fails.
+In the ongoing project REF10, we compute all the genus-MATH30 Gromov-Witten invariants for some MATH31-dimensional Calabi-Yau complete intersections in weighted projective spaces, to which the Quantum Lefschetz Theorem does not apply.
+A third motivation is the Landau-Ginzburg/Calabi-Yau (LG/CY) correspondence.
+For the quintic threefold, the LG side (Fan-Jarvis-Ruan-Witten (FJRW) theory) and the CY side (Gromov-Witten theory) can be realized as two phases of the same Gauged Linear Sigma Model (GLSM) REF11.
+The theory of quasimaps naturally interpolates between the two phases, where the FJRW theory corresponds to MATH32.
+It is expected that the two phases are more closely related near MATH33.
+This has been worked out in genus MATH34 and genus MATH35 REF12.
+Finally, quasimap invariants naturally appear in the GLSM for more general targets REF13.
+Using quasimaps instead of stable maps gives more flexibility in the compactification of the moduli spaces.
+An explicit wall-crossing formula in all genera was conjectured in REF14 for non-orbifold targets.
+It has been proven in the following cases.
+It has been proven for targets with a good torus action REF15.
+This also includes the twisted theories for those targets.
+In particular, it includes the genus-MATH36 theory of the vanishing locus of a section of a convex equivariant vector bundle.
+It has been proven in all genera for complete intersections in projective spaces REF16.
+During the preparation of this paper, the author learned that Jun Wang independently proved REF17 the genus-MATH37 wall-crossing formula for hypersurfaces in toric stacks for which convexity can fail, and used that to prove a mirror theorem.
+Motivated by the LG/CY correspondence, there are also similar wall-crossing results on the LG side REF18.
+The method in this paper also works in the setting of K-theoretic Gromov-Witten invariants.
+We will prove the K-theoretic wall-crossing formula and its corollaries in REF19.
+In this paper we prove the wall-crossing formula for all targets and in all genera (Theorem REF20).
+In genus MATH38, we will also compute in terms of the MATH39-function the invariants with one marked point, for MATH40 in the left-most stable chamber (Theorem REF21).
+Combining those, we prove that the quasimap MATH41-function lies on the Lagrangian cone of the Gromov-Witten theory (Theorem REF22), recovering and generalizing the classical mirror theorem REF23.
+Consider a "stacky" GIT quotient MATH42 where
+MATH43 is an affine variety with at worst local complete intersection singularities,
+MATH44 is a reductive group acting on MATH45 (from the right),
+MATH46 is character of MATH47 such that the MATH48-stable locus MATH49 is smooth, nonempty, and coincides with the MATH50-semistable locus MATH51.
+Replacing MATH52 by a multiple of itself does not change the quotient.
+Hence, without loss of generality we further assume that the ring MATH53 of invariants is generated by MATH54 as an MATH55-algebra.
+Using a basis for MATH56 of size MATH57 we form the map MATH58.
+The preimage of the origin in MATH59 is precisely MATH60, where MATH61 is the the MATH62-unstable locus.
+Taking the stable locus, REF24 induces a closed embedding MATH63, where MATH64 is the coarse moduli of MATH65, and MATH66 is the affine quotient.
+Thus MATH67 is a smooth proper Deligne-Mumford stack over MATH68.
+The MATH69-equivariant line bundle MATH70 descents to MATH71.
+The restriction of MATH72 to MATH73 is equal to the pullback of MATH74.
+In particular, for any closed point MATH75, the stabilizer MATH76 of MATH77 acts trivially on MATH78.
+We refer to MATH79 as the polarization on MATH80 or on MATH81.
+Throughout this paper, a curve without further specification will be a twisted curve with balanced nodes and trivialized gerbe markings (see e.g. REF25).
+Thus a marking on a family of curves MATH82 is a closed substack MATH83 contained in the relative smooth locus, together with a section MATH84 of MATH85, such that MATH86 is a gerbe banded by some MATH87.
+Note that this is slightly different from the convention in REF27, where the section is absent.
+See Section REF26 and REF28 for the comparison.
+A quasimap MATH88 to MATH89 consists of a curve MATH90 with MATH91 marked points (or markings for short), together with a representable morphism MATH92 such that MATH93 is finite and disjoint from all the nodes and marked points.
+Rigorously speaking, the notion of quasimaps depends not only on MATH94 but also on the stack MATH95, etc.
+But we will just say quasimaps to MATH96, following REF29.
+A point MATH97 is called a base point if MATH98.
+The length of a base point MATH99, denoted by MATH100, is defined to be the length at MATH101 of the subscheme MATH102.
+The curve class of a quasimap MATH103 is the group homomorphism MATH104 defined by MATH105, for any MATH106.
+A group homomorphism MATH107 is called an effective curve class if it is the curve class of some MATH108.
+The set of effective curve classes is denoted by MATH109.
+The degree of MATH110, or the degree of MATH111, is defined to be MATH112.
+We have suppressed MATH113 from the notation MATH114, since MATH115 will be fixed throughout this paper.
+Note that MATH116 is indeed an integer since we have assumed that MATH117 has no monodromy at orbifold markings, by raising MATH118 to a multiple of itself.
+We adopt the following short-hand notation, which will be convenient in complicated formulas:
+MATH119 means MATH120,
+MATH121 means MATH122 and MATH123.
+For MATH124, a quasimap MATH125 is called MATH126-stable if
+for each base point MATH127, we have MATH128,
+the MATH129-line bundle MATH130 is positive, in the sense that it has a positive degree on each irreducible component of MATH131, where MATH132 is the log dualizing sheaf.
+It is straightforward to define families of quasimaps over any scheme MATH133.
+We denote by MATH134 the moduli of genus-MATH135 MATH136-stable quasimaps to MATH137 of curve class MATH138 with MATH139 marked points.
+It is a Deligne-Mumford stack, proper over MATH140, with a perfect obstruction theoryREF30, which induces a virtual fundamental class MATH141.
+Throughout this paper, whenever the moduli space is empty, the virtual fundamental class is understood as MATH142.
+The space MATH143 of stability conditions is divided into chambers by the walls MATH144.
+When MATH145 varies within a chamber, the moduli space and its virtual fundamental class do not change.
+When a wall is crossed, the change of the invariants will be given by a wall-crossing formula (Theorem REF31).
+Let MATH146 be the cyclotomic inertia stack of MATH147 (c.f. REF32).
+Recall that for any scheme MATH148, the groupoid of MATH149-points of MATH150 consists of triples MATH151, where MATH152 is a gerbe banded by MATH153, MATH154 is a representable morphism and MATH155 is a section of MATH156 (c.f. REF33).
+Thus the restriction of the universal map to the markings gives rise to evaluation maps MATH157.
+Although we will prove the wall-crossing formula in the Chow group, it is often convenient to consider the cohomology when forming generating series.
+We define the state space to be the Chen-Ruan cohomology group MATH158.
+Let MATH159 be the locally constant function on MATH160 that takes value MATH161 on MATH162.
+Let MATH163 be the canonical involution on MATH164 defined by inverting the banding.
+In this paper we use the pairing on MATH165 defined by MATH166.
+For any Chen-Ruan cohomology classes MATH167 and non-negative integers MATH168, we define the quasimap invariants with descendants MATH169, where MATH170 is the forgetful morphism MATH171.
+When MATH172 is a point, we get a rational number.
+For simplicity of the notation, from now on we assume that MATH173 is a point.
+The theorems hold true in general and the proofs are verbatim.
+In REF34, the state space was defined as MATH174, where MATH175 is the rigidified cyclotomic inertia stack of MATH176.
+We need to specify an isomorphism between MATH177 and MATH178 in order to compare our results to those in REF35.
+Let MATH179 be the natural projection.
+Then the pushforward of our MATH180-function is the one defined in REF36.
+In other words, when comparing the MATH181-functions we identify MATH182 with MATH183.
+The advantage of this identification is that the correlators REF37 will be the same as those in REF42.
+The pairing in REF43 also corresponds to the pairing REF38.
+Thus, Theorem REF39 and Theorem REF40 do not change when interpreted using the definitions in REF44.
+While for Theorem REF41, one needs to replace the MATH184 by MATH185.
+We will often use the orbifold MATH186-classes, which we will denote by MATH187.
+The orbifold MATH188-classes are the first Chern classes of the orbifold relative cotangent bundle along the orbifold markings.
+This makes sense because the markings have canonical sections, using which we can pullback those relative cotangent bundles to the moduli space.
+We denote the MATH189-classes of the associated coarse curves by MATH190.
+The two MATH191-classes are related by MATH192, if the marking is a gerbe banded by MATH193.
+A key tool is the MATH194-localization of virtual cycles REF45.
+We will use the version in REF46, which only requires that the virtual normal bundle has a global resolution.
+This can be easily verified.
+We will use MATH195 to denote the equivariant parameter, i.e. the generator of MATH196.
+We denote by MATH197 the equivariant Euler class.
+We make the convention that MATH198, where MATH199 is the standard representation of MATH200 on MATH201.
+When we have a MATH202-action on some space, a fixed-point component means a union of several connected components of the fixed-point locus.
+We make more conventions before stating the main theorems.
+We work over MATH203 through out the paper.
+Hence all Deligne-Mumford stacks are tame and cyclotomic inertia stacks are the same as inertia stacks.
+All schemes/stacks are locally noetherian.
+Chow groups and (co)homology groups are always with MATH204-coefficients.
+A curve is always a twisted curve with balanced nodes unless otherwise specified.
+We will omit the usual "MATH205" from our notation, which means "twisted".
+We will use various truncation operations on formal series in MATH206.
+Let MATH207 be a formal Laurent series.
+Then MATH208, MATH209, and MATH210, etc.
+To state the wall-crossing theorem, we need to introduce the MATH211-function, which is defined via localization on the graph space.
+We only need a special case of the definition in REF47.
+Given an effective curve class MATH212, choose MATH213 and MATH214 such that MATH215.
+We view MATH216 as the GIT quotient MATH217 polarized by the character of MATH218 given by MATH219.
+Define the graph space to be MATH220.
+Thus it parametrizes quasimaps to MATH221 such that the quasimap to MATH222 is an actual map, and the domain curve has a unique rational tail, whose coarse moduli is mapped isomorphically onto MATH223.
+Thus it is independent of the choice of MATH224 and MATH225.
+We denote the unique marking by MATH226.
+Consider the MATH227-action on MATH228 given by MATH229.
+Thus the tangent space at MATH230 is isomorphic to the standard MATH231-representation.
+This induces an action on MATH232.
+There is a distinguished fixed-point component MATH233 consisting of MATH234-fixed quasimaps such that the marking MATH235 is mapped to MATH236, while the entire class MATH237 lies over MATH238, which means that MATH239 is a base point of length MATH240.
+By REF48, MATH241 has a virtual fundamental class MATH242 and a virtual normal bundle MATH243.
+We now introduce some generating series.
+Let MATH244 be the Novikov ring.
+Let MATH245 be the evaluation map at MATH246 composed with the involution MATH247 on MATH248 (c.f.REF49).
+We define MATH249.
+The "MATH250" means the completion in the MATH251-adic topology.
+Thus the coefficient of each MATH252 is an element in MATH253, carrying the information of quasimaps from a parameterized (orbifold) MATH254 to MATH255 of curve class MATH256.
+The factor MATH257 is introduced to cancel the equivariant Euler class of the deformation space of the unique marking.
+Recall the MATH258 from Section REF50.
+One copy of MATH259 is introduced in the formula above because our markings are trivialized gerbes (c.f. Section REF51), the other is introduced because there is already such a factor in REF52.
+We define MATH260 to be the coefficient of MATH261 in MATH262, where MATH263 means the truncation by taking only nonnegative powers of MATH264.
+Let MATH265 be a wall.
+Let MATH266 be stability conditions in the two adjacent chambers separated by MATH267.
+Fix the curve class MATH268 of degree MATH269, the genus MATH270 and the number of markings MATH271, such that MATH272.
+We would like to compare the two virtual fundamental classes MATH273 and MATH274.
+In general we do not have a natural contraction map MATH275.
+Instead we have MATH276, where the MATH277's are defined by composing the quasimap with REF53 and forgetting the orbifold structure of the domain curves, and MATH278 is defined by contracting all the degree-MATH279 rational tails to length-MATH280 base points.
+See REF54 for the precise definition.
+We will pushforward the two virtual fundamental classes to MATH281 and compare them there.
+Let MATH282 be the map that replaces the last MATH283 markings by base points of length MATH284 REF55.
+Assuming that MATH285, we have MATH286 in MATH287, where MATH288 runs through all the MATH289-tuples of effective curve classes MATH290 such that MATH291 and MATH292 for all MATH293.
+The non-orbifold case is REF56.
+First, the equation remains true after capping both sides with any MATH294, for MATH295.
+This is because all the maps involved in the theorem commute with the evaluation maps at the first MATH296 markings, and induce isomorphisms of the relative cotangent spaces at the first MATH297 markings.
+Hence the claim follows from the projection formula.
+Second, one can take the cycle map from the Chow groups to the homology groups and get a (co)homological version of the wall-crossing formula.
+We now derived a numerical version of the wall-crossing formula by pushing forward the relation REF57 to a point (assuming MATH298 is a point).
+Let MATH299 be generic and we define MATH300, where the unstable terms are interpreted as zero.
+These are viewed as formal functions near the origin of MATH301.
+Define MATH302.
+By repeatedly applying Theorem REF58 to cross the all the walls contained in MATH303, we obtain
+For MATH304 and any MATH305, we have MATH306.
+For MATH307, the same equation holds true modulo the constant and linear terms in MATH308.
+Let MATH309 be as before.
+We consider the case MATH310 and MATH311.
+In this case MATH312 is empty and Theorem REF59 does not apply.
+Instead, the MATH313-stable quasimap invariants can be computed directly and we will prove
+For MATH314, we have MATH315.
+We now combine Theorem REF60 and Theorem REF61.
+First define MATH316 by MATH317.
+Thus MATH318 for MATH319.
+Let MATH320 be a basis for MATH321 and MATH322 be its dual basis under the pairing REF62.
+For generic MATH323, we define the big MATH324-function MATH325, where the unstable terms are interpreted as zero.
+More generally, for generic MATH326, we define MATH327.
+We will prove the following in Section REF63.
+For any MATH328, MATH329.
+Setting MATH330, we see that MATH331 is on the Lagrangian cone of the Gromov-Witten theory of MATH332 (c.f. REF64).
+The main idea is to construct a "master space" with a MATH333-action such that the fixed-point components are closely related to the moduli spaces that appear in the wall-crossing formula REF65.
+Geometrically, when a wall MATH334 is crossed from the right to the left, degree-MATH335 rational tails (Definition REF66) are replaced by length-MATH336 base points.
+We consider quasimaps that may have both degree-MATH337 rational tails and length-MATH338 base points.
+A degree-MATH339 rational tail containing a length-MATH340 base point may have infinitely many automorphisms.
+Hence those quasimaps form an Artin stack.
+Motivated by the work of Thaddeus REF67, we will form a MATH341-bundle over that Artin stack such that the automorphism groups of the rational tails act nontrivially on the fibers.
+Then we hope that some open substack of that MATH342-bundle will be a proper Deligne-Mumford stack, which will be our master space.
+Since when the curve has more than one rational tails, the automorphism group may be larger than MATH343, some virtual blowups have to be introduced at the beginning of this construction.
+Let us ignore the virtual blowups for the moment and describe the MATH344-bundle and the MATH345-action.
+Roughly speaking, the MATH346-bundle is constructed by adding the choice of a MATH347 to the moduli problem, where MATH348 are the infinitesimal smoothings of the nodes that lie on the degree-MATH349 rational tails.
+We will call this MATH350 the calibration (Section REF68).
+The MATH351-action on the master space is defined by scaling MATH352.
+We then take an open substack by requiring that the quasimap is MATH353-stable when MATH354, and MATH355-stable when MATH356.
+We describe some typical orbits and their closures, in order to illustrate how the MATH357-action relates rational tails to base points.
+First consider an MATH358-stable quasimap with only one degree-MATH359 rational tail and MATH360.
+This is not a fixed point and we study the closure of its orbit.
+As MATH361, we have the MATH362-stable quasimap with MATH363; as MATH364, we are forced to "reparametrize" the degree-MATH365 rational tail to keep MATH366 away from MATH367, since we have imposed MATH368-stability when MATH369.
+This will create a length-MATH370 base point on that rational tail.
+Thus the limit lands in a fixed-point component that will contribute to the correction terms in the wall-crossing formula.
+Note that MATH371 acts nontrivially on that rational tail, fixing the unique node and the unique base point.
+That is how the small MATH372-function, defined via localization on graph spaces, comes into the wall-crossing formula.
+Then consider an MATH373-stable quasimap with only one length-MATH374 base point and MATH375.
+As MATH376, we get an MATH377-stable quasimap with MATH378; as MATH379, we are forced to "bubble" a rational tail from the length-MATH380 base point in order to keep MATH381 away from MATH382.
+Again this will produce a length-MATH383 rational tail which contains a length-MATH384 base point.
+The picture is more complicated when we have more than one degree-MATH385 rational tails.
+In this case we need to decide which one to "reparametrize", and to create base points on.
+This issue is resolved by blowing up the Artin stack of weighted curves before introducing the MATH386-bundle.
+For the properness of the master space, we need to carefully choose the stability condition to guarantee the desired existence and uniqueness of the orbit limits.
+Say we have two degree-MATH387 rational tails MATH388 and MATH389.
+Then the blowup amounts to introducing the datum MATH390.
+The stability condition is chosen so that when MATH391, we are forced to "reparametrize" MATH392 but not MATH393 (thus in the limit as MATH394, we have a length-MATH395 base point on MATH396 but not on MATH397); when MATH398, we "reparametrize" MATH399 but not MATH400; otherwise, we "reparametrize" MATH401 and MATH402 simultaneously at equal speed.
+Note that in the last case, MATH403 is an isomorphism between MATH404 and MATH405.
+Thus "equal speed" makes sense.
+Therefore we call this additional datum coming from blowups the "entanglement".
+The construction becomes more involved when there are more degree-MATH406 rational tails.
+Section REF69 is devoted to the study of this construction and its geometric properties.
+After carefully choosing the stability condition in Section REF70, we prove the properness of the master space in Section REF71.
+Thus the standard virtual localization technique gives us relations among the fixed-point components (Section REF72).
+This is almost the desired formula, except that the blowups have changed the boundary divisors in the moduli of weighted curves.
+Finally in Section REF73 we deal with the boundary divisors and prove the desired wall-crossing formula.
+Note that the "raw" formula from the master space technique involves taking the residue of a product of several terms (e.g. REF74), instead of the product of several residues (e.g. REF75).
+The contribution from the boundary divisors allows us to transform the formula into the desired shape.
+This project was initiated when I was a graduate student at Stanford University under the supervision of Prof.
+Jun Li and is finished when I am a postdoc at CMSA under the supervision of Prof.
+Shing-Tung Yau.
+I am sincerely grateful for their support and guidance.
+I would also like to thank Prof.
+Ravi Vakil, Prof.
+Huai-Liang Chang, Dr.
+Ming Zhang, Dr.
+Zijun Zhou, Dr.
+Dingxin Zhang, Dr.
+Tsung-Ju Lee for helpful discussions.
+Let MATH407 be a wall.
+We fix non-negative integers MATH408 such that MATH409.
+When MATH410, in addition we require that MATH411.
+We consider MATH412-marked weighted twisted curves of genus MATH413 and degree MATH414.
+Here "weighted" means that to each irreducible component is assigned a nonnegative integer referred to as the "degree".
+For a family of curves, the assignment is required to be continuous in the sense that locally it is given by the degree of a line bundle.
+See REF76 for the precise definition.
+Later, the degrees will become the degrees of quasimaps.
+We denote an MATH415-marked weighted twisted curve by MATH416, or by MATH417 for short.
+The degrees are suppressed from the notation.
+From now on, all curves are weighted twisted curves unless otherwise specified.
+A rational tail (resp. bridge) of MATH418 is a smooth rational irreducible component of MATH419 whose normalization has one (resp. two) special points, i.e. the preiamge of nodes or markings.
+Thus a rational subcurve with one self-node and no markings is a rational bridge, while a rational tail is always smooth.
+When studying the wall-crossing phenomenon across the wall MATH420, we do not want to consider rational bridges of degree zero and rational tails of degree strictly smaller than MATH421.
+The degree-MATH422 rational tails will be crucial.
+Let MATH423 be the moduli stack of MATH424-marked weighted twisted curves of genus MATH425 and degree MATH426.
+Here "MATH427" means "weighted", and we suppress the adjective "twisted" from the notation, since we always consider twisted curves.
+the curve has no degree-MATH428 rational bridge,
+the curve has no rational tail of degree strictly less that MATH429.
+This is a smooth Artin stack of dimension MATH430.
+From MATH431 we will construct another Artin stack MATH432 via a sequence of blowups.
+We will see that for a generic point MATH433 in the fiber over MATH434, the identity component of MATH435 consists of those automorphisms of MATH436 that act on the degree-MATH437 rational tails in a certain compatible way (c.f. Lemma REF77).
+This explains the terminology "entangled tails".
+We now describe the sequence of blowups.
+Set MATH438.
+Thus MATH439 is the maximum of the number of degree-MATH440 rational tails.
+Let MATH441 be the reduced closed substack parametrizing curves with at least MATH442 rational tails of degree MATH443.
+Thus MATH444 is a simple normal crossing divisor and MATH445 is its stratum of codimension MATH446 (in MATH447).
+Note that MATH448 is smooth, being the deepest stratum.
+Let MATH449 be the blowup along MATH450 and let MATH451 be the exceptional divisor.
+Inductively for MATH452, let MATH453 be the proper transform of MATH454 and let MATH455 be the blowup along MATH456 with exceptional divisor MATH457.
+Note that MATH458 is the deepest stratum of the proper transform of MATH459.
+Hence it is smooth.
+Also note that MATH460 since MATH461 is a divisor.
+We set MATH462.
+We call MATH463 the moduli stack of genus-MATH464 MATH465-marked MATH466-semistable curves of degree MATH467 with entangled tails.
+Let MATH468 be any scheme.
+By definition, an MATH469-family of semistable curves with entangled tails is simply a morphism MATH470.
+For convenience, we denote it by MATH471 where MATH472 is the family of (weighted twisted) marked curves associated with the composition MATH473.
+In other words, given MATH474, MATH475 is a choice of a lifting MATH476 the classifying morphism MATH477.
+Heuristically, when MATH478 is given, we will refer to this choice of MATH479 as the "entanglement".
+See Section REF78 for a description of the set of such choices.
+The following definition of entangled tails is the key to the stability condition for master moduli space.
+Let MATH480 be a geometric point of MATH481.
+Let MATH482 be the degree MATH483-rational tails in MATH484.
+Locally near the image of MATH485, the analytic branches of MATH486 are MATH487, where MATH488 is the locus where MATH489 remains a rational tail, MATH490 REF79.
+Set MATH491.
+Let MATH492 be the proper transform of MATH493 in MATH494, MATH495.
+There exists a unique subset MATH496 of size MATH497 such that the image of MATH498 in MATH499 lies in the intersection of MATH500.
+In the situation above, we call MATH501 the entangled tails of MATH502.
+The size of the collection entangled tails, as a function on the closed points of MATH503, is neither upper-semicontinuous nor lower-semicontinuous.
+The level sets are locally closed substacks.
+See Lemma REF80.
+It is hard to find a moduli interpretation for MATH504.
+However, it is much easier to describe its closed points, which is the goal of this subsection.
+Although this set-theoretic description is helpful for picturing the results, this paper is logically independent of this subsection.
+Hence we will work out an explicit an example and state the general results without proofs.
+They can be justified by the remainder of this section.
+Fix MATH505, the fiber
+MATH506 of MATH507 over MATH508 is a projective scheme, since the map is the composition of sequence of blowups.
+We will describe MATH509 explicitly.
+We write MATH510, where MATH511 are the degree-MATH512 rational tails and MATH513 is the closure of MATH514.
+Suppose MATH515 and set MATH516, for MATH517.
+Here we are using the tangent space on the orbifold curve.
+In other words, MATH518 is the fiber at MATH519 of the normal bundle MATH520, where MATH521 is as in the previous section.
+The fiber MATH522 is decomposed into locally closed strata MATH523, indexed by nested subsets MATH524, where MATH525, such that for MATH526,
+MATH527
+MATH528 unless MATH529.
+The idea is similar to that of Definition REF81.
+The set MATH530 determines which local component of MATH531 a point MATH532 is mapped into.
+Let MATH533 be the proper transform of MATH534 in MATH535.
+We define MATH536 by requiring that MATH537 if and only if for each MATH538, we have MATH539.
+We have a canonical identification MATH540, where MATH541 means the complement of the union of all the coordinate hyperplanes in the projective space MATH542.
+The set of entangled tails is MATH543 where MATH544 is the smallest index such that MATH545.
+MATH546.
+Since MATH547, we have MATH548 and MATH549.
+Thus indeed MATH550.
+MATH551 is an isomorphism.
+This explains why we must have MATH552.
+MATH553 is the blowup along MATH554.
+Since as divisors MATH555, we have MATH556.
+Since MATH557, we have MATH558 and MATH559.
+Thus indeed MATH560.
+MATH561 is an isomorphism.
+This explains why MATH562.
+MATH563 is the blowup along MATH564, which is a divisor.
+Hence it is an isomorphism.
+Nevertheless, we write MATH565.
+Hence we obtain an isomorphism MATH566.
+And there is only one entangled tail, namely, MATH567.
+Consider MATH568 and MATH569.
+Note that the curves parameterized by the latter are all (irreducible) rational tails of degree MATH570.
+We would like to glue those tails to the curves parameterized by the former at the their last MATH571-markings.
+Since our markings are trivialized gerbes, we can glue two markings as along as their automorphism groups have the same size.
+We write MATH572 for MATH573, where the fiber product is formed by matching the sizes of the automorphism groups at the last MATH574-markings.
+We use the same notation in other similar situations where we need to glue markings.
+Let MATH575 be the projection to the MATH576-th copy of MATH577.
+Thus the value of MATH578 is the order of the automorphism group at the MATH579-th marking of MATH580.
+Gluing the MATH581 rational tails from MATH582 to the last MATH583 markings of the universal curve over MATH584 defines a gluing morphism MATH585.
+Since MATH586 is smooth, this morphism factors through the normalization of MATH587, which we denote by MATH588.
+The induced morphism MATH589 is étale (but not representable in general) of degree MATH590.
+For any scheme MATH591, an object MATH592 corresponds to an MATH593-family of curves with at least MATH594 rational tails of degree MATH595.
+A lifting of MATH596 to MATH597 corresponds to a choice of a set of MATH598 rational tails of degree MATH599.
+A further lifting of MATH600 to an MATH601-point of MATH602 corresponds to a choice of labeling of those MATH603 tails by MATH604, together with a choice of an MATH605-section of the orbifold nodes on those tails.
+For each MATH606, there is a unique MATH607 we have a fibered diagram MATH608.
+Thus MATH609 is étale of degree MATH610.
+Moreover, MATH611 is the unique morphism making the diagram commute.
+Let MATH612 be the dense open substack where there are at most MATH613 rational tails of degree MATH614.
+Then MATH615 is also dense open.
+Over MATH616 and MATH617 the vertical arrows are identities.
+Since MATH618 is representable and separated, the uniqueness is obvious and we can work locally.
+We first introduce some notation.
+We use MATH619, MATH620 and MATH621 to denote the stacks introduced in the construction of MATH622, in parallel with MATH623, MATH624 and MATH625.
+For MATH626, let MATH627 be the proper transform of MATH628 in MATH629.
+Let MATH630 be the normalization of MATH631.
+Thus MATH632 and MATH633.
+For MATH634, we will successively form the fibered diagrams MATH635, by constructing the dotted arrow.
+To do this, we will describe the two vertical arrows as blowups and compare their blowup centers.
+Consider the divisor MATH636 where the curve has at least MATH637 tails of degree MATH638.
+We claim that the vertical arrows on the right hand side of REF82 is the blowup along the codimension-MATH639 stratum of the proper transform of MATH640.
+Here the codimension refers to the codimension in MATH641.
+Indeed, locally let MATH642 be the branches of MATH643, and MATH644 be the proper transform of MATH645 in MATH646, as in Section REF83.
+By relabeling those branches and working further locally on MATH647, we may assume that MATH648 is equal to MATH649.
+Thus MATH650 is equal to MATH651.
+Consider the blowup MATH652 for MATH653.
+The blowup center MATH654 is the disjoint union of MATH655 for all MATH656.
+Since any MATH657 of MATH658 do not intersect, each connected component of MATH659 is either disjoint from MATH660 or equal to MATH661, for some MATH662.
+Thus, inductively it is easy to see that locally MATH663 and MATH664 is the blowup along the codimension-MATH665 stratum of the normal crossing divisor MATH666.
+This proves the claim.
+We then compare it to the vertical arrow on the left hand side of REF84.
+Let MATH667 be the projection from MATH668 onto its first factor.
+Working locally as before, MATH669 is an étale cover of MATH670, and the preimage of MATH671 is equal to MATH672.
+Hence, MATH673.
+Since MATH674 is smooth, the vertical arrow on the left hand side of MATH675 is the blowup along the codimension-MATH676 stratum of the proper transform of MATH677.
+Since taking proper transforms, taking the codimension-MATH678 stratum and blowing up all commute with étale morphisms, we obtain the fibered diagram REF85.
+Thus the proof is complete.
+Recall the gluing morphism in Lemma REF86 MATH679.
+We will study everything by pulling them back along MATH680.
+For MATH681, let MATH682 be the line bundles on MATH683 formed by the tensor product of two tangent lines to the curves, one at the MATH684-th marking of MATH685, and the other at the unique marking of the MATH686-th copy of MATH687.
+By abuse of notation, we will use MATH688 to denote the pullback of MATH689, for MATH690.
+For MATH691, we set MATH692.
+When pulled back along MATH693, the normal bundle of MATH694 in MATH695 is canonically isomorphic to (the pullback of) MATH696.
+In particular, MATH697 is isomorphic to the projective bundle MATH698.
+When pulled back along MATH699, the normal bundle of the local immersion MATH700 is MATH701.
+Let MATH702 be the proper transform of MATH703 in MATH704, and MATH705 be the normalization of MATH706, MATH707.
+Working locally as in the proof of Lemma REF87, if a local branch of MATH708 intersects a connected component of MATH709 nontrivially, then it contains that connected component.
+Since MATH710 are the exceptional divisors of the sequence of blowups MATH711 and MATH712, we get the desired isomorphism of vector bundles locally on MATH713.
+Since the isomorphism is canonical, it glues to a global isomorphism.
+Let MATH714 be the proper transform of MATH715 in MATH716.
+The divisor MATH717 is a normal crossing divisor, and MATH718 is the union of coordinate hyperplanes of the projective bundle REF88.
+We continue the local study in Lemma REF89.
+Using the notation there, MATH719.
+The MATH720 are disjoint from the exceptional divisor over MATH721, and MATH722 intersects the exceptional divisor transversely along MATH723, MATH724.
+From the local computation it is easy to see that MATH725 is a normal crossing divisor.
+Let MATH726 be the complement of MATH727 in MATH728.
+The morphism MATH729 is an isomorphism near MATH730.
+This follows from Lemma REF90 and the construction of MATH731.
+Thus we can view MATH732 as a substack of MATH733.
+Let MATH734 be the dense open substack of MATH735 where the curve has no degree-MATH736 rational tail.
+Then MATH737 is the disjoint union of MATH738.
+Indeed, this is a partition according to the size of the entangled tails, by the following Lemma.
+Let MATH739 be a closed point of MATH740 and let MATH741 be its image in MATH742.
+Suppose that MATH743 is isomorphic to MATH744, for some MATH745 and MATH746, MATH747.
+Then, viewing MATH748 as a closed point of MATH749, its entangled tails are precisely the MATH750.
+This follows immediately from the proof of Lemma REF91 and the discussion above.
+The following lemma is an elementary fact about blowups and projective bundles.
+When pulled back to MATH751, we have canonical isomorphisms MATH752, and the normal bundle of MATH753 in MATH754 is (the pullback of) MATH755.
+To study the proper transform of MATH756 in MATH757, we digress on an elementary construction which we call inflated projective bundles.
+Let MATH758 be any algebraic stack and MATH759 be line bundles on MATH760.
+We first form the projective bundle MATH761.
+Consider the coordinate hyperplanes MATH762, where the MATH763 appears in the MATH764-th place only.
+The construction of the inflated projective bundle is analogous to the construction of MATH765.
+The normal crossing divisor MATH766 here plays the role of MATH767.
+More specifically, for MATH768, let MATH769 be the union of the codimension-MATH770 coordinate subspaces, i.e.
+MATH771, where MATH772 runs through all subsets of MATH773 of size MATH774.
+First set MATH775.
+Inductively for MATH776, let MATH777 be the proper transform of MATH778 and MATH779 be the blowup along MATH780, with exceptional divisor MATH781.
+We call MATH782 the inflated projective bundle associated to the line bundles MATH783.
+Let MATH784 be the proper transform of MATH785, for MATH786.
+They are also the total transforms.
+Since line bundles are locally trivial, these constructions commute with arbitrary base change.
+Hence MATH787 is smooth over MATH788 of relative dimension MATH789, and MATH790 are relative effective Cartier divisors.
+We call MATH791 the MATH792-th tautological divisor of the inflated projective bundle, MATH793.
+We now come back to the moduli MATH794 of curves with entangled tails.
+Recall that MATH795 is the locus where there are exactly MATH796 entangled tails (Lemma REF92).
+This is locally closed smooth substack of codimension MATH797.
+For MATH798, the boundary divisors MATH799 is defined to be the closure of MATH800.
+In other words, MATH801 is the proper transform of MATH802.
+In particular, MATH803 is a smooth divisor in MATH804, and we have natural maps MATH805.
+Let MATH806 be the pullback of MATH807 along REF93.
+Thus we have a natural morphism
+MATH808.
+For MATH809, MATH810 is the inverse image of MATH811 under MATH812, and the morphism REF94 realizes MATH813 as the inflated projective bundle MATH814.
+For MATH815, let MATH816 be the proper transform of MATH817 in MATH818.
+Recall that MATH819 is the blowup along MATH820, where MATH821 is the deepest stratum of the proper transform MATH822 of the normal crossing divisor MATH823.
+The proof is by analyzing MATH824 inductively for MATH825.
+First set MATH826.
+Thus we have MATH827.
+By Lemma REF95, MATH828 is a normal crossing divisor.
+Thus some local computation shows that MATH829 is equal to the preimage of MATH830, and the map MATH831 is isomorphic to the blowup along the deepest stratum of MATH832.
+Moreover, MATH833 is again a normal crossing divisor.
+Thus we can continue this argument for all MATH834.
+In particular, MATH835 is equal to the preimage of MATH836.
+The second statement of the Lemma follows from comparing the process above and the definition of inflated projective bundles, using Lemma REF96.
+Fix MATH837 in the remainder of this subsection and let MATH838 be the composition of MATH839.
+For MATH840, the pullback MATH841 of MATH842 as a divisor is equal to the MATH843-th tautological divisor MATH844 of the inflated projective bundle REF97.
+For MATH845, the pullback MATH846 of MATH847 as a divisor is equal to MATH848, where MATH849 is the composition of the projections MATH850, and MATH851 is the boundary divisor of MATH852.
+Both statements are clear when we locally write MATH853 as a strict normal crossing divisor.
+Or more specifically, (1) follows immediately from the proof for Lemma REF98 and (2) follows immediately from the proof for Lemma REF99.
+By abuse of notation, the pullback of MATH854 to MATH855 is still denoted by MATH856.
+We cannot pull back MATH857 to itself as a divisor.
+Instead, we have the following.
+Along the map MATH858, the line bundle MATH859 pulls back to MATH860, where the divisors MATH861 are the tautological divisors of the inflated projective bundle REF100.
+We compute MATH862.
+By Lemma REF101, MATH863 is isomorphic to the pullback of MATH864.
+Note that the map MATH865 factors through MATH866.
+Hence MATH867 is canonically isomorphic to the pullback of MATH868, the relative MATH869 of the projective bundle REF102.
+Let MATH870 be the coordinate hyperplanes of the projective bundle.
+It is an elementary fact about projective bundles that MATH871.
+From the construction of the inflated projective bundle it is easy to see that the pullback of MATH872 to MATH873 is equal to MATH874.
+Hence we obtain MATH875.
+Combining this with Lemma REF103(1), we get the desired formula.
+To each semistable weighted curve, we will canonically associate a MATH876-dimensional vector space, on which the automorphism group of the degree-MATH877 rational tails acts.
+We will also add infinity to it, forming a MATH878-bundle over MATH879.
+Recall that MATH880 is the reduced substack where the curve has at least one degree-MATH881 rational tail.
+Also recall that we have assumed that MATH882, and MATH883 when MATH884.
+When MATH885, the universal calibration bundle is defined to be the line bundle MATH886; when MATH887, the universal calibration bundle is the relative cotangent bundle at the unique marking.
+For an MATH888-family of MATH889-semistable, genus-MATH890, degree-MATH891 weighted curves, its calibration bundle is the pullback of universal calibration bundle along the classifying morphism MATH892.
+In particular, the calibration bundle of MATH893 is the pullback of the universal calibration bundle of MATH894 via the forgetful morphism MATH895.
+We now focus on the case MATH896.
+Locally let MATH897 be the branches of the normal crossing divisor MATH898.
+Over MATH899, the universal curve decomposes as a union MATH900 of genus-MATH901 curves MATH902 and genus-MATH903 curves MATH904 intersecting along the node MATH905.
+Then MATH906 is naturally isomorphic to MATH907.
+A priori, this is line bundle on MATH908, which is a gerbe over MATH909.
+The balanced-node condition implies that it descends to MATH910.
+In particular, for a single curve MATH911 with degree-MATH912 rational tails MATH913, its calibration bundle is naturally isomorphic to MATH914, where MATH915 is the one dimensional vector space of infinitesimal smoothings of the unique node on MATH916.
+We denote the calibration bundle by MATH917 with a suitable subscript, referring to the "MATH918aster space" to be introduced later.
+The moduli of (MATH919-)semistable curves with calibrated tails is defined to be MATH920, where MATH921 is the calibration bundle of MATH922.
+Hence an MATH923-point of MATH924 consists of MATH925 where
+MATH926;
+MATH927 is a line bundle on MATH928;
+MATH929, MATH930 have no common zero, where MATH931 is the calibration bundle for the family of curves MATH932.
+For two families MATH933, an arrow between them consists of a triple MATH934, where
+MATH935 is a morphism of schemes;
+MATH936 is a MATH937-morphism in MATH938;
+MATH939 is an isomorphism of line bundles, such that the morphisms MATH940 and MATH941 send MATH942 to MATH943.
+In this subsection let MATH944 be a complete discrete valuation MATH945-algebra with residue field MATH946 and fraction field MATH947.
+Consider a diagram of MATH948-morphisms MATH949 and a MATH950-morphism MATH951.
+Concretely, MATH952 corresponds to a family of weighted curves MATH953, MATH954 corresponds to a family of weighted curves MATH955, and MATH956 corresponds to a fibered diagram MATH957 which is compatible with the degree assignment on the weighted curves.
+Since MATH958 is projective, by the valuative criterion for properness there is a morphism MATH959 and MATH960-morphisms MATH961, such that MATH962.
+Moreover the triple MATH963 is unique up to obvious isomorphisms that satisfy obvious commutativity relations.
+Thus, given MATH964 and MATH965, the unique MATH966 determines an unique "limiting entanglement" for the special fiber of MATH967.
+We now describe this limiting entanglement in terms of MATH968 and MATH969.
+Assume that there are no degree-MATH970 rational tails in MATH971.
+Let MATH972 be the degree-MATH973 rational tails in the special fiber of MATH974.
+Suppose that MATH975 intersects the other components of the special fiber at the node MATH976.
+Suppose that MATH977 has MATH978-singularity at MATH979.
+If MATH980 are the greatest among MATH981, then the tails MATH982 are entangled.
+As in the proof of Lemma REF104, near the image of MATH983 we can write MATH984 as MATH985.
+The map MATH986 sends the closed point to MATH987 and the contact order with MATH988 is MATH989 (c.f. REF105).
+After each blow up, the contact order of the unique lift of MATH990 and the proper transform of MATH991 drops by MATH992.
+Thus the Lemma follows immediately from Definition REF106.
+Let MATH993 be the degree-MATH994 rational tails whose restriction to MATH995 are all the entangled tails defined by MATH996.
+Thus MATH997 factors through MATH998 (c.f. Lemma REF107) and MATH999 factors through MATH1000.
+Since MATH1001 is complete, possibly after totally ramified finite base change, MATH1002 lifts to MATH1003, so that the rational tails coming from MATH1004 are MATH1005.
+By Lemma REF108 and the universal property of projective bundles, MATH1006 corresponds to a line bundle MATH1007 on MATH1008 and sections MATH1009.
+Pick any trivialization for MATH1010 over MATH1011, we get nontrivial rational sections MATH1012 of MATH1013 over MATH1014.
+For MATH1015, let MATH1016 be vanishing order of MATH1017 at the close point, and let MATH1018 be the special fiber of MATH1019.
+The following lemma is clearly independent of the choice of the trivialization for MATH1020.
+Assume that MATH1021 are the greatest among MATH1022, then MATH1023 are entangled.
+In particular, the entangled tails in the special fiber form a subset of MATH1024.
+The proof is similar to that of Lemma REF109.
+We choose the trivialization of MATH1025 so that MATH1026 for all MATH1027 and MATH1028 for at least one MATH1029.
+Then the integers MATH1030 are the contact orders to the coordinate hyperplanes of the projective bundle MATH1031 (c.f. Lemma REF110, Lemma REF111).
+Suppose we have a diagram of MATH1032-morphisms MATH1033 and MATH1034-morphisms MATH1035.
+Concretely, this corresponds to two family of weighted curves MATH1036 and MATH1037 over MATH1038, and a MATH1039-isomorphism MATH1040 that is compatible with the degree assignment.
+We assume that the set of irreducible components of the geometric fiber of MATH1041 do not have nontrivial monodromy.
+This can be achieved by a finite base change.
+Let MATH1042 be the calibration bundle of the family MATH1043.
+The MATH1044-isomorphism of curves induces MATH1045.
+Suppose that in the special fiber, MATH1046 has no degree-MATH1047 rational tails and MATH1048 has MATH1049 degree-MATH1050 rational tails MATH1051, MATH1052.
+Suppose that the node on MATH1053 is a MATH1054-singularity of MATH1055, MATH1056, then REF112 extends to an isomorphism MATH1057, where MATH1058 is the closed point of MATH1059.
+Locally near MATH1060, let MATH1061 be the reduced locus where MATH1062 remains a rational tail.
+Thus locally MATH1063 as Cartier divisors, and MATH1064 is the contact order of MATH1065 to MATH1066 at MATH1067.
+Let MATH1068 be the tautological rational section of MATH1069, i.e. the section with a pole precisely along MATH1070.
+Then MATH1071 is regular and nonvanishing and MATH1072 has a pole to the order MATH1073 at MATH1074.
+The isomorphism REF113 takes MATH1075 to MATH1076.
+Thus the Lemma follows.
+We fix MATH1077 and a curve class MATH1078.
+Let MATH1079.
+Let MATH1080 be the stack of genus-MATH1081, MATH1082-marked quasimaps to MATH1083 with curve class MATH1084.
+Let MATH1085 be the open substack where the quasimap has no
+rational tail of degree MATH1086 or rational bridge of degree MATH1087,
+base point of length MATH1088.
+For a family of quasimaps, the degree assignment induced by the degree of the quasimaps on each irreducible component is continuous, in the sense that it is the degree of a line bundle.
+Taking the underlying curves weighted by the degree of the quasimaps defines a forgetful morphism MATH1089.
+We define the stack of genus-MATH1090, MATH1091-pointed, MATH1092-semistable quasimaps with entangled tails to MATH1093 with curve class MATH1094 to be MATH1095.
+For any scheme MATH1096, we denote an MATH1097-point of MATH1098 by MATH1099, where MATH1100 and MATH1101.
+By definition, an arrow MATH1102 between two families of MATH1103-semistable quasimaps with entangled tails consists of a morphisms MATH1104, a MATH1105-morphism MATH1106, and a MATH1107-morphism from MATH1108 to MATH1109.
+Note that since the composition of forgetful morphisms MATH1110 is representable, the MATH1111-morphism MATH1112 is completely determined by the isomorphism MATH1113 of underlying curves.
+The stack MATH1114 is an Artin stack of finite type, with finite-type separated diagonal.
+the last MATH1115 markings are nonorbifold markings;
+after forgetting the last MATH1116 markings (without stabilization), the resulting quasimap lies in MATH1117.
+Then forgetting the last MATH1118 markings defines a surjection MATH1119.
+By REF114 (c.f. REF115), MATH1120 is of finite type.
+Hence MATH1121 is of finite type and thus MATH1122 is also of finite type.
+This completes the proof.
+An MATH1123-family of MATH1124-semistable quasimaps with entangled tails is MATH1125-stable if the underlying family of quasimaps is MATH1126-stable.
+In other words, it is MATH1127-stable if there is no length-MATH1128 base point.
+We denote by MATH1129 the moduli of genus-MATH1130, MATH1131-marked MATH1132-stable quasimaps to MATH1133 with entangled tails of curve class MATH1134.
+As in Definition REF116, we have a natural isomorphism MATH1135.
+Since MATH1136 is a proper Deligne-Mumford stack, we obtain
+The stack MATH1137 is a proper Deligne-Mumford stack.
+Recall from REF117 that MATH1138 has a relative perfect obstruction theory relative to the moduli MATH1139 of twisted curves.
+Since the morphism MATH1140 forgetting the degree assignment is étale, the construction also produces a relative perfect obstruction theory relative to MATH1141.
+The induced virtual fundamental classes are the same, by REF118(c.f. REF119).
+We briefly recall the construction.
+Let MATH1142 be the universal curve and MATH1143 be the universal quasimap.
+Then we have a relative perfect obstruction theory MATH1144, inducing the virtual fundamental class MATH1145.
+Similarly, let MATH1146 be the universal curve and MATH1147 be the universal quasimap.
+We have a relative perfect obstruction theory MATH1148.
+Indeed, MATH1149 is the pullback of MATH1150 via the forgetful morphism MATH1151.
+This defines the virtual fundamental class MATH1152.
+Under the forgetful morphism MATH1153, the pushforward of MATH1154 is equal to MATH1155.
+This follows immediately from REF120.
+Recall that for MATH1156, the boundary divisors MATH1157 is the closure of the locally closed reduced substack where there are exactly MATH1158 entangled tails (Definition REF121).
+We now study the Gysin pullback of the virtual fundamental class to the preimage of MATH1159.
+More specifically, recall that MATH1160 is the gluing morphism REF122.
+Define MATH1161 by the following fibered diagram MATH1162.
+We define MATH1163.
+The map MATH1164 factors as the composition of morphisms (c.f. Lemma REF123) MATH1165.
+Recall that MATH1166 means the fiber product over MATH1167 matching the orders of automorphism groups at the last MATH1168-markings.
+We have the obvious fibered diagram MATH1169, where MATH1170 runs through all the decomposition of effective curve classes MATH1171 such that MATH1172 for each MATH1173.
+Taking fiber products along the arrows in REF124 gives us the fibered diagram MATH1174.
+By Lemma REF125, the map MATH1175 above is the inflated projective bundle MATH1176, where MATH1177 is line bundle formed by the tensor product of the relative tangent space at the MATH1178-th marking of MATH1179, and the relative tangent space at the unique marking of MATH1180.
+In particular MATH1181 is flat.
+MATH1182, where MATH1183 is the diagonal morphism.
+We have introduced the relative perfect obstruction theory on MATH1184, relative to MATH1185.
+We denote it by MATH1186.
+Consider the pullback of MATH1187 along the sequence of maps REF126.
+The pullback of MATH1188 to each space defines a relative perfect obstruction theory.
+By a standard argument, as in the proof of the splitting node axiom in Gromov-Witten theory, MATH1189 is equal to the virtual cycle defined by the pullback of MATH1190, relative to MATH1191.
+The proof is parallel to the proof of REF127 .
+See also REF128, and REF129.
+Since the map MATH1192 is flat, the discussion above shows that the right hand side of REF130 is the virtual cycle defined by the pullback of MATH1193, as a relative perfect obstruction theory relative to MATH1194 REF132.
+Similarly, the left hand side of REF131 is also defined by the pullback of MATH1195.
+Hence they must be equal.
+We now define a master space relating
+MATH1196-stable quasimaps with entangled tails;
+MATH1197-stable quasimaps.
+The objects parameterized by it will be called MATH1198-stable quasimaps with calibrated tails.
+Fix MATH1199 as before.
+Note that we have assumed that MATH1200, and MATH1201 when MATH1202.
+Let MATH1203 be the calibration bundle of MATH1204 (Definition REF133).
+Recall from Definition REF134 the moduli MATH1205 of curves with calibrated tails.
+The moduli of genus-MATH1206, MATH1207-marked MATH1208-semistable quasimaps with calibrated tails to MATH1209 of curve class MATH1210 is defined to be MATH1211.
+By Lemma REF135, this is an Artin stack of finite type with finite-type separated diagonal.
+Let MATH1212 be any scheme.
+We write MATH1213 where MATH1214 and MATH1215.
+We now come to the stability condition.
+Let MATH1216 be a geometric point of MATH1217.
+A degree-MATH1218 rational tail MATH1219 is called a constant tail if MATH1220 contains a base point of length MATH1221.
+In other words, MATH1222 is a constant tail if and only if the rational map MATH1223 induced by MATH1224 is a constant map.
+any constant tail is an entangled tail;
+if the geometric fiber MATH1225 of MATH1226 has rational tails of degree MATH1227, then those rational tails contain all the length-MATH1228 base points;
+if MATH1229, then MATH1230 is an MATH1231-stable quasimap;
+if MATH1232, then MATH1233 is an MATH1234-stable quasimap.
+Note that constant tails are allowed neither in MATH1235 nor in MATH1236.
+Hence they are allowed only when MATH1237 and MATH1238.
+We denote by MATH1239 the category of genus-MATH1240, MATH1241-marked, MATH1242-stable quasimaps with calibrated tails to MATH1243 of curve class MATH1244.
+Here MATH1245 means "{MATH1246aster} space".
+The stability condition above is an open condition.
+It is clear that (3) and (4) are open conditions.
+It is easy to see that (1) and (2) are constructible conditions.
+Thus we can use the valuative criterion for openness.
+We first show that (1) is an open condition.
+Take any discrete valuation MATH1247-algebra MATH1248 with residue field MATH1249 and consider any semistable family MATH1250.
+Up to finite base change, let MATH1251 be the degree-MATH1252 rational tails coming from the generic fiber, among which MATH1253 are the entangled tails of the generic fiber (MATH1254).
+Let MATH1255 be the special fiber of MATH1256 for MATH1257.
+Suppose the generic fiber does not satisfy (1), say MATH1258 is a constant but not entangled tail in the generic fiber.
+Then MATH1259 is a constant tail.
+However, by Lemma REF136, MATH1260 is not entangled.
+Thus (1) is violated by the special fiber.
+Hence the valuative criterion is satisfied and (1) is an open condition.
+We now come to (2).
+Although (2) itself is not an open condition in general, we will show that (2) is an open condition on the open subset where (1) holds true.
+In the same setting as above, suppose that the generic fiber does not satisfy (2), i.e. there is a length-MATH1261 base point in the generic fiber that does not lie on MATH1262.
+The limit of that will be a length-MATH1263 base point in the special fiber that does not lie on MATH1264.
+Then in the special fiber either (2) is violated or there is a new degree-MATH1265 rational tail MATH1266 that contains a length-MATH1267 base point.
+In the latter case, MATH1268 is not entangled by Lemma REF137.
+Thus (1) is violated.
+This prove that (2) is an open condition where (1) holds true.
+This completes the proof.
+Consider an MATH1269-stable quasimap with calibrated tails MATH1270.
+Let MATH1271 be a degree-MATH1272 tail and MATH1273 be the node (or marking if MATH1274).
+We call MATH1275 a fixed tail if MATH1276 is infinite.
+Suppose MATH1277 is a fixed tail, then MATH1278 is a constant tail.
+Moreover, MATH1279 is MATH1280-dimensional, acting nontrivially on the tangent space MATH1281.
+Suppose that MATH1282 is a fixed tail.
+Then MATH1283 cannot be an MATH1284-stable quasimap.
+Hence it must have a unique base point MATH1285 of length MATH1286.
+Hence it is a constant tail.
+Moreover, the forgetful map MATH1287 factors through MATH1288 and has a finite kernel (c.f. the proof of REF138 and REF139).
+This proves the second statement.
+Indeed, the automorphism group of MATH1289 as a pair of Deligne-Mumford stacks only acts on MATH1290.
+The automorphism group MATH1291 as a curve with a trivialized-gerbe-marking does act on MATH1292.
+The distinction is not important here, since we only care about whether the automorphism group is finite.
+We write MATH1293, where MATH1294 are all the entangled tails, MATH1295 is the union of the other irreducible components.
+Let MATH1296, MATH1297.
+there is at least one degree-MATH1298 tail, and
+each entangled tail is a fixed tail.
+Moreover, when MATH1299 is infinite, let MATH1300 be the identity component, then MATH1301 acting on each MATH1302 by the same nonzero weight for MATH1303.
+Note that (2) is equivalent to that for any degree-MATH1304 tail MATH1305, MATH1306.
+While for a general MATH1307-stable MATH1308 we only have the direction "MATH1309".
+We first make some general observation.
+By definition, MATH1310 is connected.
+Hence it takes each irreducible component of MATH1311 to itself.
+By the stability condition, MATH1312 contains no constant tail.
+Hence MATH1313 is an MATH1314-stable quasimap, which has finitely many automorphisms.
+Hence MATH1315 acts trivially on MATH1316.
+In particular it acts trivially on each MATH1317.
+Since MATH1318 is representable, the automorphisms of MATH1319 are the automorphisms of the quasimap MATH1320 that fixes MATH1321, viewed as a point in the fiber of MATH1322.
+By Lemma REF140, this implies MATH1323 acts trivially on MATH1324.
+Hence MATH1325 acts on MATH1326 by the same character of MATH1327, for MATH1328.
+By Lemma REF141, MATH1329 is a fixed tail if and only if MATH1330 acts nontrivially on MATH1331.
+We now prove the "only if" part.
+If there is no rational tail of degree MATH1332, then MATH1333 and we have shown that MATH1334 is finite in this case.
+Now suppose that some entangled tail MATH1335 is not a fixed tail, then MATH1336 acts trivially on MATH1337.
+Hence MATH1338 acts trivially on each MATH1339.
+Hence MATH1340 acts trivially on each MATH1341.
+Since MATH1342 acts on MATH1343 trivially, MATH1344 is trivial and MATH1345 is finite.
+We then prove the "if" part.
+Suppose all the MATH1346's are fixed tails.
+Let MATH1347 act on each MATH1348 such that the weights on MATH1349 are the same, for MATH1350.
+Then it preserves MATH1351.
+By Lemma REF142, it preserves MATH1352 for each MATH1353.
+Hence MATH1354 is contained in the image of MATH1355.
+Thus MATH1356 must be infinite.
+Suppose MATH1357 is MATH1358-stable.
+Then MATH1359 has finitely many automorphisms.
+Let MATH1360 be as in Lemma REF143.
+Since MATH1361, the restriction map MATH1362 is injective.
+Thus we only need to consider the case when MATH1363 is infinite.
+In this case, MATH1364 has at least one constant tails.
+Hence we must have MATH1365 and MATH1366.
+It suffices to show that the subgroup of MATH1367 that fixes MATH1368 is finite.
+We write MATH1369, where MATH1370 are the entangled tails as before, MATH1371 are the other degree-MATH1372 tails, and MATH1373 is the union of all other irreducible components.
+Let MATH1374 for MATH1375.
+Then MATH1376 is a nonzero section of the calibration bundle (over a point), which is naturally isomorphic to MATH1377, where MATH1378.
+By the proof of Lemma REF144, MATH1379 acts trivially on MATH1380 and acts by the same weight on MATH1381.
+Hence the subgroup of MATH1382 acting trivially on MATH1383 is finite and the proof is complete.
+MATH1384 is a Deligne-Mumford stack of finite type over MATH1385 with finite-type separated diagonal.
+By Lemma REF145, MATH1386 is an Artin stack of finite type with finite-type separated diagonal.
+By Lemma REF146, MATH1387 is an open substack of MATH1388.
+By Lemma REF147 and REF148, it is of Deligne-Mumford type.
+The virtual fundamental class of MATH1389 is defined in the same way as that for MATH1390 (c.f. REF149).
+Let MATH1391 be the universal curve and MATH1392 be the universal quasimap.
+Precisely as in the case of MATH1393, the forgetful morphism MATH1394 admits a relative perfect obstruction theory MATH1395.
+This defines the virtual fundamental class MATH1396.
+The goal of this section is to prove the properness of the master space, via the valuative criterion.
+The proof will be divided into several cases.
+In each case the existence part and the uniqueness part of the criterion will be verified together.
+MATH1397 is proper over MATH1398.
+Let MATH1399 be a complete discrete valuation MATH1400-algebra with fraction field MATH1401 and residue field MATH1402 as before.
+Given any MATH1403, we will prove that up to finite base change there is a unique extension of MATH1404 to MATH1405.
+If MATH1406 (resp. MATH1407), MATH1408 lies in the substack MATH1409 (resp. MATH1410), which is proper REF150.
+Hence the extension exists uniquely.
+Hence, without loss of generality, we assume that MATH1411 and MATH1412 are both nonzero.
+there is a unique extension MATH1413 of MATH1414, such that MATH1415;
+there is at most one extension MATH1416 of MATH1417 as a quasimap.
+Statement (1) follows from the properness of the representable morphisms MATH1418.
+Statement (2) follows from the separatedness of the moduli of quasimaps on a fixed family of nodal curves.
+See the first paragraph of the proof of REF151.
+The argument also works in the orbifold case (c.f. REF152).
+The following lemma will be useful when we contract rational tails in the special fiber.
+Let MATH1419 be a surface and MATH1420 be closed points of the regular locus of MATH1421.
+Any morphism MATH1422 uniquely extends to a MATH1423, up to unique isomorphisms.
+We first assume that MATH1424 is a scheme near the MATH1425's.
+We follow the argument in REF153.
+A map from a scheme MATH1426 to MATH1427 is a principal MATH1428-bundle MATH1429 with a section of MATH1430.
+By REF154, the principal bundle extends.
+The extension is unique up to unique isomorphisms by Hartogs' theorem and the affineness of MATH1431.
+Since MATH1432 is affine, the section extends by Hartogs' theorem.
+The extension is again unique, by the separatedness of the morphism MATH1433.
+In general, we take an étale cover MATH1434.
+The pullback of MATH1435 to MATH1436 extends to MATH1437 by the previous argument.
+Since the extension is unique up to unique isomorphisms, it descends to MATH1438.
+We now consider the situation of contracting rational bridges.
+Let MATH1439 be a family of twisted curves and MATH1440 be a family of quasimaps.
+Let MATH1441 be a chain of rational bridges in the special fiber.
+Suppose that the degree of MATH1442 on any irreducible component of MATH1443 is zero.
+Then there exists a unique (MATH1444-)commutative diagram MATH1445, where MATH1446 is the contraction of MATH1447 to a (possibly orbifold) point and MATH1448 is a family of quasimaps.
+In particular, MATH1449 is also representable.
+By REF155, MATH1450 is mapped to a single point MATH1451 of the coarse moduli MATH1452.
+We work étale locally on MATH1453.
+Without loss of generality, we assume that MATH1454 is mapped into MATH1455.
+For any étale chart MATH1456 around MATH1457, form the fibered diagram MATH1458.
+Since MATH1459 is representable, MATH1460 is a scheme.
+Since the image of MATH1461 contains MATH1462 and the dual graph of MATH1463 has no loop, each connected component of MATH1464 is a disjoint union of rational bridges.
+Let MATH1465 be the contraction of each connected component of MATH1466 to single points.
+Since each connect component of MATH1467 is sent to a single point of MATH1468, the map MATH1469 factorizes through MATH1470.
+The contraction is unique.
+Hence varying MATH1471, we can glue the schemes MATH1472 to form an algebraic stack MATH1473 with a representable morphism MATH1474.
+This gives the desired MATH1475.
+Any MATH1476 must be locally in the étale site of MATH1477 given by this construction, and the gluing is unique.
+This completes the proof.
+Let us assume that MATH1478 and MATH1479 does not have degree-MATH1480 rational tails.
+Then MATH1481 is a family of MATH1482-stable quasimaps.
+By the properness of MATH1483, up to finite base change it uniquely extends to a family of MATH1484-stable quasimaps MATH1485.
+By Lemma REF156, we have an MATH1486-semistable extension of MATH1487 MATH1488.
+Set MATH1489, where "MATH1490" means the vanishing order at the unique closed point of MATH1491.
+If MATH1492 or there are no length-MATH1493 base points in the special fiber, MATH1494 is MATH1495-stable.
+Otherwise, let MATH1496 be the length-MATH1497 base points in the special fiber.
+In order to obtain a stable extension, we need to modify MATH1498 at those points, possibly after finite base change.
+Consider a/the totally ramified finite base change MATH1499 of degree MATH1500.
+Let MATH1501 be the fraction field of MATH1502.
+A modification of MATH1503 of degree MATH1504 is a family of MATH1505-semistable quasimaps MATH1506, together with an isomorphism MATH1507.
+Up to finite base change, we will classify all those modifications, and we will show that for a unique modification, the corresponding MATH1508 from Lemma REF157 is MATH1509-stable.
+We first show that the modification is local at those base points MATH1510 in the following sense.
+Consider any modification MATH1511 of MATH1512 of degree MATH1513.
+We denote the pullback of MATH1514 to MATH1515 by MATH1516.
+The family of curves MATH1517 is obtained from MATH1518 by contracting the rational tails of degree MATH1519 in the special fiber.
+Let MATH1520 be the contraction of the degree-MATH1521 rational tails in the special fiber.
+It is an isomorphism over an open substack MATH1522, which is the complement of finitely many regular points.
+By Lemma REF158, the restriction of MATH1523 to MATH1524 uniquely extends to MATH1525.
+Set MATH1526.
+Then MATH1527 is an MATH1528-point of MATH1529, which must be isomorphic to MATH1530 by the separatedness MATH1531.
+In particular the underlying family of curves are isomorphic.
+Since the extension MATH1532 is totally ramified, the special fiber of MATH1533 is canonically isomorphic to the special fiber of MATH1534.
+Each rational tail in MATH1535 that is contacted must be contracted to one of the MATH1536's.
+By (2) of the master-space stability condition in Definition REF159, over each MATH1537 there lies a contracted tail MATH1538.
+Each MATH1539 intersects the other components of the special fiber at some an MATH1540-singularity of MATH1541.
+In particular, MATH1542 if and only if MATH1543 is smooth near MATH1544.
+We say that modification MATH1545 has singularity type MATH1546.
+It is clear that a further base change does not change the singularity type.
+We will only consider sufficiently divisible MATH1547.
+It turns out that the possible singularity types of modifications of a given MATH1548 are bounded from above.
+We will define MATH1549, which will be the maximum of possible singularity types.
+First consider the special case when there are no length-MATH1550 base points in the generic fiber.
+In this case, MATH1551 is also MATH1552-stable.
+We define MATH1553 to be the singularity type of the MATH1554-stable extension of the quasimaps, which is unique up to further base change.
+In general, let MATH1555 be the length-MATH1556 base locus and MATH1557 be the closure of MATH1558.
+Say MATH1559 are the length-MATH1560 base points in the special fiber that are contained in MATH1561.
+Note that since the special fiber does not have base points of length strictly greater than MATH1562, MATH1563 is transversal to the special fiber.
+Also, MATH1564 is disjoint from nodes and markings.
+Since MATH1565 is complete we can view MATH1566 as a disjoint union of sections of MATH1567.
+The idea is to first define MATH1568 for MATH1569 and we replace MATH1570 by additional (possibly orbifold) markings.
+Then the generic fiber do not have length-MATH1571 base points any more and we define MATH1572 as in the previous case.
+The argument is standard except for the following lemma, which enables us to replace base points by markings.
+There is a unique way to replace MATH1573 by orbifold markings MATH1574, obtaining the family of pointed curves MATH1575, where MATH1576 comes from MATH1577, and MATH1578 comes from MATH1579, such that the restriction of MATH1580 to MATH1581 uniquely extends to a quasimap MATH1582 such that MATH1583 is mapped into MATH1584.
+We write MATH1585, where each MATH1586 is the image of a section of MATH1587.
+For a tuple of positive integers MATH1588, let MATH1589 be the stack obtained from MATH1590 via the MATH1591-th root construction along the divisor MATH1592 for all MATH1593.
+We view MATH1594 as an open substack of MATH1595.
+By REF160, there exists a unique MATH1596 such that MATH1597 extends to a morphism MATH1598, where MATH1599 is some open substack of MATH1600 containing both MATH1601 and the generic fiber of MATH1602.
+Set MATH1603 to be that MATH1604, MATH1605 to be MATH1606 and MATH1607 to be the universal roots of the MATH1608's.
+By Lemma REF161, the map further extends to MATH1609.
+It remains to show that MATH1610 has no base point at MATH1611 in the special fiber.
+To see this, we first take the special fiber of MATH1612 and apply the same construction to replace its base points by markings.
+Thus we obtain a quasimap MATH1613 that is regular along MATH1614.
+Note that MATH1615 is isomorphic to the special fiber of MATH1616.
+We compare the degrees (c.f. page 784 of REF162) MATH1617.
+Since MATH1618 has no base point at MATH1619, MATH1620 has no base points at the special fiber of MATH1621.
+Hence MATH1622 has no base point along MATH1623 and the proof is complete.
+Thus we have finished the definition of MATH1624.
+MATH1625 has a modification MATH1626 of degree MATH1627 and singularity type MATH1628;
+MATH1629 for each MATH1630.
+Moreover, assuming that MATH1631 exists, MATH1632 is uniquely determined by MATH1633 and MATH1634; for each MATH1635, MATH1636 contains no length-MATH1637 base point if and only if MATH1638, where MATH1639 is the rational tail of MATH1640 lying over MATH1641.
+We focus on the case when there are no base points of length MATH1642 in the generic fiber and briefly describe the modification needed in the general case.
+We will first assume (2) and construct MATH1643.
+Then we will prove the uniqueness by showing that any modification must come from that construction.
+The remaining assertions including the uniqueness then follow from the explicit construction.
+Now we assume that there is no base point of length MATH1644 in the generic fiber.
+Given sufficiently divisible MATH1645 and MATH1646 satisfying (2), first form the degree-MATH1647 MATH1648-stable modification MATH1649.
+Let MATH1650 be the degree-MATH1651 rational tails in the special fiber of MATH1652.
+Suppose that MATH1653 intersects the other components of the special fiber of MATH1654 at the point MATH1655, which is an MATH1656-singularity of MATH1657, by the definition of MATH1658.
+Let MATH1659 be the minimal resolution of the singularities at MATH1660.
+The fiber over each MATH1661 is a chain of rational curves as is shown the figure .
+Assume that MATH1662 intersects the proper transform of MATH1663.
+By composition we have the quasimap MATH1664.
+Now apply Lemma REF163 and Lemma REF164.
+Let MATH1665 be the blowing down of MATH1666.
+The quasimap descends as MATH1667.
+Thus we obtain the desired MATH1668.
+Now without assuming (2), we prove that up to further finite base change any modification MATH1669 comes from such a construction.
+Given MATH1670, we first construct up to finite base change a family of MATH1671-semistable quasimaps MATH1672 with a MATH1673-morphisms MATH1674.
+To obtain MATH1675, we first resolve the degree-MATH1676 base points on each MATH1677 as follows.
+We add some nonorbifold markings to MATH1678 so that it becomes MATH1679-stable.
+Thus MATH1680 is no longer a rational tail.
+The generic fiber is still MATH1681-stable.
+We take the MATH1682-stable modification of this family and then forget the additional markings.
+This replaces the length-MATH1683 base points by a degree-MATH1684 rational tails.
+The proper transform of MATH1685 contains two nodes.
+We then take the minimal resolution of the singularity at those two nodes.
+This gives us the desired family MATH1686 together with the map MATH1687.
+Having obtained MATH1688, we see that it is indeed the MATH1689 constructed in the first part of the proof.
+The argument is similar to the one for Lemma REF165.
+We contract the chain of unstable rational bridges in the special fiber of MATH1690 using Lemma REF166, and obtain an MATH1691-stable modification of MATH1692.
+By the uniqueness of MATH1693-stable modifications, it must be equal to the MATH1694 constructed in the first part of the proof up to base change.
+Thus we have a (representable) morphism MATH1695.
+This morphism contracts a chain of smooth rational curves to each node MATH1696.
+Since the special fiber of MATH1697 is reduced, it must be the minimal resolution of the MATH1698's as in the first part of this proof.
+This proves that up to further base change, every modifications is the unique one coming from the construction in the first part of this proof.
+Since up to base change the construction only depends on MATH1699, this proves uniqueness.
+The "moreover" part of the Lemma follows from the explicit construction and the uniqueness.
+In the general case, we first replace the length-MATH1700 base points of MATH1701 by additional markings MATH1702 using Lemma REF167.
+The construction above gives us rational tails with desired singularities except at those additional markings.
+Then we modify the surface at the additional markings MATH1703 in the special fiber to obtain the desired singularity.
+We modify it at MATH1704 via a sequence of MATH1705 blowups followed by one blowdown contracting all the exceptional divisors except for the last one.
+This gives us the desired rational tail with prescribed singularity.
+Finally we change the additional markings MATH1706 back into base points: in the generic fiber, use the original quasimaps; near MATH1707 in the special fiber, use Lemma REF168.
+It is easy to see that any modification must come from such a construction.
+For each blowup in the construction, the blowup center must be the intersection of the special fiber and the proper transform of the MATH1708's.
+Hence this construction is unique.
+We now prove that up to finite base change MATH1709 has a unique stable extension MATH1710 in Case 1.
+Recall that up to finite base change we have a unique MATH1711-stable extension MATH1712 of MATH1713, where MATH1714 is the underlying family of quasimaps of MATH1715.
+For any stable extension MATH1716 of MATH1717 possibly after some degree-MATH1718 finite base change MATH1719, the underlying family of quasimaps MATH1720 of MATH1721 is a modification of MATH1722, in the sense of Definition REF169.
+By Lemma REF170, MATH1723 uniquely determines MATH1724.
+By Lemma REF171, MATH1725 is uniquely determined by MATH1726 and its singularity type MATH1727.
+We make the convention that MATH1728 if MATH1729 is isomorphic to MATH1730 near MATH1731, up to base change.
+Note that by (2) of the stability condition in Definition REF172, either MATH1732 for all MATH1733 or MATH1734 for all MATH1735.
+By Lemma REF173, the entangled tails are those corresponding to the maximal MATH1736.
+By Lemma REF174, MATH1737.
+First suppose that MATH1738, i.e. MATH1739 at the closed point.
+Then MATH1740 is not stable since it has length-MATH1741 base points.
+Thus a nontrivial modification is needed.
+We write MATH1742 and MATH1743.
+By Lemma REF175, we see that given MATH1744 and a sufficiently divisible MATH1745, there is a stable extension MATH1746 whose underlying family of quasimaps is a degree-MATH1747 modification of MATH1748 of singularity type MATH1749 if and only if MATH1750.
+It is easy to see that the system has a unique solution for MATH1751.
+This proves the existence and uniqueness of the stable extension MATH1752, up to finite base change.
+Now suppose MATH1753, i.e. MATH1754 at the close point.
+Then MATH1755 is already stable.
+We claim that this is the unique stable extension.
+Indeed, if MATH1756 for all MATH1757, then the uniqueness follows from the separatedness of MATH1758.
+If MATH1759 for some MATH1760, it means there are degree-MATH1761 rational tails in the special fiber.
+By Lemma REF176, MATH1762, which violates the stability condition.
+Now we study the case MATH1763.
+In this case the curve will never break into irreducible components because rational tails of degree MATH1764 are not allowed.
+Hence there is no "entanglement", i.e. MATH1765.
+Recall that the calibration bundle is the relative cotangent bundle along the unique marking (Definition REF177).
+We denote the calibration bundle of a family of curves MATH1766 by MATH1767.
+As in the previous case, we will start with some extension of MATH1768 and then modify it.
+If there is no length-MATH1769 base point in the generic fiber, up to finite base change let MATH1770 be the MATH1771-stable extension of MATH1772.
+If there is a length-MATH1773 base point in the generic fiber, take any semistable extension of MATH1774.
+We still call it MATH1775, to unify the notation.
+In both cases, fix a nonvanishing section MATH1776 of MATH1777.
+Recall the definition of a modification in Definition REF178.
+Given a modification MATH1778 over the degree MATH1779 base change MATH1780, the pullback of MATH1781 extends to a rational section MATH1782 of MATH1783.
+We define the degree of the modification MATH1784 to be MATH1785, and define the order of MATH1786 to be MATH1787, where MATH1788 is the vanishing order of MATH1789 at the closed point of MATH1790.
+Clearly, a further base change does not affect the order.
+When there is no length-MATH1791 base point in the generic fiber, set MATH1792.
+Otherwise set MATH1793.
+MATH1794 is uniquely determined by MATH1795 and MATH1796;
+MATH1797 is MATH1798-stable if and only if MATH1799.
+The proof is similar to that of Lemma REF179.
+Hence we only sketch the proof here, and we only consider the case when there is no length-MATH1800 base point in the generic fiber.
+The other easier case is left to the reader.
+Given MATH1801, we prove the existence.
+First take the degree-MATH1802 base change and we still use MATH1803 to denote the family by abuse of notation.
+If MATH1804, there is nothing to do.
+Otherwise blow up MATH1805 at the unique marking in the special fiber.
+Then blow up the new surface at the proper transform of the unique marking in the special fiber.
+Repeating this process, we perform MATH1806 blowups and obtain the surface MATH1807.
+Finally blow down all the irreducible components in the special fiber of MATH1808 except for the exceptional divisor of the last blowup.
+Thus we obtain MATH1809.
+By Lemma REF180, the quasimaps uniquely extends to MATH1810.
+Thus we obtain MATH1811.
+A local computation near the unique marking shows that MATH1812 is indeed of order MATH1813.
+For the uniqueness, we show that any MATH1814 is obtained this way.
+Given MATH1815, if it is MATH1816-stable, then it must be isomorphic to MATH1817, up to finite base change.
+In particular it has order MATH1818.
+From now on, suppose that it is not MATH1819-stable, i.e. the special fiber has a base point of length MATH1820.
+We will recover the MATH1821 constructed above.
+We add an additional (non-orbifold) marking to MATH1822 such that it becomes MATH1823-stable.
+Then possibly after finite base change take the MATH1824-stable modification of this MATH1825-stable family.
+Thus the special fiber has two irreducible components MATH1826, where MATH1827 has degree MATH1828 and MATH1829 has two markings.
+Take the minimal resolution of singularity at MATH1830.
+Thus we obtain some MATH1831.
+It remains to show that MATH1832 is the one constructed above and that MATH1833 is obtained from blowing down MATH1834.
+It follows from the properness of MATH1835 and MATH1836, respectively.
+The argument is similar to that in Lemma REF181 and we omit the details.
+Thus we have shown that any MATH1837 comes from the construction above.
+Note that if it is not MATH1838-stable then we must have MATH1839.
+Also note that the blow up centers of the sequence of blowups MATH1840 must be at the proper transform of the unique marking in the special fiber.
+Hence MATH1841 is uniquely determined by MATH1842 and MATH1843.
+This proves the uniqueness.
+The other statements of the Lemma follow from the explicit construction and the uniqueness.
+We now prove that up to finite base change MATH1844 has a unique stable extension MATH1845 in Case 2.
+Let MATH1846 be a modification of MATH1847 of order MATH1848 and degree MATH1849.
+By Lemma REF182, MATH1850 and MATH1851 uniquely determine MATH1852 and MATH1853, respectively.
+By the definition of the order of MATH1854 (Definition REF183), we have MATH1855, where "MATH1856" means the vanishing order at the closed point.
+Write MATH1857.
+By Lemma REF184, the stability of MATH1858 translates to MATH1859.
+There is a unique solution MATH1860.
+Hence, there is a unique MATH1861 such that the associated MATH1862 is stable.
+In this subsection we assume that there are degree-MATH1863 rational tails in the generic fiber.
+Possibly after a finite base change, let MATH1864 be the entangled rational tails in the generic fiber.
+Let MATH1865 be the union of the other components, i.e. the closure of the complement of MATH1866 in MATH1867.
+Note that MATH1868 may contain degree-MATH1869 rational tails that are not entangled.
+The markings MATH1870 are contained in MATH1871.
+We view the nodes as new markings MATH1872 on MATH1873 to obtain a family of quasimaps over MATH1874 MATH1875.
+Also consider the node on MATH1876 as new marking MATH1877 to obtain MATH1878.
+Recall from Section REF185 the definition of MATH1879-semistable quasimaps.
+For any stable extension MATH1880, its underlying family of quasimaps MATH1881 is obtained by gluing MATH1882-semistable extensions MATH1883 of MATH1884 and MATH1885-stable extension MATH1886 of MATH1887 along the markings MATH1888 and MATH1889.
+It is clear that any such MATH1890 is obtained by gluing some MATH1891-semistable MATH1892 and MATH1893.
+We need to show that MATH1894 must be MATH1895-stable.
+Indeed, by Lemma REF186, MATH1896 contains no entangled tails.
+Since constant tails are required to be entangled, MATH1897 contains no constant tails.
+Hence MATH1898 must be MATH1899-stable.
+Using the notation introduced above, for each choice of MATH1900, we obtain MATH1901 from the gluing in Lemma REF187.
+Then MATH1902 uniquely determines MATH1903 by Lemma REF188.
+The existence and uniqueness of MATH1904 follows from the properness of MATH1905, where MATH1906 is the curve class of MATH1907.
+We will show that up to base change there is a unique choice of MATH1908 such that MATH1909 is stable.
+We first pick any MATH1910-semistable extensions MATH1911 of MATH1912 as in Case 2, possibly after base change.
+It induces MATH1913 by Lemma REF189.
+We are in the situation of Section REF190.
+The tuple of integers MATH1914 defined there determines which tails in the special fiber are entangled.
+Recall that MATH1915 is defined as the order of some sections of MATH1916, where MATH1917 is the space of infinitesimal smoothings of the node MATH1918.
+We have a canonical isomorphism MATH1919.
+Hence modifying MATH1920 changes of MATH1921 and MATH1922 in the same way.
+Consider any modifications MATH1923 of MATH1924 of orders MATH1925 and degree MATH1926, in the sense of Definition REF191 and Definition REF192.
+We replace MATH1927 by MATH1928 for each MATH1929, to obtain MATH1930 and MATH1931 by the same procedure as before, then the MATH1932 is replaced by MATH1933.
+Write MATH1934 and MATH1935.
+Note that we have MATH1936, where MATH1937 is some line bundle defined in terms of MATH1938 and will never be changed.
+There is an relation similar to REF193 for MATH1939.
+Hence we have MATH1940.
+Let MATH1941 if MATH1942 has no length-MATH1943 base point and MATH1944 otherwise.
+By Lemma REF194 and Lemma REF195, the stability condition for MATH1945 translates to MATH1946.
+This system has a unique solution for MATH1947.
+This completes the proof.
+Consider the MATH1948-action on MATH1949 defined by scaling MATH1950:
+MATH1951.
+We will use the virtual localization REF196 to get relations among the fixed-point components.
+By a fixed-point component we mean the union of several connected components of the fixed-point locus.
+There will be three types of fixed-point components.
+The Cartier divisor MATH1952 defined by MATH1953 is a fixed-point component.
+It is easy to see that MATH1954, by forgetting MATH1955.
+Under this isomorphism, we have MATH1956.
+The virtual normal bundle is MATH1957, the calibration bundle of MATH1958 in Definition REF197, with a MATH1959-action of weight MATH1960.
+We will see that the first Chern class of MATH1961 is irrelevant to the wall-crossing formula.
+Similarly, the Cartier divisor MATH1962 defined by MATH1963 is a fixed component.
+We have MATH1964.
+Note that, in particular, MATH1965 is nonvanishing when MATH1966 is empty, e.g. when MATH1967.
+When it is nonempty, the virtual normal bundle is the line bundle MATH1968, the dual of the calibration bundle MATH1969 of MATH1970.
+And the MATH1971-action on MATH1972 has weight MATH1973.
+Again its first Chern class will be irrelevant.
+The other fixed-point components will contribute to the so-called correction terms (the MATH1974 terms) in the wall-crossing formula.
+Their contribution involves the coefficient of MATH1975 in the MATH1976-function with MATH1977, which is defined via the graph space MATH1978.
+Let MATH1979 be the open substack where the domain curve is irreducible.
+The definition of the MATH1980-function only involves MATH1981.
+This allows us to simplify the perfect obstruction theory, as follows.
+Recall that MATH1982 admits a relative perfect obstruction theory MATH1983, where MATH1984 is the universal curve and MATH1985 is the universal map.
+Now restrict it to MATH1986 and consider the forgetful morphism MATH1987, forgetting MATH1988 and the orbifold structure at the unique marking.
+It admits a relative perfect obstruction theory MATH1989.
+Note that the evaluation map MATH1990 is an isomorphism.
+The two relative perfect obstruction theories REF198 and REF199 induce the same equivariant absolute perfect obstruction theory MATH1991 (c.f. REF200).
+Thus we have a distinguished triangle on MATH1992 MATH1993.
+We have suppressed some obvious pullbacks.
+Recall that MATH1994 is the fixed-point component where the marking is at MATH1995 and MATH1996 has a base point of length MATH1997 at MATH1998.
+Restricting REF201 to MATH1999, MATH2000 becomes isomorphic to the constant line bundle formed by the cotangent space to MATH2001 at MATH2002.
+Hence it is in the moving part.
+Hence the morphism MATH2003 between fixed parts is an isomorphism.
+In other words, the induced virtual cycle MATH2004 is defined by the absolute perfect obstruction theory MATH2005.
+Recall that MATH2006 is the locally constant function on MATH2007 that takes value MATH2008 on MATH2009.
+We define the operational Chow class MATH2010.
+Thus the MATH2011-function REF202 can be rewritten as MATH2012.
+In the formation of REF203 we have taken the underlying coarse moduli of the domain curves.
+This causes no trouble to the relative perfect obstruction theory, since the forgetful morphism MATH2013 is an isomorphism over the locus where the curve is smooth.
+Here MATH2014 is the moduli of curve with a gerbe marking (without trivialization of the gerbe), and MATH2015 is the moduli of non-orbifold curves.
+We now study the case MATH2016 and MATH2017.
+In this case, the curve must be irreducible and MATH2018 is never zero.
+The fixed-point component MATH2019 parametrizes MATH2020.
+Let MATH2021 be the domain curve and MATH2022 be the unique marking.
+Let MATH2023 be the pullback of MATH2024 via the evaluation map at MATH2025.
+The calibration bundle is by definition the relative cotangent space at MATH2026.
+Fix once and for all a nonzero tangent vector MATH2027 at MATH2028 to MATH2029.
+There is a unique morphism MATH2030 sending MATH2031 to MATH2032, the unique base point to MATH2033, and sending MATH2034 to MATH2035.
+This determines a point in MATH2036, which is MATH2037-fixed since MATH2038 is a fixed tail.
+Hence it lands in the fixed-point locus MATH2039.
+By working over an arbitrary base scheme instead, we obtain a morphism MATH2040.
+This morhphism is étale of degree MATH2041.
+It follows from the observation that lifting a morphism MATH2042 to MATH2043 is the same as choosing an MATH2044-th root of MATH2045.
+Note that this makes sense since in the definition of graph spaces we are using twisted curves with trivialized gerbes.
+We now come to the perfect obstruction theory.
+Via the morphism above, the pullback of MATH2046 is equal to MATH2047, and MATH2048.
+Recall that MATH2049 has a relative perfect obstruction theory MATH2050.
+Restricting to MATH2051, MATH2052 becomes canonically isomorphic to the cotangent space to MATH2053 at MATH2054, shifted into degree MATH2055.
+Let MATH2056 be the absolute perfect obstruction theory induced by REF204.
+Then the morphism between fixed parts MATH2057 is an isomorphism.
+The Lemma follows from comparing this to Section REF205.
+there is at least one degree-MATH2058 tail, and
+each entangled tail is a fixed tail (c.f. Definition REF206).
+Since MATH2059 and MATH2060 are both nonzero, MATH2061 is a nonzero section of the calibration bundle.
+Thus MATH2062 is fixed if and only if the action of MATH2063 on the calibration bundle induces a surjection MATH2064.
+Thus the Lemma follows from Lemma REF207 and the description of the calibration bundle in terms of MATH2065 in Section REF208.
+For each MATH2066-tuple MATH2067 of effective curve classes such that MATH2068 and MATH2069 for each MATH2070, we have a fixed-point component (which may be empty) MATH2071.
+It is easy to see from Lemma REF209 that MATH2072 and MATH2073 contain all the fixed points.
+To define MATH2074 as a substack, we need the following lemma.
+Each MATH2075 is closed.
+Hence it is an open and closed substack of the fixed-point substack MATH2076.
+It is easy to see that MATH2077 is constructible.
+Consider any MATH2078-parameter family of objects in MATH2079.
+It is easy to see that the limit cannot be in MATH2080 or in MATH2081.
+Hence the limit must be in MATH2082 for some MATH2083-tuple MATH2084.
+In the limit there are at least MATH2085 fixed tails and at most MATH2086 entangled tails (Lemma REF210).
+Recall that the stability condition (Definition REF211) requires that any fixed tail is an entangled tail (c.f. Remark REF212).
+Hence we must have MATH2087.
+Thus the entangled tails in the limit are precisely the limit of the entangled tails of the generic member of the family.
+Hence we must have MATH2088.
+Hence the limit is always in MATH2089 and MATH2090 is closed.
+We now describe the structure of MATH2091.
+The goal is Lemma REF213.
+We first show that for a family of objects in MATH2092 over a (possibly nonreduced) base scheme, we can split off the entangled tails.
+More precisely, recall that MATH2093 is the locally closed smooth substack where there are exactly MATH2094 entangled tails (Lemma REF214).
+The forgetful morphism MATH2095 factors through MATH2096.
+It is clear that any closed point of MATH2097 is mapped into MATH2098.
+Hence MATH2099 is mapped to MATH2100.
+By Lemma REF215 and Lemma REF216, the pullback of the normal bundle MATH2101 has a nontrivial MATH2102-action.
+Since MATH2103 is MATH2104-fixed, it must be mapped into MATH2105.
+Recall that MATH2106 is the proper transform of the locus MATH2107 where there are at least MATH2108 rational tails of degree MATH2109.
+By the construction of MATH2110, we have a natural morphism MATH2111.
+Also recall REF217 that MATH2112 is the morphism that glues the universal curves of MATH2113 to the last MATH2114 markings of the universal curve of MATH2115 as degree-MATH2116 rational tails.
+It is an étale morphism whose fibers are the choices of the ordering of those tails and the trivialization of gerbes at the new nodes.
+Let MATH2117 be the locally constant function whose value is the order the automorphism group of the MATH2118-th new node.
+Then MATH2119 is of degree MATH2120.
+We form the fibered diagram MATH2121.
+Let MATH2122 be the universal curve over MATH2123 (i.e. the pullback of the universal curve of MATH2124).
+Let MATH2125 be the pullback to MATH2126 of the universal curve of MATH2127, and MATH2128 be the pullback to MATH2129 of the universal curve of MATH2130.
+Then MATH2131 is obtained by gluing MATH2132 to the last MATH2133 markings of MATH2134.
+We denote the node of MATH2135 on MATH2136 by MATH2137.
+Restricting the universal quasimap to MATH2138 gives rise to MATH2139.
+Let MATH2140 be the calibration bundle on MATH2141, and MATH2142 be the calibration bundle on MATH2143, i.e. the restriction of the calibration bundle on MATH2144.
+We will suppress obvious pullback notation below.
+Then we have canonical isomorphisms of line bundles on MATH2145 MATH2146, where MATH2147 is the line bundle formed by the relative (orbifold) tangent spaces along MATH2148 (c.f. Section REF218), etc.
+By Lemma REF219, we have canonical isomorphisms on MATH2149 MATH2150.
+We write MATH2151 for MATH2152 as a line bundle on MATH2153.
+Then we have a canonical isomorphism MATH2154 on MATH2155.
+Let MATH2156 be the stack of MATH2157-th roots of the pullback to MATH2158 of MATH2159, and MATH2160 be the universal MATH2161-th root.
+Then REF220 gives rise to MATH2162.
+We now come to the entangled tails.
+We want to compare the restriction of the quasimaps to MATH2163 with the fixed-domain quasimaps parameterized by the graph space.
+However, MATH2164 is in general not a trivial family of curves.
+Indeed, it is twisted by a line bundle on MATH2165, in the following sense.
+Let MATH2166 be the total space of MATH2167 minus its zero section.
+Define MATH2168, and set MATH2169.
+Thus an MATH2170-point of MATH2171 is a morphism MATH2172 together with nonvanishing sections MATH2173, MATH2174.
+Moreover, MATH2175 is the MATH2176-th entangled tail of the induced family of curve over MATH2177.
+We will see that the coarse moduli of the fibers are canonically isomorphic to MATH2178.
+Note that MATH2179 is canonically isomorphic to the tangent space to the coarse moduli of MATH2180 at the node.
+Fix a nonzero tangent vector MATH2181 to MATH2182 at MATH2183.
+There are unique morphisms MATH2184, sending the marking MATH2185 to MATH2186, the unique base point on MATH2187 to MATH2188 and the vector MATH2189 to MATH2190.
+Consider the standard MATH2191-action on MATH2192 by scaling the MATH2193, and consider its trivial action on MATH2194.
+This induces an action on MATH2195.
+Also consider the MATH2196-action on MATH2197 induced by the MATH2198-action REF221 on the master space.
+Lift it to a MATH2199-action on MATH2200 by acting trivially on MATH2201.
+Finally recall the MATH2202-action on MATH2203 defined by REF222.
+For any MATH2204, the following diagram MATH2205 is commutative.
+This is straightforward.
+It suffices to verify that the two composite arrows MATH2206 both send MATH2207 to MATH2208.
+Note that the first MATH2209 acts diagonally on MATH2210 (c.f. Lemma REF223 and the proof of Lemma REF224).
+Hence its weight on the calibration bundle is MATH2211 times its weight on MATH2212.
+Consider the family of curves MATH2213 introduced above.
+We have quasimaps MATH2214 coming from the quasimaps MATH2215.
+Combining this with the MATH2216 above, we obtain a morphism MATH2217.
+Since MATH2218 is a fixed tail, so is MATH2219.
+Hence this map lands in MATH2220.
+Since MATH2221 is fixed by the MATH2222-action induced by the action on MATH2223, this map is invariant
+under the MATH2224-action on MATH2225 by Lemma REF225.
+Hence it descends to MATH2226.
+Consider the evaluation map at the last MATH2227 markings MATH2228, and the evaluation map MATH2229 at the unique marking.
+Let MATH2230 be the composition of MATH2231 with the involution MATH2232 inverting the banding.
+Using MATH2233 and MATH2234 we form the fiber product MATH2235.
+The morphism MATH2236, induced by REF226 and REF227 is representable, finite, étale, of degree MATH2237.
+It is a morphism over MATH2238.
+To prove the lemma, it suffices to work over a faithfully flat (representable) cover of MATH2239.
+We construct a cover MATH2240 over which MATH2241 and MATH2242 are canonically trivialized.
+The construction is similar to that of MATH2243 and we omit the details.
+After base change to MATH2244 we will see that MATH2245 is isomorphic to a finite étale cover.
+Given an MATH2246-point MATH2247 of MATH2248, we want to show that a lifting to an MATH2249-point of MATH2250 is equivalent to the choice of an MATH2251-th root of a nonzero section of a certain line bundle.
+Given MATH2252, we first glue the rational curves MATH2253 from MATH2254 to the MATH2255-th marking of the curves MATH2256 from MATH2257, and glue the quasimaps.
+Let MATH2258 be the family of curves thus obtained.
+Note that the tails MATH2259 are ordered and the new nodes are trivialized gerbes.
+To obtain an MATH2260-point of MATH2261, we need to define the entanglement (i.e. a morphism MATH2262 that lifts the classifying morphism MATH2263) and the calibration (i.e. MATH2264 and MATH2265).
+For the entanglement, we need to make a choice.
+Let MATH2266 be the new node on MATH2267 that comes from gluing.
+Recall that MATH2268 is a fixed nonzero tangent vector at MATH2269 to MATH2270.
+It gives a canonical trivialization MATH2271 of MATH2272 via the (relative) tangent map of MATH2273.
+We choose an MATH2274-th root of MATH2275 for MATH2276, and obtain MATH2277.
+Using MATH2278, we have MATH2279, since we have fixed such isomorphisms on MATH2280.
+Thus we obtain nonvanishing sections of MATH2281 for MATH2282.
+By Lemma REF228 and Lemma REF229, this is equivalent to a lifting of the classifying morphism MATH2283 to MATH2284.
+Recall that we have MATH2285.
+Thus we obtain MATH2286.
+This defines the entanglement and MATH2287 are precisely the entangled tails.
+For the calibration, we first set MATH2288 to be the trivial bundle and set MATH2289.
+Let MATH2290 be the calibration bundle of MATH2291.
+Using the relations MATH2292 on MATH2293, the isomorphisms MATH2294 on MATH2295, the trivializations of (the pullbacks of) MATH2296 coming from MATH2297, and the isomorphisms REF230, we obtain a trivialization of MATH2298.
+Set MATH2299 to be that trivialization.
+This defines the calibration, independent of any choice.
+In summary, we have obtained a natural equivalence of categories between the groupoids of MATH2300-points of MATH2301 and the groupoids of MATH2302-points of MATH2303 together with a choice of an MATH2304-th root of each MATH2305, which is nonvanishing.
+This proves the Lemma.
+Let MATH2306 be the flat pullback of MATH2307, and let MATH2308 be the flat pullback of MATH2309, the virtual cycle defined by the fixed part of the absolute perfect obstruction theory.
+Let MATH2310 be the orbifold MATH2311-class of the rational tail MATH2312 at the node and MATH2313 be the orbifold MATH2314-class at the MATH2315-th marking of MATH2316.
+Let MATH2317 and MATH2318 be the coarse MATH2319-classes (c.f. Section REF231).
+Recall from Section REF232 that the divisor MATH2320 is the closure of the locus where there are exactly MATH2321 entangled tails.
+Recall MATH2322 from REF233.
+Via the morphism MATH2323 in Lemma REF234, we have MATH2324, and MATH2325.
+Note that since MATH2326 are the entangled tails, we have MATH2327 on MATH2328 (c.f. Lemma REF235).
+Let MATH2329 be the intersection of the open substack MATH2330 and the preimage of the locally closed substack MATH2331.
+Using MATH2332, we form the pullback MATH2333, where MATH2334 is the gluing morphism in Lemma REF236, which is étale.
+Note that MATH2335 factors through MATH2336, by Lemma REF237.
+Let MATH2337 be the universal curve and MATH2338 be the universal map.
+Let MATH2339 be the absolute perfect obstruction theory on MATH2340.
+We write MATH2341.
+Then we have the distinguished triangle on MATH2342 MATH2343.
+We claim that we have a natural isomorphism MATH2344.
+Indeed, the normal bundle of MATH2345 in MATH2346 is isomorphic to the normal bundle of MATH2347 in MATH2348, which is in the moving part by Lemma REF238.
+Hence MATH2349.
+Consider the composition of MATH2350.
+We see that MATH2351 is isomorphic to MATH2352, where MATH2353 is the dual of the sheaf of infinitesimal automorphisms of all the tails MATH2354 that fixes the node on MATH2355 and acts trivially on the relative tangent space to MATH2356 at the node.
+Hence MATH2357 is dual to the direct sum of the relative tangent spaces along the unique base point on the MATH2358's.
+In particular, it is in the moving part.
+Thus the claim follows from the distinguished triangle of cotangent complexes.
+Thus MATH2359 is defined by the relative perfect obstruction theory MATH2360 over MATH2361.
+Moreover, MATH2362, by the above discussion, Lemma REF239 and Lemma REF240.
+Let MATH2363 be the universal curve obtained from gluing the unique marking of MATH2364 to the MATH2365-th marking of MATH2366 (c.f. Lemma REF241).
+Let MATH2367 be the universal map.
+Write MATH2368.
+Using the discussion in Section REF242 and a standard splitting-node argument (c.f. Lemma REF243), the virtual cycle MATH2369 is defined by the relative perfect obstruction theory MATH2370 relative to MATH2371 (c.f. Section REF244).
+We want to compare MATH2372 and MATH2373.
+We already have the fibered diagram MATH2374.
+Since MATH2375 is defined via the universal property of MATH2376, it is equipped with an isomorphism of the universal curves MATH2377 that commutes with the maps to MATH2378.
+Hence it induces an isomorphism MATH2379
+We now consider group actions.
+Let MATH2380 act on MATH2381: the first factor acts on MATH2382 by REF245 and acts trivially on MATH2383; the second factor acts trivially on MATH2384 and acts on MATH2385 by the standard scaling of the fibers of MATH2386.
+Let MATH2387 act on MATH2388: the first factor acts on MATH2389 by the product of the MATH2390-actions REF246 on the graph spaces MATH2391 and acts trivially on MATH2392; the action of the second factor is defined in the same way as the second factor of MATH2393.
+These also define actions on MATH2394 and MATH2395, where the first factors act trivially.
+Thus MATH2396 is MATH2397-equivariant and MATH2398 is MATH2399-equivariant.
+Applying Lemma REF247 to all the entangled tails, for any MATH2400, we have a natural commutative diagram MATH2401.
+Now we view all MATH2402-actions also as MATH2403-actions via the group homomorphism MATH2404.
+Then MATH2405 is MATH2406-equivariant.
+Hence so is MATH2407.
+Note that MATH2408 acts trivially on MATH2409.
+We take the MATH2410-invariant part of REF248 and obtain an isomorphism MATH2411 of MATH2412-equivariant objects.
+Note that MATH2413 and MATH2414.
+Using the equivalence between the MATH2415-equivariant derived category of MATH2416 and the derived category of MATH2417, we obtain an isomorphism between the fixed parts MATH2418.
+The construction is natural and the isomorphism commutes with the maps to the relative cotangent complexes.
+This proves that they induce the same virtual fundamental class.
+We now come to the moving part of MATH2419 and MATH2420 respectively.
+We first work in the equivariant derived category.
+Let MATH2421 be the equivariant parameters of MATH2422, and let MATH2423 be the equivariant parameter of MATH2424 as before.
+We obtain MATH2425.
+Using REF249, we have MATH2426.
+We have suppressed some obvious pullback notation.
+Using the canonical isomorphism between the MATH2427-equivariant intersection theory of MATH2428 and the MATH2429-equivariant intersection theory of MATH2430, we obtain MATH2431.
+Combining this with REF250, we obtain the desired formula REF251.
+We will use the so-called master space technique to obtain the desired wall-crossing formulas.
+First suppose that MATH2432.
+By the virtual localization formula REF252, we have MATH2433, where the sum is over all the fixed-point components MATH2434 and MATH2435 in the previous section, and MATH2436 is the inclusion of MATH2437 into MATH2438.
+Define the morphism MATH2439 by
+composing the quasimaps with REF253,
+taking the coarse moduli of the domain curves,
+taking the MATH2440-stabilization of the obtained quasimaps to MATH2441.
+Consider the trivial MATH2442-action on MATH2443.
+Then MATH2444 is MATH2445-equivariant.
+We pushforward relation REF254 along MATH2446 and obtain MATH2447.
+Since the right hand side lies in MATH2448, so does the left hand side.
+In particular, the residue at MATH2449 of the left hand side is zero.
+This is the master space technique that we will use.
+To simplify the notation, we will suppress the pushforward notation whenever possible.
+When MATH2450 is a moduli space with a morphism MATH2451 that is obvious from the context, we write MATH2452.
+Note that we have MATH2453 that replaces the last MATH2454 markings by length-MATH2455 base points (c.f. REF255).
+The case MATH2456 is similar, the only difference being that we replace MATH2457 by MATH2458 and pushforward the relations along MATH2459 (c.f. REF256).
+Recall the locally constant function MATH2460 from Section REF257 and set MATH2461.
+MATH2462.
+Let MATH2463 be the equivalent orbifold MATH2464-class on MATH2465.
+By Lemma REF258, Lemma REF259, REF260, and the localization formula, we have MATH2466.
+Here MATH2467 is the (non-equivariant) first Chern class of the calibration bundle on MATH2468.
+Taking the residues of both sides, we obtain MATH2469.
+Applying the change of variable MATH2470, we obtain the desired formula.
+We now study the case MATH2471.
+Let MATH2472 be the locally constant function indicating the order the automorphism group at the MATH2473-th marking as in Section REF261.
+By Lemma REF262, the contribution from MATH2474 to the residue of the left hand side of REF263 is MATH2475.
+See the paragraph before Lemma REF264 for the notation.
+Note that the factor MATH2476 comes from the degree of MATH2477 in REF265.
+Recall that we have morphisms (see REF266 and Lemma REF267) MATH2478.
+We want to apply the projection formula to pushforward REF268 to MATH2479.
+Apply the change of variable, which does not change the residue (c.f. Remark REF269) MATH2480, and use the relation MATH2481 (c.f. Section REF270).
+Thus REF271 becomes MATH2482.
+By (2) of Lemma REF272, the pullback (as a divisor class) of MATH2483 to MATH2484 is equal to the pullback of MATH2485, where the MATH2486's are the boundary divisors of MATH2487.
+Now apply the projection formula.
+Note that MATH2488 has degree MATH2489.
+Using Lemma REF273, Lemma REF274, and REF275, we see that REF276 becomes MATH2490, where we have extended the definition of MATH2491 by linearity in powers of MATH2492 and MATH2493.
+We have also suppressed the subscripts of MATH2494 and MATH2495 inside the MATH2496.
+This convention will be adopted from now on.
+We expand MATH2497.
+Recall that for MATH2498, MATH2499.
+For MATH2500, MATH2501, we have MATH2502, where MATH2503 runs through all MATH2504-tuples of effective curves classes such that MATH2505, MATH2506 for MATH2507; MATH2508 runs through all MATH2509-tuples of non-negative integers such that MATH2510.
+By Lemma REF277, we have MATH2511, where MATH2512 is the inflated projective bundle as in Lemma REF278 (c.f. Definition REF279, Lemma REF280), and MATH2513 is as above.
+By Lemma REF281, the restriction of MATH2514 to MATH2515 is equal to MATH2516, where MATH2517 are the tautological divisors of the inflated projective bundle (c.f. Section REF282), and MATH2518 is the tensor product of two orbifold relative tangent bundles, one at the MATH2519-th marking of MATH2520 and the other at the unique marking of MATH2521.
+Then by Lemma REF283 and the projection formula, the integral REF284 is equal to MATH2522, where MATH2523, MATH2524 is the orbifold MATH2525-class of MATH2526 at the MATH2527-th marking, and MATH2528 is the orbifold MATH2529-class of MATH2530.
+We integrate the powers of MATH2531 against MATH2532 using Lemma REF285, and REF286 becomes MATH2533.
+This is equal to MATH2534.
+Apply the change of variable MATH2535, which does not change the residue.
+Observe that MATH2536 and recall Lemma REF287.
+Then we obtain the desired formula.
+Using this Lemma and the expansion REF288, we rewrite REF289 as follows.
+The contribution to the left hand side of REF290 from MATH2537 is MATH2538, where MATH2539 runs through all decompositions of MATH2540 as in Lemma REF291, and MATH2541 runs through all MATH2542-tuples of integers such that MATH2543 and MATH2544.
+This is a straightforward computation and we leave it to the reader.
+We are finally ready to prove the main theorem.
+Recall that for any MATH2545, MATH2546 is the coefficient of MATH2547 in MATH2548, where MATH2549 means the truncation obtained by taking only nonnegative powers of MATH2550.
+Note that for MATH2551, MATH2552.
+MATH2553 where MATH2554 runs through all the MATH2555-tuples of effective curve classes MATH2556 such that MATH2557 and MATH2558 for all MATH2559.
+By the localization formula, the sum of residues at MATH2560 of the left hand side of REF292 is zero.
+Apply Corollary REF293 and replace MATH2561 by MATH2562, i.e. the markings MATH2563 in Corollary REF294 are re-labeled as MATH2564, and the markings MATH2565 in Corollary REF295 are re-labeled as MATH2566.
+Also revoke Lemma REF296.
+Thus we obtain MATH2567, where MATH2568 is as above and MATH2569 runs through all MATH2570-tuples of integers such that MATH2571 and MATH2572.
+Using the symmetry of the last MATH2573 markings, we rewrite it as MATH2574, where MATH2575 is as before and MATH2576 runs through all MATH2577-tuples of integers such that MATH2578 and MATH2579 for each MATH2580.
+For each fixed MATH2581, it is easy to see that MATH2582, where the sum runs through all MATH2583 such that MATH2584 for each MATH2585.
+Finally observe that MATH2586 for all MATH2587 implies that MATH2588 for all MATH2589.
+Hence we obtain the desired formula.
+Note the change of variable MATH2590 does not affect the degree-MATH2591 term.
+By Corollary REF297, we see that Theorem REF298 holds true modulo the constant-in-MATH2592 terms.
+Let MATH2593 as before and let MATH2594.
+It suffices to prove that MATH2595.
+By definition, its right hand side equals to MATH2596, where MATH2597 is basis for MATH2598 and MATH2599 is its dual basis under the pairing REF299.
+By Theorem REF300, this is equal to MATH2600.
+Comparing this to the left hand side of REF301, we see that it suffices to prove MATH2601.
+This follows immediately from the definitions and Theorem REF302.
+Recall from Section REF303 the definition of inflated projective bundles.
+Let MATH2602 be any Deligne-Mumford stack, and MATH2603 be line bundles on MATH2604.
+Let MATH2605 be the inflated projective bundle associated to MATH2606.
+For MATH2607, let MATH2608 be the MATH2609-th tautological divisor.
+Then for any MATH2610 and any integer MATH2611, we have MATH2612.
+the restriction of MATH2613 to MATH2614 is isomorphic to MATH2615, for MATH2616;
+the MATH2617-theory class of the normal bundle of MATH2618 in MATH2619 equals to MATH2620.
+Each MATH2621 is isomorphic to MATH2622 via the projection.
+Let MATH2623 be the non-equivariant first Chern class of MATH2624, let MATH2625 be the equivalent parameters of MATH2626.
+By the localization formula REF304, we have MATH2627.
+The desired formula then follows from the following elementary Lemma REF305.
+We now reduced the general case to the special case.
+We first slightly generalize the desired formula.
+For any MATH2628 and any MATH2629, replacing MATH2630 by MATH2631 and MATH2632 by MATH2633, both sides produce classes in MATH2634.
+It is easy to see that both sides of the desired formula, as operations on MATH2635, are operational Chow classes in MATH2636 (c.f. REF306).
+Fix MATH2637, let MATH2638 be the total space of MATH2639 minus its zero section.
+Consider MATH2640.
+Then the flat pullback MATH2641 is an isomorphism.
+Hence it suffices to verify the desired formula on MATH2642 for the line bundles MATH2643.
+The MATH2644 tautological sections of MATH2645 give rise to a map MATH2646, such that MATH2647.
+Hence it suffices to verify the desired formula as an identify of operational Chow classes on MATH2648.
+By the Poincaré duality between Chow groups and operational Chow groups for smooth varieties, it suffice to take MATH2649 to be the fundamental class of MATH2650 and varify the identity in MATH2651.
+This reduces the general case to the special case MATH2652.
+Let MATH2653 be the group of permutations of MATH2654.
+For MATH2655, we have an equation in MATH2656 MATH2657.
+We only need to prove the identity for generic MATH2658.
+We assume that the MATH2659's are distinct.
+Fixing MATH2660, we define a rational function in MATH2661 MATH2662.
+Then the right hand side of (REF307) is equal to MATH2663.
+The function MATH2664 has no residue at MATH2665, hence the sum of residues at all finite poles is equal to zero.
+We compute MATH2666.
+It remains to show that for each MATH2667, MATH2668
+To prove (REF308), we view both sides as functions in the single variable MATH2669 and view other variables as distinct constants.
+We verify that all poles are simple poles of equal residues on both sides (REF309).
+Indeed, for MATH2670 the residue at MATH2671 of the left hand side is MATH2672; while on the right hand side the residue at MATH2673 is MATH2674.
+They are equal by induction on MATH2675.
+Now (REF310) follows from the fact that both sides converge to MATH2676 as MATH2677.

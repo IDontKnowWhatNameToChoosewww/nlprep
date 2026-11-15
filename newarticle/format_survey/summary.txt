@@ -1,0 +1,63 @@
+papers=5614  failed=0  wall=6s
+
+=== environment names: 2441 distinct, 1171279 occurrences ===
+  exactly 1 paper     1475 names    0.5% of occurrences
+  2-9 papers           684 names    1.0% of occurrences
+  10-55 papers         168 names    1.5% of occurrences
+  >=1% of papers       114 names   96.9% of occurrences
+
+=== how each (paper, name) gets its function ===
+  table            pairs  97808  89.0%   occurrences 1102272  94.1%
+  thm_known        pairs   7911   7.2%   occurrences   43485   3.7%
+  thm_new_title    pairs   1206   1.1%   occurrences    4423   0.4%
+  newenvironment   pairs    635   0.6%   occurrences    5174   0.4%
+  undeclared       pairs   2368   2.2%   occurrences   15925   1.4%
+  papers fully covered: table only 1812 (32.3%); table + own \newtheorem 3298 (58.7%)
+
+=== cost curve: unresolved items 849; add the top K by hand ===
+  K=0     papers fully resolved  3298   58.7%
+  K=5     papers fully resolved  3707   66.0%
+  K=10    papers fully resolved  3908   69.6%
+  K=20    papers fully resolved  4137   73.7%
+  K=50    papers fully resolved  4555   81.1%
+  K=100   papers fully resolved  4819   85.8%
+  K=200   papers fully resolved  5044   89.8%
+  K=849   papers fully resolved  5614  100.0%
+  top 25: env:scope:254, env:CD:177, title::159, title:convention:144, env:list:143, env:small:85, env:appendix:82, env:subarray:66, title:hypothesis:63, title:acknowledgements:62, title:title:61, env:overpic:47, env:diagram:42, env:footnotesize:41, env:customthm:40, env:ytableau:40, env:psmallmatrix:40, title:sublemma:39, env:trivlist:37, env:xy:36, env:appendices:35, title:acknowledgments:34, title:acknowledgement:33, env:multicols:31, env:scriptsize:31
+
+=== printed titles of used \newtheorem environments ===
+  distinct titles 504: map to an existing kind 324, new 180
+  new titles in >=1% of papers: 5;  in exactly one paper: 99
+  top new titles: (empty):205, convention:144, hypothesis:64, acknowledgements:62, title:61, sublemma:39, acknowledgments:34, acknowledgement:33, setup:29, step:24, case:24, setting:18, acknowledgment:15, recollection:14, note:13, property:11, terminology:11, summary:10, lemme:10, situation:10, variant:10, assertion:9, conclusion:8, caution:8, reminder:7, scholium:7, corollaire:7, subclaim:6, illustration:6, remarque:6
+
+=== names with no table entry and no \newtheorem: 691 distinct ===
+  in >=1% of papers: 6;  in exactly one paper: 404
+  top: scope:254, CD:177, list:143, small:85, appendix:82, subarray:66, overpic:47, diagram:42, footnotesize:41, customthm:40, ytableau:40, psmallmatrix:39, trivlist:37, xy:36, appendices:35, multicols:31, scriptsize:31, axis:30, keyword:27, restatable:27, centering:25, frontmatter:25, reptheorem:22, pf:21, tiny:20, samepage:20, color:18, claimproof:18, landscape:17, sloppypar:15, spacing:15, bsmallmatrix:15, em:14, adjustbox:14, cases*:14, named:13, compactenum:13, compactitem:13, adjustwidth:13, mdframed:13
+
+=== display-math spellings: 23 ===
+  equation:4873, \[...\]:3807, align*:3780, $$...$$:3760, equation*:2745, align:2727, split:1441, aligned:1202, eqnarray*:1062, eqnarray:820, multline*:786, multline:639, gather*:419, gather:293, gathered:235, displaymath:168, subequations:131, alignat*:118, alignat:69, flalign*:48, flalign:33, alignedat:32, multlined:19
+=== list spellings: 1704 distinct; in >=1% of papers: 8; once: 1420 ===
+
+=== math-mode commands outside the lexicon: 7461 distinct ===
+  exactly 1 paper   4875
+  2-9               1907
+  10-55              535
+  >=1% of papers     144
+  top 60: rm:1837, ar:1331, xymatrix:1087, bf:971, ar@:849, qedhere:780, arrow:590, lesssim:582, sharp:562, cite:551, newcommand:548, rtimes:500, hbox:459, emph:444, Box:435, coloneqq:423, def:390, choose:366, hline:365, gtrsim:362, ltimes:341, draw:337, section:333, item:308, subsection:298, node:290, Re:283, tiny:270, flat:246, footnote:244, S:238, xymatrix@C:234, small:233, mathring:218, Im:215, hskip:207, smallsetminus:204, atop:202, it:190, over:189, renewcommand:189, hfill:183, m@th:182, Bbb:180, color:176, scriptscriptstyle:170, vcenter:166, intertext:165, scriptsize:158, diamond:158, frak:158, xymatrix@R:158, em:144, caption:142, cr:140, raisebox:139, rrbracket:137, natural:136, Subset:136, llbracket:136
+  per paper: median=5 p90=17 max=825; papers with none: 251 (4.5%)
+
+=== growth (random order, seed 11) ===
+  papers  env_names  env>=1%  thm_titles  display  off_lex  off>=1%
+      13         72       43          18       16       98       17
+      50        148       78          26       21      206       70
+     100        224       99          40       23      334      113
+     200        316      134          53       23      530      176
+     500        538      118          86       23     1436      176
+    1000        908      111         171       23     1986      155
+    2000       1325      110         260       23     3259      147
+    3000       1694      112         332       23     4346      143
+    4000       2023      114         394       23     5532      141
+    5000       2298      114         459       23     6860      144
+    5614       2441      113         504       23     7461      143
+
+wrote env_names.tsv theorem_titles.tsv off_lexicon.tsv display_spellings.tsv growth.tsv coverage.tsv unresolved.tsv -> newarticle/format_survey

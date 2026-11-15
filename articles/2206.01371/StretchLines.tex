@@ -1,0 +1,617 @@
+
+
+%===========================
+\section{Construction of piecewise harmonic stretch maps }\label{sec:stretchline:construction}
+
+The goal of this section is to prove Theorem \ref{thm:generalized:stretchmap}, which will be used in Section \ref{sec:convergence:stretchrays} to finish the proof of  Theorem \ref{thm:HR:SR}. 
+
+It is perhaps worth taking a moment to recall how this passage will sit in our general theory.  In this section, we prove the existence of \enquote{piecewise harmonic \ss rays}. These are paths that generalize Thurston's construction of concatenation of stretch lines when the maximally stretched lamination $\lambda$ is not maximal. Here instead of concatenating stretch maps with maximal laminations that extend $\lambda$, we use harmonic maps to define the stretch line on the complementary regions that are not ideal triangles. 
+
+On the other hand, we will later, in Section~\ref{sec:stretchray:uniqueness}, construct a family of maps that extend the Thurston theory for these general laminations in a different way. In that section, given hyperbolic surfaces $Y,Z \in \T(S)$, a harmonic stretch ray will be a limit of a family of harmonic map rays from base points $X_n \in \T(S)$ that all proceed through   $Y$ to $Z$,  as the base points $X_n$ degenerate in $\T(S)$. In some sense, we will pick out, from some possible ways of stretching from $Y$ to $Z$, a canonical path that minimizes a particular energy that we call the \emph{harmonic stretch segment} from $Y$ to $Z$.
+
+With that context in mind, we now begin the discussion of the piecewise harmonic stretch maps.
+
+ %======================
+ \subsection{Thurston's construction of  stretch maps
+ for maximal geodesic lamination}
+ \label{sussec:outline}
+Given a closed hyperbolic surface $Y$ and a maximal geodesic lamination $\lambda$, Thurston constructs stretch maps in two steps. 
+\begin{itemize}
+  \item[Step 1.] 
+ The first step \cite[Proposition 2.2]{Thurston1998} is to define a change  in the hyperbolic structure of each ideal triangle complementary to $\lambda$ on $Y$ such that the sides of each triangle are expanded by a factor of $e^t$. The change is realized by a built-in Lipschitz map having Lipschitz constant $e^t$ on the boundary and at most $e^t$ in the interior. This is the only place where Thurston uses the assumption of $\lambda$ being maximal. These changes match up along $\lambda$ so that they change the arc length of the leaves of $\lambda$ by a factor of $e^t$ as well.
+ \item[Step 2.]
+  The second step \cite[Section 4]{Thurston1998} is to extend the (new) hyperbolic structures on the complement of $\lambda$ over a neighbourhood $\mathcal N$ of $\lambda$ by describing its developing map as an infinite product in the group of isometries of the hyperbolic plane, with the help of an induced measured foliation $F_\mathcal{N}(\lambda)$ on $\mathcal{N}$ transverse to $\lambda$. In this step, Thurston makes  assumptions neither about the existence of transverse measures for $\lambda$, nor about the topological or combinatorial type of the complement of $\lambda$. In other words, this second step works for all geodesic laminations. The hyperbolic structure on $\mathcal{N}$ is determined by the transverse measured foliation $F_\mathcal{N}(\lambda)$ and a \textit{sharpness function} in a neighbourhood of each ideal vertex (spike), which records the length of each horocycle leaf inside each spike of $Y\backslash\lambda$. The hyperbolic structure on $Y\backslash\lambda$ constructed in Step 1 provides a unique sharpness function. So the construction results in a unique hyperbolic structure on $Y$ with a built-in Lipschitz homeomorphism.  This step is carried out in detail in \cite[Section 3]{PapadopoulosTheret2007} and  \cite[Section 5]{Bonahon1996} (See also  \cite{CalderonFarre2021}).
+ \end{itemize}
+ To generalize the construction from the case of maximal laminations to non-maximal ones, the key point is to change the hyperbolic structure on each component of $Y\backslash\lambda$ in a suitable way. Here we provide an approach to doing this by considering harmonic maps from punctured surfaces to crowned hyperbolic surfaces (possibly with simple closed geodesic boundary components).
+
+  \subsection{Harmonic maps from punctured surfaces to crowned hyperbolic surfaces}\label{subsec:parametrization}
+ 
+   The change of hyperbolic metric on $Y\backslash\lambda$ is based on the following theorem.
+ 
+ \begin{theorem}[\cite{Gupta2017} Theorem 1.2]
+ \label{thm:parametrization}
+ Let $X$ be a closed Riemann surface with a set of marked points $D=\left\{p_{1}, p_{2}, \ldots, p_{k}\right\}$ with fixed coordinate disks around them. For a collection of principal parts $\mathcal{P}=\left\{P_{1}, P_{2}, \ldots, P_{k}\right\}$ having poles of orders $n_{i} \geq 2$ for $i=1,2, \ldots k,$
+  \begin{itemize}
+    \item let
+          $Q({X}, D, \mathcal{P})$ be the space of meromorphic quadratic differentials on $ X$ with principal part $P_{i}$ at $p_{i},$
+          and
+    \item $ \mathcal{T}(\mathcal{P})$ be the space of marked crowned hyperbolic surfaces homeomorphic to $ X \backslash D$ with $k$ crowns, each having $\left(n_{i}-2\right)$ boundary cusps, with metric residues (see Definition \ref{def:metric:residue}) twice the absolute value of the real part of the residues of the principal parts $P_{i}$.
+    \end{itemize}
+    Then we have a homeomorphism
+$$
+{\Psi}: \mathcal{T}(\mathcal{P}) \rightarrow Q( X, D, \mathcal{P})
+$$ 
+that assigns, to any marked crowned hyperbolic surface $ Y$, the Hopf differential of the unique harmonic diffeomorphism in the appropriate homotopy class from ${X}\backslash D$ to $ Y$ with prescribed principal parts.
+  \end{theorem}
+ 
+We will use Theorem \ref{thm:parametrization} several times. For reader's convenience, we provide a sketch of the proof.  Given a principal part $P$ of order $n$ on the punctured disc and a hyperbolic crown end with $n+2$ ideal geodesics whose metric 
+residue is twice the absolute value of the real part of the residues of the principal parts $P$, Gupta \cite[Section 3]{Gupta2017} constructed an asymptotic model harmonic map from the punctured disc to the idea polygon whose Hopf differential has $P$ as the principal part at the puncture point $z=0$. Next, consider a punctured Riemann surface $X\backslash \{p_1,\cdots,p_k\}$ with a compact exhaustion $\{X_i\}$,   a meromorphic differential with principal part $\{P_1,\cdots,P_k\}$ at $p$ and a crowned hyperbolic surface $Y$ with metric 
+residue at the crown end corresponding to $p_j$ twice the absolute value of the real part of the residues of the principal parts $P_j$. Then using the constructed asymptotic model map to give boundary values on $\partial X_i$ and solving the Dirichlet problem with these boundary values, we get a sequence of harmonic diffeomorphisms $f_i$ from $X_i$ to its image on $Y$.  Generalizing the estimate developed in \cite{Wolf1991b}, Gupta proved that $f_i$ converges to a unique harmonic diffeomorphism from $X\backslash \{p_1,\cdots,p_k\}$ to $Y$ whose Hopf differential has principal part $P_j$ near the puncture $p_j$. This defines the map  $
+{\Psi}: \mathcal{T}(\mathcal{P}) \rightarrow Q( X, D, \mathcal{P})
+$ mentioned in Theorem \ref{thm:parametrization}. Since  $\mathcal{T}(\mathcal{P})$ and $Q( X, D, \mathcal{P})$ are simply connected and have the same dimension, by Invariance of Domain, Gupta proved that $\Psi$ is a homeomorphism by showing that $\Psi$ is continuous, proper and injective.
+
+\begin{remarks}\label{rmk:parametrization} 
+(1)The original first statement in \cite[Theorem 1.2]{Gupta2017} is for  $n_i\geq3$, but the method also works for  $n_i=2$, so we state the result more generally.  (2) Given an ideal hyperbolic polygon, there is more than one harmonic diffeomorphism from the complex plane to the prescribed hyperbolic polygon (see Remark \ref{rmk:polygon:ADT}). The prescribed principal part at each puncture $p_i$ in the statement of Theorem \ref{thm:parametrization} is needed to ensure that the map $\Psi$ is well-defined. (3) Let $\Phi$ be a meromorphic differential on $ X\backslash D$ having poles of order at least two at each punctured/marked point. We take the principal parts of $\Phi$ as the prescribed principal part in Theorem \ref{thm:parametrization}. Then, by Theorem \ref{thm:parametrization}, there exists a unique (up to isometry homotopic to the identity) hyperbolic crowned surface $ Y$, and a unique harmonic diffeomorphism $f: X\backslash D\to  Y$ in the appropriate homotopy class whose Hopf differential is $\Phi$.
+\end{remarks}
+
+ 
+
+ \subsection{Deformation of crowned hyperbolic surfaces}\label{subsec:deformation:crownedsurfaces}
+  We start with the following lemma, an analogue of the Lemma \ref{lem:1:lip}. 
+  
+ \begin{lemma}[Uniformly Lipschitz]\label{lem:bounded:lip}
+ Let ${f}_t:{X}\backslash D\to {Y}_t$ be a path of  harmonic diffeomorphisms from a punctured Riemann surface ${X}\backslash D$ to crowned hyperbolic surfaces ${Y}_t$ with Hopf differential ${\Phi}_t=t{\Phi}$. Then for any $0<t<s$, the composition map $f_s\circ (f_t)^{-1}: {Y}_t\to {Y}_s$ is a  Lipschitz map having pointwise Lipschitz constant strictly less than $\sqrt{s/t}$.  Moreover, it extends to  an affine  map of factor $\sqrt{s/t}$ from $\partial{Y}_t$ to  $\partial{Y}_s$. 
+ \end{lemma}
+
+
+
+ We postpone the proof of Lemma \ref{lem:bounded:lip} to the end of this section.  
+\begin{lemma}[Analyticity]\label{lem:analyticity1}
+     Let ${f}_t:{X}\backslash D\to {Y}_t$ be a path of harmonic diffeomorphisms from a punctured Riemann surface ${X}\backslash D$ to crowned hyperbolic surfaces ${Y}_t$ with Hopf differential ${\Phi}_t=t{\Phi}$. Then ${Y}_t$, ${f_t}$, and the extended  homeomorphism  ${f_t}\circ ({f_1})^{-1}: \overline{Y_1}\to \overline{Y_t}$ (obtained by Lemma \ref{lem:bounded:lip}) are real analytic in $t>0$.
+\end{lemma}
+
+We postpone the proof of Lemma \ref{lem:analyticity1} to the end of Section \ref{sec:limit:HR:PSL}. 
+[It is important to note here that we will use the other statements of Theorem~\ref{thm:generalized:stretchmap} in the arguments in the earlier part of Section~\ref{sec:limit:HR:PSL}.]
+
+With the notations as in Lemma \ref{lem:analyticity1}, let $l$ be a proper and bi-infinite vertical leaf of $\Phi$. The image $f_t(l)$ is a proper and bi-infinite arc on $Y_t$. For each fixed $t>0$, by Theorem \ref{thm:Minsky:traintrack}, as the distance from zeros of $t\Phi$ goes to infinity, the images of horizontal leaf segments of $t\Phi$ converge smoothly to segments on the boundary $\partial Y_t$. Hence, both ends of $f_t(l)$ approach $\partial Y_t$ perpendicularly. 
+  
+  \subsection{Extending foliations across a geodesic lamination}\label{sec:extend:foliation}
+  Lemma \ref{lem:bounded:lip} allows us to deform crowned hyperbolic surfaces in a controlled way. To deform a closed hyperbolic surface, we need to \enquote{glue} those deformed crowned hyperbolic surfaces to get a closed hyperbolic surface. This gluing process relies on extending a foliation across a geodesic lamination (Lemma \ref{lem:glue:foliation}). The following lemma is key to that extension.
+
+ \begin{lemma}[Lipschitz line field]\label{lem:field:lip}
+  	Let ${f}:{X}\backslash D\to {Y}$ be a harmonic diffeomorphism from a punctured Riemann surface ${X}\backslash D$ to a crowned hyperbolic surface ${Y}$ with Hopf differential ${\Phi}$. Then there exist constants $R_0>0$ and $L=L(R_0)$ such that, for all $R>R_0$, the line field tangent to the pushforward of the vertical leaves of $\Phi$ on $ Y\backslash  f(\mathscr P_R)$ is $L$-Lipschitz, where $\mathscr P_R$ is Minsky's polygonal region of $\Phi$ (see Theorem \ref{thm:Minsky:polygon}).
+  \end{lemma}
+
+  \begin{proof}
+  	Let $\mathbf{h}$ and $\mathbf{v}$ be respectively the line field tangent to the horizontal and vertical foliations of $ \Phi$ on $ X\backslash \mathrm{Zero}(\Phi)$, where $\mathrm{Zero}(\Phi)$ represents the zero set of $\Phi$.   Let $p_0\in  X\backslash \mathscr P_R$.  Let $\widetilde X$ and $\widetilde Y$ be the universal cover of $ X$ and $ Y$ respectively. Let $\widetilde{\mathbf{h}}$, $\widetilde{\mathbf{v}}$, $\widetilde \Phi$, $\widetilde f$, and $\widetilde p_0$ be respectively lifts of $\mathbf{h}$, $\mathbf{v}$, $ \Phi$, $ f$, and $p_0$.	 Choosing orientation representatives for $\widetilde{\mathbf{h}}$ and $\widetilde{\mathbf{v}}$, we may assume that $\widetilde{\mathbf{h}}$ and $\widetilde{\mathbf{v}}$ are unit vector fields with respect to the flat  $|\widetilde \Phi|$-metric.  To simplify notations, we also denote by  $\widetilde{\mathbf{h}}$ and $\widetilde{\mathbf{v}}$ their pushforward to $\widetilde Y$ by $\widetilde f$.  Let  $|\widetilde{\mathbf{h}}|_{\widetilde Y}$ and $|\widetilde{\mathbf{v}}|_{\widetilde Y}$ be their pointwise length with respect to the hyperbolic metric $\widetilde Y$.  Finally, let $\widetilde \nabla^{\widetilde Y}$ be the covariant derivative with respect to $\widetilde Y$. To prove the lemma, it suffices to prove that  the gradient  $\widetilde \nabla^{\widetilde Y} \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}$  is bounded  on  the lift of $ X\backslash \mathscr P_R$. Since  ${ \frac{\widetilde {\mathbf h}}{|\widetilde {\mathbf h}|_{\widetilde Y}}}$ and $\frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}$ are orthogonal to each other (and hence define a frame at each point $X\setminus\mathrm{Zero}(\Phi)$), it is equivalent to prove
+  	\begin{itemize}
+  		\item[(i)] $\left\|\widetilde \nabla^{\widetilde Y}_{ \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}} \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}\right\|_{\widetilde Y}$ is bounded from above, and 
+  		\item[(ii)] $\left\|\widetilde \nabla^{\widetilde Y}_{ \frac{\widetilde {\mathbf h}}{|\widetilde {\mathbf h}|_{\widetilde Y}}} \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}\right\|_{\widetilde Y}$ is bounded from above.
+  	\end{itemize}
+  	
+  	\bigskip
+  	 Notice that $\widetilde \nabla^{\widetilde Y}_{ \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}} \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}$ is the geodesic curvature of vertical leaves with respect to the hyperbolic metric on $\widetilde Y$.  Choose the local coordinate near $\widetilde p_0$ so that $\widetilde\Phi =dz^2$. By \eqref{eq:pullback:metric:2}, the pullback of the hyperbolic metric on $\widetilde Y$ near $\widetilde p_0$ is: 
+  	\begin{equation*}
+  		2(\cosh \mathscr G(z)+1) dx^2 +2(\cosh \mathscr G(z)-1)dy^2,
+  	\end{equation*} 
+  	where  $\mathscr G(p)= \log (1/|\nu(p)|)$ and $\nu(p)$ is the Beltrami differential of $\widetilde f$.  Let 
+  	\begin{equation*}
+  		g_{11}= 2(\cosh \mathscr G(z)+1), \quad g_{12}=g_{21}=0, \quad g_{22}=2(\cosh \mathscr G(z)-1)
+  	\end{equation*}
+  	and
+  		\begin{equation*}
+  		g^{11}= \frac{1}{2(\cosh \mathscr G(z)+1)}, \quad g^{12}=g^{21}=0, \quad g^{22}=\frac{1}{2(\cosh \mathscr G(z)-1)}.
+  	\end{equation*}	
+  	Accordingly, the Christoffel symbols of the second type ($\Gamma_{ij}^m=\frac{1}{2}\sum_{l=1}^2 g^{lm}(\partial_ j g_{il}+\partial_i g_{jl}-\partial_l g_{ji})$) are:
+  	\[\begin{array}{ll}
+  		\Gamma_{11}^1=\frac{1}{2}g^{11}\partial_1 g_{11} =\frac{\sinh \mathscr G }{2(\cosh \mathscr G+1)}\frac{\partial \mathscr G}{\partial x}, &\Gamma_{11}^2=-\frac{1}{2}g^{22}\partial_2 g_{11}=  -\frac{\sinh \mathscr G }{2(\cosh \mathscr G-1)}\frac{\partial \mathscr G}{\partial y},\\
+  		\Gamma_{12}^1=\frac{1}{2}g^{11}\partial_2 g_{11} =\frac{\sinh \mathscr G }{2(\cosh \mathscr G+1)}\frac{\partial \mathscr G}{\partial y}, &\Gamma_{12}^2=\frac{1}{2}g^{22}\partial_1 g_{22}=  \frac{\sinh \mathscr G }{2(\cosh \mathscr G-1)}\frac{\partial \mathscr G}{\partial x},\\
+  		\Gamma_{21}^1=\Gamma_{12}^1, &\Gamma_{21}^2=\Gamma_{12}^2\\
+  			\Gamma_{22}^1=-\frac{1}{2}g^{11}\partial_1 g_{22} =-\frac{\sinh \mathscr G }{2(\cosh \mathscr G+1)}\frac{\partial \mathscr G}{\partial x}, &\Gamma_{22}^2=\frac{1}{2}g^{22}\partial_2 g_{22}=  \frac{\sinh \mathscr G }{2(\cosh \mathscr G-1)}\frac{\partial \mathscr G}{\partial y}.
+  	\end{array}\]
+  
+  	Note that with respect to the chosen coordinates, the vector fields are:
+  	\begin{equation}\label{eq:vec:field}
+  		 \frac{\widetilde {\mathbf h}}{|\widetilde {\mathbf h}|_{\widetilde Y}}=\frac{1}{\sqrt{g_{11}}}\partial_1, \quad \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}=\frac{1}{\sqrt{g_{22}}}\partial_2,
+  	\end{equation}
+  	where $\partial_1:=\frac{\partial}{\partial_x}$ and $\partial_2:=\frac{\partial}{\partial_y}$  are coordinate vector fields. 
+  	Hence,
+  	\begin{eqnarray*}
+\widetilde \nabla^{\widetilde Y}_{ \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}} \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}&=& \widetilde \nabla^{\widetilde Y}_{\frac{1}{\sqrt{g_{22}}}\partial_2}\left(\frac{1}{\sqrt{g_{22}}}\partial_2\right)\\
+&=& \frac{1}{{g_{22}}}\Gamma_{22}^1\partial_1+\frac{1}{\sqrt{g_{22}}}\left(\partial_2 \frac{1}{\sqrt{g_{22}}}+\frac{1}{\sqrt{g_{22}}}\Gamma_{22}^2\right)\partial_2\\
+&=&  \frac{1}{{g_{22}}}\Gamma_{22}^1\partial_1.
+  	\end{eqnarray*}
+  	Therefore,   
+  	\begin{eqnarray}
+  \nonumber\left\|\widetilde \nabla^{\widetilde Y}_{ \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}} \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}\right\|_{\widetilde Y}&=&	\left\|	\frac{1}{{g_{22}}}\Gamma_{22}^1\partial_1\right\|_{\widetilde Y}\\
+  \nonumber &=& {\frac{\sqrt{g_{11}}}{g_{22}}} |\Gamma_{22}^1|\\
+   \nonumber	&=&  {\frac{\sqrt{2(\cosh \mathscr G+1)}}{2(\cosh \mathscr G-1)}}\frac{\sinh \mathscr G }{2(\cosh \mathscr G+1)}\left|\frac{\partial \mathscr G}{\partial x}\right|\\	
+  &= & {\frac{1}{\sqrt{2(\cosh \mathscr G+1)}}}\frac{\sinh \mathscr G }{{2(\cosh \mathscr G-1)}}\left|\frac{\partial \mathscr G}{\partial x}\right|\\
+  &\leq & \frac{1}{4\sinh (\mathscr G/2)}\left|\nabla \mathscr G\right|,\label{eq:grad:vert:}
+  	\end{eqnarray}
+  	where $\nabla \mathscr G$ represents the gradient of $\mathscr G$ with respect to the flat $|\Phi|$-metric.
+  Similarly,
+    	\begin{eqnarray*}
+\widetilde \nabla^{\widetilde Y}_{ \frac{\widetilde {\mathbf h}}{|\widetilde {\mathbf h}|_{\widetilde Y}}} \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}&=& \widetilde \nabla^{\widetilde Y}_{\frac{1}{\sqrt{g_{11}}}\partial_1}\left(\frac{1}{\sqrt{g_{22}}}\partial_2\right)\\
+&=& \frac{1}{\sqrt{g_{11}g_{22}}}\Gamma_{12}^1\partial_1+\frac{1}{\sqrt{g_{11}}}\left(\partial_1 \frac{1}{\sqrt{g_{22}}}+\frac{1}{\sqrt{g_{22}}}\Gamma_{12}^2\right)\partial_2\\
+&=& \frac{1}{\sqrt{g_{11}g_{22}}}\Gamma_{12}^1\partial_1.
+  	\end{eqnarray*}
+and
+  	\begin{eqnarray}
+  \nonumber\left\|\widetilde \nabla^{\widetilde Y}_{ \frac{\widetilde {\mathbf h}}{|\widetilde {\mathbf h}|_{\widetilde Y}}} \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}\right\|_{\widetilde Y}&=&	\left\| \frac{1}{\sqrt{g_{11}g_{22}}}\Gamma_{12}^1\partial_1\right\|_{\widetilde Y}\\
+  \nonumber &=& {\frac{1}{\sqrt{g_{22}}}} |\Gamma_{12}^1|\\
+  	&= &  {\frac{1}{\sqrt{2(\cosh \mathscr G-1)}}}\frac{\sinh \mathscr G }{2(\cosh \mathscr G+1)}\left|\frac{\partial \mathscr G}{\partial y}\right|\\
+    &\leq & \frac{1}{4\cosh(\mathscr G/2)} \left|{\nabla \mathscr G}\right|.\label{eq:grad:hor:}
+  	\end{eqnarray}
+  	
+
+  	In the remainder of the proof, we shall estimate ${|\nabla \mathscr G|}$ and $  \frac{|\nabla \mathscr G|}{\mathscr G}$.	
+  By Lemma \ref{lem:Minsky:decay}, we see that 
+  	\begin{equation}\label{eq:G:appendix}
+  		 \mathscr{G}(\widetilde p_0)\leq 
+   \frac{\sinh^{-1}(|\chi( X)|/(R-4)^2)}{\exp(R-4)}  	\end{equation}
+   holds for every $\widetilde p_0\in \widetilde{ X\backslash \mathscr P_{R}}$.
+  	Together with \eqref{eq:grad:vert:} and \eqref{eq:grad:hor:}, this implies that there exists $R_0>0$ depending only on the topology of $ X$ such that 
+  	\begin{equation}\label{eq:grad:hv}
+  		\left\|\widetilde \nabla^{\widetilde Y}_{ \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}} \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}\right\|_{\widetilde Y}\leq \frac{|\nabla \mathscr G|}{\mathscr G} \text{ and } \left\|\widetilde \nabla^{\widetilde Y}_{ \frac{\widetilde {\mathbf h}}{|\widetilde {\mathbf h}|_{\widetilde Y}}} \frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}\right\|_{\widetilde Y}\leq  {|\nabla \mathscr G|},
+  	\end{equation}
+  	holds for every $\widetilde p_0\in \widetilde{ X\backslash \mathscr P_{R_0}}$.  	
+  	Combining Lemma \ref{lem:grad:decay} and \eqref{eq:G:appendix}, we see that,  there exists positive constants $c_1=c_1(R_0)$ and $c_2=c_2(R_0)$ depending only on $R_0$ and the topology of $ X$ such that  
+  	\begin{equation}\label{eq:grad:g}
+  {|\nabla \mathscr G(\widetilde p_0)|}\leq c_1 \text{ and }	 \frac{|\nabla \mathscr G|}{\mathscr G}(\widetilde p_0)\leq c_2
+  	\end{equation}
+  	for every $\widetilde p_0\in \widetilde{ X\backslash \mathscr P_{R_0}}$.   	
+  	It then follows from \eqref{eq:grad:hv} and \eqref{eq:grad:g} that, for any $R>R_0$, using that $\mathscr{P}_{R_0}\subset \mathscr{P}_{R}$, the line field $\frac{\widetilde {\mathbf v}}{|\widetilde {\mathbf v}|_{\widetilde Y}}$ is $\max\{c_1,c_2\}$-Lipschitz on the lift of $ {  f( X\backslash \mathscr P_R)}$ to the universal cover $\widetilde Y$.  Hence, the line field $\frac{ {\mathbf v}}{| {\mathbf v}|_{  Y}}$ is $\max\{c_1,c_2\}$-Lipschitz on $  f ({ X\backslash \mathscr P_R})= Y\backslash  f (\mathscr P_R)$.  This completes the proof.
+  \end{proof}
+\begin{remark}\label{rmk:curvature}
+   Theorem \ref{thm:Minsky:traintrack} also holds in the current setting of punctured Riemann surfaces and crowned hyperbolic surfaces.
+   \begin{itemize}
+       \item  By \cite[Lemma 2.2 (v)]{Wolf1991a}, the geodesic curvature of the pushforward of the horizontal leaves of $\Phi$ in  $ Y\backslash  f(\mathscr P_R)$ goes to zero uniformly as $R\to\infty$. Using the above computation, the horizontal geodesic curvature is 
+       \begin{equation}
+           \left\|\widetilde \nabla^{\widetilde Y}_{\frac{\widetilde {\mathbf h}}{|\widetilde {\mathbf h}|_{\widetilde Y}}} \frac{\widetilde {\mathbf h}}{|\widetilde {\mathbf h}|_{\widetilde Y}}\right\|_{\widetilde Y}
+      =\frac{\sqrt{g_{22}}}{g_{11}}|\Gamma_{11}^2|
+  =\frac{\sinh \mathscr G}{2(\cosh\mathscr G+1)\sqrt{2(\cosh\mathscr G-1)}}\left|\frac{\partial \mathscr G}{\partial y}\right|
+       \leq \frac{1}{4\cosh\frac{\mathscr G}{2}}\left|\nabla\mathscr G\right|
+       \end{equation}
+   which goes to zero uniformly as $R\to\infty$, by \eqref{eq:G:appendix} and \eqref{eq:grad:g}. 
+   \item 
+    By \eqref{eq:G:appendix} and \eqref{eq:pullback:metric:2}, the hyperbolic length of every vertical leaf of $\Phi$ on $ Y\backslash  f (\mathscr P_R)$ converges to zero exponentially as $R\to\infty$. In particular, for any $\epsilon>0$, there exists a constant $R$ such that $ Y\backslash f (\mathscr P_R)$ is contained in the $\epsilon$ neighborhood of the boundary of ${Y}$.
+   \end{itemize}
+\end{remark}
+  \begin{lemma}[Gluing partial foliations]\label{lem:glue:foliation}
+      Let $Y\in\T(S)$  be any closed hyperbolic surface, and let $\lambda$ be any geodesic lamination. Then, for any harmonic diffeomorphism $f:X\to Y\backslash \lambda$ from some (possibly disconnected) punctured surface $X$, the pushforward of the vertical measured foliation of the Hopf differential of $f$ on $Y\backslash\lambda$ extends to a unique measured foliation on $Y$.    \end{lemma}
+\begin{proof}
+Let $\Phi$ be the Hopf differential of $f$.
+   Let $V$ be the pushforward of the vertical measured foliation of $\Phi$ on $Y\backslash\lambda$.  Let $\mathbf v$ be the line field tangent to $V_{Y\backslash\lambda}$, outside the images of zeros of $\Phi$ under $f$,  with respect to the hyperbolic metric on $Y$. By Lemma \ref{lem:field:lip}, we know that there exist  constants $R>0$ and $c>0$ such that $\mathbf v$ is $c$-Lipschitz  on $f(X\backslash \mathscr P_{R})=Y\backslash(\lambda\cup f(\mathscr P_{R}))$, where $\mathscr P_{R}$ is Minsky's polygonal region of $\Phi$. 
+
+   Let $H$ be the pushforward of the horizontal measured foliation of $\Phi$ on $Y\backslash\lambda$. 
+   By \cite[Lemma 2.2 (v)]{Wolf1991a} (see also Remark \ref{rmk:curvature}), as $R$ goes to infinity, the hyperbolic geodesic curvature of leaves of $H$ on  $f(X\backslash \mathscr P_{R_0})=Y\backslash(\lambda\cup f(\mathscr P_R))$ converges to zero uniformly. Combining this with Theorem \ref{thm:Minsky:traintrack} (see also the second item in Remark \ref{rmk:curvature}) and the assumption $f(X)=Y\backslash\lambda$, we see that the line field tangent to leaves of $H$ on $Y\backslash(\lambda\cup f(\mathscr P_R))$ extends continuously to $Y\backslash  f(\mathscr P_R)$ by assigning to each point $p$ in $\lambda$ the line of tangent direction to $\lambda$ at $p$. On the other hand, by \eqref{eq:pullback:metric}, (the pushforward of) leaves of $H$ and $V$ are orthogonal to each other. Hence, the restriction to $Y\backslash(\lambda\cup f(\mathscr P_R))$ of the line field $\mathbf{v}$ continuously extends to a line field $\mathbf{v}'$ on $Y\backslash f(\mathscr P_R)$ by assigning to each point $p$ in $\lambda$ the line of normal direction to $\lambda$.  Notice that the restriction to $\lambda$ of the extended line field $\mathbf{v}'$ is Lipschitz (with respect to the hyperbolic metric on $Y$ instead of the intrinsic metric on $\lambda$).  By Lemma \ref{lem:field:lip}, the restriction to $Y\backslash (\lambda\cup f(\mathscr P_R))$ of the extended line field $\mathbf{v}'$  is also Lipschitz. Hence, the extended line field $\mathbf{v}'$ is Lipschitz on $Y\backslash f(\mathscr P_{R})$. Therefore, we can continuously extend the partial foliation $V_{Y\backslash(\lambda\cup\mathscr P_R)}$ to a unique foliation  $V_{Y\backslash\mathscr P_R}$ on $Y\backslash\mathscr P_R$ by integrating the extended line field $\mathbf v'$. Together with the partial foliation $V_{f(\mathscr P_R)}$, this extends the foliation $V$, originally defined on $Y\backslash\lambda$, to a unique foliation $V'$ on the whole surface $Y$. Recall that $V$ admits a transverse measure arising from the vertical transverse measure of $\Phi$. Define a transverse measure for $V'$ near $\lambda$ as follows: for any arc $\eta$ near $\lambda$ and transverse to $\lambda$, we project $\eta$ to a segment $\hat k$ of $\lambda$ along leaves of $V'$ and define intersection number between $\eta$ and $V'$ to be half the hyperbolic length of the geodesic segment $\hat k$.     By Theorem \ref{thm:Minsky:traintrack}, this construction is well defined. Again by Theorem \ref{thm:Minsky:traintrack}, these two transverse measures coincide on $Y\backslash(\lambda\cup f(\mathscr P_R))$. Hence, we construct a transverse measure on $V'$ whose restriction to $Y\backslash\lambda$ is exactly the transverse measure of $V$. This completes the proof.
+\end{proof}
+
+ 
+For convenience of a later reference, we summarize some basic properties of the extended vertical foliation as follows, where the first conclusion is proved in the second paragraph of the proof of Lemma \ref{lem:glue:foliation} and the second conclusion follows from Theorem \ref{thm:Minsky:traintrack} (also follows from \eqref{eq:pullback:metric:2}, Lemma \ref{lem:Minsky:decay} and Remark \ref{rmk:curvature}).
+\begin{lemma}\label{lem:intersection:extend}
+7   Let $V'$ be the extended measured foliation in Lemma \ref{lem:glue:foliation}. Then $V'$ is transverse to $\lambda$ and intersects $\lambda$ orthogonally at every intersection point.   Furthermore, for any arc $\kappa$ in a small neighborhood of $\lambda$ that is transverse to $V'$, the intersection number $i(\kappa,V')$ equals half of the hyperbolic length of projection of $\kappa$ to a leaf of $\lambda$ along leaves of $V'$. 
+\end{lemma}
+
+
+
+  \subsection{Proof of Theorem \ref{thm:generalized:stretchmap}}\label{subsec:construction:PSL}
+  We now construct piecewise harmonic stretch lines based on Lemma \ref{lem:bounded:lip}, Lemma \ref{lem:field:lip}, and Lemma \ref{lem:glue:foliation}, proving Theorem \ref{thm:generalized:stretchmap}. 
+  
+  
+\begin{proof}[{Proof of Theorem \ref{thm:generalized:stretchmap}}]
+  The proof is similar to the proof of \cite[Corollary 4.2]{Thurston1998}, except that we use Lemma \ref{lem:bounded:lip} to deform the hyperbolic metrics on each component of $S\backslash\lambda$.  Let $Y\in\T(S)$ be a closed hyperbolic surface and $\lambda$ a geodesic lamination on $Y$. Let $Y^1,\cdots, Y^m$ be the connected components of $Y\backslash\lambda$, which are crowned hyperbolic surfaces. Suppose that $Y^i$ has $k_i$ crowns. For each $1\leq i\leq m$, let us choose a closed Riemann surface $X^i$ with marked points $D^i=\{p^i_1,\cdots,p^i_{k_i}\}$ and a harmonic diffeomorphism $f^i:X^i\to Y^i$ with the Hopf differential denoted by $\Phi^i$.  Note that $\Phi^i$ has a pole of order $r^i_j\geq2$  at each marked point $p^i_j$ of $X^i$. For each $1\leq i\leq m$ and each $t>0$,  let $\T_i(t)$ be the family of spaces of crowned hyperbolic surfaces homeomorphic to $X^i$  with $k_i$ crowns, each having $r^i_j-2$ boundary cusps, with metric residue being twice of the absolute value of the real part of the residues of the principal parts of $t\Phi^i$.  Applying Theorem \ref{thm:parametrization}  to the pair $(X^i,t\Phi^i)$ and taking the principal part of $t\Phi^i$ at each puncture of $X^i$ as the prescribed principal part of Theorem \ref{thm:parametrization},  we see that  for each $t>0$,   there exist a  unique crowned hyperbolic surface $Y^i_t$ in $\T_i(t)$ and a unique harmonic diffeomorphism $f^i_t:X^i\to Y^i_t$ with $Y^i_1=Y^i$ such that $\Hopf(f^i_t)=t\Hopf(f^i)=t\Phi^i$. This proves item (a) of Theorem \ref{thm:generalized:stretchmap}.   
+  
+  Next, we shall glue $Y^1_t,\cdots,Y^m_t$ to obtain a family of closed hyperbolic surfaces $\{Y_t\}$ as follows. For $t>0$, let $V^i_t$ be the pushforward on $Y_t^i$ of the vertical foliation of the Hopf differential of $\Phi^i$ via $f_t^i:X^i\to Y^i_t$. For $t=1$, by Lemma \ref{lem:glue:foliation}, there exists a unique measured foliation $V_1$ on $Y$ such that $V_1|_{Y^i}=V^i_1$. For $t>0$, by Lemma \ref{lem:bounded:lip},  the map $u^i_{1,t}:=f^i_t\circ (f^i_1)^{-1}:Y^i_1\to Y^i_t$ extends to an affine map of linear factor $\sqrt{t}$ on the boundary. Notice that there are many hyperbolic surfaces $Y_t'\in \T(S)$ whose restriction to the component corresponding $Y^i_1$ is $Y^i_t$. Any two such metrics differ by a \enquote{shearing} along the geodesic lamination $\lambda$. Constructing the desired hyperbolic metric is equivalent to specifying the \enquote{shearing} along $\lambda$. This is done through the measured foliation $V_1$ as follows. From the construction of $V^i_t$, we see that $(u^i_{1,t})^* V^i_t=\sqrt{t}V^i_1$. This allows us to glue $Y^i_t$ in such a way that the extended foliation on the resulting surface arising from $V^i_t,\cdots,V^m_t$ by Lemma \ref{lem:glue:foliation} is exactly $\sqrt{t}V_1$.  Let $Y_t$ be the resulting hyperbolic surface and $V_t$ be the extended measured foliation arising from $V^1_t,\cdots, V^m_t$ by Lemma \ref{lem:glue:foliation}. (Later in this proof we will compute the monodromy of $Y_t$ in terms of $V^i_t$ and $V_t=\sqrt{t}V_1$. In particular, this demonstrates the uniqueness of $Y_t$.) 
+
+ Having defined the surface $Y_t$, we next wish to extend the maps $u^i_{1,t}$ to a map $u_{1,t}:Y_1 \to Y_t$. To do this note that, for any sufficiently small neighborhood $U$ of $\lambda$ on $Y_t$, two leaf segments of the restriction to $U$ of  $V^1_t,\cdots,  V^m_t$ are contained in a single leaf of the restriction to $U$ of $V_t$ if and only if their preimages under $u^1_{1,t},\cdots, u^m_{1,t}$ are contained in a single leaf of the restriction to $\lambda\cup (u^1_{1,t})^{-1}(U\backslash \lambda)\cup\cdots\cup (u^m_{1,t})^{-1}(U\backslash\lambda)$ of $V_1$. Therefore, the maps $u^1_{1,t},\cdots, u^m_{1,t}$ may be glued together to get a homeomorphism $u_{1,t}$ from $Y_1$ to $Y_t$ that sends leaves of $V_1$ to $V_t$; note that then $(u_{1,t})^*V_t=\sqrt{t}V_1$.
+  
+  By Lemma \ref{lem:bounded:lip}, we see that for any $0<s<t$,  the composition map $u^i_{s,t}:=f^i_t\circ (f^i_s)^{-1}: Y^i_s\to Y^i_t$ is a Lipschitz map having pointwise Lipschitz constant strictly less than $\sqrt{t/s}$ and extends to an affine map of factor $\sqrt{t/s}$ from  $\partial{Y}^i_s$ to  $\partial{Y}^i_t$. Note that $u^i_{s,t}=u^i_{1,t}\circ (u^i_{1,s})^{-1}$. Combining with the discussion in the preceding paragraph, we see that we may extend  $u^1_{s,t},\cdots, u^m_{s,t}$ to obtain a homeomorphism $u_{s,t}:=u_{1,t}\circ (u_{1,s})^{-1}:Y_s\to Y_t$ which is an affine map of factor $\sqrt{t/s}$ on $\lambda$ and which has pointwise Lipschitz constant strictly less than  $\sqrt{t/s}$ in $Y\backslash \lambda$. This proves item (b) of Theorem \ref{thm:generalized:stretchmap}.
+
+
+\bigskip
+We now compute the monodromy of $Y_t$ and prove the real analytic dependence on $t$ (assuming Lemma \ref{lem:analyticity1}), following the idea of Thurston \cite[Section 4]{Thurston1998} (see also \cite[Theorem A]{Bonahon1992} or \cite[Section 3.5 in Chapter 2]{PapadopoulosTheret2007}). We start with an overview of the argument. Notice that the length functions of simple closed geodesics are real analytic over $\T(S)$ and that each hyperbolic surface is uniquely determined by the lengths of finitely many simple closed geodesics (\cite{Schmutz1993,Okumura1996}), hence by the monodromy matrices of finitely many simple closed curves.  In view of this, to show that $Y_t$ varies real analytically on $t$, it suffices to show that the monodromy matrix of any simple closed curve varies real analytically in $t$. Let $\alpha$ be an arbitrary simple closed curve. In \cite{Thurston1998}, Thurston realizes $\alpha$ as a  concatenation of  geodesic subarcs of (isolated) leaves of $\lambda$  and  subleaves of the horocycle foliation transverse to $\lambda$  (assume that $\lambda$ is maximal), and then expresses the monodromy matrix of $\alpha$ as an infinite product of Mobius transformations $$\prod{N_i}.$$
+Here $N_i$ is a Mobius transformation which translates along  the imaginary axis or the horocycle leaves. Here for each $i$, the translation $N_i$ varies real analytically in $t$.  Thurston proves the analyticity by showing that a specific sequence of finite product approximations of $\prod N_i$ converges uniformly (see \cite[Section 3.5 in Chapter 2]{PapadopoulosTheret2007}) for a detailed calculation).
+
+In our setting, we replace the horocycle foliation by the foliation $\eta$ which is the extension to $Y$ of the pushforward of the vertical foliation of the Hopf differential of $f:X\to Y\backslash\lambda$ (Lemma \ref{lem:glue:foliation}), and express the monodromy of $\alpha$ as infinite product of Mobius transformations 
+$$ \prod M_i' $$
+where $M_i'$ is a Mobius transformation that translates along the imaginary axis or the leaves of $\eta$. Here Lemma \ref{lem:analyticity1} guarantees the analyticity of $M_i'$ in $t>0$.   Applying the same computation as in   \cite[Section 4]{Thurston1998} (see also \cite[Section 3.5 in Chapter 2]{PapadopoulosTheret2007}) allows us to conclude that  the sequence of finite product approximations of $\prod M_i'$ converges uniformly.  In particular, the limit $\prod M_i'$ also varies real analytically in $t$. 
+
+\bigskip
+We now elaborate on the details. Let $\eta$ be the extension to $Y$ of the pushforward of the vertical foliation of the Hopf differential of $f:X\to Y\backslash \lambda$ (Lemma \ref{lem:glue:foliation}).  Consider the $\epsilon$ neighbourhood of $\lambda$. There exists a realization $\alpha^*$ of the simple closed curve $\alpha$ which is the concatenation of finitely many subarcs of leaves bounding complementary regions of $\lambda$ and finitely many subarcs  of leaves of $\eta$.  Fix an orientation of $\alpha^*$. We may relabel those subarcs in a cyclic order as $\{\gamma_i\}$  according to the orientation of $\alpha^*$.    Next, we associate a matrix $M_i$ to each of   $\gamma_i$ ,  and   write the monodromy of $\alpha$ as a finite product  $\prod_{1\leq i\leq m} M_i$. In particular, let $V$ be a continuous unit vector field along $\alpha^*$ such that at every endpoint $p$ of $\gamma_i$, the vector $V(p)$ is tangent to the leaf of $\lambda$ that contains $p$.
+ The orientation of $\alpha^*$ induces an orientation of each arc $\gamma_i$.  For $\gamma_i$, we lift the vector at the starting point to the upward vertical unit vector at $i\in\H^2$. Let $M_i$  be the Mobius transformation which moves the lifted vector at $i$ to the lifted vector at the other endpoint of the lift of $\gamma_i$.  The monodromy of $\alpha^*$ is the product $\prod_{1\leq i\leq m} M_i$. 
+
+
+To show that $ \prod_{1\leq i\leq m} M_i$ is real analytic in $t$, it suffices to show that each $M_i$ is real analytic in $t$.  If the subarc $\gamma_i$ corresponding to $M_i$ is contained in a (boundary) leaf of $\lambda$, then, by the construction/definition of $M_i$ in the proceeding paragraph, the Mobius transformation $M_i$ moves $i\in\mathbb H^2$ along the imaginary axis by the distance $t\ell_{Y}(\gamma_i)$, hence is real analytic.   We now consider the case where $\gamma_i$ is a subarc contained in some leaf of $\eta$.  As we mentioned earlier, we will express this $M_i$ as an infinite product of Mobius transformations corresponding to the subarcs of $\gamma_i\backslash\lambda$, show that each term in the product is real analytic in $t$, and prove that a specific sequence of finite approximations converges uniformly. 
+
+\bigskip
+Before that, we need some estimates on lengths of $\gamma_i\setminus \lambda$ leading to estimates on the Mobius transformations $M_i$ (here and in the next three paragraphs).
+   Notice that for any fixed $\epsilon'>0$, the number of components of $\gamma_i\backslash\lambda$ with length at least $\epsilon'$ is finite. In particular, there are only finitely many components of $\gamma_i\backslash\lambda$ not contained in the cusp region of $Y_t\backslash\lambda$.  Let $\wedge$ be an arbitrary cusp region of $Y\backslash\lambda$ with $\lambda_0\subset \lambda$ being one of the bounding ideal geodesics of $\wedge$.  Let $q_0$ be a point on $\lambda_0$. Let $\{q_{i_n}\}$ be the endpoints of $\gamma_i\backslash\lambda$ on $\lambda_0$, labelled in an increasing way according to their distances to the base point $q_0$ along $\lambda_0$. We label the components of $\gamma_i\backslash\lambda$ in $\wedge$ by $\hat\gamma_{i_n}$ such that the endpoint of $\hat\gamma_{i_n}$ on $\lambda_0$ is $q_{i_n}$. 
+
+Let $[a,b]\subset (0,\infty)$ be an arbitrary closed interval of finite length on which we will prove analyticity in $t$.  Let $r_0$ be the infimum of  the length of the shortest simple closed curves on $Y_t$ as $t$ varies in $[a,b]$. Since $Y_t$ varies continuously in $t$ on this compact set $[a,b]$, we see that $r_0>0$. After dividing $\gamma_i$ into smaller arcs if necessary, we may assume that the length of $\gamma_i$ is much smaller than $\frac{1}{2}r_0$. This implies there exists some constant $r>\frac{1}{2}r_0$ such that the hyperbolic distance on $Y_a$ between any pair of consecutive points of $\{q_{i_n}\}$ is at least $r$ (or else we would find a closed curve comprising a path in $\lambda_0$ and $\gamma_i$ of length less than $r_0$). To simplify the notation, since our attention is focused on a single arc $\gamma_i$, we can set $q_{i_n} = q_n$.
+
+ Since the induced map $Y_a\to Y_t$ expands by a factor of $\sqrt{t/a}$ along $\lambda$,  the distance $d_t(q_0,q_n)$ along $\lambda_0$ on $Y_t$ satisfies: $$d_t(q_0,q_n)=\sqrt{t/a}\cdot d_a(q_0,q_n)\geq \sqrt{t/a}nr.$$   Combining this with  \eqref{eq:pullback:metric:2} and Lemma \ref{lem:Minsky:decay},   we see  that the preimage of $\hat\gamma_{i_n}$ on $X$ under the map $f_t:X\to Y_t\backslash\lambda$ has $|\Hopf(f_t)|$-distance at least $C \sqrt{t/a}nr$ from the zeros  of $\Hopf(f_t)$ for some constant $C$ which is independent of $t\in[a,b]$: here the point is this. The arc $\hat\gamma_{i_n}$ has pre-image which is a bi-infinite vertical leaf in two vertical half-planes (possibly with some bi-infinite strips of finite height in between) which are being mapped to the cusp -- and since $\hat\gamma_{i_n}$ is located at least at hyperbolic distance $C \sqrt{t/a}nr$ into the cusp, it has preimage at least at a proportional distance in the $|\Hopf(f_t)|$-distance from some base point, such as the zeroes of the differential. Again by \eqref{eq:pullback:metric:2} and Lemma \ref{lem:Minsky:decay}, we see that the hyperbolic length of $\hat\gamma_{i_n}$ on $Y_t$ satisfies:
+\begin{equation}\label{eq:hat:gamma}
+	\ell(\hat\gamma_{i_n})\leq C e^{-C\sqrt{t/a}nr} \end{equation} 
+for some positive constant $C$ independent of $t\in[a,b]$.
+
+Fix a base point $x_0\in\H$ in the hyperbolic plane.
+Let $\mathbf{d}$ be  the complete, left invariant metric on $PSL(2,\R)$ defined as (cf. \cite{PapadopoulosTheret2007}):
+\begin{equation*}
+	\mathbf{d}(A,B):=\sup_{x\in\H}d_{\H}(Ax,Bx)e^{-d_\H(x,x_0)},\qquad\forall A,~B\in PSL(2,\R).
+\end{equation*}
+ For any $A\in PSL(2,\R)$, define  $\|A\|:=\mathbf{d}(Id,A)$. Let $\widehat M_{i_n}$ be the Mobius transformation corresponding to $\hat\gamma_{i_n}$ defined similarly as $M_i$.  By \eqref{eq:hat:gamma}, we see that there exists another constant $C'$, independent of $t\in[a,b]$, such that $\|\widehat M_{i_n}\|\leq C' e^{-C\sqrt{t/a}nr}$. In particular,  there exist two   positive constants $ C_1$ and $C_2$  such that for any $t\in [a,b]$ and any $n\geq1$, such that
+\begin{equation}\label{eq:small:M}
+	\|\widehat M_{i_n}\|\leq C_1 e^{-C_2 n}.
+\end{equation}
+From this we infer that the distance to $Id\in PSL(2,\R)$ from any finite product of matrices in $\{\widehat M_{i_n}\}$ is bounded from above by $C_1\sum_{n\geq1}e^{-C_2n}=C_1(1-e^{-C_2})^{-1}.$
+
+\bigskip
+We now return to the construction of $M_i$, the monodromy corresponding to $\gamma_i$ as an infinite product (recall that $\{\hat\gamma_{i_n}\}$ are the components of $\gamma_i\backslash\lambda$, here relaxing the notation to allow the components $\{\hat\gamma_{i_n}\}$ to be subsets of any one of the finitely many cusp regions. [because there are only finitely many cusp regions, the estimates of the previous paragraphs continue to hold]).
+For each $m\geq1$, consider the (finite) subset $I_m$ of $\{\hat\gamma_{i_n}\}$ which comprises those $\hat\gamma_j$ whose length is at least $1/m$.  let $\mathbb M_m$ be  the product of those $\widehat M_{i_n}$ corresponding to $\hat\gamma_{i_n}\in I_m$, according to the order inherited from the orientation of $\gamma_i$ (recall that $\hat\gamma_{i_n}\subset \gamma_i$ ). In particular, $\mathbb M_{m+1}$ is obtained from $\mathbb M_m$ by inserting finitely many  $\widehat M_{i_n}$ corresponding to $\hat\gamma_{i_n}\in I_{m+1}$.  Applying a standard calculation using \eqref{eq:small:M} as in \cite[the proof of Proposition 3.15 in Page 161-162]{PapadopoulosTheret2007}, we see that $\mathbb M_m$ converges uniformly in $t\in[a,b]$, where the limit is exactly   the Mobius transformation $M_i$ corresponding to $\gamma_i$ (recall that $\{\hat\gamma_{i_n}\}$ are the components of $\gamma_i\backslash\lambda$). For each $\hat{\gamma}_{i_n}$, there is exactly one $j_n\in\{1,2,\cdots,k\}$ such that the segment $\hat{\gamma}_{i_n}$ is contained in the component  $Y^{j_n}_t$ of $Y_t\backslash\lambda$. 
+
+By Lemma \ref{lem:analyticity1} both $Y^{j_n}_t$ and the realization $f^{j_n}_t\circ (f^{j_n}_1)^{-1}(\hat{\gamma}_{i_n})$ of $\hat{\gamma}_{i_n}$ on $Y^{j_n}_t$ are both real analytic in $t$. Therefore, the Mobius transformation $\widehat{M}_{i_n}$ corresponding to $\hat{\gamma}_{i_n}$ is real analytic in $t$. Combined with the uniform convergence, this proves that $M_i$, as the limit of $\mathbb M_m$, is analytic in $t\in(a,b)$. Consequently, the monodromy of $\alpha$, as a product of finitely many $M_i$, varies analytically in $t$.  Since $Y_t$ is determined by finitely many such $\alpha$, this implies that $Y_t$ is analytic in $t\in(a,b)$. The arbitrariness of $[a,b]\subset (0,\infty)$ then implies that $Y_t$ varies analytically in $t\in(0,\infty)$.
+\end{proof} 
+
+
+
+
+
+\begin{definition}
+    Given a closed hyperbolic surface $Y\in\T(S)$, a geodesic lamination $\lambda$ on $Y$, and a harmonic diffeomorphism $f:X\to Y\backslash\lambda$ from some (possibly disconnected) punctured Riemann surface. The path 
+    \begin{equation*}
+        \PSL_{Y,\lambda,f}:(0,\infty)\to\T(S)
+    \end{equation*}
+    constructed in Theorem \ref{thm:generalized:stretchmap} is called a {\it piecewise harmonic stretch line} defined by the triple $(Y,\lambda,f)$.  The restriction to $[1,\infty)$ is called a {\it piecewise harmonic stretch ray} defined by $(Y,\lambda,f)$, denoted by $\PSR_{Y,\lambda,f}:[1,\infty)\to\T(S)$.
+\end{definition}
+From the construction, we see that $\PSL_{Y,\lambda,f}(1)=Y$. In particular, the piecewise harmonic stretch ray $\PSR_{Y,\lambda,f}$ starts at $Y$.  Each piecewise harmonic stretch line/ray admits a canonical orientation coming from the orientation of the positive real ray $\{t>0\}$. In that orientation, a piecewise harmonic stretch line is a (reparametrized) geodesic in the Thurston metric (Theorem \ref{thm:generalized:stretchmap}(b)). 
+
+
+
+We end this subsection with the following identification.
+\begin{lemma}\label{lem:id:PSR:SR} 
+    Let $Y\in\T(S)$  and $\lambda$ be a maximal geodesic lamination $\lambda$. Then for any harmonic diffeomorphism $f:X\to Y\backslash\lambda$   from a punctured Riemann surface $X$, the piecewise harmonic stretch line $\PSL_{Y,\lambda,f}$ and the Thurston stretch line $\SL_{Y,\lambda}$ (see Section \ref{subsec:stretch:maps} for definition) coincide.
+\end{lemma}
+\begin{proof} 
+   We begin with recalling the construction of the Thurston stretch line $\SL_{Y,\lambda}$. Let $Y^1,\cdots,Y^{4g-4}$ be the set of ideal triangles complementary to $\lambda$ on $Y$. Let $F$ be the horocyclic partial foliation of $\lambda$ on $Y$. On each component $Y^i$, the horocycle partial foliation $\hat F^i:=F|_{Y^i}$ foliates $Y^i$ except for a central region bounded by three pairwise tangent horocyclic arcs meeting each boundary edge of $Y^i$ perpendicularly.  Let $F^i$ be a measured foliation obtained from $\hat{F}^i$ by pushing the leaves of $\hat{F}^i$ toward the central region of $Y^i$ while keeping endpoints on $\partial Y$ invariant and keeping the resulting leaves orthogonal to $\partial Y^i$. Note that any two thus obtained $F^i$'s differ by an isotopy of $Y^i$ fixing $\partial Y^i$ pointwise. The transverse measure on $F^i$ is defined as follows. For any arc $\tau$ on $Y^i$ that is transverse to $F^i$, there exists exactly one boundary geodesic of $Y^i$, to which we may  project $\tau$ along leaves of $F^i$.  The transverse measure on $\tau$ is then defined to be the hyperbolic length of the projection of $\tau$ to that geodesic. 
+   
+   
+   
+   Let $X^1,\cdots,X^{4g-4}$ be the corresponding components of $X$ and $f^i:X^i\to Y^i$ be the restriction of $f$ to $X^i$. Note that for each $i$, the Riemann surface $X^i$ is conformally the complex plane. That $Y^i$ is an ideal triangle implies that the Hopf differential $\Phi^i$ of $f^i$ is a linear polynomial, that is, $\Phi^i=a^i(z-b^i)dz^2$ for some pair of complex numbers $(a^i,b^i)$ (item (i) of Lemma \ref{lem:Hopf:differential}). The critical graph of the horizontal measured foliation of $\Phi^i$ is a tripod, whose complement consists of three half-planes. In particular, the horizontal foliation is symmetric about each of the three half-infinite critical leaves.  On the other hand, each ideal triangle is symmetric about any of the three half-infinite geodesic rays $\{h^{i1},h^{i2},h^{i3}\}$, where each starts perpendicularly from a boundary edge and converges to the opposite ideal point. Applying Theorem \ref{thm:parametrization} to the triple $(X^i,Y^i,\Phi^i)$ with respect the principal part given by $\Phi^i$, we see that the harmonic diffeomorphism $f^i:X^i\to Y^i$ is symmetric about each of $\{h^{i1},h^{i2},h^{i3}\}$. Accordingly, the pushforward $V^i$ of the vertical foliation of $\Phi^i$ is also symmetric about each of $\{h^{i1},h^{i2},h^{i3}\}$. By Lemma \ref{lem:intersection:extend}, the transverse measure on $V^i$  coincides with half of the projection to boundary geodesics of $Y^i$. More precisely, for any arc $\tau$ on $Y^i$ that is transverse to $V^i$, there exists exactly one boundary geodesic of $Y^i$, to which we may project $\tau$ along leaves of $V^i$. By Lemma \ref{lem:intersection:extend}, the transverse measure on $\tau$ equals half of the hyperbolic length of the projection of $\tau$ to that geodesic. 
+   
+   Combining the discussion in the preceding two paragraphs, we see that  $2V^i$ and $F^i$ 
+   differ by an isotopy of $Y^i$ fixing $\partial Y^i$ pointwise. This also holds for $2tV^i$ and $tF_i$ for any $t>0$. Therefore, the double of the extended foliation $tV$ obtained from $tV^1,\cdots,tV^{4g-4}$ via Lemma \ref{lem:glue:foliation} also differs from $tF$ by an isotopy of $Y$  that fixes $\cup_i\partial Y^i$ pointwise. This implies that for each $t>0$, the surface $\PSL_{X,\lambda,f}(t)$ and $\SL_{Y,\lambda}(t)$ coincide since both of them are obtained from gluing ideal triangles with the same transverse measured foliation $tF=2t V$.
+\end{proof}
+
+%======================
+%======================
+\subsection{Limits of piecewise harmonic stretch lines}
+Recall that every piecewise harmonic stretch line  is directed.  We next prove a proposition that will be useful when we define canonical harmonic stretch lines from given base points to points on the Thurston boundary of \tec space in Section~\ref{sec:exponential}. 
+\begin{proposition} \label{prop:convergencestretchlines:PML}
+ Let $Y\in\T(S)$ be a closed hyperbolic surface and $\lambda$ a geodesic lamination on $Y$. Let $f:X\to Y\setminus\lambda$ be a harmonic diffeomorphism from some punctured surface $X$. Let $\beta$ be the pushforward to $Y$ of the vertical foliation of $\Hopf(f)$. Then the piecewise harmonic stretch line determined by $(Y,\lambda,X,f)$ converges to $[\beta]\in\PML(S)$ in the Thurston compactification in the forward direction. 
+\end{proposition}
+
+\begin{proof}
+ Let $\PSL$ be the piecewise harmonic stretch line
+ determined by $(Y,\lambda,X,f)$. Let $\widehat{Y}_t$ be the (possibly disconnected) crowned hyperbolic surface determined by the pair $(X,t\Hopf(f))$ by Theorem \ref{thm:parametrization}.  Let $Y_t\in\PSL$ be the hyperbolic surface such that $Y_t\setminus\lambda=\widehat{Y}_t$.
+ Let $\alpha$ be an arbitrary simple closed curve on $Y$. Consider the pushforward to $Y$ of the horizontal and vertical foliations of $\Hopf(f)$. By Lemma \ref{lem:glue:foliation}, the pushforward of the vertical foliation extends to a unique measured foliation on the whole surface $Y_t$. For any $\epsilon>0$, let $\alpha^*$  be a representative of $\alpha$ satisfying the following:
+  \begin{itemize}
+      \item $\alpha^*$ consists of segments of the pushforward of horizontal and vertical foliations of $\Hopf(f)$ alternatively, 
+    \item $\alpha^*$  avoids the zeros  of $\Hopf(f)$, 
+    \item $\alpha^*$ almost realizes the  (minimal) intersection number with $\beta$, the vertical foliation  of $\Hopf(f)$, namely 
+     \begin{equation}\label{eq:almost:minimal} \left|\int_{\alpha^*}|\mathrm{Re}\sqrt{\Hopf(f)}|-i(\alpha,\beta)\right|<\epsilon. 
+     \end{equation}
+  \end{itemize}
+  To see such a $\alpha^*$ exists, let $\alpha'$ be a representative of $\alpha$ which realizes the minimal intersection number with $\beta$, that is, $\int_{\alpha^*}|\mathrm{Re}\sqrt{\Hopf(f)}|=i(\alpha,\beta)$.  Next, we deform $\alpha'$ to get a new representative $\alpha''$ that consists of segments of the pushforward of horizontal and vertical foliations of $\Hopf(f)$ alternatively. Then $\alpha''$ also realizes the minimal intersection number with $\beta$. Finally, at each zero of $\Hopf(f)$ on $X$, we pick a polygon $Q$ consisting of  horizontal and vertical segments alternatively each of which is of distance $\epsilon'\ll\epsilon$ to the enclosed zero under the flat metric induced by the Hopf differential $\Hopf(f)$, and then push the subsegments of $\alpha''$ inside the image $f(Q)$ of this polygon to the boundary of $f(Q)$;  here the choice of $\epsilon'$ depends on $\alpha$. This gives the desired representative $\alpha^*$.
+  
+  Let $d>0$ be the distance of $f^{-1}(\alpha^*)$ to the zeros of $\Hopf(f)$. 
+  Let $K_v$ be the number of vertical segments of $\alpha^*$. Then by (\ref{eq:pullback:metric:2}) and Lemma \ref{lem:Minsky:decay}, for  $t>0$ sufficiently large, the total length $ \mathrm{Length}_{Y_t}(^{v}\alpha^*)$ of vertical segments of $\alpha^*$ with respect to the hyperbolic metric $Y_t\in \PSL$ satisfies:
+    \begin{eqnarray}
+    \nonumber
+  \mathrm{Length}_{Y_t}(^v \alpha^*)
+  &\leq& 
+  K_v \int_{td}^{\infty} 2 \sinh^{-1}(\chi(Y)/s^2) \exp(-s)ds\to0, \text{ as } t\to+\infty. 
+  \end{eqnarray} 
+  and the total length $ \mathrm{Length}_{Y_t}(^{h}\alpha^*)$ of horizontal segments of $\alpha^*$ with respect to the hyperbolic metric $Y_t\in \PSL$ satisfies:
+  \begin{eqnarray*}
+    \nonumber
+  \mathrm{Length}_{Y_t}(^h \alpha^*)
+  &\leq& 
+ 2 \int_{\alpha^*}|\mathrm{Re}\sqrt{t\Hopf(f)}|(1+{ \exp(-td)\sinh^{-1}(\chi(Y)/(td)^2) })\\
+  &\to& 2\sqrt{t} \int_{\alpha^*}|\mathrm{Re}\sqrt{\Hopf(f)}| , \text{ as }t\to+\infty.
+  \end{eqnarray*} 
+  Therefore, the length $\mathrm{Length}_{Y_t}(\alpha^*)$ of $\alpha^*$ on $Y_t$ satisfies: \begin{eqnarray*}
+  \limsup_{t\to+\infty}  \frac{\mathrm{Length}_{Y_t}(\alpha^*)}{\sqrt{t}}
+  &=&\limsup_{t\to+\infty}  \frac{\mathrm{Length}_{Y_t}(^v\alpha^*)+\mathrm{Length}_{Y_t}(^h\alpha^*)}{\sqrt{t}}\\
+  &\leq& 2\int_{\alpha^*}|\mathrm{Re}
+  \sqrt{\Hopf(f)}|.
+  \end{eqnarray*}
+  Hence the length of the geodesic representative of $\alpha$ on $Y_t$ satisfies:
+  \begin{equation}\label{eq:length:alpha*:upper}
+   \limsup_{t\to+\infty}  \frac{\ell_{Y_t}(\alpha)}{\sqrt{t}}\leq 
+     \limsup_{t\to+\infty}  \frac{\mathrm{Length}_{Y_t}(\alpha^*)}{\sqrt{t}}
+  \leq 2\int_{\alpha^*}|\mathrm{Re}
+  \sqrt{\Hopf(f)}|.
+  \end{equation}
+  On the other hand, by (\ref{eq:pullback:metric:2}),  \begin{eqnarray*}
+  {\ell_{Y_t}(\alpha)}
+  \geq2\int_{\alpha^*}|\mathrm{Re}\sqrt{t\Hopf(f)}|
+  = 2\sqrt{t}\int_{\alpha^*}|\mathrm{Re}\sqrt{\Hopf(f)}|.
+  \end{eqnarray*}
+  Combined with (\ref{eq:length:alpha*:upper}), this implies that 
+  \begin{eqnarray*}
+  \lim_{t\to+\infty}  \frac{\ell_{Y_t}(\alpha)}{\sqrt{t}}
+  =2\int_{\alpha^*}|\mathrm{Re}
+  \sqrt{\Hopf(f)}|. 
+  \end{eqnarray*}
+  It then follows from (\ref{eq:almost:minimal})
+ and the arbitrariness of $\epsilon$ that 
+ \begin{eqnarray*}
+  \lim_{t\to+\infty}  \frac{\ell_{Y_t}(\alpha)}{\sqrt{t}}
+  =2i(\alpha,\beta).
+  \end{eqnarray*}
+  This proves that $Y_t$ converges to $[\beta]\in\PML(S)$ as $t\to+\infty$.
+ \end{proof}
+
+%=============================
+
+ 
+
+  \subsection{Generalized maximum principle} 
+  To prove Lemma \ref{lem:bounded:lip}, we need the following generalized maximum principle from \cite{ChengYau1975}.
+  
+\begin{theorem}[\cite{ChengYau1975}Theorem 3 and Theorem 8]\label{thm:generalized:maximum}
+  Let $M$ be a complete noncompact manifold with Ricci curvature bounded from below by $-K$ for some constant $K\geq0$. Let $u$ be a $C^2$ function on $M$.
+  \begin{enumerate}[(I)]
+    \item If $u$ is bounded from above, then there  exists a sequence of points $p_k\in M$ such that
+       \begin{eqnarray*}
+       % \nonumber % Remove numbering (before each equation)
+         \lim_{k\to\infty}u(p_k)=\sup_{p\in M} u(p), &
+         \lim_{k\to\infty}|\nabla u(p_k)|=0,&
+         \limsup_{k\to\infty} \Delta u(p_k)\leq0.
+       \end{eqnarray*}
+    \item If  $u$ satisfies the differential inequality $\Delta u\geq f(u)$, where $f$ is a function on $\R$ with the property that there exists a continuous non-decreasing function $g$ positive on some interval $[a,\infty)$ such that:
+        \begin{equation*}
+          \liminf_{t\to\infty}\frac{f(t)}{g(t)}>0
+        \end{equation*}
+        and
+        \begin{equation*}
+          \int_{b}^{\infty}\left(\int_{a}^{t}
+          g(\tau)d\tau\right)^{-1/2}dt<\infty ~~\text{ for some } b\geq a,
+        \end{equation*}
+        then $u$ is bounded from above. Furthermore, if $f$ is lower semi-continuous, $f(\sup u)\leq0$.
+  \end{enumerate}
+  \end{theorem}
+
+\subsection{Geometry of harmonic map rays from degenerated surfaces} \label{sec:stretchline:construction:degenerate}
+ To prove Lemma \ref{lem:bounded:lip}, we need a generalization of \cite[Proposition 4.3]{Wolf1989}.  Before that we need to recall some notation.   Let $(M,\sigma|dz|^2)$ be the hyperbolic plane or the complex plane and $(\H^2,\rho|dw|^2)$ the hyperbolic plane. Let $f_t:M\to (\H^2,\rho|dw|^2) $ be a harmonic diffeomorphism with Hopf differential $t\Phi$. Recall the conformal energy density $\mathcal{H}_t=\frac{\rho(f_t)}{\sigma}|\frac{\partial f_t}{\partial z}|^2$, the anti-conformal energy density $\mathcal{L}_t=\frac{\rho(f_t)}{\sigma}|\frac{\partial f_t}{\partial \bar{z}}|^2$, the Laplacian operator 
+ $\Delta_\sigma=
+    \frac{4}{\sigma}\frac{\partial^2}
+    {\partial z\partial \bar{z}}$,  the Beltrami differential $\nu_t=\frac{(\partial f_t/\partial{\bar{z}})d\bar{z}}{(\partial f_t /\partial z)dz}$, and identities relating them \eqref{eq:density:H:L}--\eqref{eq:Phi}.  
+   
+\begin{proposition}\label{prop:monotonicity}
+  Let $(M,\sigma |dz|^2)$ be the hyperbolic plane $\H^2$ or the complex plane $\C$. Let $\Phi dz^2$ be a holomorphic quadratic differential on $M$; in the case where $M$ is the complex plane, we assume $\Phi$ is a polynomial.
+ Let $f_t: (M,\sigma |dz|^2)\to \H^2$ be a family of harmonic diffeomorphisms onto the corresponding images with Hopf differentials $\Phi_t=t\Phi$, where $t>0$.
+   Then the following statements hold, where  we use primes to indicate differentiation with respect to $t$. 
+    \begin{enumerate}[(i)]
+      \item For any $p\in M$, ${\mh'_t}(p)\geq0$.
+      \item For any $p\in M$ ${\ml'_t}(p)\geq0$.
+      \item For any $p\in M$, $|\nu_t|'(p)\geq0$, and   ${|\nu_t|'}(p)>0$ if  $\Phi(p)\neq 0$.
+      \item The function $\frac{|\nu_t|'}{|\nu_t|}(p)$ extends to a bounded positive analytic function on $M$. In particular, for any compact subset $N$ of $M$, there exists a constant $\epsilon>0$, such that $\frac{|\nu_t|'}{|\nu_t|}(p)>\epsilon$ for any $p\in N$.
+    \end{enumerate}
+    \end{proposition}
+    
+    
+    
+   \begin{proof}
+      The idea is to use the maximum principle and the generalized maximum principle.
+
+      Notice that for any fixed $t\geq 0$,
+      \begin{equation}\label{eq:H:inf}
+        \inf_{p\in M} \mh_t(p) >0.
+      \end{equation}
+      In fact,  if $M$ is the hyperbolic plane, then it follows from \cite[Theorem 12 and Proposition 10]{Wan1992a} that $\mh_t (p)\geq 1$ for all $t\geq0$ and all $p\in M$. If $M$ is the complex plane, since $\Phi$ is a nonconstant polynomial, then by (\ref{eq:quadratic:norm}), since $\mh_t(p)\geq\ml_t(p)$ (notice $f_t$ is orientation-preserving), we have that
+      $\mh_t(p)\geq t|\Phi(p)|\to\infty$, as $p\to\infty$. In particular, there exists $R>0$, such that $\mh_t(p)>1$ for all $|p|>R$. On the other hand, on $\{p\in\C:|p|\leq R\}$, we have that $\mh_t(p)$ is positive and continuous.  Therefore, in both cases, (\ref{eq:H:inf}) holds.
+
+   \vskip 5pt
+     First, we  show that ${\mh'_t}(p)\geq0$ for all $p\in M$. To this end, it is equivalent to show that for any fixed $p\in M$,  $\mh_t(p)$ is an increasing function of $t>0$.  For any $0<t<s$, let $\mw_t=\frac{1}{2}\log \mh_t$, then by (\ref{eq:Bochner:H}), we have the Bochner-type equations: 
+     \begin{eqnarray}
+     % \nonumber % Remove numbering (before each equation)
+       \Delta_\sigma \mw_t&=& e^{2\mw_t} -\frac{t^2|\Phi|^2}{\sigma^2}  e^{-2\mw_t}+K(\sigma) \label{eq:Bochner:W},\\
+         \Delta_\sigma \mw_s&=& e^{2\mw_s} -\frac{s^2|\Phi|^2}{\sigma^2}  e^{-2\mw_s} + K(\sigma)\notag.
+     \end{eqnarray}
+     By subtracting the two equations, we get
+     \begin{equation*}
+      \Delta_\sigma( \mw_t-\mw_s)= (e^{2\mw_t}-e^{2\mw_s}) -\frac{t^2|\Phi|^2}{\sigma^2}  e^{-2\mw_t}
+      +\frac{s^2|\Phi|^2}{\sigma^2}  e^{-2\mw_s}.
+     \end{equation*}
+     Let $\tilde{\sigma} = \tilde{\sigma}(s,z):=\sigma e^{2\mw_s}|dz|^2$ and $\eta:=\mw_t-\mw_s$. Then
+      \begin{eqnarray}
+      \Delta_{\tilde{\sigma}}\eta&=& e^{2\eta}-1 -\frac{t^2}{s^2} |\nu_s|^2  e^{-2\eta}
+      +|\nu_s|^2 \qquad (\text{ by }(\ref{eq:Phi}))
+      \label{eq:laplacian:eta}\\
+      &\geq&  e^{2\eta}- e^{-2\eta}-1\qquad \qquad(\text{ since } |\nu_s|\leq 1).\nonumber
+     \end{eqnarray}
+      Recall that $\tilde{\sigma} = \tilde{\sigma}(s)$ is a complete metric with curvature bounded from below: indeed, for fixed $s$,
+     \begin{eqnarray}
+       \nonumber K(\tilde{\sigma})&=&-2\Delta_{\tilde{\sigma}}\log \tilde{\sigma}\\
+       \nonumber  &=&
+      - \frac{2\sigma}{\tilde{\sigma}}
+     \Delta_\sigma (\log\sigma+2\mw_s)\\
+    \nonumber  &=&- e^{-2\mw_s}
+     (2\Delta_\sigma \log\sigma+4\Delta_\sigma\mw_s)\\
+   \nonumber   &{=}&-e^{-2\mw_s}\left(-K(\sigma)+ 4 e^{2\mw_s} -4\frac{s^2|\Phi|^2}{\sigma^2}  e^{-2\mw_s}+4K(\sigma)\right)\quad({\text{by }(\ref{eq:quadratic:norm},\ref{eq:Bochner:H})})\\
+   \nonumber   &{=}&-3K(\sigma)e^{-2\mw_s}-4+4|\nu_s|^2 \qquad \qquad\qquad \qquad({\text{by }(\ref{eq:Phi})})\\
+          &\geq&-4 .\qquad\qquad(\text{since } K(\sigma)\in\{0,-1\})
+   % \nonumber   &\geq&-5e^{-2\mw_s}-4+4|\nu_s|^2
+      %\qquad\qquad(\text{since } K(\sigma)\in\{0,-1\})\\
+   %\nonumber   &=&-\frac{5}{\mh_s}-4+4|\nu_s|^2\\
+  % \nonumber   &\geq&-\frac{5}{\mh_s}-4\\
+  %   &\geq&-\frac{5}{\inf_{p\in M}\mh_s(p)} -4>-\infty. \qquad\qquad (\text{by (\ref{eq:H:inf})})
+\label{eq:curv:tilde:sigma}
+     \end{eqnarray}
+     It then follows from Theorem \ref{thm:generalized:maximum} by  taking $f(t)=e^{2t}-e^{-2t}-1$ and $g(t)=e^{2t}$,  that $\bar{\eta}:=\sup_{p\in M} \eta(p)<+\infty$.  Combining this boundedness with item (I) of Theorem \ref{thm:generalized:maximum} and the fact that the curvature of $\tilde\sigma$ is bounded from below \eqref{eq:curv:tilde:sigma}, we see that there exists a sequence $p_k\in M$, such that
+     \begin{equation*}
+       \lim_{k\to\infty}\eta(p_k)=\bar{\eta}=\sup_{p\in M}\eta(p),\qquad
+      \limsup_{k\to\infty}
+       \Delta_{\tilde{\sigma}}\eta(p_k)\leq0.
+     \end{equation*}
+     By taking a subsequence if necessary, we can assume that
+     \begin{equation*}
+       \lim_{k\to\infty}|\nu_s(p_k)|^2=a\in[0,1].
+     \end{equation*}
+     It then follows from (\ref{eq:laplacian:eta}) that
+     \begin{eqnarray*}
+       0&\geq & \limsup_{k\to\infty}\Delta_{\tilde{\sigma}}\eta (p_k) \\
+       &=& \limsup_{k\to\infty}\left( e^{2\eta(p_k)}-1 -\frac{t^2}{s^2} |\nu_s(p_k)|^2  e^{-2\eta(p_k)}
+      +|\nu_s(p_k)|^2 \right)\\
+       &=& e^{2\bar{\eta}}-\frac{t^2}{s^2}a
+       e^{-2\bar{\eta}}-1+a\\
+       &\geq &  e^{2\bar{\eta}}-a
+       e^{-2\bar{\eta}}-1+a \qquad (\text{ since } 0<t<s)
+     \end{eqnarray*}
+     which implies that $\bar{\eta}\leq0$.
+     Therefore,
+     \begin{equation*}
+       \mw_t(p)-\mw_s(p)=\eta(p)\leq \bar{\eta}\leq0
+     \end{equation*}
+     Hence, $\mh_t(p)\leq\mh_s(p)$ for all $p\in M$. Equivalently, ${\mh'_t}(p)\geq 0$ for all $p\in M$.
+
+\vskip 5pt
+      Next, we show that ${\ml'_t}(p)\geq 0$ for all $p\in M$.  Notice that $t^2|\Phi|^2/\sigma^2 =\mh_t\ml_t$ and $s^2|\Phi|^2/\sigma^2 =\mh_s\ml_s$
+    Then \begin{equation}
+       \label{eq:HL:st}    \frac{\ml_t}{\ml_s}(p)=\frac{t^2}{s^2} \frac{\mh_s}{\mh_t}(p),\qquad \Phi(p)\neq0
+         \end{equation}
+         extends to  a well-defined analytic function on the whole surface $M$, still denoted by $\frac{\ml_t}{\ml_s}(p)$ for simplicity.
+    Let $\delta(p)=\frac{1}{2}\log\frac{\ml_t}{\ml_s}(p)$. The  equation above implies that $\delta(p)=\log{\frac{t}{s}}+\frac{1}{2}\log\frac{\mh_s}{\mh_t}(p)$. It then follows that
+      \begin{eqnarray}
+      \Delta_{{\sigma}}\delta&=&\frac{1}{2} \Delta_\sigma \log\mh_s -\frac{1}{2} \Delta_\sigma \log\mh_t\\
+      &=& \mh_s-\mh_t-\frac{s^2|\Phi|^2}{\sigma^2}\mh_s^{-1}+
+      \frac{t^2|\Phi|^2}{\sigma^2}\mh_t^{-1}.
+     \end{eqnarray}
+     Let  $\hat{\sigma}:=\sigma {\mh_t}|dz|^2$, then
+     \begin{eqnarray*}
+     % \nonumber % Remove numbering (before each equation)
+       \Delta_{\hat{\sigma}}\delta 
+       &=& \frac{\mh_s}{\mh_t}-1-\frac{s^2|\Phi|^2}{\sigma^2\mh_s\mh_t}
+       +\frac{t^2|\Phi|^2}{\sigma^2\mh_t^2}\\
+         &=& \frac{\mh_s}{\mh_t}-1-\frac{t^2|\Phi|^2}{\sigma^2\mh_t^2}
+       \frac{s^2}{t^2}\frac{\mh_t}{\mh_s}
+       +\frac{t^2|\Phi|^2}{\sigma^2\mh_t^2}\\
+       &{=}& \frac{\mh_s}{\mh_t}-1-|\nu_t|^2
+       \frac{s^2}{t^2}\frac{\mh_t}{\mh_s}+|\nu_t|^2 \qquad({\text{by } (\ref{eq:Phi})})\\
+       &{=}& \frac{s^2}{t^2}e^{2\delta}-1-|\nu_t|^2 e^{-2\delta}+|\nu_t|^2\qquad({\text{by }(\ref{eq:HL:st})})\\
+       &\geq&\frac{s^2}{t^2}e^{2\delta}-1- e^{-2\delta}.
+     \end{eqnarray*}
+    By applying an argument similar to the one for the case of $\eta$, we see that $\sup_{p\in M}\delta<0$. In particular, $\ml_t<\ml_s$ for all $0\leq t<s$ and all $p\in M$ with $\Phi(p)\neq0$. This implies that $\ml_t'(p)\geq0$ for all $t\geq0$ and all $p\in M$ with $\Phi(p)\neq0$. It then follows from continuity of $\ml_t'$ that  $\ml_t'(p)\geq0$ for all $t\geq0$ and all $p\in M$.
+
+     It remains to show item (iii) and item (iv).    Suppose that $\Phi(p)\neq0$.  Taking derivatives respect to $t$ for (\ref{eq:quadratic:norm}) and (\ref{eq:Phi}), we see that 
+     \begin{eqnarray}
+         \label{eq:sum:HL} \frac{{\mh}'_t}{\mh_t}(p)+ \frac{{\ml}'_t}{\ml_t}(p)&=&\frac{2}{t},\\
+         \label{eq:sum:HV} \frac{{\mh}'_t}{\mh_t}(p)+ \frac{{|\nu|_t}'}{|\nu_t|}(p)&=&\frac{1}{t}.
+        \end{eqnarray}
+        Therefore, for any fixed $t>0$, both $ \frac{{\ml}'_t}{\ml_t}$ and $\frac{{|\nu|}'_t}{|\nu|_t}$ extend to be bounded non-negative analytic functions on the whole of $M$. We next improve this bound on $ \frac{{\ml}'_t}{\ml_t}$.
+        
+         Applying  Theorem \ref{thm:generalized:maximum} to $ \frac{{\mh}'_t}{\mh_t}$, which is a bounded non-negative analytic function by (\ref{eq:sum:HL}), we see that there exists a sequence of points $p_k\in M$ with $p_k\to\infty$, such that
+        \begin{equation}\label{eq:log:H:maximum}
+          \lim_{k\to\infty}\frac{{\mh}'_t}{\mh_t}(p_k)
+          =\sup_{p\in M}\frac{{\mh}'_t}{\mh_t}(p),
+          ~~\limsup_{k\to\infty}
+          \Delta_\sigma\frac{{\mh}'_t}{\mh_t}(p_k)\leq0.
+        \end{equation}
+       Therefore,
+        \begin{eqnarray*}
+        % \nonumber % Remove numbering (before each equation)
+        &&2\sup_{p\in M}\frac{{\mh}'_t}{\mh_t}(p)-\frac{2}{t}\\
+        &=&
+         \lim_{k\to\infty} \left( 2\frac{{\mh}'_t}{\mh'_t}(p_k)-
+          \frac{2}{t} \right)\\ &=&
+          \lim_{k\to\infty} \left( \frac{{\mh}_t'}{\mh_t}(p_k)-
+         \frac{{\ml}_t'}{\ml_t}(p_k) \right) \\
+          &\leq&
+          \lim_{k\to\infty} \left( \frac{{\mh}_t'}{\mh_t}(p_k)-
+         \frac{{\ml}_t'}{\mh_t}(p_k) \right)  \qquad (\text{since } \mh_t>\ml_t\geq0 \text{ and } \ml_t'\geq0)\\
+          &=&\lim_{k\to\infty}
+         \frac{\frac{1}{2}\Delta_\sigma  \frac{{\mh}_t'}{\mh_t}(p_k)}{\mh_t(p_k)}
+          \qquad ( \text{by } (\ref{eq:Bochner:H}))
+          \\
+          &\leq &0. \qquad\qquad\qquad(\text{by } (\ref{eq:H:inf}),(\ref{eq:log:H:maximum}))
+        \end{eqnarray*}
+        Consequently,
+        \begin{equation}\label{eq:H:up}
+          \sup_{p\in M} \frac{{\mh}'_t}{\mh_t}(p)\leq
+          \frac{1}{t}.
+        \end{equation}
+        Next, we claim that 
+        \begin{equation}
+          \label{eq:H:strictub} \frac{{\mh}'_t}{\mh_t}(p)<
+          \frac{1}{t}
+        \end{equation}
+        holds for any $p\in M$. Suppose to the contrary that there exists some $p_0\in M$ such that 
+          $ \frac{{\mh}'_t}{\mh_t}(p_0)=\frac{1}{t}$. Combined with (\ref{eq:H:up}), this implies that 
+           \begin{equation*}
+      \Delta_\sigma \frac{{\mh}'_t}{\mh_t}(p_0)
+      \leq0.
+        \end{equation*}
+    It then follows from (\ref{eq:Bochner:H})  that
+        \begin{equation*}
+     \mh_t'(p_0)-\ml'_t(p_0)= \Delta_\sigma \frac{{\mh}'_t}{\mh_t}(p_0)
+      \leq0,
+        \end{equation*}
+        which implies that $\mh_t'(p_0)\leq\ml_t'(p_0)$.  Combined with (\ref{eq:sum:HL}) and the fact that $\mh_t(p_0)>\ml_t(p_0)$, this yields that 
+        \begin{equation*}
+          \frac{{\mh}'_t}{\mh_t}(p_0)<
+          \frac{1}{2}\left(\frac{{\mh}'_t}{\mh_t}(p_0)
+          +\frac{{\ml}'_t}{\ml_t}(p_0)\right)=\frac{1}{t}.
+        \end{equation*}
+        This contradicts the assumption that $\frac{\mh_t'}{\mh_t}(p_0)=\frac{1}{t}$.  Hence 
+        \begin{equation*}
+     \frac{{\mh}'_t}{\mh_t}(p)<
+          \frac{1}{t}, \forall p\in M \text{ and }\forall t>0.
+        \end{equation*}
+        It then follows from (\ref{eq:sum:HV}) that
+        \begin{equation*}
+          \frac{|\nu_t|'}{|\nu_t|}(p)=\frac{1}{t}- \frac{{\mh}'_t}{\mh_t}(p)>0, \qquad \forall p\in M \text{ and } \forall t>0.
+        \end{equation*} 
+        Combined with the continuity of $        \frac{|\nu_t|'}{|\nu_t|}$, this  proves (iii) and (iv).   
+   \end{proof}
+
+
+\begin{proof}[Proof of Lemma \ref{lem:bounded:lip}]
+ Let $p\in {X}\backslash D$ be an arbitrary point with $\Phi(p)\neq0$. 
+ By the third item of Proposition \ref{prop:monotonicity}, we see that $|\nu_t|_p$ is a strictly  increasing function of $t\in(0,\infty)$. Therefore,  the function  $\G(p,t):=\log (1/|\nu_t(p)|)$  is a strictly decreasing function of $t\in[0,\infty)$ at $p$ with $\Phi(p)\neq 0$. Recall that with respect to the canonical coordinate charts  $z=x+\i y$ of $\Phi$ near $p$,  the pullback metric of ${Y}_t$ by $f_t$  is:
+  \begin{equation}\label{eq:pullback}
+    2t(\cosh \G(p,t)+1)\d x^2+2t(\cosh \G(p,t)- 1)\d y^2.
+  \end{equation}
+   Then for any $s>t>0$, the Lipschitz constant of $f_s\circ (f_t)^{-1}$ at $f_t(p)$ satisfies 
+  $$ \mathrm{Lip} (f_s\circ (f_t)^{-1})|_{f_t(p)}\leq \max\left\{\sqrt{\frac{2s(\cosh \G(p,s)+1)}{2t(\cosh \G(p,t)+1)}}, \sqrt{\frac{2s(\cosh \G(p,s)-1)}{2t(\cosh \G(p,t)-1)}}\right\}
+  < \sqrt{\frac{s}{t}}.  $$
+  Combined with  Lemma \ref{lem:Minsky:decay}, this implies  that as $p$ approaches $D$, the set of punctures of $  {X\backslash D}$, we have that
+   $ \mathrm{Lip} (f_s\circ (f_t)^{-1})|_{f_t(p)}$  converges uniformly to $\sqrt{\frac{s}{t}}$.
+   
+  We now  consider Lipschitz constants of $f_s\circ f_t^{-1}$ at zeros of $\Phi$. Let $p_0$ be an arbitrary zero of $\Phi$. Then by (\ref{eq:Beltrami}), the value $\nu_t(p_0)=0$ for all $t\geq 0$.  Hence 
+\begin{equation}
+    \label{eq:G:diverge}
+    \G(p_0,t)=+\infty \text{ and }\lim_{p\to p_0}\G(p,t)=+\infty.  
+\end{equation}
+  Let $U$ be a small neighbourhood of $p_0$. By item (iv) of Proposition \ref{prop:monotonicity}, for any $0<t<s$, there exists $\epsilon>0$, such that $\frac{|\nu_r|'}{|\nu_r|}(p)>\epsilon$ for any $p\in U$ and any $r\in[t,s]$. It then follows by integrating this inequality that
+  \begin{equation}
+      \label{eq:nu:st}
+     \frac{|\nu_s|}{|\nu_t|}(p)=\exp(\log|\nu_s|(p)-\log|\nu_t|(p))>\exp(\epsilon(s-t))
+  \end{equation} 
+  holds for any $p\in U$.
+  Therefore, the Lipschitz constant of $f_s\circ (f_t)^{-1}$ at $f_t(p_0)$ satisfies
+  \begin{eqnarray*}
+  &&\mathrm{Lip} (f_s\circ (f_t)^{-1})|_{f_t(p_0)}\\
+   &=&\lim_{p\to p_0}\mathrm{Lip} (f_s\circ (f_t)^{-1})|_{f_t(p)} \\
+   &\leq& \lim_{p\to p_0} \max\left\{\sqrt{\frac{2s(\cosh \G(p,s)+1)}{2t(\cosh \G(p,t)+1)}}, \sqrt{\frac{2s(\cosh \G(p,s)-1)}{2t(\cosh \G(p,t)-1)}}\right\}\\
+   &=&\lim_{p\to p_0}\sqrt{\frac{s}{t} \frac{\frac{1}{|\nu_s|(p)}}{\frac{1}{|\nu_t|(p)}}} \qquad (\text{ by } (\ref{eq:G:diverge}))
+   \\
+   &=&\lim_{p\to p_0}\sqrt{\frac{s}{t} \frac{|\nu_t|(p)}{|\nu_s|(p)}}\\
+   &\leq & \sqrt{\frac{s}{t} \exp(-\epsilon(s-t))} \qquad (\text{ by } (\ref{eq:nu:st})) \\
+   &<& \sqrt{\frac{s}{t}}.
+  \end{eqnarray*}
+  This completes the proof.
+\end{proof}
+

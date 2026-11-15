@@ -1,0 +1,12 @@
+MATH416: a new sentence follows but the display ends with ','; the mark is dropped
+MATH447: set-builder or large bracket: relation inside the brackets was treated as opaque
+MATH458: set-builder or large bracket: relation inside the brackets was treated as opaque
+MATH577: set-builder or large bracket: relation inside the brackets was treated as opaque
+MATH598: piecewise definition; needs a cases node
+MATH599: piecewise definition; needs a cases node
+MATH600: piecewise definition; needs a cases node
+MATH864: piecewise definition; needs a cases node
+MATH937: piecewise definition; needs a cases node
+MATH1088: the sentence continues in lower case but the display ends with '.'; the mark is dropped
+MATH1161: set-builder or large bracket: relation inside the brackets was treated as opaque
+MATH1205: formula uses commands not understood: \intertext

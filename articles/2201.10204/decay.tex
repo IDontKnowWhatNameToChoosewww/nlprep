@@ -1,0 +1,165 @@
+\section{Improved excess decay}\label{s:improved-decay}
+
+In this section we prove Proposition \ref{p:decay-improved}. We first recall the following useful result.
+
+\begin{lemma} \label{l:height bound}
+Let $T$, $q$, and $\rho$ be as in Proposition \ref{p:decay-improved}. Then for every $r \leq \frac{\rho}{8}$
+\begin{equation}\label{e:height bound}
+\sup_{x \in \bC_{r}(q,\pi(q)) \cap \spt(T)} |\mathbf{p}_{\pi(q)^\perp}(x)| \leq C r \left( \bE^{no}(T,\bB_{8r}(q),\pi(q)) + r^2\bA^2 \right)^{\sfrac12} \,.
+\end{equation}
+In particular, 
+\begin{equation}\label{e:inclusion}
+    \bC_{r}(q,\pi(q)) \cap \spt(T) \subset \bB_{2r}(q)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Without loss of generality, suppose $q=0$, and let $\pi_0 = \pi(0)$. We shall simply write $\bC_r$ for $\bC_r(0,\pi_0)$. First, we recall the following $L^\infty - L^2$ estimate: 
+\begin{equation}\label{Linfty-L2}
+    \sup_{x\in \bC_r \cap \spt (T)} |\mathbf{p}_{\pi_0}^\perp(x)|^2 \leq C r^2 \left( r^{-(m+2)} \int_{\bC_{2r}} |\mathbf{p}_{\pi_0}^\perp(x)|^2\,d\|T\|(x) + r^2\bA^2 \right)\,.
+\end{equation}
+The validity of \eqref{Linfty-L2} is a simple consequence of the stationarity of the varifold $\|T\|$, so that the coordinates on the support of $T$ satisfy an elliptic PDE: the argument is due to Allard (see \cite[Theorem (6)]{Allard72}), and a proof can be found, for instance, in \cite[Lemma 1.7]{Spolaor}. Next, since $q=0$ is a point of density $Q=\frac{p}{2}$ we have by the Poincar\'e inequality (cf. e.g. \cite[Lemma 1.8]{Spolaor}) that
+\begin{equation}\label{poincare}
+\begin{split}
+    r^{-(m+2)} \int_{\bC_{2r}} |\mathbf{p}_{\pi_0}^\perp(x)|^2\,d\|T\|(x) &\le C\,\left( \bE (T,\bC_{4r}(0,\pi_0)) + r^2\bA^2 \right)\\
+    &\leq C\,\left( \bE^{no} (T,\bC_{8r}(0,\pi_0)) + r^2\bA^2 \right)\,,
+    \end{split}
+\end{equation}
+where $\bE(T,\bC_{4r}(0,\pi_0)):= (4\omega_m r)^{-1} \|T\|(\bC_{4r}(0,\pi_0)) - Q$, and where in the last inequality we have used \cite[Theorem 16.1]{DLHMS}. The estimate \eqref{e:height bound} is then an immediate consequence of \eqref{Linfty-L2} and \eqref{poincare}. Since $8r \leq \rho$, we can then apply \eqref{e:decay} to gain 
+\[
+\sup_{x\in \bC_r \cap \spt (T)} |\mathbf{p}_{\pi_0^\perp}(x)| \leq C r \frac{r^{\alpha/2}}{\rho^{\alpha/2}} \left( \bE^{no}(T,\bB_\rho) + \rho^2\bA^2 \right)^{1/2} \leq C r \varepsilon_1^{1/2}\,,
+\]
+which implies \eqref{e:inclusion} as soon as $\eps_1$ is sufficiently small.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{p:decay-improved}]
+We prove the decay in \eqref{e:decay-quadratic}, since \eqref{e:decay-height} is a simple consequence of the former and \eqref{e:height bound}. Thanks to \eqref{e:inclusion}, it is easy to check that 
+\[
+\bE^{no} (T, \bC_r (q, \pi (q))) \leq 2^m \bE^{no} (T, \bB_{2r} (q), \pi (q)) 
+\leq 2^m \bE^{no} (T, \bC_{2r} (q, \pi (q)))\, .
+\]
+We will therefore aim at proving the decay with the cylindrical excess $\bE^{no} (T, \bC_\rho (q, \pi (q)))$ in place of the spherical excess $\bE^{no} (T, \bB_\rho (q), \pi (q))$.
+
+It is sufficient to prove that there is a constant $\varepsilon_1$ such that, if $\bE^{no}(T,\bC_{4\rho} (q, \pi (q)))+(4\rho)^2\bA^2 < \varepsilon_1$, then either 
+\begin{equation} \label{e:decay-quadratic-easy}
+    \bE^{no} (T, \bC_{\rho/2} (q, \pi (q)) ) \leq \left( \frac12 \right)^{2-2\delta} \max \{\bE^{no} (T, \bC_\rho (q, \pi (q))), \varepsilon_1^{-1} \rho^2 \bA^2\}
+\end{equation}
+or
+\begin{equation} \label{e:decay-quadratic-easy-all-the-way}
+    \bE^{no} (T, \bC_{\rho/2} (q, \pi (q)) ) \leq \left( \frac18 \right)^{2-2\delta} \max \{\bE^{no} (T, \bC_{4\rho} (q, \pi (q))), \varepsilon_1^{-1} (4\rho)^2 \bA^2\}\,.
+\end{equation}
+Indeed, first observe that, as a consequence of \eqref{e:decay}, if $\bE^{no}(T,\bC_{4\rho} (q, \pi (q)))+(4\rho)^2\bA^2 < \bar\varepsilon_1$ for a suitable choice of $\bar\varepsilon_1$ then $\bE^{no}(T,\bC_{r} (q, \pi (q)))+r^2\bA^2 < \varepsilon_1$ for all $r \leq 4\rho$. Hence, the alternatives \eqref{e:decay-quadratic-easy}-\eqref{e:decay-quadratic-easy-all-the-way} imply that for any integers $h \geq 1$ and $k \geq 3$
+\[
+\begin{split}
+&\max \{\bE^{no} (T, \bC_{2^{-(h+k)}\rho} (q, \pi (q))), \varepsilon_1^{-1} (2^{-(h+k)}\rho)^2 \bA^2\} \\
+& \qquad \qquad \leq C(m) ( 2^{-k} )^{2-2\delta} \max \{\bE^{no} (T, \bC_{2^{-h}\rho} (q, \pi (q))), \varepsilon_1^{-1} (2^{-h}\rho)^2 \bA^2\}
+\end{split}
+\]
+for a constant $C(m)$ independent of both $h$ and $k$. This shows the validity of the desired decay.
+
+We will prove \eqref{e:decay-quadratic-easy}-\eqref{e:decay-quadratic-easy-all-the-way} by contradiction, and without loss of generality we assume that $q=0$ and $\rho =1$.  We assume at the same time that the tangent plane $\pi(0)$ to $T$ at $0$ is the horizontal plane $\pi_0$, which we identify with $\R^m \simeq \R^m \times \{0_n\} \subset \R^{m+n}$, and that $\R^{m+1} = \R^{m} \times \R \simeq \R^m \times \R \times \{0_{n-1}\} \subset \R^{m+n}$ is the tangent space to $\Sigma$ at $q=0$. Finally we use the notation $\bC_r$ for the cylinder $\bC_r (0, \pi_0)$.
+
+The contradiction assumption is then that there exist $\delta > 0$ and sequences $T_k$ of currents and $\Sigma_k$ of manifolds as above with 
+\begin{equation} \label{e:smallness hyp}
+    \bE^{no} (T_k, \bC_4 ) + 4^2\bA_k^2 \to 0 \qquad \mbox{as $k \to \infty$}
+\end{equation}
+but for which
+\begin{equation} \label{e:the contradiction}
+     \bE^{no} (T_k, \bC_{\frac12} ) > \left( \frac12 \right)^{2-2\delta} \max\{\bE^{no} (T_k, \bC_1), k^2  \bA_k^2\}
+\end{equation}
+as well as
+\begin{equation} \label{e:the contradiction-all-the-way}
+     \bE^{no} (T_k, \bC_{\frac12} ) > \left( \frac18 \right)^{2-2\delta} \max\{\bE^{no} (T_k, \bC_4), k^2 4^2 \bA_k^2\}\,.
+\end{equation}
+Observe that \eqref{e:the contradiction-all-the-way} implies that
+\begin{equation} \label{boundedness of excess ratios}
+    \sup_k \frac{\bE^{no}(T_k,\bC_4) + 4^2 \bA_k^2}{\max\{\bE^{no}(T_k,\bC_1), k^2 \bA_k^2\}} \leq C(m)\,.
+\end{equation}
+We will now use \eqref{boundedness of excess ratios} to show that \eqref{e:the contradiction} leads to a contradiction. It is easy to check that, for all sufficiently large $k$, the currents satisfy all the assumptions of \cite[Theorem 16.1]{DLHMS}: in fact we only need to show that $(\mathbf{p}_{\pi_0})_\sharp T_k\res \bC_4 \equiv Q \a{B_4 (0, \pi_0)} \modp$. However, since $(\partial^p T_k) \res \bC_4 = 0$, the constancy theorem implies that $(\mathbf{p}_{\pi_0})_\sharp T_k\res \bC_4 \equiv c \a{B_4 (0, \pi_0)} \modp$ for some integer $c$, while the fact that $c$ can be taken equal to $Q$ follows from the assumption that $\Theta_{T_k} (0) =Q$ and $0$ is a flat point.
+
+It follows from \cite[Theorem 16.1]{DLHMS} that there exist special multi-valued Lipschitz functions $u_k \colon B_{1} \subset \R^m \to \mathscr{A}_Q(\R^n)$ and closed sets $K_k \subset B_{1}$ such that, for some constants $\gamma, C$ depending only on $m$ and $p$,
+\begin{itemize}
+    \item[(i)] ${\rm Gr}(u_k) \subset \Sigma_k$ and $\Lip(u_k) \leq C (\bE^{no}(T_k,\bC_4) + 4^2\bA_k^2)^\gamma$;
+    \item[(ii)] $|B_1 \setminus K_k| \leq \|T_k\|((B_1\setminus K_k) \times \R^n) \leq C (\bE^{no}(T_k,\bC_4) +4^2\bA_k^2)^{1+\gamma}$ and $\bG_{u_k} \mres (K_k \times \R^n) = T_k \mres (K_k \times \R^n) \; \modp$,
+    \item[(iii)] for every fixed $0<r\leq 1$ the following inequality holds for $k$ large enough
+    \[
+    \left| \|T_k\|(\bC_r) - Q \omega_m r^m - \frac12\, \Dir(u_k, B_r) \right| \leq (\bE^{no}(T_k,\bC_4)+4^2\bA_k^2)^{1+\gamma}\,r^m \,.
+    \]
+\end{itemize}
+Since, by (ii),
+\[
+\|T_k\|((B_r \cap K_k)\times \R^n) - Q |B_r \cap K_k| = \frac12 \, \int_{(B_r \cap K_k) \times \R^n} |\vec T_k - \pi_0|_{no}^2\,d\|T_k\|\,,
+\]
+(ii) and (iii) readily imply that for every $\frac12 \leq r \leq 1$
+\begin{equation} \label{e:Dir vs Eno}
+    \left| \frac{1}{2 \omega_m r^m} \Dir (u_k, B_r) - \bE^{no}(T_k, \bC_r) \right| \leq C (\bE^{no}(T_k,\bC_4)+4^2\bA_k^2)^{1+\gamma}\,.
+\end{equation}
+Hence, setting
+\[
+v_k (x) := \frac{u_k(x)}{\left( \max \{\bE^{no}(T_k,\bC_1), k^2\bA_k^2\}\right)^{\frac12}}\,,
+\]
+\eqref{e:the contradiction} and \eqref{boundedness of excess ratios} imply at the same time that 
+\begin{equation} \label{e:contr on Dir}
+    2^m \Dir(v_k,B_{\frac12}) > \left(\frac12 \right)^{2-2\delta}  \Dir(v_k,B_1) - C(m)\,(\bE^{no}(T_k,\bC_4)+4^2\bA_k^2)^\gamma\,
+\end{equation}
+and that 
+\begin{equation}\label{e:contr on Dir 2}
+\liminf_{k\to \infty} \Dir (v_k, B_{\frac{1}{2}}) >0\, .
+\end{equation}
+
+We next let $v$ denote a subsequential limit, as $k \to \infty$, of the functions $v_k$ in the weak topology of $W^{1,2}(B_1, \mathscr{A}_Q(\R^n))$. 
+
+We rewrite the maps $u_k$ as $u_k = (\bar u_k (x), \Psi (x, \bar u_k (x)))$, where $\bar u_k$ takes values in $\mathscr{A}_Q (\mathbb R)$, while $\Psi_k : \mathbb R^{m+1}\to \mathbb R^{n-1}$ is the function whose graph gives the manifold $\Sigma_k$. Simple computations lead to 
+\begin{equation} \label{e:Dirichlet comparison}
+   \abs{\Dir (u_k, B_1) - \Dir (\bar u_k,B_1)} \leq C (\bA_k^2 + \bA_k^2 (\bE^{no} (T_k, \bC_1)))\,.
+\end{equation}
+In particular, if we set
+\[
+\bar v_k (x) := \frac{\bar u_k(x)}{\left( \max \{\bE^{no}(T_k,\bC_1), k^2\bA_k^2\}\right)^{\frac12}}\,,
+\]
+we immediately deduce that
+\[
+\abs{\Dir (v_k, B_1) - \Dir (\bar v_k,B_1)} \to 0
+\]
+and in particular that $v$ can be identified with the limit of $\bar v_k$, hence with a map taking values in $\mathscr{A}_Q (\mathbb R)$. 
+
+Observe next that, by \cite[Theorem 13.3]{DLHMS} there is a Dir-minimizing map $h_k: B_1 \to \mathscr{A}_Q (\mathbb R)$ 
+\[
+\int \mathcal{G}_s (\bar v_k, h_k)^2 + \int ||D\bar v_k|-|Dh_k||^2 \to 0\, .
+\]
+In particular $v$ is the limit of $h_k$ and, by the compactness of Dir-minimizing maps, it is Dir-minimizing and its Dirichlet energy in $B_r$ is the limit of the Dirichlet energies in $B_r$ of $h_k$ (and hence of the Dirichlet energies of the maps $\bar v_k$) as long as $r<1$. From \eqref{e:contr on Dir} and \eqref{e:contr on Dir 2} we immediately conclude that
+\begin{equation}\label{e:contr on Dir 3}
+\int_{B_{1/2}} |Dv|^2 \geq 2^{-m-2+2\delta} \int_{B_1} |Dv|^2 > 0\, .
+\end{equation}
+
+Note next that, by \cite[Theorem 23.1]{DLHMS}, since $0$ is a multiplicity $Q$ point for the current $T$, we conclude that, for every fixed $\hat{\delta}$, there is a $\bar \sigma$ such that 
+\[
+\int_{B_\sigma} \mathcal{G}_s (v, Q \a{\bfeta\circ v})^2 \leq \hat{\delta} \sigma^m \qquad \forall \sigma \leq \bar{\sigma}\, .
+\]
+The latter (and the continuity of Dir-minimizers, cf. \cite{DLHMS_linear}) implies that $v (0) = Q \a{\bfeta \circ v (0)}$. By possibly subtracting a suitable constant, we can assume that indeed $v (0)= Q \a{0}$.
+
+We next observe that, by Theorem \ref{t:uniqueness-tangent-plane} and (iii), there is a positive $\gamma$ such that, for every fixed $r \leq 1/2$, the following inequality holds provided $k$ is large enough:
+\begin{equation} \label{eq:Dir decays fast}
+    \Dir (u_k, B_{r}) \leq C  \Dir(u_k, B_{\frac12}) r^{m+2\gamma} + C \left(\bE^{no}(T_k,\bC_4) + 4^2\bA_k^2  \right)^{1+\gamma}\, .
+\end{equation}
+In particular, passing in the limit in $k$ we conclude that
+\begin{equation}\label{e:Dir decays fast 2}
+\Dir (v, B_r) \leq C \Dir (v, B_{\frac12}) r^{m+2\gamma}\, .
+\end{equation}
+The latter estimate implies that the frequency function $I_{v,0}(0) > 1$. Indeed, if this was not the case we would find a radius $t$ such that $I_{v,0} (t) \leq 1 + \frac{\gamma}{2}$, and \cite[(3.44)]{DLS_Qvfr} would imply, for $r \leq \frac{t}{2}$
+\begin{equation}\label{e:C(h)}
+\Dir(v,B_r) \geq C (v) \, r^{m+\gamma}\,,
+\end{equation}
+which is a contradiction to \eqref{e:Dir decays fast 2}. In fact \cite[(3.44)]{DLS_Qvfr} is proved in the paper for the ``standard'' multiple valued functions, but the derivation just uses the 
+identities \cite[Proposition 3.2]{DLS_Qvfr}, which hold for Dir minimizing special $Q$-valued maps by \cite[Proposition 9.3]{DLHMS_linear}. Note moreover that the constant $C (v)$ in \eqref{e:C(h)} depends on $v$, but since the inequality holds for all positive radii $r$, clearly for sufficiently small ones \eqref{e:C(h)} still contradicts \eqref{e:Dir decays fast 2}. 
+
+Next, Theorem \ref{thm:main2} guarantees that $I_{v,0}(0) \geq 2$. Again by \cite[(3.44)]{DLS_Qvfr} and the monotonicity of $r \mapsto I_{v,0}(0)$, we conclude that
+\begin{equation} \label{eq:quadratic decay}
+    \Dir(v, B_{r}) \leq  r^{m+2} \, \Dir(v,B_1) \qquad \mbox{for all $r \leq 1/2$}\,.
+\end{equation}
+In particular we have 
+\[
+\Dir (v, B_{1/2}) \leq 2^{-m-2} \Dir (v, B_1)\, .
+\]
+This however contradicts \eqref{e:contr on Dir 3} and hence completes the proof of \eqref{e:decay-quadratic} and of the proposition.
+\end{proof}

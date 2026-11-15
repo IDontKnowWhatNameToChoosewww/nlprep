@@ -1,0 +1,168 @@
+\section{Definitions and background stretch maps and Teichm\"uller maps} \label{sec:definitions}
+
+%====================
+%====================
+\subsection{\tec space}\label{subsec:teich:space} 
+ Let $S$ be an oriented closed surface of genus $g\geq2$. A \textit{marked Riemann surface} is a pair $(X,f)$ where $X$ is a Riemann surface and $f:S\to X$ is an orientation preserving homeomorphism. Two marked Riemann surfaces $(X,f)$ and $(X',f')$ are called \textit{equivalent} if there exists a conformal map in the homotopy class of $f'\circ f^{-1}$.  The \tec space $\T(S)$ is then defined as the space of equivalence classes of marked Riemann surfaces. Topologically, $\T(S)$ is homeomorphic to $\mathbb{R}^{6g-6}$.
+ 
+ 
+ 
+ 
+ 
+ The \tec space can also be defined via hyperbolic surfaces.
+ By the uniformization theorem, every Riemann surface of genus at least two admits a unique conformal metric of  constant Gaussian curvature $-1$, the hyperbolic metric.  A \textit{marked hyperbolic surface} is a pair $(X,f)$ where $X$ is a hyperbolic surface and $f:S\to X$ is an orientation preserving homeomorphism. Two marked {hyperbolic surfaces} $(X,f)$ and $(X',f')$ are called \textit{equivalent} if there exists an isometry in the homotopy class of $f'\circ f^{-1}$.  The \tec space $\T(S)$ is then defined as the space of equivalence classes of marked hyperbolic surfaces.
+ 
+For simplicity, we denote the (equivalence class of the) marked Riemann/hyperbolic surface $(X,f)$ by $X$. Whenever we say a map from $X=(X,f)$ to $X'=(X',f')$, we mean it is a map homotopic to $f'\circ f^{-1}$, the change of marking.  (An alternative perspective on equivalence is acquired by pulling $X$ back to $S$ by the homeomorphism $f$: then any equivalent pair $(X,f)$ and $(X',f')$ may be compared via the map $f^{-1} \circ f'$, which is homotopic to the identity map on $S$. We will often compare structures on $S$ via maps of $S$ that are homotopic to the identity.)
+
+
+ \subsection{Quadratic differentials, measured foliations and measured laminations} \label{subsec:foliation:lamination}
+ Given a closed Riemann surface $X$ of genus $g$, a  holomorphic quadratic differential $\Phi$ is a holomorphic section of $K_X^2$, where $K_X$ is the holomorphic cotangent bundle over $X$ and $K_X^2$ is a tensor product of $K_X$.  The space of holomorphic quadratic differentials on $X$, denoted by {$H^0(X, K_X^2)$}, is a vector space of real dimension $6g-6$.
+ 
+ Every holomorphic quadratic differential $\Phi$ defines two measured foliations, the \textit{horizontal foliation} $\mathrm{Hor}(\Phi)$ by the imaginary  part of $\sqrt{\Phi}$, and the \textit{vertical foliation} $\mathrm{Vert}(\Phi)$ by the real part of $\sqrt{\Phi}$. Conversely, every measured foliation on $X$ is realized as the horizontal/vertical foliation of a unique holomorphic quadratic differential on $X$ (\cite{HM1979,Wolf1996}). The space of measured foliations on $S$, denoted by $\MF(S)$, is homeomorphic to $\R^{6g-6}$ (see for instance \cite[Corollary 7.8]{FLP}). 
+   
+   The hyperbolic counterpart of foliations are geodesic laminations. A \textit{geodesic lamination} on a hyperbolic surface $X$ is a closed subset which is a disjoint union of complete simple geodesics, called \textit{leaves}. Typical examples are simple closed geodesics. A geodesic lamination $\lambda$ is said be \textit{maximal} if the complementary regions on $X$ are ideal triangles. Consider the space of geodesic laminations on $S$ equipped with the Hausdorff topology of the space of closed subsets on $X$. This is a compact metric space with the Hausdorff distance.  Since there is a canonical correspondence between the geodesics of any two marked hyperbolic metrics on a closed surface $S$,  the space of geodesic laminations, denoted by $\GL(S)$,  depends only on the topology of $S$. A collection of disjoint simple closed geodesics is called a \textit{multicurve}.
+   A geodesic lamination is called \textit{chain-recurrent} if it can be approximated by multicurves in $\GL(S)$ in the Hausdorff metric on $\GL(S)$. 
+  
+  A \textit{measured geodesic lamination} (or \textit{measured lamination} for short) is a geodesic lamination equipped with a \textit{transverse invariant measure}, which associates to every arc transverse to the lamination a {Radon measure} (see  \cite[Page 11-13]{Bonahon2001} for more details). 
+  Typical examples are simple closed geodesics with the Dirac measures. The \textit{intersection number} between simple closed geodesics extends naturally to the setting of measured geodesic laminations as follows. 
+   Given a measured geodesic lamination $\lambda$ and a simple closed geodesic $\alpha$, the intersection number, denoted by $i(\lambda,\alpha)$, is defined to be the mass of $\alpha$ given by the transverse measure of $\lambda$.   This associates to every  measured geodesic lamination  a function over the set of simple closed geodesics.    Let $\ML(S)$ be the space of measured geodesic laminations, equipped with the weak-* topology of the space of functions over   the set of simple closed geodesics.  Topologically, $\ML(S)$ is homeomorphic to $\mathbb{R}^{6g-6}$ (see \cite[Theorem 6.1]{FLP} or \cite[Theorem 3.1.1]{PennerHarer} ).   
+   There is a natural correspondence between the space of measure foliations and the space of measured geodesic laminations by straightening leaves of foliations using hyperbolic geodesics ( \cite{Levitt1983}). 
+   
+  
+ %====================
+ %====================
+ \subsection{Extremal length and hyperbolic length}\label{subsec:ExtremalHyperbolicLength}
+  
+  
+ 
+ Given the Riemann surface $X$ and a simple closed curve $\alpha$, the \textit{extremal length} $\Ext_X(\alpha)$ is defined as:
+ $$ \Ext_X(\alpha)=\sup_{\rho}
+ \frac{\ell^2_\rho(\alpha)}{\mathrm{Area}(\rho)}, $$
+ where  the supremum  ranges over all conformal metrics $\rho$ on $X$, and where $\ell_\rho(\alpha)$ is the infimum of the length of curves (free) homotopic to $\alpha$. Alternatively, we can also define the extremal length via the conformal modulus of cylinders. Any embedded cylinder $C$ in $X$ inherits a conformal structure from $X$ and is conformal to a unique flat cylinder, up to a scaling.  The \emph{conformal modulus} (or \emph{modulus} for short) $\mod(C)$ of $C$ is defined as the height of flat cylinder divided by the circumference. Accordingly, we have $$\Ext_C(\alpha)=\frac{1}{\mod(C)},$$
+ where $\alpha$ is the core curve of $C$. For Riemann surface $X$ and any essential simple closed curve $\alpha$ on $X$, we have
+ \begin{equation}\label{eq:ext:mod}
+ 	\Ext_X(\alpha)=\inf_C\frac{1}{ \mod (C)},
+ \end{equation}
+ where the infimum ranges over all embedded cylinders with core curves homotopic to $\alpha$  (see \cite[Section 3]{Kerckhoff1980} for an explanation of \eqref{eq:ext:mod}). In practice, one obtains a lower bound on  the  extremal length via the first formulation and an upper bound via the second formulation. 
+ 
+ 
+ From the perspective of hyperbolic geometry, one can define the \textit{hyperbolic length function} $\ell_X(\alpha)$ by associating to $\alpha$ the  length of the unique geodesic representative with respect to the hyperbolic metric of $X$.  Both the extremal length function and the hyperbolic length function can be extended to measured laminations and measured foliations (\cite{Kerckhoff1980,Kerckhoff1983}). 
+  
+
+
+
+%=====================
+%=====================
+\subsection{\tec maps and \tec rays} \label{subsec:teich}
+
+ 
+
+ The \tec map between {a pair of Riemann surfaces} is the solution to the variational problem of finding the minimizing quasiconformal constant within a given homotopy class. Let $X\in\T(S)$ be a Riemann surface and $\Phi$ a holomorphic quadratic differential on $X$. Near the regular points of $\Phi$, there are natural coordinates in which one  represents $\Phi$ as $dz^2=(dx+idy)^2$. For any $k\geq1$, consider   the quadratic differential $\Phi_k$ locally defined by $(k^{1/2} dx+i k^{-{1/2}}dy)^2.$   It defines a unique Riemann surface  $X_k\in\T(S)$ on which $\Phi_k$ is holomorphic.  The ray $\TR_{X,\Phi}:[1,\infty)\to\T(S)$ sending $k\geq 1$ to $X_k$ is  called a \textit{\tec ray}.  (Note that the parametrization of the Teichm\"uller ray (as well as the Thurston stretch ray later in Section \ref{subsec:stretch:maps}) is not the commonly used geodesic parametrization. The reason we use the current parametrization is to make parametrizations of various rays consistent with each other.) A {\it Teichm\"uller line} arises from allowing $k$ in the construction of $X_k$ to take on all positive values.
+ 
+ 
+ With respect to the natural coordinates of $\Phi$ and $\Phi_t$, the identity map $X\to X_t$ is a \tec map. Conversely, all \tec maps arise in this way. Namely, for any two distinct Riemann surfaces $X,Y\in\T(S)$, there exist a unique holomorphic quadratic differential $\Phi$ on $X$ (the \textit{initial quadratic differential}) and  a unique holomorphic quadratic differential $\Psi$ on $Y$ (the \textit{terminal quadratic differential} ),  such that the (unique) \tec map $X\to Y$ is locally defined by $(x,y)\mapsto (k^{1/2}x,k^{-1/2}y)$ with respect to the natural coordinates of $\Phi$ and $\Psi$, where $k>1$ is a positive constant (see \cite{Bers1960:TeichmullersTheorem}, \cite[Chapter 6]{Gardiner1987} or \cite[Chapter 5]{IT1992} for the existence and uniqueness of \tec maps between Riemann surfaces of finite type). Consider the \tec ray determined by $X$ and the initial quadratic differential $\Phi$. We denote it by $\TR_{X,Y}$, indicating that its initial point is at $X$ and it passes through $Y$.
+
+ Given $X,Y\in\T(S)$, the \tec distance $d_T$ on $\T(S)$ is defined as
+ $$ d_T(X,Y)=\frac{1}{2}\log K, $$
+ where $K$ is the infimum of quasiconformal constants among quasiconformal maps from $X$ to $Y$ in the homotopy class determined by the markings of $X$ and $Y$. Another formulation is given by Kerckhoff \cite{Kerckhoff1980} in terms of extremal lengths:
+ $$  d_T(X,Y)=\frac{1}{2}\log \sup_{\alpha}
+ \frac{\Ext_Y(\alpha)}{\Ext_X(\alpha)}, $$
+ where the supremum ranges over all simple closed curves. In this regard, the projective class of the  horizontal foliation of the initial quadratic differential of the Teichm\"uller map from $X$ to $Y$ is characterized as the unique one realizing the maximum $\max_{\mu\in\MF(S)} \frac{\Ext_Y(\mu)}{\Ext_X(\mu)}$.
+ 
+ 
+ Teichm\"uller lines are geodesics under the Teichm\"uller metric. Conversely, every geodesic under the Teichm\"uller metric is a Teichm\"uller line. Given a  \tec line $\TR_{X,\Phi}$, for any two points $X_t,X_s$ in this line,  we have
+ $ d_T(X_t,X_s)=|\log \sqrt{s/t} |$.
+ 
+ 
+%==================
+%==================
+
+
+
+
+
+
+\subsection{Remark on ray and disk structures on \tec space.}\label{subsec:rays} The paper concerns \enquote{ray structures} on \tec space, where we imagine a number of different ways of defining the \enquote{rays}.  Here, by ray structure, we will mean that for every point $Y \in \T(S)$,
+there is a family of parametrized halflines with initial point at $Y$ which together foliate \tec space. Probably the most famous such ray structure is that of \tec rays from $Y$ parametrized by rays in the vector space $H^0(Y, K_Y^2)$.  That complex vector space $H^0(Y, K_Y^2)$ also has complex lines in it, and we imagine a \enquote{disk structure} on \tec space $\T(S)$ to be an organization of a ray structure with some naturally defined free $S^1$ action on the rays.
+
+ %=====================
+ %=====================
+
+\subsection{Stretch maps}\label{subsec:stretch:maps}
+  A seminal paper \cite{Thurston1998} defined a new (Finsler) metric (\enquote{Thurston's asymmetric metric}) on \tec space, characterized it in terms of the variational problem of finding the minimizing Lipschitz stretch between two hyperbolic surfaces, described a solution to that variational problem, and used the solution in describing shortest paths in \tec space for the metric.  In addition to Thurston's original paper, other  sources for exposition of these topics, and further refinements of the theory, are \cite{PapadopoulosTheret2007, ChoiRafi2007, LRT2012,Walsh2014, Pan2020,  DLRT2020,HOP2021,Papadopoulos2021,PanSu2024}. 
+  
+ A stretch map relies for its definition upon   a maximal geodesic lamination $\lambda$ on a hyperbolic surface.   Recall that a maximal geodesic lamination has complementary regions which are ideal triangles.  An ideal triangle admits a partial foliation by horocyclic arcs centered at the ideal points which both respects the symmetries of the ideal triangle and also meets the complete boundary of the ideal triangle.  One defines a $K$-stretch map of the ideal triangle as a $K$-Lipschitz map which preserves the horocyclic foliation, fixes the three boundary points common to the foliations about each ideal point and stretches distance by $K$ along the bounding geodesics (see \cite[Proposition 3.2]{Thurston1998}). 
+
+ Remarkably, Thurston's careful analysis shows that these stretch maps of complementary domains of the maximal geodesic lamination extend to  a $K$-Lipschitz {map}  between hyperbolic surfaces, and moreover, this extended map has the least possible Lipschitz constant among all maps in its homotopy class (\cite{Thurston1998}, Corollary~4.2). 
+ 
+
+ 
+ We introduce some notation to summarize these constructions.  If $Y$ is a hyperbolic surface and $\lambda$ is a maximal geodesic lamination, then we set $\SR_{Y,\lambda}(t)$ to define the surface constructed from $Y$ and $\lambda$ by a stretch map of Lipschitz constant $\sqrt{t}\geq1$  along the lamination.  We set $\SR_{Y,\lambda}(1, \infty)$ (resp. $\SL_{Y,\lambda}(0,\infty)$) to be the family of hyperbolic surfaces obtained by allowing $t$ in $\SR_{Y,\lambda}(t)$ to range over all values in $[1, \infty)$ (resp. $(0,\infty)$), and we  refer to that set as a {\it Thurston stretch ray} (resp. \emph{Thurston stretch line}). 
+  
+  Given $X,Y\in \T(S)$, the  Thurston (asymmetric) distance  is defined by 
+ $$ \dth(X,Y):=\log L, $$
+ where $L$ is the infimum of Lipschitz constants of Lipschitz homeomorphisms from $X$ to $Y$ in the homotopy class determined by the markings of $X$ and $Y$. In particular, for $1\leq s\leq t$, we see that $\dth(\SR_{Y,\lambda}(s),\SR_{Y,\lambda}(t))=\log\sqrt{t/s}$. Thurston also characterized this distance in terms of ratios of length functions of simple closed curves:
+ \begin{equation}
+ \label{eq:thurstonmetric}
+   \dth(X,Y)=\log\sup_\alpha
+ \frac{\ell_Y(\alpha)}{\ell_X(\alpha)},  
+ \end{equation} 
+ where the supremum ranges over all simple closed curves on $X$. 
+
+\subsubsection{Maximally stretched laminations} 
+\label{subsec:maximally:stretched:lamination}
+ As we mentioned earlier, for any two different Riemann surfaces $X,Y\in\T(S)$,  the maximal ratio of extremal lengths $\max_{\mu\in\MF(S)}\frac{\Ext_Y(\mu)}{\Ext_X(\mu)}$ is uniquely realized by the projective class of the horizontal measured foliation of the initial quadratic differential of the Teichm\"uller map from $X$ to $Y$. For the ratio of hyperbolic length functions, the uniqueness is no longer true  in the setting of measured laminations.   If a non-uniquely ergodic measured lamination $\mu$ realizes the maximal ratio $\max_{\mu\in\ML(S)}\frac{\ell_Y(\mu)}{\ell_X(\mu)}$, then any measured lamination with the same support as $\mu$ also realizes the maximal ratio. Nevertheless, Thurston showed that there is still a well-defined object in this setting, the \textit{maximal maximally stretched  chain-recurrent lamination} (or the \textit{maximally stretched lamination} for short).  For every two different hyperbolic surfaces $X$ and $Y$, the maximally stretched lamination, denoted by $\Lambda(X,Y)$, is defined as the union of   chain-recurrent laminations to which the restriction of every optimal Lipschitz map from $X$ to $Y$ is an affine map with the optimal Lipschitz constant.
+  
+\begin{theorem}[\cite{Thurston1998}, Theorem 8.4] \label{thm:maximally:stretched:lamination}
+ Let $g$ and $h$ be any two distinct hyperbolic structures on $S.$ If $g_{i}$ and $h_{i}$ are sequences of hyperbolic structures converging to $g$ and $h$ respectively, then $\Lambda(g, h)$ contains any lamination in the limit set of $\Lambda\left(g_{i}, h_{i}\right)$ in the Hausdorff topology.
+\end{theorem}
+ In particular, if $\Lambda(g_i,h_i)$ contains a simple closed curve $\alpha_i$ which converges to a maximal lamination $\lambda$ in the Hausdorff topology, then $\Lambda(g,h)=\lambda$ because the only  chain recurrent lamination containing $\lambda$ is $\lambda$ itself. 
+
+
+\subsubsection{Generalized stretch maps and their rays} Not all of the laminations that will arise in our discussions will be maximal;  indeed, a focus of this paper is the non-maximal case. Corresponding to the case when a quadratic differential will have higher order zeroes, we will find ourselves considering versions of stretch maps where the lamination will have complementary domains on a surface which are hyperbolic ideal polygons, or more generally, the so-called crowned hyperbolic surfaces.    We extend the definition of stretch maps to this case, called {\it piecewise harmonic stretch maps}, see Section \ref{sec:stretchline:construction}; we will also define in Section~\ref{sec:stretchray:uniqueness} a special class of Thurston geodesics which we call {\it harmonic stretch rays}.
+
+
+%===================
+%===================
+\subsection{Crowned hyperbolic surfaces}
+\begin{definition}
+[Crown end] A \emph{crown} with $m \geq 1$ {boundary cusps} is an open and incomplete hyperbolic surface bounded by a closed geodesic boundary $c$, and a \emph{crown end} comprising bi-infinite geodesics $\left\{\gamma_{i}\right\}_{1 \leq i \leq m}$ arranged in a cyclic order, such that the right half-line of the geodesic $\gamma_{i}$ is asymptotic to the left half-line of geodesic $\gamma_{i+1}$, where $\gamma_{m+1}=\gamma_{1} .$ 
+\end{definition}
+
+\begin{definition}
+ A \emph{crowned hyperbolic surface} is obtained by attaching crowns to a compact hyperbolic surface with geodesic boundaries by isometries along some of their closed boundaries and removing the remaining geodesic boundaries. This results in an open and incomplete hyperbolic metric of finite area on the surface. Topologically, the underlying surface is the interior of a compact surface. \end{definition}
+
+\remark The definition of crowned hyperbolic surfaces here is slightly different from the definition in \cite{Gupta2017}. The definition in \cite{Gupta2017} requires all ends to be crown ends.  
+
+
+ A {\it truncation} of a crown $\mathcal C$ with $m$ boundary cusps is obtained from $\mathcal C$ by removing a collection of disjoint horodisk neighborhoods  $U_1,U_2,...,U_m$, one at each  ideal vertex of  $\mathcal C$.
+\begin{definition}\label{def:metric:residue}
+  The {\it metric residue} of the hyperbolic crown $\mathcal C$ with $m$ boundary cusps is defined to be zero when $m$ is odd, and equal to {the absolute value of} the alternating sum of lengths of geodesic sides of a truncation when $m$ is even. 
+\end{definition}
+\begin{remark}
+	The metric residue does not depend on the choice of truncation.
+\end{remark} 
+%====================
+%====================
+ \subsection{Horizontal foliations of meromorphic quadratic differentials} 
+ \label{subsec:meromorphic:leaves}
+ Let $\Phi$ be a meromorphic quadratic differential on a compact Riemann surface $X$.
+
+\begin{definition}\label{def:critical:graph}
+    Let $X$ and $\Phi$ be as above. A \emph{saddle connection} is a finite $|\Phi|$-geodesic with endpoints at zeroes or simple poles of $\Phi$ and whose interior points are regular points of $\Phi$. A \emph{horizontal saddle connection} of $\Phi$ is a segment of a horizontal leaf with endpoints on the zeroes or simple poles of $\Phi$. The \emph{critical graph} of the horizontal foliation of $\Phi$ is the closure of the union of horizontal saddle connections of $\Phi$ and critical half-infinite leaves entering poles of order at least two of $\Phi$. 
+\end{definition}
+In particular, the critical graph of the horizontal foliation of $\Phi$ does not contain any recurrent (half-infinite) critical leaf of $\Phi$. Consider a component $X_0$ complementary to the critical graph of $\Phi$.  Then there are five possibilities (\cite[Section 11.4]{Strebel1984}):  
+  \begin{enumerate}[(i)]
+      \item $X_0$ is a horizontal cylinder of finite height foliated by closed horizontal leaves, or  
+       \item  $X_0$ is precompact inside the complement in $X$ of poles of $\Phi$ of order at least two but is not a horizontal cylinder, or 
+      \item $X_0$ is a half-infinite cylinder foliated by closed horizontal leaves, or
+      \item $X_0$ is an infinite strip of finite height foliated  by bi-infinite horizontal leaves, or  
+      \item $X_0$ is a half-plane foliated by bi-infinite horizontal leaves.
+  \end{enumerate} 
+ Items (i) and (iii) correspond to  \cite[Section 11.4, type (1)]{Strebel1984}; item (ii) corresponds to \cite[Section 11.4, type (2c)]{Strebel1984};  items (iv) and (v) correspond to  \cite[Section 11.4, type (2b)]{Strebel1984}.
+  Finite cylinders in the first item and the closures of leaves in the second item are called \textit{compact components} of $\Hor(\Phi)$.
+  Half-planes, strips and half-infinite cylinders are called \textit{non-compact components} of  $\Hor(\Phi)$.
+  Notice that a strip may spiral to a non-horizontal half-infinite cylinder, or be parallel to some half-plane, or both. 
+ 
+ 
+ 

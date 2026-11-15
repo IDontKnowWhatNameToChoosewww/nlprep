@@ -1,0 +1,232 @@
+{
+  "items": [
+    {
+      "fid": "MATH29",
+      "answer": "unsure",
+      "introducer": "the bidegree",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH152",
+      "answer": "constraint",
+      "introducer": "let",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH155",
+      "answer": "constraint",
+      "introducer": "let",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH158",
+      "answer": "constraint",
+      "introducer": "we define",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH159",
+      "answer": "constraint",
+      "introducer": "define and",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH299",
+      "answer": "constraint",
+      "introducer": "there exists",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH300",
+      "answer": "constraint",
+      "introducer": "such that",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH301",
+      "answer": "unsure",
+      "introducer": "detected by",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH302",
+      "answer": "unsure",
+      "introducer": "by with",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH320",
+      "answer": "unsure",
+      "introducer": "to with",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH399",
+      "answer": "constraint",
+      "introducer": "assume",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH400",
+      "answer": "constraint",
+      "introducer": "assume and",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH401",
+      "answer": "constraint",
+      "introducer": "for some",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH431",
+      "answer": "constraint",
+      "introducer": "let",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH432",
+      "answer": "proposition",
+      "introducer": "we have",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH447",
+      "answer": "constraint",
+      "introducer": "assume that",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH455",
+      "answer": "unsure",
+      "introducer": "detected by",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH623",
+      "answer": "unsure",
+      "introducer": "spectra with",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH641",
+      "answer": "constraint",
+      "introducer": "such that",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH824",
+      "answer": "constraint",
+      "introducer": "suppose",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH825",
+      "answer": "constraint",
+      "introducer": "suppose and",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH826",
+      "answer": "constraint",
+      "introducer": "and where",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH881",
+      "answer": "constraint",
+      "introducer": "let",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH882",
+      "answer": "constraint",
+      "introducer": "let and",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH883",
+      "answer": "constraint",
+      "introducer": "for some",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1215",
+      "answer": "unsure",
+      "introducer": "an extension",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1216",
+      "answer": "constraint",
+      "introducer": "extension where",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1217",
+      "answer": "constraint",
+      "introducer": "where and",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1252",
+      "answer": "constraint",
+      "introducer": "suppose",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1254",
+      "answer": "unsure",
+      "introducer": "an extension",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1255",
+      "answer": "unsure",
+      "introducer": "extension for",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1256",
+      "answer": "unsure",
+      "introducer": "for and",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1257",
+      "answer": "unsure",
+      "introducer": "the form",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1258",
+      "answer": "constraint",
+      "introducer": "for any",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1259",
+      "answer": "constraint",
+      "introducer": "for any",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1260",
+      "answer": "unsure",
+      "introducer": "any and",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1276",
+      "answer": "constraint",
+      "introducer": "let",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1451",
+      "answer": "constraint",
+      "introducer": "let",
+      "source": "llm"
+    }
+  ]
+}

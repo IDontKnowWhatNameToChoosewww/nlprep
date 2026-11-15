@@ -1,0 +1,163 @@
+\begin{thebibliography}{10}
+
+\bibitem{Allard72}
+William~K. Allard.
+\newblock {On the first variation of a varifold}.
+\newblock {\em Ann. of Math. (2)}, 95:417--491, 1972.
+
+\bibitem{AlCaFr}
+Hans~Wilhelm Alt, Luis~A. Caffarelli, and Avner Friedman.
+\newblock Variational problems with two phases and their free boundaries.
+\newblock {\em Trans. Amer. Math. Soc.}, 282(2):431--461, 1984.
+
+\bibitem{CaLi}
+Luis~A. Caffarelli and Fang-Hua Lin.
+\newblock Singularly perturbed elliptic systems and multi-valued harmonic
+  functions with free boundaries.
+\newblock {\em J. Amer. Math. Soc.}, 21(3):847--862, 2008.
+
+\bibitem{DLHMSS2}
+Camillo {De Lellis}, Jonas Hirsch, Andrea Marchese, Luca Spolaor, and Salvatore
+  Stuvard.
+\newblock Uniqueness of flat tangent cones for area minimizing currents mod
+  ${2Q}$ in codimension 1.
+\newblock {\em Forthcoming}.
+
+\bibitem{DLHMSS}
+Camillo {De Lellis}, Jonas Hirsch, Andrea Marchese, Luca Spolaor, and Salvatore
+  Stuvard.
+\newblock Area minimizing hypersurfaces modulo $p$: a geometric free-boundary
+  problem.
+\newblock 2021.
+\newblock Preprint arXiv:2105.08135.
+
+\bibitem{DLHMS}
+Camillo De~Lellis, Jonas Hirsch, Andrea Marchese, and Salvatore Stuvard.
+\newblock Regularity of area minimizing currents {${\rm mod}\,p$}.
+\newblock {\em Geom. Funct. Anal.}, 30(5):1224--1336, 2020.
+
+\bibitem{DLHMS_linear}
+Camillo De~Lellis, Jonas Hirsch, Andrea Marchese, and Salvatore Stuvard.
+\newblock Area-minimizing currents mod ${2Q}$: Linear regularity theory.
+\newblock {\em Comm. Pure Appl. Math.}, 75(1):83--127, 2022.
+
+\bibitem{DLS_Blowup}
+Camillo De~Lellis and Emanuele Spadaro.
+\newblock Regularity of area minimizing currents {III}: blow-up.
+\newblock {\em Ann. of Math. (2)}, 183(2):577--617, 2016.
+
+\bibitem{DLS_Qvfr}
+Camillo {De Lellis} and Emanuele~Nunzio Spadaro.
+\newblock {{$Q$}-valued functions revisited}.
+\newblock {\em Mem. Amer. Math. Soc.}, 211(991):vi+79, 2011.
+
+\bibitem{DPH_JMAA}
+Thierry De~Pauw and Robert Hardt.
+\newblock Some basic theorems on flat {$G$} chains.
+\newblock {\em J. Math. Anal. Appl.}, 418(2):1047--1061, 2014.
+
+\bibitem{DeSpVe}
+Guido De~Philippis, Luca Spolaor, and Bozhidar Velichkov.
+\newblock Regularity of the free boundary for the two-phase bernoulli problem.
+\newblock {\em Invent. Math.}, 225(2):347--394, 2021.
+
+\bibitem{DeFeSa}
+Daniela De~Silva, Fausto Ferrari, and Sandro Salsa.
+\newblock Two-phase problems with distributed sources: regularity of the free
+  boundary.
+\newblock {\em Anal. PDE}, 7(2):267--310, 2014.
+
+\bibitem{DeSa}
+Daniela De~Silva and Ovidiu Savin.
+\newblock A note on higher regularity boundary {H}arnack inequality.
+\newblock {\em Discrete Contin. Dyn. Syst.}, 35(12):6155--6163, 2015.
+
+\bibitem{Federer69}
+Herbert Federer.
+\newblock {\em {Geometric measure theory}}.
+\newblock {Die Grundlehren der mathematischen Wissenschaften, Band 153}.
+  Springer-Verlag New York Inc., New York, 1969.
+
+\bibitem{MW}
+Paul Minter and Neshan Wickramasekera.
+\newblock A structure theory for stable codimension 1 integral varifolds with
+  applications to area minimising hypersurfaces mod p.
+\newblock 2021.
+\newblock Preprint arXiv:2111.11202.
+
+\bibitem{Morgan_modp}
+Frank Morgan.
+\newblock A regularity theorem for minimizing hypersurfaces modulo {$\nu$}.
+\newblock {\em Trans. Amer. Math. Soc.}, 297(1):243--253, 1986.
+
+\bibitem{NV}
+Aaron Naber and Daniele Valtorta.
+\newblock The singular structure and regularity of stationary varifolds.
+\newblock {\em J. Eur. Math. Soc. (JEMS)}, 22(10):3305--3382, 2020.
+
+\bibitem{ASS}
+Richard Schoen, Leon Simon, and Frederick J.~Jr. Almgren.
+\newblock {Regularity and singularity estimates on hypersurfaces minimizing
+  parametric elliptic variational integrals. {I}, {II}}.
+\newblock {\em Acta Math.}, 139(3-4):217--265, 1977.
+
+\bibitem{Simon95}
+Leon Simon.
+\newblock {Rectifiability of the singular sets of multiplicity {$1$} minimal
+  surfaces and energy minimizing maps}.
+\newblock In {\em {Surveys in differential geometry, {V}ol.\ {II} ({C}ambridge,
+  {MA}, 1993)}}, pages 246--305. Int. Press, Cambridge, MA, 1995.
+
+\bibitem{Spolaor}
+Luca Spolaor.
+\newblock Almgren's type regularity for semicalibrated currents.
+\newblock {\em Adv. Math.}, 350:747--815, 2019.
+
+\bibitem{SpVe}
+Luca Spolaor and Bozhidar Velichkov.
+\newblock An epiperimetric inequality for the regularity of some free boundary
+  problems: the 2-dimensional case.
+\newblock {\em Comm. Pure Appl. Math.}, 72(2):375--421, 2019.
+
+\bibitem{Taylor}
+Jean~E. Taylor.
+\newblock {Regularity of the singular sets of two-dimensional area-minimizing
+  flat chains modulo {$3$} in {$R^{3}$}}.
+\newblock {\em Invent. Math.}, 22:119--159, 1973.
+
+\bibitem{White79}
+Brian White.
+\newblock {The structure of minimizing hypersurfaces mod {$4$}}.
+\newblock {\em Invent. Math.}, 53(1):45--58, 1979.
+
+\bibitem{White86}
+Brian White.
+\newblock {A regularity theorem for minimizing hypersurfaces modulo {$p$}}.
+\newblock In {\em {Geometric measure theory and the calculus of variations
+  ({A}rcata, {C}alif., 1984)}}, volume~44 of {\em {Proc. Sympos. Pure Math.}},
+  pages 413--427. Amer. Math. Soc., Providence, RI, 1986.
+
+\bibitem{White_def}
+Brian White.
+\newblock The deformation theorem for flat chains.
+\newblock {\em Acta Math.}, 183(2):255--271, 1999.
+
+\bibitem{Wic}
+Neshan Wickramasekera.
+\newblock A general regularity theory for stable codimension 1 integral
+  varifolds.
+\newblock {\em Ann. of Math. (2)}, 179(3):843--1007, 2014.
+
+\bibitem{Wic2}
+Neshan Wickramasekera.
+\newblock A sharp strong maximum principle and a sharp unique continuation
+  theorem for singular minimal hypersurfaces.
+\newblock {\em Calc. Var. Partial Differential Equations}, 51(3-4):799--812,
+  2014.
+
+\bibitem{Ziemer}
+William~P. Ziemer.
+\newblock Integral currents {${\rm mod}$} {$2$}.
+\newblock {\em Trans. Amer. Math. Soc.}, 105:496--524, 1962.
+
+\end{thebibliography}

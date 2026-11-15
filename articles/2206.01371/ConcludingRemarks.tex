@@ -1,0 +1,52 @@
+\section{Concluding Remarks}\label{sec:concluding}
+
+
+\subsection{Constructing geodesics in the Teichm\"uller space of hyperbolic surfaces with geodesic boundary}\label{subsec:surfacewithboundary} 
+
+Let $S_{g,b}$ be an orientable surface of genus $g$ with $b$  boundary components. Let $\T(S_{g,b})$ be the Teichm\"uller space of hyperbolic surfaces with $b$ geodesic boundary components. There are presently three versions of a Thurston-type metric on $\T(S_{g,b})$ defined as follows. The first one is the so-called \textit{arc metric/distance} introduced by  Liu-Papadopoulos-Su-Th\' eret\cite{LPST2010}. Let $\mathcal{C}$ be the set of isotopy classes of simple closed cuves on $S_{g,b}$ and $\mathcal{A}$ the set of isotopy classes (rel $\partial S_{g,b}$) of (essential) simple  arcs on $S_{g,b}$  with endpoints on $\partial S_{g,b}$. The \textit{arc distance} is defined as: 
+$$d_A(X,Y):=\log\sup_{\alpha\in\mathcal{C}\cup\mathcal{A}}\frac{\ell_Y(\alpha)}{\ell_X(\alpha)}.$$
+The other two versions, introduced in \cite{AlessandriniDisarlo2019}, are defined via Lipschitz maps. For $X,Y\in\T(S_{g,b})$, let $\mathscr{L}(X,Y)$ be the set of Lipschitz maps from $X$ to $Y$ that commute with the marking up to homotopy. Let $\Lip(\phi)$ be the Lipschitz constant of $\phi\in\mathscr{L}(X,Y) $
+Define
+\begin{eqnarray*}
+d_{L\partial}(X,Y)&:=&\log\inf\{\Lip(\phi):\phi\in\mathscr{L}(X,Y) \text{ with } \phi(\partial X)\subset \partial Y\},
+\\
+d_{Lh}(X,Y)&:=&\log\inf\left\{\Lip(\phi):
+\begin{array}{cc}
+    \phi\in\mathscr{L}(X,Y) \text{ with } \phi \\ \text{ a homeomorphism} 
+\end{array} \right\}.
+\end{eqnarray*}
+Alessandrini-Disarlo\cite{AlessandriniDisarlo2019} showed that $d_A=d_{L\partial}$ on $\T(S_{g,b})$ and conjectured that \cite[Conjecture 1.8]{AlessandriniDisarlo2019} that $d_A=d_{Lh}$. Using  harmonic stretch lines, we verify this conjecture in the case of unpunctured surfaces.
+\begin{theorem}
+\label{thm:arc:Lip}
+With notations as above, for any $X,Y\in\T(S_{g,b})$, we have
+$d_A=d_{Lh}$. Moreover, the optimal Lipschitz constant from $X$ to $Y$ is always realized by a homeomorphism.
+\end{theorem}
+\begin{proof}
+It is clear that $d_A\leq d_{Lh}$. To prove the theorem, it suffices to show that the optimal Lipschitz constant from $X$ to $Y$ is realized by a homeomorphsim from $X$ to $Y$.
+
+ Let $X^d$ (resp. $Y^d$) be the  double of $X$  (resp. $Y$), obtained by gluing respectively the orientation-reversing isometric copy of $X$ (resp. $Y$) to $X$ along $\partial X$ (resp. to $Y$ along $\partial Y$). Consider the harmonic stretch line $[X^d,Y^d]$ in the Teichm\"uller space of the double of $S_{g,b}$.
+ The doubling process induces an involution, denoted by $\iota$, on both  $X^d$ and $Y^d$.
+ The uniqueness of harmonic stretch segment (Theorem \ref{thm:unique:HSR}) then implies the Lipschitz map  $\phi^d$ from $X^d$ to $Y^d$ induced by any admissible triple of $(X^d,Y^d)$ is symmetric about this  involution.  Hence $\phi^d$ descends to a Lipschitz homeomorphism $\phi$ from $X$ to $Y$ with the same Lipschitz constant as $\phi^d$. This implies that $d_{Lh}(X,Y)\leq \log \Lip (\phi)=  d_{Th}(X^d,Y^d)$. On the other hand, the double of any $L$-Lipschitz homeomorphism from $X$ to $Y$ gives an $L$-Lipschitz homeomorphism from $X^d$ to $Y^d$. Hence, using that the doubling operation provides candidate maps for the minimization problem for closed surfaces from candidates for the minimization problem for the surfaces-with-boundary $X$ and $Y$, we see that $d_{Lh}(X,Y)\geq d_{Th}(X^d,Y^d) = \log \Lip( \phi)$. Consequently, $d_{Lh}(X,Y)=d_{Th}(X^d,Y^d) = \log \Lip( \phi)$. Combining with the fact $d_A(X,Y)=d_{Th}(X^d,Y^d)$ proved by
+   Liu-Papadopoulos-Su-Th\'eret \cite{LPST2010},  we know that $d_A(X,Y)=d_{Lh}(X,Y) = \log \Lip( \phi)$. 
+\end{proof}
+
+
+
+ 
+\subsection{Relation to orthogonal foliation introduced by Choi-Dumas-Rafi and Calderon-Farre}
+ Let $Y\in\T(S)$ be a hyperbolic surface and  $\lambda$ a measured geodesic lamination. The harmonic stretch ray obtained in Theorem \ref{thm:HR:SR} is determined by a (possibly disconnected) punctured Riemann surface $X$ and a harmonic diffeomorphism $f:X\to Y\backslash\lambda$. The pushforward of the vertical foliation of the Hopf differential $\Hopf(f)$ extends to a measured foliation on $Y$ which is transverse to $\lambda$. On the other hand, there is an orthogonal measured foliation associated to $\lambda$ constructed in \cite{CDR2012,CalderonFarre2021}. If $\lambda$ is maximal, then these two measured foliations coincide.   A natural question is to consider the relationship between these two types of transverse measured foliations of $\lambda$ on $Y$ for non-maximal $\lambda$.  
+
+
+%======================
+%======================
+ \subsection{Optimal Lipschitz map from hyperbolic surface $Y$ to negatively curve surface $Z$}  
+ 
+
+
+In this paper, we have considered the sequence of minimizers of the energy difference function: $E(X,Y)-t E(X,Z)$ for constant curvature surfaces $Y$ and $Z$. It is natural to reflect on how these results might generalize to the case of negatively curved surfaces $Y$ and $Z$ for $0<t<\mathrm{Lip}(Y,Z)^{-2}$. 
+
+ 
+ 
+  
+  
+ 

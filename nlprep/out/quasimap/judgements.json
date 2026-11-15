@@ -1,0 +1,598 @@
+{
+  "items": [
+    {
+      "key": "k · d_·  [subscript]",
+      "answer": "index",
+      "count": 36,
+      "source": "llm"
+    },
+    {
+      "key": "I_· · X",
+      "answer": "multiply",
+      "count": 34,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathcal O_· (…",
+      "answer": "apply",
+      "count": 27,
+      "source": "llm"
+    },
+    {
+      "key": "M · Q_·",
+      "answer": "multiply",
+      "count": 24,
+      "source": "llm"
+    },
+    {
+      "key": "I_· (…",
+      "answer": "apply",
+      "count": 22,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbb P (…",
+      "answer": "apply",
+      "count": 20,
+      "source": "llm"
+    },
+    {
+      "key": "A_· (…",
+      "answer": "apply",
+      "count": 18,
+      "source": "llm"
+    },
+    {
+      "key": "Q · G_·",
+      "answer": "multiply",
+      "count": 17,
+      "source": "llm"
+    },
+    {
+      "key": "T_· · \\mathcal E_·",
+      "answer": "multiply",
+      "count": 17,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbf r · z",
+      "answer": "multiply",
+      "count": 17,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathcal I_· (…",
+      "answer": "apply",
+      "count": 17,
+      "source": "llm"
+    },
+    {
+      "key": "T_· · \\mathcal C_·",
+      "answer": "multiply",
+      "count": 14,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbf t (…",
+      "answer": "apply",
+      "count": 14,
+      "source": "llm"
+    },
+    {
+      "key": "R · \\pi_·",
+      "answer": "multiply",
+      "count": 13,
+      "source": "llm"
+    },
+    {
+      "key": "e_· (…",
+      "answer": "apply",
+      "count": 11,
+      "source": "llm"
+    },
+    {
+      "key": "I_· · X  [subscript]",
+      "answer": "index",
+      "count": 10,
+      "source": "llm"
+    },
+    {
+      "key": "M · \\widetilde \\mathfrak M_·",
+      "answer": "label",
+      "count": 10,
+      "source": "llm"
+    },
+    {
+      "key": "\\psi (…",
+      "answer": "apply",
+      "count": 10,
+      "source": "llm"
+    },
+    {
+      "key": "T_· · E_·",
+      "answer": "multiply",
+      "count": 9,
+      "source": "llm"
+    },
+    {
+      "key": "\\epsilon_· · d",
+      "answer": "multiply",
+      "count": 8,
+      "source": "llm"
+    },
+    {
+      "key": "\\widetilde \\psi (…",
+      "answer": "apply",
+      "count": 8,
+      "source": "llm"
+    },
+    {
+      "key": "A (…",
+      "answer": "apply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "M · Q_·  [subscript]",
+      "answer": "index",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "M · \\widetilde \\mathfrak M_·  [subscript]",
+      "answer": "index",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "\\mu_· (…",
+      "answer": "apply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "p_· · \\mathbb E_·",
+      "answer": "multiply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "z (…",
+      "answer": "apply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "M · \\mathfrak E_·",
+      "answer": "label",
+      "count": 6,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathrm{Res}_· (…",
+      "answer": "apply",
+      "count": 6,
+      "source": "llm"
+    },
+    {
+      "key": "c_· (…",
+      "answer": "apply",
+      "count": 6,
+      "source": "llm"
+    },
+    {
+      "key": "d_· · k  [subscript]",
+      "answer": "index",
+      "count": 6,
+      "source": "llm"
+    },
+    {
+      "key": "M · \\mathfrak{Qmap}_·",
+      "answer": "label",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "T_· \\langle…",
+      "answer": "multiply",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "W (…",
+      "answer": "apply",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "\\bar I_· · X",
+      "answer": "multiply",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "p_· (…",
+      "answer": "apply",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "r (…",
+      "answer": "apply",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "z · I_·",
+      "answer": "multiply",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "M · Q  [subscript]",
+      "answer": "index",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "Q · G_·  [subscript]",
+      "answer": "index",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathrm{Pic} (…",
+      "answer": "apply",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "h_· · 1",
+      "answer": "multiply",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "p_· · \\mathcal C_·",
+      "answer": "multiply",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "p_· · \\varphi",
+      "answer": "multiply",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "r · a_·",
+      "answer": "multiply",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "F_· (…",
+      "answer": "apply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "M · \\mathfrak E_·  [subscript]",
+      "answer": "index",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "Q · G  [subscript]",
+      "answer": "index",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "T_· · E",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "\\lambda · t_·",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "a_· · z",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "k (…",
+      "answer": "apply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "r · b_·  [subscript]",
+      "answer": "index",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "R · \\widetilde \\pi_·",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\# · I_·",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\# · N  [superscript]",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\ell (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\gamma_· · \\psi",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbb Q […",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathcal O (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathfrak Z_· (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\widetilde \\pi_· · \\widetilde u",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "c_· · i_·",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "h_· (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "i_· […",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "k · \\mathfrak D_·",
+      "answer": "label",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "q · \\check \\mathrm{ev}_·",
+      "answer": "label",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "r · a",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "v_· (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "z · I",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "F […",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "M · \\mathfrak{\\widetildeM}_·",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "T_· […",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "T_· · C",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "T_· · C_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\ell · d_·  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\iota · \\alpha_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\lambda · v_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbb M_· (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbb P_· (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbf r · \\check \\mathrm{ev}_·",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbf r · \\widetilde \\psi",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbf r · q",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathfrak M_· (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathrm{ord} (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\omega_· (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\psi_· · \\mathrm{ev}_·",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\widetilde \\psi_· · \\mathrm{ev}_·",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "a_· · q",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "a_· · x",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "d · \\epsilon_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "i_· (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "k · d_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "m · \\theta",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "r · N  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "r · \\widetilde \\psi",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "s · s  [superscript]",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "z · \\mathbf r",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "ra",
+      "answer": "label",
+      "source": "llm",
+      "note": "'ra blowups' is a name, not r times a"
+    }
+  ]
+}

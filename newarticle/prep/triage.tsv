@@ -1,0 +1,21 @@
+id	tex_files	biggest	class	style	begin	ains	biggest_body	recoverable	why
+1312.4636	1	main.tex	0	1	1	0	242329	yes: header and body in one file	blocked only by the header check
+1409.0741	1	main.tex	0	1	1	0	167097	yes: header and body in one file	blocked only by the header check
+1409.1107	1	main.tex	0	0	0	0	0	no	chapter fragments only, no top-level file
+1510.01528	1	main.tex	0	1	0	0	0	maybe: documentstyle, no body marker	LaTeX 2.09 source without \begin{document}
+1512.01201	1	main.tex	0	1	0	1	0	maybe: AmS-TeX \document	needs an AmS-TeX front end
+1602.02106	1	main.tex	0	1	0	1	0	maybe: AmS-TeX \document	needs an AmS-TeX front end
+1602.08838	1	main.tex	0	1	1	0	82923	yes: header and body in one file	blocked only by the header check
+1604.00290	1	knp13nov20-arxiv.tex	0	0	0	0	0	no	chapter fragments only, no top-level file
+1604.02489	3	ipr.tex	0	0	0	0	0	no	chapter fragments only, no top-level file
+1610.00037	10	5-spans.tex	1	0	1	0	0	yes: header and body in different files	accept a bare \begin{document}
+1710.00013	1	mw.tex	0	1	0	1	0	maybe: AmS-TeX \document	needs an AmS-TeX front end
+1802.04992	1	main.tex	0	1	0	1	0	maybe: AmS-TeX \document	needs an AmS-TeX front end
+1811.11016	1	main.tex	0	1	0	1	0	maybe: AmS-TeX \document	needs an AmS-TeX front end
+1909.08318	1	main.tex	0	1	0	1	0	maybe: AmS-TeX \document	needs an AmS-TeX front end
+2006.07861	1	main.tex	0	1	1	0	71902	yes: header and body in one file	blocked only by the header check
+2106.02224	1	main.tex	0	1	1	0	73585	yes: header and body in one file	blocked only by the header check
+2204.12549	1	main.tex	0	1	1	0	104171	yes: header and body in one file	blocked only by the header check
+2206.08328	1	main.tex	0	1	1	0	159095	yes: header and body in one file	blocked only by the header check
+2307.15148	1	main.tex	0	1	1	0	97664	yes: header and body in one file	blocked only by the header check
+2506.14647	2	Witt_GR.tex	1	0	1	0	123827	yes: header and body in different files	accept a bare \begin{document}

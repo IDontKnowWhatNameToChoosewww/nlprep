@@ -1,0 +1,278 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AasVar18}
+A.~Aasen and K.~Varholm, \emph{Traveling gravity water waves with critical
+  layers}, J. Math. Fluid Mech. \textbf{20} (2018), no.~1, 161--187.
+
+\bibitem{Alinhac89}
+S.~Alinhac, \emph{Existence d'ondes de rar\'{e}faction pour des syst\`emes
+  quasi-lin\'{e}aires hyperboliques multidimensionnels}, Comm. Partial
+  Differential Equations \textbf{14} (1989), no.~2, 173--230.
+
+\bibitem{AltCaffarelli81}
+H.~W. Alt and L.~A. Caffarelli, \emph{Existence and regularity for a minimum
+  problem with free boundary}, J. Reine Angew. Math. \textbf{325} (1981),
+  105--144.
+
+\bibitem{AmbroseStraussWright16}
+D.~M. Ambrose, W.~A. Strauss, and J.~D. Wright, \emph{Global bifurcation theory
+  for periodic traveling interfacial gravity-capillary waves}, Ann. Inst. H.
+  Poincar\'{e} Anal. Non Lin\'{e}aire \textbf{33} (2016), no.~4, 1081--1101.
+
+\bibitem{Babenko87b}
+K.~I. Babenko, \emph{Some remarks on the theory of surface waves of finite
+  amplitude}, Dokl. Akad. Nauk SSSR \textbf{294} (1987), no.~5, 1033--1037.
+
+\bibitem{BuffTol03}
+B.~Buffoni and J.~Toland, \emph{Analytic theory of global bifurcation},
+  Princeton Series in Applied Mathematics, Princeton University Press,
+  Princeton, NJ, 2003, An introduction.
+
+\bibitem{Caffarelli1}
+L.~A. Caffarelli, \emph{A {H}arnack inequality approach to the regularity of
+  free boundaries. {I}. {L}ipschitz free boundaries are {$C^{1,\alpha}$}}, Rev.
+  Mat. Iberoamericana \textbf{3} (1987), no.~2, 139--162.
+
+\bibitem{Caffarelli2}
+\bysame, \emph{A {H}arnack inequality approach to the regularity of free
+  boundaries. {II}. {F}lat free boundaries are {L}ipschitz}, Comm. Pure Appl.
+  Math. \textbf{42} (1989), no.~1, 55--78.
+
+\bibitem{ConstantinBook}
+A.~Constantin, \emph{Nonlinear water waves with applications to wave-current
+  interactions and tsunamis}, CBMS-NSF Regional Conference Series in Applied
+  Mathematics, vol.~81, Society for Industrial and Applied Mathematics (SIAM),
+  Philadelphia, PA, 2011.
+
+\bibitem{ConstEhrnWahlen07}
+A.~Constantin, M.~Ehrnstr\"{o}m, and E.~Wahl\'{e}n, \emph{Symmetry of steady
+  periodic gravity water waves with vorticity}, Duke Math. J. \textbf{140}
+  (2007), no.~3, 591--603.
+
+\bibitem{ConstantinEscher04}
+A.~Constantin and J.~Escher, \emph{Symmetry of steady periodic surface water
+  waves with vorticity}, J. Fluid Mech. \textbf{498} (2004), 171--181.
+
+\bibitem{ConsStr04}
+A.~Constantin and W.~A. Strauss, \emph{Exact steady periodic water waves with
+  vorticity}, Comm. Pure Appl. Math. \textbf{57} (2004), no.~4, 481--527.
+
+\bibitem{ConsStrVarv16}
+A.~Constantin, W.~A. Strauss, and E.~V\u{a}rv\u{a}ruc\u{a}, \emph{Global
+  bifurcation of steady gravity water waves with critical layers}, Acta Math.
+  \textbf{217} (2016), no.~2, 195--262.
+
+\bibitem{ConsStrVarv21}
+\bysame, \emph{Large-amplitude steady downstream water waves}, Comm. Math.
+  Phys. \textbf{387} (2021), no.~1, 237--266.
+
+\bibitem{ConsVarva11}
+A.~Constantin and E.~V\u{a}rv\u{a}ruc\u{a}, \emph{Steady periodic water waves
+  with constant vorticity: regularity and local bifurcation}, Arch. Ration.
+  Mech. Anal. \textbf{199} (2011), no.~1, 33--67.
+
+\bibitem{Dancer73}
+E.~N. Dancer, \emph{Bifurcation theory for analytic operators}, Proc. London
+  Math. Soc. (3) \textbf{26} (1973), 359--384.
+
+\bibitem{DeSilva11}
+D.~De~Silva, \emph{Free boundary regularity for a problem with right hand
+  side}, Interfaces Free Bound. \textbf{13} (2011), no.~2, 223--238.
+
+\bibitem{Dubreil34}
+M.-L. Dubreil-Jacotin, \emph{Sur la d{\'e}termination rigoureuse des ondes
+  permanentes p{\'e}riodiques d'ampleur finie.}, J. Math. Pures Appl.
+  \textbf{13} (1934), 217--291.
+
+\bibitem{DyaHur19b}
+S.~A. Dyachenko and V.~M. Hur, \emph{Stokes waves with constant vorticity:
+  folds, gaps and fluid bubbles}, J. Fluid Mech. \textbf{878} (2019), 502--521.
+
+\bibitem{DyaHur19a}
+\bysame, \emph{Stokes waves with constant vorticity: {I}. {N}umerical
+  computation}, Stud. Appl. Math. \textbf{142} (2019), no.~2, 162--189.
+
+\bibitem{EhrnEschVill12}
+M.~Ehrnstr\"{o}m, J.~Escher, and G.~Villari, \emph{Steady water waves with
+  multiple critical layers: interior dynamics}, J. Math. Fluid Mech.
+  \textbf{14} (2012), no.~3, 407--419.
+
+\bibitem{EhrnEschWahl11}
+M.~Ehrnstr\"{o}m, J.~Escher, and E.~Wahl\'{e}n, \emph{Steady water waves with
+  multiple critical layers}, SIAM J. Math. Anal. \textbf{43} (2011), no.~3,
+  1436--1456.
+
+\bibitem{EHR09}
+M.~Ehrnstr\"{o}m, H.~Holden, and X.~Raynaud, \emph{Symmetric waves are
+  traveling waves}, Int. Math. Res. Not. IMRN (2009), no.~24, 4578--4596.
+
+\bibitem{EhrnVill08}
+M.~Ehrnstr\"{o}m and G.~Villari, \emph{Linear water waves with vorticity:
+  rotational features and particle paths}, J. Differential Equations
+  \textbf{244} (2008), no.~8, 1888--1909.
+
+\bibitem{EhrnWahl15}
+M.~Ehrnstr\"{o}m and E.~Wahl\'{e}n, \emph{Trimodal steady water waves}, Arch.
+  Ration. Mech. Anal. \textbf{216} (2015), no.~2, 449--471.
+
+\bibitem{EKLM20}
+J.~Escher, P.~Knopf, C.~Lienstromberg, and B.-V. Matioc, \emph{Stratified
+  periodic water waves with singular density gradients}, Ann. Mat. Pura Appl.
+  (4) \textbf{199} (2020), no.~5, 1923--1959.
+
+\bibitem{GilbargTrudinger}
+D.~Gilbarg and N.~S. Trudinger, \emph{Elliptic partial differential equations
+  of second order}, Classics in Mathematics, Springer-Verlag, Berlin, 2001,
+  Reprint of the 1998 edition.
+
+\bibitem{Groves04}
+M.~D. Groves, \emph{Steady water waves}, J. Nonlinear Math. Phys. \textbf{11}
+  (2004), no.~4, 435--460.
+
+\bibitem{Haziot21}
+S.~V. Haziot, \emph{Stratified large-amplitude steady periodic water waves with
+  critical layers}, Comm. Math. Phys. \textbf{381} (2021), no.~2, 765--797.
+
+\bibitem{HHSTWWW22}
+S.~V. Haziot, V.~M. Hur, W.~A. Strauss, J.~F. Toland, E.~Wahl\'en, S.~Walsh,
+  and M.~H. Wheeler, \emph{Traveling water waves --- the ebb and flow of two
+  centuries}, Quart. Appl. Math. \textbf{80} (2022), 317--401.
+
+\bibitem{HaziotWheeler21}
+S.~V. Haziot and M.~H. Wheeler, \emph{Large-amplitude steady solitary water
+  waves with constant vorticity}, Arch. Ration. Mech. Anal. \textbf{247}
+  (2023), 27.
+
+\bibitem{HenMat14}
+D.~Henry and A.-V. Matioc, \emph{Global bifurcation of
+  capillary--gravity-stratified water waves}, Proc. Roy. Soc. Edinburgh Sect. A
+  \textbf{144} (2014), no.~4, 775--786.
+
+\bibitem{HenMat13}
+D.~Henry and B.-V. Matioc, \emph{On the existence of steady periodic
+  capillary-gravity stratified water waves}, Ann. Sc. Norm. Super. Pisa Cl.
+  Sci. (5) \textbf{12} (2013), no.~4, 955--974.
+
+\bibitem{HurWheeler20}
+V.~M. Hur and M.~H. Wheeler, \emph{Exact free surfaces in constant vorticity
+  flows}, J. Fluid Mech. \textbf{896} (2020), R1, 10.
+
+\bibitem{HurWheeler21}
+\bysame, \emph{Overhanging and touching waves in constant vorticity flows}, J.
+  Differential Equations \textbf{338} (2022), 572--590.
+
+\bibitem{Kielhoefer}
+H.~Kielh\"{o}fer, \emph{Bifurcation theory}, second ed., Applied Mathematical
+  Sciences, vol. 156, Springer, New York, 2012, An introduction with
+  applications to partial differential equations.
+
+\bibitem{Koz23}
+V.~Kozlov, \emph{On loops in water wave branches and monotonicity of water
+  waves}, J. Math. Fluid Mech. \textbf{25} (2023), no.~9.
+
+\bibitem{KozKuz14}
+V.~Kozlov and N.~Kuznetsov, \emph{Dispersion equation for water waves with
+  vorticity and {S}tokes waves on flows with counter-currents}, Arch. Ration.
+  Mech. Anal. \textbf{214} (2014), no.~3, 971--1018.
+
+\bibitem{KKL14}
+V.~Kozlov, N.~Kuznetsov, and E.~Lokharu, \emph{Steady water waves with
+  vorticity: an analysis of the dispersion equation}, J. Fluid Mech.
+  \textbf{751} (2014), R3, 13.
+
+\bibitem{KozlovLokharu20}
+V.~Kozlov and E.~Lokharu, \emph{Global bifurcation and highest waves on water
+  of finite depth}, arXiv:2010.14156. To appear in Arch. Ration. Mech. Anal.
+
+\bibitem{Lannes05}
+D.~Lannes, \emph{Well-posedness of the water-waves equations}, J. Amer. Math.
+  Soc. \textbf{18} (2005), no.~3, 605--654.
+
+\bibitem{Martin13}
+C.~I. Martin, \emph{Local bifurcation and regularity for steady periodic
+  capillary-gravity water waves with constant vorticity}, Nonlinear Anal. Real
+  World Appl. \textbf{14} (2013), no.~1, 131--149.
+
+\bibitem{Matioc14}
+B.-V. Matioc, \emph{Global bifurcation for water waves with capillary effects
+  and constant vorticity}, Monatsh. Math. \textbf{174} (2014), no.~3, 459--475.
+
+\bibitem{Rabinowitz71}
+P.~H. Rabinowitz, \emph{Some global results for nonlinear eigenvalue problems},
+  J. Functional Analysis \textbf{7} (1971), 487--513.
+
+\bibitem{RRP17}
+R.~Ribeiro, Jr., P.~A. Milewski, and A.~Nachbin, \emph{Flow structure beneath
+  rotational water waves with stagnation points}, J. Fluid Mech. \textbf{812}
+  (2017), 792--814.
+
+\bibitem{SimmenSaffman85}
+J.~A. Simmen and P.~G. Saffman, \emph{Steady deep-water waves on a linear shear
+  current}, Stud. Appl. Math. \textbf{73} (1985), no.~1, 35--57.
+
+\bibitem{Spielvogel70}
+E.~R. Spielvogel, \emph{A variational principle for waves of infinite depth},
+  Arch. Rational Mech. Anal. \textbf{39} (1970), 189--205.
+
+\bibitem{StraussWheeler16}
+W.~A. Strauss and M.~H. Wheeler, \emph{Bound on the slope of steady water waves
+  with favorable vorticity}, Arch. Ration. Mech. Anal. \textbf{222} (2016),
+  no.~3, 1555--1580.
+
+\bibitem{Teles-daSilvaPeregrine88}
+A.~F. {Teles da Silva} and D.~H. Peregrine, \emph{Steep, steady surface waves
+  on water of finite depth with constant vorticity}, J. Fluid Mech.
+  \textbf{195} (1988), 281--302.
+
+\bibitem{Toland96}
+J.~F. Toland, \emph{Stokes waves}, Topol. Methods Nonlinear Anal. \textbf{7}
+  (1996), no.~1, 1--48.
+
+\bibitem{Vanden-Broeck96}
+J.-M. Vanden-Broeck, \emph{Periodic waves with constant vorticity in water of
+  infinite depth}, IMA Journal of Applied Mathematics \textbf{56} (1996),
+  no.~3, 207--217.
+
+\bibitem{Varholm20}
+K.~Varholm, \emph{Global bifurcation of waves with multiple critical layers},
+  SIAM J. Math. Anal. \textbf{52} (2020), no.~5, 5066--5089.
+
+\bibitem{Wahlen06b}
+E.~Wahl\'{e}n, \emph{Steady periodic capillary-gravity waves with vorticity},
+  SIAM J. Math. Anal. \textbf{38} (2006), no.~3, 921--943.
+
+\bibitem{Wahlen06a}
+\bysame, \emph{Steady periodic capillary waves with vorticity}, Ark. Mat.
+  \textbf{44} (2006), no.~2, 367--387.
+
+\bibitem{Wahlen09}
+\bysame, \emph{Steady water waves with a critical layer}, J. Differential
+  Equations \textbf{246} (2009), no.~6, 2468--2483.
+
+\bibitem{WahlenWeber21}
+E.~Wahlén and J.~Weber, \emph{{Global bifurcation of capillary-gravity water
+  waves with overhanging profiles and arbitrary vorticity}}, Int. Math. Res.
+  Not. IMRN (2022), rnac280.
+
+\bibitem{Walsh09}
+S.~Walsh, \emph{Stratified steady periodic water waves}, SIAM J. Math. Anal.
+  \textbf{41} (2009), no.~3, 1054--1105.
+
+\bibitem{Walsh14a}
+\bysame, \emph{Steady stratified periodic gravity waves with surface tension
+  {I}: {L}ocal bifurcation}, Discrete Contin. Dyn. Syst. \textbf{34} (2014),
+  no.~8, 3241--3285.
+
+\bibitem{Walsh14b}
+\bysame, \emph{Steady stratified periodic gravity waves with surface tension
+  {II}: global bifurcation}, Discrete Contin. Dyn. Syst. \textbf{34} (2014),
+  no.~8, 3287--3315.
+
+\end{thebibliography}

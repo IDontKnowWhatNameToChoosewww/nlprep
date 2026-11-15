@@ -1,0 +1,297 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\usepackage{amsmath,a4wide}
+\usepackage{xfrac}
+\usepackage{stmaryrd,mathrsfs,bm,amsthm,mathtools,yfonts,amssymb,color}
+\usepackage{esint}
+\usepackage{xcolor}
+\usepackage[pagebackref,citecolor=black,linkcolor=blue,colorlinks=true]{hyperref}
+%\usepackage{showkeys}
+\usepackage{tikz,tikz-3dplot}
+
+\newcommand{\note}[1]{\marginpar[{\textcolor{red}{\begin{flushleft}\textbf{#1}\end{flushleft}}}]{{\textcolor{red}{\begin{flushleft}\textbf{#1}\end{flushleft}}}}} %notes
+
+\newenvironment{itemizeb}
+{\begin{itemize}\itemsep=2pt}{\end{itemize}}
+
+\begingroup
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\endgroup
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{ipotesi}[theorem]{Assumption}
+\newtheorem{notazioni}[theorem]{Notation}
+
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+
+\newcommand\blow{\color{yellow}}
+\newcommand\comp{\color{brown}}
+\newcommand\qval{\color{green}}
+\newcommand\app{\color{blue}}
+\newcommand\cen{\color{violet}}
+\newcommand\question{\color{red}}
+
+%--------------MACRO PER CAMPI NUMERICI-----------------
+
+\newcommand{\N}{\mathbb{N}} %naturali
+\newcommand{\Z}{\mathbb{Z}} %interi
+\newcommand{\R}{\mathbb{R}} %reali
+\newcommand{\C}{\mathbb{C}} %complessi
+\newcommand{\bbD}{\mathbb{D}} %disc 
+\newcommand{\Sf}{\mathbb{S}} %sphere
+
+%-------------------MACRO GEOMETRY AMBIENTE---------------
+
+\newcommand{\bA}{\mathbf{A}} %norma 2nd ff
+\newcommand{\bC}{\mathbf{C}} %cilindri
+\newcommand{\bB}{\mathbf{B}} %palle
+\newcommand{\bS}{\mathbf{S}} %libri
+\newcommand{\bOmega}{\mathbf{\Omega}}
+\newcommand{\Om}{\Omega}
+
+%--------------MACRO PER MANIFOLDS---------------------
+
+%\newcommand{\M}{\mathcal{M}} %manifold
+%\newcommand{\T}{\mathcal{T}} %tangent bundle
+%\newcommand{\N}{\mathcal{N}} %conflict: manifold or normal bundle
+%\newcommand{\bphi}{\boldsymbol{\varphi}} %parametrization manifold
+
+%---------------MACRO PER GEOMETRIC OBJECTS-------------
+
+%\newcommand{\K}{\mathcal{K}} %cubic complex
+\newcommand{\p}{\mathbf{p}} %orthogonal projections
+%\newcommand{\U}{\mathbf{U}} %tubular neighborhood
+%\newcommand{\Rm}{\mathrm{Rm}} %Riemann tensor
+%\newcommand{\Ric}{\mathrm{Ric}} %Ricci tensor
+%\newcommand{\Ri}{\mathcal{R}} %partial Ricci operator
+
+%----------------MACRO PER FUNZIONI MULTIVALORE-----------
+
+\newcommand{\A}{\mathcal{A}} %Q-punti
+\newcommand{\G}{\mathcal{G}} %distanza su A_Q
+\newcommand{\cB}{\mathcal{B}} %palla in A_Q
+\newcommand{\bfeta}{\boldsymbol{\eta}} %media
+\newcommand{\Dir}{\mathrm{Dir}} %multivalued Dirichlet functional
+\newcommand{\bG}{\mathbf{G}} %grafico
+\newcommand{\gr}{\mathrm{Gr}}
+\newcommand{\zetab}{{\bm{\zeta}}}
+\newcommand{\varrhob}{{\bm{\varrho}}}
+\newcommand{\xib}{{\bm{\xi}}}
+\newcommand{\rhob}{{\bm{\rho}}}
+
+%\newcommand{\Jac}{\mathrm{Jac}} %multivalued Jacobi functional
+%\newcommand{\E}{\mathscr{E}} %Dirichlet riscalato
+
+%----------------MACRO PER CORRENTI-------------------------
+
+\newcommand{\D}{\mathcal{D}} %general currents
+\newcommand{\mass}{\mathbf{M}} %mass of a current
+\newcommand{\Rc}{\mathscr{R}} %integer rectifiable currents
+\newcommand{\bRc}{\mathbf{R}} %real rectifiable currents
+\newcommand{\In}{\mathscr{I}} %integral currents
+\newcommand\res{\mathop{\hbox{\vrule height 7pt width .3pt depth 0pt\vrule height .3pt width 5pt depth 0pt}}\nolimits}
+
+\newcommand{\cone}{\times\!\!\!\!\!\times\,} %cone
+
+\renewcommand{\flat}{\mathscr{F}}
+
+\newcommand{\F}{\mathscr{F}} %flat intere
+
+\newcommand{\M}{\mathbf{M}} %massa
+\newcommand{\Fl}{\mathcal{F}} %flat modificata
+\newcommand{\bF}{\mathbb{F}} %flat standard
+
+\newcommand{\reg}{\mathrm{Reg}} %insieme regolare
+\newcommand{\sing}{\mathrm{Sing}} %insieme singolare
+\newcommand{\Sing}{\mathrm{Sing}} %insieme singolare
+
+\newcommand{\V}{\mathbf{v}} %varifold associato
+
+\newcommand{\bE}{\mathbf{E}} %eccesso riscalato
+\newcommand{\e}{\mathbf{e}} %eccesso non riscalato	
+\newcommand{\bd}{\mathbf{d}} %densita` di eccesso
+\newcommand{\bmax}{\mathbf{m}} %funzione massimale
+\newcommand{\bh}{\mathbf{h}} %height
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bSigma}{\mathbf{\Sigma}}
+\newcommand{\bI}{\mathbf{I}}
+
+\newcommand{\cS}{\mathcal{S}} %stratificazione
+
+\newcommand{\bphi}{\boldsymbol{\varphi}}
+
+%---------------MACRO PER p-CORRENTI------------------------
+
+\newcommand{\modp}{{\rm mod}(p)} %modulo p
+\newcommand{\moddue}{{\rm mod}(2)} %modulo 2
+
+%--------------MACRO PER MEASURE THEORETICAL OBJECTS------------
+
+\newcommand{\Ha}{\mathcal{H}} %Hausdorff distance
+\newcommand{\dHa}{{\rm d}\mathcal{H}}
+
+%------------------MACRO VARIE------------------------
+\newcommand{\eps}{\varepsilon} %epsilon
+\newcommand{\spt}{\mathrm{spt}} %support (usually of a measure)
+\newcommand{\supp}{\mathrm{supp}} %support (usually of a function)
+\newcommand{\dist}{\mathrm{dist}} %distance
+\newcommand{\tr}{\mathrm{tr}} %trace
+\newcommand{\diam}{\mathrm{diam}} %diameter
+\newcommand{\B}{\mathbf{B}} %geodesic ball
+\newcommand{\ddist}{\mathbf{dist}} %geodesic distance
+\newcommand{\Lip}{\mathrm{Lip}} %Lipschitz
+\newcommand{\cU}{\mathcal{U}} %open nbd
+\renewcommand{\epsilon}{\varepsilon}
+\newcommand{\axis}{{ \{0\} \times \R^{m-1} }}
+
+%------------------COMANDI EXTRA---------------------------
+
+\def\Xint#1{\mathchoice %integrale tagliato
+	{\XXint\displaystyle\textstyle{#1}}%
+	{\XXint\textstyle\scriptstyle{#1}}%
+	{\XXint\scriptstyle\scriptscriptstyle{#1}}%
+	{\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+	\!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$ }
+		\vcenter{\hbox{$#2#3$ }}\kern-.6\wd0}}
+\def\ddashint{\Xint=}
+\def\dashint{\Xint-}
+
+\newcommand{\mint}{-\hskip-1.10em\int}
+
+\newcommand{\mres}{\mathbin{\vrule height 1.6ex depth 0pt width %measure restriction
+		0.13ex\vrule height 0.13ex depth 0pt width 1.3ex}}
+
+\newcommand{\weak}{\rightharpoonup} %weak convergence
+\newcommand{\weaks}{\rightharpoonup^*} %weak star convergence
+
+\newcommand{\pa}{\partial}
+
+\newcommand{\ssubset}{\subset\joinrel\subset}
+
+\newcommand{\weakstar}{\stackrel{*}{\rightharpoonup}}
+
+%--------------MACRO PER OPERATORE ---------------------
+
+\DeclareMathOperator{\grad}{grad} %gradient
+\DeclareMathOperator{\Div}{div} %divergence (conflict?)
+\DeclareMathOperator*{\esssup}{ess\,sup} %essential supremum
+\newcommand{\essvar}{{\rm ess}\,{\rm var}} %variazione essenziale
+
+%--------------MACRO JONAS---------------------
+\def\freq{{I_\phi}}
+\def\I#1{{\mathcal{A}}_{#1}}
+\def\Is#1{{\mathcal{A}}_{#1} (\R^{n})}
+\newcommand{\Iqs}{{\mathcal{A}}_Q(\R^{n})}
+\newcommand{\Iq}{{\mathcal{A}}_Q}
+\def\a#1{\left\llbracket{#1}\right\rrbracket}
+\newcommand{\abs}[1]{\lvert#1\rvert} %absolute value
+\newcommand{\Abs}[1]{\left\lvert#1\right\rvert} %large absolute value
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert} %norm
+\newcommand{\etab}{\boldsymbol{\eta}}
+
+\newcommand{\Iqspec}{{\mathscr{A}_Q (\R^n)}}
+\newcommand{\Iqsn}{\overset{\circ}{\mathcal{A}_Q}(\R^{n})}
+\newcommand{\Iqn}{\overset{\circ}{\mathcal{A}_Q}}
+\newcommand{\Iqspecl}{{\mathscr{A}_Q (\R)}}
+
+
+%--------------------NEW MACROS-------------------------
+
+\newcommand{\cN}{{\mathscr{N}}}
+\newcommand{\cC}{{\mathscr{C}}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\cc}{\mathfrak{c}}
+\newcommand{\tC}{\widetilde{\mathscr{C}}}
+\newcommand{\be}{\mathbf{e}}
+
+
+%--------------------------MACRO CENTER MANIFOLD----------------------------------------
+\newcommand\bmo{{\bm m}_0}
+\newcommand\sC{{\mathscr{C}}}
+\newcommand\sS{{\mathscr{S}}}
+\newcommand\sW{{\mathscr{W}}}
+\newcommand\sP{{\mathscr{P}}}
+\newcommand\cM{{\mathcal{M}}}
+\newcommand\cL{{\mathcal{L}}}
+\newcommand\Phii{{\mathbf{\Phi}}}
+\newcommand\bGam{{\mathbf{\Gamma}}}
+\newcommand\phii{{\mathbf{\varphi}}}
+\newcommand\cV{{\mathcal{V}}}
+\newcommand\cH{{\mathcal{H}}}
+\newcommand\bU{{\mathbf{U}}}
+\newcommand\cK{{\mathcal{K}}}
+\newcommand\bT{{\mathbf{T}}}
+\newcommand\cG{{\mathcal{G}}}
+\newcommand\bef{{\mathbf{f}}}
+\newcommand\beg{{\mathbf{g}}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+\title[Area minimizing hypersurfaces modulo $p$]{Fine structure of the singular set \\ of area minimizing hypersurfaces modulo $p$}
+
+\author[C. De Lellis]{Camillo De Lellis}
+\address{School of Mathematics, Institute for Advanced Study, 1 Einstein Dr., Princeton NJ 05840, USA}
+\email{camillo.delellis@math.ias.edu}
+\author[J. Hirsch]{Jonas Hirsch}
+\address{Mathematisches Institut, Universit\"at Leipzig, Augustusplatz 10, D-04109 Leipzig, Germany}
+\email{hirsch@math.uni-leipzig.de}
+\author[A. Marchese]{Andrea Marchese}
+\address{Dipartimento di Matematica, Universit\`a degli Studi di Trento, Via Sommarive 14, I-38123 Povo (TN), Italy}
+\email{andrea.marchese@unitn.it}
+\author[L. Spolaor]{Luca Spolaor}
+\address{Department of Mathematics, UC San Diego, AP\&M, La Jolla, California, 92093, USA}
+\email{lspolaor@ucsd.edu}
+\author[S. Stuvard]{Salvatore Stuvard}
+\address{Dipartimento di Matematica, Universit\`a degli Studi di Milano, Via Saldini 50, I-20133 Milano (MI), Italy}
+\email{salvatore.stuvard@unimi.it}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    Consider an area minimizing current modulo $p$ of dimension $m$ in a smooth Riemannian manifold of dimension $m+1$. We prove that its interior singular set is, up to a relatively closed set of dimension at most $m-2$, a $C^{1,\alpha}$ submanifold of dimension $m-1$ at which, locally, $N\leq p$ regular sheets of the current join transversally, each sheet counted with a positive multiplicity $k_i$ so that $\sum_i k_i = p$. This completes the analysis of the structure of the singular set of area minimizing hypersurfaces modulo $p$, initiated by J. Taylor for $m=2$ and $p=3$ and extended by the authors to arbitrary $m$ and all \emph{odd} $p$. We tackle the remaining case of even $p$ by showing that the set of singular points admitting a flat blow-up is of codimension at least two in the current. First, we prove a structural result for the singularities of minimizers in the linearized problem, by combining an epiperimetric inequality with an analysis of homogeneous minimizers to conclude that the corresponding degrees of homogeneity are always integers; second, we refine Almgren's blow-up procedure to prove that \emph{all} flat singularities of the current persist as singularities of the $\Dir$-minimizing limit. An important ingredient of our analysis is the uniqueness of flat tangent cones at singular points, recently established by Minter and Wickramasekera in \cite{MW}.
+\end{abstract}
+
+\tableofcontents
+
+\input{intro}
+
+\input{overview}
+
+\newpage
+
+\part{Linear theory}
+
+\input{linear}
+
+\newpage
+
+\part{Nonlinear theory}
+
+\input{decay}
+
+\input{supercm}
+
+\input{monot}
+
+\input{conclusion}
+
+%\appendix
+
+%\input{cm}
+
+\bibliographystyle{plain}
+\bibliography{Biblio}
+
+\end{document}

@@ -1,0 +1,915 @@
+#!/usr/bin/env python3
+"""lexicon.py - two-layer lexicon for the formulas produced by latex2nl.py.
+
+LaTeX layer  (latex_lexicon.json, shared by every paper)
+    what a token is: relation, operator, delimiter, letter, ...  and which
+    juxtapositions LaTeX conventions already decide (2n, \\dim U, (a+b)c).
+
+Paper layer  (out/paper_lexicon.json, built per paper)
+    the symbols this paper uses and the juxtapositions the LaTeX layer cannot
+    decide (p(y), \\pi x, xy).  Entries the paper itself settles (f: A \\to B,
+    tuple arguments) are filled in; the rest keep "reading": null and are the
+    only thing a person or an LLM has to answer.  Answers written into the file
+    survive re-runs.
+
+Usage
+    python3 lexicon.py out/formulas.json            # -> out/paper_lexicon.json
+    python3 lexicon.py --self-test
+"""
+
+import argparse
+import collections
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)              # nlprep/
+DATA = os.path.join(ROOT, "data")
+
+
+def first_existing(*paths):
+    """First path that exists, else the last one (so errors name a real place)."""
+    for path in paths:
+        if os.path.exists(path):
+            return path
+    return paths[-1]
+
+
+#: shared, so it lives in data/; the copy next to the script is a fallback for
+#: anyone who moved the file out on its own
+DEFAULT_LEXICON = first_existing(os.path.join(DATA, "latex_lexicon.json"),
+                                 os.path.join(HERE, "latex_lexicon.json"))
+
+TOKEN_RE = re.compile(
+    r"<TXT\d+>|\\operatorname\*|\\[A-Za-z]+|\\.|\d+(?:\.\d+)?|\s+|.", re.S)
+
+#: a formula that is nothing but letters: "xy", "Cf", "ra"
+BARE_WORD_RE = re.compile(r"[A-Za-z]{2,}\Z")
+
+#: token kinds that end adjacency and carry no operand of their own
+BREAK_KINDS = {"relation", "arrow", "logic", "binop", "punct", "colon",
+               "fence", "sep", "ellipsis", "separator", "text", "other"}
+
+
+class Lexicon:
+    """The LaTeX layer, loaded from JSON."""
+
+    def __init__(self, data):
+        self.cat = {}
+        for cat, names in data["commands"].items():
+            for name in names:
+                if name in self.cat:
+                    raise ValueError("%r is in both %r and %r"
+                                     % (name, self.cat[name], cat))
+                self.cat[name] = cat
+        self.arity = data.get("arity", {})
+        self.optional = set(data.get("optional_arg", []))
+        self.type_arrows = set(data.get("type_arrows", []))
+        self.chars = data["chars"]
+        self.csym = data["control_symbols"]
+        self.rules = data["juxtaposition"]
+        self.readings = data["readings"]
+
+    @classmethod
+    def load(cls, path=DEFAULT_LEXICON):
+        with open(path, encoding="utf-8") as fh:
+            return cls(json.load(fh))
+
+    def rule(self, left, right):
+        """(reading, default) for two adjacent factor kinds."""
+        for row in self.rules:
+            if row["left"] in ("*", left) and row["right"] in ("*", right):
+                return row["reading"], row.get("default")
+        return None, None
+
+
+def _factor(kind, sig, pos, **extra):
+    item = {"t": "factor", "k": kind, "sig": sig, "pos": pos}
+    item.update(extra)
+    return item
+
+
+class FormulaScan:
+    """Scan one formula: factors, juxtaposition sites, declarations."""
+
+    def __init__(self, lex, body):
+        self.lex = lex
+        self.body = body
+        self.toks = [(m.group(), m.start()) for m in TOKEN_RE.finditer(body)
+                     if not m.group().isspace()]
+        self.i = 0
+        self.sites = []            # {"L": item, "R": item, "ctx": str}
+        self.idents = []           # every identifier factor
+        self.decided = collections.Counter()
+        self.operators = collections.Counter()
+        self.unknown = set()
+        self.top = self._seq("top", "top")
+
+    # -- token helpers -------------------------------------------------
+
+    def _kind(self, tok):
+        if tok.startswith("<TXT"):
+            return "text"
+        if tok.startswith("\\"):
+            name = tok[1:]
+            if name[:1].isalpha():
+                return self.lex.cat.get(name.rstrip("*"), "unknown")
+            if name.isspace():
+                return "thin"
+            return self.lex.csym.get(name, "literal")
+        if tok[0].isdigit():
+            return "number"
+        if tok in "{}_^":
+            return tok
+        if tok.isalpha():
+            return "char_letter"
+        return self.lex.chars.get(tok, "other")
+
+    def _peek(self, offset=0):
+        j = self.i + offset
+        if j < len(self.toks):
+            return self.toks[j][0]
+        return None
+
+    def _raw_arg(self):
+        """Source text of the next argument, without parsing it."""
+        tok = self._peek()
+        if tok is None:
+            return ""
+        if tok != "{":
+            self.i += 1
+            return tok
+        depth, out = 0, []
+        while self.i < len(self.toks):
+            tok = self.toks[self.i][0]
+            self.i += 1
+            if tok == "{":
+                depth += 1
+                if depth == 1:
+                    continue
+            elif tok == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            out.append(tok)
+        return "".join(out)
+
+    def _skip_optional(self):
+        if self._peek() != "[":
+            return
+        depth = 0
+        while self.i < len(self.toks):
+            tok = self.toks[self.i][0]
+            self.i += 1
+            if tok == "[":
+                depth += 1
+            elif tok == "]":
+                depth -= 1
+                if depth == 0:
+                    return
+
+    def _arg(self, ctx):
+        """Parse one argument: a brace group or a single token."""
+        tok = self._peek()
+        if tok is None:
+            return []
+        if tok == "{":
+            self.i += 1
+            inner = self._seq(ctx, "brace")
+            if self._peek() == "}":
+                self.i += 1
+            return inner
+        if tok[0].isdigit() and len(tok) > 1:
+            # TeX takes one digit: \frac12 is 1 over 2
+            text, pos = self.toks[self.i]
+            self.toks[self.i] = (text[0], pos)
+            self.toks.insert(self.i + 1, (text[1:], pos + 1))
+        items = []
+        self._step(items, ctx)
+        return items
+
+    # -- sequence parsing ----------------------------------------------
+
+    def _closer(self, tok):
+        """'delim' / 'env' / 'brace' if tok closes something, else None."""
+        if tok == "}":
+            return "brace"
+        kind = self._kind(tok)
+        if kind in ("close", "size_close"):
+            return "delim"
+        if kind == "size_any":
+            nxt = self._peek(1)
+            if nxt is not None and self._kind(nxt) == "close":
+                return "delim"
+        if kind == "env_end":
+            return "env"
+        return None
+
+    def _seq(self, ctx, stop):
+        items = []
+        while self.i < len(self.toks):
+            closer = self._closer(self.toks[self.i][0])
+            # A group ends at its own closer.  It also ends, without consuming
+            # anything, at a `}` or `\end` that belongs to an outer level, so
+            # unbalanced input degrades instead of swallowing the rest.
+            if stop != "top" and closer is not None \
+                    and (closer == stop or closer in ("brace", "env")):
+                return items
+            self._step(items, ctx)
+        return items
+
+    def _eat_close(self):
+        tok = self._peek()
+        if tok is None:
+            return
+        kind = self._kind(tok)
+        if kind == "close":
+            self.i += 1
+        elif kind in ("size_close", "size_any"):
+            self.i += 2
+
+    def _group(self, ctx, delim, pos):
+        inner = self._seq(ctx, "delim")
+        self._eat_close()
+        factors = [it for it in inner if it["t"] == "factor"]
+        commas = sum(1 for it in inner
+                     if it["t"] == "break" and it["text"] == ",")
+        return _factor("paren", delim, pos, delim=delim,
+                       arity=(commas + 1) if factors else 0)
+
+    def _push(self, items, item, ctx):
+        if item["t"] == "factor" and items:
+            prev = items[-1]
+            if prev["t"] == "factor":
+                self.sites.append({"L": prev, "R": item, "ctx": ctx})
+            elif prev["t"] == "prefix":
+                self.decided["prefix application"] += 1
+        elif item["t"] == "prefix" and items and items[-1]["t"] == "factor":
+            self.decided["factor before operator"] += 1
+        items.append(item)
+
+    def _step(self, items, ctx):
+        tok, pos = self.toks[self.i]
+        kind = self._kind(tok)
+        name = tok[1:].rstrip("*") if tok.startswith("\\") else tok
+
+        if kind == "size_any":
+            nxt = self._peek(1)
+            nk = self._kind(nxt) if nxt is not None else "other"
+            kind = {"open": "size_open", "close": "size_close"}.get(nk, "size_fence")
+
+        if kind == "{":
+            self.i += 1
+            inner = self._seq(ctx, "brace")
+            if self._peek() == "}":
+                self.i += 1
+            for n, item in enumerate(inner):
+                if n == 0:
+                    self._push(items, item, ctx)
+                else:
+                    items.append(item)
+            return
+        if kind == "}":
+            self.i += 1
+            return
+        if kind in ("_", "^"):
+            self.i += 1
+            self._arg("subscript" if kind == "_" else "superscript")
+            if kind == "_" and items and items[-1]["t"] == "factor" \
+                    and items[-1]["k"] == "ident" \
+                    and not items[-1]["sig"].endswith("_\u00b7"):
+                items[-1]["sig"] += "_\u00b7"
+            return
+        if kind == "prime":
+            self.i += 1
+            if items and items[-1]["t"] == "factor" and items[-1]["k"] == "ident":
+                items[-1]["sig"] += "'"
+            return
+        if kind in ("thin", "ignore", "postfix"):
+            self.i += 1
+            for _ in range(self.lex.arity.get(name, 0)):
+                self._raw_arg()
+            return
+
+        if kind == "open":
+            self.i += 1
+            self._push(items, self._group(ctx, tok, pos), ctx)
+            return
+        if kind == "size_open":
+            delim = self._peek(1) or ""
+            self.i += 2
+            self._push(items, self._group(ctx, delim, pos), ctx)
+            return
+        if kind in ("close", "size_close", "size_fence"):
+            self.i += 1 if kind == "close" else 2
+            self._push(items, {"t": "break", "k": "fence", "text": tok}, ctx)
+            return
+        if kind == "env_begin":
+            self.i += 1
+            env = self._raw_arg()
+            inner = self._seq(ctx, "env")
+            if self._peek() == "\\end":
+                self.i += 1
+                self._raw_arg()
+            factors = [it for it in inner if it["t"] == "factor"]
+            self._push(items, _factor("paren", "env:" + env, pos,
+                                      delim="env:" + env,
+                                      arity=1 if factors else 0), ctx)
+            return
+        if kind == "env_end":
+            self.i += 1
+            self._raw_arg()
+            return
+
+        if kind in BREAK_KINDS:
+            self.i += 1
+            if name in self.lex.optional:
+                self._skip_optional()
+            for _ in range(self.lex.arity.get(name, 0)):
+                self._arg(ctx)
+            self._push(items, {"t": "break", "k": kind, "text": tok}, ctx)
+            return
+
+        if kind in ("function", "bigop"):
+            self.i += 1
+            self._push(items, {"t": "prefix", "k": kind, "sig": tok}, ctx)
+            return
+        if kind == "named_operator":
+            self.i += 1
+            word = self._raw_arg()
+            self.operators[word] += 1
+            self._push(items, {"t": "prefix", "k": "function",
+                               "sig": "\\operatorname{%s}" % word}, ctx)
+            return
+        if kind == "structure":
+            self.i += 1
+            if name in self.lex.optional:
+                self._skip_optional()
+            for _ in range(self.lex.arity.get(name, 1)):
+                self._arg(ctx)
+            self._push(items, _factor("struct", tok, pos), ctx)
+            return
+        if kind == "font":
+            self.i += 1
+            raw = self._raw_arg()
+            sig = "%s %s" % (tok, raw) if len(raw) == 1 else "%s{%s}" % (tok, raw)
+            self._ident(items, sig, pos, ctx)
+            return
+        if kind == "accent":
+            self.i += 1
+            inner = self._arg(ctx)
+            if len(inner) == 1 and inner[0]["t"] == "factor" \
+                    and inner[0]["k"] == "ident":
+                inner[0]["absorbed"] = True
+                self._ident(items, "%s %s" % (tok, inner[0]["sig"]), pos, ctx)
+            else:
+                self._push(items, _factor("group", tok + "{\u2026}", pos), ctx)
+            return
+        if kind in ("letter", "char_letter", "literal"):
+            self.i += 1
+            self._ident(items, tok, pos, ctx)
+            return
+        if kind == "const":
+            self.i += 1
+            self._push(items, _factor("const", tok, pos), ctx)
+            return
+        if kind == "number":
+            self.i += 1
+            self._push(items, _factor("number", tok, pos), ctx)
+            return
+
+        # unknown control word: report it, never guess
+        self.i += 1
+        self.unknown.add(tok)
+        self._push(items, {"t": "break", "k": "unknown", "text": tok}, ctx)
+
+    def _ident(self, items, sig, pos, ctx):
+        item = _factor("ident", sig, pos)
+        self.idents.append(item)
+        self._push(items, item, ctx)
+
+    # -- results -------------------------------------------------------
+
+    def declared_functions(self):
+        """Signatures declared by a top-level ``f, g : A \\to B``."""
+        heads = []
+        for n, item in enumerate(self.top):
+            if item["t"] == "break" and item["k"] == "colon":
+                rest = self.top[n + 1:]
+                if any(it["t"] == "break" and it["k"] == "arrow"
+                       and it["text"].lstrip("\\") in self.lex.type_arrows
+                       for it in rest):
+                    return heads
+                return []
+            if item["t"] == "factor" and item["k"] == "ident":
+                heads.append(item["sig"])
+            elif item["t"] == "break" and item["k"] in ("punct", "ellipsis"):
+                continue
+            else:
+                return []
+        return []
+
+    def snippet(self, pos, width=44):
+        start = max(0, pos - 14)
+        return re.sub(r"\s+", " ", self.body[start:start + width]).strip()
+
+
+def construction_key(site):
+    left, right, ctx = site["L"], site["R"], site["ctx"]
+    if right["k"] == "paren":
+        return "%s %s\u2026" % (left["sig"], right["sig"])
+    key = "%s \u00b7 %s" % (left["sig"], right["sig"])
+    if ctx != "top":
+        key += "  [%s]" % ctx
+    return key
+
+
+def build_paper_lexicon(formulas, lex, previous=None):
+    """Scan every formula and assemble the paper layer."""
+    symbols = {}
+    constructions = {}
+    decided = collections.Counter()
+    operators = collections.Counter()
+    unknown = collections.defaultdict(list)
+    declared = {}                       # sig -> formula id
+
+    bodies = []
+    for f in formulas:
+        if f.get("kind") == "ref":
+            continue
+        bodies.append((f["id"], f.get("expanded") or ""))
+        for n, side in enumerate(f.get("side_conditions") or [], 1):
+            bodies.append(("%s.side%d" % (f["id"], n), side))
+
+    for fid, body in bodies:
+        scan = FormulaScan(lex, body)
+        decided.update(scan.decided)
+        operators.update(scan.operators)
+        for cmd in scan.unknown:
+            unknown[cmd].append(fid)
+        for sig in scan.declared_functions():
+            declared.setdefault(sig, fid)
+        for item in scan.idents:
+            if item.get("absorbed"):
+                continue
+            entry = symbols.setdefault(item["sig"], {"count": 0, "first": fid})
+            entry["count"] += 1
+        for site in scan.sites:
+            reading, default = lex.rule(site["L"]["k"], site["R"]["k"])
+            if reading is not None:
+                decided["%s %s" % (site["L"]["k"], site["R"]["k"])] += 1
+                continue
+            key = construction_key(site)
+            entry = constructions.setdefault(key, {
+                "form": "%s %s" % (site["L"]["k"], site["R"]["k"]),
+                "left": site["L"]["sig"],
+                "right": site["R"]["sig"],
+                "context": site["ctx"],
+                "count": 0,
+                "sites": [],
+                "example": scan.snippet(site["L"]["pos"]),
+                "reading": None,
+                "source": None,
+                "default": "index" if site["ctx"] == "subscript"
+                           and site["R"]["k"] == "ident" else default,
+                "_tuple": None,
+            })
+            entry["count"] += 1
+            if fid not in entry["sites"]:
+                entry["sites"].append(fid)
+            if site["R"]["k"] == "paren" and site["R"].get("delim") == "(" \
+                    and site["R"].get("arity", 0) >= 2 and not entry["_tuple"]:
+                entry["_tuple"] = fid
+
+    # a formula that is one run of letters ("xy", "Cf", "ra") is the same
+    # question asked of a single token: one name, or a product of letters?
+    for fid, body in bodies:
+        word = body.strip()
+        if not BARE_WORD_RE.match(word) or word in constructions:
+            continue
+        entry = constructions.setdefault(word, {
+            "form": "bare word",
+            "left": word,
+            "right": "",
+            "context": "bare",
+            "count": 0,
+            "sites": [],
+            "example": word,
+            "reading": None,
+            "source": None,
+            "default": "label",
+            "_tuple": None,
+        })
+        entry["count"] += 1
+        if fid not in entry["sites"]:
+            entry["sites"].append(fid)
+
+    # what the paper itself settles
+    for key, entry in constructions.items():
+        tuple_at = entry.pop("_tuple")
+        if entry["left"] in declared:
+            entry["reading"] = "apply"
+            entry["source"] = "arrow_decl:" + declared[entry["left"]]
+        elif tuple_at:
+            entry["reading"] = "apply"
+            entry["source"] = "tuple_arg:" + tuple_at
+
+    # answers given earlier (by hand or by an LLM) are kept
+    for key, old in ((previous or {}).get("constructions") or {}).items():
+        new = constructions.get(key)
+        if new is None or not old.get("reading"):
+            continue
+        source = old.get("source") or "manual"
+        if source.split(":")[0] in ("arrow_decl", "tuple_arg"):
+            continue
+        if old["reading"] not in lex.readings:
+            raise ValueError("%r: reading %r is not one of %s"
+                             % (key, old["reading"], lex.readings))
+        if new["reading"] and new["reading"] != old["reading"]:
+            new["conflict"] = "%s says %s" % (new["source"], new["reading"])
+        new["reading"], new["source"] = old["reading"], source
+        if old.get("note"):
+            new["note"] = old["note"]
+
+    for sig, fid in declared.items():
+        if sig in symbols:
+            symbols[sig]["declared"] = "function@" + fid
+
+    return {
+        "readings": lex.readings,
+        "summary": {
+            "formulas": len(bodies),
+            "symbols": len(symbols),
+            "decided_by_latex_layer": dict(sorted(decided.items())),
+            "constructions": len(constructions),
+            "settled_by_paper": sum(1 for c in constructions.values()
+                                    if (c["source"] or "").split(":")[0]
+                                    in ("arrow_decl", "tuple_arg")),
+            "settled": sum(1 for c in constructions.values() if c["reading"]),
+            "open": sum(1 for c in constructions.values() if not c["reading"]),
+        },
+        "constructions": _ordered(constructions),
+        "operators": dict(operators.most_common()),
+        "unknown_commands": {k: v for k, v in sorted(unknown.items())},
+        "symbols": {k: symbols[k] for k in sorted(
+            symbols, key=lambda s: (-symbols[s]["count"], s))},
+    }
+
+
+def _ordered(constructions):
+    """Settled entries first, then by how often the construction occurs."""
+    order = sorted(constructions, key=lambda k: (
+        constructions[k]["reading"] is None, -constructions[k]["count"], k))
+    return {k: constructions[k] for k in order}
+
+
+def _resummarise(result):
+    c = result["constructions"]
+    result["summary"]["constructions"] = len(c)
+    result["summary"]["settled"] = sum(1 for v in c.values() if v["reading"])
+    result["summary"]["settled_by_paper"] = sum(
+        1 for v in c.values()
+        if (v.get("source") or "").split(":")[0] in ("arrow_decl", "tuple_arg"))
+    result["summary"]["open"] = sum(1 for v in c.values() if not v["reading"])
+    result["constructions"] = _ordered(c)
+
+
+def _question(entry):
+    """One sentence an LLM (or a person) can answer."""
+    if entry["context"] == "bare":
+        return ("The formula is the single run of letters %r. Is that one name "
+                "for a single object (label), a product of its letters "
+                "(multiply), or one letter applied to the next (apply)?"
+                % entry["left"])
+    if entry["right"].startswith("(") or entry["form"].endswith("paren"):
+        head = "%s(...)" % entry["left"]
+        tail = ("Is %r a function applied to its argument (apply), a product "
+                "(multiply), or one name for a single object (label)?"
+                % head)
+    elif entry["context"] == "subscript":
+        tail = ("In a subscript, do %r and %r form one multi-index (index) or "
+                "a product (multiply)?" % (entry["left"], entry["right"]))
+    else:
+        tail = ("%r and %r stand side by side with no operator. Does the paper "
+                "read that as one applied to the other (apply), a product "
+                "(multiply), or one name for a single object (label)?"
+                % (entry["left"], entry["right"]))
+    return tail
+
+
+def export_pending(result, formulas, path):
+    """Write the unanswered constructions as a minimal, answerable list."""
+    by_id = {f["id"]: f for f in formulas}
+    items = []
+    for key, entry in result["constructions"].items():
+        if entry["reading"]:
+            continue
+        examples = []
+        for sid in entry["sites"][:3]:
+            body = (by_id.get(sid, {}).get("expanded") or "").replace("\n", " ")
+            examples.append({"id": sid, "formula": re.sub(r"\s+", " ", body)[:200]})
+        items.append({
+            "key": key,
+            "question": _question(entry),
+            "count": entry["count"],
+            "default_if_unanswered": entry["default"],
+            "examples": examples,
+            "answer": None,
+            "note": None,
+        })
+    payload = {
+        "instructions": (
+            "Fill 'answer' for every item with one of the allowed readings, or "
+            "leave it null. Use 'note' to record the evidence (a line number, a "
+            "definition, a sentence). Then run: "
+            "python3 lexicon.py --merge-answers <this file> <formulas.json>"),
+        "allowed_readings": result["readings"],
+        "meta": {"paper": result["summary"].get("paper"), "open": len(items)},
+        "items": items,
+    }
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    return payload
+
+
+def merge_answers(result, answers_path, only_unset=False):
+    """Apply answers in place; return (applied, skipped, rejected).
+
+    ``only_unset`` fills gaps without touching entries that already have a
+    reading; used when loading the committed judgements file, so answers given
+    later in ``out/paper_lexicon.json`` keep precedence.
+    """
+    with open(answers_path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    items = data.get("items") if isinstance(data, dict) else data
+    if not isinstance(items, list):
+        raise ValueError("%s: expected a list under 'items'" % answers_path)
+    allowed = set(result["readings"])
+    applied, skipped, rejected = 0, 0, []
+    for item in items:
+        key, answer = item.get("key"), item.get("answer")
+        entry = result["constructions"].get(key)
+        if entry is None or not answer:
+            skipped += 1
+            continue
+        if answer not in allowed:
+            rejected.append((key, answer))
+            continue
+        owner = (entry.get("source") or "").split(":")[0]
+        if owner in ("arrow_decl", "tuple_arg"):
+            skipped += 1
+            continue
+        if only_unset and entry.get("reading"):
+            skipped += 1
+            continue
+        entry["reading"] = answer
+        entry["source"] = item.get("source") or "manual"
+        if item.get("note"):
+            entry["note"] = item["note"]
+        entry.pop("conflict", None)
+        applied += 1
+    _resummarise(result)
+    return applied, skipped, rejected
+
+
+def _self_test():
+    lex = Lexicon.load()
+    failures = []
+
+    def check(label, ok, detail=""):
+        print("  %s %s" % ("ok  " if ok else "FAIL", label))
+        if not ok:
+            failures.append("%s %s" % (label, detail))
+
+    def run(*bodies, previous=None):
+        formulas = [{"id": "F%d" % n, "kind": "inline", "expanded": b}
+                    for n, b in enumerate(bodies, 1)]
+        return build_paper_lexicon(formulas, lex, previous)
+
+    print("[1] the word table is the only command list")
+    try:
+        sys.path.insert(0, HERE)
+        import latex2nl
+        # latex2nl.py reads the same file this script does, so the two sets
+        # must be equal; a difference means one of the loaders is broken
+        check("latex2nl.py loaded the same commands",
+              latex2nl.LEXICON_COMMANDS == set(lex.cat),
+              "only in latex2nl: %s; only here: %s" % (
+                  sorted(latex2nl.LEXICON_COMMANDS - set(lex.cat))[:8],
+                  sorted(set(lex.cat) - latex2nl.LEXICON_COMMANDS)[:8]))
+        check("no second command list in latex2nl.py",
+              not hasattr(latex2nl, "KNOWN_MATH_COMMANDS")
+              and not hasattr(latex2nl, "GREEK"),
+              "a hardcoded list is back: it will drift from the table")
+    except ImportError:
+        print("  skip (latex2nl.py not importable)")
+
+    print("[2] decided by the LaTeX layer")
+    r = run("2n", "\\dim U\\le i", "(a+b)c", "\\frac12", "\\binom Ki",
+            "\\left(\\frac{\\pi}{2}+o\\right)\\sqrt n",
+            "\\operatorname{conv}\\{u_0,\\ldots,u_i\\}\\cap H_i^+\\ne\\varnothing")
+    check("nothing left open", r["summary"]["open"] == 0,
+          str(list(r["constructions"])))
+    check("conv recorded as operator", r["operators"].get("conv") == 1,
+          str(r["operators"]))
+
+    print("[3] left to the paper layer")
+    r = run("xy", "p(y)=a", "u=\\sum_{s=0}^i t_su_s", "\\bar x\\bar y",
+            "a_{ij}")
+    keys = list(r["constructions"])
+    check("x \u00b7 y", "x \u00b7 y" in keys, str(keys))
+    check("bare word xy", "xy" in keys, str(keys))
+    check("p (\u2026", "p (\u2026" in keys, str(keys))
+    check("t_\u00b7 \u00b7 u_\u00b7", "t_\u00b7 \u00b7 u_\u00b7" in keys, str(keys))
+    check("\\bar x \u00b7 \\bar y", "\\bar x \u00b7 \\bar y" in keys, str(keys))
+    check("subscript context kept", "i \u00b7 j  [subscript]" in keys, str(keys))
+    check("subscript default is index",
+          r["constructions"]["i \u00b7 j  [subscript]"]["default"] == "index")
+    check("bare word default is label",
+          r["constructions"]["xy"]["default"] == "label")
+    check("all six open", r["summary"]["open"] == 6, str(r["summary"]))
+
+    print("[4] settled by the paper itself")
+    r = run("\\pi:\\{0,1\\}^K\\to\\{0,1\\}^n", "q(x)=(p(\\pi x),p(\\overline{\\pi x}))",
+            "\\ell_1,\\ldots,\\ell_d:W\\to\\mathbb R", "\\ell_{i+1}(u)=0",
+            "\\alpha_i(u_0,\\ldots,u_i)=1", "u\\mapsto(a,b)")
+    c = r["constructions"]
+    check("\\pi x is application", c["\\pi \u00b7 x"]["reading"] == "apply"
+          and c["\\pi \u00b7 x"]["source"] == "arrow_decl:F1", str(c["\\pi \u00b7 x"]))
+    check("both \\pi x sites grouped", c["\\pi \u00b7 x"]["count"] == 2)
+    check("\\ell family declared",
+          c["\\ell_\u00b7 (\u2026"]["source"] == "arrow_decl:F3",
+          str(c["\\ell_\u00b7 (\u2026"]))
+    check("tuple argument", c["\\alpha_\u00b7 (\u2026"]["source"] == "tuple_arg:F5",
+          str(c["\\alpha_\u00b7 (\u2026"]))
+    check("p and q stay open", c["p (\u2026"]["reading"] is None
+          and c["q (\u2026"]["reading"] is None)
+    check("mapsto is not a declaration", "u" not in
+          [s for s, v in r["symbols"].items() if v.get("declared")])
+
+    print("[5] answers survive a re-run")
+    first = run("xy", "p(y)=a")
+    first["constructions"]["x \u00b7 y"].update(reading="label", source="llm")
+    again = run("xy", "p(y)=a", previous=first)
+    check("kept", again["constructions"]["x \u00b7 y"]["reading"] == "label"
+          and again["constructions"]["x \u00b7 y"]["source"] == "llm")
+    # "xy" and "p (…" are still open; only the answered one is settled
+    check("other entry still open", again["summary"]["open"] == 2,
+          str(again["summary"]))
+    first["constructions"]["x \u00b7 y"]["reading"] = "product"
+    try:
+        run("xy", previous=first)
+        check("reading outside the closed set rejected", False)
+    except ValueError:
+        check("reading outside the closed set rejected", True)
+
+    print("[6] robustness")
+    r = run("\\weirdop x", "[0,1)", "\\left.\\frac{a}{b}\\right|_{x=0}",
+            "f(x", "\\begin{cases}1,&x>0,\\\\0,&<TXT1>.\\end{cases}", "")
+    check("unknown command reported", "\\weirdop" in r["unknown_commands"],
+          str(r["unknown_commands"]))
+    check("unbalanced input does not crash", True)
+
+    print("[7] export and merge")
+    import tempfile
+    formulas = [{"id": "F1", "kind": "inline", "expanded": "xy"},
+                {"id": "F2", "kind": "inline", "expanded": "p(y)=a"}]
+    r = build_paper_lexicon(formulas, lex)
+    with tempfile.TemporaryDirectory() as tmp:
+        pending = os.path.join(tmp, "pending.json")
+        payload = export_pending(r, formulas, pending)
+        # "xy" is the bare-word question, plus "x · y" and "p (…"
+        check("one question per open construction", len(payload["items"]) == 3,
+              str(len(payload["items"])))
+        check("question is a sentence", payload["items"][0]["question"].endswith("?"),
+              payload["items"][0]["question"])
+        check("examples carried", payload["items"][0]["examples"][0]["formula"],
+              str(payload["items"][0]["examples"]))
+        for item in payload["items"]:
+            item["answer"] = "apply" if item["key"].startswith("p") else "label"
+        with open(pending, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh)
+        applied, skipped, rejected = merge_answers(r, pending)
+        check("all three applied", applied == 3 and not rejected,
+              "%d %s" % (applied, rejected))
+        check("summary updated", r["summary"]["open"] == 0
+              and r["summary"]["settled"] == 3, str(r["summary"]))
+        check("settled entries first",
+              next(iter(r["constructions"])) in ("x \u00b7 y", "p (\u2026"))
+        check("answer recorded",
+              r["constructions"]["x \u00b7 y"]["reading"] == "label"
+              and r["constructions"]["x \u00b7 y"]["source"] == "manual",
+              str(r["constructions"]["x \u00b7 y"]))
+        payload["items"][0]["answer"] = "product"
+        with open(pending, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh)
+        applied, skipped, rejected = merge_answers(r, pending)
+        check("bad reading rejected", rejected and rejected[0][1] == "product",
+              str(rejected))
+
+    print()
+    if failures:
+        print("%d check(s) failed" % len(failures))
+        for f in failures:
+            print("  - " + f)
+        return 1
+    print("all checks passed")
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("formulas", nargs="?", help="formulas.json from latex2nl.py")
+    ap.add_argument("-o", "--output", help="default: paper_lexicon.json next "
+                                           "to the input")
+    ap.add_argument("--lexicon", default=DEFAULT_LEXICON)
+    ap.add_argument("--judgements", help="committed answers, default "
+                                        "data/judgements.json")
+    ap.add_argument("--no-judgements", action="store_true",
+                    help="ignore the committed answers; use for a new paper, "
+                         "whose constructions only look alike")
+    ap.add_argument("--export-pending", metavar="PATH",
+                    help="write the unanswered constructions as a question "
+                         "list for a person or an LLM")
+    ap.add_argument("--merge-answers", metavar="PATH",
+                    help="apply answers from such a list back into the output")
+    ap.add_argument("--self-test", action="store_true")
+    args = ap.parse_args(argv)
+
+    if args.self_test:
+        return _self_test()
+    if not args.formulas:
+        ap.error("formulas.json is required")
+
+    lex = Lexicon.load(args.lexicon)
+    with open(args.formulas, encoding="utf-8") as fh:
+        formulas = json.load(fh)
+    out = args.output or os.path.join(os.path.dirname(args.formulas) or ".",
+                                      "paper_lexicon.json")
+    previous = None
+    if os.path.exists(out):
+        with open(out, encoding="utf-8") as fh:
+            previous = json.load(fh)
+    result = build_paper_lexicon(formulas, lex, previous)
+
+    # committed judgements fill whatever the output file does not already
+    # answer, so wiping out/ does not throw the readings away.  They are keyed
+    # by construction ("x · y"), which is not paper-specific: another paper can
+    # reuse the same key with a different reading, hence --no-judgements.
+    if args.no_judgements:
+        judgements = ""
+    else:
+        judgements = args.judgements or first_existing(
+            os.path.join(DATA, "judgements.json"),
+            os.path.join(HERE, "judgements.json"))
+    if judgements and os.path.exists(judgements):
+        applied, _skipped, rejected = merge_answers(result, judgements,
+                                                   only_unset=True)
+        if applied:
+            print("from judgements.json  : %d" % applied)
+        for key, answer in rejected:
+            print("rejected %r in judgements.json: %r is not one of %s"
+                  % (key, answer, lex.readings))
+
+    merged = None
+    if args.merge_answers:
+        merged = merge_answers(result, args.merge_answers)
+        applied, skipped, rejected = merged
+        for key, answer in rejected:
+            print("rejected %r: %r is not one of %s"
+                  % (key, answer, lex.readings))
+        print("answers applied       : %d (skipped %d, rejected %d)"
+              % (applied, skipped, len(rejected)))
+
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(result, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+    if args.export_pending:
+        payload = export_pending(result, formulas, args.export_pending)
+        print("pending questions     : %d -> %s"
+              % (len(payload["items"]), args.export_pending))
+
+    s = result["summary"]
+    print("formulas scanned      : %d" % s["formulas"])
+    print("symbols               : %d" % s["symbols"])
+    print("decided by LaTeX layer: %d" % sum(s["decided_by_latex_layer"].values()))
+    print("left to paper layer   : %d constructions" % s["constructions"])
+    print("  settled by the paper: %d" % s["settled_by_paper"])
+    print("  settled by answers  : %d" % (s["settled"] - s["settled_by_paper"]))
+    print("  open                : %d" % s["open"])
+    for key, c in result["constructions"].items():
+        if not c["reading"]:
+            print("    %-22s x%-3d default=%-8s %s"
+                  % (key, c["count"], c["default"], c["example"]))
+    if result["unknown_commands"]:
+        print("unknown commands      : %s" % ", ".join(result["unknown_commands"]))
+    print("written               : %s" % out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

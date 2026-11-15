@@ -1,0 +1,44 @@
+papers=5614 failed=0
+
+=== where the environments a paper uses are defined ===
+  own_theorem      distinct names  1802   pairs  40080   occurrences   295880  25.3%
+  own_environment  distinct names   446   pairs   1162   occurrences    13876   1.2%
+  not_declared     distinct names   423   pairs  68686   occurrences   861523  73.6%
+  all names 2441; never used without a declaration: 2018
+
+=== the remainder (not declared by the paper): 423 names ===
+  1 paper            165 names    0.1% of remainder occurrences
+  2-9                134 names    0.3% of remainder occurrences
+  10-55               71 names    1.3% of remainder occurrences
+  >=1% of papers      53 names   98.3% of remainder occurrences
+  already in the table: 96 names, 98.4% of remainder occurrences
+  table classes hit: {'document': 1, 'text_block': 7, 'list': 5, 'display': 14, 'grid': 9, 'statement': 30, 'inner_display': 7, 'diagram': 5, 'bibliography': 4, 'float': 10, 'drop': 4}
+  not in the table: 327 names; >=1%: 6; 10-55: 43; 2-9: 116; once: 162
+  top 70 missing: scope:254, CD:176, list:143, small:85, appendix:82, subarray:66, overpic:47, footnotesize:41, diagram:40, ytableau:40, trivlist:37, xy:36, appendices:35, multicols:31, scriptsize:31, axis:30, psmallmatrix:28, keyword:27, restatable:26, centering:25, frontmatter:25, reptheorem:22, tiny:20, samepage:20, color:18, landscape:17, sloppypar:15, spacing:15, em:14, adjustbox:14, cases*:14, bsmallmatrix:14, compactenum:13, compactitem:13, adjustwidth:13, mdframed:13, tabularx:12, framed:12, algorithmic:12, turn:11, pgfonlayer:11, bibsection:11, IEEEeqnarray*:11, lrbox:10, title:10, blockarray:10, section:10, subsection:10, math:10, footnote:9, author:9, block:9, varwidth:9, tcolorbox:9, sideways:8, matrix*:8, Bmatrix:8, Large:7, acknowledgements:7, inparaenum:7, rmk:7, NoHyper:7, altabstract:6, Definition:6, Proposition:6, numcases:6, knot:6, large:6, forest:6, titlepage:5
+
+=== papers whose whole remainder is inside the top-K names ===
+  K=25     2059   36.7%
+  K=50     4209   75.0%
+  K=75     4700   83.7%
+  K=100    4966   88.5%
+  K=150    5291   94.2%
+  K=200    5415   96.5%
+  K=300    5533   98.6%
+  K=500    5614  100.0%
+  K=423    5614  100.0%
+
+=== growth of the remainder (random order, seed 11) ===
+  papers  names  in>=1%  in>=3_papers
+      13     47      26            19
+      50     67      41            35
+     100     83      50            46
+     200    104      61            49
+     500    143      53            69
+    1000    203      50            95
+    2000    271      52           144
+    3000    311      51           164
+    4000    369      52           176
+    5000    400      53           191
+    5614    423      52           195
+
+wrote remainder.tsv -> newarticle/format_survey

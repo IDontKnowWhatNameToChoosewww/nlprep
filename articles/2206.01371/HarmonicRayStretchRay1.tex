@@ -1,0 +1,192 @@
+\section{Subconvergence of harmonic maps rays}
+\label{sec:subconvergence:stretchrays}
+The goal of this section is to 
+begin the proof of Theorem~\ref{thm:HR:SR}. Roughly that theorem asserts the convergence of some harmonic map rays to a Thurston geodesic. In this section, we prove the {\it sub}convergence of that family (see Theorem \ref{thm:HR:limit:geodesic}). We will be left to prove the (full) convergence, whose proof will occupy sections \ref{sec:stretchline:construction} and \ref{sec:convergence:stretchrays}. Looking ahead, that proof of convergence will involve two steps:  in section~\ref{sec:convergence:stretchrays}, we will show that the harmonic map rays defined from our degenerating family $X_t$ converge to a harmonic map ray from a punctured surface $X_{\infty}$; This will be combined with the work of section~\ref{sec:stretchline:construction} that will show that such a harmonic map ray from $X_{\infty}$, whose range is naturally a family of crowned surfaces, extends to a Thurston geodesic through closed surfaces. 
+
+
+\subsection{Uniformly Lipschitz property of harmonic map rays}
+We begin by showing that the parametrization of a harmonic map ray captures a Lipschitz bound. 
+\begin{lemma}[Uniformly Lipschitz]\label{lem:1:lip}
+ Let $X\in \T(S)$ and $\Phi\in Q(X)$. Let
+ $$ \HR_{X,\Phi}(\cdot):[0,\infty) \longrightarrow \T(S) $$
+ be the harmonic map ray (see Definition \ref{def:HR}).  Let $f_t: X\to \HR_{X,\Phi}(t)$ be the harmonic map at a fixed time $t$. Then the map $f_s\circ f_t^{-1}:\HR_{X,\Phi}(t)\to\HR_{X,\Phi}(s)$ is $\sqrt{s/t}$-Lipschitz for all $s\geq t>0$. 
+\end{lemma}
+\begin{proof}
+ By \cite[Proposition 4.3]{Wolf1989}, it follows that for all $p\in M$ with $\Phi(p)\neq 0$, the function $|\nu(p,t)|$ is an increasing function of $t\in(0,\infty)$, where $\nu(p,t)$ is the Beltrami differential of  $f_t$.
+
+  Let $\G(p,t)=\log (1/|\nu(p,t)|)$. Then $\G$  is a decreasing function of $t\in(0,\infty)$ at $p$ with $\Phi(p)\neq 0$.
+  Let $z=x+\i y$ be a canonical coordinate chart of $\Phi$ near $p$. Then by (\ref{eq:pullback:metric:2}), the pullback metric of $Y_t:= \HR_{X,\Phi}(t)$ by $f_t$ on $X$ is:
+  \begin{equation}%\label{eq:pullback}
+    f_t^*Y_t=2t(\cosh \G(z,t)+1)\d x^2+2t(\cosh \G(z,t)- 1)\d y^2.
+  \end{equation}
+  Then for any $s>t>0$,  since $\G$  is a decreasing function of $t\in(0,\infty)$, we have
+  $$ \mathrm{Lip} (f_s\circ (f_t)^{-1})|_{f_t(p)}\leq \max\left\{\sqrt{\frac{2s(\cosh \G(p,s)+1)}{2t(\cosh \G(p,t)+1)}}, \sqrt{\frac{2s(\cosh \G(p,s)-1)}{2t(\cosh \G(p,t)-1)}}\right\}< \sqrt{\frac{s}{t}}.  $$
+  This implies that $f_s\circ (f_t)^{-1}$ is $\sqrt{(s/t)}$-Lipschitz outside the zero locus of $\Phi$. By continuity, $f_s\circ (f_t)^{-1}$  is $\sqrt{(s/t)}$-Lipschitz on the whole surface  $Y_t$. 
+\end{proof}
+
+ For $X,Y\in\T(S)$, let $\HR_{X,Y}:[1,+\infty)\to\T(S)$ be the harmonic map ray such that $\Hopf(X,\HR_{X,Y}(s))=s\Hopf(X,Y)$. In particular, $\HR_{X,Y}(1)=Y$. A direct consequence of Lemma \ref{lem:1:lip} is the following corollary.
+ 
+\begin{corollary}\label{cor:normal:family} 
+Let $Y$ be a fixed hyperbolic surface. For any $s>1$, the family of maps $\{\HR_{X,Y}:[1,s]\to \T(S)\}_{X\in \T(S)}$ is uniformly bounded and equi-continuous. 
+\end{corollary}
+
+
+\subsection{Subconvergence of harmonic map rays}
+ We first show that harmonic map rays are almost geodesics with respect to the Thurston metric. (We refer to the notion of length of a foliation defined in subsection~\ref{subsec:ExtremalHyperbolicLength}.)
+ \begin{proposition}\label{prop:HR:almost:geodesic}
+   For for any $\epsilon>0$, there exists  $\mathbf T>0$ depending only on $\epsilon$ and the topology of $S$, such that for
+     any harmonic map ray  $\HR_{X,\Phi}$ with $\|\Phi\|=1$ and for all $s>t\geq \mathbf{T}$,
+     \begin{equation}\label{eq:length:ratio}
+     \sqrt\frac{s}{t} \cdot(1-\epsilon)  \leq \frac{\ell_{Y_{s}}(\Hor(\Phi))}
+    {\ell_{Y_t}(\Hor(\Phi))}\leq \sqrt\frac{s}{t}
+     \end{equation}
+     and
+   \begin{equation}\label{eq:HR:almost:geodesic}
+      \log\sqrt{\frac{s}{t}}-\epsilon \leq \d_{\mathrm{Th}}(Y_t,Y_s)\leq \log\sqrt{\frac{s}{t}},
+   \end{equation}
+   where $Y_t=\HR_{X,\Phi}(t)$ and $Y_s=\HR_{X,\Phi}(s)$.
+ \end{proposition}
+ \begin{proof} 
+
+  Let $Y_s:=\HR_{X,\Phi}(s)$ and let $\lambda:=\Hor(\Phi)$ be  the horizontal measured foliation of $\Phi$.  Then the horizontal foliation of $s\Phi$ is $\sqrt{s}\lambda$.
+   From \eqref{eq:phi:length} in Lemma \ref{lem:hyplength:quadraticnorm}, we see that
+  \begin{equation*}
+   -C\leq  \ell_{Y_s}(\sqrt{s}\lambda)- {2\|s\Phi\|} \leq C
+  \end{equation*}
+  for some constant $C$ depending only the topology of $S$. Combining with the assumption that $\|\Phi\|=1$, we infer that
+  \begin{equation*}
+     -C\leq  \ell_{Y_s}(\sqrt{s}\lambda)- 2s \leq C.
+  \end{equation*} 
+Then for any $\epsilon>0$,  there exists $\mathbf{T}>0$ depending only on $\epsilon$ and the topology of $S$, such that for all $s\geq \mathbf{T}$, we have 
+  \begin{equation*}
+    e^{-\epsilon}<  \frac{\ell_{Y_s}(\sqrt{s}\lambda)}{2s} <e^\epsilon.
+  \end{equation*}
+  In particular, for all $s>t\geq \mathbf T$,
+\begin{eqnarray}
+   \log\frac{\ell_{X_{s}}(\lambda)}
+    {\ell_{X_t}(\lambda)}
+    &=&  \log \left(
+  \frac{\sqrt{t}}{\sqrt{s}}\cdot
+  \frac{\ell_{X_{s}}(\sqrt{s}\lambda)}{\ell_{X_t}(\sqrt{t}\lambda)}
+  \right) \nonumber\\
+   &\geq& \log\left( \frac{\sqrt{t}}{\sqrt{s}}\cdot
+   { \frac{2s\cdot e^{-\epsilon}}{2t\cdot e^\epsilon} }
+   \right)\nonumber\\
+   &\geq&\log\sqrt{\frac{s}{t}}-2\epsilon.
+    \label{eq:almostmaximal}
+  \end{eqnarray}
+ Therefore
+  \begin{eqnarray*}
+    \d_{\text{Th}}(X_{t},X_{s})&=& \log \sup_{\mu\in\ML(S)}
+    \frac{\ell_{X_s}(\mu)}{\ell_{X_t}(\mu)}
+    \\ &\geq &\log\frac{\ell_{X_{s}}(\lambda)}
+    {\ell_{X_t}(\lambda)}
+    \\
+   &\geq&\log\sqrt{\frac{s}{t}}-2\epsilon.
+  \end{eqnarray*}
+
+  On the other hand, by Lemma \ref{lem:1:lip}, we see that
+   \begin{equation}\label{eq:dth:upperbd}
+      \d_{\mathrm{Th}}(Y_t,Y_s)
+      \leq \log \sqrt{s/t}, ~~\forall s>t\geq1.
+   \end{equation}
+ \end{proof}
+
+ We now consider the compactness of a  family of harmonic map rays passing through a fixed hyperbolic surface. The first part of the following theorem is a restatement of Theorem \ref{thm:HR:limit:geodesic}.
+ 
+\begin{theorem}\label{thm:HR:limit:geodesic2}
+  For any fixed $Y\in\T(S)$, let $X_n\in\T(S)$ be any divergent sequence. Then the sequence of harmonic map rays $\HR_{X_n,Y}:[1,\infty)\to\T(S)$ contains a subsequence which converges to some (reparametrized) Thurston geodesic  locally uniformly.
+
+  If moreover,  $\Hor(\Hopf(X_n,Y))$ converges to some $\lambda\in\PML(S)$ as $n\to\infty$, then $\lambda$ is a subset of the maximally stretched lamination of the limit geodesic. 
+\end{theorem}
+
+
+
+ \begin{proof}
+ By Corollary \ref{cor:normal:family}, we see that $\HR_{X_n,Y}:[1,\infty)\to\T(S)$ contains a subsequence, still denoted  by $\HR_{X_n,Y}$ for simplicity, which converges locally uniformly to some continuous map:  $\mathbf{R}:[1,\infty)\to\T(S)$. 
+  Let $\Phi_n:=\Hopf(X_n,Y)$, and  $Y_{n,s}:=\HR_{X_n,Y}(s)$.  Then
+ $\mathbf{R}(s)=\lim\limits_{n\to\infty}Y_{n,s}$ and
+ $\|\Phi_n\|\to\infty$, as $n\to\infty$. 
+ 
+
+ Set $\widehat\Phi_n:=\Phi_n/\|\Phi_n\|$ to be a quadratic differential on $X_n$ of unit norm. Let $\HR_{X_n,\widehat\Phi_n}:[\|\Phi_n\|,\infty)\to\T(S)$ be a reparametrization of  the harmonic map ray $\HR_{X_n,Y}:[1,\infty)\to\infty$ by setting $\HR_{X_n,\widehat\Phi_n}(s\|\Phi_n\|)=\HR_{X_n,Y}(s)$ for $s\geq1$.  In particular, $\HR_{X_n,\widehat\Phi_n}(s\|\Phi_n\|)=Y_{n,s}\to \mathbf R(s)$ as $n\to\infty$. Since $\|\Phi_n\|\to\infty$, it follows that for any $\epsilon>0$, there exists $N_\epsilon$ such that for all $n>N_\epsilon$ we have $\|\Phi_n\|>\mathbf T$, where $\mathbf T$ is the constant from Proposition \ref{prop:HR:almost:geodesic}.  Applying Proposition \ref{prop:HR:almost:geodesic} to $\HR_{X_n,\widehat\Phi_n}$, we see that for all $n>N_\epsilon$ and all $s>t>1$, we have 
+ \begin{equation*}
+ 	 \log\sqrt{\frac{s}{t}}-\epsilon \leq \d_{\mathrm{Th}}(\HR_{X_n,\widehat\Phi_n}(t\|\Phi_n\|),\HR_{X_n,\widehat\Phi_n}(s\|\Phi_n\|))\leq \log\sqrt{\frac{s}{t}}.
+ \end{equation*}
+ By letting $n\to\infty$, we see that
+ \begin{equation*}
+   \log\sqrt{\frac{s}{t}}-\epsilon \leq \d_{\mathrm{Th}}(\mathbf{R}(t),\mathbf{R}(s))\leq \log\sqrt{\frac{s}{t}}
+ \end{equation*}
+   By the arbitrariness of $\epsilon$, we see that
+   \begin{equation*}
+   \d_{\mathrm{Th}}(\mathbf{R}(t),\mathbf{R}(s))= \log\sqrt{\frac{s}{t}}.
+ \end{equation*}
+This proves that $\mathbf{R}$ is a Thurston geodesic.
+
+\bigskip
+It remains to show that $\mathbf{R}$ maximally stretches $\lambda$. Let $\lambda_n:=\Hor(\Phi_n)$.  Notice that $\|\Phi_n\|\to\infty$ as $n\to\infty$. It then follows from Equation (\ref{eq:length:ratio}) that  for any $\epsilon>0$, there exists ${N}_\epsilon$, such that for all $n>N_\epsilon$ and all $s>t>1$,
+ \begin{equation*}
+   \sqrt{\frac{s}{t}}\cdot (1-\epsilon)\leq
+   \frac{\ell_{X_{n,s}}(\lambda_n)}{\ell_{X_{n,t}}(\lambda_n)}
+   \leq \sqrt{\frac{s}{t}}.
+ \end{equation*}
+ Letting $n\to\infty$, we see that 
+ \begin{equation}\label{eq:length:maximizing}
+  \sqrt{\frac{s}{t}}\cdot (1-\epsilon)\leq \frac{\ell_{X_{s}}(\lambda)}{\ell_{X_{t}}(\lambda)}
+  \leq \sqrt{\frac{s}{t}}.
+ \end{equation}
+ where $X_s=\mathbf{R}(s)$ and $X_t=\mathbf{R}(t)$.
+ The arbitrariness of $\epsilon$ then implies that
+ \begin{equation*}
+  \frac{\ell_{X_{s}}(\lambda)}{\ell_{X_{t}}(\lambda)}
+  = \sqrt{\frac{s}{t}}.
+ \end{equation*}
+ \end{proof}
+
+
+
+
+
+
+
+
+We end this subsection with a similar estimate for harmonic map dual rays.
+ \begin{proposition}\label{prop:AHR:almost:geodesic}
+ For  any $\epsilon>0$, there exists $\mathbf T>0$ depending only on $\epsilon$ and the topology of $S$, such that  for  any  harmonic map dual ray $\HDR_{Y,\lambda}$ with scaling $\ell_Y(\lambda)=1$, and for all $s>t\geq \mathbf{T}$,
+        \begin{equation}\label{eq:AHR:almost:geodesic}
+         \d_{{T}}(\HDR_{Y,\lambda}(t),\HDR_{Y,\lambda}(s))\geq
+         \log\sqrt{\frac{s}{t}}-\epsilon.
+        \end{equation}
+ \end{proposition}
+
+ \begin{proof}
+Let $X_t:=\HDR_{Y,\lambda}(t)$ and 
+   $\Psi_t:=\Hopf(X_t,Y)$. Then the horizontal measured foliation/lamination of $\Psi_t$ is  $t\lambda$. 
+  Hence $\Ext_{X_t}(t\lambda)=\|\Psi_t\|$. Combining this with \eqref{eq:phi:length} in Lemma \ref{lem:hyplength:quadraticnorm} we see that
+  \begin{equation*}
+      -C\leq 2\Ext_{X_t}(t\lambda)-\ell_Y(t\lambda)\leq C
+  \end{equation*}
+  for some constant $C$ depending only on the topology of $S$. Inserting the assumption that $\ell_Y(\lambda)=1$ into the above equation yields,
+  \begin{equation*}
+      -C\leq 2\Ext_{X_t}(t\lambda)-t\leq C.
+  \end{equation*}
+  Then for any $\epsilon>0$, there exists  $\mathbf T>0$ depending only on $\epsilon$ and the topology of $S$, such that for all $t\geq \mathbf{T}$, we have 
+  \begin{equation*}
+    e^{-\epsilon}<  \frac{t}{2\Ext_{X_t}(t\lambda)} <e^\epsilon.
+  \end{equation*}  
+  In particular, for all $s>t\geq \mathbf T$,
+  \begin{eqnarray*}
+    \d_{{T}}(X_{s},X_{t})&=& \frac{1}{2}\log \sup_{\mu\in\ML(S)}
+    \frac{\Ext_{X_{t}}(\mu)}{\Ext_{X_s}(\mu)}
+    \\ &\geq&
+   \frac{1}{2}\log \frac{\Ext_{X_{t}}(\lambda)}{\Ext_{X_s}(\lambda)} \\
+   &=& \frac{1}{2}\log\left(\frac{s^2}{t^2}
+    \frac{\Ext_{X_{t}}(t\lambda)}{\Ext_{X_s}(s\lambda)} \right) \\
+   & \geq &
+   \frac{1}{2}\log\left(\frac{s^2}{t^2}
+  {\frac{te^{-\epsilon}/2}{se^\epsilon/2}} \right)\\
+   &\geq&\log\sqrt{\frac{s}{t}}-\epsilon.
+  \end{eqnarray*}
+  
+ \end{proof}
+

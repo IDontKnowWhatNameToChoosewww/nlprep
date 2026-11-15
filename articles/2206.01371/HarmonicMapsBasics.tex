@@ -1,0 +1,535 @@
+\section{Harmonic maps}\label{sec:harmonic:maps}
+In this section, we provide a brief overview of harmonic maps between surfaces. 
+
+\subsection{Harmonic maps}\label{subsec:harmonic:map}
+Let $(M,\sigma(z)|dz|^2)$ and $(N,\rho(w)|dw|^2)$ be two Riemannian surfaces. A differentiable map $f:M\to N$ is said be \textit{harmonic} if it satisfies the \textit{Euler-Lagrange Equation}
+$$ f_{z\bar{z}}+ (\log \rho)_w f_zf_{\bar{z}}=0.  $$
+If $M$ and $N$ are compact, then $f$ is harmonic if and only if it is a critical point of the energy functional: 
+ $$ E(f):=\int_M e_f(z)\sigma(z) dzd\bar{z} ,$$
+ where $e_f(z):=\frac{\rho(f(z))}{\sigma(z)}(|f_z|^2+|f_{\bar{z}}|^2).$ 
+ Notice that the energy depends on the conformal structure on $M$ and the metric on $N$. The energy of the map $f:X\to Y$ is denoted  by $E(f)=E(f:X\to Y)=E(X,Y)$ depending on the context that is required. 
+ 
+
+
+The basic existence result  of harmonic maps in a homotopy class was established by Eells and Sampson in  \cite{EellsSampson1964} and by  Hamilton in \cite{Hamilton1975},    if the target manifold has nonpositive sectional curvature.   The uniqueness of harmonic maps in a homotopy class was obtained by Al'ber \cite{alber1964} and Hartman \cite{Hartman1967} if the target manifold has negative sectional curvature and if the image is not contractible to a point or a geodesic.  Moreover, Sampson \cite{Sampson1978} and Schoen-Yau \cite{SchoenYau1978} proved that any harmonic map between compact surfaces which is homotopic to a diffeomorphism is a diffeomorphism, provided that the target surface has nonpositive curvature. 
+
+\subsection{Hopf differentials} \label{subsec:Hopf} 
+Let $X$ and $Y$ be two hyperbolic surfaces. 
+Let 
+\begin{equation}\label{eq:pullback:metric:0}
+    f:(X,\sigma(z)|dz|^2)\to (Y,\rho(w)|dw|^2)
+\end{equation} be a harmonic diffeomorphism.   Consider the pullback  of $\rho$ by $f$:
+$$ f^*(\rho)(z)= \rho(z) f_z \overline{f_{\bar{z}}}dz^2+e_f(z)\sigma(z) dz d\bar{z} +\rho(z) \overline{f_z}f_{\bar{z}} d\bar{z}^2.$$
+ The $(2,0)$-part of $f^*(\rho)$ is called the \textit{Hopf differential} of $f$. The harmonicity of  $f$ implies that the Hopf differential of $f$ is holomorphic (see \cite{Schoen1984,Jost1984}).
+ The Hopf differential for the map $f: X\to Y$ is denoted by $\Hopf(f) = \Hopf(f:X\to Y) = \Hopf(X, Y) = \Phi_X(Y) = \Phi$, depending on the context that is required. 
+ 
+ Recall that every holomorphic quadratic differential defines two measured foliations on $X$, the horizontal foliation and the vertical foliation.
+ The leaves of the horizontal foliation  (resp. vertical foliation) of $\Phi:=\Hopf(f)$ are exactly the maximally stretched  (resp. minimally stretched) directions of $f$. Choosing a local coordinate  $z=x+iy$ on $M$ such that the leaves of the horizontal foliation (resp. vertical foliation) of $\Hopf(f)$ are tangent to the $x$-axis (resp. $y$-axis). Then, in this coordinate, $\Phi=|\Phi|dz^2$. Hence,  
+ \begin{equation}\label{eq:pullback:metric}
+     f^*\rho~=|\Phi|dz^2+e_f\sigma dzd\bar{z}+|\Phi|d\bar{z}^2=(e_f\sigma+2|\Phi|) dx^2+(e_f\sigma-2|\Phi|)dy^2.
+ \end{equation} 
+ In particular, if we choose the coordinate $z=x+iy$ such that $\Phi=dz^2$ and choose $\sigma$ to be the singular flat metric induced by $|\Phi|$, then $f^*(\rho)$ can be simply expressed as 
+ $$ f^*\rho=(e_f+2)dx^2+(e_f-2)dy^2. $$ 
+ Let $\nu(z):=\frac{f_{\bar{z}}d\bar{z}}{f_zdz}$ be the Beltrami differential of $f$. Set $\mathscr{G}(z)=\log(1/|\nu(z)|)$.
+ By calculation, we see that
+ $\cosh\mathscr{G}=\frac{\sigma e_f}{2|\Phi|}$.
+ Substituting this into  (\ref{eq:pullback:metric}) yields
+ \begin{equation}\label{eq:pullback:metric:2}
+     (f^*\rho)(z)=2|\Phi(z)|(\cosh\mathscr{G}(z)+1)dx^2+2|\Phi(z)|(\cosh\mathscr{G}(z)-1)dy^2. 
+ \end{equation} 
+ 
+
+ 
+ %=================
+ %=================
+\subsection{Harmonic maps to trees and minimal suspensions} \label{subsec:minimalsuspension}
+We begin with a harmonic map $u: X \to Y$ with Hopf differential $\Phi = \Hopf(u)$. We lift the setting to the universal cover with a map $\tilde{u}:\tilde{X} \to \tilde{Y}$ and a Hopf differential $\tilde{\Phi} = \Hopf(\tilde{u})$. We consider the projection $p: \tilde{X} \to T_{h}$ from $\tilde{X}$ to the leaf space of the horizontal foliation $\Hor(\tilde{\Phi})$.  That leaf space $T= T_{h}$, consisting of equivalence classes of points on the universal cover $\widetilde S$ of $S$ where two points are equivalent if they are contained in a connected leaf  of $\Hor(\tilde{\Phi})$ (including leaves which branch at zeroes of $\widetilde{\Phi}$), has the structure of a tree, with topology induced from $\Hor(\tilde{\Phi})$.  The tree acquires a well-defined distance $d= d_{T_{h}}$ from the push-forward $p_*\mu_{\tilde{\Phi}, h}$ of the lift $\mu_{\tilde{\Phi}, h}$ of the measure $\mu_{\Phi, h}$ on arcs transverse to the horizontal foliation of $\Phi$. The metric tree $(T,d)$ is not locally compact \cite[Section 2.4]{Wolf1996} when the genus of $X$ is at least two, even if the vertices are typically of finite valence.  
+
+
+By construction, the map $p: \tilde{X} \to (T_{h}, 2d)$ is harmonic in the senses of \cite{Wolf1996} (Definition 2.1) and \cite{KorevaarSchoen1993} (p. 643, p. 656). 
+ In the former case, it is a reflection that distances on a tree are submean near a vertex and proven (Proposition~3.1) within the paper, while in the latter case, it is an easy computation. In that case, the energy of the map to the tree is stationary, as a domain variation leads to a variation of energy expressed as the integrated product of the resulting infinitesimally trivial Beltrami differential for the domain variation against the Hopf differential of the projection, a pairing known to vanish by an integration by parts (cf. \cite{Ahlfors1961}); then, further, because the map $p$ is a locally a projection, a local variation in the target along the map induces a domain variation, here using that because the tree is NPC, we may restrict to local variations that stay within the convex finite subtree that is the image of a small disk. Hence as both $\tilde{u}: \tilde{X} \to \tilde{Y}$ and $p: \tilde{X} \to T_{h}$ are harmonic, so is the product map $(\tilde{u},p): \tilde{X} \to \tilde{Y} \times T_{h}$.  We call the latter product map the {\it minimal suspension}  of the harmonic map $u$ because, by construction, the product map $(\tilde{u},p)$ is conformal, and since it is also harmonic, it is therefore minimal. The minimal suspension is stable in an appropriate sense (see \cite{Wolf1998} for this definition and further details), and indeed, given a tree $(T,d)$ dual to a measured foliation $\F$, there is a unique minimal suspension $(\tilde{u},p): \tilde{X} \to \tilde{Y} \times (T, 2d)$ so that both $\tilde{u}$ and $p$ are harmonic with Hopf differentials that are additive inverses (so that $(\tilde{u},p)$ is conformal and harmonic).  A key portion of the present work, principally in Section~\ref{sec:GeneralizedJenkinsSerrin} but also in the Appendix, may be seen as a less technically restrictive approach to the case where $X$ is compact and also an extension to the case where $X$ is complete but with punctures. Not formally related to any of these results but partially aligned in spirit is recent work of Markovic \cite{Markovic2021} in higher codimension.
+
+To the equivariant harmonic map $p: \tilde{X} \to (T_h, 2d)$ we associate the \emph{equviariant energy} $E(X,T_h)$, defined as the integral of energy density over a fundamental domain on $\tilde X$ of the fundamental group $\pi_1(X)$. Choose local coordinate $z=x+iy$ on $\tilde X$ such that $\tilde \Phi=dz^2$. With respect to this coordinate, the map $p$ is represented as $(x,y)\mapsto 2y$. Accordingly, the equivariant energy $E(X,T_h)$ is:
+\begin{equation}\label{eq:energy:tree}
+	E(X,T_h)=\int_{\tilde X/\pi_1(S)} 2dxdy= 2\|\Phi\| =2\Ext_X(\Hor(\Phi)),
+\end{equation} 
+where $\Hor(\Phi)$ is the horizontal measured foliation of $\Phi$.
+
+
+\subsection{Harmonic map rays and dual rays}\label{subsec:HR:HDR}
+This paper centers on harmonic map rays in \tec space as an interpolating structure between Thurston stretch rays and \tec rays.  In this subsection, we define these rays in two ways: the first is in terms of the Hopf differential, and the second is in terms of the minimal suspension in the previous subsection.  The latter definition then suggests a dual construction of a different sort of ray structure which we call harmonic map dual rays.
+
+\subsubsection{Harmonic map rays.} If $\Phi \in H^0(X, K_X^2)$ is a holomorphic quadratic differential on the Riemann surface $X$, then we are led to study the ray $s\Phi \subset H^0(X, K_X^2)$ for $s>0$. By the identification of \tec space $\T(S)$ with $H^0(X, K_X^2)$ via $Y \in \T(S) \mapsto \Hopf(X,Y)$ (cf. \cite{Wolf1989}, \cite{Hit87}), we then obtain a family $Y_s \subset \T(S)$ of surfaces for which $\Hopf(X,Y_s) = s\Phi$ for some non-trivial element $\Phi \in H^0(X, K_X^2)$.
+\begin{definition}\label{def:HR}
+A family of hyperbolic surfaces $Y_s$ for which 	$\Hopf(X,Y_s) = s\Phi$ for some non-trivial element $\Phi \in H^0(X, K_X^2)$ and $s\geq 0$ is called a \emph{harmonic map ray}  and is denoted $\HR_{X,\Phi}(s)$ or sometimes $\HR_{X,Y}(s)$ when we want to describe the ray passing between $X$ and $Y$. In particular, $Y_0=X$.
+\end{definition}
+
+Note that the ray $Y_s = \HR_{X,\Phi}(s)$  describes a family of minimal suspensions in $\widetilde{Y_s} \times (T_\Phi, 2s^{\frac{1}{2}}d)$  all with the same second factor $T_\Phi$  up to a scaling of the metric on the tree by $s^{\frac{1}{2}}$. In particular, we can imagine the ray as determining a change in the  first factor $\widetilde{Y_s}$ of the two factors $\widetilde Y$ and $T$  so that the minimal surface's conformal structure $\widetilde{X}$ is held constant while the second factor is scaled.
+
+Regarding a minimal suspension $X \subset Y \times (T,2d)$ as having the three variables of the two factors $Y$ and $T$ as well as the conformal structure $X$, we see that a new ray structure naturally presents itself: we may fix the first factor and the projective class of the second factor and then let the conformal structure vary as the scale of the tree varies.
+
+\begin{definition}\label{def:HDR}
+The \emph{harmonic map dual ray} $\HDR_{Y, \Phi}(t)$ determined by a hyperbolic surface $Y\in\T(S)$ and holomorphic quadratic differential $\Phi$ is  the family of conformal structures $X_t$  so that $\Hor (\Hopf(X_{t} \to Y)) = t\Hor({\Phi})$, i.e. the horizontal foliation of the Hopf differential of the harmonic map from $X_t$ to $Y$ is proportional to that of $\Phi$ by a factor of $t\geq0$. In particular, $X_0=Y$. 
+\end{definition}  
+Indeed, the harmonic map dual ray has its parametrization defined only by the scaling of the dual tree to the horizontal measured foliation, say $\lambda$, of $\Phi$. Thus, we often also use the notation $\HDR_{Y,\lambda}(t)$ where $\lambda$ is the horizontal measured foliation of $\Phi$.
+
+
+Equivalently, a harmonic map dual ray is a family of conformal structures defined via the minimal suspensions in a way dual to that of the harmonic map rays.  The family $\HDR_{Y, \Phi}(t)$ is the family of underlying conformal structures to the minimal graph in $Y \times (T_{\Phi}, 2td)$ parametrized by $t$ (we refer to \cite[Theorem 3.1]{Wolf1998} to the existence and uniqueness of minimal graphs).  Here the duality is expressed as follows: for the harmonic map rays $\HR_{X,\Phi}(t)$, we fix the conformal structure of the minimal surface $X$ and vary the surface $Y \in \HR_{X,\Phi}$, while for the dual ray $\HDR_{Y, \Phi}(t)$, we fix the surface $Y$ and let the conformal structure $X$ vary in $\HDR_{Y, \Phi}$. 
+
+To see that these rays provide a ray structure (cf. Section \ref{subsec:rays})  for \tec space $\T(S)$, see \cite[Theorem 3.1]{Wolf1998} and \cite[Theorem 1.3]{Tabak1985}.
+
+Our first focus in this paper will be the effect on the rays $\HR_{X,\Phi}(s)$ and $\HDR_{Y, \Phi}(t)$ through a point on the ray if we allow a defining surface to degenerate along the other ray. More precisely, we fix a point $Y \in \T(S)$ and consider all the harmonic map rays $\HR_{X,\Phi}(s)$ which pass through $Y$ and then study the limits of these as $X$ tends to infinity along a harmonic map dual ray.  Dually, we consider a fixed point $X$ on a family of harmonic map dual rays and study the limits of those dual rays $\HDR_{Y, \Phi}(t)$ as $Y$ diverges along a harmonic map ray.
+%==============
+%==============
+\subsection{Analyticity of harmonic map rays}\label{sec:analyticity:HR} We recall the analyticity result of harmonic map rays in \cite{Wolf1991b}. Before that we need to introduce some notation. Let $X\in\T(S)$ and $\HR_{X,\Phi}:[0,\infty)\to\T(S)$ be the harmonic map ray defined by a holomorphic differential $\Phi$ on $X$. Consider the harmonic diffeomorphism $f_t:X\to \HR_{X,\Phi}(t)$ homotopic to the identity. In particular, the Hopf differential satisfies $\Hopf(f_t)=t\Phi$.  Define the conformal energy density and anti-conformal energy density  $$\mathcal{H}_t:=\frac{\rho(f_t)}{\sigma}|\frac{\partial f_t}{\partial z}|^2,\qquad\mathcal{L}_t:=\frac{\rho(f_t)}{\sigma}|\frac{\partial f_t}{\partial \bar{z}}|^2,$$
+ and the Laplacian 
+  \begin{equation*}
+    \Delta_\sigma:=
+    \frac{4}{\sigma}\frac{\partial^2}
+    {\partial z\partial \bar{z}}.
+  \end{equation*}
+  Then (see \cite{Wolf1989}(p. 453); see also \cite{Sampson1978}, \cite{SchoenYau1978}) 
+  \begin{eqnarray}
+  % \nonumber % Remove numbering (before each equation)
+    e_t&=&\mathcal{H}_t+\mathcal{L}_t\label{eq:density:H:L}\\{t^2|\Phi|^2}/{\sigma^2}&=&\mh_t \ml_t \label{eq:quadratic:norm}\\
+    \nu_t&=&{\partial{f_t}{\partial\bar{z}}}/{\partial{f_t}{\partial{z}}}={\overline{t\Phi}}/
+    {\sigma\mh_t}\label{eq:Beltrami}\\
+    |\nu_t|^2&=&{\ml_t}/{\mh_t}\label{eq:Beltrami:square}\\
+    \Delta_\sigma \log \mh_t&=& 2\mh_t -2\ml_t +2K(\sigma), ~~(\text{where } \mh\neq0) \label{eq:Bochner:H}\\
+    \Delta_\sigma \log \ml_t&=& 2\ml_t -2\mh_t +2K(\sigma), 
+    ~~(\text{where } \ml\neq0)\label{eq:Bochner:L}\\
+    t\Phi&=&\sigma \mh_t \overline{\nu_t}\label{eq:Phi}.
+  \end{eqnarray}
+  
+
+ \begin{lemma}[\cite{Wolf1991b}, Theorem 2.2]\label{lem:analyticity2}
+ With notations as above,   the conformal energy density $\mathcal{H}_t$ is real analytic in $t>0$. 
+ \end{lemma}
+\begin{proof}
+    It is proved in \cite[Theorem 2.2]{Wolf1991b} that $\mathcal{H}_{t}$ real analytic near $t=0$. With slight modification, that proof works for all $t\in(-\infty,+\infty)$. Indeed, for any $\alpha>0$, consider the functions space $C^{2,\alpha}(X)$ and the operator:
+    \begin{equation*}
+        F: C^{2,\alpha}(X)\times\C \longmapsto C^{2,\alpha}(X)
+    \end{equation*}
+    given by 
+    \begin{equation*}
+        F(\mathcal{H},t):=\Delta _\sigma \log \mathcal{ H}-2\mathcal{H}+2t^2\frac{|\Phi|^2}{\sigma^2\mathcal{H}}+2.
+    \end{equation*}
+    For any $\tau\in(-\infty,+\infty)$, we have $F(\mathcal{H}_{\tau},\tau)=0$ and that operator $F$ is complex analytic near $(\mathcal{H}_{\tau},\tau)$. Furthermore, by elementary computation,  the linear operator $dF_{\mathcal H}$ at $(\mathcal{H}_{\tau},\tau)$ is given by:
+    \begin{eqnarray*}
+        dF_{\mathcal H}(\mathcal{H}_{\tau},\tau)[\psi]&=&\Delta_\sigma \frac{\psi}{\mathcal{H}_{\tau}}-2\psi -2\tau^2\frac{|\Phi|^2}{\sigma^2\mathcal{H}^2_\tau} \psi \\
+        &=& \left\{ \Delta_\sigma- 2\mathcal{H}_{\tau}-2\tau^2\frac{|\Phi|^2}{\sigma^2\mathcal{H}_\tau}\right\} [\frac{\psi}{\mathcal{H}_{\tau}}] \\
+        &=& \left\{ \Delta_\sigma- 2\mathcal{H}_{\tau}-2\mathcal{L}_\tau\right\} [\frac{\psi}{\mathcal{H}_{\tau}}]\qquad\quad \text{ by \eqref{eq:quadratic:norm}}\\
+        &=& \left\{ \Delta_\sigma- 2e_{\tau}\right\} [\frac{\psi}{\mathcal{H}_{\tau}}] \qquad\quad \text{ by \eqref{eq:density:H:L}}.
+    \end{eqnarray*}
+Since $\Delta_\sigma$ is a negative operator, $\mathcal{H}_t\geq1$ (\cite[Lemma 5.1]{Wolf1989}), and hence $e_{\tau}\geq 1$, we see, by the maximum principle as well as the bound $1\leq \mathcal{H}_{\tau}\leq C<\infty$ (for some bound $C$ due to the compactness of $X$), that $dF_{\mathcal H}$ is invertible at $(\mathcal{H}_{\tau},\tau)$. It then follows from the analytic implicit function theorem \cite[Theorem 3.3.2, page 134]{Berger} that there exists a unique solution $\mathcal{H}=\mathcal{H}(t)$ of $F(\mathcal H,t)$ near $(\mathcal{H}_{\tau},\tau)$ and that $\mathcal{H}(t)$ is complex analytic near $t=\tau$.   
+On the other hand, when $t$ is real, the uniqueness of the solution implies that $\mathcal{H}(t)=\mathcal H_{t}$. In particular, we see that $\mathcal H_{t}$ is real analytic in $t$ near $t=\tau$. The arbitrariness of $\tau$ then implies that $\mathcal H_{t}$ is real analytic in $t>0$. This completes the proof. 
+\end{proof}
+
+ As a direct consequence, we have:
+\begin{lemma}\label{lem:analyticity3} Let $X\in\T(S)$ be a Riemann surface and $\Phi$ be a holomorphic quadratic differential on $X$. Then the harmonic map ray 
+\begin{equation*}
+    \HR_{X,\Phi}:[0,\infty)\to \T(S)
+\end{equation*}
+is real analytic in $t>0$. 
+\end{lemma}
+\begin{proof}
+     Note that, by \eqref{eq:pullback:metric:0}, the pullback on $X$ of the hyperbolic metric of $\HR_{X,\Phi}(t)$ by $f_t$ is  
+     \begin{equation}\label{eq:pullback:t}
+        t\Phi(z) + e_{t}(z) \sigma (z) dz d\bar{z} +\overline{t\Phi(z)},
+     \end{equation}
+     where $e_{t}(z)=e_{f_t}(z)$ is the energy density of the harmonic map $f_t$ and $\sigma(z) dzd\bar{z}$ is the hyperbolic metric of $X$.
+By \eqref{eq:density:H:L} and   \eqref{eq:quadratic:norm}, 
+     \begin{equation*}
+         e_t=\mathcal{H}_t+\frac{t^2|\Phi|^2}{\sigma^2\mathcal{H}_t}.
+     \end{equation*}
+     By Lemma \ref{lem:analyticity2}, we see that $\mathcal{H}_t$ is real analytic in $t>0$. 
+     Therefore, the energy density $e_t$ is also real analytic in $t>0$, so is the pullback metric on $X$ of the hyperbolic metric on $\HR_{X,\Phi}(t)$. Accordingly, the harmonic map ray $\HR_{X,\Phi}(t)$ is real analytic in $t>0$.     
+\end{proof}
+ 
+%==================
+%==================
+ \subsection{Minsky's estimates} 
+ The function $\mathscr{G}$  appearing in (\ref{eq:pullback:metric:2}) is nearly zero at points which are far away from the zeros of $\Phi$. More precisely, 
+ \begin{lemma}[\cite{Minsky1992},Lemma 3.2 and Lemma 3.3]\label{lem:Minsky:decay}
+ Let $X,\Phi,\mathscr{G}$ be as defined in Section \ref{subsec:Hopf}.  Let $p\in X$ be at a $|\Phi|$-distance at least $d$ from any zero of $\Phi$. Then 
+     $$ \mathscr{G}(p)\leq 
+   \frac{\sinh^{-1}(|\chi(M)|/d^2)}{\exp(d)}.$$
+ \end{lemma}
+
+ 
+ We also need the following estimate about the gradient of $\mathscr G$, with respect to the singular flat metric induced from $|\Phi|$: 
+ \begin{lemma}
+    \label{lem:grad:decay} 
+  Let $X,\Phi,\mathscr{G}$ be as defined in Section \ref{subsec:Hopf}. Let $p\in X$ be at a $|\Phi|$-distance at least $d$ from any zero of $\Phi$. Then there exists a constant $c$ depending only on $d$ and the topology of $X$ such that 
+     $$ |\nabla \mathscr{G}(p)|\leq c \cdot \mathscr{G}(p).$$ 
+ \end{lemma}
+ \begin{proof}
+     Recall that 
+     \begin{equation}\label{eq:G:laplacian}
+         \Delta \mathscr{ G}=4\sinh \mathscr{G}
+     \end{equation} (see for instance \cite[Equation (3.2)]{Minsky1992}, where we choose $\sigma=|\Phi|$ and $K(\rho)=-1$).
+     Combined with Lemma \ref{lem:Minsky:decay}, this implies that 
+     \begin{equation*}
+         0\leq \Delta \mathscr{G}\leq c_1\cdot  \mathscr{G}
+     \end{equation*}
+     for some constant depending only on $d$ and the topology of $X$. By \cite[Theorem 1]{Heinz1956}, we see that there exists a constant $c_2$ depending only on $d$ and $c_1$, hence on $d$ and the topology of $X$, such that
+     \begin{equation}\label{eq:G:Harnack}
+         \mathscr{G}(q)\leq c_2\cdot \mathscr G(p)
+     \end{equation}
+     for any $q$ in the $d/2$ ball $B_{d/2}(p)$ centered at $p$ under the $|\Phi|$-metric. 
+
+     Next, we claim that there exists a constant $c_3$ depending only $d$ such that
+     \begin{equation}\label{eq:G:grad}
+		\sup_{q\in B_{d/4}(p)}|\nabla \mathscr{G}(q)|\leq c_3 \sup_{q\in B_{d/2}(p)}\mathscr{G}(q).
+	\end{equation}
+    The proof of the claim follows almost line-by-line from the proof of \cite[Theorem 2.1]{Colding2005} for harmonic functions via the Bochner formula and testing functions. Equation \eqref{eq:G:laplacian} together with the fact that $\mathscr{G}>0$ 
+		ensure that
+		\begin{equation*}
+			<\nabla\Delta \mathscr{G}, \nabla \mathscr{G}>~\geq 0 \text{ and } \mathscr{G}\Delta \mathscr{G}\geq 0.
+		\end{equation*}
+		This is where the assumption of harmonicity is used in the proof of \cite[Theorem 2.1]{Colding2005}. 
+The lemma then follows from \eqref{eq:G:Harnack} and \eqref{eq:G:grad}.
+ \end{proof}
+
+
+
+
+ Minsky defined a family $\mathscr{P}_{R}$ of regions whose geometry is controlled and in whose complement the harmonic map is nearly a projection.  We now summarize what we need of this work. Before stating the result, we need the notion of \emph{boundary-convex}. Given a closed Riemann surface $X$ and a holomorphic differential $\Phi$ on $X$, a subset $C$ of $X$ is \emph{boundary-convex} if any geodesic arc, with respect to the singular flat metric induced from $\Phi$, deformable rel endpoints into $C$, in fact lies in $C$. Equivalently, $C$ is boundary-convex if the lift of each component of $C$ to the universal cover $\widetilde X$  of $X$ is convex under the singular flat metric induced from $\Phi$. (We refer to \cite[page 172]{Minsky1992} for further explanation about boundary-convex.) 
+ 
+ 
+ 
+ \begin{theorem}[\cite{Minsky1992}, Theorem 5.1]
+ \label{thm:Minsky:polygon}
+Let $X$ be a closed surface of genus $g$ carrying a flat metric induced by a holomorphic quadratic differential $\Phi$, and let $s>0$ and $c_1,\cdots,c_{3g-3} > 0$ be chosen constants. Then there exist positive constants $A_1, K_1, K_2$,  and $K_3$ depending only on $s$ and $\chi(X)$, and  a nested family $\{\mathscr P_R\}_{R>0}$ of boundary-convex set $\mathscr P_R$  with the following properties: 
+ \begin{enumerate}[(i)]
+     \item  $ \mathscr{P}_{R}$ contains the $R$ neighbourhood of zeros of $\Phi$. 
+     \item Every component of $\partial \mathscr{P}_{R}$ is either polygonal comprising alternatively  horizontal geodesic segments and vertical geodesic segments, or regular horizontal geodesics. The regular geodesic components occur in pairs bounding homotopically distinct flat cylinders.
+     \item If $\mathscr{F}_{k}$ is the $k$-th maximal horizontal cylinder whose subcylinders occur as components of $X\backslash\mathscr{P}_{r}$ for some $r \leq R$, and $\mathscr{F}_{k}$ is partially contained in  $\mathscr{P}_{R}$ (that is, $\mathscr{F}_{k}$ itself is not contained in $\mathscr P_R$ but a subcylinder of $\mathscr{F}_{k}$ is contained in $\mathscr P_R$), then $\mathscr{F}_{k} \cap \mathscr{P}_{R}$ is a pair of flat cylinders with height at least $r_{W}+R+c_{k} R^{2} / W$, where $W=W\left(\mathscr{F}_{k}\right)$ is the circumference of $\mathscr{F}_{k}$  and $r_W=W+\log\frac{1}{2}\sinh ^{-1}(2|\chi(X)|/W^2)$.
+     \item  $\ell\left(\partial \mathscr{P}_{R}\right) \leq K_{1} R$.
+     \item $\operatorname{Area}\left(\mathscr{P}_{R}\right) \leq A_{1}+\left(K_{2}+2 \sum_{i=1}^{k} c_{i}\right) R^{2}$, where $k$ is the number of flat cylinder components of $M\backslash\mathscr{P}_{r}$ that have occurred for $r \leq R$. 
+     \item  Each edge of a polygonal boundary component has length at least $K_{3} R$.
+     \item The polygonal components of $\partial \mathscr{P}_{R}$ are $s$-separated. Namely, for any two components $\gamma_1,\gamma_2$ of $\partial \mathscr{P}_{R}$ (where possibly $\gamma_1=\gamma_2$), any arc in $X$ with endpoints in $\gamma_1 $ and $\gamma_2$ that can not be deformed (rel endpoints) into $ \mathscr{P}_{R}$ has length greater than $s\max\{\ell(\gamma_1),\ell(\gamma_2)\}$.
+   \end{enumerate}
+ \end{theorem}
+
+Before going further, let us make some comments about  $\mathscr P_R$. 
+\begin{itemize}
+	\item  Very roughly speaking, the basic strategy of the construction/proof of Theorem \ref{thm:Minsky:polygon} is to start with the $R$-neighborhood of the zeros of $\Phi$, boundary-convexify it, \enquote{square out the corners}, and control the size of the resulting set. (Flat cylinders need separate treatment to satisfy property (iii).)  In particular, we may assume that each component of  $\mathscr P_R$ contains at least one zero of $\Phi$. 
+	\item When $R$ is small, say much less than half of the shortest $|\Phi|$-distance between zeros of  $\Phi$, the region $\mathscr P_R$ is a union of polygons, each surrounds a zero of $\Phi$. As $R$ increase, those polygons may merge, possibly resulting in new regular boundary geodesics. Eventually, when $R$ is bigger than  the $|\Phi|$-diameter of $X$, the region $\mathscr P_R$ is the whole surface $X$. 
+	\item From item (vii) of Theorem \ref{thm:Minsky:polygon}, for each polygonal boundary component $\partial_i \mathscr P_R$, one can append an embedded annulus of radius $\frac{s}{2}\cdot \ell(\partial_i \mathscr P_R)$ outside $\mathscr P_R$.  Furthermore, those appended annuli are pairwise disjoint.  This is not necessary true for regular geodesic boundary components. On the other hand, both polygonal boundary components and regular geodesic boundary components admit annuli inside $\mathscr P_R$.  Indeed, for regular geodesic boundary components, this is the content of item (iii) in Theorem \ref{thm:Minsky:polygon}; for  polygonal boundary components, this is the content of Lemma \ref{lem:in:annulus} below. 
+\end{itemize}   
+
+\begin{lemma}\label{lem:in:annulus} 	Let $X,\Phi$, $s$, $c_1,\cdots, c_{3g-3}$ $K_3$, and $\mathscr P_R$  be as in Theorem \ref{thm:Minsky:polygon}. Then each polygonal boundary component $\partial_i\mathscr P_R$  of $\mathscr P_R$ admits an embedded annulus $\mathscr A_i$ in $\mathscr P_R$ such that 
+	\begin{enumerate}[(i)]
+		\item $\partial_i\mathscr P_R$ is one of the two boundary components of $\mathscr A_i$, 
+		\item the other component $\alpha'$ of $\partial\mathscr A_i$ is polygonal comprising alternatively horizontal geodesic segments and vertical geodesic segments parallel to the corresponding geodesic segments of $\partial_i\mathscr P_R$ 
+		\item each point in $\alpha'$ is (exactly) of distance $K_3'R/4$ from $\partial _i\mathscr P_R$, where $K_3'=\min\{K_3,1\}$,
+		\item the angle at each corner of $\alpha'$ measured within $\mathscr A_i$ is $3\pi/2$.
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+
+
+Let $D$ be the infimum of the lengths of arcs in $\mathscr P_R$ that connect one point in $ \partial_i\mathscr P_R$ to $\partial  \mathscr P_R$ and are not homotopic rel endpoints to an arc in $\partial_i \mathscr P_R$. Since $\mathscr P_R$ is boundary convex, it follows that the minimum $D$ is realized by (at least) one geodesic arc, say $\gamma$. Note that $\partial \mathscr P_R$ contains no zeros of $\Phi$ and comprises  horizontal geodesic segments and vertical geodesic segments. Hence the angle at each corner of $\partial\mathscr P_R$ is either $\pi/2$ or $3\pi/2$.  Being boundary convex implies that the angle at each corner of $\partial \mathscr P_R$, from the pointview of the interior of $\mathscr{P}_R  $, is exactly $\pi/2$. Hence, as a minimizing path in $\mathscr P_R$, the arc $\gamma$ has to avoid the corners of $\partial \mathscr P_R$ and meet $\partial \mathscr P_R$ perpendicularly.
+
+
+Next, we claim that
+\begin{quote}
+	Claim 1: there is a minimizing arc $\gamma'$ realizing $D$  that contains at least one zero of $\Phi$.
+\end{quote}
+   To see this, we start with the minimizing arc $\gamma$ mentioned above. If $\gamma$ itself contains a zero of $\Phi$, then we are done. Suppose that $\gamma$ does not contain any zero of $\Phi$. Recall that $\gamma$ meets $\partial \mathscr P_R$ perpendicularly. Therefore, the arc $\gamma$ has to connect a horizontal segment of $\partial _i \mathscr P_R$ to a horizontal segment or connect a vertical segment to a vertical segment, as $\gamma$ is a flat non-singular geodesic in a flat metric whose initial tangent is vertical, resp. horizontal, and thus is always vertical, resp. horizontal. From this we see that there exists an embedded rectangle near $\gamma$ which contains $\gamma$ as one of its boundary sides, with $\gamma$ connecting two other parallel boundary sides of $\partial\mathscr P_R$. We enlarge this rectangle by pushing outward the other boundary side $\hat\gamma$ (that is parallel to $\gamma$) until it hits a corner of $\partial \mathscr P_R$ or a zero of $\Phi$. If $\hat\gamma$ hits a corner of $\partial \mathscr P_R$, then $\hat\gamma$ contains a segment of $\partial\mathscr P_R$, then removing this subsegment yields a strictly shorter subarc that is homotopic to $\hat\gamma$ and hence also homotopic to $\gamma$ rel   $\partial \mathscr P_R$. Since $\hat\gamma$ and $\gamma$ minimize distance, this contradicts the assumption that $\gamma$ realizes the minimum $D$.  Therefore, the arc $\hat\gamma$ must contain a zero of $\Phi$. This establishes Claim 1 by taking $\hat\gamma$ as the required $\gamma'$.
+
+From Claim 1 and item (i) of Theorem \ref{thm:Minsky:polygon}, we see that the length of $\gamma'$ (or equivalently $\hat \gamma$) is at least $2R$. Hence, the minimizing distance satisfies 
+\begin{equation}\label{eq:D:min}
+	D\geq 2R.
+\end{equation}
+  Let $I_1, I_2, \cdots, I_{2m}$ be the edges of the polygonal boundary component $\partial_i\mathscr P_R$, denoted in such a way that they appear consecutively.  For each edge $I_j$ of $\partial _i\mathscr P_R$, let $\Box_j$ be the rectangle in $\mathscr P_R$ that contains $I_j$ as one of its boundary sides and whose second pair of parallel sides (those on $I_{j-1}$ and $I_{j+1}$ in the usual notation) is also contained in $\partial_i\mathscr P_R$ and is of length $K_3'R/2$ in total (i.e. of length $K_3'R/4$ for each of the second pair of sides on $I_{j-1}$ and $I_{j+1}$), where $K_3'=\min\{K_3,1\}$ and $K_3$ is the constant from Theorem \ref{thm:Minsky:polygon}.    We claim that
+\begin{quote}
+	Claim 2: $\Box_j\cap\Box_k\neq \emptyset$ if and only if  $I_j$ and $I_k$ are the two sides of a corner of $\partial_i\mathscr{P}_R$.
+	\end{quote}
+	To see this, for one direction, suppose that $I_j$ and $I_k$ are the two sides of a corner, then $\Box_j\cap\Box_k$ contains that corner, and hence is not an emptyset. For the converse direction, suppose that $\Box_j\cap\Box_k\neq \emptyset$, let $p$ be a point in $\Box_j\cap\Box_k\neq \emptyset$. Since three of the four sides of $\Box_j$ are contained in $\partial_i\mathscr P_R$, it follows that $\Box_j$ and $\Box_k$ either coincide or share a common corner. The first possibility happens only if the component of $\mathscr P_R$ containing $\partial_i\mathscr P_R$ is itself a rectangle without any zero of $\Phi$, which is excluded from our consideration (see the first comment following Theorem \ref{thm:Minsky:polygon}). Therefore, the two rectangles $\Box_j$ and $\Box_k$ must share a corner. Accordingly, the two edges $I_j$ and $I_k$ are the two sides of that corner in $\partial _i\mathscr P_R$. This proves Claim 2.
+	
+	From Claim 2, we see that the union $\cup_j \Box_j$ is a topological annulus with $\partial _i\mathscr P_R$ as one of its boundary components and that the angle at each corner of the boundary component other than $\partial _i\mathscr P_R$ is exactly $3\pi/2$ measured within the annulus $\cup_j \Box_j$. The lemma now follows by taking the union  $\cup_j \Box_j$ as the required annulus $\mathscr A_i$.
+\end{proof}
+
+ \begin{theorem}[\cite{Minsky1992}, Theorem 7.1]
+ \label{thm:Minsky:traintrack} 
+ Let $f:X\to Y$ be a harmonic diffeomorphism between closed hyperbolic surfaces of genus $g$ with Hopf differential $\Phi$. There are choices of constants $s>0$ and $c_{1}, \cdots$, $c_{3g-3}>0$  for the construction of the polygonal region $\mathscr{P}_R$ and an $R_0>0$, such that in the complement of $\mathscr{P}_{R_0}$ there is  a map $\pi$ from the leaves of $\mathrm{Hor}(\Phi)$ to the lamination  corresponding to $f_*(\mathrm{Hor}(\Phi))$ that factors through $f$, and is a local diffeomorphism on each leaf of $\mathrm{Hor}(\Phi)$, mapping it to the corresponding geodesic representative of its image. For any point $p$ on a leaf in $X-\mathscr{P}_{R_0}$,
+ $$ d_Y(f(p),\pi(p))<a\exp \left(-b ~d_{|\Phi|}(p,\mathscr{P}_{R_0})\right), $$
+where $d_Y$  is the hyperbolic distance on $Y$, and the derivative of $\pi$ along leaves with respect to the $|\Phi|$-metric satisfies
+ $$ | |d\pi|-2|\leq a\exp \left(-b ~d_{|\Phi|}(p,\mathscr{P}_{R_0})\right), $$
+ where $a$ and $b$ are positive constants depending only on $\chi(X)$.
+ \end{theorem}
+
+
+ \begin{theorem}[\cite{Minsky1992}, Theorem 7.2]\label{thm:Minsky:energy}
+   There exists a constant $C_0$ depending on the topology of $S$, such that for every $X, Y \in \T (S)$
+ \begin{equation}\label{eq:energy:length:ratio}
+   \sup_{\mu\in\ML(S)} \frac{1}{2}\frac{\ell^2_Y(\mu)}{\Ext_{X}(\mu)}\leq E(X,Y)\leq  \frac{1}{2}\frac{\ell^2_Y(\gamma)}{\Ext_{X}(\gamma)}+C_0
+ \end{equation}
+ where $\gamma$ is the horizontal measured foliation of the Hopf differential of the harmonic diffeomorphism $f:X\to Y$ homotopic to the change of marking. 
+ \end{theorem}
+
+ \remark The method of Minsky actually proves a slightly stronger estimate in the following sense. Let $\Phi$ be the Hopf differential of the harmonic diffeomorphism $f:X\to Y$ with $\gamma$ being the horizontal measured foliation/lamination.    Let $\{X_i\}$ be the components complementary to the critical graph  (see Definition \ref{def:critical:graph}) of (the horizontal foliation $\gamma$ of) $\Phi$ and let $\gamma_i$ be the restriction of $\gamma$ to $X_i$. 
+ Since each $X_i$ is locally convex and contains every leaf of $\gamma_i$, the construction of Minsky's polygonal region in Theorem \ref{thm:Minsky:polygon} and train-track approximate in the proof of Theorem \ref{thm:Minsky:traintrack}    occur within each $X_i$ (cf. especially sections 5 and 6 of \cite{Minsky1992}). Then Theorem \ref{thm:Minsky:energy} holds on $X_i$. Namely,
+ \begin{equation}\label{eq:length:ratio:component}
+   \sup_{\mu\in\ML(X_i)} \frac{1}{2}\frac{\ell^2_Y(\mu)}{\Ext_{X_i}(\mu)}\leq E(f|_{X_i})\leq  \frac{1}{2}\frac{\ell^2_Y(\gamma_i)}
+   {\Ext_{X_i}(\gamma_i)}+C_0,
+ \end{equation}
+ where $\ML(X_i)$ represents the measured foliations/laminations on $X$ that can be homotoped into $X_i$ 
+ 
+Recall \cite[Page 165, Equation (3.4)]{Minsky1992} (see also \cite[Lemma 3.2]{Wolf1989}) that for any subsurface $U\subset X$,  the energy and norm of Hopf differential $\Phi$ satisifes
+\begin{equation}\label{eq:energy:Hopfdifferential}
+   2\|\Phi|_U\|\leq E(f|_U)\leq 2\|\Phi|_U\|+2\pi |\chi(S)|. 
+ \end{equation}
+
+
+
+  Notice that for the horizontal measured foliation/lamination $\gamma$ of $\Phi$,
+ \begin{equation}\label{eq:ext:quadraticnorm}
+   \Ext_X(\gamma)=\|\Phi\|.
+ \end{equation}
+ Combining (\ref{eq:energy:length:ratio}), (\ref{eq:energy:Hopfdifferential}), and (\ref{eq:ext:quadraticnorm}), we obtain some basic first estimates for this paper.
+
+ \begin{lemma}\label{lem:hyplength:quadraticnorm} 
+ For any closed orientable surface $S$ of genus at least two there exists a constant $C$ depending only on $S$ such that the following holds.
+  Let $X,Y\in\T(S)$ be two hyperbolic surfaces  and $f:X\to Y$ the unique harmonic map homotopic to the change of marking. Let $\Phi$ be the Hopf differential of $f$. Let $\gamma$  be the measured lamination corresponding to the horizontal measured foliation of $\Phi$. Then 
+\begin{equation}\label{eq:phi:length}
+  \ell_Y(\gamma)-C\leq 2\|\Phi\|\leq \ell_Y(\gamma)+C
+ \end{equation}
+ and
+ \begin{equation}\label{eq:energy:length}
+    \ell_Y(\gamma)-C\leq E(f)\leq \ell_Y(\gamma)+C.
+ \end{equation}
+
+ Moreover, let $\gamma=\sum_{i=1}^{k}\gamma_i$  be the component decomposition of $\gamma$.  Let $X_i$ be the component supporting $\gamma_i$ in the complementary region of the critical graph (see Definition \ref{def:critical:graph}) of  $\Phi$.  Then
+    \begin{equation}\label{eq:phi:length:component}
+  \ell_Y(\gamma_i)-C\leq 2\|\Phi|_{X_i}\|\leq \ell_Y(\gamma_i)+C
+ \end{equation}
+ and
+ \begin{equation}\label{eq:energy:length:component}
+    \ell_Y(\gamma_i)-C\leq E(f|_{X_i})\leq \ell_Y(\gamma_i)+C.
+ \end{equation}
+ \end{lemma}
+\begin{proof}
+ It follows from (\ref{eq:energy:length:ratio}), (\ref{eq:energy:Hopfdifferential}), and (\ref{eq:ext:quadraticnorm}) that
+ \begin{equation*}
+  4\|\Phi\|(\|\Phi\|-C_0/2)\leq \ell^2_Y (\gamma)\leq 4\|\Phi\|(\|\Phi\|+\pi|\chi(S)|)
+ \end{equation*}
+ which implies (\ref{eq:phi:length}). Inequality (\ref{eq:energy:length}) then follows from (\ref{eq:energy:Hopfdifferential}) and (\ref{eq:phi:length}).
+ Upon  replacing (\ref{eq:energy:length:ratio}) by (\ref{eq:length:ratio:component}) in the above reasoning, we obtain (\ref{eq:phi:length:component}) and (\ref{eq:energy:length:component}).  
+ \end{proof}
+
+
+
+%=================
+%=================
+ 
+ \section{Compactness of harmonic maps to a fixed target} \label{sec:compactness}
+ 
+ The goal of this section is to prove a compactness result for  harmonic maps to a fixed target (Lemma \ref{lem:precompactness}).  We continue with the notation introduced in the previous section.
+ 
+ \subsection{Extension of estimates on Minsky's polygonal regions}
+ We begin with an extension of Minsky's analysis of the polygonal region that we will need in our discussion of the compactness of a family of Riemann surface domains for the harmonic maps. 
+
+
+ \begin{lemma}\label{lem:inj:lowerbound}
+   Let $Y\in\T(S)$ be a hyperbolic surface. For any $R$ sufficiently large, there exist two positive constants $\delta$ and $\rho$ depending on $R$ and $Y$ such that for any harmonic map $f:X\to Y$ with $X\in\T(S)$ homotopic to the change of marking, each component of the polygonal region $\mathscr{P}_R$ has injectivity radius at least $\delta$ and diameter at most $\rho$ with respect to the Hopf differential metric.
+ \end{lemma}
+
+
+\begin{remark}
+    This lemma will be important in controlling the shape of limits of harmonic maps.  As one simple example, note that this lemma means that one cannot pinch the domain along short curves containing a zero of the Hopf differential:  the zeroes are always in the interior of the Minsky regions, and the Lemma states that these regions have injectivity radii bounded away from zero.
+\end{remark}
+ 
+ \begin{proof}[Proof of Lemma \ref{lem:inj:lowerbound}]
+ 
+   If $\mathscr{P}_R$ is a topological disk, then the conclusion follows directly from Minsky's construction. Now let us assume that $\mathscr{P}_R$ is not a topological disk.
+ 
+   First, we claim that 
+   \begin{quote}
+   \textbf{Claim 1:} 
+   \textit{there exists a positive constant $\delta_1$ depending on $R$ and $Y$ such that the extremal length of any  essential simple closed curve $\alpha$ of $\mathscr{P}_R$ is at least $\delta_1$:
+   $ \Ext_{\mathscr{P}_R}(\alpha)\geq \delta_1. $}
+   \end{quote}
+    To see this first claim, note that by (\ref{eq:energy:Hopfdifferential}), we have $E(f|_{\mathscr{P}_R})\leq 2\|\Hopf(f)\|_{\mathscr{P}_R}+\mathrm{Area}(Y)\leq c R^2+\mathrm{Area}(Y)$. It then follows from (\ref{eq:energy:length:ratio})  that
+   $$ \Ext_{\mathscr{P}_R}(\alpha) \geq \frac{\ell_{Y}^2(\alpha)}{2 E(f|_{\mathscr{P}_R})}\geq \frac{\mathrm{Syst}(Y)^2}{2c R^2+2\mathrm{Area}(Y)}.$$
+   This proves Claim 1.
+   
+
+ \vskip5pt
+   Next, we claim that
+   \begin{quote} \textbf{Claim 2:}
+    \textit{
+     there exists a positive constant $\delta_2$ depending on the topology of $S$ such that,  for each  boundary component $\alpha$ of $\mathscr{P}_R$, we have $\Ext_{\mathscr{P}_R}(\alpha)\leq \delta_2.$}
+   \end{quote}
+  To see this second claim, note that there are two cases here, depending on whether the given boundary component $\alpha$ is polygonal or regular.  We start with the case where $\alpha$ is a regular geodesic. By item (iii) and item (iv) of Theorem \ref{thm:Minsky:polygon},  $\alpha$ admits a horizontal cylinder  $\mathscr C$ inside $\mathscr{P}_R$ of height at least $R$ and of circumference $\ell(\alpha)$ at most $K_1R$ for some positive constant $K_1$ depending the topology of $S$. Hence,  the modulus $\mod(\mathscr C)$ satisfies 
+   $$\mod(\mathscr C)\geq  \frac{R}{\ell(\alpha)} \geq \frac{1}{K_1}. $$
+   According to \eqref{eq:ext:mod}, we see that 
+\begin{equation}\label{eq:clm:ext:bnd}
+	\Ext_{\mathscr{P}_R}(\alpha)\leq 
+   \frac{1}{\mod(\mathscr C)}\leq K_1.
+\end{equation}
+  Now we turn to the second case
+   where  $\alpha$ is a polygonal boundary component. Let $\mathscr A\subset\mathscr P_R$ be the annulus attached to $\alpha$ obtained from Lemma 
+  \ref{lem:in:annulus}. In particular, the annulus $\mathscr A$ contains $\alpha$ as one of its boundary components. Suppose  that $\alpha$ has $m$ corners. Then it has $m$ horizontal segments $\{h_1,\cdots,h_m\}$ and $m$ vertical segments $\{v_1,\cdots,v_m\}$. By item (ii) and (iii) of Lemma \ref{lem:in:annulus}, we infer that the other boundary component $\alpha'$ of the annulus $\mathscr A$ consists of  $m$ horizontal segments  $\{h'_1,\cdots,h'_m\}$  with lengths  $\ell(h_i')=\ell(h_i)-K_3'R/2$, $m$ vertical segments $\{v'_1,\cdots,v'_m\}$ with lengths $\ell(v_i')=\ell(v_i)-K_3'R/2$. Therefore, the lengths of $\alpha'$ and $\alpha$ satisfy:
+  \begin{equation*}
+  	\ell(\alpha')=\sum_i (\ell(h_i')+\ell(v_i'))=\sum_i (\ell(h_i)-K_3'R/2+\ell(v_i)-K_3'R/2)=\ell(\alpha)-mK_3'R.
+  \end{equation*}
+  From item (iii) of Lemma \ref{lem:in:annulus}, it follows that the annulus $\mathscr A$ contains the regular annulus $\mathscr A'$ of $\alpha'$ of radius $K_3'R/4$:
+  \begin{equation*}
+  	\mathscr A':=\{p\in \mathscr A: d(p,\alpha')=K_3'R/4\}
+  \end{equation*}
+  where $d$ refers to the singular $|\Phi|$-metric.  By item (iv) of Lemma \ref{lem:in:annulus}, the angle at each corner of $\alpha'$ with respect to $\mathscr A$ is $3\pi/2$. So the total curvature $\mathbb K_{\alpha'}$ of $\alpha'$ with respect to both $\mathscr A$ and $\mathscr A'$ is $\mathbb K_{\alpha'}=-m\pi /2$.  The  boundary component $\alpha''$ of  $\mathscr A'$ other than $\alpha'$ consists of  $m$ horizontal segments  $\{h''_1,\cdots,h''_m\}$  with lengths  $\ell(h_i'')=\ell(h_i')$, and  $m$ vertical segments $\{v''_1,\cdots,v''_m\}$ with lengths $\ell(v_i'')=\ell(v_i')$, and $m$ circular arcs centered at each corner of $\alpha'$ of radius $K_3'R/4$ and of angle $\pi/2$. Hence the length $\ell(\alpha'')$ satisfies:
+  \begin{equation} \label{eq:length:alpha:dprime}	\ell(\alpha'')=\sum_i(\ell(h_i'')+\ell(v_i''))+m\cdot \frac{\pi}{2}\cdot \frac{K_3'R}{4}=\ell(\alpha')+ \frac{mK_3'R\pi}{8}.
+  \end{equation}
+   Combined with \cite[Theorem 4.5]{Minsky1992}, this implies  that the modulus of $\mathscr A'$ satisfies:
+  \begin{eqnarray*}
+  \mod (\mathscr A') &\geq& \frac{1}{|\mathbb K_{\alpha'}|}\log \frac{\ell(\alpha'')}  {\ell(\alpha')} \qquad(\text{\cite[Theorem 4.5]{Minsky1992} }) \\&=& \frac{1}{m\pi/2}\log \frac{\ell(\alpha')+mK_3'R\pi/8}{\ell(\alpha')}\\&\geq & 
+  	 \frac{1}{m\pi/2}\log \frac{mK_3'R\pi}{8\ell(\alpha')}\\
+  	 &= & \frac{1}{m\pi/2}\log \frac{mK_3'R\pi}{8(\ell(\alpha)-mK_3'R)} \text{ by \eqref{eq:length:alpha:dprime} }\\&\geq&  \frac{1}{m\pi/2}\log \frac{mK_3'R\pi}{8\ell(\alpha)}\\
+  	 &\geq & \frac{1}{m\pi/2}\log \frac{mK_3'\pi}{8K_1}\qquad (\text{ item (iv) of Theorem \ref{thm:Minsky:polygon}}). 
+  \end{eqnarray*}
+  Recall that the angle at each corner of each polygonal boundary component of $\mathscr P_R$ with respect to the interior of $\mathscr P_R$ is $\pi/2$. Applying the Gauss-Bonnet formula to $\mathscr P_R$ with the singular $|\Phi|$-metric, we see that total number of corners of $\partial \mathscr P_R$, hence also the number $m$ of corners of $\alpha$, is bounded from above by some constant $\mathbf{k}$ depending only the topology of the underlying surface $X$, that is,
+  \begin{equation}\label{eq:corner}
+     m=\#\{\text{corners of }\partial \mathscr P_R \}\leq \mathbf{k}.
+  \end{equation}
+  Inserting this fact into the above-displayed equation about moduli, we see that $\mod(\mathscr A')\geq C$ for some positive constant $C$ depending on the topology of $X$.  Therefore, by \eqref{eq:ext:mod}, the extremal length of $\alpha$ on $\mathscr P_R$ satisfies:
+  \begin{equation*}
+  	\Ext_{\mathscr P_R}(\alpha)\leq \frac{1}{\mod(\mathscr A')} \leq \frac{1}{C}
+  \end{equation*}
+  for some constant $C$ depending only on the topology of $X$. Combined with \eqref{eq:clm:ext:bnd}, this establishes Claim 2.  
+  
+   
+   \vskip5pt
+   Thirdly, let us consider the double of $\mathscr{P}_R$, denoted by $\mathscr{P}_R^d$ obtained by gluing a copy of $\mathscr{P}_R$ to (the oppositely oriented) $\mathscr{P}_R$ along the corresponding boundary edges.    We claim that
+    \begin{quote}
+    \textbf{Claim 3:}
+     \textit{there exists a positive constant $\delta_3$ such that, for any essential simple closed curve $\alpha$ on $\mathscr{P}_R^d$, we have $\Ext_{\mathscr{P}_R^d}(\alpha)\geq \delta_3$.} 
+    \end{quote}
+   If $\alpha$ is a boundary component of $\mathscr{P}_R$ or an interior curve of $\mathscr{P}_R$, then
+   $$ \Ext_{\mathscr{P}_R^d}(\alpha)\geq \frac{1}{2}\Ext_{\mathscr{P}_R}(\alpha) \geq \frac{\delta_1}{2}. $$
+   If $\alpha$ intersects one of the boundary components of $\mathscr{P}_R$ say $\beta$, then
+   $$ \Ext_{\mathscr{P}_R^d}(\alpha)\geq
+   \frac{i(\alpha,\beta)^2}{\Ext_{\mathscr{P}_R^d}(\beta)}
+   \geq \frac{1}{\Ext_{\mathscr{P}_R^d}(\beta)}
+   \geq \frac{1}{\Ext_{\mathscr{P}_R}(\beta)}\geq\frac{1}{\delta_2},  $$
+   where the last inequality follows from the second claim above. This proves Claim 3.
+  
+  \vskip5pt
+   Finally, we claim that there exist $\delta_4>0$ and $\rho>0$ depending only on $R$ and the topology of $S$ such that
+   \begin{quote}
+   \textbf{ Claim 4:} \textit{
+   there exist constants $\delta_4$ and $\rho$ so that the polygonal region $\mathscr{P}_R$ has injectivity radius at least $\delta_4$ and diameter at most $\rho$ with respect to the Hopf differential metric.}
+   \end{quote}
+   Notice that the restriction of the Hopf differential to $ \mathscr{P}_R$ and its copy gives a meromorphic quadratic differential $q^d$ on $\mathscr{P}_R^d$. This differential has simple poles at the corners of the boundary components of $\mathscr{P}_R$; the number of these points is bounded from above by some constant $\mathbf{k}$ depending only on the topology of $S$ (see \eqref{eq:corner}).   Notice that the genus of $\mathscr{P}_R^d$ is at most $\mathrm{genus}(X)+ (3\mathrm{genus}(X)-2)=4\mathrm{genus}(X)-2$.
+   Set  $\mathbf{g}=4\mathrm{genus}(X)-2$.
+    Then $$(\mathscr{P}_R^d,\frac{q^d}{2\|\mathscr{P}_R\|})\in \cup _{g\leq \mathbf{g}, \kappa\leq \mathbf{k} } \mathcal{Q}^\kappa{\mathcal M}_g$$ 
+    where $\mathcal{Q}^\kappa{\mathcal M}_g^\kappa$ represents the bundle over the moduli space $\mathcal{M}_g$ whose fiber, over a Riemann surface  $M\in \mathcal{M}_g$, is the space $Q^\kappa(M)$ of area one meromorphic quadratic differentials having $\kappa$ simple poles.  Moreover, combined with Mumford's compactness theorem \cite[Corollary 3]{Mumford1971} and an inequality between hyperbolic length and extremal length \cite[Corollary 3]{Maskit1985}, the third claim above implies that for each $g$ there exists a compact subset $K_{g}\subset \mathcal{M}_g$ such that $\mathscr{P}_R^d\subset K_{g}$,   i.e. $(\mathscr{P}_R^d,\frac{q^d}{2\|\mathscr{P}_R\|})\in \cup _{g\leq \mathbf{g}, \kappa\leq \mathbf{k} } \mathcal{Q}^\kappa K_g$. Note that, in general, simple poles may collide to form less singular points, so for any $\kappa$, neither $\mathcal{Q}^\kappa(M)$ nor $\mathcal{Q}^\kappa K_g$ is compact. On the other hand,  simple poles cannot collide to form poles of higher order because of the assumption of area one, so they could only collide to form regular points or zeros. Therefore,  both $\cup_{0\leq \kappa \leq \mathbf{k}}\mathcal{Q}^\kappa (M)$ and $\cup_{0\leq \kappa \leq \mathbf{k}}\mathcal Q^\kappa K_g$ are compact
+    (as a subcomplex of the stratified space of quadratic differentials of unit area and with at most simple poles).  Then for each  $g\leq\mathbf{g}$, there exist two positive constants $\delta_g$ and $\rho_g$ such that 
+   $$ \inf_{\substack{
+        0\leq \kappa \leq \mathbf{k}\\(M,q')\in \mathcal Q^\kappa K_g(M)}}\frac{\mathrm{inj}(q') }{\mathrm{inj}(M)}\geq \delta_{g} \quad\text{and}\quad \ \sup_{\substack{
+      {  0\leq \kappa \leq \mathbf{k}}\\(M,q')\in \mathcal Q^\kappa K_g(M)}}\frac{\mathrm{diam}(q') }{\mathrm{diam}(M)}\leq  \rho_{g},$$
+    where $\mathrm{inj}(M)$ and $\mathrm{diam}(M)$ represent respectively the injectivity radius and diameter of the hyperbolic metric of $M$, and where  $\mathrm{inj}(q')$ and $\mathrm{diam}(q')$ represent respectively the injectivity radius and diameter of the singular flat metric induced by $q'$.
+    Hence for any $M\in K_g$ and any $q'\in \cup_{0\leq\kappa\leq\mathbf{k}}Q^\kappa(M)$, we have
+    $$\mathrm{inj}(q')\geq \delta_{g} \min_{M\in K_g}\mathrm{inj}(M)\quad {\text{ and } \quad \mathrm{diam}(q')\leq \rho_{g} \max_{M\in K_g}\mathrm{inj}(M) } $$
+   That $0\leq g\leq \mathbf{g}<\infty$ then implies that
+    $$ \delta_4':=\min_{ 0<g\leq \mathbf{g}}  \delta_{g} \min_{M\in K_g}\mathrm{inj}(M)>0, $$
+    and 
+    $$ 
+    \rho_4':=\max_{0<g\leq \mathbf{g}}  \rho_{g} \max_{M\in K_g}\mathrm{inj}(M)<\infty.
+    $$
+   In particular, the injectivity radius of $\frac{q^d}{2\|\mathscr{P}_R\|}$ with respect to the singular flat metric $\frac{q^d}{2\|\mathscr{P}_R\|}$ is at least $\delta_4'$.   Hence the injectivity radius of $q^d$ is at least ${2\|\mathscr{P}_R\|\delta_4'}$, which is at least $3\pi R^2\delta_4'$ because $\mathscr{P}_R$ contains the $R$ neighbourhood of its zeros. Recall that $q^d$ is obtained as a double of $\mathscr{P}_R$ along its boundary edges. Therefore, the injectivity radius of $\mathscr{P}_R$ is at least  $\frac{3}{2}\pi R^2\delta_4'$. Similarly, the diameter of $\mathscr P_R$ is at most $2\|\mathscr P_R\|\rho_4'$. Together with item (v) of Theorem \ref{thm:Minsky:polygon}, this implies that the diameter of $\mathscr P_R$ is bounded from above by some constant depending on $R$ and the topology of $S$. This finishes the proof of Claim 4 and hence the proof of the lemma.
+ \end{proof}
+
+We will need an estimate on the total error that accumulates in using that the harmonic map outside $\mathscr{P}_R$ is a projection.
+
+ \begin{lemma} \label{lem:energy:difference:infinity}
+   Let $R_0$ be the constant from Theorem \ref{thm:Minsky:traintrack}. Let $f:X\to Y$ be a harmonic diffeomorphism
+   between closed hyperbolic surfaces $X,Y\in\T(S)$. Let $e(f)$ be the energy density with respect to the metric induced by the Hopf differential $\Hopf(f)$. Then for any $R>R_0$,
+   $$ \int_{X\backslash\mathscr{P}_R} |e(f)-2| dA\leq C|\chi(S)|e^{-R/2}$$
+   where  $C$ is a constant depending on $\chi(X)$,  $\mathscr{P}_R$ is  Minsky's polygonal region and $dA$ is the area measure induced by the Hopf differential $\Hopf(f)$. 
+  \end{lemma}
+  \begin{proof}
+   Let  $R_0$ be the constant from Minsky's estimate. Then by (\ref{eq:pullback:metric:2}) and Lemma \ref{lem:Minsky:decay},  for any $R>R_0$, and any $p\in X\backslash \mathscr{P}_R$,
+   \begin{equation}
+       |e(f)-2|\leq Ce^{-\mathrm{dist}(p, \mathscr Z)},
+   \end{equation}
+   where $C$ is a constant depending on $\chi(X)$, and $\mathrm{dist}(p, \mathscr Z)$ represents the distance from $p$ to the zero set $\mathscr Z$ of $\Hopf(f)$ with respect to the flat metric induced by $\Hopf(f)$.
+
+   Consider the  Voronoi decomposition of $X$ with respect to $\Hopf(f)$, where the 2-cells  are the path components of the set of points which have unique length-minimizing paths to the zero set of $\Hopf(f)$. The number of such 2-cells is exactly the number of zeros of $\Hopf(f)$ counted without multiplicity. Within each 2-cell, consider the horizontal critical segments initiating from the corresponding zero of $\Hopf(f)$. Let $\kappa$ be the order of this zero.  These segments cut the underlying 2-cell into $\kappa+2$ sub-cells, each of which can be identified with a subset of the upper or lower half plane in $\mathbb C$. The total number of such sub-cells is at most  $3(4g-4)$, which corresponds to the case where all zeros of $\Hopf(f)$ are simple.  Integrating $|e(f)-2)|$ over each sub-cell, we obtain
+    \begin{eqnarray}\label{eq:energy:difference:upper}
+        &&  \int_{X\backslash\mathscr{P}_R}|e(f)-2|dA\\
+         \nonumber  &\leq & 3(4g-4)C\int_{\{z\in\mathbb C: |z|\geq R, \mathrm{Im}z\geq0\}} e^{-|z|}dA\\
+         \nonumber &\leq& 6(2g-2)C\pi e^{-R/2}.
+    \end{eqnarray}
+
+  \end{proof}
+
+   The proof  above also proves the following extension of Lemma~\ref{lem:energy:difference:infinity} from the setting of a closed target $Y$ to the setting of a crowned surface $Y$:
+  \begin{lemma} \label{lem:energy:difference:infinity:2}  
+   Let $R_0$ be the constant from Theorem \ref{thm:Minsky:traintrack}. Let $f:X\to Y$ be a harmonic diffeomorphism
+   from a punctured Riemann surface (possibly disconnected) to a crowned hyperbolic surface $Y$. Let $e(f)$ be the energy density with respect to the metric induced by the Hopf differential $\Hopf(f)$.  Then for any $R>R_0$,
+   $$ \int_{X\backslash\mathscr{P}_R} |e(f)-2| dA\leq C|\chi(X)|e^{-R/2}$$
+   where $C$ is a  constant depending on $\chi(X)$, $\mathscr{P}_R$ is the Minsky's polygonal region and $dA$ is the area measure induced by the Hopf differential $\Hopf(f)$.
+  \end{lemma}
+
+
+ %%%%%%%%%%%%%%%%%%
+  \subsection{Harmonic maps with varying domains}\label{sec:limit:varingdomains} In this subsection, we shall prove a compactness result for harmonic diffeomorphisms with a fixed target but with varying domains. To start, we briefly explain the notion of convergence of harmonic maps with varying domains. For more detailed description of this notion, we refer to \cite[Section 3 and Section 4]{Gupta2019}.
+    Let $Y\in\T(S)$ be a fixed hyperbolic surface.
+    Let $X_n\in\T(S)$ be an arbitrary divergent sequence of Riemann surfaces, and let $\Phi_n$ be the Hopf differential of the harmonic map $f_n:X_n\to Y$ homotopic to the change of marking. Let $R_m>0$ be a sequence of divergent positive real numbers. Since the number of zeros of $\Phi_n$ is at most $2|\chi(S)|$, it follows that there exists a positive integer $k\leq 2|\chi(S)|$  such that for sufficiently large $m$, the polygonal region $\mathscr{P}_{R_m}(\Phi_n)$ contains exactly $k$ components,  up to a subsequence of $(X_n,\Phi_n)$. Choose a zero for each component of $\mathscr{P}_{R_m}(\Phi_n)$. Let $\mathfrak{p}_n=\{p_{1,n},\cdots, p_{k,n}\}$ be the choice of zeros of $\Phi_n$.
+    Consider the family of pointed singular flat surfaces  $(\mathscr P_{R_m}(\Phi_n);\mathfrak{p}_n)$.  By Lemma \ref{lem:inj:lowerbound}, these pointed surfaces have bounded injective radius and bounded diameter, hence (sub)converge to some pointed singular flat surface $(Z_m;\mathfrak{q})$ in the Gromov-Haursdorff topology. Letting $m\to\infty$ and applying a diagonal argument, we get a nested sequence of singular flat surfaces
+    $$ (Z_1;\mathfrak{p})\subsetneq (Z_2;\mathfrak{p})\subsetneq \cdots \subsetneq (Z_m;\mathfrak{p})\subsetneq\cdots $$
+    such that  there exists a subsequence of $(\Phi_n;\mathfrak{p}_n)$ converging to the pointed singular flat surface $(\cup_{m\geq1}Z_m;\mathfrak{p})$. For simplicity, we still denote this subsequence by $(\Phi_n;\mathfrak{p}_n)$.
+    Let $X$ be the Riemann surface underlying $\cup_{m\geq1}Z_m$. Then there exists  a family of quasiconformal embeddings $ \iota_{m,n}: \mathscr{P}_{R_{m}}(\Phi_n)\to X $ with quasiconformal constant uniformly converging to 1 as $n\to1$, whose images exhaust $X$, that is, $\cup_{m\geq1}\lim_{n\to
+    \infty}\iota_{m,n}(\mathscr{P}_{R_{m}}(\Phi_n))=X$.
+
+
+     Applying a standard energy estimate (see for instance \cite[Lemma 3]{Cheng}, \cite[Proposition 3.1]{Wolf1991b}, or \cite[Proposition 1.3]{Schoen1993}), we see that, up to a subsequence if necessary,  the sequence $f_{n}:(X_{n};\mathfrak{p}_n)\to Y$ converges to a harmonic map  $f:(X;\mathfrak{p})\to Y$ with Hopf differential $\Phi$ in the following sense.
+     Take an arbitrary compact exhaustion $\{\mathcal{K}_j\}$ of $X$. For each $j$,
+    the sequence of composition maps $f_{n}\circ (\iota_{m,n})^{-1}|_{\mathcal{K}_j}:\mathcal{K}_j\to Y$ converges to $f|_{\mathcal{K}_j}:{\mathcal{K}_j}\to Y$ uniformly for sufficiently large $m$.  (We also consider the situation where $Y_n\to Y$. Let $\xi _n:Y_n\to Y$ be a diffeomorphism with Lipschitz constant converging to 1 as $n\to\infty$.  Consider the harmonic diffeomorphism $h_{n}:(X_{n};\mathfrak{p}_n) \to Y_n$. 
+    An analogous argument shows 
+    that $h_{n}:(X_{n};\mathfrak{p}_n)\to Y_n$ converges to a harmonic map $h:(X;\mathfrak{p})\to Y$ with Hopf differential $\Phi$: for each $j$,  the sequence of composition maps $\xi_n\circ h_{n}\circ (\iota_{m,n})^{-1}|_{\mathcal{K}_j}:\mathcal{K}_j\to Y$ converges to $f|_{\mathcal{K}_j}:{\mathcal{K}_j}\to Y$ uniformly for sufficiently large $m$.) 
+
+
+
+    In the rest of this paper, for the sake of simplicity, we identify $U\subset X$ with its images $\iota_{m,n}^{-1}(U)\subset X_n$ without mentioning the map $\iota_{m,n}^{-1}$.
+
+   We next state a result regarding limits of sequences of harmonic maps and the limit of the associated Hopf differentials. In this direction, we define our notion of limit in this setting. 
+
+\begin{definition} \label{defn:limitharmonicmap}
+Let $X_n, Y_n,Y\in\T(S)$. Let  $f_n: X_n \to Y_n$ be a harmonic diffeomorphism with Hopf differential $\Phi_n$. Let $f_\infty:X_\infty \to Y$ be a harmonic map (not necessarily surjective) from a (possibly disconnected) punctured Riemann surface $X_\infty$ to $Y$ with Hopf differential $\Phi_\infty$.  
+We say  $f_n: X_n \to Y_n$ {\it converges to}  $f: X_\infty \to Y$ if (i) each component of $X_\infty$ equipped with the $|\Phi_\infty|$-metric is a Gromov-Hausdorff limit of $X_n$ under the $|\Phi_n|$-metric for some choice of base points $p_n\in \mathscr Z_n$, where $\mathscr Z_n$ is the set of zeros of $\Phi_n$; (ii) the surface $X_\infty$ equipped with the $|\Phi_\infty|$-metric contains all pointed Gromov-Hausdorff limits of $(X_n,p_n)$  under the $|\Phi_n|$-metric with base point $p_n\in \mathscr Z_n$; and (iii) on each Gromov-Hausdorff component $U_\infty$ of $X_\infty$, we have that the harmonic map $f_\infty$ is the limit of the harmonic maps $f_n$ on a domain $U_n \subset X_n$, where $U_n$ converges to $U_\infty$. 
+\end{definition}
+
+
+
+
+  \begin{lemma}[compactness]\label{lem:precompactness}
+  Let $Y\in\T(S)$ be a hyperbolic surface.
+    Let $X_n\in\T(S)$ be an arbitrary divergent sequence of Riemann surfaces with $f_n:X_n\to Y$ being the corresponding harmonic diffeomorphism.  Then there exist a chain-recurrent geodesic lamination $\lambda$ on $Y$,  and  a subsequence  $f_{n_m}:X_n\to Y$ which converges to a surjective harmonic diffeomorphism $f:X\to Y\backslash\lambda$ from some (possibly disconnected) punctured surface $X$. Moreover,
+    \begin{itemize}
+      \item the quadratic differential $\Hopf(f)$ has a pole of order at least two at each puncture; and
+      \item $\lambda =\lim\limits _{R\to\infty}\lim\limits_{m\to\infty}\overline{f_{n} ( X_{n_m}\backslash\mathscr{P}_{R}(\Hopf(f_{n_m})))}.$
+    \end{itemize}
+  \end{lemma}
+
+ \begin{proof}
+    We continue using the notations introduced in the beginning of this subsection. In particular,  $X$ is the Riemann surface underlying the singular flat metric $\cup_{m\geq1} Z_m$.
+ 
+Notice that on each connected component of $X$, the limiting harmonic map $f$ is a harmonic diffeomorphism onto its image (\cite{Wolf1991b}, proof of Proposition 3.4,  following \cite{SchoenYau1978}).
+  By Theorem \ref{thm:Minsky:polygon}, for sufficiently large $n$, the image $f_n(X_n\backslash \mathscr{P}_{R_n}(\Phi_n))$ is contained in some $\epsilon_n$ neighbourhood of the geodesic lamination corresponding to the horizontal measured foliation of $\Phi_n$,  with $\epsilon_n\to 0$ as $n\to\infty$.   This implies that   $f_{n}(X_{n}\backslash \mathscr{P}_{R_n}(\Phi_n))$ converges to some geodesic lamination $\lambda$ as  $n\to\infty$ in the Hausdorff topology. Recall that every measured lamination is chain-recurrent. Combining with the fact that the Hausdorff limit of a sequence of chain-recurrent laminations is again chain-recurrent (\cite[Proposition 6.2]{Thurston1998}), we see that
+    $\lambda$ is a chain-recurrent.
+
+   We claim that  $f(X)\subset Y\backslash \lambda$.  Suppose to the contrary that there exists some $x\in X$ such that $f(x)\in \lambda$. Then there exists a neighbourhood $V$ of $f(x)$ with $V\subset f(X)$. 
+   Since $f_n:X_n\to Y$ converges to $f:X\to Y$, it follows that there exists small neighbourhoods $U_n\subset X_n$ with $f_n(U_n)\subset V$ and also with $U_n$ approximating some fixed region in $X$ and hence at a uniformly bounded distance from the zeroes of $\Phi_n$.   On the other hand, the assumption that $\lambda$ is the Hausdorff limit of $f_{n}(X_{n}\backslash \mathscr{P}_{R_n})$ implies that  there exists a sequence of points $p_n\in X_{n}\backslash \mathscr{P}_{R_n}$  whose distance to the zeros of $\Phi_n$ diverges such that $f_n(p_n)\to f(x)\in \lambda$. In particular, $f_n(p_n)\in f_n(U_n)$ but $p_n\notin U_n$.  This contradicts the fact that $f_n$ is a homeomorphism.
+
+  Recall that (from the second paragraph of the proof)  $f_n(X_n\backslash\mathscr P_{R_n}(\Phi_n))$ converges to $\lambda$ as $n\to\infty$. Combined with the fact $f_n(X_n)\equiv Y$, this implies that $f(X)$, being the limit of $f_n(\mathscr P_{R_n}(\Phi_n))$ as $n\to\infty$, contains $Y\backslash\lambda$. On the other hand, the claim in the previous paragraph implies that $f(X)\subset Y\backslash\lambda$. Hence, we have $f(X)=Y\backslash\lambda$.
+ 
+  
+  Finally, we show that $f:X\to Y$ is globally injective. Recall that for each component $X^i$ of $X$, the restriction $f|_{X^i}$ is injective.  In particular, $f$ is open. To prove that  $f:X\to Y$ is globally injective, it suffices to show that  for $i\neq j$, we have $f(X^i)\cap f(X^j)= \emptyset$.  Suppose to the contrary that there exist $x^i\in X^i$ and $x^j\in X^j$ such that $f(x^i)=f(x^j)$. Then there exist disjoint neighbourhoods $U^i$ of $x^i$ and $U^j$ of $x^j$ such that $f(U^i)=f(U^j)$. It follows that for   $n$ sufficiently large,
+ $f_{n}(U^i)\cap f_{n}(U^j)\neq \emptyset$. Again this contradicts the fact that $f_{n}$ is a homeomorphism for every $n$. 
+ \end{proof}
+
+

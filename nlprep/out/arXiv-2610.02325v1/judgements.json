@@ -1,0 +1,1246 @@
+{
+  "items": [
+    {
+      "key": "Z_· (…",
+      "answer": "apply",
+      "count": 57,
+      "source": "llm"
+    },
+    {
+      "key": "\\tilde Z_· (…",
+      "answer": "apply",
+      "count": 57,
+      "source": "llm"
+    },
+    {
+      "key": "C_· (…",
+      "answer": "apply",
+      "count": 53,
+      "source": "llm"
+    },
+    {
+      "key": "p · 1  [subscript]",
+      "answer": "index",
+      "count": 48,
+      "source": "llm"
+    },
+    {
+      "key": "p · 2  [subscript]",
+      "answer": "index",
+      "count": 43,
+      "source": "llm"
+    },
+    {
+      "key": "n (…",
+      "answer": "apply",
+      "count": 42,
+      "source": "llm"
+    },
+    {
+      "key": "b · \\xi",
+      "answer": "multiply",
+      "count": 38,
+      "source": "llm"
+    },
+    {
+      "key": "d · t",
+      "answer": "label",
+      "count": 38,
+      "source": "llm"
+    },
+    {
+      "key": "D_· (…",
+      "answer": "apply",
+      "count": 37,
+      "source": "llm"
+    },
+    {
+      "key": "\\sigma (…",
+      "answer": "apply",
+      "count": 37,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathcal E_· (…",
+      "answer": "apply",
+      "count": 35,
+      "source": "llm"
+    },
+    {
+      "key": "b (…",
+      "answer": "apply",
+      "count": 35,
+      "source": "llm"
+    },
+    {
+      "key": "i · j  [subscript]",
+      "answer": "index",
+      "count": 33,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathfrak o (…",
+      "answer": "apply",
+      "count": 31,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathfrak s · \\mathfrak o",
+      "answer": "label",
+      "count": 31,
+      "source": "llm"
+    },
+    {
+      "key": "b_· (…",
+      "answer": "apply",
+      "count": 29,
+      "source": "llm"
+    },
+    {
+      "key": "B_· · b",
+      "answer": "multiply",
+      "count": 24,
+      "source": "llm"
+    },
+    {
+      "key": "b · \\sigma",
+      "answer": "multiply",
+      "count": 24,
+      "source": "llm"
+    },
+    {
+      "key": "\\eta_· (…",
+      "answer": "apply",
+      "count": 22,
+      "source": "llm"
+    },
+    {
+      "key": "i · i",
+      "answer": "label",
+      "count": 20,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathcal Q (…",
+      "answer": "apply",
+      "count": 19,
+      "source": "llm"
+    },
+    {
+      "key": "i · i  [subscript]",
+      "answer": "index",
+      "count": 19,
+      "source": "llm"
+    },
+    {
+      "key": "S (…",
+      "answer": "apply",
+      "count": 17,
+      "source": "llm"
+    },
+    {
+      "key": "\\alpha · 1  [subscript]",
+      "answer": "index",
+      "count": 17,
+      "source": "llm"
+    },
+    {
+      "key": "\\alpha · 2  [subscript]",
+      "answer": "index",
+      "count": 17,
+      "source": "llm"
+    },
+    {
+      "key": "\\ell_· (…",
+      "answer": "apply",
+      "count": 17,
+      "source": "llm"
+    },
+    {
+      "key": "F_· (…",
+      "answer": "apply",
+      "count": 15,
+      "source": "llm"
+    },
+    {
+      "key": "\\theta_· (…",
+      "answer": "apply",
+      "count": 15,
+      "source": "llm"
+    },
+    {
+      "key": "p · v",
+      "answer": "multiply",
+      "count": 15,
+      "source": "llm"
+    },
+    {
+      "key": "S_· (…",
+      "answer": "apply",
+      "count": 13,
+      "source": "llm"
+    },
+    {
+      "key": "\\alpha · \\beta  [subscript]",
+      "answer": "index",
+      "count": 13,
+      "source": "llm"
+    },
+    {
+      "key": "q · p  [subscript]",
+      "answer": "index",
+      "count": 13,
+      "source": "llm"
+    },
+    {
+      "key": "A_· · b",
+      "answer": "multiply",
+      "count": 12,
+      "source": "llm"
+    },
+    {
+      "key": "B_· · P",
+      "answer": "multiply",
+      "count": 12,
+      "source": "llm"
+    },
+    {
+      "key": "\\alpha · 3  [subscript]",
+      "answer": "index",
+      "count": 12,
+      "source": "llm"
+    },
+    {
+      "key": "\\sigma · \\xi",
+      "answer": "multiply",
+      "count": 12,
+      "source": "llm"
+    },
+    {
+      "key": "j · i  [subscript]",
+      "answer": "index",
+      "count": 12,
+      "source": "llm"
+    },
+    {
+      "key": "p · p  [subscript]",
+      "answer": "index",
+      "count": 12,
+      "source": "llm"
+    },
+    {
+      "key": "p · q  [subscript]",
+      "answer": "index",
+      "count": 12,
+      "source": "llm"
+    },
+    {
+      "key": "\\mu_· (…",
+      "answer": "apply",
+      "count": 11,
+      "source": "llm"
+    },
+    {
+      "key": "i · \\alpha  [subscript]",
+      "answer": "index",
+      "count": 10,
+      "source": "llm"
+    },
+    {
+      "key": "i · k  [subscript]",
+      "answer": "index",
+      "count": 10,
+      "source": "llm"
+    },
+    {
+      "key": "n · b",
+      "answer": "multiply",
+      "count": 10,
+      "source": "llm"
+    },
+    {
+      "key": "G_· (…",
+      "answer": "apply",
+      "count": 9,
+      "source": "llm"
+    },
+    {
+      "key": "\\Delta (…",
+      "answer": "apply",
+      "count": 9,
+      "source": "llm"
+    },
+    {
+      "key": "\\zeta (…",
+      "answer": "apply",
+      "count": 9,
+      "source": "llm"
+    },
+    {
+      "key": "V_· (…",
+      "answer": "apply",
+      "count": 8,
+      "source": "llm"
+    },
+    {
+      "key": "\\hat C (…",
+      "answer": "apply",
+      "count": 8,
+      "source": "llm"
+    },
+    {
+      "key": "j · k  [subscript]",
+      "answer": "index",
+      "count": 8,
+      "source": "llm"
+    },
+    {
+      "key": "q · 2  [subscript]",
+      "answer": "index",
+      "count": 8,
+      "source": "llm"
+    },
+    {
+      "key": "P (…",
+      "answer": "apply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "U_· (…",
+      "answer": "apply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "W_· (…",
+      "answer": "apply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "\\lambda · T_·",
+      "answer": "multiply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "b […",
+      "answer": "multiply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "b · z",
+      "answer": "multiply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "\\alpha · k  [subscript]",
+      "answer": "index",
+      "count": 6,
+      "source": "llm"
+    },
+    {
+      "key": "L (…",
+      "answer": "apply",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "\\alpha · i  [subscript]",
+      "answer": "index",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "\\beta · \\alpha  [subscript]",
+      "answer": "index",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "\\ell_· · \\ell_·",
+      "answer": "multiply",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "i · \\ell  [subscript]",
+      "answer": "index",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "j · \\ell  [subscript]",
+      "answer": "index",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "A_· · B_·",
+      "answer": "multiply",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "I · I",
+      "answer": "label",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "O (…",
+      "answer": "apply",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathcal G (…",
+      "answer": "apply",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "i · 5  [subscript]",
+      "answer": "index",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "j · \\alpha  [subscript]",
+      "answer": "index",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "k · \\ell  [subscript]",
+      "answer": "index",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "q · 1  [subscript]",
+      "answer": "index",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "r_· (…",
+      "answer": "apply",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "x (…",
+      "answer": "apply",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "B_· · b_·",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "H_· · H_·",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "P · \\tau",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "Q (…",
+      "answer": "apply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "\\alpha · \\alpha  [subscript]",
+      "answer": "index",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "\\epsilon \\langle…",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "\\lambda (…",
+      "answer": "apply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "\\lambda · S_·",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathcal G' (…",
+      "answer": "apply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "\\tau · v",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "\\xi · \\epsilon",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "b · Z_·",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "b · x",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "i · v",
+      "answer": "label",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "k · \\alpha  [subscript]",
+      "answer": "index",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "k · i  [subscript]",
+      "answer": "index",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "o · r",
+      "answer": "label",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "p (…",
+      "answer": "apply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "s · \\xi",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "y (…",
+      "answer": "apply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "B_· · Q",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "G'_· (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "I · C",
+      "answer": "label",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "K (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "K […",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "P · I",
+      "answer": "label",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "P · \\xi",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "P' (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "Q · \\sigma",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "V · I",
+      "answer": "label",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "W · P",
+      "answer": "label",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\beta · k  [subscript]",
+      "answer": "index",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\kappa · b",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\lambda · D",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\sigma · Z_·",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\sigma · z",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\tau · \\tilde Z_·",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\xi (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\xi · \\sigma",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "d · \\rho",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "e · r",
+      "answer": "label",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "f · o",
+      "answer": "label",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "i · \\beta  [subscript]",
+      "answer": "index",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "i · q  [subscript]",
+      "answer": "index",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "j · \\beta  [subscript]",
+      "answer": "index",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "k (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "n · P",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "p_· (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "v · e",
+      "answer": "label",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "x · y",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "x · z",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "A_· (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "B_· (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "C · 1",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "C · b",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "D (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "D_· · b",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "I · V",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "M · o",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "S_· · H_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "S_· · S_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "T_· · C_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "T_· · \\mathcal E_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "U · b",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "U_· · V_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "U_· · x",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "V_· · x",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\Omega_· · b",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\alpha · j  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\alpha_· · \\beta_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\beta · 1  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\beta · 2  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\beta · 3  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\beta · \\beta  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\beta · i  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\beta · j  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\beta_· (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\ell · i  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\ell · j  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\ell · p  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\epsilon · b",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\kappa · \\sigma",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\lambda_· (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathrm{PIC} · 1  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\omega_· · b",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\sigma […",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\sigma · S_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\sigma · h",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\sigma · s",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\sigma · x",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\tau · \\sigma",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\tau · \\xi",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\xi […",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\xi · \\mathcal F",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\zeta' (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "b · \\Xi",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "b · a  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "b · n",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "b · t",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "e · a",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "e · o",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "e · v",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "h · z",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "i · n",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "i · p  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "j · p  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "k · \\beta  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "k · j  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "k · q  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "l · s",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "n · 0",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "n · \\mathcal G",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "n · \\tau",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "n · n  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "n · p",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "n · r_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "o · b",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "o · o",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "o · v",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "p · 12  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "p · \\alpha  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "p · k  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "p_· […",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "p_· · \\lambda",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "q (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "q · 12  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "q · i  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "q · q  [subscript]",
+      "answer": "index",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "s · o",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "t (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "t · a",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "u_· (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "v · \\tau",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "w · e",
+      "answer": "label",
+      "count": 1,
+      "source": "llm"
+    }
+  ]
+}

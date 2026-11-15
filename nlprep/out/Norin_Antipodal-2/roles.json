@@ -1,0 +1,262 @@
+{
+  "summary": {
+    "candidates": 35,
+    "sentences": 17,
+    "answered": 35,
+    "changed": 11,
+    "unsure": 0,
+    "groups_with_conflicting_answers": {}
+  },
+  "allowed_answers": [
+    "constraint",
+    "proposition",
+    "unsure"
+  ],
+  "roles": {
+    "MATH10": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "let",
+      "note": "range assumption on n, restricts the setup"
+    },
+    "MATH30": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "define",
+      "note": "defines p by the equation"
+    },
+    "MATH38": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "choose",
+      "note": "lower bound imposed on the chosen K"
+    },
+    "MATH39": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "and put",
+      "note": "defines [K]"
+    },
+    "MATH52": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "and set",
+      "note": "defines W"
+    },
+    "MATH53": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "and",
+      "note": "defines d"
+    },
+    "MATH64": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "with",
+      "note": "range condition on h"
+    },
+    "MATH65": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "such that",
+      "note": "the condition the chosen maps must satisfy; introducer is at the start of the sentence, three clauses back"
+    },
+    "MATH76": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "define",
+      "note": "defines the family H_i"
+    },
+    "MATH77": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "and",
+      "note": "range condition on i for the family"
+    },
+    "MATH78": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "with",
+      "note": "side condition on the family; borderline, could be read as an extra assertion"
+    },
+    "MATH120": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "with",
+      "note": "condition on the chosen pairs"
+    },
+    "MATH121": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "and put",
+      "note": "defines u_h"
+    },
+    "MATH124": {
+      "role_now": "constraint",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "let",
+      "note": "defines A"
+    },
+    "MATH125": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "and",
+      "note": "defines B"
+    },
+    "MATH128": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "choose",
+      "note": "nonnegativity imposed on the choice"
+    },
+    "MATH129": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "such that",
+      "note": "condition on the chosen weights"
+    },
+    "MATH130": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "and",
+      "note": "condition on the chosen weights"
+    },
+    "MATH161": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "let",
+      "note": "range assumption on i"
+    },
+    "MATH162": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "and",
+      "note": "membership imposed on the chosen u_s"
+    },
+    "MATH171": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "as",
+      "note": "defines u as a convex combination"
+    },
+    "MATH172": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "where",
+      "note": "condition on the weights"
+    },
+    "MATH173": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "and",
+      "note": "condition on the weights"
+    },
+    "MATH189": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "write",
+      "note": "defines the reflected face"
+    },
+    "MATH195": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "let",
+      "note": "range assumption on i"
+    },
+    "MATH196": {
+      "role_now": "constraint",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "and let",
+      "note": "defines u_s"
+    },
+    "MATH197": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "none",
+      "note": "range condition on s, apposed after u_s"
+    },
+    "MATH198": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "where",
+      "note": "condition on the pairs"
+    },
+    "MATH200": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "put",
+      "note": "defines epsilon in the first branch"
+    },
+    "MATH201": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "if",
+      "note": "the if-clause of a piecewise definition"
+    },
+    "MATH202": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "and put",
+      "note": "defines epsilon in the other branch"
+    },
+    "MATH204": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "put",
+      "note": "defines U"
+    },
+    "MATH207": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "define",
+      "note": "defines the matrix M"
+    },
+    "MATH208": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "and",
+      "note": "defines b"
+    },
+    "MATH209": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "and",
+      "note": "defines the polytope J"
+    }
+  }
+}

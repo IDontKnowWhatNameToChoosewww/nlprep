@@ -1,0 +1,257 @@
+{
+  "summary": {
+    "candidates": 38,
+    "sentences": 19,
+    "answered": 38,
+    "changed": 20,
+    "unsure": 12,
+    "groups_with_conflicting_answers": {}
+  },
+  "allowed_answers": [
+    "constraint",
+    "proposition",
+    "unsure"
+  ],
+  "roles": {
+    "MATH29": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "the bidegree",
+      "unsure": true
+    },
+    "MATH152": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH155": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH158": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we define"
+    },
+    "MATH159": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "define and"
+    },
+    "MATH299": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "there exists"
+    },
+    "MATH300": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "such that"
+    },
+    "MATH301": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "detected by",
+      "unsure": true
+    },
+    "MATH302": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "by with",
+      "unsure": true
+    },
+    "MATH320": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "to with",
+      "unsure": true
+    },
+    "MATH399": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "assume"
+    },
+    "MATH400": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "assume and"
+    },
+    "MATH401": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "for some"
+    },
+    "MATH431": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH432": {
+      "role_now": null,
+      "final": "proposition",
+      "source": "llm",
+      "introducer": "we have"
+    },
+    "MATH447": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "assume that"
+    },
+    "MATH455": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "detected by",
+      "unsure": true
+    },
+    "MATH623": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "spectra with",
+      "unsure": true
+    },
+    "MATH641": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "such that"
+    },
+    "MATH824": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "suppose"
+    },
+    "MATH825": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "suppose and"
+    },
+    "MATH826": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "and where"
+    },
+    "MATH881": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH882": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let and"
+    },
+    "MATH883": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "for some"
+    },
+    "MATH1215": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "an extension",
+      "unsure": true
+    },
+    "MATH1216": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "extension where"
+    },
+    "MATH1217": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "where and"
+    },
+    "MATH1252": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "suppose"
+    },
+    "MATH1254": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "an extension",
+      "unsure": true
+    },
+    "MATH1255": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "extension for",
+      "unsure": true
+    },
+    "MATH1256": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "for and",
+      "unsure": true
+    },
+    "MATH1257": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "the form",
+      "unsure": true
+    },
+    "MATH1258": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "for any"
+    },
+    "MATH1259": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "for any"
+    },
+    "MATH1260": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "any and",
+      "unsure": true
+    },
+    "MATH1276": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH1451": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    }
+  }
+}

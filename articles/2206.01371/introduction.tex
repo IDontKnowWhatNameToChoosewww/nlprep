@@ -1,0 +1,334 @@
+\section{Introduction}
+
+
+\subsection{Overview} \tec space admits several ray structures, each arrived at through a similar process.  One begins with a pair of points in \tec space and decides whether to construe those points as complex structures or hyperbolic structures on that surface. Then one chooses a variational problem to solve, the solution to which defines an auxiliary object on the surface, for example a holomorphic differential or a geodesic lamination and a scaling constant. A family of pairs where the auxiliary object is fixed projectively then defines a path in \tec space.  
+
+
+Probably the most famous example of this process are the \tec geodesics.  Here we attempt to minimize the quasiconformal dilatation between a pair of Riemann surfaces, finding a solution that may be described in terms of holomorphic quadratic differentials on each surface; looking for families in which the projective class of such a differential on one of the surfaces is fixed defines a \tec ray.
+
+Thurston \cite{Thurston1998}  developed an analogue of this perspective in the 1980's where he viewed points of \tec space as hyperbolic structures on a surface.  Then one sought minimizers of the Lipschitz stretch of maps between the surfaces, obtained by a map with maximal stretch locus a chain-recurrent geodesic lamination.  When, for example, that lamination was maximal, one could consider the family of target surfaces for which the lamination was  fixed, and this family defined a Thurston geodesic for his (asymmetric) metric.
+
+
+There are several other families of minimizers, for example Kerckhoff's \enquote{lines of minima} \cite{Kerckhoff1992}, but here we focus on ones related to minimization of $L^2$ Energy. Because of a conformal invariance in two dimensions, this energy depends on the hyperbolic structure of the target but only the conformal (hence complex) structure of the domain, and so occupies a middle ground between the two variational problems we opened with. Here also the solution, a harmonic map, determines and may be understood through the use of a holomorphic quadratic (Hopf) differential, and once again the families of targets who projectively share such a differential foliate \tec space.
+
+As a summary comment, though these ray structures are developed through similar processes, the \tec geodesic rays, the Thurston geodesic rays and the harmonic map Hopf differential rays seem unrelated.
+
+We need one more construction. A somewhat more obscure ray structure comes from seeking a family of Riemann surfaces whose Hopf differentials share one particular (horizontal) projective measured foliation. (See \cite{Tabak1985}.) We can imagine these as defining a type of \enquote{dual} harmonic map rays which we will clarify a bit later.
+
+
+
+With all this context in place, we may explain our goals in this paper.  We show a collection of results that together portray the harmonic map rays structures as providing a transition between the \tec ray structures and the Thurston ray structures.  In particular, we show the following, stated roughly in this overview, and in terms of an initial harmonic map 
+$u:X \to Y$ and of course in terms of the Hopf differential $\Hopf(X,Y)$.  
+
+First, if we allow the domain $X$ to degenerate along harmonic map dual rays, then the harmonic map rays through $Y$ converge to Thurston geodesics. (See Theorems~\ref{thm:HR:SR} and \ref{thm:HR:limit:geodesic}.)
+
+Second, if we allow the target $Y$ to degenerate along harmonic map rays, the harmonic map dual rays through $X$ converge to \tec geodesics. (See Theorem~\ref{thm:HR:AHR:limit}.)
+
+Third, there are natural ways that the \tec and Thurston rays may be arranged into disks, either as \tec disks in the complex case or into stretch-earthquake disks in the hyperbolic case. Of course, the Hopf differentials also admit a $\C^{\ast}$ action, and the results above on harmonic map rays defining a transition between \tec and Thurston geodesics extend to the disk setting.
+
+Finally, we take up some applications of these results.  We were slightly careful in our description of the Thurston Lipschitz problem to distinguish solutions where the maximally stretched lamination was maximal (so that the complementary regions were ideal triangles) from the more general solutions. Thurston noted that in the non-maximal case, there was no canonical (Thurston) geodesic between the pair of surfaces. There have been a number of proposals for some more canonical geodesics between some pairs of surfaces in some settings (see \cite{PapadopoulosYamada2017,HuangPapadopoulos2019,CalderonFarre2021}). Here we observe that if we additionally require the geodesic from $Y$ to $Z$ to solve an energy-minimization 
+problem in the sense of being a limit of harmonic map rays that proceed from $Y$ through $Z$, then this results in a uniquely defined geodesic, a \enquote{harmonic stretch line}. (See Theorem~\ref{thm:unique:geodesic}.)
+
+
+
+Moreover, a simple extension of that technique produces a well-defined Thurston geodesic proceeding from a hyperbolic surface to a point on the Thurston boundary of \tec space, represented by a projective measured foliation. Thus in Theorem~\ref{thm:exponentialmap} we show that the harmonic stretch rays from a point $Y$ foliate \tec space and accumulate only at their endpoint on the Thurston boundary: thus they provide an \enquote{exponential} map for the Thurston metric with visual boundary the Thurston boundary. 
+
+ This \enquote{exponential} map for the Thurston metric defines one of two distinct versions we may define for the Thurston geodesic flow on the bundle  over the \tec space with fibers 
+ the space $\PMF$ of projective measured foliations{: here} the orbit of a hyperbolic surface $X$ and a projective measured foliation $[\eta]$ is  the harmonic stretch line which passes through $X$ and converges to $[\eta]$ in the Thurston boundary in the forward direction.  The other version of the Thurston geodesic flow is defined such that the orbit of $(X,[\eta])$ is  the harmonic stretch line arising as the limit of harmonic map rays through $X$ when the domain degenerates along the harmonic map dual ray determined by $X$ and $\eta$. The first version of the Thurston geodesic flow describes the contracting foliation along its orbits (which is also the endpoint on the Thurston boundary) while the second version describes the stretching lamination. Both of these two flows commute with the mapping class group action, and hence descend to the bundle over moduli space with fiber $\PMF$. 
+
+
+Along the way, we show some other results, for example an extension (Theorem \ref{thm:arc:Lip}) of this theory to surfaces with geodesic boundary, proving that the optimal Lipschitz constants between hyperbolic surfaces with boundaries are always realized by some surjective Lipschitz homeomorphisms. This verifies a conjecture of Alessandrini and Disarlo \cite{AlessandriniDisarlo2019} (in the case of unpunctured surfaces).
+
+In several places, we prove not only subconvergence of the approximating rays but actual convergence of the families.  The technique here often comes down to regarding a harmonic map as an equivariant minimal graph over a hyperbolic surface with values in an $\R$-tree, and we prove a uniqueness theorem in that case. (See Theorem~\ref{thm:minimalgraph:uniqueness}.) The difficulties here are both that the tree typically does not admit an orientation and the graphs we imagine have infinite diameter, but our result might still be regarded as in the spirit of the Jenkins-Serrin uniqueness theorem (see \cite{JS66}). Having broached this topic, in the appendix we provide some completeness to the discussion by also proving a corresponding existence theorem for graphs with values in a real tree and asymptotic boundary values over hyperbolic domains with geodesic boundary  (that result will also play a role in the proof of Lemma~\ref{lem:analyticity1}).  (Here, by extending the range to trees, we extend the possible domains to surfaces whose polygonal ends are not limited to an even number of sides, as in \cite{JS66} and elsewhere.)
+
+In the next section, we define our terms and state our results somewhat more carefully.
+
+
+
+
+
+
+ \subsection{Harmonic map rays and harmonic stretch rays.}
+ The remainder of this introductory section is devoted to stating our results. We quickly declare some notation:  a fuller treatment of the constructions behind those definitions is given in Section~\ref{sec:definitions} and Section~\ref{sec:harmonic:maps}.
+ 
+ \subsubsection{Four old families of rays and one new one.}\label{subsec:fourrays} Let $S$ be an orientable closed surface of genus at least two and $\T(S)$ be the \tec space of $S$ (see Section \ref{subsec:teich:space} for the definition of $\T(S)$). A \tec ray $\TR_{X,\Phi}:[1,\infty)\to\T(S)$ is defined by a base Riemann surface $X$ and a quadratic differential $\Phi$ which is holomorphic on $X$ (cf. Section \ref{subsec:teich}).  It is convenient to also denote that ray by $\TR_{X,\lambda}:[1,\infty)\to\T(S)$, where $\lambda$ is the horizontal measured (or projective measured) lamination of $\Phi$.
+ 
+ A Thurston stretch ray $\SR_{Y,\lambda}:[1,\infty)\to\T(S)$ is defined with base point a hyperbolic surface $Y$ and a maximal geodesic lamination $\lambda$ (cf. Section \ref{subsec:stretch:maps}).
+ 
+ A harmonic map ray $\HR_{X,\Phi}:[1,\infty)\to\T(S)$ is the family of surfaces so that the harmonic map from $X$ to any member of that family has Hopf differential proportional to $\Phi$, a holomorphic quadratic differential on $X$ (cf. Definition \ref{def:HR}).  We will also have need of the notation $\HR_{X,Y}:[1,\infty)\to\T(S)$ which indicates the restriction of that harmonic map ray to begin at the hyperbolic surface $Y$.
+ 
+ The most obscure previously defined ray we will consider initially is the harmonic map dual ray $\HDR_{Y,\lambda}=\HDR_{Y,\lambda}(t)$, defined by the condition that the horizontal measured foliation of the Hopf differential $\Hopf(\HDR_{Y,\lambda}(t)\to Y)$ is measure equivalent to the measured lamination $t\lambda$ (cf. Definition \ref{def:HDR}). Alternatively, $\HDR_{Y,\lambda}(t)$ is the conformal structure underlying the projection of the minimal surface which is a graph over $\widetilde Y$ in the product $\widetilde Y \times T_{t\lambda}$, where $T_{t\lambda}$ is the tree dual to the lift of the lamination $t\lambda$.
+ 
+ Eventually we will define a family of \enquote{harmonic  stretch lines} (see Definition \ref{defn:harmonic:stretch:line}), a distinguished family of Thurston geodesics arising as limits of harmonic map rays.
+ 
+For convenience, we collect all types of rays and lines used in this paper in Table \ref{table}, with names, notations, and references. 
+
+
+
+
+
+ \begin{table}
+ \begin{tabular}{lcr}
+  \toprule
+  Names of rays & Notations & Reference
+  \\ \midrule
+  \tec ray & $\TR_{X,\Phi}$, $\TR_{X,\lambda}$, or $\TR_{X,Y}$ & Section \ref{subsec:teich} 
+  \\\midrule    Thurston stretch ray or line & $\SR_{X,\lambda}$ or $\SL_{X,\lambda}$ & Section \ref{subsec:stretch:maps}  
+  \\\midrule    Harmonic map ray & $\HR_{X,\Phi}$, $\HR_{X,\lambda}$, or $\HR_{X,Y}$ & Definition \ref{def:HR}
+  \\\midrule    Harmonic map dual  ray & $\HDR_{Y,\lambda}$ or $\HDR_{X,Y}$ & Definition  \ref{def:HDR}
+  \\\midrule    Harmonic stretch ray or line & $\HSR_{X,Y}$ or $\HSL_{X,Y}$ & Definition  \ref{defn:harmonic:stretch:line} 
+  \\\midrule Piecewise harmonic stretch ray or line &$\PSR_{Y,\lambda,f}$ or $\PSL_{Y,\lambda,f}$& Theorem \ref{thm:generalized:stretchmap}
+  \\ \bottomrule
+\end{tabular}
+  \caption{Various rays and lines in this paper.}\label{table}
+ \end{table}
+
+ \subsubsection{Foundational convergence results} We now state our first results on asymptotic relationships between these ray families.
+ 
+ \begin{theorem}\label{thm:HR:SR}
+   Let $Y\in\T(S)$ be a hyperbolic surface and $\lambda$ a measured lamination.  Then the harmonic map rays $\HR_{X_t,Y}:[1,\infty)\to\T(S)$ converge to a Thurston geodesic locally uniformly as $X_t$ diverges along the harmonic map dual ray $\HDR_{Y,\lambda}:[1,\infty)\to\infty$. 
+
+   Moreover, if $\lambda$ is maximal, then the limit Thurston geodesic is exactly the Thurston stretch ray $\SR_{Y,\lambda}:[1,\infty)\to\T(S)$ defined by $Y$ and $\lambda$. 
+ \end{theorem}
+ 
+
+ 
+
+ 
+
+ 
+
+
+   
+ 
+\begin{remark}\label{rmk:convergence:TR}
+   It is natural to ask whether the result still holds if $X_t$ degenerates along the \tec ray $\HR_{X_t, Y}:[1,\infty)\to\T(S)$. The answer is affirmative if $\lambda$ is maximal (see Theorem \ref{thm:convergence:TR}). (We believe that answer holds in general, and we hope to take up this issue in a future paper.)
+\end{remark}
+
+ 
+
+ 
+ We also have the following compactness result.
+ \begin{theorem}\label{thm:HR:limit:geodesic}
+  For any fixed $Y\in\T(S)$, let $X_n\in\T(S)$ be any divergent sequence. Then the sequence of harmonic map rays $\HR_{X_n,Y}:[1,\infty)\to\T(S)$ contains a subsequence which converges to some  Thurston geodesic   locally uniformly.
+ \end{theorem}
+ 
+ %Geodesics obtained from above  are called \enquote{harmonic-stretch} lines.
+
+ The limit Thurston geodesics in Theorem \ref{thm:HR:SR} for non-maximal measured lamination will be characterized later as instances of a special class -- called the \enquote{harmonic stretch rays} (Definition \ref{defn:harmonic:stretch:line}) -- of \enquote{piecewise harmonic stretch rays}   (see Theorem~\ref{thm:generalized:stretchmap}, Section \ref{sec:convergence:stretchrays}).
+ 
+ \subsubsection{Harmonic map dual rays and Teichm\"uller rays} 
+ 
+
+ Informally, these results we just presented assert that if we look at a family of harmonic map rays $\HR_{X_s,Y}$ through a hyperbolic structure $Y$ and then degenerate the domains $X_s$ appropriately, say along  a harmonic map dual ray, then the rays limit on a Thurston geodesic.  
+ 
+ It is natural to ask, what happens to the limits of harmonic map rays if we degenerate in the other direction, say by letting the target surface, now $Y_s$, tend to infinity? We should expect some object to emerge that is defined in terms of the complex structure $X$. Roughly, the answer is that the relevant rays converge to \tec geodesics through $X$. More formally, the rays through $X$ to focus on are the \enquote{harmonic map dual rays} defined in Subsection~\ref{subsec:fourrays}. We then show 
+ that if we degenerate appropriately, this time letting the target $Y_s$ degenerate along a harmonic map ray, then the harmonic map dual rays through $X$ increasingly approximate \tec geodesics. 
+ 
+ Precisely, fix a complex structure $X\in \T(S)$. Let $\Phi$ be a holomorphic quadratic differential on $X$.  Let $Y_s:=\HR_{X,\Phi}(s)$; we will be degenerating the harmonic map dual rays defined by $X$ and $Y_s$.
+
+ 
+ 
+ To that end, let $\lambda\in\ML(S)$ be the measured lamination which is measure equivalent to the horizontal foliation of $\Phi$. This data defines a family of harmonic map dual rays through $X$ as follows.
+
+ We say that a {\it harmonic map dual ray} $\HDR_{Y, \lambda}$ is the set of points $X_t$ so that $\Hor (\Hopf(X_{t}\to Y))=t\lambda$ (cf. \cite{Tabak1985}). An alternative, perhaps more geometric, description (\cite{Wolf1998}) is that the universal cover $\widetilde{X_{t}}$ is the minimal surface graph over the universal cover $\widetilde{Y}$ in the product $\widetilde{Y} \times tT_{\lambda}$, where $T_{\lambda}$ is the real tree dual to $\lambda$ (here of course lifting equivariantly to universal covers).
+
+ Extending this definition to encompass a family of such harmonic map dual rays, indexed by $s$, we set $X_{s,t}\in \HDR_{Y_s,\sqrt{s}\lambda}$ to be such that $\Hor (\Hopf(X_{s,t}\to Y_s))=t\sqrt{s}\lambda$.  Then $X_{s,1}\equiv X$  for all $s>0$.  (Again the more geometric description is that $\widetilde{X_{s,t}}$ is the minimal surface graph over $\widetilde{Y_s}$ in the product $\widetilde{Y_s} \times t\sqrt{s} T_{\lambda}$, where $T_{\lambda}$ is the real tree dual to $\lambda$.)
+ 
+ Then in that setting, we prove our convergence result.
+ 
+ \begin{theorem}\label{thm:HR:AHR:limit}
+    The family of harmonic map dual rays $$\HDR_{Y_s,\sqrt{s}\lambda}:[1,\infty)\to\T(S)$$ converges locally uniformly to the Teichm\"uller geodesic ray $\TR_{X,\Phi}:[1,\infty)\to\T(S)$,  as $s\to+\infty$. 
+ \end{theorem}
+
+%==========================
+
+  
+%==========================
+
+ 
+ 
+ %=====================================
+ \subsection{Piecewise harmonic stretch lines and harmonic stretch lines}
+
+ Theorems~\ref{thm:HR:SR}  and \ref{thm:HR:limit:geodesic} provide for a collection of distinguished Thurston geodesics, those that arise as limits of harmonic map rays.  We turn next to describing the locations of these special geodesics in \tec space (and its Thurston compactification), finding existence and uniqueness theorems for such geodesics between given points in those spaces.
+
+ To begin, Theorem \ref{thm:HR:SR} enables us to generalize Thurston's construction of stretch lines (maps) from maximal laminations to non-maximal ones using harmonic maps. 
+ 
+A basic tool for us will be \enquote{piecewise harmonic stretch maps}. These maps will have the same structure of the limits of the harmonic maps defined by a harmonic map ray -- and indeed they will often arise as such limits -- but they are not required {\it a priori} to have any compatibility between components.
+
+Later we will combine their properties with a uniqueness result (cf. Theorem~\ref{thm:minimalgraph:general} below) to argue for Theorem~\ref{thm:HR:SR}, with the convergence property in that theorem relying on a compatibility across the components inherited from the limiting process.
+  
+  \begin{theorem}[piecewise harmonic \ss map]\label{thm:generalized:stretchmap}
+    Let  $Y\in\T(S)$ be any closed hyperbolic surface, and let  $\lambda$ be any geodesic lamination. Then for any harmonic diffeomorphism $f:X\to Y\setminus \lambda$ from some (possibly disconnected) punctured surface $X$,  there is a new hyperbolic surface
+    \begin{equation*}
+     Y_t:= \PSL_{Y,\lambda,f}(t)\in\T(S)
+    \end{equation*}
+    depending analytically on $\{t>0\}$ such that
+    \begin{enumerate}[(a)]
+    \item the induced map $f_t:X\to Y_t\setminus\lambda$ is a   harmonic diffeomorphism with  Hopf differential  $t\Hopf(f)$;
+      \item for any $0< s<t$, the map ($f_t\circ f_s^{-1}$)  extends to a homeomorphism from $Y_s$ to $Y_t$ that is $\sqrt{t/s}$-Lipschitz with (pointwise) Lipschitz constant strictly less than  $\sqrt{t/s}$ in $Y_s\backslash\lambda$, but
+       exactly expands arc length on $\lambda$ by the constant factor $\sqrt{t/s}$.
+    \end{enumerate}
+  \end{theorem}
+  The family of hyperbolic structures $\PSL_{Y,\lambda,f}(t)$  constructed above is called a {\it piecewise harmonic \ss  line}. It admits a canonical orientation coming from the orientation of the  positive real ray $\{t>0\}$. In that orientation, a piecewise harmonic stretch line is a (reparametrized) geodesic in the Thurston metric.  Whenever we say a piecewise harmonic stretch line, we mean a directed line.
+  Similarly to Thurston's construction of concatenation of stretch lines, one can construct a geodesic between any two points in Teichm\"uller space by a concatenation of piecewise harmonic stretch line segments.
+
+Now, in addition to the piecewise harmonic stretch lines described in Theorem~\ref{thm:generalized:stretchmap} above, an important focus for us will be families in a subclass we call {\it harmonic stretch lines}.  A piecewise harmonic stretch line is called a {\it harmonic stretch line} if it is the limit of a sequence of harmonic map rays.
+ Given hyperbolic surfaces $Y,Z \in \T(S)$, a harmonic stretch line passing through $Y$ to $Z$ will be a limit of a family of harmonic map rays from base points $X_n \in \T(S)$ that all proceed through   $Y$ to $Z$,  as the base points $X_n$ degenerate in $\T(S)$. Of course, as in the case of the piecewise harmonic stretch lines, these harmonic stretch lines are also directed.
+ 
+ Our basic theorem on these harmonic stretch lines is the following.
+
+  \begin{theorem}[Uniqueness of harmonic stretch lines]\label{thm:unique:geodesic}
+    For any two distinct hyperbolic surfaces $Y, Z\in \T(S)$, there exists a unique harmonic stretch line proceeding from $Y$ through $Z$. 
+  \end{theorem}
+ 
+
+
+   
+  
+  
+\begin{remark}
+ From the construction of Thurston stretch lines and piecewise harmonic stretch lines, we see that every Thurston stretch line is a piecewise harmonic stretch line (see Lemma \ref{lem:id:PSR:SR}). However, Thurston stretch lines are not necessarily harmonic stretch lines. In fact, a Thurston stretch line is a harmonic stretch line if and only if the defining maximal lamination is {\it chain-recurrent}, see Corollary \ref{cor:Thurston:harmonic:stretch}. 
+\end{remark}
+
+\begin{remark}\label{rmk:boundary:puncture}
+ The constructions above extend to the case when $Y$ is a hyperbolic surface with geodesic boundary components. Using the uniqueness result Theorem~\ref{thm:unique:geodesic}, we verify a conjecture (cf. Section~\ref{sec:concluding}) of Alessandrini-Disarlo  (\cite[Conjecture 1.8]{AlessandriniDisarlo2019}) in the case of unpunctured surfaces on the existence of stretch homeomorphisms with non-maximal stretch laminations. 
+\end{remark}
+
+
+\begin{remark}
+    In a subsequent paper \cite{PW2024}, we use the existence and uniqueness of harmonic stretch lines to describe the \enquote{envelope} $\mathrm{Env}(X,Y)$ of Thurston geodesics from $X\in \T(S)$ to $Y\in \T(S)$.
+\end{remark} 
+
+  \subsection{Visual boundary of the Thurston metric and an exponential map}
+  
+  Finally, we extend the existence/uniqueness theory of harmonic stretch lines to rays whose terminal point is a projective measured lamination, representing a point on the boundary of the Thurston compactification of the \tec space $\T(S)$.  Properties of these rays, which are also Thurston geodesics, allow us to construct an \enquote{exponential} map on \tec space from any base point $Y\in \T(S)$, with the boundary $\PML(S)$ of the Thurston compactification appearing as the visual boundary for this family of rays.
+  
+ 
+  
+   \begin{theorem} \label{thm:exponentialmap}
+   For any $Y\in \T(S)$ and  any $[\eta]\in\PML(S)$, there exists a unique harmonic stretch ray  starting at $Y$, which converges to $[\eta]\in\PML(S)$ in the Thurston compactification.
+   
+   Moreover, these rays foliate $\T(S)$ if we fix $Y$ and let $[\eta]$ vary in $\PML(S)$, or if we fix $[\eta]$ and let $Y$ vary in $\T(S)$. 
+ \end{theorem}
+ 
+ \begin{remark}\label{rmk:exp}
+    For any $X\in\T(S)$, the set of unit vectors tangent to Thurston stretch lines (whose stretch lamination is maximal) has  Hausdorff measure zero in $T^1_X\T(S)$ (\cite[Theorem 10.5]{Thurston1998}), while the set of unit vectors tangent to harmonic stretch lines is exactly $T^1_X\T(S)$ (see Proposition \ref{prop:existence-exponential-lines}).
+ \end{remark}
+
+
+\begin{remarks}\label{rmk:clarification}
+   So far, we have introduced several types of geodesics of the Thurston metric. (i) Harmonic stretch rays (lines) are special cases of piecewise harmonic stretch rays (lines).    (ii) Those Thurston geodesics considered in Theorem \ref{thm:HR:SR}, Theorem \ref{thm:HR:limit:geodesic},  Theorem \ref{thm:unique:geodesic}, and Theorem \ref{thm:exponentialmap} are harmonic stretch rays (lines) (see the second statement of Proposition \ref{prop:limit:HR:PSL} and Definition \ref{defn:harmonic:stretch:line}). (iii) For maximal geodesic laminations, piecewise harmonic stretch lines and Thurston stretch lines coincide (Lemma \ref{lem:id:PSR:SR}).
+\end{remarks}
+
+ \subsection{Geodesic flow for the Thurston metric}
+ The Teichm\"uller geodesic flow on the moduli space
+ has been extensively studied in the literature. However, the notion of geodesic flow does not exist naturally for the Thurston metric.  A natural challenge by Rafi (\cite[Problem 3.10]{Su2016}) is to introduce a suitable notion of geodesic flow for the Thurston metric.  Here we respond to this question by defining two versions of the geodesic flow for the Thurston metric. 
+ 
+ Theorem \ref{thm:exponentialmap} allows us to define  the Thurston geodesic flow  $$\psi_t: \T(S)\times \PML(S)\longrightarrow \T(S)\times\PML(S)$$
+ such that the orbit through $(Y,[\eta])\in \T(S)\times \PML(S)$ is the harmonic stretch line determined by $Y$ and $[\eta]$ via Theorem \ref{thm:exponentialmap}. Moreover, every harmonic stretch line appears as a (forward) orbit.
+
+ 
+ There is another version of the Thurston geodesic flow  
+ $$\phi_t:\T(S)\times\PML(S) \to \T(S)\times\PML(S)$$
+ such that the orbit through $(Y,[\eta])\in \T(S)\times\PML(S)$ is the harmonic stretch line  obtained from Theorem \ref{thm:HR:SR} as the limit of harmonic map rays $\HR_{X_t,Y}$ when $X_t$ diverges along the harmonic map dual ray $\HDR_{Y,\eta}$.  
+
+ Both of these flows are mapping class group equivariant, and so they descend to $\M(S)\times \PML(S)$, where $\M(S)$ is the moduli space. Moreover, the earthquake flow and $\phi_t$ are compatible in the sense that earthquake translates of $\phi_t$-orbits are still $\phi_t$-orbits, and hence define an action of the upper-triangular subgroup of $SL(2,\R)$, see Proposition \ref{prop:compatibility}. We imagine it could be interesting to study the dynamical properties (invariant measures, ergodicity, and mixing) of these two versions of the Thurston geodesic flow  over the moduli space.
+ 
+ 
+
+ 
+ %====================
+ \subsection{Minimal graphs}
+ 
+ 
+ An important tool for us will be conformal harmonic graphs over a hyperbolic domain with values in a real tree. Such maps will enjoy uniqueness properties which we can leverage to prove that the families of harmonic map rays, such as those in Theorem~\ref{thm:HR:SR}, have a unique limit for any chosen subsequence.  The graphs we study have infinite diameter and are extensions to the singular setting of the properly embedded classical minimal surfaces studied by Jenkins-Serrin \cite{JS66} (see also \cite{CollinRosenberg2010}). A complication is that because the trees do not, in general, fold, some of the usual arguments only partially generalize. Our principal result is the following theorem.
+ 
+ \begin{theorem}\label{thm:minimalgraph:general}
+Let $Y$ be a crowned hyperbolic surface.  Let $T$ be an admissible dual tree of $Y$. Then for any prescribed admissible partial boundary map there exists a unique  $\pi_1(Y)$-equivariant minimal graph over $\widehat{Y}$ in $\widetilde{Y}\times {T}$, where $\widetilde{Y}$ is the universal cover of $Y$. 
+\end{theorem}
+
+We define \emph{admissble partial boundary map} just after Definition~\ref{def:admissibleTree:general}.
+
+We apply the uniqueness portion of this result in our central results and so prove it within the body of the paper.  Having opened the discussion of these sorts of graphs, we treat the existence portion in an appendix. 
+
+
+\subsection{Extension of results from Rays to Disks.} 
+ So far, we have focused on rays, i.e. sets defined in terms of a single real parameter. Yet an important topic in \tec theory are \tec disks, i.e. images of \tec maps from $X$ whose holomorphic quadratic differentials (on $X$) are proportional by a complex number. 
+ 
+ On the hyperbolic geometric side, there are also distinguished disks, defined in terms of a measured geodesic lamination $\lambda$ on a surface $Y$, and two operations that deform a hyperbolic structure that each use $\lambda$.  Naturally, one may stretch the structure along the lamination, as we have described throughout this section.  One can also perform an earthquake along this lamination. The two operations, defined with data $X$ and a measured lamination $\lambda$, together define a real two-dimensional family of hyperbolic surfaces through $X$, called a {\it stretch-earthquake disk}.
+ 
+ We state results that assert that the Hopf differential disks well-approximate stretch-earthquake disks for nearly degenerate domains $X$, and that there is a reasonable notion of dual Hopf differential disks that well-approximate \tec disks for nearly degenerate ranges $Y$. 
+ 
+  \subsubsection{Convergence to Thurston stretch-earthquake disks} 
+  
+  We begin with the approximation of stretch-earthquake disks.
+ 
+ Let $Y\in\T(S)$  be a hyperbolic surface and $\lambda\in \ML(S)$ a measured foliation/lamination.  Let $\PSL_{Y,\lambda}$ be the piecewise harmonic stretch line obtained from Theorem \ref{thm:HR:SR} as the limit  of harmonic map rays $\HR_{X_t,Y}$ where $X_t$ diverges along the harmonic map dual ray $\HDR_{Y,\lambda}$. Let $\mathcal{E}^s_{\lambda}(Y)$ be the surface obtained from $Y$ by a time $s$ earthquake along $\lambda$. Define the {\it stretch-earthquake disk} $\mathbf{SED}(Y,\lambda)$ of $(Y,\lambda)$ to be the set:
+   \begin{equation*}
+     \bigcup_{-\infty<s<+\infty}\PSL_{\mathcal{E}^s_{\lambda}(Y),\lambda}({0},+\infty).
+   \end{equation*}
+   
+  
+
+
+ We wish to say, roughly, that the images of Hopf differential disks through a hyperbolic surface $Y$ converge to a stretch-earthquake disk through $Y$ -- as we let the center $X$ of the disks degenerate appropriately.  To state this properly, we quickly introduce a bit more notation. Let $X_t\in\HDR_{Y,\lambda}$ be the Riemann surface such that the horizontal foliation of  $\Hopf(X_t,Y)=\Phi_t$ is $t\lambda$.
+ Let $Y(t,r,s)$ be the hyperbolic surface such that $\Hopf(X_t,Y(t,r,s))=re^{i\frac{s}{2t}}\Phi_t$ and $Y_r=\PSL_{Y,\lambda}(r)\in \PSL_{Y,\lambda}$.
+ For such data $(Y, X_t, \Phi_t)$, the {\it Hopf differential disk} $(\mathbf{HDD}(X_t,\Phi_t),Y)$ comprises surfaces $Z$ satisfying $\Hopf(X_t, Z)=\zeta\Phi_t$ for some $\zeta \in \C$. (Naturally, $Y\in \mathbf{HDD}(X_t,\Phi_t),Y)$ for the choice of $\zeta = 1$ in the above.)
+ 
+ 
+ In this language, we may state our result on the convergence of disks in the harmonic setting to disks in the hyperbolic geometric setting.
+
+
+
+
+ \begin{theorem}\label{thm:Hopfdisk:limit1}
+    Let $Y\in\T(S)$  be a hyperbolic surface and $\lambda\in \ML(S)$ a measured foliation/lamination. Then, for $X_t$ as above, the family of Hopf differential disks $(\mathbf{HDD}(X_t,\Phi_t),Y)$ with base point $Y$ locally uniformly converge to the stretch-earthquake disk $(\mathbf{SED}(Y,\lambda),Y)$ with base point $Y$. Namely, for any prescribed $\mathbf{s}>0$ and $0<\mathbf{r}<\mathbf{r}'$, the family
+    $ Y(t,r,s)$ of surfaces converges to $\mathcal{E}^s_{\lambda}(Y_r)$ uniformly in $(r,s)\in[\mathbf{r},\mathbf{r}']\times [-\mathbf{s},\mathbf{s}]$ as $t\to\infty$.
+ \end{theorem}
+ 
+ %=========================
+  \subsubsection{Convergence to \tec disks}
+  
+  On the other hand, we may look for a family of disks defined via harmonic maps that well-approximate \tec disks. There are two possibilities for approximates, but we focus in this introduction on just the first: here we consider an $S^1$ family of harmonic map dual rays defined by a point $Y$ very far from $X$ in \tec space, and then show that this \enquote{disk} of dual rays converges to a classical \tec disk as $Y$ diverges. 
+
+ 
+ More precisely, begin with a surface $Y$ and, fixing a domain $X$, a Hopf differential $\Phi= \Hopf(X,Y)$. Let $Y_{s,\theta}$ be the hyperbolic surface such that $\Hopf(X,Y_{s,\theta})=se^{2i\theta}\Phi$.  In particular, $Y_{1,0}=Y$ and $Y_{s,\theta}$ diverges as $s \to \infty$ (for any choice of $\theta$). Let
+      $$\hd_{X,\Phi,s}=\bigcup_{0\leq\theta\leq\pi} \HDR_{Y_{s,\theta},\lambda_{\theta}}$$
+      denote the (variable target) harmonic map dual disk, where $\lambda_\theta$ is the horizontal foliation of $e^{2i\theta}\Phi$.
+ 
+Let $\TD_{X,\Phi}$ be the Teich\"uller disk determined by $X$ and $\Phi$. 
+
+\begin{theorem}\label{thm:convergence:disks:v1}
+   $\hd_{X,\Phi,s}$ locally uniformly converges to the Teichm\"uller disk $\TD_{X,\Phi}$, as $s\to+\infty$. 
+\end{theorem}
+
+In Section~\ref{sec:convergence:TeichDisks}, we also provide for a version of convergence to \tec horodisks.
+  
+%======================
+\subsection{Previous results}  A number of authors have studied how harmonic maps might approximate \tec maps, or how Thurston stretch maps might be approached from an analytic perspective.
+
+Before Bers' exposition \cite{Bers1960:TeichmullersTheorem} of a proof of Teichm\"uller's theorem, Gerstenhaber and Rauch (\cite{GerstenhaberRauchI1954}, \cite{GerstenhaberRauchII1954}) began a program to find \tec maps as limits of energy-minimizing maps, optimized over conformal metrics.  This program was completed by Mese in \cite{Mese2004}.
+
+ In the other direction, Daskalopoulos and Uhlenbeck \cite{DaskalopolousUhlenbeck,DaskalopolousUhlenbeck2022} focused on developing an analytic approach to finding least stretch maps: they build on literature on least gradient maps (see for example \cite{SWZ1992,MRL2014,SZ1993}), but they also develop the analytic foundations of what they term \enquote{$J_p$ harmonic maps}.
+ 
+
+ In \cite{BonMonSch2013} and \cite{BonMonSch2015}, Bonsante, Mondello and Schlenker develop an $S^1$ action on $\T(S)\times \T(S)$, the \enquote{landslide flow},  which limits to the earthquake flow when one of the parameters goes to a measured lamination in the Thurston boundary of $\T(S)$. Certainly, these landslides, as smooth approximates to earthquakes, have many interesting properties. Similarly to our analysis, these landslides $L(h, h^{\ast})$ are defined in terms of the circle action on the Hopf differential disks, here centered at a Riemann surface $c$ that is the \enquote{midpoint} of the ray between $h$ and $h^{\ast}$; the limit to the earthquake flow on the second variable in $\T(S)\times \T(S)$ occurs as the first variable (not the midpoint) decays appropriately in \tec space.  In contrast, described in terms of the language of \cite{BonMonSch2013} and \cite{BonMonSch2015}, here we study the limits of the Hopf differential disks as the center $c$ degenerates along a dual ray; these are more specific paths than those studied by these authors, but allow us to show the convergence we require in our setting. The precise relationship between the two constructions is not clear. 
+
+There have been a number of studies comparing various rays in \tec space. Choi, Rafi and Series show that short curves along lines of minima coincide with short curves along \tec geodesics (with the same defining laminations) (\cite{CRS2008b}), and  they prove that every line of minima is a  \tec quasi-geodesic (\cite{CRS2008a}); Choi, Dumas and Rafi prove that every grafting ray is a \tec quasi-geodesic which stays within a bounded distance of some \tec geodesic (\cite{CDR2012}); Gupta proves that every grafting ray is asymptotic to a \tec geodesic (\cite{Gupta2014,Gupta2015}); Lenzhen, Rafi and Tao compare the \tec geodesics and Thurston geodesics in \cite{LRT2012}.
+
+
+
+\subsection{Organization of the paper} We provide a basic background and define our notation in Sections 2 and 3. Section~\ref{sec:compactness} is devoted to finding some subsequential limits of a family of harmonic maps $f_n:X_n \to Y$ from a degenerating sequence $X_n$ of Riemann surfaces: crucial to our studies here and elsewhere is Minsky's \cite{Minsky1992} convex regions $\mathscr{P}_R$, and we include some first results here.  In Section~\ref{sec:GeneralizedJenkinsSerrin} we develop a key tool for our uniqueness and convergence claims:  a type of Jenkins-Serrin uniqueness theorem for graphs over hyperbolic domains with values in a real tree. Sections~\ref{sec:subconvergence:stretchrays}, \ref{sec:stretchline:construction}, and \ref{sec:convergence:stretchrays} provide a proof of Theorem~\ref{thm:HR:SR}:  subconvergence is proved in Section~\ref{sec:subconvergence:stretchrays}, we prove Theorem~\ref{thm:generalized:stretchmap} in Section~\ref{sec:stretchline:construction} and use that result and the uniqueness theorem for minimal graphs (from section~\ref{sec:GeneralizedJenkinsSerrin}) to reach the final convergence result in Section~\ref{sec:convergence:stretchrays}. 
+
+We change foci in the next two sections. In  Sections~\ref{sec:convergence:TeichRays} and \ref{sec:convergence:TeichDisks}, we consider limits of harmonic map dual rays when the range of the harmonic map degenerates, and find that \tec rays and disks emerge:  we prove Theorems~\ref{thm:HR:AHR:limit} and \ref{thm:convergence:disks:v1} (as well as a second version of this convergence). 
+
+We then return to limits of the harmonic map rays and disks as the domain surface degenerates for the rest of the paper.  In section~\ref{sec:convergence:Stretch-EarthquakeDisk}, we prove the convergence result Theorem~\ref{thm:Hopfdisk:limit} on limits of families of harmonic map rays which define an earthquake-stretch disk. Then in Section~\ref{sec:stretchray:uniqueness}, we prove our basic existence and uniqueness result for harmonic stretch lines, our refinement of Thurston geodesics for non-maximal laminations. Sections~\ref{sec:exponential} and \ref{sec:concluding} offer consequences of our study, including a proof of Theorem~\ref{thm:exponentialmap} in Section~\ref{sec:exponential}.
+
+The paper concludes by resolving a dangling issue:  we prove in the Appendix an existence result for our Jenkins-Serrin problem to complement the uniqueness result Theorem~\ref{thm:minimalgraph:uniqueness} that we used throughout.
+%=====================
+
+\subsection{Acknowledgements} The first author is supported by National Natural Science Foundation of China NSFC 12371073 and NSFC 11901241. The second author gratefully acknowledges support from the Simons Foundation and the U.S. NSF grant DMS-2005551 and DMS-2429005. He also benefited from a casual insightful remark of Yair Minsky and a conversation with J\'er\'emy Toulisse about \cite{Tholozan2017}. 
+
+The authors wish to express their deep gratitude to the referee for the very careful reading and thoughtful remarks.

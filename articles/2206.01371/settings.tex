@@ -1,0 +1,180 @@
+\usepackage{mathrsfs}
+\usepackage{amsmath,amssymb,enumerate,tikz}
+\usepackage{amsfonts,amssymb}
+\usepackage{pdfpages}
+\usepackage{booktabs}
+\usepackage[colorlinks,linkcolor=red,anchorcolor=blue,
+citecolor=green,CJKbookmarks=True]{hyperref}
+\usepackage{xypic}%
+
+\usepackage{lipsum} %number by letters in the appendix
+%%% fonts===
+\usepackage[T1]{fontenc}
+%\usepackage{fourier}
+\usepackage{csquotes}
+%===================
+
+
+%%--------------------------
+%% TO DISPLAY THEOREM/SECTION/ETC LABELS IN MARGIN
+%\usepackage[notref,notcite]{showkeys}
+%\renewcommand{\showkeyslabelformat}[1]{\color{red}\sf \tiny #1}
+%%--------------------------
+
+
+%=======todo comments and review comments
+\usepackage{soul, xcolor, todonotes}
+
+\newif\ifistoreview
+\istoreviewtrue
+
+\newcommand{\setreviewson}{\istoreviewtrue}
+\newcommand{\setreviewsoff}{\istoreviewfalse}
+
+\newcommand{\remove}[1]{\ifistoreview\textcolor{red}{\st{#1}}\else{}\fi}
+\newcommand{\add}[1]{\ifistoreview\textcolor{blue}{#1}\else\textcolor{black}{#1}\fi}
+\newcommand{\replace}[2]{\remove{#1}~\add{#2}}
+
+\newcommand{\HP}[1]{\footnote{\textcolor{blue}{ HP: #1}}}
+\newcommand{\MW}[1]{\footnote{\textcolor{red}{  MW: #1}}} 
+\newcommand{\revision}[2]{\ifistoreview\footnote{{\textcolor{red}{Referee comments: #1}} \\ \indent {\textcolor{blue}{Authors' response: #2}}}\else{}\fi}
+\newcommand{\AR}[1]{\ifistoreview\footnote{\textcolor{blue}{Authors' response: #1}}\else{}\fi}
+\newcommand{\addblue}{\ifistoreview\color{blue}\else{}\fi}
+%\setreviewson %turn on the review
+%\setreviewsoff % turn off the review
+
+%============================
+%============================
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{scholium}[theorem]{Scholium}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{xxx}[theorem]{XXX}
+\newtheorem*{claim}{Claim}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+
+%\newcommand{\reference}{\noindent\textbf{Reference.}\\}
+\numberwithin{equation}{section}
+%-----------text color
+\newcommand{\bc}{\color{blue}}
+\newcommand{\rc}{\color{red}}
+\newcommand{\gc}{\color{green}}
+\newcommand{\yc}{\color{yellow}}
+%------------color and size
+\newcommand{\bct}{\color{blue}\tiny}
+\newcommand{\rct}{\color{red}\tiny}
+\newcommand{\gct}{\color{green}\tiny}
+\newcommand{\yct}{\color{yellow}\tiny}
+
+%------------ number field
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\renewcommand{\H}{\mathbb{H}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\SL}{\mathrm{\SL}}
+\renewcommand{\d}{\textup{d}}
+
+
+%-------------symbols
+\newcommand{\ap}{\alpha}
+\newcommand{\bt}{\beta}
+\newcommand{\gm}{\gamma}
+\newcommand{\Gm}{\Gamma}
+\newcommand{\lmd}{\lambda}
+\newcommand{\Lmd}{\Lambda}
+\newcommand{\zt}{\zeta}
+\newcommand{\ep}{\epsilon}
+\newcommand{\omg}{\omega}
+\newcommand{\Omg}{\Omega}
+\newcommand{\sgm}{\sigma}
+\newcommand{\Sgm}{\Sigma}
+
+%====frequently used command
+\newcommand{\diam}{\textup{diam}}
+\newcommand{\MF}{\mathcal{MF}}
+\newcommand{\PMF}{\mathcal{PMF}}
+\newcommand{\ML}{\mathcal{ML}}
+\newcommand{\GL}{\mathcal{GL}}
+\newcommand{\PML}{\mathcal{PML}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\QT}{\mathcal{QT}}
+\renewcommand{\i}{\mathrm{i}}
+\newcommand{\Stretch}{\mathrm{Stretch}}
+\renewcommand{\ss}{stretch }
+\newcommand{\TR}{\mathbf{TR}}
+\newcommand{\HR}{\mathbf{HR}}
+
+\newcommand{\SR}{\mathbf{SR}}
+\renewcommand{\SL}{\mathbf{SL}}
+\newcommand{\HSR}{\mathbf{HSR}}
+\newcommand{\HSL}{\mathbf{HSL}}
+\newcommand{\ESR}{\mathbf{ESR}}
+\newcommand{\PSR}{\mathbf{PSR}}
+\renewcommand{\PSL}{\mathbf{PSL}}
+\newcommand{\AHR}{\mathbf{HDR}}
+\newcommand{\HDR}{{\mathbf{hr}}}
+\newcommand{\HDD}{\mathbf{HD}}
+\newcommand{\hd}{\mathbf{hd}}
+\newcommand{\TD}{\mathbf{TD}}
+\newcommand{\SED}{\mathbf{SED}}
+
+\newcommand{\Hopf}{\mathrm{Hopf}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\G}{\mathscr{G}}
+\renewcommand{\L}{\mathcal{L}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\len}{\mathrm{l}}
+\newcommand{\wphi}{\widetilde{\Phi}}
+\newcommand{\F}{\mathcal{F}}
+\renewcommand{\Vert}{\mathrm{Vert}}
+\newcommand{\Hor}{\mathrm{Hor}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\energy}{\mathbb{E}}
+
+\newcommand{\bla}{Blaschke }
+\newcommand{\tit}{\c{T}i\c{t}eica }
+\newcommand{\tits}{\c{T}i\c{t}eica's }
+\newcommand{\tec}{Teichm\"uller }
+\newcommand{\wei}{Weierstrass }
+\newcommand{\wep}{Weil-Petersson }
+\newcommand{\ncmt}{non-compact} 
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Reg}{\mathrm{Reg}}
+\newcommand{\Crit}{\mathrm{Crit}}
+\newcommand{\Singt}{\widetilde{\mathrm{Sing}}}
+\newcommand{\Regt}{\widetilde{\mathrm{Reg}}}
+\newcommand{\Critt}{\widetilde{\mathrm{Crit}}}
+\newcommand{\bad}{\mathbf{bad}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\distfunction}{\mathrm{dist}(u(\cdot),v(\cdot))}
+
+%======notation for harmonic maps
+\newcommand{\mh}{\mathcal{H}}
+\newcommand{\ml}{\mathcal{L}}
+\newcommand{\mj}{\mathcal{J}}
+\newcommand{\mw}{\mathcal{W}}
+\newcommand{\Hull}{\mathrm{hull}}
+\newcommand{\dth}{d_{\mathrm{Th}}}
+\renewcommand{\mod}{\mathrm{Mod}}
+\newcommand{\Hess}{\mathrm{Hess}}
+%====================================
+
+

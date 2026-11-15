@@ -1,0 +1,13 @@
+MATH26: piecewise definition; needs a cases node
+MATH247: display ends without punctuation and an inline formula follows; sentence boundary not decided
+MATH248: display ends without punctuation and an inline formula follows; sentence boundary not decided
+MATH249: display ends without punctuation and an inline formula follows; sentence boundary not decided
+MATH325: piecewise definition; needs a cases node
+MATH483: the sentence continues in lower case but the display ends with '.'; the mark is dropped
+MATH559: piecewise definition; needs a cases node
+MATH563: piecewise definition; needs a cases node
+MATH597: piecewise definition; needs a cases node
+MATH642: display ends without punctuation and an inline formula follows; sentence boundary not decided
+MATH889: the sentence continues in lower case but the display ends with '.'; the mark is dropped
+MATH983: display ends without punctuation and an inline formula follows; sentence boundary not decided
+MATH1173: a new sentence follows but the display ends with ','; the mark is dropped

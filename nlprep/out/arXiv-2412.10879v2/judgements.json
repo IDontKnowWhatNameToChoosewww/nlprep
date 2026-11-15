@@ -1,0 +1,478 @@
+{
+  "items": [
+    {
+      "key": "h_· · h_·",
+      "answer": "multiply",
+      "count": 223,
+      "source": "llm"
+    },
+    {
+      "key": "h_· · x_·",
+      "answer": "multiply",
+      "count": 148,
+      "source": "llm"
+    },
+    {
+      "key": "E_· (…",
+      "answer": "apply",
+      "count": 72,
+      "source": "llm"
+    },
+    {
+      "key": "\\pi_· · S",
+      "answer": "multiply",
+      "count": 72,
+      "source": "llm"
+    },
+    {
+      "key": "e (…",
+      "answer": "apply",
+      "count": 67,
+      "source": "llm"
+    },
+    {
+      "key": "Z_· (…",
+      "answer": "apply",
+      "count": 53,
+      "source": "llm"
+    },
+    {
+      "key": "B_· (…",
+      "answer": "apply",
+      "count": 48,
+      "source": "llm"
+    },
+    {
+      "key": "h_· · d_·",
+      "answer": "multiply",
+      "count": 42,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathrm H · \\mathbb F_·",
+      "answer": "label",
+      "count": 32,
+      "source": "llm"
+    },
+    {
+      "key": "h_· · p",
+      "answer": "multiply",
+      "count": 29,
+      "source": "llm"
+    },
+    {
+      "key": "\\Sigma · \\nu",
+      "answer": "multiply",
+      "count": 27,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathrm{AF} (…",
+      "answer": "apply",
+      "count": 27,
+      "source": "llm"
+    },
+    {
+      "key": "\\Delta · e_·",
+      "answer": "multiply",
+      "count": 26,
+      "source": "llm"
+    },
+    {
+      "key": "\\pi_· (…",
+      "answer": "apply",
+      "count": 24,
+      "source": "llm"
+    },
+    {
+      "key": "h_· (…",
+      "answer": "apply",
+      "count": 20,
+      "source": "llm"
+    },
+    {
+      "key": "\\eta · \\theta_·",
+      "answer": "multiply",
+      "count": 14,
+      "source": "llm"
+    },
+    {
+      "key": "C (…",
+      "answer": "apply",
+      "count": 13,
+      "source": "llm"
+    },
+    {
+      "key": "\\Delta · h_·",
+      "answer": "multiply",
+      "count": 12,
+      "source": "llm"
+    },
+    {
+      "key": "h_· · g",
+      "answer": "multiply",
+      "count": 11,
+      "source": "llm"
+    },
+    {
+      "key": "x_· […",
+      "answer": "multiply",
+      "count": 11,
+      "source": "llm"
+    },
+    {
+      "key": "M · d_·",
+      "answer": "multiply",
+      "count": 10,
+      "source": "llm"
+    },
+    {
+      "key": "\\pi_· · X",
+      "answer": "multiply",
+      "count": 10,
+      "source": "llm"
+    },
+    {
+      "key": "\\pi_· · f",
+      "answer": "multiply",
+      "count": 10,
+      "source": "llm"
+    },
+    {
+      "key": "h_· · M",
+      "answer": "multiply",
+      "count": 10,
+      "source": "llm"
+    },
+    {
+      "key": "F_· · \\pi_·",
+      "answer": "multiply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "\\Sigma · X",
+      "answer": "multiply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "\\eta […",
+      "answer": "multiply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "\\eta · \\alpha_·",
+      "answer": "multiply",
+      "count": 7,
+      "source": "llm"
+    },
+    {
+      "key": "\\pi_· · Y",
+      "answer": "multiply",
+      "count": 6,
+      "source": "llm"
+    },
+    {
+      "key": "e_· · \\Delta",
+      "answer": "multiply",
+      "count": 6,
+      "source": "llm"
+    },
+    {
+      "key": "C · \\hat f",
+      "answer": "multiply",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "C · f",
+      "answer": "multiply",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "h_· · x",
+      "answer": "multiply",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "p […",
+      "answer": "multiply",
+      "count": 5,
+      "source": "llm"
+    },
+    {
+      "key": "C · \\eta",
+      "answer": "multiply",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathrm H · \\mathbb F_·  [subscript]",
+      "answer": "index",
+      "count": 4,
+      "source": "llm"
+    },
+    {
+      "key": "C · \\tilde f",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "M · h_·",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "\\theta_· […",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "h_· · t",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "i · d_·",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "q · f",
+      "answer": "multiply",
+      "count": 3,
+      "source": "llm"
+    },
+    {
+      "key": "A · F",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "F (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\Sigma · S",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\hat g_· (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\hat h_· (…",
+      "answer": "apply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbb F_· […",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbb F_· \\{…",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbb R · P",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\pi_· · Z",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "\\pi_· · g",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "c · m",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "h_· […",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "h_· · B_·",
+      "answer": "multiply",
+      "count": 2,
+      "source": "llm"
+    },
+    {
+      "key": "B · P",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "B · P_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "C · \\nu",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "H_· · X",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "H_· · Y",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "H_· · Z",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "H_· · f",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "H_· · g",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "P · d_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "P_· · B",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\Sigma · \\hat h",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\beta · g",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbb F_· · X",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbb F_· · Y",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbb F_· · Z",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbb F_· · f",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathbb F_· · g",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\mathcal D (…",
+      "answer": "apply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "\\pi_· · C",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "e_· · g",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "h_· · P",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "h_· · c_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "h_· · g_·",
+      "answer": "multiply",
+      "count": 1,
+      "source": "llm"
+    },
+    {
+      "key": "Cf",
+      "answer": "label",
+      "source": "llm",
+      "note": "one object, the cofiber of f"
+    }
+  ]
+}

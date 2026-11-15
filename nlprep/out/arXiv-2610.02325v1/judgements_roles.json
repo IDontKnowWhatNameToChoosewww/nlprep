@@ -1,0 +1,112 @@
+{
+  "items": [
+    {
+      "fid": "MATH92",
+      "answer": "constraint",
+      "introducer": "and let",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH122",
+      "answer": "proposition",
+      "introducer": "componentwise as",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH248",
+      "answer": "constraint",
+      "introducer": "suppose that",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH249",
+      "answer": "unsure",
+      "introducer": "that and",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH250",
+      "answer": "unsure",
+      "introducer": "and and",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH327",
+      "answer": "constraint",
+      "introducer": "suppose that",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH376",
+      "answer": "unsure",
+      "introducer": "and use",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH377",
+      "answer": "proposition",
+      "introducer": "the term",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH408",
+      "answer": "proposition",
+      "introducer": "recall that",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH409",
+      "answer": "unsure",
+      "introducer": "that and",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH447",
+      "answer": "proposition",
+      "introducer": "we have",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH569",
+      "answer": "constraint",
+      "introducer": "let",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH653",
+      "answer": "unsure",
+      "introducer": "function by",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH758",
+      "answer": "constraint",
+      "introducer": "let",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH759",
+      "answer": "constraint",
+      "introducer": "and let",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH760",
+      "answer": "constraint",
+      "introducer": "such that",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH808",
+      "answer": "proposition",
+      "introducer": "the expression",
+      "source": "llm"
+    },
+    {
+      "fid": "MATH1132",
+      "answer": "proposition",
+      "introducer": "so that",
+      "source": "llm"
+    }
+  ]
+}

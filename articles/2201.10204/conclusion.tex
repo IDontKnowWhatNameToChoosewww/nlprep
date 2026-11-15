@@ -1,0 +1,78 @@
+\section{Conclusion} \label{s:conclusion}
+
+In this section we prove Lemma \ref{l:closed} and Proposition \ref{p:reduction_argument}, thereby concluding the proofs of Theorem \ref{t:even} and Theorem \ref{t:even-structure}. 
+
+\subsection{Proof of Lemma \ref{l:closed}} Observe that, by Theorem \ref{t:uniqueness-tangent-plane}, it follows immediately that there are positive geometric constants $\varepsilon$ and $C$ such that, if $\bE^{no} (T, \bB_\rho)+\bA^2< \varepsilon$, $|q|\leq \varepsilon \rho$ and $q\in \Sing_f(T)$, then 
+\begin{equation}\label{e:yet-decay}
+\bE^{no} (T, \bB_r (q)) \leq C \frac{r^{\alpha}}{\rho^\alpha} \qquad \forall r \leq \frac{\rho}{2}\, .
+\end{equation}
+Assume now that $\bar q\in \overline{\Sing_f(T)}\cap \overline{\bB}_{\varepsilon \rho}$ and let $q_i\in \Sing_f(T)\cap \overline{\bB}_{\varepsilon \rho}$ be a sequence converging to it. Given that the constant $C$ is independent of $i$ we can pass in the limit in $i$ for the corresponding estimates of \eqref{e:yet-decay} and infer
+\[
+\bE^{no} (T, \bB_r (\bar q)) \leq C \frac{r^{\alpha}}{\rho^\alpha} \qquad \forall r < \frac{\rho}{2}\, .
+\]
+In particular $T$ has a unique flat tangent cone at $\bar q$. However, $\bar q$ cannot be a regular point, and thus, in particular, $\bar q\in \Sing_f(T)$. This shows that, upon choosing $\eta$ appropriately, we can assume that $\bS_f:= \overline{\bB}_\eta \cap {\rm Sing}_f (T)$ is a closed set. Fix now $k\in \mathbb N\setminus \{0,1\}$ and a point $q\in \bS_f (k)$. Since by Proposition \ref{p:almost-monot} the map
+\[
+\bS_f \ni q \mapsto \bI (q,0)
+\]
+is upper semicontinuous and it takes integer values, there is a closed ball $\overline{\bB}_r (q)$ with the property that $\bI (\cdot, 0) \leq k$ on $\overline{\bB}_r (q)$. Consider now a sequence $\{q_i\}\subset \overline{\bB}_r (q)\cap \bS_f (k)$ converging to some $\bar q$. From our considerations we know that $\bar q\in \bS_f$ and that $\bI (\bar q, 0)\leq k$. On the other hand, again the upper semicontinuity of the frequency implies $\bI (\bar q, 0) \geq k$. This shows that $\bar q \in \bS_f (k)\cap \overline{\bB}_r (q)$ and concludes the proof of Lemma \ref{l:closed}. \qed
+
+\subsection{Proof of Proposition \ref{p:reduction_argument}} We examine the alternative (a) as it will become obvious that the same argument applies with the alternative (b). 
+
+Consider the sequence $N_{\bar q,r_j}$ given by Proposition \ref{p:blow-up} and its limit $\bar N$. Let $\bS_j \subset T_{\bar q}\mathcal M$ denote the rescaled sets $r_j^{-1} \be (\bar q, \cdot)^{-1} (\bS_f (k) \cap \overline{\bB}_{r_j}(\bar q))$. Upon extraction of a (not relabeled) subsequence, we infer from Lemma \ref{l:closed} the existence of a compact set $\bar \bS$ which is the Hausdorff limit of $\bS_j$ and which, thanks to \eqref{e:lower-density} and the upper semicontinuity of the Hausdorff pre-measures $\mathcal{H}^s_\infty$ with respect to Hausdorff convergence of compacts sets, has positive $\mathcal{H}^{m-2+\delta}$ measure. Fix any point $q\in \bar \bS$, let $q_j \in \bS_j$ be a sequence converging to it and consider likewise the points $\bar q_j := \be (\bar q, r_j q_j)$. By Proposition \ref{p:almost-monot} and the assumption $\bI (\bar q_j, 0) = k$, we easily infer that, for any fixed radius $\rho$, 
+\[
+\liminf_{j\to\infty} \bI (\bar q_j, r_j \rho) \geq k\, .
+\]
+On the other hand the strong $W^{1,2}$ convergence of $N_{\bar q, r_j}$ to $\bar N$ immediately implies
+\[
+\frac{\rho \int |D\bar N|^2 \phi (\rho^{-1} |x-q|)}{- \int |x-q|^{-1} \phi' (\rho^{-1} |x-q|) |\bar N|^2} = \lim_{j\to\infty} \bI (\bar q_j, r_j \rho) \geq k
+\]
+Letting $\rho\downarrow 0$ we then conclude that $\bar N (q) = Q\a{0}$ and the frequency $I_{\bar N}(q,0)$ is at least $k$. However, by the $k$-homogeneity of $\bar N$, we necessarily have that the frequency does not exceed $k$. It thus turns out that the frequency of $\bar N$ at $q$ is $k$. By \cite[Section 10]{DLHMS_linear} (cf. \cite[Section 3.5]{DLS_Qvfr}), $\bar N (x+ \lambda q) = \bar N (x)$ holds for every $x\in \mathbb R^m$, every $\lambda \in \mathbb R$ and every $q\in \bar \bS$. Since the Hausdorff $(m-2+\delta)$-dimensional measure of $\bar \bS$ is positive, clearly $\bar \bS$ spans at least an $(m-1)$-dimensional vector space. If it were to span the whole $\mathbb R^m$, then $\bar N$ would be identically $Q\a{0}$, but we know from Proposition \ref{p:blow-up} that the latter is not possible. \qed
+
+
+\subsection{Proof of Theorem \ref{t:even}} A function $\bar N$ as in Proposition \ref{p:reduction_argument} cannot exist. In fact, since the latter is nontrivial by Proposition \ref{p:blow-up}, the set of points where it takes the value $Q\a{0}$ coincides with the singular set of $\bar N$ and must necessarily be the hyperplane $V$, by \cite[Theorem 10.2]{DLHMS_linear}. But by Theorem \ref{thm:linear-what-is-needed} the frequency of $\bar N$ at $\mathcal{H}^{m-1}$-a.e. point $q\in V$ would have to be $1$, while we know from Proposition \ref{p:reduction_argument} that it must be an integer $k\geq 2$. 
+
+This shows that:
+\begin{itemize}
+    \item When $m\geq 3$, $\mathbf{S}_f (k)$ has Hausdorff dimension at most $m-2$, which in turn implies that $\mathbf{S}_f$ has as well Hausdorff dimension at most $m-2$ and hence completes the proof of Theorem \ref{t:even} for the case $m\geq 3$;
+    \item When $m=2$, $\mathbf{S}_f (k)$ is discrete, which in turn implies that $\mathbf{S}_f$ is countable and hence completes the proof of Theorem \ref{t:even} for the case $m=2$.
+\end{itemize}
+\qed
+
+
+\subsection{Proof of Theorem \ref{t:even-structure}}
+For $i=1,2,\dots$, let $\Lambda_i$ be the connected components of $(\Omega \cap \spt^p(T))\setminus \Sing(T)$. We first claim that if $\Lambda_i$ is nonorientable then $T\res \Lambda_i=Q\llbracket \Lambda_i\rrbracket\; \modp$. Indeed, the constancy lemma $\modp$ (see \cite[Theorem 7.6]{DPH_JMAA}) implies that there exists $\theta \in \left(-Q, Q\right] \cap \mathbb{Z}$ such that $T \res \Lambda_i = \theta\,\a{\Lambda_i}\;\modp$. Assume by contradiction that $\theta\neq Q$, and exploit the fact that $\Lambda_i$ is nonorientable to find a loop $\gamma$ on $\Lambda_i$ and a number $\delta >0$ with the following property: the $\delta$-tubular neighborhood 
+\[
+B_\delta(\gamma):=\{q\in \Lambda_i\,\colon\,{\rm{dist}}(q,\gamma)<\delta\}
+\]
+is nonorientable, and there exists an $(m-1)$-dimensional orientable surface $B\subset B_\delta(\gamma)$ such that $B_\delta(\gamma)\setminus B$ is orientable. Then, for a suitable choice of orientation on $B$, one has that $(\partial (T\res B_\delta(\gamma)))\res B_\delta(\gamma)= 2\theta\llbracket B\rrbracket\neq 0\; \modp$, which is a contradiction. 
+
+Next, we set
+\begin{eqnarray*}
+T_o := & T \res \bigcup \left\lbrace \Lambda_i \, \colon \, \mbox{$\Lambda_i$ is orientable} \right\rbrace\,, \\
+T_n := &T \res \bigcup \left\lbrace \Lambda_i \, \colon \, \mbox{$\Lambda_i$ is nonorientable} \right\rbrace\,, 
+\end{eqnarray*}
+and we proceed with the proof of the conclusions of Theorem \ref{t:even-structure}. 
+
+We first claim that $\spt^p(T_o) \cap \spt^p (T_n) \subset \mathcal S$: by the end of the proof we will then upgrade this conclusion to the stronger $\spt^p(T_o) \cap \spt^p (T_n) = \emptyset$, which is the only thing to check for (i). The fact that $\spt^p(T_o) \cap \spt^p (T_n) \subset \mathcal S$ follows from Theorem \ref{t:even} and the claim above on the multiplicity of $T$ on the nonorientable components, after recalling from Definition \ref{def:free-boundary} that the multiplicities of sheets concurring at points of $\sing(T) \setminus \mathcal S$ are integers $k < Q$.
+
+Next, we prove (iii). We set $T_2:= Q^{-1}\,T_n$, and we notice that $T_2$ is a representiative $\moddue$ as a consequence of the above claim on the multiplicities of $T_n$. The boundary $\moddue$ $\partial^2[T_2]$ is then a flat $(m-1)$-chain $\moddue$ with $\spt^2(\partial^2[T_2])\subset \mathcal S$. Since $\Ha^{m-1}(\mathcal S)=0$, \cite{White_def} implies that $\partial^2[T_2]=0$.
+
+We proceed now with the proof of (iv). The second sentence is a consequence of the first sentence and of \cite{NV}. The first sentence is a well-kown fact. A quick proof can be achieved as follows. Having fixed $q\in \Sigma \cap \Omega$, choose $\rho$ sufficiently small so that $\bB_\rho (q) \cap \Sigma$ is diffeomorphic to the $m+1$-dimensional ball. Since the $\mathbb Z_2$-homology of the latter is trivial and $\partial T_2 \res \bB_\rho (q) = 0\, \moddue$, we conclude that $T_2$ is a boundary $\moddue$, i.e. there is a flat chain $S$ $\moddue$ of dimension $m+1$ supported in $\Sigma$ such that $(T_2 - \partial S ) \res \bB_\rho (q) = 0\, \moddue$. Since the dimension of $S$ equals the dimension of $\Sigma$, the latter has a representative which is a Caccioppoli set of $\Sigma \cap \bB_\rho (q)$. Its boundary is the desired integral current representing $T_2 \res \bB_\rho (q)$ and it follows that it has to be area minimizing. 
+
+Next we conclude the proof of (i), showing that in fact $\spt^p(T_o) \cap \spt^p (T_n) = \emptyset$. Fix a point $q\in \spt^p (T_n) = \spt^2 (T_2)$ and assume by contradiction that it belongs to $\spt^p (T_o)$ as well. Consider a ball $\bB_\rho (q)\subset \subset \Omega$ and let $\Gamma := (\bB_\rho (q) \cap \Sigma)\setminus \spt^2 (T_2)$: the latter is an open subset of $\Sigma \cap \bB_\rho (q)$. Enumerate its connected components by $\{\Gamma_i\}$ and recall that they might be, in principle, infinitely many. Consider now the current $T_o^i := T_o \res \Gamma_i$. Since we know that $\spt^p(T_o) \cap \spt^2(T_2) \subset \mathcal S$, the boundary $\modp$ of $T_o^i$ is supported in $\partial \bB_\rho (q)$. 
+Some of these currents must be nonzero, because the regular part of $T_o$ does not intersect the support of $T_2$: in fact, since $q\in \spt^p (T_o)$ there must be a sequence of points $\{q_j\}\subset \Gamma \cap \spt^p (T_o)$ such that $q_j \to q$. Each $q_j$ will belong to the support of some $T_o^{i(j)}$. 
+
+We first claim that $\{i(j)\}$ is bounded. Note that each such $T_o^i$ has empty boundary $\modp$ and it is area minimizing $\modp$ in $\bB_\rho (q) \cap \Sigma$. In particular, the presence of a point in $\spt^p (T_o^i)\cap \bB_{\rho/2} (q)\neq \emptyset$ would imply, by the monotonicity formula, that 
+\[
+\|T_o^i\| (\bB_\rho (q)) \geq c_0 >0
+\]
+for some positive constant $c_0$. Since 
+\[
+\|T_o\| (\bB_\rho (q)) = \sum_i \|T_o^i\| (\bB_\rho (q))\, ,
+\]
+the number of distinct $T_o^i$ whose supports intersect $\bB_{\rho/2} (q)$ is finite.
+
+We thus conclude that there is one $T_o^i$ which is nontrivial and with the property that $q$ belongs to its support. This puts us in the position of applying the strong maximum principle of \cite{Wic2} to the varifolds induced by $T_2$ and $T_o^i$. But then we would conclude that the support of $T_o^i$ is contained in the support of $T_2$, which is a contradiction, because it would imply that the regular parts of $T_n$ and $T_o$ have nonempty intersection.
+
+Finally, the proof of (ii) is analogous to that of \cite[Corollary 1.10]{DLHMS}, and thus we omit it.
+\qed

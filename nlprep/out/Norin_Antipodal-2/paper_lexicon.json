@@ -1,0 +1,612 @@
+{
+  "readings": [
+    "apply",
+    "multiply",
+    "label",
+    "index"
+  ],
+  "summary": {
+    "formulas": 274,
+    "symbols": 59,
+    "decided_by_latex_layer": {
+      "number ident": 1,
+      "paren ident": 1,
+      "paren struct": 1,
+      "prefix application": 34
+    },
+    "constructions": 20,
+    "settled_by_paper": 4,
+    "settled": 20,
+    "open": 0
+  },
+  "constructions": {
+    "v (…": {
+      "form": "ident paren",
+      "left": "v",
+      "right": "(",
+      "context": "top",
+      "count": 12,
+      "sites": [
+        "MATH55",
+        "MATH56",
+        "MATH57",
+        "MATH93",
+        "MATH104",
+        "MATH112",
+        "MATH188",
+        "MATH192"
+      ],
+      "example": "v(x)=e_a-e_b\\in W",
+      "reading": "apply",
+      "source": "manual",
+      "default": "apply",
+      "note": "defined by $v(x)=e_a-e_b\\in W$, l.212"
+    },
+    "\\ell_· (…": {
+      "form": "ident paren",
+      "left": "\\ell_·",
+      "right": "(",
+      "context": "top",
+      "count": 11,
+      "sites": [
+        "MATH65",
+        "MATH70",
+        "MATH76",
+        "MATH152",
+        "MATH165",
+        "MATH175",
+        "MATH181",
+        "MATH207",
+        "MATH215"
+      ],
+      "example": "\\det\\bigl(\\ell_a(u_b)\\bigr)_{1\\le a,b\\le h}\\",
+      "reading": "apply",
+      "source": "arrow_decl:MATH61",
+      "default": "apply"
+    },
+    "p (…": {
+      "form": "ident paren",
+      "left": "p",
+      "right": "(",
+      "context": "top",
+      "count": 8,
+      "sites": [
+        "MATH30",
+        "MATH32",
+        "MATH34",
+        "MATH37",
+        "MATH45"
+      ],
+      "example": "p(y)=a\\quad<TXT1>y\\in C_a",
+      "reading": "apply",
+      "source": "arrow_decl:MATH29",
+      "default": "apply"
+    },
+    "\\mathcal P (…": {
+      "form": "ident paren",
+      "left": "\\mathcal P",
+      "right": "(",
+      "context": "top",
+      "count": 7,
+      "sites": [
+        "MATH88",
+        "MATH98",
+        "MATH103",
+        "MATH188",
+        "MATH190",
+        "MATH191",
+        "MATH245"
+      ],
+      "example": "\\mathcal P(F)",
+      "reading": "apply",
+      "source": "manual",
+      "default": "apply",
+      "note": "$\\mathcal P(F)$ = monotone paths in $F$, l.280"
+    },
+    "f_· (…": {
+      "form": "ident paren",
+      "left": "f_·",
+      "right": "(",
+      "context": "top",
+      "count": 7,
+      "sites": [
+        "MATH188",
+        "MATH193",
+        "MATH245",
+        "MATH268",
+        "MATH269"
+      ],
+      "example": "f_i(F)=\\sum_{P=(x_0,\\ldots,x_i)\\in\\mathcal P",
+      "reading": "apply",
+      "source": "manual",
+      "default": "apply",
+      "note": "defined by $f_i(F)=\\sum_{P\\in\\mathcal P(F)}f_{i-1}$, l.458"
+    },
+    "S (…": {
+      "form": "ident paren",
+      "left": "S",
+      "right": "(",
+      "context": "top",
+      "count": 6,
+      "sites": [
+        "MATH93",
+        "MATH98",
+        "MATH144",
+        "MATH146",
+        "MATH245"
+      ],
+      "example": "S(P)=\\operatorname{conv}\\{v(x_0),\\ldots,v(x_",
+      "reading": "apply",
+      "source": "manual",
+      "default": "apply",
+      "note": "defined by $S(P)=\\operatorname{conv}\\{v(x_0),\\ldots\\}$, l.286"
+    },
+    "\\alpha_· (…": {
+      "form": "ident paren",
+      "left": "\\alpha_·",
+      "right": "(",
+      "context": "top",
+      "count": 5,
+      "sites": [
+        "MATH157",
+        "MATH166",
+        "MATH188",
+        "MATH203"
+      ],
+      "example": "\\alpha_i(u_0,\\ldots,u_i)= \\begin{cases} 1,",
+      "reading": "apply",
+      "source": "tuple_arg:MATH157",
+      "default": "apply"
+    },
+    "q (…": {
+      "form": "ident paren",
+      "left": "q",
+      "right": "(",
+      "context": "top",
+      "count": 5,
+      "sites": [
+        "MATH45",
+        "MATH46",
+        "MATH47",
+        "MATH48",
+        "MATH54"
+      ],
+      "example": "q(x)=\\bigl(p(\\pi x),p(\\overline{\\pi x})\\bigr",
+      "reading": "apply",
+      "source": "manual",
+      "default": "apply",
+      "note": "defined by $q(x)=(p(\\pi x),p(\\overline{\\pi x}))$, l.192"
+    },
+    "M · t": {
+      "form": "ident ident",
+      "left": "M",
+      "right": "t",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH209",
+        "MATH212",
+        "MATH233"
+      ],
+      "example": "{i+2}:t\\ge0,\\ Mt=b\\}",
+      "reading": "multiply",
+      "source": "manual",
+      "default": "multiply",
+      "note": "M is a matrix, t and c are column vectors, l.510 and l.546"
+    },
+    "t_· · u_·": {
+      "form": "ident ident",
+      "left": "t_·",
+      "right": "u_·",
+      "context": "top",
+      "count": 3,
+      "sites": [
+        "MATH171",
+        "MATH214",
+        "MATH215"
+      ],
+      "example": "=\\sum_{s=0}^i t_su_s",
+      "reading": "multiply",
+      "source": "manual",
+      "default": "multiply",
+      "note": "scalar $t_s$ times vector $u_s$, l.434"
+    },
+    "\\# \\{…": {
+      "form": "ident paren",
+      "left": "\\#",
+      "right": "\\{",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH98",
+        "MATH245"
+      ],
+      "example": "c_i=\\#\\left\\{(F,P): F\\in X_i,\\ P\\in\\mathcal",
+      "reading": "apply",
+      "source": "manual",
+      "default": "apply",
+      "note": "cardinality of a set, l.296 and l.576"
+    },
+    "\\pi · x": {
+      "form": "ident ident",
+      "left": "\\pi",
+      "right": "x",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH45"
+      ],
+      "example": "q(x)=\\bigl(p(\\pi x),p(\\overline{\\pi x})\\bigr",
+      "reading": "apply",
+      "source": "arrow_decl:MATH40",
+      "default": "multiply"
+    },
+    "o (…": {
+      "form": "ident paren",
+      "left": "o",
+      "right": "(",
+      "context": "top",
+      "count": 2,
+      "sites": [
+        "MATH23",
+        "MATH25"
+      ],
+      "example": "(3/8+o(1))n",
+      "reading": "apply",
+      "source": "manual",
+      "default": "apply",
+      "note": "little-o, $o(1)$ l.121, $o(n)$ l.125"
+    },
+    "M · c": {
+      "form": "ident ident",
+      "left": "M",
+      "right": "c",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH229"
+      ],
+      "example": "Mc=0",
+      "reading": "multiply",
+      "source": "manual",
+      "default": "multiply",
+      "note": "M is a matrix, t and c are column vectors, l.510 and l.546"
+    },
+    "\\bar x · \\bar y": {
+      "form": "ident ident",
+      "left": "\\bar x",
+      "right": "\\bar y",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH9"
+      ],
+      "example": "\\bar x\\bar y",
+      "reading": "label",
+      "source": "manual",
+      "default": "multiply",
+      "note": "an edge is named by its two endpoints, l.64"
+    },
+    "\\lambda_· · u_·": {
+      "form": "ident ident",
+      "left": "\\lambda_·",
+      "right": "u_·",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH130"
+      ],
+      "example": "\\sum_h\\lambda_hu_h=0",
+      "reading": "multiply",
+      "source": "manual",
+      "default": "multiply",
+      "note": "scalar coefficients times vectors, l.352"
+    },
+    "c_· · u_·": {
+      "form": "ident ident",
+      "left": "c_·",
+      "right": "u_·",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH230"
+      ],
+      "example": "\\sum_sc_su_s=0",
+      "reading": "multiply",
+      "source": "manual",
+      "default": "multiply",
+      "note": "scalar times vector, l.547"
+    },
+    "t_· · \\ell_·": {
+      "form": "ident ident",
+      "left": "t_·",
+      "right": "\\ell_·",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH175"
+      ],
+      "example": "\\sum_st_s\\ell_h(u_s)=0",
+      "reading": "multiply",
+      "source": "manual",
+      "default": "multiply",
+      "note": "scalar $t_s$ times vector $u_s$, l.434"
+    },
+    "x · y": {
+      "form": "ident ident",
+      "left": "x",
+      "right": "y",
+      "context": "top",
+      "count": 1,
+      "sites": [
+        "MATH8"
+      ],
+      "example": "xy",
+      "reading": "label",
+      "source": "manual",
+      "default": "multiply",
+      "note": "an edge is named by its two endpoints, l.64"
+    },
+    "xy": {
+      "form": "bare word",
+      "left": "xy",
+      "right": "",
+      "context": "bare",
+      "count": 1,
+      "sites": [
+        "MATH8"
+      ],
+      "example": "xy",
+      "reading": "label",
+      "source": "llm",
+      "default": "label",
+      "note": "the edge named by its two endpoints, l.64"
+    }
+  },
+  "operators": {
+    "conv": 6,
+    "span": 3
+  },
+  "unknown_commands": {},
+  "symbols": {
+    "i": {
+      "count": 96,
+      "first": "MATH76"
+    },
+    "u_·": {
+      "count": 41,
+      "first": "MATH62"
+    },
+    "s": {
+      "count": 32,
+      "first": "MATH171"
+    },
+    "h": {
+      "count": 31,
+      "first": "MATH62"
+    },
+    "j": {
+      "count": 30,
+      "first": "MATH143"
+    },
+    "d": {
+      "count": 28,
+      "first": "MATH1"
+    },
+    "H_·": {
+      "count": 25,
+      "first": "MATH59"
+    },
+    "F": {
+      "count": 22,
+      "first": "MATH88"
+    },
+    "\\ell_·": {
+      "count": 18,
+      "first": "MATH61",
+      "declared": "function@MATH61"
+    },
+    "n": {
+      "count": 18,
+      "first": "MATH10"
+    },
+    "K": {
+      "count": 17,
+      "first": "MATH38"
+    },
+    "x": {
+      "count": 17,
+      "first": "MATH4"
+    },
+    "X_·": {
+      "count": 16,
+      "first": "MATH94"
+    },
+    "u": {
+      "count": 16,
+      "first": "MATH70"
+    },
+    "a": {
+      "count": 15,
+      "first": "MATH20"
+    },
+    "c_·": {
+      "count": 15,
+      "first": "MATH98"
+    },
+    "P": {
+      "count": 14,
+      "first": "MATH92"
+    },
+    "x_·": {
+      "count": 14,
+      "first": "MATH4"
+    },
+    "b": {
+      "count": 13,
+      "first": "MATH47"
+    },
+    "a_·": {
+      "count": 12,
+      "first": "MATH118"
+    },
+    "b_·": {
+      "count": 12,
+      "first": "MATH118"
+    },
+    "m": {
+      "count": 12,
+      "first": "MATH118"
+    },
+    "v": {
+      "count": 12,
+      "first": "MATH55"
+    },
+    "y": {
+      "count": 11,
+      "first": "MATH8"
+    },
+    "A": {
+      "count": 10,
+      "first": "MATH124"
+    },
+    "B": {
+      "count": 10,
+      "first": "MATH125"
+    },
+    "G": {
+      "count": 10,
+      "first": "MATH245"
+    },
+    "M": {
+      "count": 10,
+      "first": "MATH207"
+    },
+    "e_·": {
+      "count": 10,
+      "first": "MATH50"
+    },
+    "W": {
+      "count": 9,
+      "first": "MATH52"
+    },
+    "\\alpha_·": {
+      "count": 9,
+      "first": "MATH157"
+    },
+    "p": {
+      "count": 9,
+      "first": "MATH29",
+      "declared": "function@MATH29"
+    },
+    "Q_·": {
+      "count": 7,
+      "first": "MATH2"
+    },
+    "\\bar x": {
+      "count": 7,
+      "first": "MATH5"
+    },
+    "\\mathcal P": {
+      "count": 7,
+      "first": "MATH88"
+    },
+    "\\varepsilon": {
+      "count": 7,
+      "first": "MATH200"
+    },
+    "f_·": {
+      "count": 7,
+      "first": "MATH188"
+    },
+    "r": {
+      "count": 7,
+      "first": "MATH27"
+    },
+    "t_·": {
+      "count": 7,
+      "first": "MATH171"
+    },
+    "S": {
+      "count": 6,
+      "first": "MATH93"
+    },
+    "U": {
+      "count": 6,
+      "first": "MATH67"
+    },
+    "\\mathcal J": {
+      "count": 6,
+      "first": "MATH209"
+    },
+    "\\mathcal V": {
+      "count": 6,
+      "first": "MATH58"
+    },
+    "q": {
+      "count": 6,
+      "first": "MATH45"
+    },
+    "C_·": {
+      "count": 5,
+      "first": "MATH27"
+    },
+    "\\lambda_·": {
+      "count": 5,
+      "first": "MATH128"
+    },
+    "t": {
+      "count": 5,
+      "first": "MATH209"
+    },
+    "\\mathbb R": {
+      "count": 4,
+      "first": "MATH51"
+    },
+    "\\pi": {
+      "count": 4,
+      "first": "MATH25",
+      "declared": "function@MATH40"
+    },
+    "c": {
+      "count": 4,
+      "first": "MATH226"
+    },
+    "z": {
+      "count": 4,
+      "first": "MATH34"
+    },
+    "\\#": {
+      "count": 3,
+      "first": "MATH98"
+    },
+    "\\bar F": {
+      "count": 3,
+      "first": "MATH189"
+    },
+    "\\bar G": {
+      "count": 3,
+      "first": "MATH256"
+    },
+    "\\bar y": {
+      "count": 3,
+      "first": "MATH9"
+    },
+    "o": {
+      "count": 2,
+      "first": "MATH23"
+    },
+    "T": {
+      "count": 1,
+      "first": "MATH208"
+    },
+    "\\widehat u_·": {
+      "count": 1,
+      "first": "MATH203"
+    },
+    "z_·": {
+      "count": 1,
+      "first": "MATH52"
+    }
+  }
+}

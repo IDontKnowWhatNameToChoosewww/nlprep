@@ -1,0 +1,130 @@
+{
+  "summary": {
+    "candidates": 18,
+    "sentences": 12,
+    "answered": 18,
+    "changed": 4,
+    "unsure": 5,
+    "groups_with_conflicting_answers": {}
+  },
+  "allowed_answers": [
+    "constraint",
+    "proposition",
+    "unsure"
+  ],
+  "roles": {
+    "MATH92": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "and let"
+    },
+    "MATH122": {
+      "role_now": null,
+      "final": "proposition",
+      "source": "llm",
+      "introducer": "componentwise as"
+    },
+    "MATH248": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "suppose that"
+    },
+    "MATH249": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "that and",
+      "unsure": true
+    },
+    "MATH250": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "and and",
+      "unsure": true
+    },
+    "MATH327": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "suppose that"
+    },
+    "MATH376": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "and use",
+      "unsure": true
+    },
+    "MATH377": {
+      "role_now": null,
+      "final": "proposition",
+      "source": "llm",
+      "introducer": "the term"
+    },
+    "MATH408": {
+      "role_now": null,
+      "final": "proposition",
+      "source": "llm",
+      "introducer": "recall that"
+    },
+    "MATH409": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "that and",
+      "unsure": true
+    },
+    "MATH447": {
+      "role_now": null,
+      "final": "proposition",
+      "source": "llm",
+      "introducer": "we have"
+    },
+    "MATH569": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH653": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "function by",
+      "unsure": true
+    },
+    "MATH758": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH759": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "and let"
+    },
+    "MATH760": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "such that"
+    },
+    "MATH808": {
+      "role_now": null,
+      "final": "proposition",
+      "source": "llm",
+      "introducer": "the expression"
+    },
+    "MATH1132": {
+      "role_now": null,
+      "final": "proposition",
+      "source": "llm",
+      "introducer": "so that"
+    }
+  }
+}

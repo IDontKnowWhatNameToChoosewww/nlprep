@@ -1,0 +1,597 @@
+{
+  "summary": {
+    "candidates": 93,
+    "sentences": 68,
+    "answered": 93,
+    "changed": 59,
+    "unsure": 22,
+    "groups_with_conflicting_answers": {}
+  },
+  "allowed_answers": [
+    "constraint",
+    "proposition",
+    "unsure"
+  ],
+  "roles": {
+    "MATH10": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH16": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we write"
+    },
+    "MATH17": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "write resp"
+    },
+    "MATH146": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH207": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH244": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH249": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we define"
+    },
+    "MATH260": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we define"
+    },
+    "MATH265": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH266": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH299": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH300": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we define"
+    },
+    "MATH302": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "define"
+    },
+    "MATH309": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH407": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH438": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "set"
+    },
+    "MATH441": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH451": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "and let"
+    },
+    "MATH462": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we set"
+    },
+    "MATH480": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH491": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "set"
+    },
+    "MATH495": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "of in",
+      "unsure": true
+    },
+    "MATH510": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we write"
+    },
+    "MATH515": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "suppose"
+    },
+    "MATH516": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "and set"
+    },
+    "MATH517": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "set for"
+    },
+    "MATH536": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we define"
+    },
+    "MATH537": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "requiring that",
+      "unsure": true
+    },
+    "MATH538": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "for each"
+    },
+    "MATH539": {
+      "role_now": null,
+      "final": "proposition",
+      "source": "llm",
+      "introducer": "we have"
+    },
+    "MATH612": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH707": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "normalization of",
+      "unsure": true
+    },
+    "MATH742": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "image in",
+      "unsure": true
+    },
+    "MATH745": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "for some"
+    },
+    "MATH746": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "some and",
+      "unsure": true
+    },
+    "MATH747": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "some and",
+      "unsure": true
+    },
+    "MATH784": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH786": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "of for",
+      "unsure": true
+    },
+    "MATH793": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "projective bundle",
+      "unsure": true
+    },
+    "MATH870": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH976": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "the node",
+      "unsure": true
+    },
+    "MATH993": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH1021": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "assume that"
+    },
+    "MATH1026": {
+      "role_now": null,
+      "final": "proposition",
+      "source": "llm",
+      "introducer": "so that"
+    },
+    "MATH1028": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "all and",
+      "unsure": true
+    },
+    "MATH1042": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH1052": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "rational tails",
+      "unsure": true
+    },
+    "MATH1056": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "singularity of",
+      "unsure": true
+    },
+    "MATH1079": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH1085": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH1213": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we write"
+    },
+    "MATH1214": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "write where"
+    },
+    "MATH1215": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "where and"
+    },
+    "MATH1257": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "of for",
+      "unsure": true
+    },
+    "MATH1271": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH1273": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "tail and",
+      "unsure": true
+    },
+    "MATH1274": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "marking if"
+    },
+    "MATH1293": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we write"
+    },
+    "MATH1296": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH1297": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH1350": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "same for",
+      "unsure": true
+    },
+    "MATH1369": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we write"
+    },
+    "MATH1374": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH1375": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let for"
+    },
+    "MATH1441": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH1478": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "assume that"
+    },
+    "MATH1489": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "set"
+    },
+    "MATH1516": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "to by",
+      "unsure": true
+    },
+    "MATH1526": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "set"
+    },
+    "MATH1585": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we write"
+    },
+    "MATH1742": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we write"
+    },
+    "MATH1743": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "write and"
+    },
+    "MATH1857": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "write"
+    },
+    "MATH1865": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH1934": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "write"
+    },
+    "MATH1935": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "write and"
+    },
+    "MATH1941": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH1944": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "point and",
+      "unsure": true
+    },
+    "MATH1979": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH2010": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "chow class",
+      "unsure": true
+    },
+    "MATH2168": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "define"
+    },
+    "MATH2169": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "and set"
+    },
+    "MATH2276": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "of for",
+      "unsure": true
+    },
+    "MATH2277": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "and obtain",
+      "unsure": true
+    },
+    "MATH2299": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "set"
+    },
+    "MATH2306": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH2329": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH2330": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "open substack",
+      "unsure": true
+    },
+    "MATH2331": {
+      "role_now": null,
+      "final": null,
+      "source": "llm",
+      "introducer": "closed substack",
+      "unsure": true
+    },
+    "MATH2341": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "we write"
+    },
+    "MATH2368": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "write"
+    },
+    "MATH2593": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "let"
+    },
+    "MATH2594": {
+      "role_now": null,
+      "final": "constraint",
+      "source": "llm",
+      "introducer": "and let"
+    }
+  }
+}

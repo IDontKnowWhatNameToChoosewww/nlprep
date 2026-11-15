@@ -1,0 +1,253 @@
+%===================
+%===================
+ \section{Convergence of harmonic maps rays}\label{sec:convergence:stretchrays}
+
+
+ In this section, we complete the proof of Theorem \ref{thm:HR:SR}.
+ To prove the theorem,  it will suffice by Theorem \ref{thm:generalized:stretchmap}  to prove that the family of harmonic maps $f_t:X_t\to Y$ converges in the sense of Section \ref{sec:limit:varingdomains}, as $X_t$ degenerates along the harmonic map dual ray $\HDR_{Y,\lambda}$. To this end, by Lemma \ref{lem:precompactness},  it suffices to show that every convergent sequence of the family $\{f_t:X_t\to Y\}_{t\geq 0}$ shares the same limit.  Let $f_{t_n}:X_{t_n}\to Y$ be an arbitrary convergent sequence with limit harmonic diffeomorphism $f_\infty:X_\infty\to Y\backslash\lambda_\infty$ for some geodesic lamination $\lambda_\infty$. 
+ 
+\subsection{Identifying limits of harmonic map rays with piecewise harmonic stretch lines}\label{sec:limit:HR:PSL} By Theorem \ref{thm:HR:limit:geodesic2}, any (divergent) sequence of harmonic map rays through a fixed point subconverges to a Thurston geodesic ray/line. The goal of this subsection is to identify that limit ray with some piecewise harmonic stretch ray/line. 
+Let $Y\in \T(S)$ be a fixed hyperbolic surface. Let $X_n\in\T(S)$ be a divergent sequence of Riemann surfaces such that the harmonic map rays $\HR_{X_n,Y}:[0,\infty)\to \T(S)$ converge to some Thurston geodesic $\mathbf{GR}:(0,\infty)\to \T(S)$. Note that our notation for the harmonic map rays sets $\HR_{X_n,Y}(1)\equiv Y$. Let $f_{n,t}:X_n\to \HR_{X_n,Y}(t)$ be the harmonic diffeomorphism in the given homotopy class.
+\begin{proposition}\label{prop:limit:HR:PSL}
+  With the notation and assumption as above, there exists a subsequence of $X_n$, still denoted by $X_n$ for simplicity, with the following properties.
+    \begin{enumerate}[(i)]
+        \item The sequence $f_{n,1}: X_n\to Y$ converges to a harmonic diffeomorphism $f_{\infty,1}:X_\infty\to Y\backslash\lambda$ for some punctured Riemann surface $X_\infty$ and some chain recurrent geodesic lamination $\lambda\subset Y$.
+        \item The limit geodesic $\mathbf{GR}:(0,\infty)\to \T(S)$ is the piecewise harmonic stretch line $\PSL_{Y,\lambda,f_{\infty,1}}:(0,\infty)\to\T(S)$ defined by the triple $(Y,\lambda,f_{\infty,1})$.
+        \item For any $s>0$, the sequence $f_{n,s}: X_n\to \HR_{X_n,Y}(s)$ converges to a harmonic diffeomorphism $f_{\infty,s}:X_\infty\to \mathbf{GR}(t)\backslash\lambda$ such that the Hopf differentials satisfy $\Hopf(f_{\infty,s})=s\Hopf (f_{\infty,1})$.
+        \item For any $0<s<t$, the sequence $f_{n,t}\circ (f_{n,s})^{-1}: \HR_{X_n,Y}(s)\to \HR_{X_n,Y}(t)$  converges to a  $\sqrt{t/s}$-Lipschitz homeomorphism $\mathbf{GR}(s)\to \mathbf{GR}(t)$ that  extends $f_{\infty,t}\circ (f_{\infty,s})^{-1}:\mathbf{GR}(s)\backslash\lambda\to \mathbf{GR}(t)\backslash\lambda$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+   We begin with an outline of the argument. By Lemma \ref{lem:precompactness}, the sequence $f_{n,1}: X_n\to Y$ (sub)converges to a harmonic diffeomorphism $f_{\infty,1}:X_\infty\to Y\backslash\lambda$ for some punctured Riemann surface $X_\infty$ and some chain recurrent geodesic lamination $\lambda\subset Y$.
+   We inherit a complication from this construction: the surface $X_\infty$ is a punctured surface and the limiting map $f_{\infty,1}$ of the sequence $f_{n,1}:X_{n}\to Y$ of maps, takes values in the open surface $Y\setminus \lambda$; in particular, the lamination $\lambda$ is not in the image, so there is no {\it a priori} extension of the image $Y\setminus \lambda$ to the full surface $Y$.
+
+ We observe that the identical issue arises elsewhere along the Thurston geodesic $\mathbf{GR}$:  for $Y_{n,s}=\HR_{X_n,Y}(s)\in\HR_{X_{n},Y}$ along the ray $\HR_{X_{n},Y}$, we have 
+$\lim\limits_{n\to\infty} Y_{n,s}=\mathbf{GR}_s$ (again because of the overall subconvergence of rays to a geodesic), but the limiting map
+$f_{n,s}:X_{n}\to Y_{n,s}$ has limit 
+$f_{\infty,s}:X_\infty\to \mathbf{GR}_s\backslash\lambda$ (with limit Hopf differential $s \Hopf(f_\infty)$) -- here we note again that the image is a subdomain $\mathbf{GR}_s\backslash\lambda$ of $\mathbf{GR}_s$.
+
+
+
+
+
+Now,  the Thurston geodesic $\mathbf{GR}_s$ has (noncanonical) corresponding  homeomorphisms  $\mathbf{L}_s:\mathbf{GR}_1 \to \mathbf{GR}_s$ which stretch exactly $\sqrt{s}$ along $\lambda$. (Here, we shall choose $\mathbf{L}_s$ as the limit of $f_{n,s}\circ(f_{n,1})^{-1}:Y\to Y_{n,s}$.)
+Separately, because  $\mathbf{GR}_s$ is a compact surface, there is also an obvious extension $\mathbf{Ext}_s: \mathbf{GR}_s\setminus \lambda \to \mathbf{GR}_s$ (by continuity) of $\mathbf{GR}_s\setminus \lambda$ across $\lambda$ to $\mathbf{GR}_s$.  (When we carry out this plan, it will be convenient to realize this extension by taking limits along the images of the leaves of the vertical foliation of $\Hopf(f_{\infty,s})$. Equivalently, we will describe the extended foliation on $\mathbf{GR}_s$ of the pushforward of the vertical foliation of $\Hopf(f_{\infty,s})$ on $\mathbf{GR}_s\backslash\lambda$.)
+
+Analogously, in terms of the harmonic maps, on the one hand, there is also a well-defined deformation of $f_{\infty,s}$ from $f_{\infty}$ obtained by scaling the Hopf differentials, i.e. $\Hopf(f_{\infty,s})=s\Hopf(f_{\infty})$.
+In contrast to the case in the previous paragraph of the Thurston geodesic, there is however, not an immediately apparent extension of either $f_{\infty,s}$ or $f_{\infty}$ across any punctures.
+
+ Thus, to prove (ii) in the proposition, evidently what we must show is that 
+ \begin{equation}\label{eq:commutation1}
+     \mathbf{L}_s(Y_1)= \mathbf{L}_s \circ \mathbf{Ext}_1 \circ f_{\infty,1} (X_\infty) = \mathbf{Ext}_s\circ\mathbf{L}_s \circ f_{\infty, 1}(X_\infty);
+ \end{equation}
+  here we note that in the right hand side, we have that $f_{\infty, 1}(X_\infty)$ has image $\mathbf{GR}_1 \setminus \lambda$, so that $\mathbf{L}_s$ is acting on the complement of the lamination $\lambda$, while on the left-hand side, we will have $\mathbf{L}_s$ acting on the extension of $f_{\infty, 1}(X_\infty)$, and so acts as a homeomorphism of a compact surface. This commutation relation \eqref{eq:commutation1} allows us to identify the limit geodesic ray $\mathbf{GR}$ with the piecewise harmonic stretch ray defined by $(Y,\lambda,X_\infty, f_\infty)$ and complete the proof.
+
+As a final remark, we note that we may expand the last displayed commutation relation between $\mathbf{L}$ and $\mathbf{Ext}$ and see it as an interchange of limits.  In particular, the map $\mathbf{L}_s$ may be realized as the limit of the maps $f_{n,s} \circ [f_{n,1}]^{-1}: Y \to Y_{n,s}$.  On the complement of the lamination $\lambda$, that composition limits on $f_{\infty, s} \circ [f_{\infty,1}]^{-1}: Y \setminus \lambda \to Y_s \setminus \lambda$.  This then reduces what we must prove to a statement about the extension map $\mathbf{Ext}$. 
+
+This relates to the correspondence, across the puncture(s), between the ends of the vertical trajectories of $\Hopf(f_{\infty,s})$ (itself the limit of $\Hopf(f_{n,s})$): we must show that the extension map $\mathbf{Ext}$, obtained as above by continuity across the lamination $\lambda$ is also obtained as the (well-defined) limit of the image under $f_{\infty,s}$ of corresponding ends of the vertical trajectories we just described.  [Put another way as an interchange of \enquote{temporal} and \enquote{spatial} limits of vertical leaves of Hopf differentials, because the vertical trajectories of $\Hopf(f_{n, s})$ realize the extension across $\lambda$ for the image $f_{n,s}(X_{n})$, we need to show that that limiting (in $n$) extension map across $\lambda$ of the image under $f_{n,s}(X_{n})$ of a vertical leaf of $\Hopf(f_{n,s})$ agrees with the (spatial) limit along the (disconnected) image of the end of that limiting corresponding  vertical leaf of $\Hopf(f_{n, s})$.]
+
+
+
+\bigskip
+We now fill in the details of this sketch.
+
+ By Lemma \ref{lem:precompactness}, any sequence of maps $f_{n}:X_{n}\to Y$ contains a convergent subsequence, still denoted by the same notation for simplicity, which converges to a harmonic diffeomorphism $f_{\infty,1}:X_\infty\to Y\backslash\lambda$ for some punctured Riemann surface $X_\infty$ and some chain recurrent geodesic lamination $\lambda\subset Y$. This proves the conclusion item (i).
+ 
+   
+
+
+  We next address item (iii). By Theorem \ref{thm:generalized:stretchmap}\footnote{In this argument, we will use 
+  statements (a) and (b) of Theorem~\ref{thm:generalized:stretchmap} that we proved in Section~\ref{sec:stretchline:construction}; we will not use the claim on analyticity in Theorem~\ref{thm:generalized:stretchmap} 
+  relying on Lemma~\ref{lem:analyticity1}, whose proof we deferred until just after the present proof.}, the harmonic diffeomorphism  $f_{\infty,1}:X_\infty\to Y\setminus\lambda$ defines a piecewise harmonic stretch line $\PSL_{Y,\lambda,f_{\infty,1}}:(0,\infty)\to\T(S)$ such that the Hopf differential $\Hopf(f_{\infty,s}')$ of the induced harmonic diffeomorphism $f'_{\infty,s}:X_\infty\to \PSL_{Y,\lambda,f_{\infty,1}}(s)\backslash\lambda$ satisfies
+\begin{equation}\label{eq:Hopf:infty:s:prime1}
+    \Hopf(f'_{\infty,s})=s \Hopf(f_{\infty,1}).
+\end{equation}
+Note that $\PSL_{Y,\lambda,f_{\infty,1}}(1)=Y$  and $f_{\infty,1}'=f_{\infty,1}$.  
+
+Now, by Lemma \ref{lem:glue:foliation}, we note the crucial point that the pushforward of the vertical foliation of $\Hopf(f_{\infty,s}')$ on $\PSL_{Y,\lambda,f_{\infty,1}}(s)\backslash\lambda$ extends to a unique measured foliation $V_s$ on $\PSL_{Y,\lambda,f_{\infty,1}}(s)$.  From the construction of  the piecewise harmonic stretch lines (cf. the second paragraph in the proof of Theorem \ref{thm:generalized:stretchmap} in Section \ref{subsec:construction:PSL}), we see that
+\begin{equation}\label{eq:vert:s11}
+	V_s=\sqrt{s}V_1.
+\end{equation} 
+
+
+
+
+ By assumption, the family of harmonic map rays $\HR_{X_n,Y}:[0,\infty)\to \T(S)$  locally uniformly converges to the Thurston geodesic ray $\mathbf{GR}:(0,\infty)\to\T(S)$. To simplify notations, we set $\mathbf{GR}_s=\mathbf{GR}(s)$. Note that $\mathbf{GR}_1=Y$. For $s>0$, let $Y_{n,s}=\HR_{X_n,Y}(s)\in\HR_{X_{n},Y}$ be the hyperbolic surface such that the Hopf differential of the harmonic diffeomorphism $f_{n,s}:X_{n}\to Y_{n,s}$ is $s\Hopf (f_{n,1})$. Then $\mathbf{GR}_s=\lim\limits_{n\to\infty} Y_{n,s}$. Furthermore,  combining the fact that $f_{n,1}:X_{n}\to Y$ converges to $f_{\infty,1}:X_\infty\to Y\backslash\lambda$, the fact that $\Hopf(f_{n,s})=s \Hopf(f_{n,1}) $ for all $s>0$, and the assumption that $\HR_{X_{n},Y}:[0,\infty)\to \T(S)$ converges to $\mathbf{GR}:(0,\infty)\to\T(S)$ locally uniformly, we see that $f_{n,s}:X_{n}\to Y_{n,s}$ \emph{subconverges} to a (not necessarily surjective) harmonic map $f_{\infty,s}:X_\infty \to \mathbf {GR}_s$ with $\Hopf(f_{\infty,s})=s\Hopf(f_{\infty,1})$. Note that by the second bullet property in Lemma \ref{lem:precompactness}, the geodesic lamination $\lambda$ satisfies: 
+   \begin{equation}
+       \lambda =\lim\limits _{R\to\infty}\lim\limits_{n\to\infty}\overline{f_{n,1} ( X_{n}\backslash\mathscr{P}_{R}(\Hopf(f_{n,1})))},
+   \end{equation} where  $\mathscr P_R(\Hopf(f_{n,1}))$ is the Minsky polygonal region of the Hopf differential $\Hopf(f_{n,1})$. Combining Theorem \ref{thm:Minsky:traintrack} and the fact (Lemma \ref{lem:1:lip}) that $f_{n,s}\circ (f_{n,1})^{-1}$ is a $\sqrt{s}$ Lipschitz homeomorphism homotopic to the identity, we see that 
+   \begin{equation}
+       \lambda =\lim\limits _{R\to\infty}\lim\limits_{n\to\infty}\overline{f_{n,s} ( X_{n}\backslash\mathscr{P}_{R}(\Hopf(f_{n,1})))}.
+   \end{equation}
+   
+   Applying a similar argument as in the proof of Lemma \ref{lem:precompactness} shows that the image  $f_{\infty,s}(X_\infty)$ is exactly $\mathbf{GR}_s\backslash\lambda$ and that $f_{\infty,s}$ is injective. In summary, the harmonic map $f_{\infty,s}:X_\infty\to\mathbf{GR}_s\backslash\lambda$ is a diffeomorphism with Hopf differential
+   \begin{equation}
+       \label{eq:Hopf:infty:prime:f}\Hopf(f_{\infty,s})=s\Hopf(f_{\infty,1}).
+   \end{equation} 
+   Combined with \eqref{eq:Hopf:infty:s:prime1} and Theorem \ref{thm:parametrization} (with respect to the principal part of $s\Phi$ at the punctures of $X_\infty$), this implies that $\mathbf{GR}_s\backslash\lambda=\PSL_{Y,\lambda,f_{\infty,1}}(s)\backslash \lambda$ and that $f_{\infty,s}=f_{\infty,s}'$. In particular, for any fixed $s$, the map $f_{\infty,s}$ obtained as a limit of a subsequence in $n$ of $f_{n,s}$, is independent of the choice of a convergent subsequence (in $n$) of $f_{n,s}:X_n\to Y_{n,s}$. Hence,  the sequence $f_{n,s}:X_n\to Y_{n,s}$ converges to $f_{\infty,s}:X_\infty \to \mathbf{GR}_s\backslash\lambda$.  This proves the conclusion item (iii) of the proposition. 
+   
+    To finish the proof of the identification $\mathbf{GR}_s=\PSL_{Y,\lambda,f_{\infty,1}}(s)$, it remains to show that $\mathbf{GR}_s\backslash\lambda$ extends to $\mathbf{GR}_{s}$ in the same way as $\PSL_{Y,\lambda,f_{\infty,1}}(s)\backslash\lambda$ extends to $\PSL_{Y,\lambda,f_{\infty,1}}(s)$. In other words, we need to show that the extended foliation $\mathbf{V}_s$ on $\mathbf{GR}_s$ of the pushforward of the vertical foliation of $\Hopf(f_{\infty,s})$ on $\mathbf{GR}_s\backslash\lambda$ is identical to extended foliation ${V}_s$ on $\PSL_{Y,\lambda,f_{\infty,1}}(s)$ of the pushforward of the vertical foliation of $\Hopf(f_{\infty,s}')$ on $\PSL_{Y,\lambda,f_{\infty,1}}\backslash\lambda$. Recall that by \eqref{eq:vert:s11}, we have $V_s=\sqrt{s}V_1$.  Note further that $\mathbf{GR}_1=Y=\PSL_{Y,\lambda,f_{\infty,1}}(1)$, so $\mathbf{V}_1=V_1$. In view of these two identities, to prove $\mathbf{V}_s=V_s$, it suffices to show that $\mathbf{V}_s=\sqrt{s}\mathbf{V}_1$.   
+
+For $s\geq 1$, from the construction of harmonic map rays, we see that the composition map $f_{n,s}\circ (f_{n,1})^{-1}:Y\to Y_{n,s}$, which is a $\sqrt{s}$ Lipschitz homeomorphism,  sends leaves on $Y$ of the pushforward of the vertical foliation of the Hopf differential $\Hopf(f_{n,1})$ by $f_{n,1}$ to corresponding leaves on $Y_{n,s}$ of the pushforward of the vertical foliation of the Hopf differential $\Hopf(f_{n,s})=s \Hopf(f_{n,1})$ by $f_{n,s}$. Recall that $\lim_{n\to\infty}Y_{n,s}=\mathbf{GR}_s$. On the one hand, being $\sqrt{s}$ Lipschitz uniformly implies that $f_{n,s}\circ (f_{n,1})^{-1}:Y\to Y_{n,s}$ {\it subconverges} to a $\sqrt{s}$ Lipschitz map from $Y$ to $\mathbf{GR}_s$.  On the other hand, by the conclusion item (iii) proved above, for any $s\geq1$, we have $f_{n,s}$ converges to $f_{\infty,s}$ as $n\to\infty$. Hence the restriction $f_{n,s}\circ (f_{n,1})^{-1}|_{Y\backslash\lambda} $ converges to $f_{\infty,s}\circ (f_{\infty,1})^{-1}:Y\backslash\lambda\to \mathbf{GR}_{s}\backslash\lambda$. Furthermore, by Theorem \ref{thm:HR:limit:geodesic2}, any limit of $f_{n,s}\circ (f_{n,1})^{-1}:Y\to Y_{n,s}$ stretches  $\lambda$ by the factor $\sqrt{s}$.  Therefore, the limit map of any convergent subsequence of the sequence $f_{n,s}\circ (f_{n,1})^{-1}:Y\to Y_{n,s}$ is the $\sqrt{s}$-Lipschitz homeomorphism $\mathbf{L}_s: Y\to \mathbf{GR}_s$ that  extends the limit composition map $f_{\infty,s}\circ (f_{\infty,1})^{-1}:Y\backslash\lambda\to \mathbf{GR}_{s}\backslash\lambda$, proving that $f_{n,s}\circ (f_{n,1})^{-1}$ converges to $\mathbf{L}_s$ and establishing the conclusion item (iv). 
+Now, we also conclude from these considerations that
+the limit homeomorphism $\mathbf{L}_s: Y\to \mathbf{GR}_s$ sends leaves on $Y$ 
+   of the extended foliation $\mathbf V_1$ (of the pushforward of the vertical foliation of the Hopf differential $\Hopf(f_{\infty,1})$ by $f_{\infty,1}$) to corresponding leaves on $\mathbf{GR}_s$ of the extended foliation $\mathbf V_s$ (of the pushforward of the vertical foliation of the Hopf differential $\Hopf(f_{\infty,s})=s \Hopf(f_{\infty,1})$ by $f_{\infty,s}$). (In other words, this establishes the commutation relation \eqref{eq:commutation1}.) This implies that \begin{equation}\label{eq:vert:s1:bf1}
+	\mathbf V_s=\sqrt{s}\mathbf V_1,
+\end{equation}
+ where the factor $\sqrt{s}$ is due to the identity $\Hopf(f_{\infty,s})=s\Hopf(f_{\infty,1})$.  This completes the proof that $\mathbf{GR}_s=\PSL_{Y,\lambda,f_{\infty,1}}(s)$ for $s\geq 1$.  The proof for $0<s<1$ is similar. Therefore, $\mathbf{GR}_s=\PSL_{Y,\lambda,f_{\infty,1}}(s)$ for $s>0$, establishing the conclusion item (ii). The proof is now complete.    
+\end{proof}
+
+
+  \begin{proof}[Proof of Lemma \ref{lem:analyticity1}] Let $\eta$ be  the horizontal foliation of $\Phi$. Note that the  pushforward ${f_t}_* (t\eta)$ of $t\eta$ via  ${f_t}:{X}\backslash D\to {Y}_t$ is an admissible measured foliation on ${Y}_t$. (See Definition \ref{def:admissibility:general} of \enquote{admissible measured foliations}.) Consider $t=1$.
+      By Proposition \ref{prop:appendix:convergence}, there exist
+      \begin{itemize}
+          \item[(i)] a closed hyperbolic surface $W$ and a chain recurrent geodesic lamination $\lambda$ on $W$ such that $W\backslash\lambda$ is the union of two or four isometric copies of (the crowned surface) ${Y}$,
+          \item[(ii)] a sequence of Riemann surfaces $X_n\in\T(W)$ and harmonic diffeomorphisms $h_n:X_n\to W$ homotopic to the identity such that $h_n$ converges to a harmonic diffeomorphism $h_\infty:X_\infty\to W\backslash\lambda$ (in the sense of Definition \ref{defn:limitharmonicmap}) from some punctured Riemann surface $X_\infty$, such that
+           on each component $X_\infty'$ of $X_\infty$,  the horizontal measured foliation of the Hopf differential of the restriction to $h_\infty|_{X_\infty'}:X_\infty'\to  Y$ is exactly $\eta$. 
+      \end{itemize} 
+      Combining the second property with Theorem \ref{thm:minimalgraph:uniqueness}, we see that 
+      \begin{equation}
+        \label{eq:limit:f:inf}X'_\infty={X}\backslash D \text{ and }  h_\infty|_{X_\infty'}={f_1}.
+      \end{equation}
+
+      Now consider the sequence of harmonic map rays $\HR_{X_n,W}:[1,\infty)\to\T(W)$.  In particular, $\HR_{X_n,W}(1)=W$ for all $n$. By Theorem \ref{thm:HR:limit:geodesic2}, there exists a convergent subsequence of $\HR_{X_n,W}$, still denoted by $\HR_{X_n,W}$ for simplicity, that locally uniformly converges to some Thurston geodesic. By Proposition \ref{prop:limit:HR:PSL}, that limit geodesic is the piecewise harmonic stretch line $\PSL_{W,\lambda,h_{\infty}}:(0,\infty)\to\T(W)$ defined by the triple $(W,\lambda,h_{\infty})$.  Let $g_{n,t}:X_n\to \HR_{X_n,W}(t)$ be the harmonic diffeomorphism in the given homotopy class.   Then by Lemma \ref{lem:1:lip}, for each $t>s>0$, the composition map 
+      \begin{equation*}
+          g_{n,t}\circ (g_{n,s})^{-1}:\HR_{X_n,W}(s)\to \HR_{X_n,W}(t)
+      \end{equation*}
+      is a $\sqrt{t/s}$-Lipschitz homeomorphism. 
+
+      By Lemma \ref{lem:analyticity2}, for each $n$, the harmonic map ray $\HR_{X_n,W}:[1,\infty)\to \T(W)$ is real analytic. Therefore, as the (locally uniform) limit of $\HR_{X_n,W}$, the piecewise harmonic stretch line $\PSL_{W,\lambda,h_\infty}:(0,\infty)\to\T(W)$ is also real analytic in $t>0$.  Note that the proof of Lemma \ref{lem:analyticity2} proves that the pullback metric (see \eqref{eq:pullback:t})  of the hyperbolic metric of $\HR_{X_n,W}(t)$ via the harmonic diffeomorphism $g_{n,t}:X_n\to \HR_{X_n,W}(t)$ is real analytic in $t>0$.
+     According to \cite[Theorem 3.1]{EL81} (see also \cite[Proposition 3.3]{Slegers}), we see that the family of harmonic diffeomorphisms $g_{n,t}$ is also real analytic in $t>0$. In particular, the composition map $ g_{n,t}\circ (g_{n,s})^{-1}:\HR_{X_n,W}(s)\to \HR_{X_n,W}(t)$ is real analytic in $t\in(s,\infty)$. By Proposition \ref{prop:limit:HR:PSL} (iii), we see that the sequence of harmonic diffeomorphisms $g_{n,t}:X_n\to \HR_{X_n,W}(t)$ converges to a harmonic diffeomorphism $g_{\infty,t}:X_\infty\to \PSL_{W,\lambda,h_\infty}(t)\backslash\lambda$ such that the Hopf differentials  satisfy 
+     \begin{equation}\label{eq:Hopf:infty:gh}
+         \Hopf(g_{\infty,t})=t \Hopf (h_\infty).
+     \end{equation}
+      By Proposition \ref{prop:limit:HR:PSL} (iv), the sequence of $\sqrt{t/s}$-Lipschitz homeomorphisms 
+     $g_{n,t}\circ (g_{n,s})^{-1}$ converges to a $\sqrt{t/s}$-Lipschitz homeomorphism $$\mathbf{L}_{s,t}:\PSL_{W,\lambda,h_\infty}(s)\to \PSL_{W,\lambda,h_\infty}(t)$$ that 
+     extends $g_{\infty,t}\circ (g_{\infty,s})^{-1}:\PSL_{W,\lambda,h_\infty}(s)\backslash\lambda\to \PSL_{W,\lambda,h_\infty}(t)\backslash\lambda$. 
+     Combined with the fact that $\HR_{X_n,W}:(0,\infty)\to\T(S)$ locally uniformly converges to $\PSL_{W,\lambda,h_\infty}:(0,\infty)\to \T(W)$, this implies that the limit lipschitz homeomorphism $\mathbf{L}_{s,t}:\PSL_{W,\lambda,h_\infty}(s)\to \PSL_{W,\lambda,h_\infty}(t)$ is also real analytic in $t\in(s,\infty)$. In particular, the restriction map $g_{\infty,t}\circ (g_{\infty,s})^{-1}:\PSL_{W,\lambda,f_\infty}(s)\backslash\lambda\to \PSL_{W,\lambda,f_\infty}(t)\backslash\lambda$ is also real analytic in $t\in(s,\infty)$. 
+ Combining \eqref{eq:limit:f:inf}, \eqref{eq:Hopf:infty:gh}, and  Theorem \ref{thm:parametrization}, we see that $\PSL_{W,\lambda,f_\infty}(t)\backslash\lambda$ is the union of two or four isometric copies of ${Y}_t$, and that on each component $X_\infty'$ ($={X}\backslash D$ by \eqref{eq:limit:f:inf}) of $X_\infty$, we have $g_{\infty,t}|_{X_\infty'}={f_t}$. In particular, on each component of $\PSL_{W,\lambda,h_\infty}(1)\backslash\lambda$, which is also rewritten as $W\backslash\lambda$, the restriction of the limit map $\mathbf{L}_{s,t}: \PSL_{W,\lambda,h_\infty}(s)\to \PSL_{W,\lambda,h_\infty}(t)$ coincides with the composition map ${f_t}\circ ({f_s})^{-1}:{Y}_s\to {Y}_t$. Therefore, 
+ the analyticity of $\mathbf{L}_{s,t}$ and the ray $\PSL_{W,\lambda,f_\infty}:(0,\infty)\to \T(W)$ implies that the surface ${Y}_t$  and the map ${f_t}\circ ({f_s})^{-1}:{Y}_s\to {Y}_t$ along with its Lipschitz homeomorphic extension from the closure of ${Y_s}$ to the closure of ${Y_t}$ (either obtained from  Lemma \ref{lem:bounded:lip} or induced from $\mathbf{L}_{s,t}$) are real analytic in $t\in(s,\infty)$. The analyticity of ${f_t}$ follows by precomposing ${f_t}\circ ({f_s})^{-1}$  by ${f_s}$. This completes the proof. 
+  \end{proof}
+
+The proof of Theorem \ref{thm:generalized:stretchmap} is now complete.
+
+%========
+\subsection{Identifying the limit horizontal foliation}
+ We now turn to the proof of Theorem \ref{thm:HR:SR}.  To begin, let $X_{t_n}\in\HDR_{Y,\lambda}$ and $f_{t_n}:X_{t_n}\to Y$ be an arbitrary convergent sequence with limit  harmonic diffeomorphism $f_\infty:X_\infty\to Y\backslash\lambda_\infty$ for some geodesic lamination $\lambda_\infty$ (Lemma \ref{lem:precompactness}). 
+  
+
+ \begin{lemma}\label{lem:topology:limit} With the notations introduced as above, we have $\lambda_\infty=\lambda$.  
+ \end{lemma}
+ 
+ \begin{proof}   
+   Let $\mathscr P_{R_n}(\Phi_{t_n})$ be the Minsky's polygonal region on $X_{t_n}$ with  $t_n\to\infty$ and $R_n:=t_n^{1/4}\to\infty$ as $n\to\infty$. Then by Theorem \ref{thm:Minsky:traintrack} the complement $f_{t_n}(X_{t_n}-\mathscr P_{R_n}(\Phi_{t_n}))$ is contained in an $\epsilon_n$ neighbourhood of $\lambda$ on $Y$, where $\epsilon_n\to0$ as $n\to\infty$. Hence $\lambda_\infty\subset\lambda$ and $f_\infty(X_\infty)\supset Y-\lambda$.   For the other direction, consider the  minimal components of $\lambda$, denoted by $\lambda^i,\cdots,\lambda^k$. Note that the horizontal foliation of $\Phi_{t_n}$ is $t_n\lambda$. Let $X^1_{t_n},\cdots, X^k_{t_n}$ be the complementary components of the critical graph (.cf Definition \ref{def:critical:graph}) of the horizontal foliation of $\Phi_{t_n}$, labelled in such a way that   the restriction to $X^i_{t_n}$ of the horizontal foliation of $\Phi_{t_n}$ corresponds to the minimal component $t_n\lambda^i$ of $t_n\lambda$.   By \eqref{eq:phi:length:component}, we see that $2\|\Phi_{t_n}|_{X^i_{t_n}}\|\geq \ell_Y(t_n\lambda^i)-C$ for some constant $C$.
+    Recall that $R_n=t_n^{1/4}$.  By the item (v) of Theorem \ref{thm:Minsky:polygon}, the area of $\mathscr P_{R_n}(\Phi_{t_n})$ is at most $c\sqrt{t_n}$, which is much less than $\|\Phi_{t_n}|_{X^i_{t_n}}\|$. Hence,  the subsurface ${X^i_{t_n}}$ is not contained in $\mathscr P_{R_{t_n}}(\Phi_{t_n})$. In particular, from the item (vi) of Theorem \ref{thm:Minsky:polygon}, we see that there exists a  horizontal leaf segment $l^i_{t_n}$  of $ \Phi_{t_n}|_{X^i_{t_n}}$ in the boundary of  $\mathscr P_{R_{t_n}}(\Phi_{t_n}))$ with length $|l^i_{t_n}|\geq K_3R_n=K_3 t_n^{1/4}$ for some constant $K_3$. By Theorem \ref{thm:Minsky:traintrack}, the image $f_{t_n}(l^i_{t_n})$ is nearly a geodesic segment contained in the $\epsilon_n$ neighbourhood of the minimal component $t_n\lambda^i$. That $\lambda^i$ is minimal and that $t_n\to\infty$ imply that  $f_{t_n}(l^i_{t_n})$ converges to the whole component $\lambda^i$ as $n\to\infty$.  Therefore, the limit lamination $\lambda_\infty$, which is the limit of $f_{t_n}(X_{t_n}-\mathscr P_{R_{t_n}}(\Phi_{t_n})) $ as $n\to\infty$, contains $\lambda$. Combined with the discussion in the beginning of the proof, this proves that $\lambda_\infty=\lambda$. 
+ \end{proof}
+ 
+  
+ A direct consequence of the above lemma is that $X_\infty$ and $Y\backslash\lambda$ are homeomorphic. Let $Y^1,\cdots, Y^m$ be the components of $Y\backslash\lambda$. Let  $X_\infty=X^1\cup X^2\cup\cdots\cup X^m$ with $X^i$ homeomorphic to $Y^i$. Set $f^i:=f_\infty |_{X^i}$. 
+
+ 
+ \begin{lemma}\label{lem:hopf:limit}
+ The critical graph (Definition \ref{def:critical:graph}) of the Hopf differential $\Hopf(f^i)$ is connected. Moreover, the complement of the critical graph of $\Hopf(f^i)$  consists of half-infinite cylinders corresponding to the closed geodesic boundary components of $Y^i$ and half-planes corresponding to the ideal geodesic boundary components  of $Y^i$.
+ \end{lemma}
+ \begin{proof}
+ Let $\lambda^i$ be the horizontal measured foliation of $\Hopf(f^i)$.
+
+ \textbf{Claim 1: If $\lambda$ contains a simple closed curve $\alpha$, then the corresponding (maximal) cylinder component $A_{t_n}$ of the horizontal foliation of $\Hopf(f_{t_n})$ limits on two half-infinite cylinders on $\Hopf(f_\infty)$.}
+  As $n\to\infty$, the height of $A_{t_n}$ on $X_{t_n}$ goes to infinity. Combining with the Minsky's estimate (Theorem \ref{thm:Minsky:traintrack}), we see that the circumference of $A_{t_n}$ converges to half the hyperbolic length of the geodesic representative of $\alpha$ on $Y$, which is both finite and positive. Therefore the cylinder $A_{t_n}$ converges to two half-infinite cylinders on $X_\infty$ with circumferences equal to half the hyperbolic length of the geodesic representative of $\alpha$ on $Y$. This proves Claim 1.
+
+
+ \textbf{Claim 2: for each $i$, the measured foliation $\lambda^i$  has no compact components} (see section \ref{subsec:meromorphic:leaves} for definition). Otherwise, suppose that $\lambda^i$ contains a compact component $\lambda^i_0$. Since the horizontal foliation of $\Hopf(f_t)$ is simply $t\lambda$,  we see that  $\lambda^i_0$ has to be a component of $t\lambda$. Hence
+ the scaling $\frac{1}{t}\lambda^i_0$ is a component of $\lambda$, which goes to zero as $t$ goes to infinity. As a consequence, $\lambda^i_0$ is not a component of $\lambda$, which contradicts that $\lambda^i_0$ is a component of $t\lambda$. This proves Claim 2.
+
+ By claim 2, we see that each component of the complement of the critical graph of $\Hopf(f^i)$ in  $X^i$  is either a half-infinite cylinder, a half-plane, or an infinite strip.
+
+ \textbf{Claim 3: the complement of the critical graph of $\Hopf(f^i)$ contains no infinite-strip components} (see section \ref{subsec:meromorphic:leaves} for definition). Suppose to the contrary that the complement of the critical graph of $\Hopf(f^i)$ contains a component $C$ which is an infinite strip.  Let $\beta$ be a saddle connection in $C$ which connects two zeros $z^+,z^-$  of $\Hopf(f^i)$ belonging to different boundary components of $C$. Let $U$ be a $\delta$-neighbourhood of $\beta$ on $X^i$ under the flat metric $|\Hopf(f^i)|$ which contains no zeros of $\Hopf(f^i)$ other than $z^\pm$. Since the flat surface $(X_{t_n},\Hopf(f_{t_n}))$ converges to $(X_\infty,\Hopf(f_\infty))$, there exists a sequence of approximating maps $\eta_{t_n}:U\to X_{t_n}$ homeomorphic to the corresponding images such that
+ \begin{itemize}
+     \item $\eta_{t_n}(z^\pm)$ are zeros of $\Hopf(f_{t_n})$, and
+    \item
+      the pullback metrics $\eta_{t_n}^*(|\Hopf(f_{t_n})|$ converge to the restriction of $|\Hopf(f^i)|$ to $U$.
+ \end{itemize}
+ (Here note that there may be many choices for $\eta_{t_n}(z^\pm)$, say if multiple zeroes of $\Hopf(f_{t_n})$ converge to $z^\pm$: the precise choice will not be important in what follows.)
+  The assumption that $U$ contains no zeros of $\Hopf(f^i)$ other than $z^\pm$ implies that as $n$ goes to infinity, every zero contained in the image $\eta_{t_n}(U)$ would collapse to $z^+$ or $z^-$. Since $\beta$ is a geodesic segment which contains no zeros of $\Hopf(f_\infty)$ in the interior, we may modify $\eta_{t_n}$ so that  the geodesic representative of $\eta_{t_n}(\beta)$  is also a saddle connection for large enough $n$. Let us fix such a large enough $\mathbf{\bar n}$.  It then follows from the recurrence property of leaves of measured foliations on closed surfaces  that there exists a closed curve $\gamma$ which is a concatenation of a horizontal leaf segment $\zeta_{t_\mathbf{\bar n}}$ and  a subset segment $\xi_{t_\mathbf{\bar n}}$ of $\eta_{t_\mathbf{\bar n}}(\beta)$ centered near the midpoint of $\eta_{t_{\mathbf{\bar n}}}(\beta)$ and with length $0<|\xi_{t_\mathbf{\bar n}}|<|\beta|/2$ (that $0<|\xi_{t_\mathbf{\bar n}}|$ follows from claim 1). In particular, the intersection number of $\gamma$ and the horizontal measured foliation of $\Hopf(f_{t_\mathbf{\bar n}})$, which is equivalent to $t_\mathbf{\bar n}\lambda$, satisfies:
+  $$ 0<i(\gamma,{t_\mathbf{\bar n}}\lambda)<|\xi_{t_\mathbf{\bar n}}|<|\beta|/2. $$
+  Therefore,
+  \begin{equation}\label{eq:gamma:intersection:number}
+      i(\gamma,t_n\lambda)=\frac{t_n}{{t_\mathbf{\bar n}}}i(\gamma,{t_\mathbf{\bar n}}\lambda)\to\infty, \text{ as } n\to\infty {\text{ because } \frac{t_n}{{t_\mathbf{\bar n}}} \to \infty }.
+  \end{equation}
+  Notice that for each $n>\mathbf{\bar n}$ the (topological) horizontal foliation of $\Hopf(f_{t_n})$ can be obtained from that of $\Hopf(f_{t_\mathbf{\bar n}})$ by a homeomorphism followed by a sequence of Whitehead moves. This implies that $\gamma$ can also be realized on $X_{t_n}$ as a concatenation of a horizontal leaf segment $\zeta_{t_n}$ and a subsegment $\xi_{t_{ n}}$ of $\eta_{t_{ n}}(\beta)$, which gives 
+  $$ i(\gamma,t_n\lambda)<|\eta_{t_n}(\beta)|\to |\beta|, \text{ as }n\to\infty. $$
+  This contradicts (\ref{eq:gamma:intersection:number}), completing the proof of Claim 3.
+
+  The lemma then follows from claim  1, claim 2, and claim 3.
+ \end{proof}
+  As a direct consequence of Lemma \ref{lem:hopf:limit}, we have
+
+ \begin{lemma}\label{lem:dual:tree}
+    The dual tree of the lift of the horizontal measured foliation of the Hopf differential $\Hopf(f^i)$ to the universal cover consists of exactly one vertex and countably many half-infinite edges corresponding to the boundary of $\widetilde{Y^i}$.
+ \end{lemma}
+
+ Consider the family of harmonic maps $f_t:X_t\to Y$ with Hopf differential $\Hopf(f_t)=\Phi_t$.  The image of $X_{t}\backslash\mathscr P_R(\Phi_t)$ under the map $f_t$ is a (thickened) train track we denote by $\tau_{t,R}$. An {\it $\epsilon$ train track} that carries $\lambda$ is a train track that carries $\lambda$ and is contained in the $\epsilon$ neighbourhood of $\lambda$.  
+  Combining Lemma \ref{lem:hopf:limit} and  Theorem \ref{thm:Minsky:traintrack}, we see that
+  
+   \begin{lemma}[Train-track approximation]\label{lem:TT:approximation}
+   For any $\epsilon>0$, there exists $T_0>0$  such that for any $t>T_0$, the train track $\tau_{t,t^{1/4}}$ in $Y$  corresponding to $X_t\backslash\mathscr{P}_{t^{1/4}}(\Phi_t)$ is an $\epsilon$ train track which carries $\lambda$.
+    \end{lemma}
+ \begin{proof} 
+ For any $\epsilon>0$, by Theorem \ref{thm:Minsky:traintrack}, there exists $T_0>0$ such that for any $t>T_0$ the thickened train track $\tau_{t,t^{1/4}}$,  being the image of $X_t\backslash \mathscr{P}_{t^{1/4}}(\Phi_t)$ under the harmonic diffeomorphism $f_t:X_t\to Y$, is contained in the $\epsilon$ neighbourhood of $\lambda$. It remains to show that $\tau_{t,t^{1/4}}$ carries $\lambda$.
+ 
+   By Lemma \ref{lem:hopf:limit}, there exists $T_0>0$ such that every non-critical horizontal leaf in $\mathscr{P}_{t^{1/4}}(\Phi_t)$ is
+   \begin{itemize}
+     \item either a closed leaf homotopic to one of the boundary components of $\mathscr{P}_{t^{1/4}}(\Phi_t)$, or
+     \item contained in a maximal leaf which is homotopic \textit{rel} $\partial_v \mathscr{P}_{t^{1/4}}(\Phi_t)$ to a horizontal boundary leaf of $\mathscr{P}_{t^{1/4}}(\Phi_t)$, where $\partial_v \mathscr{P}_{t^{1/4}}(\Phi_t)$ comprises the vertical boundary segments of $\partial\mathscr{P}_{t^{1/4}}(\Phi_t)$, or
+     \item contained in a horizontal strip of finite height.
+   \end{itemize}
+   For the third case, since all these strips are strips of $t\lambda$, the topological type of these strips stabilizes as $t\to\infty$.   Let $\mathrm{Strip}_t$ be such a strip. By Lemma \ref{lem:in:annulus}, each maximal leaf in $\mathrm{Strip}_t$ has length at least $K_3'R_t=K_3't^{1/4}$. By Theorem \ref{thm:Minsky:polygon}(v), it follows that $\mathrm{Strip}_t$ has height  $d_t\leq C't^{1/4}$.  Let $\beta_t$ be a saddle connection in $\mathrm{Strip}_t$ connecting the two distinct boundary  components of $\mathrm{Strip}_t$. Then, by the recurrence property of horizontal leaves of $\Phi_t$, there exists a closed curve $\gamma$ which is a concatenation of a subsegment $\beta'_t$ of $\beta_t$ and a leaf segment $\zeta_t$ of $t\lambda$ which is the horizontal foliation of $\Phi_t$. In particular, we have $0<i(\gamma,t\lambda)<d_t$. Equivalently, $0<i(\gamma,\lambda)<d_t/t$. Letting $t\to\infty$ yields $0<i(\gamma,\lambda)= 0$, which is impossible. So the third case can not happen. For the first two cases, the image of every non-critical horizontal leaf of $\mathscr{P}_{t^{1/4}}(\Phi_t)$ is carried by the train-track $\tau_{r,t^{1/4}}$ corresponding to $X_t\backslash\mathscr{P}_{t^{1/4}}(\Phi_t)$. Therefore, the train track $\tau_{t,t^{1/4}}$ carries $\lambda$ for all $t>T_0$.
+ \end{proof}
+  \remarks Note that for Hopf differentials and choices of size $R$ of Minsky regions in less restrictive settings than we are considering here, the train track $\tau$ in $Y$  corresponding to the complement of $\mathscr{P}_R$ is not sufficient to carry $\lambda$, because it may not carry those bi-infinite leaves which are contained in  $\mathscr{P}_R$.
+
+  We will use this lemma in Section~\ref{sec:convergence:Stretch-EarthquakeDisk}.
+
+
+
+%========
+ \subsection{Proof of Theorem \ref{thm:HR:SR} }
+\label{sec:proof:thm1}
+
+
+ \begin{proof}[Proof of Theorem \ref{thm:HR:SR}] The proof will be divided into two steps. In the first step, we will establish the convergence of harmonic map rays $\HR_{X_t,Y}$ when $X_t$ diverges along harmonic map dual rays. In the second step, we will identify the limit geodesic with the Thurston stretch line provided that the lamination $\lambda$ is maximal.  
+
+\textbf{Step 1: convergence when $X_t$ diverges along the harmonic map dual ray $\HDR_{Y,\lambda}$.} 
+
+
+ Let $X_t=\HDR_{Y,\lambda}(t)$. Consider the family of harmonic maps $f_t:X_t \to Y$. By Lemma \ref{lem:precompactness}, any sequence of maps $f_{t_n}:X_{t_n}\to Y$ contains a convergent subsequence. For each component $Y^i$ of $Y\backslash\lambda$,   by Lemma \ref{lem:dual:tree}, the dual tree of the lift on $\widetilde{Y^i}$ of the pushforward of the horizontal foliation of any limit Hopf differential is the regular tree with one vertex and countably many half-infinite edges corresponding to the boundary edges of $\widetilde{Y^i}$.
+ By Theorem \ref{thm:minimalgraph:uniqueness},
+  the limit harmonic maps of all convergent sequences of $f_t:X_t\to Y$ are the same, say $f_\infty:X_\infty\to Y\setminus\lambda$. By Theorem \ref{thm:HR:limit:geodesic2}, any sequence of the family of harmonic map rays $\HR_{X_t,Y}:[1,\infty)\to \T(S)$ contains a subsequence which locally uniformly converges to some Thurston geodesic ray.
+  However, by Proposition \ref{prop:limit:HR:PSL}, that limit Thurston geodesic ray of any convergent subsequence of $\HR_{X_t,Y}:[1,\infty)\to \T(S)$ is the piecewise harmonic stretch ray $\PSR_{Y,\lambda,f_\infty}:[1,\infty)\to\T(S)$ defined by $(Y,\lambda,f_\infty)$. (Note that $\HR_{X_t,Y}:[1,\infty)\to \T(S)$ is the subray of $\HR_{X_t,Y}:[0,\infty)\to\T(S)$  starting from $Y$ and that $\PSR_{Y,\lambda,f_\infty}$ is the subray of $\PSL_{Y,\lambda,f_\infty}$ starting from $Y$.)
+  Hence, the family of harmonic map rays $\HR_{X_t,Y}$ converges to the piecewise harmonic stretch ray $\PSR_{Y,\lambda,f_\infty}$ (independent of the choice of subsequences). That the convergence is locally uniform follows from Theorem \ref{thm:HR:limit:geodesic}.
+
+
+ 
+  
+   \bigskip\textbf{Step 2: identifying the limiting geodesic with the Thurston stretch line for maximal geodesic laminations.} This follows from Lemma \ref{lem:id:PSR:SR} and completes the proof.
+ \end{proof}
+
+
+For convenience of a later reference, we summarize the following result from the discussion in step 1 of the proof of Theorem \ref{thm:HR:SR}. Let $Y\in\T(S)$ be a hyperbolic surface and let $\lambda$ be a measured geodesic lamination on $Y$. Let $\eta$ be the admissible measured foliation (Definition \ref{def:admissibility:general}) on $Y\backslash\lambda$ that comprises half-infinite cylinders foliated by closed leaves parallel to closed geodesic boundary components of $Y\backslash\lambda$ and half-planes foliated by bi-infinite leaves parallel to ideal boundary geodesics of $Y\backslash\lambda$. 
+\begin{theorem}\label{thm:unique:eta}
+Let $Y,\lambda,\eta$ be as above. 
+    Then there exists a unique (possibly disconnected) punctured Riemann surface $X_\infty$, homeomorphic to $Y\backslash\lambda$, and a unique harmonic diffeomorphism $f_\infty:X_\infty\to Y\backslash\lambda$, homotopic to the identity map, such that the pushforward to $Y\backslash\lambda$ of the horizontal foliation of the Hopf differential of $f_\infty$ is measure equivalent to $\eta$.
+\end{theorem}
+
+
+
+
+We close this section with a discussion when $X_t$ diverges along a Teichm\"uller geodesic. 
+\begin{theorem}\label{thm:convergence:TR}
+    Let $Y\in\T(S)$ and let $\lambda$ be a maximal measured geodesic lamination on $Y$. Let $X_t\in\TR_{Y,\lambda}$. Then the path of harmonic map rays $\HR_{X_t,Y}$ converges to the Thurston stretch line $\SL_{Y,\lambda}$.
+\end{theorem}
+\begin{proof} 
+ By Theorem \ref{thm:HR:limit:geodesic2}, for any divergent sequence $X_{t_n}\in \TR_{Y,\lambda}$, the sequence  $\HR_{X_{t_n},Y}:[0,\infty)\to \T(S)$  of harmonic map rays contains a subsequence that converges to a Thurston geodesic. By Proposition \ref{prop:limit:HR:PSL}, that limit Thurston geodesic is a piecewise harmonic stretch line $\PSL_{Y,\lambda',f_\infty}:(0,\infty)\to \T(S)$ defined by a chain recurrent geodesic lamination $\lambda'$ and a harmonic diffeomorphism $f_\infty:X_\infty \to Y\backslash\lambda'$  from some (possibly disconnected) punctured Riemann surface $X_\infty$. For simplicity, we assume that $\HR_{X_{t_n},Y}$ itself converges. By Theorem \ref{thm:generalized:stretchmap}, the piecewise harmonic stretch line $\PSL_{Y,\lambda',f_\infty}$ maximally stretches exactly $\lambda'$.  By \cite[Theorem 8.1]{Minsky1992}, we see that, up to considering a subsequence if necessary, the horizontal measured foliation of the harmonic map $h_{t_n}:X_{t_n}\to Y$ homotopic to the identity projectively converges to a measured foliation supported on $\lambda$. Then Theorem \ref{thm:HR:limit:geodesic2} implies $\lambda\subset\lambda'$.  Since $\lambda$ is maximal, it follows that $\lambda'=\lambda$. By Lemma \ref{lem:id:PSR:SR}, we see that the limit geodesic $\PSL_{Y,\lambda',f_\infty}$ is the Thurston stretch line $\SR_{Y,\lambda}$. The theorem then follows from the arbitrariness of the convergence subsequence of $\HR_{X_t,Y}$.
+\end{proof}
+ 

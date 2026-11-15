@@ -1,0 +1,387 @@
+\def\cprime{$'$} \def\textasciitilde{$\sim$}
+\begin{thebibliography}{10}
+
+\bibitem{ABV-LensClusters}
+S.~Alama, L.~Bronsard, and S.~Vriend.
+\newblock The standard lens cluster in $\mathbb{R}^2$ uniquely minimizes
+  relative perimeter.
+\newblock Manuscript, arxiv.org/abs/2307.12200, 2023.
+
+\bibitem{AlmgrenMemoirs}
+F.~J. Almgren, Jr.
+\newblock Existence and regularity almost everywhere of solutions to elliptic
+  variational problems with constraints.
+\newblock {\em Mem. Amer. Math. Soc.}, 4(165), 1976.
+
+\bibitem{BerkolaikoKuchment-QuantumGraphs}
+G.~Berkolaiko and P.~Kuchment.
+\newblock {\em Introduction to quantum graphs}, volume 186 of {\em Mathematical
+  Surveys and Monographs}.
+\newblock American Mathematical Society, Providence, RI, 2013.
+
+\bibitem{BPS-DeformationsOfCMC}
+R.~G. Bettiol, P.~Piccione, and B.~Santoro.
+\newblock Deformations of free boundary {CMC} hypersurfaces.
+\newblock {\em J. Geom. Anal.}, 27(4):3254--3284, 2017.
+
+\bibitem{Blair-InversionTheory}
+D.~E. Blair.
+\newblock {\em Inversion theory and conformal mapping}, volume~9 of {\em
+  Student Mathematical Library}.
+\newblock American Mathematical Society, Providence, RI, 2000.
+
+\bibitem{Borell-GaussianIsoperimetry}
+Ch. Borell.
+\newblock The {B}runn--{M}inkowski inequality in {G}auss spaces.
+\newblock {\em Invent. Math.}, 30:207--216, 1975.
+
+\bibitem{Brakke-MinimalConesOnCubes}
+K.~A. Brakke.
+\newblock Minimal cones on hypercubes.
+\newblock {\em J. Geom. Anal.}, 1(4):329--338, 1991.
+
+\bibitem{BronsardNovak-DifferentTensions}
+L.~Bronsard and M.~Novack.
+\newblock An infinite double bubble theorem.
+\newblock Manuscript, arxiv.org/abs/2401.08063, 2024.
+
+\bibitem{BuragoZalgallerBook}
+Yu.~D. Burago and V.~A. Zalgaller.
+\newblock {\em Geometric inequalities}, volume 285 of {\em Grundlehren der
+  Mathematischen Wissenschaften [Fundamental Principles of Mathematical
+  Sciences]}.
+\newblock Springer-Verlag, Berlin, 1988.
+
+\bibitem{CarlenKerceEqualityInGaussianIsop}
+E.~A. Carlen and C.~Kerce.
+\newblock On the cases of equality in {B}obkov's inequality and {G}aussian
+  rearrangement.
+\newblock {\em Calc. Var. Partial Differential Equations}, 13(1):1--18, 2001.
+
+\bibitem{CLM-StabilityInPlanarDoubleBubble}
+M.~Cicalese, G.~P. Leonardi, and F.~Maggi.
+\newblock Sharp stability inequalities for planar double bubbles.
+\newblock {\em Interfaces Free Bound.}, 19(3):305--350, 2017.
+
+\bibitem{CES-RegularityOfMinimalSurfacesNearCones}
+M.~Colombo, N.~Edelen, and L.~Spolaor.
+\newblock The singular set of minimal surfaces near polyhedral cones.
+\newblock {\em J. Differential Geom.}, 120(3):411--503, 2022.
+
+\bibitem{Connelly-Rigidity}
+R.~Connelly.
+\newblock The rigidity of certain cabled frameworks and the second-order
+  rigidity of arbitrarily triangulated convex surfaces.
+\newblock {\em Adv. in Math.}, 37(3):272--299, 1980.
+
+\bibitem{CorneliCorwinEtAl-DoubleBubbleInSandG}
+J.~Corneli, I.~Corwin, S.~Hurder, V.~Sesum, Y.~Xu, E.~Adams, D.~Davis, M.~Lee,
+  R.~Visocchi, and N.~Hoffman.
+\newblock Double bubbles in {G}auss space and spheres.
+\newblock {\em Houston J. Math.}, 34(1):181--204, 2008.
+
+\bibitem{CorneliHoffmanEtAl-DoubleBubbleIn3D}
+J.~Corneli, N.~Hoffman, P.~Holt, G.~Lee, N.~Leger, S.~Moseley, and
+  E.~Schoenfeld.
+\newblock Double bubbles in {${\bf S}^3$} and {${\bf H}^3$}.
+\newblock {\em J. Geom. Anal.}, 17(2):189--212, 2007.
+
+\bibitem{CottonFreeman-DoubleBubbleInSandH}
+A.~Cotton and D.~Freeman.
+\newblock The double bubble problem in spherical space and hyperbolic space.
+\newblock {\em Int. J. Math. Math. Sci.}, 32(11):641--699, 2002.
+
+\bibitem{Davies-SpectralTheoryBook}
+E.~B. Davies.
+\newblock {\em Spectral theory and differential operators}, volume~42 of {\em
+  Cambridge Studies in Advanced Mathematics}.
+\newblock Cambridge University Press, Cambridge, 1995.
+
+\bibitem{DeRosaTione-ConvexStationaryBubbles}
+A.~De~Rosa and R.~Tione.
+\newblock The double and triple bubble problem for stationary varifolds: the
+  convex case.
+\newblock Manuscript, arxiv.org/abs/2301.10705, 2023.
+
+\bibitem{LawlorEtAl-PlanarDoubleBubbleViaMetacalibration}
+R.~Dorff, G.~Lawlor, D.~Sampson, and B.~Wilson.
+\newblock Proof of the planar double bubble conjecture using metacalibration
+  methods.
+\newblock {\em Involve}, 2(5):611--628, 2009.
+
+\bibitem{EhrhardGaussianIsopEqualityCases}
+A.~Ehrhard.
+\newblock \'{E}l\'ements extr\'emaux pour les in\'egalit\'es de
+  {B}runn-{M}inkowski gaussiennes.
+\newblock {\em Ann. Inst. H. Poincar\'e Probab. Statist.}, 22(2):149--168,
+  1986.
+
+\bibitem{FedererBook}
+H.~Federer.
+\newblock {\em Geometric measure theory}.
+\newblock Die Grundlehren der mathematischen Wissenschaften, Band 153.
+  Springer-Verlag New York Inc., New York, 1969.
+
+\bibitem{Foisy-UGThesis}
+J.~Foisy.
+\newblock Soap bubble clusters in $\mathbb{R}^2$ and $\mathbb{R}^3$.
+\newblock Undergraduate thesis, {W}illiams {C}ollege, Williamstown, MA, 1991.
+
+\bibitem{SMALL93}
+J.~Foisy, M.~Alfaro, J.~Brock, N.~Hodges, and J.~Zimba.
+\newblock The standard double soap bubble in {${\bf R}^2$} uniquely minimizes
+  perimeter.
+\newblock {\em Pacific J. Math.}, 159(1):47--59, 1993.
+
+\bibitem{Grisvard-Book}
+P.~Grisvard.
+\newblock {\em Elliptic problems in nonsmooth domains}, volume~69 of {\em
+  Classics in Applied Mathematics}.
+\newblock Society for Industrial and Applied Mathematics (SIAM), Philadelphia,
+  PA, 2011.
+\newblock Reprint of the 1985 original [MR0775683], With a foreword by Susanne
+  C. Brenner.
+
+\bibitem{HHS95}
+J.~Hass, M.~Hutchings, and R.~Schlafly.
+\newblock The double bubble conjecture.
+\newblock {\em Electron. Res. Announc. Amer. Math. Soc.}, 1(3):98--102, 1995.
+
+\bibitem{HassSchlafly-EqualDoubleBubbles}
+J.~Hass and R.~Schlafly.
+\newblock Double bubbles minimize.
+\newblock {\em Ann. of Math. (2)}, 151(2):459--515, 2000.
+
+\bibitem{Helffer-Book}
+B.~Helffer.
+\newblock {\em Spectral theory and its applications}, volume 139 of {\em
+  Cambridge Studies in Advanced Mathematics}.
+\newblock Cambridge University Press, Cambridge, 2013.
+
+\bibitem{Udo-MobiusDifferentialGeometry}
+U.~Hertrich-Jeromin.
+\newblock {\em Introduction to {M}\"{o}bius differential geometry}, volume 300
+  of {\em London Mathematical Society Lecture Note Series}.
+\newblock Cambridge University Press, Cambridge, 2003.
+
+\bibitem{HornJohnson-TopicsInMatrixAnalysis}
+R.~A. Horn and C.~R. Johnson.
+\newblock {\em Topics in matrix analysis}.
+\newblock Cambridge University Press, Cambridge, 1994.
+\newblock Corrected reprint of the 1991 original.
+
+\bibitem{HornJohnson-MatrixAnalysis}
+R.~A. Horn and C.~R. Johnson.
+\newblock {\em Matrix analysis}.
+\newblock Cambridge University Press, Cambridge, second edition, 2013.
+
+\bibitem{Hutchings-StructureOfDoubleBubbles}
+M.~Hutchings.
+\newblock The structure of area-minimizing double bubbles.
+\newblock {\em J. Geom. Anal.}, 7(2):285--304, 1997.
+
+\bibitem{DoubleBubbleInR3-Announcement}
+M.~Hutchings, F.~Morgan, M.~Ritore, and A.~Ros.
+\newblock Proof of the double bubble conjecture.
+\newblock {\em Electron. Res. Announc. Amer. Math. Soc.}, 6:45--49, 2000.
+
+\bibitem{DoubleBubbleInR3}
+M.~Hutchings, F.~Morgan, M.~Ritor\'e, and A.~Ros.
+\newblock Proof of the double bubble conjecture.
+\newblock {\em Ann. of Math. (2)}, 155(2):459--489, 2002.
+
+\bibitem{KNS}
+D.~Kinderlehrer, L.~Nirenberg, and J.~Spruck.
+\newblock Regularity in elliptic free boundary problems.
+\newblock {\em J. Analyse Math.}, 34:86--119 (1979), 1978.
+
+\bibitem{KMS-LimitOfCapillarity}
+D.~King, F.~Maggi, and S.~Stuvard.
+\newblock Plateau's problem as a singular limit of capillarity problems.
+\newblock {\em Comm. Pure Appl. Math.}, 75(5):895--969, 2022.
+
+\bibitem{Lawlor-DoubleBubbleInRn}
+G.~R. Lawlor.
+\newblock Double bubbles for immiscible fluids in {$\Bbb{R}^n$}.
+\newblock {\em J. Geom. Anal.}, 24(1):190--204, 2014.
+
+\bibitem{Lawlor-TripleBubbleInR2AndS2}
+G.~R. Lawlor.
+\newblock Perimeter-minimizing triple bubbles in the plane and the 2-sphere.
+\newblock {\em Anal. Geom. Metr. Spaces}, 7(1):45--61, 2019.
+
+\bibitem{Lee-SmoothManifolds}
+J.~M. Lee.
+\newblock {\em Introduction to smooth manifolds}, volume 218 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, New York, second edition, 2013.
+
+\bibitem{Leonardi-Infiltration}
+G.~P. Leonardi.
+\newblock Infiltrations in immiscible fluids systems.
+\newblock {\em Proc. Roy. Soc. Edinburgh Sect. A}, 131(2):425--436, 2001.
+
+\bibitem{LionsMagenes-Vol1}
+J.-L. Lions and E.~Magenes.
+\newblock {\em Non-homogeneous boundary value problems and applications. {V}ol.
+  {I}.}
+\newblock Springer-Verlag, New York-Heidelberg,,, 1972.
+\newblock Translated from the French by P. Kenneth.
+
+\bibitem{MaggiBook}
+F.~Maggi.
+\newblock {\em Sets of finite perimeter and geometric variational problems: an
+  introduction to {G}eometric {M}easure {T}heory}, volume 135 of {\em Cambridge
+  Studies in Advanced Mathematics}.
+\newblock Cambridge University Press, Cambridge, 2012.
+
+\bibitem{Marschall-TraceOfSobolev}
+J.~Marschall.
+\newblock The trace of {S}obolev-{S}lobodeckij spaces on {L}ipschitz domains.
+\newblock {\em Manuscripta Math.}, 58(1-2):47--65, 1987.
+
+\bibitem{Masters-DoubleBubbleInS2}
+J.~D. Masters.
+\newblock The perimeter-minimizing enclosure of two areas in {$S^2$}.
+\newblock {\em Real Anal. Exchange}, 22(2):645--654, 1996/97.
+
+\bibitem{EMilmanNeeman-GaussianMultiBubble}
+E.~Milman and J.~Neeman.
+\newblock The {G}aussian double-bubble and multi-bubble conjectures.
+\newblock {\em Ann. of Math. (2)}, 195(1):89--206, 2022.
+
+\bibitem{EMilmanNeeman-TripleAndQuadruple}
+E.~Milman and J.~Neeman.
+\newblock The structure of isoperimetric bubbles on $\mathbb{R}^n$ and
+  $\mathbb{S}^n$.
+\newblock To appear in Acta Math., arxiv.org/abs/2205.09102, 2022.
+
+\bibitem{MontesinosStandardBubbleE!}
+A.~Montesinos~Amilibia.
+\newblock Existence and uniqueness of standard bubble clusters of given volumes
+  in {$\Bbb R^N$}.
+\newblock {\em Asian J. Math.}, 5(1):25--31, 2001.
+
+\bibitem{MorganSoapBubblesInR2}
+F.~Morgan.
+\newblock Soap bubbles in {${\bf R}^2$} and in surfaces.
+\newblock {\em Pacific J. Math.}, 165(2):347--361, 1994.
+
+\bibitem{MorganBook5Ed}
+F.~Morgan.
+\newblock {\em Geometric measure theory}.
+\newblock Elsevier/Academic Press, Amsterdam, fifth edition, 2016.
+\newblock A beginner's guide, Illustrated by James F. Bredt.
+
+\bibitem{MorganWichiramala-StablePlanarDoubleBubble}
+F.~Morgan and W.~Wichiramala.
+\newblock The standard double bubble is the unique stable double bubble in
+  {$\bold R^2$}.
+\newblock {\em Proc. Amer. Math. Soc.}, 130(9):2745--2751, 2002.
+
+\bibitem{NaberValtorta-MinimizingHarmonicMaps}
+A.~Naber and D.~Valtorta.
+\newblock Rectifiable-{R}eifenberg and the regularity of stationary and
+  minimizing harmonic maps.
+\newblock {\em Ann. of Math. (2)}, 185(1):131--227, 2017.
+
+\bibitem{NPST-ClustersViaConcentrationCompactness}
+M.~Novaga, E.~Paolini, E.~Stepanov, and V.~M. Tortorelli.
+\newblock Isoperimetric clusters in homogeneous spaces via concentration
+  compactness.
+\newblock {\em J. Geom. Anal.}, 32(11):Paper No. 263, 23, 2022.
+
+\bibitem{NPST-ClustersWithInfinitelyManyCells}
+M.~Novaga, E.~Paolini, E.~Stepanov, and V.~M. Tortorelli.
+\newblock Isoperimetric planar clusters with infinitely many regions.
+\newblock {\em Netw. Heterog. Media}, 18(3):1226--1235, 2023.
+
+\bibitem{NPT-LocallyIsoperimetricPartitions}
+M.~Novaga, E.~Paolini, and V.~M. Tortorelli.
+\newblock Locally isoperimetric partitions.
+\newblock Manuscript, arxiv.org/abs/2312.13709, 2023.
+
+\bibitem{PaoliniTamagnini-PlanarQuadraupleBubbleEqualAreas}
+E.~Paolini and A.~Tamagnini.
+\newblock Minimal clusters of four planar regions with the same area.
+\newblock {\em ESAIM Control Optim. Calc. Var.}, 24(3):1303--1331, 2018.
+
+\bibitem{PaoliniTortorelli-PlanarQuadrupleEqualAreas}
+E.~Paolini and V.~M. Tortorelli.
+\newblock The quadruple planar bubble enclosing equal areas is symmetric.
+\newblock {\em Calc. Var. Partial Differential Equations}, 59(1):Paper No. 20,
+  9, 2020.
+
+\bibitem{Reichardt-DoubleBubbleInRn}
+B.~W. Reichardt.
+\newblock Proof of the double bubble conjecture in {$\bold R^n$}.
+\newblock {\em J. Geom. Anal.}, 18(1):172--191, 2008.
+
+\bibitem{SMALL03}
+B.~W. Reichardt, C.~Heilmann, Y.~Y. Lai, and A.~Spielman.
+\newblock Proof of the double bubble conjecture in {${\bf R}^4$} and certain
+  higher dimensional cases.
+\newblock {\em Pacific J. Math.}, 208(2):347--366, 2003.
+
+\bibitem{RozanovaPierrat-Survey}
+A.~Rozanova-Pierrat.
+\newblock Generalization of {R}ellich-{K}ondrachov theorem and trace
+  compactness for fractal boundaries.
+\newblock In {\em Fractals in engineering: theoretical aspects and numerical
+  approximations}, SEMA SIMAI Springer Ser., pages 155--173. Springer, Cham,
+  [2021] \copyright 2021.
+
+\bibitem{Savare-RegularityInLipDomains}
+G.~Savar\'{e}.
+\newblock Regularity results for elliptic equations in {L}ipschitz domains.
+\newblock {\em J. Funct. Anal.}, 152(1):176--201, 1998.
+
+\bibitem{Simon-Codimension2Regularity}
+L.~Simon.
+\newblock Cylindrical tangent cones and the singular set of minimal
+  submanifolds.
+\newblock {\em J. Differential Geom.}, 38(3):585--652, 1993.
+
+\bibitem{SudakovTsirelson}
+V.~N. Sudakov and B.~S. Cirel{\cprime}son~[Tsirelson].
+\newblock Extremal properties of half-spaces for spherically invariant
+  measures.
+\newblock {\em Zap. Nau\v cn. Sem. Leningrad. Otdel. Mat. Inst. Steklov.
+  (LOMI)}, 41:14--24, 165, 1974.
+\newblock Problems in the theory of probability distributions, II.
+
+\bibitem{OpenProblemsInSoapBubbles96}
+J.~M. Sullivan and F.~Morgan.
+\newblock Open problems in soap bubble geometry.
+\newblock {\em Internat. J. Math.}, 7(6):833--842, 1996.
+
+\bibitem{Taylor-SoapBubbleRegularityInR3}
+J.~E. Taylor.
+\newblock The structure of singularities in soap-bubble-like and soap-film-like
+  minimal surfaces.
+\newblock {\em Ann. of Math. (2)}, 103(3):489--539, 1976.
+
+\bibitem{White-AusyAnnouncementOfClusterRegularity}
+B.~White.
+\newblock Regularity of the singular sets in immiscible fluid interfaces and
+  solutions to other {P}lateau-type problems.
+\newblock In {\em Miniconference on geometry and partial differential equations
+  ({C}anberra, 1985)}, volume~10 of {\em Proc. Centre Math. Anal. Austral. Nat.
+  Univ.}, pages 244--249. Austral. Nat. Univ., Canberra, 1986.
+
+\bibitem{White-SoapBubbleRegularityInRn}
+B.~White.
+\newblock Regularity of singular sets for plateau-type problems.
+\newblock Announced, 1990's.
+
+\bibitem{Whiteley-InfinitesimalRigidFrameworks}
+W.~Whiteley.
+\newblock Infinitesimally rigid polyhedra. {I}. {S}tatics of frameworks.
+\newblock {\em Trans. Amer. Math. Soc.}, 285(2):431--465, 1984.
+
+\bibitem{Wichiramala-TripleBubbleInR2}
+W.~Wichiramala.
+\newblock Proof of the planar triple bubble conjecture.
+\newblock {\em J. Reine Angew. Math.}, 567:1--49, 2004.
+
+\end{thebibliography}

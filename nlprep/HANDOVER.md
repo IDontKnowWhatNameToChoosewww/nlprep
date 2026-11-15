@@ -1,0 +1,306 @@
+# 交接文档 — 数学论文的自然语言化预处理层
+
+写于 2025-11-15。给接手的人（或下一轮会话）看：现在是什么状态、为什么这么做、哪里会踩坑、下一步做什么。
+
+用户视角的用法看 [`README.md`](README.md)，四篇论文的数字看 [`out/README.md`](out/README.md)。这份文档讲的是**决策和坑**。
+
+---
+
+## 1. 这个项目在做什么
+
+上游是 GTED（Lean 语句 → 算子树 → 树编辑距离）。现在要把它推到**自然语言的数学文本**：先把论文的段落变成"句子里夹着公式占位符"的纯文本，再把每个公式单独解析成算子树，最后按占位符拼回去。
+
+这一步（`nlprep/`）只做**前一半**：`paper.tex → 句子流 + 公式表`。树还没开始建。
+
+目标不是"读懂数学"，而是：
+- 句子还能被句法/语义解析器（DepCCG、SPRING）吃得下去；
+- 公式带上它在句中扮演的角色和上下文，供后面的公式解析器用；
+- 所有判断不了的东西**显式记下来**，不静默丢弃。
+
+四篇论文跑通了：206 / 653 / 843 / 1314 句，公式 313 / 1588 / 2087 / 2987 条，五类局部判断全部判完。
+
+---
+
+## 2. 仓库结构
+
+```
+~/gted/
+├── Norin_Antipodal-2.tex            25 KB   第 1 篇（最干净）
+├── arXiv-2610.02325v1.tar.tex      156 KB   第 2 篇（Ricci 流）
+├── arXiv-2412.10879v2.tex          211 KB   第 3 篇（Kervaire 不变量）
+├── algtop.sty                        6 KB   第 3 篇依赖的宏包，必须放同目录
+├── quasimap.tex                    233 KB   第 4 篇（最长）
+├── *.md                                    每篇一份逐句复核表（review_tokens 产物）
+├── GTED/  DepCCG/  SPRING/  dsr/           上游项目，本层没动
+└── nlprep/
+    ├── README.md                   30 KB   用法文档
+    ├── HANDOVER.md                         本文档
+    ├── scripts/                            只依赖标准库，Python ≥ 3.8
+    │   ├── latex2nl.py            112 KB   .tex → 句子流 + 公式表
+    │   ├── lexicon.py              36 KB   两层词表（并置读法）
+    │   ├── roles.py                16 KB   公式角色第二意见
+    │   └── review_tokens.py        14 KB   生成逐句复核表
+    ├── data/                               跨论文复用，随仓库保存
+    │   ├── latex_lexicon.json       8 KB   LaTeX 层词表（唯一的一份命令表）
+    │   ├── slot_roles.json          1 KB   公式里 \text{...} 短语的角色（25 条）
+    │   ├── judgements.json         61 KB   并置读法答案（388 条）
+    │   └── judgements_roles.json   15 KB   第 1 篇的公式角色答案（35 条）
+    └── out/<论文>/                          每篇一个文件夹，可整个删掉重建
+```
+
+`out/<论文>/` 里的文件：
+
+| 文件 | 说明 |
+|:--|:--|
+| `sentences.txt` / `.tok.txt` / `.jsonl` | 句子流、词元流、每句元数据 |
+| `formulas.json` | 公式表（角色、上下文、文本槽、行间公式标点） |
+| `unresolved.log` | 剩下的 37 条问题，见 §7 |
+| `paper_lexicon.json` | 本篇两层词表结果（符号、算子名、并置读法） |
+| `roles.json` | 公式角色第二意见，`source` 记谁判的 |
+| `judgements.json` | 本篇并置读法答案（重跑用 `--judgements` 传入） |
+| `judgements_roles.json` | 本篇公式角色答案（同上） |
+| `sentence_answers.json` | 句界答案（只有 2412 有） |
+| `*_todo.json` | 各自的待判清单；判完就删掉 |
+
+---
+
+## 3. 流水线
+
+四步，严格按顺序。每一步读上一步的输出，写自己的文件。
+
+```bash
+cd ~/gted/nlprep
+P=quasimap                      # 换成任一篇的文件夹名
+python3 scripts/latex2nl.py "../$P.tex" -o "out/$P/"
+python3 scripts/lexicon.py  "out/$P/formulas.json" --judgements "out/$P/judgements.json"
+python3 scripts/roles.py    "out/$P/formulas.json" "out/$P/sentences.jsonl" \
+        --judgements "out/$P/judgements.json"
+python3 scripts/review_tokens.py "out/$P/sentences.jsonl" -o "../$P.md"
+```
+
+源文件名不总是 `<文件夹>.tex`：`arXiv-2610.02325v1` 是 `.tar.tex`，`quasimap` 是 `quasimap.tex`。第三篇需要 `algtop.sty` 在同目录（脚本按 `\usepackage` 自动找本地 `.sty`）。
+
+### 各脚本干什么
+
+**`latex2nl.py`** 是主体（约 2700 行）。段落切分 → 公式提成占位符 → 分句 → 分词。关键函数：
+
+| 函数 | 作用 |
+|:--|:--|
+| `convert` | 入口，编排下面几个阶段 |
+| `_load_styles` | 读论文 `\usepackage` 指向的本地 `.sty`，吃进 `\newcommand`、`\DeclareMathOperator`、`\newtheorem` |
+| `resolve_conditionals` | `\ifdefined\X … \else … \fi`，按导言区是否定义 `X` 取一支 |
+| `_drop_meta` | 丢导言、图、表、`\addcontentsline` 这类文档机械 |
+| `_unwrap_unknown_envs` | 不认识的环境当容器：丢标记、留内容 |
+| `_segment` / `_units_in_chunk` | 按节、定理环境、`\item` 切成 unit |
+| `find_math_spans` | 找 `$..$`、`\[..\]`、`equation` 等 |
+| `_make_records` | 一个公式变一条或几条记录（`\qquad` 拆条、`cases`、`diagram`） |
+| `extract_text_slots` | `\text{...}` → `<TXTn>`；直立体名字 → `\operatorname{...}` |
+| `classify_role` | 判定 term / proposition / constraint / … |
+| `_display_end` | 行间公式后断不断句 |
+| `_join_sentences` / `_starts_sentence` | 可疑句界导出、按答案合并 |
+
+**`lexicon.py`** 回答"公式里两个东西挨着是什么意思"（`2n` 是乘法、`p(y)` 是作用、`xy` 是一个名字）。两层：LaTeX 层（通用规则，判掉 3000 多处）+ 论文层（判不了的构造签名，交给答案文件）。
+
+**`roles.py`** 给"定义句/假设句"里的公式做第二意见：它是这句话提的条件（`constraint`），还是断言（`proposition`）。
+
+**`review_tokens.py`** 生成给人看的逐句复核表，不参与判断。
+
+---
+
+## 4. 数据文件与判定机制
+
+### 同一套模式，四处复用
+
+凡是"只看局部就能判"的问题，都不写进代码，而是：**导出清单 → 填答案 → 并回数据文件**。
+
+| 判断 | 键 | 答案集 | 答案文件 |
+|:--|:--|:--|:--|
+| 并置读法 | 构造签名 `x · y`、`X_· (…`、`bare word` | `apply` `multiply` `label` `index` | `data/judgements.json` + `out/<p>/judgements.json` |
+| 公式角色 | 公式编号 `MATH65` | `constraint` `proposition` `unsure` | `data/judgements_roles.json` + `out/<p>/judgements_roles.json` |
+| 句末断句 | 两侧各 32 字 | `split` `join` | `out/<p>/sentence_answers.json` |
+| 文本槽角色 | 归一化短语 | `condition` `proposition` `predicate` `predicate_part` `guard` `consequent` `scope` `connective` `restriction` `default` `label` `text` | `data/slot_roles.json` |
+
+导出和并回的命令（以并置为例）：
+
+```bash
+python3 scripts/lexicon.py out/$P/formulas.json --export-pending /tmp/q.json
+# 填 items[].answer
+python3 scripts/lexicon.py out/$P/formulas.json --merge-answers /tmp/q.json
+```
+
+`roles.py` 的 `--merge-answers` 用法相同，待判清单默认写到 `out/<p>/role_todo.json`。
+
+### **最重要的一条**：键不是论文唯一的
+
+`x · y` 在 Norin 里是"用两个端点命名的边"（`label`），在 2610 里是 `x²+y²−xy` 里的乘积（`multiply`）。`MATH65` 在每篇论文里都是不同公式。
+
+所以：
+
+- 换一篇论文必须用 `--judgements out/<p>/judgements.json`（每篇自己的答案），或者 `--no-judgements`；
+- 四篇的 `out/README.md` 里，复现命令都带着各自的答案文件；
+- `data/judgements.json` 只存**跨论文通用**的签名（现在 388 条），新论文默认读它，可能撞车——发现有冲突就改用论文自己的文件。
+
+### `data/latex_lexicon.json` 是命令的唯一来源
+
+`latex2nl.py` 里原本另有一份 `KNOWN_MATH_COMMANDS`（329 个名字）和一份 `GREEK`（35 个），供 `unknown_commands()` 判断"这个命令认不认识"。两条清单和词表漂移过：`\wedge`、`\simeq` 在词表里有类别，却仍被报"不认识"。
+
+当时的修法是把词表**加在**旧清单旁边（`name in KNOWN or name in GREEK or name in LEXICON`），这只保证了不再漏报，两份表还在。后来核对发现旧清单的 329 + 35 个名字**全部**包含在词表的 432 个里，于是删掉旧清单，`unknown_commands()` 现在只查词表。删前后四篇的输出逐字节相同，可以确认是纯冗余。
+
+加一个标准命令，改这一个文件就够。词表文件缺失时 `unknown_commands()` 会把每个命令都报成未知——这是有意的失败方向（吵，但不静默）。
+
+词表的类别（`commands` 下的键）：`relation` `arrow` `logic` `binop` `bigop` `function` `named_operator` `structure` `font` `accent` `open` `close` `size_open` `size_close` `size_any` `fence` `env_begin` `env_end` `letter` `const` `ellipsis` `separator` `thin` `ignore`。一个命令只能属于一个类别，`lexicon.py --self-test` 会查重。
+
+`arity` 记结构命令吃几个参数（`frac: 2`、`sqrt: 1`、`prescript: 3`）；`optional_arg` 记哪些命令带方括号可选参数；`readings` 是并置四个读法的定义。
+
+### `data/slot_roles.json`
+
+公式里 `\text{...}` 的短语 → 语法身份。键是归一化后的短语（压空白、`~` 当空格、纯英文转小写、含 `$` 的保留大小写）。目前 25 条，四篇论文的 86 个文本槽全覆盖。
+
+遇到新短语，`latex2nl.py` 会写 `<out>/slot_todo.json`；填好后用 `--merge-slot-answers` 并回（它直接写 `data/slot_roles.json`，因为是跨论文通用的）。
+
+---
+
+## 5. 设计决策与理由
+
+这些是踩过坑之后定下来的，改之前请先看懂理由。
+
+**不认识的命令不静默丢弃。** 早期版本把没见过的命令直接删掉，结果 33 句正文里带着 LaTeX 残留却没进待确认清单。现在：命令进 `unresolved.log`；环境当容器（丢标记留内容）；公式里的 `\text` 一律提成槽。**规则表只决定质量，不决定是否出声。**
+
+**论文自己的 `.sty` 一定要读。** `arXiv-2412.10879v2` 的定理环境和算子宏全在 `algtop.sty` 里。不读：86 句是纯 LaTeX 垃圾、194 条未知命令。读：两者都是 0。LaTeXML 也一样——它默认不读本地 `.sty`，要加 `--includestyles`，否则同样 393 个 undefined。
+
+**句号一律不补。** 行间公式后断不断句，看后文第一个字符：大写断、小写不断、无后文不动、其余退回看公式自己的标点。两种情况会推翻作者的标点（句号+小写、逗号+大写），各标 `mark_dropped` 并留痕。代价是少数句子结尾没有句号（2610 有 16 句），这是刻意接受的。
+
+**`\ifdefined` 要按 TeX 语义解释。** `quasimap.tex` 用 `\ifdefined\SHOWPROOFS` 开关全部证明（导言区 `\newcommand*{\SHOWPROOFS}{}` 打开了），`\ifdefined\SHOWDETAIL` 没定义。不解释：50 组 `\ifdefined`/`\fi` 变成"句子"。
+
+**交换图整段记成一条 `diagram`。** `xymatrix`、`tikzcd`、`tikzpicture` 里的 `\ar[r]`、`&` 不是公式，但句子需要占位符（"…we have the following commutative diagram MATH17"）。所以记 `expanded = \operatorname{diagram}`，加 `diagram` 标记。
+
+**引用变 `REFn`，不删。** 直接删会在句子里留空位：`We refer the reader to for more details.`
+
+**直立体名字要区分"名字"和"词"。** `\textup{Ric}(S)` 是算子名（改写成 `\operatorname{Ric}`）；`\text{ in }` 是词（留成文本槽）。规则只有两条：括号内不含空格、且不是已判过的短语。**这条规则会误判**：2412 里 `in`、`essential`、`implies`、`possibly` 被当成算子名，`AF`、`Sp` 才是真算子。修法是把这些词判进 `data/slot_roles.json`（已做 25 条），而不是加代码。
+
+---
+
+## 6. 四篇论文的状态
+
+| 文件夹 | 源文件 | 句子 | 公式 | 待确认 | 判完的构造 | 判完的角色 |
+|:--|:--|--:|--:|--:|--:|--:|
+| `Norin_Antipodal-2` | `../Norin_Antipodal-2.tex` | 206 | 313 | 4 | 20 | 35 |
+| `arXiv-2610.02325v1` | `../arXiv-2610.02325v1.tar.tex` | 653 | 1588 | 12 | 221 | 18 |
+| `arXiv-2412.10879v2` | `../arXiv-2412.10879v2.tex`（需 `algtop.sty`） | 843 | 2087 | 13 | 131 | 38 |
+| `quasimap` | `../quasimap.tex` | 1314 | 2987 | 8 | 173 | 93 |
+
+每篇的逐句复核表在 `~/gted/<论文>.md`，和 `.tex` 并排。
+
+各篇的特点：
+
+- **Norin**：干净，没有自定义宏包，`\text` 很少。判定最早做完，答案在 `data/` 里（不带论文前缀）。
+- **2610**：`stmaryrd` 的 `\owedge`（Kulkarni–Nomizu 乘积）、大量 `\textup{Ric}` 直立体名字。`C_{\textup{PIC}1}` 会被读成"PIC 作用于 1"，4 处。
+- **2412**：自定义宏包 `algtop.sty` + 14 张 `xymatrix` 图 + 大量表格。`\textup` 那条规则误判了 6 个名字：`in`、`essential`、`implies`、`possibly` 是英文词，`AF`、`Sp` 才是真算子。
+- **quasimap**：最长，`\ifdefined` 开关、15 张 `tikzcd`、`\intertext`。
+
+---
+
+## 7. 剩下的 37 条
+
+`unresolved.log` 里的条目，分五类。**这些都不是"判一次就完"的问题，是要补代码能力或改判据。**
+
+| 类型 | 条数 | 分布 | 缺什么 |
+|:--|--:|:--|:--|
+| `cases` 分段 | 16 | 2/5/5/4 | `cases` 节点：每个分支拆成「条件 + 取值」 |
+| 大括号 / 集合构造式 | 8 | 2/4/0/2 | 真正的集合构造式 2 条要「变量 + 域 + 条件」节点；其余 6 条只是 `\left[…\right]` 分组 |
+| 标点被改写 | 7 | 0/2/3/2 | 不是缺陷，是断句规则推翻作者标点的留痕 |
+| 句界未定 | 5 | 0/0/5/0 | 行间公式后接行内公式，规则按设计不判（2412 同一处算式链） |
+| `\intertext` | 1 | 0/1/0/0 | `align` 里夹的正文没抽出来 |
+
+### 已经修掉但值得记的三处
+
+- **`\rightarrow` 里含 `\right`。** 用子串 `"\right" in body` 判大括号，`\rightarrow` 命中，16 条公式被误报成"有集合构造式"。改成 `re.search(r"\\(?:left|right)(?![A-Za-z])", body)`。
+- **撇号被替换。** 原文 `Lin’s` 用 U+2019，分词拆所有格时写死成 ASCII `"'s"`，往返检查失败 6 句。改成保留原字符。
+- **命令表有两份。** `KNOWN_MATH_COMMANDS` + `GREEK` 与词表并存，靠并集兜底。核对后确认前两者是词表的子集（329 + 35 ⊂ 432），已删除；删前后输出逐字节相同。教训：加检查比替换检查容易，但留下的是一份会漂移的副本。
+
+---
+
+## 8. 踩坑清单
+
+**判定按签名存，跨论文不通用。** 见 §4。换论文一定带 `--judgements` 或 `--no-judgements`。
+
+**`review_tokens.py` 的输出位置。** 默认是 `out/sentences.jsonl`（已不存在），必须显式传路径；找不到时它会列出可选的四篇。
+
+**重建会丢答案吗？** 不会，但有条件：
+- `paper_lexicon.json` 和 `roles.json` 会保留已判条目，重跑时读回来；
+- 但如果整个 `out/<p>/` 被删，得靠 `out/<p>/judgements*.json` 重建（`--judgements`）；
+- `data/` 里的答案不受影响。
+
+**`--judgements` 只属于 `lexicon.py` 和 `roles.py`**，`latex2nl.py` 没有这个参数（它用 `--merge-sentence-answers` / `--merge-slot-answers`）。传错会直接报 `unrecognized arguments`。
+
+**在 WSL 里跑命令时的引号问题。** `wsl --exec bash -c '...'` 里带 `|`、双引号、括号、CJK 很容易被拆开（PowerShell 会吃掉内层双引号）。稳妥做法：把命令写进 `.sh` 文件再 `wsl --exec bash file.sh`，或者用 `python3 - <<` 不行时写 `.py` 文件。
+
+**脚本不能在 Windows 侧直接改。** 工作区在 `\\wsl.localhost\...`，Windows 工具写不进去。做法：在 `C:\Users\asus\AppData\Local\Temp\nlprep_stage\` 里改，再 `cp` 进 WSL。改完记得 `cmp` 确认两份一致。
+
+**`.py` 文件名不能撞标准库。** 临时脚本叫 `enum.py` 会让 `import re` 失败（`enum` 被遮住）。
+
+**自检是三道。** `latex2nl.py --self-test`（101 项）、`lexicon.py --self-test`（含词表一致性、答案集校验）、`roles.py --self-test`。改完都跑一遍。
+
+**别用 `tail -1` 看自检结果。** 自检最后一行不一定是 `all checks passed`（可能是某条 `summary updated …` 之类的调试输出），`tail -1` 会把 FAIL 藏起来。看 `grep -c FAIL`，或者看退出码。这一轮就是用它把 4 条 FAIL 漏掉了，后来才发现。
+
+---
+
+## 9. 下一步
+
+**近期（小改动）**
+
+1. `\intertext` 抽出来当正文（1 条，但这类命令常见）。
+2. 把"括号分组"从集合构造式告警里排除（6 条误报）。
+3. `cases` 节点和集合构造式节点（24 条：`cases` 16 + 集合构造式 8，四篇都有）——影响下游建树，值得单独设计。
+
+**中期（建树）**
+
+4. 拿 `out/<p>/sentences.tok.txt` 喂 DepCCG。**不要用 `--tokenize`**：它走 spaCy，会把 `MATH95-face` 拆成三个词元，占位符一散就接不回去。用 `--tok-mode ptb` 的输出。
+5. SPRING 试 AMR。注意两点：输出按句长排序、用 `nsent` 对回去；先确认 `MATH7` 这类占位符能原样出现在 AMR 图里。
+6. 把并置读法写回 `formulas.json` 的树结构（现在只在 `paper_lexicon.json` 里），让公式解析器和句式解析器的输出能拼起来。
+
+**长期**
+
+7. 换前端评估。LaTeXML 实测（同一篇论文、带 `--includestyles`）：2 分半、0 错误、3513 个公式节点全部带原始 LaTeX、正文 0 残留，还能给列表/定理/图表/引用的结构。脚本是 2 秒。**结论：只做句子层面的树，脚本够用；要吃结构，就在建树阶段整体换前端，而不是现在局部替换。** 代价是重写 `find_math_spans` / `_segment` / `_clean_segment` 那一半。
+
+**未验证的假设（不要当事实陈述）**
+
+- DepCCG 的 `--tokenize` 会拆开 `MATH95-face`（读代码得出，没跑过）。
+- SPRING 能否保留 `MATHn` 占位符（没跑过）。
+- 分词粒度对 supertagging 准确率的影响（没测）。
+- `paper_lexicon.json` 里 `default=…` 的默认读法是否正确（没逐条核对）。
+
+## 2026-11-16 修复批次（normalize.py / latex2nl.py / data）
+
+依据 5614 篇语料实测（每 14 篇抽 1 篇，401 篇样本）：
+
+| 指标 | 修复前 | 修复后 |
+|:--|--:|--:|
+| 词表外命令（篇×命令） | 133977 | 71079 |
+| 词表外名字数 | 2094 | 1570 |
+| 每篇中位数 | 81 | 43 |
+| 不动点失败 | 19 | 2 |
+| articles/ 13 篇词表外 | 493（中位数 22） | 309（中位数 17） |
+
+改了什么：
+
+1. `MacroTable` 读定义的方式补齐：`\DeclareMathOperator\Hom{Hom}`（不带花括号）、
+   `\NewDocumentCommand` 系列、`\def\x#1{..}`（带参数）、`\newcommand{\x}[2][默认]{..}`
+   （带默认值）、`\let\x\y`（目标没被本篇重定义时），以及论文自己给声明命令起的别名
+   （`\newcommand{\nc}{\newcommand}` 之后写 `\nc{\Hom}{..}`）。内部宏（名字含 `@`）
+   不再展开，避免把 `\@ifstar`、`\tagform@` 扯进正文。
+2. `\newenvironment` 按三条规则处理：标准名字不展开；开始代码里打开了环境且结束代码正好
+   闭合时展开；其余保留首尾（原来就是这样）。开关由 `\begin`/`\end` 计数决定，不需要运行 TeX。
+3. `\xymatrix@C=30pt{..}` 当作图处理（它之前被当成环境名，所以从没匹配上）。
+4. 清理：文首信息（`\author`、`\address`、`\email`…）、`\ifthenelse` 取第一分支、
+   `\refstepcounter` 之类计数器、`\mkern2mu` 之类尺寸、`\qed`。
+5. `vocabulary()` 不再扫描 `diagram` 内部，`\draw`、`\node` 不再算作词表外。
+6. `normalize()` 自己迭代到不动点（最多 4 轮），`stats["extra_round"]` 记录多跑了几轮。
+   这一步把不动点失败从 19 降到 2。
+
+改数据文件：`env_classes.json` 的 diagram 增加 `xy`、`pgfpicture`、`tikzcd*` 等 11 个名字；
+`format_aliases.json` 增加 `mathds`/`mathbbm` → `mathbb`，`EuScript`/`mathpzc` → `mathscr`。
+这两个改动会让重新生成的 `articles/format_survey` 数字变化，存盘的基线没有动。
+
+仍未处理：`\over`/`\choose` 中缀写法、`\raisebox`/`\vbox` 盒子、`\hbox` 解包、
+`\mathds` 之外的自定义字体宏；2 篇论文仍不是不动点。

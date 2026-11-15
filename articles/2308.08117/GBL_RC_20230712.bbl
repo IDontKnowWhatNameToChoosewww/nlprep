@@ -1,0 +1,290 @@
+\newcommand{\etalchar}[1]{$^{#1}$}
+\begin{thebibliography}{CGHX21}
+
+\bibitem[AV92]{AV92}
+Dan Abramovich and Jos\'{e}~Felipe Voloch.
+\newblock Toward a proof of the {M}ordell-{L}ang conjecture in characteristic
+  {$p$}.
+\newblock {\em Internat. Math. Res. Notices}, (5):103--115, 1992.
+
+\bibitem[Bog77]{Bogomolov1977}
+F.~A. Bogomolov.
+\newblock Families of curves on a surface of general type.
+\newblock {\em Dokl. Akad. Nauk SSSR}, 236(5):1041--1044, 1977.
+
+\bibitem[Bui92]{Buium92}
+A.~Buium.
+\newblock Intersections in jet spaces and a conjecture of {S}. {L}ang.
+\newblock {\em Ann. of Math. (2)}, 136(3):557--567, 1992.
+
+\bibitem[CDJ{\etalchar{+}}22]{Corvaja2022}
+Pietro Corvaja, Julian~Lawrence Demeio, Ariyan Javanpeykar, Davide Lombardo,
+  and Umberto Zannier.
+\newblock On the distribution of rational points on ramified covers of abelian
+  varieties.
+\newblock {\em Compos. Math.}, 158(11):2109--2155, 2022.
+
+\bibitem[CGHX21]{Cantat2021}
+Serge Cantat, Ziyang Gao, Philipp Habegger, and Junyi Xie.
+\newblock The geometric {B}ogomolov conjecture.
+\newblock {\em Duke Math. J.}, 170(2):247--277, 2021.
+
+\bibitem[Con06]{Conrad}
+Brian Conrad.
+\newblock Chow's {$K/k$}-image and {$K/k$}-trace, and the {L}ang-{N}\'eron
+  theorem.
+\newblock {\em Enseign. Math. (2)}, 52(1-2):37--108, 2006.
+
+\bibitem[Dem97]{Demailly1997}
+Jean-Pierre Demailly.
+\newblock Algebraic criteria for {K}obayashi hyperbolic projective varieties
+  and jet differentials.
+\newblock In {\em Algebraic geometry---{S}anta {C}ruz 1995}, volume~62 of {\em
+  Proc. Sympos. Pure Math.}, pages 285--360. Amer. Math. Soc., Providence, RI,
+  1997.
+
+\bibitem[Duv]{Duval2017}
+Julien Duval.
+\newblock Around brody lemma.
+\newblock arXiv:1703.01850.
+
+\bibitem[Fal83]{Faltings1983}
+G.~Faltings.
+\newblock Endlichkeitss\"{a}tze f\"{u}r abelsche {V}ariet\"{a}ten \"{u}ber
+  {Z}ahlk\"{o}rpern.
+\newblock {\em Invent. Math.}, 73(3):349--366, 1983.
+
+\bibitem[Fal91]{Faltings1991}
+Gerd Faltings.
+\newblock Diophantine approximation on abelian varieties.
+\newblock {\em Ann. of Math. (2)}, 133(3):549--576, 1991.
+
+\bibitem[Fal94]{Faltings1994}
+Gerd Faltings.
+\newblock The general case of {S}. {L}ang's conjecture.
+\newblock In {\em Barsotti {S}ymposium in {A}lgebraic {G}eometry ({A}bano
+  {T}erme, 1991)}, volume~15 of {\em Perspect. Math.}, pages 175--182. Academic
+  Press, San Diego, CA, 1994.
+
+\bibitem[Fu11]{Fu2011}
+Lei Fu.
+\newblock {\em Etale cohomology theory}, volume~13 of {\em Nankai Tracts in
+  Mathematics}.
+\newblock World Scientific Publishing Co. Pte. Ltd., Hackensack, NJ, 2011.
+
+\bibitem[GLL15]{GLL15}
+Ofer Gabber, Qing Liu, and Dino Lorenzini.
+\newblock Hypersurfaces in projective schemes and a moving lemma.
+\newblock {\em Duke Math. J.}, 164(7):1187--1270, 2015.
+
+\bibitem[GP09]{GP}
+Lucio Guerra and Gian~Pietro Pirola.
+\newblock On the finiteness theorem for rational maps on a variety of general
+  type.
+\newblock {\em Collect. Math.}, 60(3):261--276, 2009.
+
+\bibitem[GR18]{GR18}
+Henri Gillet and Damian R\"{o}ssler.
+\newblock Rational points of varieties with ample cotangent bundle over
+  function fields.
+\newblock {\em Math. Ann.}, 371(3-4):1137--1162, 2018.
+
+\bibitem[Gra65]{Grauert65}
+Hans Grauert.
+\newblock Mordells {V}ermutung \"{u}ber rationale {P}unkte auf algebraischen
+  {K}urven und {F}unktionenk\"{o}rper.
+\newblock {\em Inst. Hautes \'{E}tudes Sci. Publ. Math.}, (25):131--149, 1965.
+
+\bibitem[Gro63]{SGA1}
+Alexander Grothendieck.
+\newblock {\em Rev\^{e}tements \'{e}tales et groupe fondamental. {F}asc. {I}:
+  {E}xpos\'{e}s 1 \`a 5}.
+\newblock Institut des Hautes \'{E}tudes Scientifiques, Paris, 1963.
+\newblock Troisi\`eme \'{e}dition, corrig\'{e}e, S\'{e}minaire de
+  G\'{e}om\'{e}trie Alg\'{e}brique, 1960/61.
+
+\bibitem[Gro67]{EGA4}
+Alexander Grothendieck.
+\newblock \'{E}l\'ements de g\'eom\'etrie alg\'ebrique. {IV}. \'{E}tude locale
+  des sch\'emas et des morphismes de sch\'emas {IV}.
+\newblock {\em Inst. Hautes \'Etudes Sci. Publ. Math.}, (32):361, 1967.
+
+\bibitem[Gro95]{Grothendieck95}
+Alexander Grothendieck.
+\newblock Techniques de construction et th\'{e}or\`emes d'existence en
+  g\'{e}om\'{e}trie alg\'{e}brique. {IV}. {L}es sch\'{e}mas de {H}ilbert.
+\newblock In {\em S\'{e}minaire {B}ourbaki, {V}ol. 6}, pages Exp. No. 221,
+  249--276. Soc. Math. France, Paris, 1995.
+
+\bibitem[GV]{GV2019}
+Thomas Gauthier and Gabriel Vigny.
+\newblock The geometric dynamical northcott and bogomolov properties.
+\newblock arXiv:1912.07907v2.
+
+\bibitem[Hru96]{Hrushovski96}
+Ehud Hrushovski.
+\newblock The {M}ordell-{L}ang conjecture for function fields.
+\newblock {\em J. Amer. Math. Soc.}, 9(3):667--690, 1996.
+
+\bibitem[Jav21]{Javanpeykar2021a}
+Ariyan Javanpeykar.
+\newblock {F}initeness of non-constant maps over number fields.
+\newblock arXiv:2112.11408, 2021.
+
+\bibitem[JK20]{JK20}
+Ariyan Javanpeykar and Ljudmila Kamenova.
+\newblock Demailly's notion of algebraic hyperbolicity: geometricity,
+  boundedness, moduli of maps.
+\newblock {\em Math. Z.}, 296(3-4):1645--1672, 2020.
+
+\bibitem[JV21]{Javanpeykar2021}
+Ariyan Javanpeykar and Alberto Vezzani.
+\newblock Non-archimedean hyperbolicity and applications.
+\newblock {\em J. Reine Angew. Math.}, 778:1--29, 2021.
+
+\bibitem[JX22]{Javanpeykar2022}
+Ariyan Javanpeykar and Junyi Xie.
+\newblock Finiteness properties of pseudo-hyperbolic varieties.
+\newblock {\em Int. Math. Res. Not. IMRN}, (3):1601--1643, 2022.
+
+\bibitem[Kaw81]{Kawamata81}
+Yujiro Kawamata.
+\newblock Characterization of abelian varieties.
+\newblock {\em Compositio Math.}, 43(2):253--276, 1981.
+
+\bibitem[Kin71]{King71}
+James~R. King.
+\newblock The currents defined by analytic varieties.
+\newblock {\em Acta Math.}, 127(3-4):185--220, 1971.
+
+\bibitem[Kob98]{Kob98}
+Shoshichi Kobayashi.
+\newblock {\em Hyperbolic complex spaces}, volume 318 of {\em Grundlehren der
+  mathematischen Wissenschaften [Fundamental Principles of Mathematical
+  Sciences]}.
+\newblock Springer-Verlag, Berlin, 1998.
+
+\bibitem[Lan74]{Lang74}
+Serge Lang.
+\newblock Higher dimensional diophantine problems.
+\newblock {\em Bull. Amer. Math. Soc.}, 80:779--787, 1974.
+
+\bibitem[Lan87]{Lang87}
+Serge Lang.
+\newblock {\em Introduction to complex hyperbolic spaces}.
+\newblock Springer-Verlag, New York, 1987.
+
+\bibitem[Lan91]{Lang91}
+Serge Lang.
+\newblock {\em Number theory. {III}}, volume~60 of {\em Encyclopaedia of
+  Mathematical Sciences}.
+\newblock Springer-Verlag, Berlin, 1991.
+\newblock Diophantine geometry.
+
+\bibitem[Man63]{Manin63}
+Ju.~I. Manin.
+\newblock Rational points on algebraic curves over function fields.
+\newblock {\em Izv. Akad. Nauk SSSR Ser. Mat.}, 27:1395--1440, 1963.
+
+\bibitem[Mat89]{Matsumura}
+Hideyuki Matsumura.
+\newblock {\em Commutative ring theory}, volume~8 of {\em Cambridge Studies in
+  Advanced Mathematics}.
+\newblock Cambridge University Press, Cambridge, second edition, 1989.
+\newblock Translated from the Japanese by M. Reid.
+
+\bibitem[MD84]{MD84}
+Mireille Martin-Deschamps.
+\newblock Propri\'{e}t\'{e}s de descente des vari\'{e}t\'{e}s \`a fibr\'{e}
+  cotangent ample.
+\newblock {\em Ann. Inst. Fourier (Grenoble)}, 34(3):39--64, 1984.
+
+\bibitem[Mit]{Mityagin}
+Boris Mityagin.
+\newblock The zero set of a real analytic function.
+\newblock arXiv:1512.07276.
+
+\bibitem[Moc12]{Mochizuki12}
+Shinichi Mochizuki.
+\newblock Topics in absolute anabelian geometry {I}: generalities.
+\newblock {\em J. Math. Sci. Univ. Tokyo}, 19(2):139--242, 2012.
+
+\bibitem[Mok91]{Mok1989}
+Ngaiming Mok.
+\newblock Aspects of {K}\"{a}hler geometry on arithmetic varieties.
+\newblock In {\em Several complex variables and complex geometry, {P}art 2
+  ({S}anta {C}ruz, {CA}, 1989)}, volume~52 of {\em Proc. Sympos. Pure Math.},
+  pages 335--396. Amer. Math. Soc., Providence, RI, 1991.
+
+\bibitem[Nog81]{Nog82}
+Junjiro Noguchi.
+\newblock A higher-dimensional analogue of {M}ordell's conjecture over function
+  fields.
+\newblock {\em Math. Ann.}, 258(2):207--212, 1981.
+
+\bibitem[Nog85]{Nog85}
+Junjiro Noguchi.
+\newblock Hyperbolic fibre spaces and {M}ordell's conjecture over function
+  fields.
+\newblock {\em Publ. Res. Inst. Math. Sci.}, 21(1):27--46, 1985.
+
+\bibitem[Nog92]{Nog92}
+Junjiro Noguchi.
+\newblock Meromorphic mappings into compact hyperbolic complex spaces and
+  geometric {D}iophantine problems.
+\newblock {\em Internat. J. Math.}, 3(2):277--289, 1992.
+
+\bibitem[NWY07]{Noguchi2007}
+Junjiro Noguchi, J\"{o}rg Winkelmann, and Katsutoshi Yamanoi.
+\newblock Degeneracy of holomorphic curves into algebraic varieties.
+\newblock {\em J. Math. Pures Appl. (9)}, 88(3):293--306, 2007.
+
+\bibitem[Ray83]{Raynaud83}
+M.~Raynaud.
+\newblock Around the {M}ordell conjecture for function fields and a conjecture
+  of {S}erge {L}ang.
+\newblock In {\em Algebraic geometry ({T}okyo/{K}yoto, 1982)}, volume 1016 of
+  {\em Lecture Notes in Math.}, pages 1--19. Springer, Berlin, 1983.
+
+\bibitem[Sam66]{Samuel66}
+Pierre Samuel.
+\newblock Compl\'{e}ments \`a un article de {H}ans {G}rauert sur la conjecture
+  de {M}ordell.
+\newblock {\em Inst. Hautes \'{E}tudes Sci. Publ. Math.}, (29):55--62, 1966.
+
+\bibitem[Ser89]{se1}
+J-P. Serre.
+\newblock {\em Lectures on the {M}ordell-{W}eil theorem}.
+\newblock Friedr. Vieweg \& Sohn, Braunschweig, 1989.
+\newblock Translated from the French and edited by Martin Brown from notes by
+  Michel Waldschmidt.
+
+\bibitem[Voj87]{Vojta1987}
+Paul Vojta.
+\newblock {\em Diophantine approximations and value distribution theory},
+  volume 1239 of {\em Lecture Notes in Mathematics}.
+\newblock Springer-Verlag, Berlin, 1987.
+
+\bibitem[Voj91]{Vojta91}
+Paul Vojta.
+\newblock Siegel's theorem in the compact case.
+\newblock {\em Ann. of Math. (2)}, 133(3):509--548, 1991.
+
+\bibitem[XY22]{XY22}
+Junyi Xie and Xinyi Yuan.
+\newblock Geometric {B}ogomolov conjecture in arbitrary characteristics.
+\newblock {\em Invent. Math.}, 229(2):607--637, 2022.
+
+\bibitem[XY23]{XY2023a}
+Junyi Xie and Xinyi Yuan.
+\newblock Partial heights, entire curves, and the geometric bombieri–lang
+  conjecture.
+\newblock arXiv:2305.14789v2, 2023.
+
+\bibitem[Yam15]{Yamanoi15}
+Katsutoshi Yamanoi.
+\newblock Holomorphic curves in algebraic varieties of maximal {A}lbanese
+  dimension.
+\newblock {\em Internat. J. Math.}, 26(6):1541006, 45, 2015.
+
+\end{thebibliography}

@@ -1,0 +1,368 @@
+\section{Harmonic-stretch lines between hyperbolic surfaces}
+\label{sec:stretchray:uniqueness}
+
+ The goal of this section is, in outline, to find for every ordered pair $(Y,Z)$ of distinct hyperbolic surfaces in $\T(S)$, a unique harmonic stretch line proceeding from $Y$ to $Z$, i.e. a unique Thurston geodesic proceeding from $Y$ to $Z$  determined only by $Y$ and $Z$, together with an extra side condition resulting from a requirement of minimizing a variational quantity. The main result is stated in Theorem~\ref{thm:unique:geodesic} which characterizes those stretch lines in terms of \enquote{admissible triples}.  We give that definition in the first subsection before proceeding to state and prove Theorem~\ref{thm:unique:geodesic} in the following subsections.
+  %===========================
+ 
+%---------------------------
+%===========================
+ \subsection{Harmonic stretch lines and admissible triples }\label{subsec:admissible:triples}
+ 
+ Recall that (Theorem \ref{thm:generalized:stretchmap}) a piecewise harmonic stretch line is constructed  from a  closed hyperbolic surface $U$, a  geodesic lamination $\lambda$ on $U$, and a harmonic diffeomorphism $X\to U\setminus \lambda$  from some (possibly disconnected) punctured Riemann surface.
+ 
+ \begin{definition} \label{defn:harmonic:stretch:line}
+ We say that a piecewise harmonic stretch line is a {\it harmonic stretch line}, if it is a limit of a sequence of harmonic map rays. We refer to the restriction, of a harmonic stretch line to a half-infinite subsegment that begins at $Y$, a {\it harmonic stretch ray} from $Y$. We adopt the notations $\HSL$ and $\HSR$, respectively, often decorated with their defining data.
+  \end{definition}
+  
+ Let $Y$ and $Z$ be two fixed hyperbolic surfaces in $\T(S)$.  Let $\lambda$ be the maximally stretched chain-recurrent lamination from $Y$ to $Z$ (Section \ref{subsec:maximally:stretched:lamination}). Let $L$ be the least Lipschitz constant for Lipschitz maps from $Y$ to $Z$ in the prescribed homotopy class. We will write, for example, $L^{-2}Z$ to indicate the constant curvature metric obtained by scaling the hyperbolic metric $Z$ by the constant $L^{-2}$ (so that the line element is scaled by $L^{-1}$). 
+ \begin{definition}\label{def:ad:triples}   A triple $(X,f,h)$ is said to be \textit{admissible} if the following hold:
+  \begin{enumerate}[(i)]
+       \item $X$ is a punctured Riemann surface (possibly disconnected);
+       \item $f:X\to Y\backslash\lambda$ and $h:X\to L^{-2}Z\backslash\lambda$ are harmonic diffeomorphisms with meromorphic Hopf differentials satisfying $\Hopf(f)=\Hopf(h)$;
+       \item  the piecewise harmonic stretch line defined by $f:X\to Y\setminus\lambda$ passes through $Z$;
+       \item the piecewise harmonic stretch line defined by $f:X\to Y\setminus\lambda$ is a harmonic stretch line.
+   \end{enumerate}
+ \end{definition}
+ \remark \label{rmk:hsr:YZ} 
+ We emphasize that the final condition in the definition requires that (.cf Definition~\ref{defn:harmonic:stretch:line}) that the piecewise harmonic stretch line is a {\it limit} of  harmonic map rays.  Note the nuance in the final two conditions:  we require the piecewise harmonic stretch line to pass through $Y$ and $Z$, we require that piecewise harmonic stretch line to be a limit of harmonic map rays, but we do not require the harmonic map ray approximates implied in condition (iv) to pass through both $Y$ and $Z$. 
+ 
+ For the existence of admissible triples, we refer forward to Subsection \ref{subsec:approximate}. 
+ By item (b) of Theorem \ref{thm:generalized:stretchmap}, we see that $h\circ f^{-1}$ extends to a 1-Lipschitz homeomorphsim from $Y$ to $L^{-2}Z$.
+
+ In section~\ref{sec:exponential}, we will extend this definition to the case where the terminal surface $Z$ is replaced by an $\R$-tree. (Naturally, we will have to lift all of the definitions to spaces on which $\pi_1(S)$ acts equivariantly by automorphisms.) See Definition~\ref{def:ad:triples:trees} for that analogous construction.
+ 
+ \subsection{Harmonic Stretch lines between points in \tec space.}
+ 
+  With these definitions in hand, we may now state our main goal for this section, a restatement of Theorem~\ref{thm:unique:geodesic}. 
+ 
+ 
+\begin{theorem}
+\label{thm:unique:HSR}
+    For any two distinct hyperbolic surfaces $Y, Z\in \T(S)$, there is a unique  harmonic stretch line proceeding from $Y$ through $Z$. 
+  \end{theorem}
+ 
+ 
+ 
+
+ The remainder of this section is devoted to proving Theorem \ref{thm:unique:HSR}.
+
+ \subsection{Existence of  admissible triples}
+\label{subsec:approximate}
+Let $Y,Z\in\T(S)$ be two hyperbolic surfaces with the optimal Lipschitz constant $L:=\exp(d_{Th}(Y,Z))$.  Then for any $X\in\T(S)$, we have
+\begin{equation}\label{eq:energy:YZ}
+    E(X,Z)\leq L^2 E(X,Y).
+\end{equation}
+(This is because the energy-minimizing map from $X$ to $Z$ will have less energy than any candidate map, in particular the composition of the energy-minimizer from $X$ to $Y$ with an optimal ($L$-)Lipschitz map from $Y$ to $Z$: that composition would have energy bounded from above by $L^2 E(X,Y)$.)
+For  any $0\leq r < L^{-2}$, consider the energy difference
+\begin{eqnarray*}
+F_r:\T(S)&\longrightarrow &\R \\
+X&\longmapsto& E(X,Y)- E(X,rZ).
+\end{eqnarray*}
+By Equation (\ref{eq:energy:YZ}), we see that for any $r\in[0,L^{-2})$,
+$$F_r(X)\geq E(X,Y)-r L^2 E(X,Y)= \left(1-r L^2\right) E(X,Y).$$
+
+
+In particular, $F_r$ is positive and proper. Therefore, $F_r$ has at least one critical point. Let $X_r$ be such a critical point. Then $0=d F_r\left|\right._{X_r}=\Hopf(X_r,Y)-r\Hopf(X_r,Z)$ (Using quadratic differentials to represent the differential of the energy functional over $\T(S)$ is a classic result, see \cite{Jost,Tromba,Wolf1998,Wentworth} for example). Hence $\Hopf(X_r,Y)=r\Hopf(X_r,Z)$.
+ \begin{theorem}[Tholozan \cite{Tholozan2017}]\label{thm:Tholozan}
+ For any $r\in[0,L^{-2})$, there exists a unique Riemann surface $X_r$ in $\T(S)$ such that $\Hopf(X_r,Y)=r\Hopf(X_r,Z)$. Moreover, $X_r\to \infty$ as $r\to L^{-2}$.
+ \end{theorem}
+ That $X_r$  in Theorem \ref{thm:Tholozan} diverges follows from \cite[Corollary 2.3]{Tholozan2017} or Lemma \ref{lem:1:lip} in the current paper.
+  
+Using the family of harmonic map rays $\HR_{X_r,Y}$, we have the following existence result.
+  \begin{proposition}\label{prop:ad:existence}
+    Let $Y$  and $Z$ be two distinct hyperbolic surfaces in $\T(S)$. Then there exists a  harmonic stretch line passing through $Y$ to $Z$. Consequently, there exists an admissible triple of $(Y,Z)$.
+  \end{proposition}
+  \begin{proof}
+    For any $r\in [0,L^{-2})$, let $X_r$ be the Riemann surface obtained from Theorem \ref{thm:Tholozan}. Consider the family of harmonic map rays $\HR_{r}$ which starts at $X_r$ and passes through $Y$ and $Z$. By Theorem \ref{thm:HR:limit:geodesic}, there exist a sequence $r_n\to L^{-2}$ such that $\HR_{r_n}$ converges to a Thurston geodesic, say $\HSR$. Then $\HSR$ is a harmonic stretch line passing through $Y$ to $Z$.  This proves the proposition.   \end{proof}
+
+
+
+
+
+\subsection{Equivalent admissible triples}  
+ We begin the proof of the uniqueness part of Theorem \ref{thm:unique:HSR} with the following definition. 
+ \begin{definition}
+   Two admissible triples $(X,f,h)$ and $(\hat X,\hat f, \hat h)$  of $(Y,Z)$ are said to be \textit{equivalent} if there exists a conformal map $\eta: {X}\to \hat X$ such that ${f}=\hat f\circ\eta$.
+ \end{definition}
+
+It might seem unnatural that the above definition does not involve a condition on $h$ and $\hat{h}$. However, if two admissible triples $(X,f,h)$ and $(\hat X,\hat f, \hat h)$  of $(Y,Z)$ are equivalent, then, because of the identity between Hopf differentials of $f$ and $h$ (resp, $\hat{f}$ and $\hat{h}$), we also have $h=\hat{h}\circ\eta$ by Theorem \ref{thm:parametrization}. Indeed, we see the effect of the definition as stated in the consequence described in the next lemma.
+ \begin{lemma}\label{lem:ad:stretch}
+ Let $(X,f,h)$ and $(\hat{X},\hat{f},\hat{h})$ be two equivalent admissible triples of $(Y,Z)$. Then the harmonic stretch lines defined by them coincide.
+ \end{lemma}
+ 
+ \begin{proof}
+   Let $\HSL:(0,\infty)\to\T(S)$ be the harmonic stretch line defined by $(X,f,h)$ such that the harmonic map $f_t:X\to \HSL(t)\backslash \lambda$ has Hopf differential $\Hopf(f_t) =t \Hopf(f)$. In particular $\HSL(1)=Y$. Define $\widehat{\HSL}(t)$ and  $\hat{f}_t$ similarly. 
+  
+   The assumption that $(X,f,h)$ and $(\hat{X},\hat{f},\hat{h})$ are equivalent implies that the composition map $\eta:=\hat{f}^{-1}\circ f$ from $X$ to $\hat{X}$ is conformal. Hence $\hat{f}_t\circ \eta:X\to \widehat{\HSL}(t)\backslash\lambda
+   $ is also harmonic.
+    Moreover,
+   \begin{eqnarray*}
+   % \nonumber % Remove numbering (before each equation)
+     \Hopf(\hat{f}_t\circ \eta)&=&\eta^*( \Hopf(\hat{f}_t))=\eta^*(t \Hopf(\hat{f}))
+     \\ &=&t \Hopf(\hat{f}\circ \eta)=
+     t \Hopf(f) =    \Hopf(f_t).
+   \end{eqnarray*}
+   By Theorem \ref{thm:parametrization}, there is a unique crowned hyperbolic surface defined via a prescribed Hopf differential on $X$. In particular, $\widehat{\HSL}(t)=\HSL(t)$ holds for all $t$. 
+   This completes the proof.
+ \end{proof}
+ 
+The following uniqueness result is key to the proof of Theorem \ref{thm:unique:HSR}.
+   \begin{proposition}\label{prop:ad:uniqueness}
+   Let $(Y,Z)\in\T(S)\times \T(S)$ be a pair of distinct hyperbolic surfaces.   Then all admissible triples of $(Y,Z)$ are equivalent. 
+  \end{proposition} 
+  
+  We prove this proposition in subsection~\ref{subsec:uniqueness}.
+ 
+ \subsection{Energy difference}
+Note that both $f:X{\to } Y$ and $h:X{\to } L^{-2}Z $ have infinite energy.  Nevertheless, we are able to talk about the energy difference of admissible triples in the following sense. Let $(X,f,h)$ be an admissible triple of $(Y,Z)$.  Let $e(f)$ and $e(h)$ be respectively the energy densities of $f$ and $h$. It then follows from Lemma \ref{lem:1:lip} that we have the pointwise estimate $e(h)\leq e(f)$. Combined with  Lemma \ref{lem:energy:difference:infinity:2}, this implies that for any compact exhaustion  $\{\mathcal{K}_j\}$  of $X$, the limit  $\lim_{j\to\infty}E(f|_{\mathcal{K}_j})-
+    E(h|_{\mathcal{K}_j})$ exists and is always a (finite) non-negative real number. Moreover, again by Lemma \ref{lem:energy:difference:infinity:2}, the limit  is independent of the choice of the compact exhaustion. Set $E(f)-E(h):= \lim_{j\to\infty}E(f\left|\right._{\mathcal{K}_j})-
+    E(h\left|\right._{\mathcal{K}_j})$. It is clear that $E(f)-E(h)\geq 0.$
+
+ \begin{definition}
+   The energy difference $E(X,f,h)$ of an admissible triple $(X,f,h)$ is defined by setting $E(X,f,h):=E(f)-E(h)$.
+ \end{definition} 
+ 
+ As we will see, the energy difference plays a key role in establishing the uniqueness of admissible triples.
+
+%===========================
+%==========================
+
+ 
+
+  \subsection{Uniqueness of admissible triples}
+  \label{subsec:uniqueness}
+  In this subsection, we shall prove Proposition \ref{prop:ad:uniqueness}.
+ The idea is to show that all admissible triples of $(Y,Z)$ have the same energy difference (Lemma \ref{lem:ed:equal}) and that equality of energy difference implies that equivalence of admissible triples (Lemma \ref{lem:equal:enery}). The key is to compare an arbitrary admissible triple $(\hat{X},\hat{f},\hat{h})$ to our favourite admissible triple $(X,f,h)$ that comes from Proposition \ref{prop:ad:existence}.   For Lemma \ref{lem:ed:equal}, we use the continuity and properness of the energy function over $\T(S)$. Lemma \ref{lem:equal:enery} is more subtle. To compare the energy differences $E(f)-E(h)$ and $E(\hat{f})-E(\hat{h})$, both of which can be approximated by energy differences on  Minsky regions $\mathscr{P}_R$, we first use Tholozan's local computation about energy densities to conclude that an auxiliary energy difference  $E(f_{\mathscr{P}_R})-E(\hat h\circ \hat f^{-1}\circ f|_{\mathscr{P}_R})$ is at least $E(\hat f|_{\mathscr{P}_R})-E(\hat h|_{\mathscr{P}_R})$ with equality holding if and only if $\hat{f}^{-1}\circ f$ is conformal. We  
+  then combine Minsky's estimate outside $\mathscr{P}_R$ and the assumption that our favourite admissible triple $(X,f,h)$ arises as a limit of minimizers of energy difference between \emph{closed surfaces} to conclude that $\lim\limits_{R\to\infty}(E(\hat h\circ \hat f^{-1}\circ f|_{\mathscr{P}_R})-E(h_{\mathscr{P}_R}))\geq0$ (Lemma \ref{lem:positivity}). All together, this proves Lemma \ref{lem:equal:enery}. We now fill in the details.  
+
+  We begin by asserting a comparison for maps restricted to the Minsky region for our favourite map $h: X \to Z\setminus \lambda$. In that setting, that map $h$ has no more energy than that of a competitor defined on a different domain, under a (naturally defined) map that changes domains.
+
+  \begin{lemma}\label{lem:positivity}
+   Let $(X,f,h)$ be an admissible triple of $(Y,Z)$ obtained from Proposition \ref{prop:ad:existence}, and $(\hat X,\hat{f},\hat{h})$ an arbitrary admissible triple of $(Y,Z)$. Then $$\lim_{R\to\infty} E(\hat h\circ \hat f^{-1}\circ {f}\left|_{\mathscr{P}_R}\right.)-
+   E({h}\left|_{\mathscr{P}_R}\right.)\geq0,$$
+   where ${\mathscr{P}_R}$ is the Minsky polygonal region of $\Hopf(f)$.
+  \end{lemma}
+  
+  
+ \begin{proof}
+ 
+ We define the elements used in the construction of $(X,f,h)$ (described in Proposition~\ref{prop:ad:existence}) as follows.
+ 
+ Let $0<r_n<L^{-2}$ be a sequence in which $r_n$ converges to $L^{-2}$ as $n\to\infty$. Let $X_n\in\T(S)$ be the unique Riemann surface  satisfying (Theorem \ref{thm:Tholozan}):
+\begin{equation*}
+   E(X_n,Y)-r_nE(X_n, Z)= \min_{X\in\T(S)}
+     (E(X,Y)-r_n E(X,Z)).
+\end{equation*} 
+ Let $f_n:X_n\to Y$ and $h_n:X_n\to r_n Z$ be the corresponding harmonic maps. Then $\Hopf(f_n)=\Hopf(h_n)$. We rewrite the above equation as:
+ \begin{equation}
+    \label{eq:Xn:minimum}
+   E(f_n)-E(h_n)= \min_{X\in\T(S)}
+     (E(X,Y)-r_n E(X,Z)).
+\end{equation} 
+Finally, we obtain $(X,f,h)$ from $(X_n, f_n, h_n)$ as in Proposition~\ref{prop:ad:existence}. Then from Remark~\ref{rmk:hsr:YZ}, we notice that  $\hat h\circ\hat f^{-1}:Y\setminus \lambda \to L^{-2} Z\setminus \lambda$ extends to a 1-Lipschitz map from $Y$ to $ L^{-2}Z$. 
+  Let $\Phi_{n}=\Hopf(f_n)=\Hopf(h_n)$.
+  Then using the common Hopf differentials to provide for a common Minsky domain on which to integrate, we find
+    \begin{eqnarray}
+    \label{eq:estimate:positivity}
+  &&\int_{X_n\backslash\mathscr{P}_R(\Phi_n)} (e(\hat h\circ\hat f^{-1}\circ f_n)-e(h_n))dA_{\Phi_n}\\
+  \nonumber
+  &=&\int_{X_n\backslash\mathscr{P}_R(\Phi_n)} (e(\hat h\circ\hat f^{-1}\circ f_n)-2) +\int_{X_n\backslash\mathscr{P}_R(\Phi_n)} (2-e(h_n))dA_{\Phi_n} \\
+  \nonumber
+  &\leq&  \int_{X_n\backslash\mathscr{P}_R(\Phi_n)} (e( f_n)-2)dA_{\Phi_n}+  \int_{X_n\backslash\mathscr{P}_R(\Phi_n)}(2-e(h_n))dA_{\Phi_n} \\
+  \nonumber
+  &&\qquad\qquad \text{ (since $\hat{h}\circ \hat{f}^{-1}$ is 1-Lipschitz)}\\
+  \nonumber
+  &\leq&  \int_{X_n\backslash\mathscr{P}_R(\Phi_n)} |e( f_n)-2|dA_{\Phi_n}+  \int_{X_n\backslash\mathscr{P}_R(\Phi_n)}|2-e(h_n)|dA_{\Phi_n} 
+  \\
+  \nonumber
+  &\leq&2C|\chi(S)|\exp({-R/2}). \qquad\qquad\text{        (by Lemma \ref{lem:energy:difference:infinity}) }
+  \end{eqnarray}
+  
+  
+  Since $h_n:X_{n}\to r_nZ$ is an (energy-minimizing) harmonic map between closed surfaces and that $\hat h\circ \hat f^{-1}\circ f_n:X_n\to L^{-2}Z$ and $h_n:X_n\to rZ$ are homotopic, it follows that 
+      $rL^2E(\hat h\circ \hat f^{-1}\circ f_n)\geq E(h_n).$
+  The assumption that  $0<r<L^{-2}$ then implies that 
+    $
+      E(\hat h\circ \hat f^{-1}\circ f_n)\geq E(h_n).
+ $ Therefore, using that $h_n: X_n \to rZ$ minimizes energy between the {\it closed} surfaces $X_n$ and $rZ$, we find
+  $$ \int_{X_n} (e(\hat h\circ \hat f^{-1}\circ f_n)-e(h_n) )dA_{\Phi_n}=
+  E(\hat h\circ \hat f^{-1}\circ f_n)- E(h_n)\geq 0.$$
+  Combined with (\ref{eq:estimate:positivity}), this implies that
+  $$ \int_{\mathscr{P}_R(\Phi_n)} \left(e( \hat h\circ \hat f^{-1}\circ f_n)-e(h_n)\right)dA_{\Phi_n}\geq -2C|\chi(S)|\exp({-R/2}).$$
+  Letting $n\to\infty$ gives
+   $$ \int_{\mathscr{P}_R(\Phi)}\left(e( \hat h\circ \hat f^{-1}\circ f)-e(h) \right)dA_{\Phi}\geq -2C|\chi(S)|\exp({-R/2}),
+   $$
+   where $\Phi$ is the Hopf differential of both $f$ and $h$. 
+   Hence 
+   \begin{eqnarray*} &&\lim_{R\to\infty}E(\hat h\circ \hat f^{-1}\circ {f}\left|_{\mathscr{P}_R(\Phi)}\right.)-
+   E({h}\left|_{\mathscr{P}_R(\Phi)}\right.)\\
+   &=&\lim_{R\to\infty}\int_{\mathscr{P}_R(\Phi)}\left(e( \hat h\circ \hat f^{-1}\circ f)-e(h) \right)dA_{\Phi}\\
+   &\geq& -\lim_{R\to\infty}2C|\chi(S)|\exp({-R/2})=0,
+   \end{eqnarray*}
+   which completes the proof.
+  \end{proof}
+    
+    We next observe that the energy difference for a solution to the problem of Proposition~\ref{prop:ad:existence} will have at least the energy difference as a solution to a similar problem with a less stringent constraint, i.e. that does not require the approximating lines to pass through exactly $Y$ and $Z$.
+   
+ 
+ \begin{lemma}\label{lem:equal:enery}
+   Let $(X,f,h)$ be an admissible triple of $(Y,Z)$ obtained from Proposition \ref{prop:ad:existence}, and $(\hat X,\hat{f},\hat{h})$ an arbitrary admissible triple of $(Y,Z)$.  Then $$E(f)-E(h)\geq E(\hat{f})-E(\hat{h}),$$ 
+   where the equality holds if and only if $\hat{f}^{-1}\circ f:X\to \hat{X}$ is conformal.
+ \end{lemma}
+ \begin{proof}
+ By the definition of admissible triples, we have
+     \begin{equation}\label{eq:equal:hopf}
+       \Hopf(f)=\Hopf(h),~~
+       \Hopf(\hat{f})=\Hopf(\hat{h}).
+     \end{equation}
+     Let $\sigma|dz|^2$ be a conformal metric on $\widehat{X}$,  let $\eta:=\hat{f}^{-1}\circ f:X\to \hat X$, let $\mathbf{e}:=e(\eta^{-1})$, and  let $\Psi:=\Hopf(\eta^{-1})$ (not necessary holomorphic).
+    Now applying Tholozan's argument (\cite[Lemma 2.5]{Tholozan2017}) to the harmonic maps
+    \begin{equation*}
+        f:X\to Y,\qquad  h:X\to L^{-2}Z,
+    \end{equation*}
+    and
+    \begin{equation*}
+         \hat{f}:\hat{X}\to Y,\qquad \hat{h}:\hat{X} \to L^{-2}Z,
+    \end{equation*}
+    we see that for any compact subset $\widehat{K}$ of $\widehat{X}$, 
+    \begin{eqnarray}\label{eq:decreasing}
+    \nonumber
+     && E(f|_{\eta^{-1}(\widehat{K})})-E(\hat h\circ \eta|_{\eta^{-1}(\widehat{K})})\\\nonumber
+     &=& 
+      \int_{\widehat{K}}
+      \frac{1}{\sqrt{1-4|\Psi|^2/\sigma^2 \mathbf{e}^2}}(e(\hat{f}|_{\widehat{K}})-e(\hat{h}|_{\widehat{K}}))d\sigma
+      \\ &\geq&
+    E(\hat f|_{\widehat{K}})-E(\hat h|_{\widehat{K}}),
+    \end{eqnarray}
+      where the  equality holds if and only if $\Psi\equiv0$, i.e.  $\eta$ is conformal. 
+
+     Let $\mathscr P_R$ be the Minsky's polygonal region of the Hopf differential of $f$. Then
+     \begin{eqnarray*}
+     % \nonumber % Remove numbering (before each equation)
+       && E({f})-E({h})
+       \\
+       &=& \lim_{R\to\infty}\left(  E({f}|_{\mathscr P_R})-E({h}|_{\mathscr P_R})\right)    \qquad\qquad(\text{by definition})\\
+       &=&\lim_{R\to\infty}\left( E({f}\left|_{\mathscr P_R}\right.)- E(\hat h\circ \eta\left|_{\mathscr P_R}\right.)\right)\\
+       &&~~~~+~\lim_{R\to\infty}\left(E(\hat h\circ \eta\left|_{\mathscr P_R}\right.)-E({h}|_{\mathscr P_R})\right)\\
+       &\geq& \lim_{R\to\infty}  \left( E({f}\left|_{\mathscr P_R}\right.)- E(\hat h\circ \eta\left|_{\mathscr P_R}\right.)\right) ~~~~(\text{by Lemma \ref{lem:positivity}})\\
+       &\geq& \lim_{R\to\infty}\left(
+    E(\hat f|_{\eta(\mathscr P_R)})-E(\hat h|_{\eta(\mathscr P_R)})\right)\qquad(\text{by }(\ref{eq:decreasing}))\\
+    &=& E(\hat{f})-E(\hat{h}),
+    \qquad\qquad   (\text{by definition})
+     \end{eqnarray*}
+     where the equality holds if and only if $\eta$ is conformal. 
+ \end{proof}
+ 
+ Next, we use the energy difference minimization property of those admissible triples from Proposition \ref{prop:ad:existence} to show that all admissible triples have the same energy difference.
+ \begin{lemma}
+  \label{lem:ed:equal}
+  Let $(X,f,h)$ be an admissible triple of $(Y,Z)$ from Proposition \ref{prop:ad:existence}, and $(\hat{X},\hat{f},\hat{h})$ an arbitrary admissible triple of $(Y,Z)$. Then 
+  \begin{equation}
+      \label{eq:ed:equal}
+       E(\hat{f})-E(\hat{h})= E(f)-E(h).
+  \end{equation}
+ \end{lemma}
+ \begin{proof}
+ By definitions of admissible triples and harmonic stretch lines, there exists a  sequence of harmonic map rays $\HR_n$ converging to the (piecewise) harmonic stretch line determined by $(\hat{X},\hat{f},\hat{h})$. Let  $ X_n\in\T(S)$ be the initial point of $\HR_n$. 
+ 
+ Let $0<r_m<L^{-2}$ be a sequence which converges to $L^{-2}$ as $m\to\infty$, such that 
+$f_{r_m}:X_{r_m}\to Y$ and $h_{r_m}:X_{r_m}\to r_mZ$ converges to $f$ and $h$ respectively, where $X_{r_m}$ is the Riemann surface obtained from Theorem \ref{thm:Tholozan}. By Lemma \ref{lem:1:lip}, $h_{r_m}\circ (f_{r_m})^{-1}: Y\to r_m Z$ is 1-Lipschitz. Combined with Lemma \ref{lem:energy:difference:infinity}, this implies that 
+ $\lim_{m\to\infty}(E(X_{r_m},Y)-r_m E(X_{r_m},Z))=E(f)-E(h)$. 
+ Let $\epsilon>0$ be an arbitrary positive real number.
+ Since $E(X_{r_m},Y)-r_m E(X_{r_m},Z)=\min_{X\in\T(S)}
+     (E(X,Y)-r_m E(X,Z))$, 
+  we may assume that, up to a subsequence, 
+\begin{equation}
+    \label{eq:1:over:m}
+   \left|\min_{X\in\T(S)}
+     (E(X,Y)-r_m E(X,Z))-(E(f)-E(h))\right|<{\epsilon}.
+\end{equation}
+ Notice that for any fixed $0<r<L^{-2}$, 
+ \begin{equation*}
+     \lim_{\tiny{Y'\to Y \atop Z'\to Z}}\min_{X\in\T(S)}
+     (E(X,Y')-r E(X,Z'))=\min_{X\in\T(S)}
+     (E(X,Y)-r E(X,Z)).
+ \end{equation*}
+ For each $m$, choose $X_{n_m}$, $\HR_{n_m}$,  $Y_{n_m}\in \HR_{n_m}$, and $Z_{n_m}\in \HR_{n_m}$ such that
+ \begin{enumerate}[(a)]
+  \item $Y_{n_m}\to Y$ and $Z_{n_m}\to Z$ as $m\to\infty$;
+ \item $\Hopf(X_{n_m},Z_{n_m})=\frac{1}{r_m}\Hopf(X_{n_m},Y_{n_m})$, i.e. $X_{n_m}$ realizes the minimum $$\min_{X\in\T(S)}
+     (E(X,Y_{n_m})-r_m E(X,Z_{n_m}));$$
+     \item $r_m<\Lip(Y_{n_m},Z_{n_m})^{-2};$
+    \item $$\left|\min_{X\in\T(S)}
+     (E(X,Y_{n_m})-r_m E(X,Z_{n_m}))-\min_{X\in\T(S)}
+     (E(X,Y)-r_m E(X,Z))\right|<{\epsilon}.$$
+ \end{enumerate}
+ Combining the items (c), (d)  with (\ref{eq:1:over:m}), we see that 
+ \begin{equation}
+     \label{eq:YZnm}
+     \left|(E(X_{n_m},Y_{n_m})-r_m E(X_{n_m},Z_{n_m}))-(E(f)- E(h))\right|<{2\epsilon,}
+ \end{equation}
+ where we use the assumption (b) that $X_{n_m}$ solves the energy difference minimization problem.
+ 
+ 
+  Let $\hat f_{n_m}:X_{n_m}\to Y_{n_m}$ and $\hat h_{n_m}:X_{n_m}\to r_mZ_{n_m}$ be the corresponding harmonic maps.  We may then rewrite equation (\ref{eq:YZnm}) as 
+   \begin{equation}
+     \label{eq:YZnm2}
+     \left|(E(\hat f_{n_m})- E(\hat h_{n_m}))-(E(f)- E(h))\right|<{2\epsilon.}
+ \end{equation}
+Now, by Lemma \ref{lem:1:lip}, $\hat h_{n_m}\circ (\hat f_{n_m})^{-1}$ is 1-Lipschitz.    Combining this  with Lemma \ref{lem:energy:difference:infinity}, we see that
+\begin{equation*}
+   \left|\lim_{m\to\infty} \left(E(\hat f_{n_m})-E(\hat h_{n_m})\right)-\left(E(\hat{f})-E(\hat{h})\right)\right|\leq 2\epsilon.
+ \end{equation*}
+ The arbitrariness of $\epsilon$ then implies that 
+ \begin{equation*}
+   \lim_{m\to\infty} \left(E(\hat f_{n_m})-E(\hat h_{n_m})\right)=E(\hat{f})-E(\hat{h}).
+ \end{equation*}
+ Combined with (\ref{eq:YZnm2}), this yields 
+ $$E(\hat{f})-E(\hat{h})=E(f)-E(h). $$
+ \end{proof}
+ 
+ 
+ 
+  
+ 
+ 
+  \begin{proof}[Proof of Proposition \ref{prop:ad:uniqueness}]
+  The proposition follows directly from Lemma \ref{lem:ed:equal} and Lemma \ref{lem:equal:enery}.
+  \end{proof}
+
+
+  
+  \begin{proof}[Proof of Theorem \ref{thm:unique:HSR}]
+ The theorem now follows directly from Proposition \ref{prop:ad:uniqueness} and Proposition  \ref{prop:ad:existence}.
+ \end{proof}
+
+\subsection{Continuity of harmonic stretch lines}\label{subsec:continuity}
+By Theorem \ref{thm:unique:HSR} we see that for any two distinct hyperbolic surfaces $Y, Z\in \T(S)$, there is a unique  harmonic stretch line $\HSR_{Y,Z}$ proceeding from $Y$ through $Z$. A natural question one might ask is how stretch lines depend on the prescribed points $Y$ and $Z$. In this regard, we have the following continuity result.
+\begin{proposition}
+\label{prop:continuity}
+Let $Y$ and $Z$ be two distinct points in $\T(S)$. Assume that $Y_n,Z_n\in\T(S)$ such that $\lim\limits_{n\to\infty}Y_n=Y$ and $\lim\limits_{n\to\infty}Z_n=Z$. Then 
+$\HSR_{Y_n,Z_n}$ converges to $\HSR_{Y,Z}$ locally uniformly as $n\to\infty$.
+ \end{proposition}
+  \begin{proof}
+ By the definition of harmonic stretch lines, we see that for every fixed $n$, there exists a sequence of harmonic map rays $\HR_{n,m}$ which converges to $\HSR_{Y_n,Z_n}$ locally uniformly as $m\to\infty$. Let $$r_n:=\max\{d_{Th}(Y,Y_n),d_{Th}(Y_n,Y),d_{Th}(Z,Z_n),d_{Th}(Z_n,Z)\}.$$ By assumption, we have $\lim\limits_{n\to\infty}r_n=0$.
+ Now for each $n$, we choose a harmonic map ray $\HR_{n,m_n}$ whose $2r_n$-neighbourhood contains both $Y$ and $Z$.   This implies that the limit ray of any convergent subsequence of  $\{\HR_{n,m_n}\}_{n\geq1}$ proceeds from $Y$ to $Z$. Moreover, by Lemma \ref{lem:1:lip} and Definition \ref{defn:harmonic:stretch:line}, any subsequential limit is a harmonic stretch line proceeding from $Y$ to $Z$.  It then follows from the uniqueness part of Theorem \ref{thm:unique:HSR}  that $\HR_{n,m_n}$ converges to $\HSR_{Y,Z}$ locally uniformly as $n\to\infty$. This implies that $\HSR_{Y_n,Z_n}$ converges to $\HSR_{Y,Z}$ locally uniformly as $n\to\infty$.
+ \end{proof}
+
+\subsection{A characterization of admissible triples}
+\label{subsec:characterizat} 
+
+ We end this section with a characterization of harmonic stretch lines among piecewise harmonic stretch lines, in terms of their defining harmonic maps. We say that a triple  $(\hat{X},\hat{f},\hat{h})$ is \emph{quasi-admissible} if it satisfies  the  assumptions (i), (ii), (iii) in  the definition of admissible triples.  
+ \begin{proposition}
+ \label{prop:ad:characterization}
+  A quasi-admissible triple of $(Y,Z)$ is admissible if and only if  it has the maximal energy difference among all quasi-admissible triples of $(Y,Z)$.
+ \end{proposition}
+ \begin{proof}
+ Let $(X,f,h)$ be an admissible triple of $(Y,Z)$ obtained from Proposition \ref{prop:ad:existence}, and $(\hat X,\hat{f},\hat{h})$ an arbitrary admissible triple of $(Y,Z)$. Looking at the proof of
+  Lemma \ref{lem:positivity} and Lemma \ref{lem:equal:enery}, we see that the only assumptions about $(\hat X,\hat{f},\hat{h})$ that we use are that $(\hat X,\hat{f},\hat{h})$  is a quasi-admissible triple. In particular, Lemma \ref{lem:positivity} and Lemma \ref{lem:equal:enery} still hold if $(X,f,h)$ is an admissible triple obtained from Proposition \ref{prop:ad:existence} while $(\hat X,\hat{f},\hat{h})$ is a  quasi-admissible triple.
+ \end{proof}
+
+The computation at the end of the proof of Lemma~\ref{lem:equal:enery} and this final result shows that the energy difference of an admissible triple is at least the energy difference of a quasi-admissible triple, with equality only if the quasi-admissible triple is actually (or conformal to) the admissible triple. Returning to the definitions of quasi-admissible and admissible triples, in the end we see that (non-admissible) quasi-admissible triples do not arise as limits of harmonic maps (or else these maps would have the same energy difference as an admissible triple and hence be admissible, acquiring the condition (iv) that the corresponding piecewise harmonic stretch line is in fact a harmonic stretch line).  It may be worth noting that a distinction between the two criteria is that an admissible triple will necessarily have identical residues of the Hopf differentials at the paired punctures at a node (where the differential has a second order pole). 
+
+Note that while the energy difference of an admissible triple is {\it at least as large} as that for any quasi-admissible triple, every admissible triple is equivalent to the those arising as the subsequential limit of harmonic maps to $Y$ and $Z$, for which the energy difference $E(\cdot, Y) - E(\cdot, rZ)$ is a {\it minimum} for each choice of $r$ and declines as $r$ tends to $L^{-2}$ (where $L$ is the optimal Lipschitz constant from $Y$ to $Z$).
+
+
+
+
+

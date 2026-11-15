@@ -1,0 +1,20 @@
+# other projects kept side by side; each is its own git repository
+/GTED/
+/dsr/
+/DepCCG/
+/SPRING/
+
+# corpus: 5614 arXiv source directories (945 MB), rebuilt by scripts/download.py
+# from newarticle_index.csv.  Only the manifest and the derived tables are kept.
+/newarticle/*
+!/newarticle/manifest.tsv
+!/newarticle/prep/
+!/newarticle/format_survey/
+
+# work directories: downloads, pdflatex output, scratch
+/.audit/
+/.fetch/
+/.tmp/
+
+__pycache__/
+*.pyc

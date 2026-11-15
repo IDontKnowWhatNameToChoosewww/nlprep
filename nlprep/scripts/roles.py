@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+"""roles.py - second opinion on formula roles in definition/assumption sentences.
+
+`latex2nl.py` decides a formula's role from the word just before it plus the
+shape of the formula.  That is a cheap prior and it is wrong where the
+introducing phrase is far away: in "Choose linear maps A such that, for every
+tuple B from C, with D, det(...) != 0" the last formula is a condition, but no
+rule that looks one word back can see the "such that".
+
+So the formulas whose role actually matters (they sit in a definition or an
+assumption sentence and are currently a proposition or a constraint) are
+exported as a short question list.  A person or a small model answers them;
+the answers are frozen in roles.json and reused.
+
+    python3 roles.py out/formulas.json out/sentences.jsonl
+    python3 roles.py out/formulas.json out/sentences.jsonl --merge-answers a.json
+
+Output:
+    out/role_todo.json   unanswered questions only
+    out/roles.json       role_now / role_final per formula + summary
+"""
+
+import argparse
+import collections
+import json
+import os
+import re
+import sys
+
+CANDIDATE_ACTS = ("definition", "assumption")
+CANDIDATE_ROLES = ("proposition", "constraint")
+ALLOWED = ("constraint", "proposition", "unsure")
+
+INSTRUCTIONS = (
+    "For each item, decide whether the target formula is a condition this "
+    "sentence imposes on something it chooses or assumes (constraint), or an "
+    "assertion the sentence itself makes (proposition). Answer in this order: "
+    "first 'introducer', the word or phrase that introduces the formula (or "
+    "'none'), then 'answer' as one of constraint / proposition / unsure. "
+    "Look at the whole sentence: the introducer can be several clauses away. "
+    "Examples: 'Note that MATH3 holds.' -> introducer none, proposition. "
+    "'We have MATH4, provided that MATH5.' -> MATH5: provided that, constraint."
+)
+
+
+def _find(text, pid):
+    return re.search(r"(?<![\w])%s(?!\d)" % re.escape(pid), text)
+
+
+def mark_sentence(text, pid):
+    m = _find(text, pid)
+    if not m:
+        return text
+    return text[:m.start()] + "<<" + pid + ">>" + text[m.end():]
+
+
+def preceding_words(text, pid, limit=8):
+    m = _find(text, pid)
+    if not m:
+        return []
+    head = re.sub(r"\b(?:MATH|REF)\d+\b", " ", text[:m.start()])
+    words = re.findall(r"[A-Za-z][A-Za-z'-]*", head)
+    return [w.lower() for w in words[-limit:]]
+
+
+def shape(formula):
+    return (formula or "").replace("\n", " ").strip()
+
+
+def group_key(sentence, formula, fid):
+    words = preceding_words(sentence.get("text") or "", fid)
+    # the last two content words are a stable mechanical label, not a decision
+    tail = " ".join(words[-2:]) if words else "(start)"
+    symbol = (formula.get("top_relation") or {}).get("symbol") or "atomic"
+    return "%s | %s" % (tail, symbol)
+
+
+def collect_candidates(formulas, sentences):
+    by_id = {f["id"]: f for f in formulas}
+    out = []
+    for sent in sentences:
+        if sent.get("speech_act") not in CANDIDATE_ACTS:
+            continue
+        for fid in sent.get("formulas") or []:
+            f = by_id.get(fid)
+            if f is None or f.get("role") not in CANDIDATE_ROLES:
+                continue
+            out.append((sent, f))
+    return out
+
+
+def build_todo(formulas, sentences):
+    items = []
+    for sent, f in collect_candidates(formulas, sentences):
+        items.append({
+            "group": group_key(sent, f, f["id"]),
+            "fid": f["id"],
+            "sid": sent["sid"],
+            "unit": sent.get("unit"),
+            "speech_act": sent.get("speech_act"),
+            "sentence": mark_sentence(sent["text"], f["id"]),
+            "formula": shape(f["expanded"]),
+            "role_now": f["role"],
+            "introducer": None,
+            "answer": None,
+        })
+    return items
+
+
+def export_todo(items, path):
+    payload = {
+        "instructions": INSTRUCTIONS,
+        "allowed_answers": list(ALLOWED),
+        "answer_meaning": {
+            "constraint": "a condition on something the sentence chooses/assumes",
+            "proposition": "an assertion the sentence makes",
+            "unsure": "cannot tell; keep the mechanical role and flag it",
+        },
+        "meta": {"items": len(items),
+                 "sentences": len({i["sid"] for i in items})},
+        "items": items,
+    }
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    return payload
+
+
+def apply_answers(roles, items, only_unset=False):
+    """Fill `roles` from answered items; return (applied, skipped, rejected)."""
+    applied, skipped, rejected = 0, 0, []
+    for item in items:
+        fid, answer = item.get("fid"), item.get("answer")
+        if not fid or not answer:
+            skipped += 1
+            continue
+        if answer not in ALLOWED:
+            rejected.append((fid, answer))
+            continue
+        if only_unset and fid in roles and roles[fid].get("final"):
+            skipped += 1
+            continue
+        roles[fid] = {
+            "role_now": roles.get(fid, {}).get("role_now") or item.get("role_now"),
+            "final": None if answer == "unsure" else answer,
+            "source": item.get("source") or "manual",
+            "introducer": item.get("introducer"),
+        }
+        if item.get("note"):
+            roles[fid]["note"] = item["note"]
+        if answer == "unsure":
+            roles[fid]["unsure"] = True
+        applied += 1
+    return applied, skipped, rejected
+
+
+def _load_items(path):
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    items = data.get("items") if isinstance(data, dict) else data
+    if not isinstance(items, list):
+        raise ValueError("%s: expected a list under 'items'" % path)
+    return items
+
+
+def summarise(items, roles, formulas):
+    by_id = {f["id"]: f for f in formulas}
+    changed, unsure = [], []
+    for fid, rec in sorted(roles.items()):
+        now = by_id.get(fid, {}).get("role")
+        if rec.get("unsure"):
+            unsure.append((fid, now))
+        elif rec.get("final") and rec["final"] != now:
+            changed.append((fid, now, rec["final"], rec["source"]))
+    groups = collections.defaultdict(set)
+    for item in items:
+        rec = roles.get(item["fid"]) or {}
+        if rec.get("final"):
+            groups[item["group"]].add(rec["final"])
+    inconsistent = {g: sorted(v) for g, v in groups.items() if len(v) > 1}
+    return {
+        "candidates": len(items),
+        "sentences": len({i["sid"] for i in items}),
+        "answered": sum(1 for r in roles.values() if r.get("final")
+                        or r.get("unsure")),
+        "changed": len(changed),
+        "unsure": len(unsure),
+        "groups_with_conflicting_answers": inconsistent,
+    }, changed, unsure
+
+
+def _self_test():
+    failures = []
+
+    def check(label, ok, detail=""):
+        print("  %s %s" % ("ok  " if ok else "FAIL", label))
+        if not ok:
+            failures.append("%s %s" % (label, detail))
+
+    formulas = [
+        {"id": "MATH1", "role": "sequence", "expanded": "\\ell_1,\\ldots,\\ell_d",
+         "top_relation": None, "kind": "inline", "flags": []},
+        {"id": "MATH2", "role": "proposition", "expanded": "\\det(\\ell_a(u_b))\\ne0",
+         "top_relation": {"symbol": "\u2260"}, "kind": "inline", "flags": []},
+        {"id": "MATH3", "role": "constraint", "expanded": "1\\le h\\le d",
+         "top_relation": {"symbol": "\u2264"}, "kind": "inline", "flags": []},
+        {"id": "MATH4", "role": "proposition", "expanded": "x>0",
+         "top_relation": {"symbol": ">"}, "kind": "inline", "flags": []},
+    ]
+    sentences = [
+        {"sid": "s1", "speech_act": "definition", "unit": "u1",
+         "text": "Choose linear maps MATH1 such that, for every h, with MATH3, "
+                 "MATH2.", "formulas": ["MATH1", "MATH2", "MATH3"]},
+        {"sid": "s2", "speech_act": "assertion", "unit": "u2",
+         "text": "Note that MATH4 holds.", "formulas": ["MATH4"]},
+    ]
+
+    print("[1] candidate selection")
+    items = build_todo(formulas, sentences)
+    check("only definition/assumption sentences", len(items) == 2,
+          str([i["fid"] for i in items]))
+    check("sequence role skipped", "MATH1" not in [i["fid"] for i in items])
+    check("assertion sentence skipped", "MATH4" not in [i["fid"] for i in items])
+
+    print("[2] question shape")
+    item = items[0]
+    check("target marked", "<<MATH2>>" in item["sentence"], item["sentence"])
+    check("other placeholders untouched", "MATH3" in item["sentence"]
+          and "<<MATH3>>" not in item["sentence"])
+    check("formula carried", item["formula"].startswith("\\det"), item["formula"])
+    check("role_now carried", item["role_now"] == "proposition")
+    check("group is mechanical", "with" in item["group"] or "that" in item["group"],
+          item["group"])
+
+    print("[3] merge")
+    import tempfile
+    roles = {}
+    items[0].update(answer="constraint", introducer="such that")
+    items[1].update(answer="unsure")
+    applied, skipped, rejected = apply_answers(roles, items)
+    check("both applied", applied == 2 and not rejected,
+          "%d %s" % (applied, rejected))
+    check("changed recorded", roles["MATH2"]["final"] == "constraint")
+    check("unsure keeps no final", roles["MATH3"]["final"] is None
+          and roles["MATH3"]["unsure"] is True)
+    summary, changed, unsure = summarise(items, roles, formulas)
+    check("summary counts", summary["changed"] == 1 and summary["unsure"] == 1,
+          str(summary))
+    check("changed lists the formula", changed[0][0] == "MATH2", str(changed))
+
+    print("[4] validation and precedence")
+    roles = {}
+    bad = [{"fid": "MATH2", "answer": "condition"}]
+    applied, skipped, rejected = apply_answers(roles, bad)
+    check("bad answer rejected", rejected and not roles, str(rejected))
+    roles = {"MATH2": {"role_now": "proposition", "final": "constraint",
+                       "source": "manual"}}
+    applied, skipped, rejected = apply_answers(
+        roles, [{"fid": "MATH2", "answer": "proposition"}], only_unset=True)
+    check("only_unset keeps the earlier answer",
+          applied == 0 and roles["MATH2"]["final"] == "constraint")
+
+    print("[5] grouping conflicts surface")
+    f2 = [{"id": "MATH5", "role": "proposition", "expanded": "a=b",
+           "top_relation": {"symbol": "="}, "kind": "inline", "flags": []},
+          {"id": "MATH6", "role": "proposition", "expanded": "c=d",
+           "top_relation": {"symbol": "="}, "kind": "inline", "flags": []}]
+    s2 = [{"sid": "s3", "speech_act": "definition", "unit": "u3",
+           "text": "Choose MATH7 such that MATH5, MATH6.", "formulas":
+           ["MATH5", "MATH6"]}]
+    items2 = build_todo(f2, s2)
+    check("same group for identical constructions",
+          items2[0]["group"] == items2[1]["group"],
+          str([i["group"] for i in items2]))
+    items2[0].update(answer="constraint")
+    items2[1].update(answer="proposition")
+    roles = {}
+    apply_answers(roles, items2)
+    summary, _, _ = summarise(items2, roles, f2)
+    check("conflict visible when one group gets two answers",
+          summary["groups_with_conflicting_answers"], str(summary))
+
+    print()
+    if failures:
+        print("%d check(s) failed" % len(failures))
+        for f in failures:
+            print("  - " + f)
+        return 1
+    print("all checks passed")
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("formulas", nargs="?", help="out/formulas.json")
+    ap.add_argument("sentences", nargs="?", help="out/sentences.jsonl")
+    ap.add_argument("-o", "--output", default=None,
+                    help="default: roles.json next to formulas.json")
+    ap.add_argument("--todo", default=None,
+                    help="default: role_todo.json next to formulas.json")
+    ap.add_argument("--judgements", default=None,
+                    help="default: data/judgements_roles.json")
+    ap.add_argument("--no-judgements", action="store_true",
+                    help="ignore the committed answers; formula ids are "
+                         "paper-specific, so they must not leak across papers")
+    ap.add_argument("--merge-answers", metavar="PATH")
+    ap.add_argument("--self-test", action="store_true")
+    args = ap.parse_args(argv)
+
+    if args.self_test:
+        return _self_test()
+    if not args.formulas or not args.sentences:
+        ap.error("formulas.json and sentences.jsonl are required")
+
+    base = os.path.dirname(args.formulas) or "."
+    out = args.output or os.path.join(base, "roles.json")
+    todo_path = args.todo or os.path.join(base, "role_todo.json")
+
+    formulas = json.load(open(args.formulas, encoding="utf-8"))
+    sentences = [json.loads(line) for line in open(args.sentences,
+                                                  encoding="utf-8")]
+    items = build_todo(formulas, sentences)
+
+    roles = {}
+    if os.path.exists(out):
+        old = json.load(open(out, encoding="utf-8"))
+        roles = {k: dict(v) for k, v in (old.get("roles") or {}).items()
+                 if v.get("final") or v.get("unsure")}
+
+    HERE = os.path.dirname(os.path.abspath(__file__))
+    data = os.path.join(os.path.dirname(HERE), "data")
+    # formula ids are paper-specific (MATH65 is a different formula in another
+    # paper), so answers must not leak across papers
+    if args.no_judgements:
+        judgements = ""
+    else:
+        judgements = args.judgements or os.path.join(
+            data, "judgements_roles.json")
+    if judgements and os.path.exists(judgements):
+        applied, _skipped, rejected = apply_answers(
+            roles, _load_items(judgements), only_unset=True)
+        if applied:
+            print("from judgements_roles.json: %d" % applied)
+        for fid, answer in rejected:
+            print("rejected %r in judgements: %r is not one of %s"
+                  % (fid, answer, ALLOWED))
+
+    if args.merge_answers:
+        applied, skipped, rejected = apply_answers(
+            roles, _load_items(args.merge_answers))
+        for fid, answer in rejected:
+            print("rejected %r: %r is not one of %s" % (fid, answer, ALLOWED))
+        print("answers applied       : %d (skipped %d, rejected %d)"
+              % (applied, skipped, len(rejected)))
+
+    summary, changed, unsure = summarise(items, roles, formulas)
+    payload = {"summary": summary, "allowed_answers": list(ALLOWED),
+               "roles": roles}
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+    pending = [i for i in items if not (roles.get(i["fid"]) or {}).get("final")
+               and not (roles.get(i["fid"]) or {}).get("unsure")]
+    export_todo(pending, todo_path) if pending else None
+    if not pending and os.path.exists(todo_path):
+        os.remove(todo_path)
+
+    print("candidates            : %d formulas in %d sentences"
+          % (summary["candidates"], summary["sentences"]))
+    print("answered              : %d" % summary["answered"])
+    print("pending               : %d%s" % (len(pending),
+          "" if not pending else " -> %s" % todo_path))
+    print("role changed          : %d" % summary["changed"])
+    if summary["groups_with_conflicting_answers"]:
+        print("conflicting groups    : %s"
+              % summary["groups_with_conflicting_answers"])
+    for fid, now, final, source in changed:
+        sent = next((i["sid"] for i in items if i["fid"] == fid), "?")
+        print("    %-9s %-12s -> %-12s %s  (%s)"
+              % (fid, now, final, source, sent))
+    print("written               : %s" % out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
