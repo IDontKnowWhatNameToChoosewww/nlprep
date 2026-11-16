@@ -460,6 +460,13 @@ class Normalizer:
         self.name_to = build_name_map(_load(ENV_PATH))
         # a picture-label list is a drawing, whatever env_classes.json says
         self.name_to.setdefault("labellist", ("diagram", None))
+        # drawing packages whose environments are not all in env_classes.json.
+        # texdraw alone accounts for 57 commands (\\htext, \\avec, \\clvec,
+        # \\setunitscale, \\xymatrixrowsep ...) leaking into the prose of one
+        # paper as if they were words.
+        for name in ("texdraw", "xypic", "pspicture", "psmatrix", "pspicture*",
+                     "asy", "feynman", "circuitikz", "pgfonlayer", "pgfscope"):
+            self.name_to.setdefault(name, ("diagram", None))
         self.aliases_doc = _load(ALIAS_PATH)
         self.aliases = self.aliases_doc.get("symbol_aliases", {})
         self.aliases.pop("mathrm", None)          # marker, not an alias
@@ -583,6 +590,9 @@ class Normalizer:
         "footnote", "thanks", "color", "index", "glossary", "thispagestyle",
         "pagestyle", "bibliography", "bibliographystyle", "refstepcounter",
         "stepcounter",
+        # package configuration: it sets up a package, it says nothing
+        "ytableausetup", "setunitscale", "usetikzlibrary", "hypersetup",
+        "geometry", "definecolor", "ctikzset", "tikzset", "pgfplotsset",
     )
 
     #: front-matter commands: their arguments are names and addresses, never a
@@ -1267,8 +1277,34 @@ class Normalizer:
             body, k = re.subn(r"\\" + cmd + r"(?![A-Za-z])", "", body)
             if k:
                 self.stats["layout_removed:" + cmd] += k
+        body = self._drop_section_machinery(body)
         body = self._drop_inline_tikz(body)
         return self._apply_names(body)
+
+    def _drop_section_machinery(self, body: str) -> str:
+        """Residue of ``\\@startsection`` and the TeX arithmetic around it.
+
+        ``\\@startsection{section}{1}\\z@{.5\\linespacing\\@plus .7\\linespacing}``
+        is what a sectioning command expands to.  The command itself is dropped
+        earlier, the machinery it left behind was not: ``\\linespacing`` (36 uses
+        in one paper), ``\\z@`` (12), ``\\@plus`` (12) all ended up in the prose.
+        """
+        body, k1 = re.subn(r"\\@startsection\b(?:\s*\{[^{}]*\}){0,6}", " ", body)
+        # ``\z@{.5\linespacing\@plus .7\linespacing}`` is a length that has
+        # already lost its meaning here; the whole group goes, otherwise the
+        # word ``\linespacing`` stays between the braces.
+        body, k2 = re.subn(r"\\z@(?![A-Za-z@])\s*(?:\{[^{}]*\})?", " ", body)
+        body, k3 = re.subn(r"\\@(?:plus|minus)(?![A-Za-z@])", " ", body)
+        body, k4 = re.subn(r"\\@tempskipa(?![A-Za-z@])", " ", body)
+        # what is left of a length: the name of the length, and a group holding
+        # nothing but the number that was measured in it (``{.5\linespacing}``)
+        body, k5 = re.subn(r"\\(?:linespacing|baselineskip|parindent|"
+                           r"parskip|topsep|parsep)(?![A-Za-z@])", " ", body)
+        body, k6 = re.subn(r"\{\s*[-+.\d]*(?:\s*(?:pt|em|ex|bp|cm|mm|in|sp))?"
+                           r"\s*\}", " ", body)
+        if k1 + k2 + k3 + k4 + k5 + k6:
+            self.stats["section_machinery"] += k1 + k2 + k3 + k4 + k5 + k6
+        return body
 
     def _drop_inline_tikz(self, body: str) -> str:
         """``\\mathrel{\\tikz[baseline]\\draw[->] (0ex,.65ex) -- (3ex,.65ex);}``

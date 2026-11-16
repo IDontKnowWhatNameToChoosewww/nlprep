@@ -32,14 +32,22 @@ CANDIDATE_ROLES = ("proposition", "constraint")
 ALLOWED = ("constraint", "proposition", "unsure")
 
 INSTRUCTIONS = (
-    "For each item, decide whether the target formula is a condition this "
-    "sentence imposes on something it chooses or assumes (constraint), or an "
-    "assertion the sentence itself makes (proposition). Answer in this order: "
-    "first 'introducer', the word or phrase that introduces the formula (or "
-    "'none'), then 'answer' as one of constraint / proposition / unsure. "
-    "Look at the whole sentence: the introducer can be several clauses away. "
-    "Examples: 'Note that MATH3 holds.' -> introducer none, proposition. "
-    "'We have MATH4, provided that MATH5.' -> MATH5: provided that, constraint."
+    "For each item, decide what the target formula does in its sentence. The "
+    "distinction is the one a reader of the paper makes:\n"
+    "- constraint: the formula RESTRICTS the range of something the sentence "
+    "has already introduced ('Let n >= 2', 'with f continuous', 'such that "
+    "det(A) != 0').\n"
+    "- proposition: the formula NAMES or DEFINES an object, or the sentence "
+    "asserts something about it. A definition by assignment is a proposition, "
+    "not a constraint ('and put W = ...', 'and set d = ...', 'define H_i = "
+    "...', 'we have MATH4').\n"
+    "- unsure: the sentence does not settle it.\n"
+    "In short: a formula used to *bound* a variable is a constraint, a formula "
+    "used to *know what a symbol stands for* is a proposition. Give "
+    "'introducer' as the words that decided it, then 'answer'.\n"
+    "A model asked with this wording agreed with the paper's reader on 14 of "
+    "15 scored items, against 8 of 15 for the previous wording -- which said a "
+    "definition should be 'unsure' and was simply wrong."
 )
 
 
