@@ -749,8 +749,27 @@ class MacroTable:
     def _expand_one(text: str, name: str, nargs: int, body: str,
                     default: Optional[str] = None) -> str:
         pat = re.compile(r"\\" + re.escape(name) + r"(?![A-Za-z@])")
+
+        def guard(repl: str, start: int, end: int) -> str:
+            """Keep a substitution from fusing with its neighbours.
+
+            ``\\in\\Hal`` is legal TeX: two control words need no separator.
+            Substituting ``\\Hal`` by ``H^*_{\\alg}`` produced
+            ``\\inH^*_{\\alg}`` -- a command that does not exist, which then
+            showed up as an open name of its own (28 times in 1901.04848).
+            A space goes in whenever the join would change the token.
+            """
+            if not repl:
+                return repl
+            if repl[0].isalpha() and re.search(r"\\[A-Za-z@]+$", text[:start]):
+                repl = " " + repl
+            if text[end:end + 1].isalpha() and \
+                    re.search(r"\\[A-Za-z@]+$", repl):
+                repl = repl + " "
+            return repl
+
         if nargs == 0 and default is None:
-            return pat.sub(lambda _m: body, text)
+            return pat.sub(lambda m: guard(body, m.start(), m.end()), text)
         out: List[str] = []
         pos = 0
         for m in pat.finditer(text):
@@ -792,7 +811,7 @@ class MacroTable:
             repl = body
             for k, a in enumerate(args, start=1):
                 repl = repl.replace("#%d" % k, a)
-            out.append(repl)
+            out.append(guard(repl, m.start(), i))
             pos = i
         out.append(text[pos:])
         return "".join(out)
@@ -1600,6 +1619,10 @@ class LatexToNL:
         self.unwrapped_envs: Dict[str, int] = {}
         #: theorem-like environments: the built-in ones plus \newtheorem
         self.unit_envs: Tuple[str, ...] = tuple(UNIT_ENVS)
+        #: set by ``--canonical``: the input went through normalize.py, so a
+        #: statement block is ``\begin{statement}{kind}`` instead of
+        #: ``\begin{kind}``, and the same holds for display/grid/list
+        self.canonical: bool = False
         self.formulas: List[FormulaRecord] = []
         self.sentences: List[Sentence] = []
         self.unresolved: List[str] = []
@@ -1638,6 +1661,14 @@ class LatexToNL:
         extra = [e for e in sorted(self.macros.envs) if e not in UNIT_ENVS]
         if extra:
             self.unit_envs = tuple(UNIT_ENVS) + tuple(extra)
+        if self.canonical:
+            # Only ``statement`` is a proposition unit: a 127-word
+            # ``\begin{statement}{lemma}`` read as prose is cut into 14-word
+            # pieces (1140 sentences instead of 839 on 0708.2512).
+            # ``display``/``grid``/``list`` are containers, not units; the CLI
+            # adds them to MATH_ENVS / MATH_INNER_ENVS / LIST_ENVS instead.
+            if "statement" not in self.unit_envs:
+                self.unit_envs = tuple(self.unit_envs) + ("statement",)
         # conditionals first: \ifdefined\SHOWPROOFS must be decided before the
         # macro table turns \SHOWPROOFS into nothing
         self.defined_names = set(self.macros.macros) | set(
@@ -1799,14 +1830,26 @@ class LatexToNL:
                 break
             units.extend(self._prose_units(chunk[cursor: m.start()], section))
             env = m.group(1)
+            wrapper = env                  # what closes the environment
             after = m.end()
+            if env == "statement" and chunk[after: after + 1] == "{":
+                # the canonical form keeps the kind in a brace:
+                # ``\begin{statement}{lemma}`` means what ``\begin{lemma}`` meant,
+                # so the unit takes that name -- titles, ``proof of ...`` and the
+                # role rules all key off it.  The wrapper is still ``statement``.
+                end = find_group_end(chunk, after)
+                if end:
+                    kind = chunk[after + 1: end - 1].strip()
+                    if re.fullmatch(r"[a-z][a-z*]*", kind):
+                        env = kind
+                    after = end
             title = None
             if chunk[after: after + 1] == "[":
                 end = find_group_end(chunk, after)
                 if end:
                     title = self._clean_heading(chunk[after + 1: end - 1])
                     after = end
-            em = find_env_end(chunk, after, env)
+            em = find_env_end(chunk, after, wrapper)
             if em is None:
                 pos = after
                 continue
@@ -2879,6 +2922,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         default=[],
                         help="extra .sty file; the ones loaded by the paper "
                              "from its own directory are read automatically")
+    parser.add_argument("--canonical", action="store_true",
+                        help="the input is normalize.py output: a statement is "
+                             "\\begin{statement}{kind}, and display/grid/list "
+                             "are canonical too")
     parser.add_argument("--self-test", action="store_true",
                         help="run built-in checks on synthetic snippets")
     args = parser.parse_args(argv)
@@ -2887,6 +2934,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return _self_test()
     if not args.tex:
         parser.error("no input file given (or use --self-test)")
+
+    if args.canonical:
+        # the canonical names of the containers.  Set here, not in convert(),
+        # because the helpers that read them are module-level functions.
+        global MATH_ENVS, MATH_INNER_ENVS, LIST_ENVS
+        if "display" not in MATH_ENVS:
+            MATH_ENVS = tuple(MATH_ENVS) + ("display",)
+        if "grid" not in MATH_INNER_ENVS:
+            MATH_INNER_ENVS = tuple(MATH_INNER_ENVS) + ("grid",)
+        if "list" not in LIST_ENVS:
+            LIST_ENVS = tuple(LIST_ENVS) + ("list",)
 
     with open(args.tex, "r", encoding="utf-8") as f:
         tex = f.read()
@@ -2913,6 +2971,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         base_dir=os.path.dirname(os.path.abspath(args.tex)),
         slot_roles=load_slot_roles(args.slot_table),
     )
+    conv.canonical = bool(args.canonical)
     result = conv.convert(tex)
     paths = write_outputs(result, args.out, write_tokens=not args.no_tok)
 

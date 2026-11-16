@@ -176,16 +176,29 @@ def stage_normalize(pid: str, root: str, outdir: str) -> dict:
     return rec
 
 
-def stage_latex2nl(pid: str, root: str, outdir: str) -> dict:
-    tex = os.path.join(CORPUS, pid, root)
-    cmd = [sys.executable, os.path.join(HERE, "latex2nl.py"), tex,
-           "-o", outdir]
-    with open(tex, encoding="utf-8", errors="replace") as fh:
-        head = fh.read(200000)
-    for s in local_styles(tex, head):
-        cmd += ["--style", s]
+def stage_latex2nl(pid: str, root: str, outdir: str, mode: str = "canonical") -> dict:
+    """Sentences and formulas.
+
+    ``canonical`` feeds it the normalised text with ``--canonical``: the macros
+    are already expanded and the statement kind sits in ``\\begin{statement}{k}``.
+    ``raw`` is the old behaviour, kept so the two can be compared.
+    """
+    norm = os.path.join(outdir, "normalized.tex")
+    if mode == "canonical" and os.path.exists(norm):
+        src = norm
+        cmd = [sys.executable, os.path.join(HERE, "latex2nl.py"), src,
+               "-o", outdir, "--canonical"]
+    else:
+        src = os.path.join(CORPUS, pid, root)
+        cmd = [sys.executable, os.path.join(HERE, "latex2nl.py"), src,
+               "-o", outdir]
+        with open(src, encoding="utf-8", errors="replace") as fh:
+            head = fh.read(200000)
+        for s in local_styles(src, head):
+            cmd += ["--style", s]
+        mode = "raw"
     code, sec, log = run(cmd, GTED, 900)
-    rec = {"ok": code == 0, "sec": round(sec, 1)}
+    rec = {"ok": code == 0, "sec": round(sec, 1), "input": mode}
     f = os.path.join(outdir, "formulas.json")
     if os.path.exists(f):
         try:
@@ -264,6 +277,9 @@ def main(argv=None) -> int:
     ap.add_argument("--papers", nargs="*", default=None)
     ap.add_argument("--out", default=os.path.join(GTED, ".run"))
     ap.add_argument("--only", default="", help="one of: " + ", ".join(STAGES))
+    ap.add_argument("--l2n", choices=("canonical", "raw"), default="canonical",
+                    help="feed latex2nl the normalised text (default) or the "
+                         "original .tex")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
     CORPUS = os.path.abspath(a.corpus)
@@ -285,7 +301,10 @@ def main(argv=None) -> int:
                   "lexicon": stage_lexicon, "roles": stage_roles}[stage]
             t0 = time.time()
             try:
-                res = fn(pid, root, outdir)
+                if stage == "latex2nl":
+                    res = fn(pid, root, outdir, a.l2n)
+                else:
+                    res = fn(pid, root, outdir)
             except Exception as exc:                    # noqa: BLE001
                 res = {"ok": False, "exc": repr(exc),
                        "sec": round(time.time() - t0, 1)}
@@ -297,7 +316,7 @@ def main(argv=None) -> int:
                                           "skipped", "exc", "not_converged",
                                           "outside_names", "outside_uses",
                                           "roles_candidates", "diagrams",
-                                          "env_decls_expanded"))
+                                          "env_decls_expanded", "input"))
                 print("[%2d/%2d] %-12s %-10s %s" % (i, len(picked), pid, stage,
                                                     brief), flush=True)
         rec["ok"] = all(s.get("ok") for s in rec["stages"].values())

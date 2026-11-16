@@ -89,16 +89,38 @@ def collect_candidates(formulas, sentences):
     return out
 
 
+def anchor_window(sentences, index, width=1):
+    """The sentence holding the formula, plus its neighbours.
+
+    Every boundary here is a sentence boundary the pipeline already computed;
+    nothing in this function judges what a sentence means.  A model shown a
+    300-word statement block cannot tell what one formula is doing inside it;
+    shown three consecutive sentences it can.  This is the window that gets
+    asked about -- cut by code, not by the model.
+    """
+    lo = max(0, index - width)
+    hi = min(len(sentences), index + width + 1)
+    return [sentences[k] for k in range(lo, hi)]
+
+
 def build_todo(formulas, sentences):
     items = []
+    order = {s["sid"]: k for k, s in enumerate(sentences)}
     for sent, f in collect_candidates(formulas, sentences):
+        k = order.get(sent["sid"], 0)
+        window = []
+        for s in anchor_window(sentences, k):
+            window.append(mark_sentence(s["text"], f["id"])
+                          if s is sent else s["text"])
         items.append({
             "group": group_key(sent, f, f["id"]),
+            "block": sent.get("unit"),
             "fid": f["id"],
             "sid": sent["sid"],
             "unit": sent.get("unit"),
             "speech_act": sent.get("speech_act"),
             "sentence": mark_sentence(sent["text"], f["id"]),
+            "window": window,
             "formula": shape(f["expanded"]),
             "role_now": f["role"],
             "introducer": None,
@@ -108,6 +130,9 @@ def build_todo(formulas, sentences):
 
 
 def export_todo(items, path):
+    blocks = {}
+    for it in items:
+        blocks.setdefault(it.get("block") or "?", []).append(it["fid"])
     payload = {
         "instructions": INSTRUCTIONS,
         "allowed_answers": list(ALLOWED),
@@ -117,7 +142,10 @@ def export_todo(items, path):
             "unsure": "cannot tell; keep the mechanical role and flag it",
         },
         "meta": {"items": len(items),
-                 "sentences": len({i["sid"] for i in items})},
+                 "sentences": len({i["sid"] for i in items}),
+                 "blocks": len(blocks),
+                 "items_per_block": round(len(items) / max(1, len(blocks)), 1)},
+        "blocks": blocks,
         "items": items,
     }
     with open(path, "w", encoding="utf-8") as fh:

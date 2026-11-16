@@ -772,3 +772,67 @@ TeX 记的是排版类（`\Bbbk` 在 amssymb 里声明成 close），Qwen 给的
 
 结论：动作层面够用（83% 且错的地方可识别），但不能直接信任它的 `expand` 宏体；
 `texdraw` 这类问题说明"先修代码、再问模型"的顺序不能颠倒。
+
+## 2026-11-16 步骤 2、3：接上规范输入，并给开放问题切锚定窗口
+
+### 步骤 2：`latex2nl.py --canonical`
+
+问题：normalize 把 `\begin{lemma}` 变成 `\begin{statement}{lemma}`，latex2nl 不认识，
+整块退化成普通文字，被句号切成 14 词一片。
+
+做法：
+
+1. `--canonical` 把 `statement` 加进 `unit_envs`；
+2. `_units_in_chunk` 读 `\begin{statement}{lemma}` 的花括号，**unit 名取 `lemma`**
+   （外面那层 `statement` 只用来找 `\end`），这样标题、`proof of …`、角色规则都照旧；
+3. `display`/`grid`/`list` 不进 unit，而是分别进 `MATH_ENVS`/`MATH_INNER_ENVS`/`LIST_ENVS`。
+   这一条一开始我归错了（把三个都当单元），结果 1504.04132 的公式从 549 掉到 434；
+   改正后回到 548。
+
+单篇（0708.2512）：
+
+| 输入 | 句 | 公式 | 词/句 | definition | assumption |
+|:--|--:|--:|--:|--:|--:|
+| 原始 `.tex` | 776 | 2659 | 16.7 | 60 | 7 |
+| normalize 后，不加开关 | 1140 | 2588 | 14.6 | 46 | 6 |
+| normalize 后 `--canonical` | 839 | 2580 | 19.7 | 65 | 7 |
+
+20 篇（`--l2n canonical`，管线已接上）：
+
+| 指标 | 原始输入 | 规范输入 |
+|:--|--:|--:|
+| 句 | 11572 | 13177 |
+| 公式 | 30978 | 33494 |
+| roles 候选 | 1245 | 1328 |
+
+2111.12660 原来在原始输入上只出 6 句 7 个公式（几乎没读到），规范输入下是 828 句、
+2415 个公式——这是接上之后最实质的一处修复。句数涨 7%（扣掉这篇）里有一部分没解释清楚，
+比如 1912.05938 从 996 涨到 1163。
+
+### 步骤 3：`roles.py` 的锚定窗口 + 按块分组
+
+`build_todo` 现在给每条候选带 `window`：**上一句 + 标好目标公式的这一句 + 下一句**。
+三段都是既有句子边界切的，没有任何判断：
+
+```json
+"window": ["It can be carried out in finitely many steps, and often by hand.",
+           "Let MATH15 be … with degree <<MATH16>>, and MATH17 the set …",
+           "Then the aim of this paper is to give a description …"]
+```
+
+导出时按块分组：`meta` 里给出 `blocks` 和 `items_per_block`。0708.2512 是 **94 条候选
+分在 37 个块里**（每块 2.5 条，最大一块 11 条），所以按块提问是 37 次而不是 94 次。
+
+试跑一块（`eq.6.1.1/item5`，11 个公式）：Qwen 一次请求答完 11 条，introducer 一律
+`We put`；合并后 `roles.json` 从 35 条变 46 条，11 条 `final=constraint` 写进去了。
+
+**但有个警告**：这 11 条机械角色全是 `proposition`，模型全判成 `constraint`，11/11 不一致。
+要么这一块里机械启发式确实错了，要么模型对"约束"过于宽松。要判定得拿 `data/judgements.json`
+里已有人工判定的 388 条做对照，这一步还没做。
+
+### 已知的粗糙处
+
+- `--canonical` 在 `main()` 里改 `MATH_ENVS` 等模块级元组（命令行路径专用，进程结束即弃）；
+  库调用要走这个开关得自己设置。
+- 句数在个别论文上反而变多，没查清。
+- 按块提问的驱动还是临时脚本，没进仓库；`roles.py` 只提供了 `window` 和 `blocks`。
