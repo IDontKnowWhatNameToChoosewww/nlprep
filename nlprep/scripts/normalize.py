@@ -755,6 +755,17 @@ class Normalizer:
         body = re.sub(r"\\ifnum\s*\\[A-Za-z@]+\s*=\s*\\[A-Za-z@]+", " ", body)
         # the typeset branch of \texorpdfstring is the content
         body = self._keep_first_of_two(body, "texorpdfstring")
+        # \hyperref[label]{text}: the text is the content, the label is the link
+        # hyperref takes [label] then {text}: one brace group is enough
+        body = self._unwrap_last_arg(body, "hyperref", min_groups=1)
+        # a marginal note, an edit tag and a proof heading print text that is
+        # not part of the proposition; the tag's number is display metadata
+        for cmd, limit in (("marginpar", 3), ("tag", 1), ("proof", 1)):
+            body = self._drop_arg_cmd(body, cmd, limit=limit)
+        # ellipses are symbols, and they were 400 uses of \dots in prose
+        body = re.sub(r"\\[lc]?dots(?![A-Za-z@])", "\u2026", body)
+        body = re.sub(r"\\vdots(?![A-Za-z@])", "\u22ee", body)
+        body = re.sub(r"\\ddots(?![A-Za-z@])", "\u22f1", body)
         # \theequation, \thesection: a counter's value, which the reference
         # table already carries.  The counter names are listed, because \the is
         # a prefix of \theorem and \thebibliography.
@@ -1482,7 +1493,8 @@ class Normalizer:
             body = (body[:m.start()] + body[m.start(1) + 1: first - 1]
                     + body[second:])
 
-    def _unwrap_last_arg(self, body: str, name: str) -> str:
+    def _unwrap_last_arg(self, body: str, name: str,
+                         min_groups: int = 2) -> str:
         """``\\scalebox{0.7}{x}`` -> ``x`` (drop the size, keep the content).
 
         As a META command the whole call went, so a drawing wrapped in
@@ -1517,7 +1529,7 @@ class Normalizer:
                     i = end
                     continue
                 break
-            if len(groups) < 2:
+            if len(groups) < min_groups:
                 pos = m.end()
                 continue
             s, e = groups[-1]
@@ -1973,6 +1985,14 @@ def _toy_cases() -> List[Tuple[str, str, str, "callable"]]:
         ("a counter value goes, a theorem name stays",
          "", "By (\\theequation) and \\theorem{} here.",
          lambda o: "theequation" not in o and "\\theorem" in o),
+        ("a link keeps its text, a note and a tag go",
+         "\\marginpar{x}",
+         "See \\hyperref[lbl]{the text} and \\tag{3} \\marginpar{note} here.",
+         lambda o: "the text" in o and "hyperref" not in o
+         and "marginpar" not in o and "tag" not in o and "note" not in o),
+        ("ellipses are symbols",
+         "", "We write \\dots and \\ldots and \\cdots.",
+         lambda o: "\\dots" not in o and o.count("\u2026") == 3),
         # a number inside braces is content, not a length: this rule deleted
         # every {2} in the corpus for a while
         ("a number in braces survives",
