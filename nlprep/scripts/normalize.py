@@ -617,7 +617,8 @@ class Normalizer:
         body = self._drop_bare_bibliography(body)
         # before the definitions are dropped: the names they declare are needed
         # to know that a later \bshft is a length, not a word
-        for m in re.finditer(r"\\(?:newlength|newdimen|newskip|newcount|newtoks)"
+        for m in re.finditer(r"\\(?:newlength|newdimen|newskip|newcount|newtoks|"
+                             r"newsavebox|newbox|newif|chardef|mathchardef)"
                              r"\s*\\?\{?([A-Za-z@]+)\}?", tex):
             self.dimension_names.add(m.group(1))
         body = self._drop_definitions(body)
@@ -685,6 +686,8 @@ class Normalizer:
         "thinspace", "negthinspace", "!",
         # original delimiters are delimiters: the name goes, the mark stays
         "originalleft", "originalright",
+        # bibliography machinery: an entry is a reference, not a proposition
+        "printbibliography", "bibliographystyle", "nocite",
     )
     #: front-matter commands: their arguments are names and addresses, never a
     #: proposition, so the whole argument list goes
@@ -715,6 +718,10 @@ class Normalizer:
         # a placeholder for how the maths is drawn, the symbol next to it is the
         # content
         body = re.sub(r"\\SavedStyle[A-Za-z]*(?![A-Za-z@])", " ", body)
+        # \m@th followed straight by a letter is the same spacing switch with
+        # the letter glued on: TeX reads it as one name, and the paper's macro
+        # bodies produce \m@thV, \m@thT, \m@thB ...
+        body = re.sub(r"\\m@th[A-Za-z]*(?![A-Za-z@])", " ", body)
         # a length the paper declared: \bshft is a number, not a word
         for name in self.dimension_names:
             body = re.sub(r"\\" + re.escape(name) + r"(?![A-Za-z@])", " ", body)
