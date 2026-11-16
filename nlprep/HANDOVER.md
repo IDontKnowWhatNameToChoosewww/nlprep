@@ -423,3 +423,97 @@ python3 scripts/lexicon.py out/$P/formulas.json --merge-answers /tmp/q.json
 | 本篇定义了但形式没读懂 | 167 | 15255 | `\DeclareMathSymbol`、全可选参数的 `\NewDocumentCommand` 等 |
 | 本篇定义了但没展开 | 96 | 4999 | 主要是 `\cat C` 这类不带花括号的调用 |
 | 内部名（含 `@`） | 69 | 2244 | `\y@ng`、`\tagform@` 等 |
+
+## 2026-11-16 第五轮：词表外的名字，封闭的由 TeX 判，开放的交给模型
+
+上一节只把名字分了类，没有处理。这一轮把两头都接上了：能问 TeX 的问 TeX，
+问不出来的才成为问题，答案回到管线里生效。
+
+### 判据（`scripts/tex_oracle.py`）
+
+对每个名字问 TeX 自己：`\typeout{\meaning\name}`。
+
+| `\meaning` 返回 | 判定 | 处理 |
+|:--|:--|:--|
+| `\hbox`（名字本身） | 基元命令 | `\hbox{..}` 保留参数（`unwrap`），`\cr` 整条删掉（`ignore`） |
+| `\mathchar"256F` | 数学符号，第一位是类 | 保留，类为 `binop`（`allow`） |
+| `macro:->\protect\mathbb` | 字体切换 | 保留，类 `font` |
+| `macro:->…` | TeX 认识的宏 | 保留，类 `text`；宏体是 TeX 内部记号（`\@ifnextchar`、`##1`），不内联 |
+| `undefined` | TeX 不认识 | 进下一步 |
+
+前置导言里每个宏包都用 `\IfFileExists{..}{\usepackage{..}}{}` 包起来：本机没有
+`pstricks.sty`，不包的话一次 `\usepackage` 就以 `Emergency stop` 结束，一句
+`\typeout` 都到不了（第一次跑就这样丢了全部结果）。一个名字没被报告出来时，
+把这一块对半拆开重跑，最多三层。
+
+结果写进 `data/tex_names.json`：1344 个待判名字里 **404 个**由 TeX 直接判定。
+
+TeX 树里没装那个宏包的（`\widecheck` 属 mathabx），再用 `scan_tree()` 扫
+`texmf-dist` 的 700 多个 `.sty/.cls/.ltx/.def`，只认类能从定义形式直接读出来的
+（`\DeclareMathSymbol`、`\DeclareMathOperator`、`\DeclareMathAlphabet`、
+`\DeclarePairedDelimiter`），包在别的宏体里的定义不算。
+
+### 管线里怎么生效（`NameTable`）
+
+`normalize.py` 读两个文件：`data/tex_names.json`（TeX 判的）和
+`data/name_answers.json`（人或模型答的）。TeX 优先，答案不会覆盖它。四个动作：
+
+- `allow` / `font`：保留，类记进表里；这类名字不再出现在"词表外"计数中（它们
+  是已知符号，不是漏读的单词）。
+- `unwrap`：保留参数，丢掉名字（`\hbox to 3cm{x}` → `x`）。
+- `ignore`：整条删掉（`\cr`、`\begingroup`）。
+- `expand`：替换成给定宏体；宏体提到自己就拒绝。
+
+### 开放的那些怎么答（`scripts/pending_names.py`）
+
+```bash
+# 还剩什么，带形状和实例
+python3 nlprep/scripts/pending_names.py --report --step 14
+python3 nlprep/scripts/pending_names.py --export pending.json --step 14 --limit 0
+
+# 填好每条的 action（allow/font/unwrap/ignore/expand）＋ class 或 body
+python3 nlprep/scripts/pending_names.py --merge pending.json
+```
+
+`--export` 只列"TeX 不认识、论文自己也没定义"的名字，每条带调用形状
+（后面跟几个组、在数学里还是正文里）和最多三个真实上下文。`--merge` 会拒绝：
+不属于动作枚举的、`allow` 却没给合法 class 的、`expand` 的宏体为空或提到自己的、
+以及已经被 TeX 判过的名字。
+
+本轮我用这套接口答了 18 个（`\VN`、`\UN`、`\calf`、`\Aut`、`\Z`、`\fint`、
+`\widecheck`、`\slashed` …），每条都写了判据，存在 `data/name_answers.json`。
+
+### 顺带修掉的四个内容错误
+
+| 问题 | 规模 | 修法 |
+|:--|:--|:--|
+| `\xymatrix@1{..}` 的 `@1`（行列间距，单位 em）让整个图没被收进 `diagram` | 307 个 `\ar` 漏进正文 | `@` 后允许 `[A-Za-z0-9=+-<>!*.,]` 一串指令 |
+| 图里的花括号不配对时 `\end{tikzpicture}` 找不到，整张图留下 | 556 个 `\draw`、383 个 `\node` | 找不到配对时取文中最后一个 `\end{env}` |
+| `\labellist … \endlabellist` 是命令不是环境 | 435 个 `\pinlabel` | 单独一条 stash |
+| `\mathrel{\tikz[baseline]\draw[->]…;}` 把箭头画在公式里 | 556 个 `\draw` | 行内 TikZ 到 `;` 为止整条删掉 |
+
+### 数字（401 篇抽样，实测）
+
+| 指标 | 本轮开始 | 现在 |
+|:--|--:|--:|
+| 词表外命令（篇×命令） | 68886 | **31458** |
+| 词表外名字数 | 1564 | 1150 |
+| 每篇中位数 / p90 | 43 / 373 | **3 / 134** |
+| 由 TeX 判定的名字 | 0 | 404（抽样中出现 284 个） |
+| 由答案判定的名字 | 0 | 18（抽样中出现 17 个） |
+| 仍开放的名字 | 1344 | 917（14896 次） |
+| 全语料不动点 | 5614/5614 | 5614/5614 |
+| `articles/` 词表外 | 308 | 249 |
+
+`--self-test`：`normalize` 50 项、`tex_oracle` 10 项，其余不变。空 display 91→92
+（行内 TikZ 删掉后有一个 display 变空），行间距离散值 2446→2041。
+
+### 仍然不做的
+
+- xparse 全可选参数（`\NewDocumentCommand{\VN}{O{} O{}}`）：`\VN` 裸调用匹配不上，
+  这类只能靠答案 `allow`，不能展开。抽样里 8 个名字、约 4000 次。
+- 单 token 参数（`\cat C`）：`\cat` 1478 次，需要另写一个参数读取器。
+- 剩下 333 个 `\draw`、166 个 `\node`：是行内 TikZ 里不带 `;` 或跨 `\end` 的写法，
+  没把握整条删干净，留着。
+- 917 个开放名字还没答；`--report` 列出的头几个（`\s`、`\calA`、`\move`、
+  `\SN`、`\pSN`、`\widebar`）都是论文自己的记号，答一条就少一批。

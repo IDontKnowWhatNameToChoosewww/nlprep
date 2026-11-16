@@ -1,0 +1,113 @@
+{
+ "_about": "Answers for command names TeX does not define and the paper does not define.  Written by `pending_names.py --merge`; read by `normalize.py` through NameTable.  An answer never overrides what TeX says.",
+ "names": {
+  "Aut": {
+   "action": "allow",
+   "source": "answer",
+   "class": "named_operator",
+   "note": "the automorphism group functor, \\Aut_\\calf(A): an operator name"
+  },
+  "C": {
+   "action": "allow",
+   "source": "answer",
+   "class": "letter",
+   "note": "blackboard C, the complex numbers (\\C^\\times); a math letter"
+  },
+  "F": {
+   "action": "allow",
+   "source": "answer",
+   "class": "letter",
+   "note": "\\F_p, the field with p elements; a math letter"
+  },
+  "IVN": {
+   "action": "allow",
+   "source": "answer",
+   "class": "const",
+   "note": "notation for a transformed remainder, \\IVN[M][-](u,v); symbol"
+  },
+  "LON": {
+   "action": "allow",
+   "source": "answer",
+   "class": "const",
+   "note": "\\LON[K][-] is defined in the text as a combination of low-frequency terms; symbol"
+  },
+  "Para": {
+   "action": "allow",
+   "source": "answer",
+   "class": "const",
+   "note": "\\Para[v][ll] f: the paper's parallel-transport operator family; symbol"
+  },
+  "UN": {
+   "action": "allow",
+   "source": "answer",
+   "class": "const",
+   "note": "same family as \\VN: the paper's notation for a nonlinear term, used only inside formulas"
+  },
+  "VN": {
+   "action": "allow",
+   "source": "answer",
+   "class": "const",
+   "note": "\\VN[..][..] is the paper's own name for the nonlinear remainder; \\NewDocumentCommand with two optional arguments, so the body cannot be inlined. Reading the two definitions it is a symbol, not a word."
+  },
+  "Wuv": {
+   "action": "allow",
+   "source": "answer",
+   "class": "const",
+   "note": "\\Wuv[\\alpha][\\beta]-spaces: a symbol with two parameters"
+  },
+  "Z": {
+   "action": "allow",
+   "source": "answer",
+   "class": "letter",
+   "note": "blackboard Z, the integers (\\Z/p, p\\Z); a math letter"
+  },
+  "calf": {
+   "action": "allow",
+   "source": "answer",
+   "class": "const",
+   "note": "\\calf and \\calf_S(G) name a fusion system; a single symbol, never a word"
+  },
+  "chinull": {
+   "action": "allow",
+   "source": "answer",
+   "class": "const",
+   "note": "the cut-off function, \\chinull[...]; symbol"
+  },
+  "fint": {
+   "action": "allow",
+   "source": "answer",
+   "class": "bigop",
+   "note": "esint's integral with a bar, \\fint_{B_r(x_0)}: a large operator"
+  },
+  "frakq": {
+   "action": "allow",
+   "source": "answer",
+   "class": "const",
+   "note": "\\frakq_*(\\xi): a scalar functional defined in the paper; symbol"
+  },
+  "noforkbox": {
+   "action": "allow",
+   "source": "answer",
+   "class": "const",
+   "note": "Makkai's anchor symbol, used as \\mathop{\\noforkbox}\\limits; symbol"
+  },
+  "slashed": {
+   "action": "allow",
+   "source": "answer",
+   "class": "accent",
+   "note": "the slashed package's Feynman slash, \\slashed{\\mathfrak{D}}_g: an accent-like wrapper"
+  },
+  "tensor": {
+   "action": "allow",
+   "source": "answer",
+   "class": "const",
+   "note": "\\tensor[_V]{..}{^W}: tensor-product notation from the tensor package"
+  },
+  "widecheck": {
+   "action": "allow",
+   "source": "answer",
+   "class": "accent",
+   "note": "mathabx's wide hat: an accent with one argument, \\widecheck{h\\star\\varphi}"
+  }
+ }
+}
