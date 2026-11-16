@@ -152,8 +152,14 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 | 未知环境 | 10,173 | 10,173 |
 | 每段中位 / p90 / 最长 | normalize 0.3 / 0.7 / 11.0s | normalize 0.3 / 0.6 / 10.2s；latex2nl 0.3 / 0.5 / 3.5s；lexicon 0.1 / 0.2 / 3.4s；roles 0.1 / 0.1 / 2.6s |
 
-**下一步最大的一队不是角色，是那 82 万个仍未定读法的并置构造**——`lexicon.py` 的 `open`
-计数，接口在 `data/judgements.json`（现有 388 条），这是量级最大的待判项。
+**那 82 万个未定读法的并置构造，现在没有人消费，所以现在不必处理。** 查过消费方：
+`paper_lexicon.json` 只有 `lexicon.py` 自己和 `run_corpus.py`（只是跑它）在读；`roles.py`
+不读，下游的建树（DepCCG/SPRING）还没接上。给它们答题**不改变任何输出**——那是为将来
+那一层准备的数据。真到要用的时候，先按形状用默认值（`ident paren` → apply 之类，20 篇里
+这类 76% 本来就被 LaTeX 层判掉了），不要答 82 万条。
+
+每个签名带一个 `default_if_unanswered`（`apply`/`multiply`/`label`/`index`）；规则表
+`latex_lexicon.json` 的 `_juxtaposition` 已覆盖 `number*const`、`paren*const` 这类机械情形。
 
 **全语料，只测 normalize**（`measure.py --step 1 --workers 8`）：**5614 篇全部收敛**；
 词表外 385036 对 / 4948 个名字，每篇中位 **0**、p90 80。（上一轮 433920 对 / 6516 个名字，
