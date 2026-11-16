@@ -153,7 +153,7 @@ def anchor_window(sentences, index, width=1):
     return [sentences[k] for k in range(lo, hi)]
 
 
-def build_todo(formulas, sentences):
+def build_todo(formulas, sentences, paper=""):
     items = []
     order = {s["sid"]: k for k, s in enumerate(sentences)}
     for sent, f in collect_candidates(formulas, sentences):
@@ -165,6 +165,10 @@ def build_todo(formulas, sentences):
         items.append({
             "group": group_key(sent, f, f["id"]),
             "block": sent.get("unit"),
+            # a formula id is unique inside one paper, not between papers:
+            # ``MATH65`` is a different formula in the next paper.  The paper is
+            # part of the key or the answer file cannot be shared.
+            "paper": paper,
             "fid": f["id"],
             "sid": sent["sid"],
             "unit": sent.get("unit"),
@@ -204,8 +208,15 @@ def export_todo(items, path):
     return payload
 
 
-def apply_answers(roles, items, only_unset=False):
-    """Fill `roles` from answered items; return (applied, skipped, rejected)."""
+def apply_answers(roles, items, only_unset=False, paper=""):
+    """Fill `roles` from answered items; return (applied, skipped, rejected).
+
+    An answer is about one formula of one paper.  When both the answer and the
+    caller say which paper that is, they must agree: ``MATH65`` of one paper is
+    not ``MATH65`` of another, and applying the answer across papers is how a
+    frozen table silently becomes wrong.  An item without a paper is still
+    applied -- the first 35 answers were recorded before the field existed.
+    """
     applied, skipped, rejected = 0, 0, []
     for item in items:
         fid, answer = item.get("fid"), item.get("answer")
@@ -214,6 +225,9 @@ def apply_answers(roles, items, only_unset=False):
             continue
         if answer not in ALLOWED:
             rejected.append((fid, answer))
+            continue
+        if paper and item.get("paper") and item["paper"] != paper:
+            skipped += 1
             continue
         if only_unset and fid in roles and roles[fid].get("final"):
             skipped += 1
@@ -358,6 +372,50 @@ def _self_test():
     check("conflict visible when one group gets two answers",
           summary["groups_with_conflicting_answers"], str(summary))
 
+    print("[6] an answer belongs to one paper")
+    items3 = build_todo(f2, s2, paper="0708.2512")
+    check("the paper is part of the item",
+          all(i.get("paper") == "0708.2512" for i in items3),
+          str([i.get("paper") for i in items3]))
+    answers = [dict(fid="MATH5", answer="constraint", paper="0708.2512"),
+               dict(fid="MATH6", answer="constraint", paper="1512.07573")]
+    roles = {}
+    applied, skipped, rejected = apply_answers(roles, answers,
+                                               paper="0708.2512")
+    check("only this paper's answer is applied",
+          applied == 1 and "MATH5" in roles and "MATH6" not in roles,
+          "%d %s %s" % (applied, sorted(roles), rejected))
+    roles = {}
+    applied, _, _ = apply_answers(roles, answers)
+    check("without a paper id the old behaviour holds",
+          applied == 2, str(sorted(roles)))
+    roles = {}
+    applied, _, _ = apply_answers(
+        roles, [dict(fid="MATH5", answer="constraint")], paper="0708.2512")
+    check("an answer with no paper is still applied",
+          applied == 1, str(sorted(roles)))
+
+    print("[7] an answer that no longer names its formula is reported")
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        paper_dir = os.path.join(td, "0708.2512")
+        os.makedirs(paper_dir)
+        json.dump([{"id": "MATH5", "expanded": "a=b", "role": "proposition"},
+                   {"id": "MATH6", "expanded": "c=d", "role": "proposition"}],
+                  open(os.path.join(paper_dir, "formulas.json"), "w"))
+        good = os.path.join(td, "good.json")
+        json.dump({"items": [dict(fid="MATH5", paper="0708.2512",
+                                  formula="a=b", answer="constraint")]},
+                  open(good, "w"))
+        stale = os.path.join(td, "stale.json")
+        json.dump({"items": [dict(fid="MATH5", paper="0708.2512",
+                                  formula="x>0", answer="constraint")]},
+                  open(stale, "w"))
+        rc_ok = check_answers(good, [os.path.join(paper_dir, "formulas.json")])
+        rc_bad = check_answers(stale, [os.path.join(paper_dir, "formulas.json")])
+    check("matching answers pass", rc_ok == 0, str(rc_ok))
+    check("a shifted answer fails", rc_bad == 1, str(rc_bad))
+
     print()
     if failures:
         print("%d check(s) failed" % len(failures))
@@ -366,6 +424,61 @@ def _self_test():
         return 1
     print("all checks passed")
     return 0
+
+
+def _default_judgements():
+    here = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(os.path.dirname(here), "data", "judgements_roles.json")
+
+
+def check_answers(judgements_path, formulas_paths):
+    """Every stored answer must still name the formula it was written for.
+
+    The key is ``paper + fid`` and a formula id is positional: one formula added
+    upstream renumbers everything after it, and the frozen answer would then be
+    applied to a different formula without any sign of it.  The stored
+    ``formula`` is what makes that visible, so it is compared with the current
+    table.
+
+        python3 roles.py --check-answers out/*/formulas.json
+    """
+    import collections
+    items = _load_items(judgements_path)
+    tables = {}
+    for path in formulas_paths:
+        paper = os.path.basename(os.path.dirname(os.path.abspath(path)))
+        doc = json.load(open(path, encoding="utf-8"))
+        if isinstance(doc, dict):
+            doc = doc.get("formulas") or []
+        tables[paper] = {f["id"]: f for f in doc}
+
+    def norm(text):
+        return re.sub(r"\s+", " ", (text or "").replace("\n", " ")).strip()
+
+    ok, bad, absent = 0, [], collections.Counter()
+    for it in items:
+        paper, fid = it.get("paper"), it.get("fid")
+        table = tables.get(paper)
+        if table is None:
+            absent[paper] += 1
+            continue
+        f = table.get(fid)
+        if f is None:
+            bad.append((paper, fid, "no formula with this id any more",
+                        it.get("formula")))
+        elif norm(f.get("expanded")) != norm(it.get("formula")):
+            bad.append((paper, fid, norm(f.get("expanded"))[:60],
+                        norm(it.get("formula"))[:60]))
+        else:
+            ok += 1
+    print("answers %d | formula still identical %d | mismatched %d | papers "
+          "without a table %d" % (len(items), ok, len(bad), sum(absent.values())))
+    for paper, fid, now, was in bad[:20]:
+        print("  %-14s %-8s now=%r was=%r" % (paper, fid, now, was))
+    if absent:
+        print("  no formulas.json given for: %s"
+              % ", ".join(sorted(k or "?" for k in absent)))
+    return 1 if bad else 0
 
 
 def main(argv=None):
@@ -382,22 +495,36 @@ def main(argv=None):
                     help="ignore the committed answers; formula ids are "
                          "paper-specific, so they must not leak across papers")
     ap.add_argument("--merge-answers", metavar="PATH")
+    ap.add_argument("--check-answers", nargs="+", metavar="FORMULAS",
+                    help="verify that every answer still names the same formula; "
+                         "the values are the formulas.json files to check it "
+                         "against, e.g. --check-answers out/*/formulas.json")
+    ap.add_argument("--paper-id", default=None,
+                    help="which paper this formula table belongs to; defaults "
+                         "to the name of the directory holding formulas.json. "
+                         "An answer recorded for another paper is skipped, "
+                         "because MATH65 means a different formula there")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
 
     if args.self_test:
         return _self_test()
+    if args.check_answers:
+        judgements = args.judgements or _default_judgements()
+        return check_answers(judgements, args.check_answers)
     if not args.formulas or not args.sentences:
         ap.error("formulas.json and sentences.jsonl are required")
 
     base = os.path.dirname(args.formulas) or "."
     out = args.output or os.path.join(base, "roles.json")
     todo_path = args.todo or os.path.join(base, "role_todo.json")
+    paper = args.paper_id if args.paper_id is not None else os.path.basename(
+        os.path.abspath(base))
 
     formulas = json.load(open(args.formulas, encoding="utf-8"))
     sentences = [json.loads(line) for line in open(args.sentences,
                                                   encoding="utf-8")]
-    items = build_todo(formulas, sentences)
+    items = build_todo(formulas, sentences, paper=paper)
 
     roles = {}
     if os.path.exists(out):
@@ -405,27 +532,24 @@ def main(argv=None):
         roles = {k: dict(v) for k, v in (old.get("roles") or {}).items()
                  if v.get("final") or v.get("unsure")}
 
-    HERE = os.path.dirname(os.path.abspath(__file__))
-    data = os.path.join(os.path.dirname(HERE), "data")
     # formula ids are paper-specific (MATH65 is a different formula in another
     # paper), so answers must not leak across papers
     if args.no_judgements:
         judgements = ""
     else:
-        judgements = args.judgements or os.path.join(
-            data, "judgements_roles.json")
+        judgements = args.judgements or _default_judgements()
     if judgements and os.path.exists(judgements):
         applied, _skipped, rejected = apply_answers(
-            roles, _load_items(judgements), only_unset=True)
+            roles, _load_items(judgements), only_unset=True, paper=paper)
         if applied:
-            print("from judgements_roles.json: %d" % applied)
+            print("from judgements_roles.json: %d (paper %s)" % (applied, paper))
         for fid, answer in rejected:
             print("rejected %r in judgements: %r is not one of %s"
                   % (fid, answer, ALLOWED))
 
     if args.merge_answers:
         applied, skipped, rejected = apply_answers(
-            roles, _load_items(args.merge_answers))
+            roles, _load_items(args.merge_answers), paper=paper)
         for fid, answer in rejected:
             print("rejected %r: %r is not one of %s" % (fid, answer, ALLOWED))
         print("answers applied       : %d (skipped %d, rejected %d)"
