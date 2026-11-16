@@ -48,7 +48,9 @@
    "question"
   ],
   "proof": [
-   "proof"
+   "proof",
+   "pf",
+   "prf"
   ],
   "assumption": [
    "assumption",
@@ -113,7 +115,11 @@
    "displaymath",
    "subequations",
    "alignat",
-   "alignat*"
+   "alignat*",
+   "equ",
+   "equs",
+   "eqn",
+   "eqs"
   ],
   "inner_display": [
    "split",
@@ -135,14 +141,28 @@
    "Vmatrix",
    "smallmatrix",
    "ytableau",
-   "ytableaushort"
+   "ytableaushort",
+   "psmallmatrix",
+   "psmallmatrix*",
+   "pmatrix*",
+   "bmatrix*",
+   "vmatrix*",
+   "Vmatrix*",
+   "matrix*",
+   "bsmallmatrix",
+   "bsmallmatrix*",
+   "Bmatrix*",
+   "cases*",
+   "dcases*",
+   "rcases*"
   ],
   "list": [
    "enumerate",
    "enumerate*",
    "itemize",
    "itemize*",
-   "description"
+   "description",
+   "trivlist"
   ],
   "text_block": [
    "abstract",
@@ -152,7 +172,27 @@
    "quote",
    "quotation",
    "dedication",
-   "verse"
+   "verse",
+   "NoHyper",
+   "small",
+   "smalltext",
+   "footnotesize",
+   "scriptsize",
+   "tiny",
+   "large",
+   "Large",
+   "LARGE",
+   "huge",
+   "Huge",
+   "normalsize",
+   "rm",
+   "bf",
+   "it",
+   "tt",
+   "sf",
+   "sl",
+   "sc",
+   "em"
   ],
   "float": [
    "figure",
@@ -196,7 +236,9 @@
    "comment",
    "verbatim",
    "filecontents",
-   "filecontents*"
+   "filecontents*",
+   "tikzmath",
+   "pgfmathparse"
   ],
   "document": [
    "document"

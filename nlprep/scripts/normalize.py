@@ -288,7 +288,7 @@ def read_theorem_decls(text: str) -> Dict[str, str]:
     optional and carries no content.
     """
     out: Dict[str, str] = {}
-    pat = re.compile(r"\\newtheorem\*?\s*\{\s*([A-Za-z@]+)\s*\}")
+    pat = re.compile(r"\\newtheorem\*?\s*\{\s*([A-Za-z@*]+)\s*\}")
     for m in pat.finditer(text):
         i = m.end()
         # an optional [counter] may come before the display name
@@ -1230,6 +1230,21 @@ class Normalizer:
         if cls is None and env.lower() != env:
             # papers capitalise: \begin{Lemma}, \begin{Theorem}, \begin{Def}
             cls, kind = self.name_to.get(env.lower(), (None, None))
+        if cls is None:
+            # an environment the paper defines around a known one: ``equ`` is
+            # \newenvironment{equ}{\begin{equation}}{\end{equation}}, and its
+            # declaration body says so
+            decl = self.env_decls.get(env) or self.env_decls.get(env.lower())
+            if decl:
+                inner_m = re.search(r"\\begin\{([A-Za-z@*]+)\}", decl[2])
+                if inner_m:
+                    cls, kind = self.name_to.get(inner_m.group(1),
+                                                 (None, None))
+                    if cls is None:
+                        kind = (self.theorem_envs.get(inner_m.group(1))
+                                or self.theorem_envs.get(inner_m.group(1).lower()))
+                        if kind:
+                            cls = "statement"
         if cls is None:
             # and they invent their own: \newtheorem{propn}{Proposition}
             kind = self.theorem_envs.get(env) or self.theorem_envs.get(
