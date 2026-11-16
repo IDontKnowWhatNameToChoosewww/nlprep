@@ -411,6 +411,41 @@ def find_env_end(text: str, after_begin: int, env: str) -> Optional["re.Match[st
             i = me.end()
 
 
+#: a control sequence that is structure, not an argument: ``\B\end{x}`` must not
+#: swallow ``\end`` as the argument of ``\B``.
+NOT_AN_ARGUMENT = frozenset("""
+begin end item label tag ref cite section subsection subsubsection paragraph
+par cr crcr relax hfil vfil hfill vfill noindent indent
+""".split())
+
+
+def _single_token_end(text: str, i: int) -> Optional[int]:
+    """End of the single token TeX would take as an argument at ``i``.
+
+    TeX does not need braces around a one-token argument: ``\\B C`` passes ``C``
+    to ``\\B``, and so does ``\\B\\Gamma``.  Returns ``None`` when the token at
+    ``i`` is structure (a closing brace, a math shift, ``\\end``) -- taking that
+    as an argument would eat the document instead of a character.
+    """
+    n = len(text)
+    if i >= n or text[i] in "}$&]":
+        return None
+    if text[i] != "\\":
+        return i + 1                     # one character
+    j = i + 1
+    if j >= n:
+        return None
+    if text[j].isalpha() or text[j] == "@":
+        while j < n and (text[j].isalpha() or text[j] == "@"):
+            j += 1
+        if text[i + 1:j] in NOT_AN_ARGUMENT:
+            return None
+        return j
+    if text[j] in "{[":                  # \\{ or \\[ : one character token
+        return j + 1
+    return j + 1                         # \%, \,, \\ and friends
+
+
 def skip_control_sequence(text: str, i: int) -> int:
     """Advance past ``\\cmd`` plus one directly attached optional/mandatory group."""
     j = i + 1
@@ -824,8 +859,18 @@ class MacroTable:
                     args.append(text[i + 1: end - 1])
                     i = end
                 else:
-                    ok = False
-                    break
+                    # TeX takes one token when the braces are missing:
+                    # ``\def\B#1{\mathbf{#1}}`` is called as ``\B C``,
+                    # ``\mathbbe n``, ``\Set{x \mid ...}``.  Only accepting
+                    # ``{..}`` left those calls unexpanded, and the name then
+                    # looked like an unknown command of the paper (\B 125 uses,
+                    # \mathbbe 91, \Set 42 in the 20-paper sample).
+                    end = _single_token_end(text, i)
+                    if end is None:
+                        ok = False
+                        break
+                    args.append(text[i:end])
+                    i = end
             if not ok:
                 out.append(m.group(0))
                 pos = m.end()
@@ -2467,6 +2512,27 @@ def write_outputs(result: Dict[str, object], out_dir: str,
 
 def _self_test() -> int:
     failures = 0
+
+    # -- a one-token argument, as TeX reads it --------------------------
+    _m = MacroTable()
+    _m.parse(r"\def\B#1{\mathbf{#1}}\def\G{\Gamma}"
+             r"\def\bind#1#2{#1|_{#2}}\def\two#1#2{(#1,#2)}")
+    _cases = [
+        (r"\B C", r"\mathbf{C}", "a letter without braces"),
+        (r"\B\Gamma", r"\mathbf{\Gamma}", "a control sequence"),
+        (r"\B \Gamma", r"\mathbf{\Gamma}", "a space before it"),
+        (r"\bind X 0", r"X|_{0}", "two one-token arguments"),
+        (r"\two a b", r"(a,b)", "two letters"),
+        (r"\B}", r"\B}", "a closing brace is not an argument"),
+        (r"\B\end{x}", r"\B\end{x}",
+         r"\end is structure, not an argument"),
+    ]
+    for src, want, why in _cases:
+        got = _m.expand(src)
+        if got != want:
+            failures += 1
+            print("  FAIL one-token argument (%s): %r -> %r, wanted %r"
+                  % (why, src, got, want))
 
     def check(name: str, cond: bool, detail: str = "") -> None:
         nonlocal failures
