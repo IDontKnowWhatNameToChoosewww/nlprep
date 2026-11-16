@@ -272,6 +272,35 @@ def ask_batch(cfg: dict, items: list, timeout: int = 180) -> list:
     return out
 
 
+def _plausible_body(body: str) -> tuple:
+    """A macro body we are willing to paste into a paper.
+
+    A model asked for an expansion sometimes writes the *shape* of one and
+    leaves a placeholder: ``\\left\\{ \\begin{array}{} ... \\end{array} \\right.``
+    was offered for ``\\Set``.  Pasting that would put three dots where the
+    paper's set-builder notation was, so a body holding an ellipsis, an
+    unbalanced brace, an ``@`` or a runaway length is refused.
+    """
+    if not body or not body.strip():
+        return False, "empty"
+    if "..." in body or "…" in body:
+        return False, "contains an ellipsis placeholder"
+    if body.count("{") != body.count("}"):
+        return False, "unbalanced braces"
+    if "@" in body:
+        return False, "contains @"
+    if len(body) > 160:
+        return False, "longer than 160 characters"
+    return True, ""
+
+
+def _clean_body(rec: dict) -> tuple:
+    """Check an ``expand`` record, else report why not."""
+    if (rec or {}).get("action") != "expand":
+        return True, ""
+    return _plausible_body((rec.get("body") or "").strip())
+
+
 def do_check_config(a) -> int:
     """Print what the backend resolves to, with the key masked."""
     from_files = _env_file_values()
@@ -335,6 +364,12 @@ def do_answer(a) -> int:
                     ans["class"] not in N.NAME_CLASSES:
                 rejected += 1
                 continue
+            if ans["action"] == "expand":
+                ok, why = _plausible_body((ans.get("body") or "").strip())
+                if not ok:
+                    print("  refused \\%s: expansion %s" % (ans["name"], why))
+                    rejected += 1
+                    continue
             by_name[ans["name"]] = ans
             answered += 1
         print("  batch %d/%d: %d answered so far"
@@ -620,9 +655,9 @@ def do_export(a) -> int:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
     print("open names=%d written to %s (showing %d)"
           % (len(agg), a.export, len(items)))
-    for name, slot in order[:15]:
+    for name, slot in order:
         print("  %-16s %5d uses in %3d papers  %s"
-              % ("\\" + name, slot["count"], slot["papers"],
+              % ("\\" + name, slot["count"], len(set(slot["papers"])),
                  (list(slot["shapes"]) or [""])[0]))
     return 0
 
@@ -666,6 +701,10 @@ def do_merge(a) -> int:
             rec["class"] = cls
         if action == "expand":
             body = (item.get("body") or "").strip()
+            ok, why = _plausible_body(body)
+            if not ok:
+                rejected.append((name, "expansion " + why))
+                continue
             probe = N.NameTable(tex_path="", answers_path="")
             probe._add(name, {"action": "expand", "body": body}, "answer")
             if name not in probe.expand:

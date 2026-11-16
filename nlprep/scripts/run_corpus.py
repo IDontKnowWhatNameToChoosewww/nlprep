@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Run the whole pipeline over a list of papers, and say what each stage did.
+
+    python3 run_corpus.py --step 280 --out /tmp/run20          # 20 papers
+    python3 run_corpus.py --papers 2101.00001 2102.00002 ...
+    python3 run_corpus.py --step 280 --only normalize          # one stage
+
+Stages, in order:
+
+  1. ``normalize.py``  raw .tex -> normalized.tex, plus its per-paper tables:
+     the macro table read from the paper and its local .sty files, the
+     environment declarations, and the name decisions that applied.
+  2. ``latex2nl.py``   the .tex -> sentences.jsonl + formulas.json
+  3. ``lexicon.py``    formulas.json -> paper_lexicon.json
+  4. ``roles.py``      formulas + sentences -> roles.json
+
+Everything is recorded per paper per stage: exit code, seconds, and the numbers
+that stage is supposed to produce, so a failure is visible instead of silent.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+GTED = os.path.dirname(os.path.dirname(HERE))
+CORPUS = os.path.join(GTED, "newarticle")
+STAGES = ("normalize", "latex2nl", "lexicon", "roles")
+
+
+def load_manifest(corpus: str) -> dict:
+    rows = {}
+    with open(os.path.join(corpus, "manifest.tsv"), encoding="utf-8") as fh:
+        next(fh)
+        for line in fh:
+            p = line.rstrip("\n").split("\t")
+            if len(p) >= 6:
+                rows[p[0]] = p[5]
+    return rows
+
+
+def pick(step: int, limit: int, only: str = "") -> list:
+    rows = load_manifest(CORPUS)
+    ids = sorted(rows)
+    picked = ids[::max(1, step)]
+    if limit:
+        picked = picked[:limit]
+    return [(pid, rows[pid]) for pid in picked]
+
+
+def run(cmd: list, cwd: str, timeout: int) -> tuple:
+    t0 = time.time()
+    try:
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
+                           timeout=timeout)
+        return r.returncode, time.time() - t0, (r.stdout or "") + (r.stderr or "")
+    except subprocess.TimeoutExpired:
+        return 124, time.time() - t0, "timeout after %ds" % timeout
+    except OSError as exc:
+        return 127, time.time() - t0, repr(exc)
+
+
+def local_styles(tex: str, src: str) -> list:
+    sys.path.insert(0, HERE)
+    import normalize as N
+    return N.local_styles(tex, src)
+
+
+def _num(stats: dict, prefix: str) -> int:
+    """Sum the counters whose key starts with ``prefix`` (values may be text)."""
+    total = 0
+    for k, v in stats.items():
+        if k.startswith(prefix) and isinstance(v, (int, float)):
+            total += v
+    return int(total)
+
+
+def build_table(pid: str, root: str) -> dict:
+    """The paper's own table, built here so the report does not depend on the
+    normaliser's counters (which do not record one per macro)."""
+    sys.path.insert(0, HERE)
+    import latex2nl as L
+    import normalize as N
+    tex = os.path.join(CORPUS, pid, root)
+    src = N.read_source(tex)
+    stys = N.local_styles(tex, src)
+    m = L.MacroTable()
+    raw = L.strip_comments(src)
+    m.parse(raw)
+    N.augment_macros(m, raw)
+    m.parse(raw)
+    for s in stys:
+        try:
+            with open(s, encoding="utf-8", errors="replace") as fh:
+                sty = fh.read()
+        except OSError:
+            continue
+        m.parse(sty)
+        N.augment_macros(m, sty)
+        m.parse(sty)
+    for name, decl in N.read_env_decls(src).items():
+        m.envs.add(name) if hasattr(m, "envs") else None
+    return {
+        "macros": len(m.macros),
+        "newtheorem": len(m.envs),
+        "env_decls": len(N.read_env_decls(src)),
+        "decl_aliases": len(m.decl_aliases),
+        "nested_skipped": m.nested_skipped,
+        "local_sty": [os.path.basename(s) for s in stys],
+        "sample": sorted(m.macros)[:6],
+    }
+
+
+def stage_normalize(pid: str, root: str, outdir: str) -> dict:
+    sys.path.insert(0, HERE)
+    import normalize as N
+    tex = os.path.join(CORPUS, pid, root)
+    with open(tex, encoding="utf-8", errors="replace") as fh:
+        src = N.read_source(tex)
+    stys = local_styles(tex, src)
+    cmd = [sys.executable, os.path.join(HERE, "normalize.py"), tex,
+           "-o", os.path.join(outdir, "normalized.tex"),
+           "--stats", os.path.join(outdir, "normalize_stats.json"),
+           "--paper-id", pid]
+    for s in stys:
+        cmd += ["--style", s]
+    code, sec, log = run(cmd, GTED, 600)
+    rec = {"ok": code == 0, "sec": round(sec, 1), "sandbox": True,
+           "local_sty": [os.path.basename(s) for s in stys]}
+    try:
+        rec["table"] = build_table(pid, root)
+        rec["macros_read"] = rec["table"]["macros"]
+    except Exception as exc:                            # noqa: BLE001
+        rec["table"] = {"error": repr(exc)}
+    stats_path = os.path.join(outdir, "normalize_stats.json")
+    if os.path.exists(stats_path):
+        try:
+            with open(stats_path, encoding="utf-8") as fh:
+                doc = json.load(fh)
+        except ValueError:
+            doc = {}
+        # the file wraps the counters: {input, stats, unknown_envs,
+        # outside_vocabulary, labels_unrendered}
+        stats = doc.get("stats") if isinstance(doc.get("stats"), dict) else doc
+        rec["env_decls_expanded"] = _num(stats, "declared_env")
+        rec["diagrams"] = _num(stats, "env_diagram")
+        rec["not_converged"] = _num(stats, "not_converged")
+        rec["extra_rounds"] = _num(stats, "extra_round")
+        rec["name_answers_used"] = _num(stats, "name_")
+        if isinstance(doc.get("outside_vocabulary"), dict):
+            rec["outside_names"] = len(doc["outside_vocabulary"])
+            rec["outside_uses"] = sum(doc["outside_vocabulary"].values())
+        if isinstance(doc.get("unknown_envs"), dict):
+            rec["unknown_envs"] = len(doc["unknown_envs"])
+        rec["stats"] = dict(sorted(
+            ((k, v) for k, v in stats.items() if isinstance(v, (int, float))),
+            key=lambda kv: -kv[1])[:6])
+    norm = os.path.join(outdir, "normalized.tex")
+    if os.path.exists(norm):
+        rec["bytes"] = os.path.getsize(norm)
+        # the per-paper table, as the normaliser saw it
+        n = N.Normalizer(paper=pid)
+        rec["name_table"] = {
+            "allowed": len(n.names.allowed), "unwrap": len(n.names.unwrap),
+            "ignore": len(n.names.ignore), "expand": len(n.names.expand),
+            "from_this_paper": len((n.names.paper_names or {}).get(pid) or []),
+        }
+    if code != 0:
+        rec["log"] = log[-800:]
+    return rec
+
+
+def stage_latex2nl(pid: str, root: str, outdir: str) -> dict:
+    tex = os.path.join(CORPUS, pid, root)
+    cmd = [sys.executable, os.path.join(HERE, "latex2nl.py"), tex,
+           "-o", outdir]
+    with open(tex, encoding="utf-8", errors="replace") as fh:
+        head = fh.read(200000)
+    for s in local_styles(tex, head):
+        cmd += ["--style", s]
+    code, sec, log = run(cmd, GTED, 900)
+    rec = {"ok": code == 0, "sec": round(sec, 1)}
+    f = os.path.join(outdir, "formulas.json")
+    if os.path.exists(f):
+        try:
+            with open(f, encoding="utf-8") as fh:
+                doc = json.load(fh)
+            if isinstance(doc, list):
+                rec["formulas"] = len(doc)
+            else:
+                rec["formulas"] = len(doc.get("formulas") or doc.get("items")
+                                       or [])
+        except ValueError:
+            rec["formulas"] = None
+    s = os.path.join(outdir, "sentences.jsonl")
+    if os.path.exists(s):
+        with open(s, encoding="utf-8") as fh:
+            rec["sentences"] = sum(1 for line in fh if line.strip())
+    if code != 0:
+        rec["log"] = log[-800:]
+    return rec
+
+
+def stage_lexicon(pid: str, root: str, outdir: str) -> dict:
+    f = os.path.join(outdir, "formulas.json")
+    if not os.path.exists(f):
+        return {"ok": False, "skipped": "no formulas.json"}
+    cmd = [sys.executable, os.path.join(HERE, "lexicon.py"), f,
+           "-o", os.path.join(outdir, "paper_lexicon.json")]
+    code, sec, log = run(cmd, GTED, 600)
+    rec = {"ok": code == 0, "sec": round(sec, 1)}
+    p = os.path.join(outdir, "paper_lexicon.json")
+    if os.path.exists(p):
+        try:
+            with open(p, encoding="utf-8") as fh:
+                doc = json.load(fh)
+            rec.update(doc.get("summary") or {})
+        except ValueError:
+            pass
+    if code != 0:
+        rec["log"] = log[-800:]
+    return rec
+
+
+def stage_roles(pid: str, root: str, outdir: str) -> dict:
+    f = os.path.join(outdir, "formulas.json")
+    s = os.path.join(outdir, "sentences.jsonl")
+    if not (os.path.exists(f) and os.path.exists(s)):
+        return {"ok": False, "skipped": "missing inputs"}
+    cmd = [sys.executable, os.path.join(HERE, "roles.py"), f, s,
+           "-o", os.path.join(outdir, "roles.json")]
+    code, sec, log = run(cmd, GTED, 600)
+    rec = {"ok": code == 0, "sec": round(sec, 1)}
+    r = os.path.join(outdir, "roles.json")
+    if os.path.exists(r):
+        try:
+            with open(r, encoding="utf-8") as fh:
+                doc = json.load(fh)
+            summary = doc.get("summary") if isinstance(doc, dict) else None
+            if isinstance(summary, dict):
+                for k in ("candidates", "sentences", "answered", "changed",
+                          "unsure"):
+                    if isinstance(summary.get(k), int):
+                        rec["roles_" + k] = summary[k]
+        except ValueError:
+            pass
+    if code != 0:
+        rec["log"] = log[-800:]
+    return rec
+
+
+def main(argv=None) -> int:
+    global CORPUS
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--corpus", default=CORPUS)
+    ap.add_argument("--step", type=int, default=280)
+    ap.add_argument("--limit", type=int, default=20)
+    ap.add_argument("--papers", nargs="*", default=None)
+    ap.add_argument("--out", default=os.path.join(GTED, ".run"))
+    ap.add_argument("--only", default="", help="one of: " + ", ".join(STAGES))
+    ap.add_argument("--quiet", action="store_true")
+    a = ap.parse_args(argv)
+    CORPUS = os.path.abspath(a.corpus)
+
+    if a.papers:
+        rows = load_manifest(CORPUS)
+        picked = [(p, rows[p]) for p in a.papers if p in rows]
+    else:
+        picked = pick(a.step, a.limit)
+
+    os.makedirs(a.out, exist_ok=True)
+    summary = {"corpus": CORPUS, "papers": []}
+    for i, (pid, root) in enumerate(picked, 1):
+        outdir = os.path.join(a.out, pid)
+        os.makedirs(outdir, exist_ok=True)
+        rec = {"id": pid, "root": root, "stages": {}}
+        for stage in (STAGES if not a.only else (a.only,)):
+            fn = {"normalize": stage_normalize, "latex2nl": stage_latex2nl,
+                  "lexicon": stage_lexicon, "roles": stage_roles}[stage]
+            t0 = time.time()
+            try:
+                res = fn(pid, root, outdir)
+            except Exception as exc:                    # noqa: BLE001
+                res = {"ok": False, "exc": repr(exc),
+                       "sec": round(time.time() - t0, 1)}
+            rec["stages"][stage] = res
+            if not a.quiet:
+                brief = " ".join("%s=%s" % (k, v) for k, v in res.items()
+                                 if k in ("ok", "sec", "sentences", "formulas",
+                                          "macros_read", "open", "candidates",
+                                          "skipped", "exc", "not_converged",
+                                          "outside_names", "outside_uses",
+                                          "roles_candidates", "diagrams",
+                                          "env_decls_expanded"))
+                print("[%2d/%2d] %-12s %-10s %s" % (i, len(picked), pid, stage,
+                                                    brief), flush=True)
+        rec["ok"] = all(s.get("ok") for s in rec["stages"].values())
+        summary["papers"].append(rec)
+        with open(os.path.join(a.out, "summary.json"), "w",
+                  encoding="utf-8") as fh:
+            json.dump(summary, fh, ensure_ascii=False, indent=1)
+
+    ok = sum(1 for p in summary["papers"] if p["ok"])
+    print("\n%d/%d papers finished every stage" % (ok, len(picked)))
+    for stage in STAGES:
+        done = sum(1 for p in summary["papers"]
+                   if p["stages"].get(stage, {}).get("ok"))
+        secs = [p["stages"].get(stage, {}).get("sec") or 0
+                for p in summary["papers"]]
+        print("  %-10s ok=%-3d median=%.1fs max=%.1fs"
+              % (stage, done, sorted(secs)[len(secs) // 2] if secs else 0,
+                 max(secs) if secs else 0))
+    bad = [(p["id"], s, p["stages"][s].get("log", "")[:200])
+           for p in summary["papers"] for s in p["stages"]
+           if not p["stages"][s].get("ok")]
+    for pid, s, log in bad[:6]:
+        print("  FAIL %s %s: %s" % (pid, s, log.replace("\n", " ")[:180]))
+    print("summary: " + os.path.join(a.out, "summary.json"))
+    return 0 if ok == len(picked) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

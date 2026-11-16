@@ -505,7 +505,7 @@ class Normalizer:
             # The cap is a safety net, not an answer.  Text that is still
             # changing after it is wrong somewhere, and the caller must be able
             # to see that without running the whole thing a second time.
-            if Normalizer()._run(out, style_paths) != out:
+            if Normalizer(self.names)._run(out, style_paths) != out:
                 self.stats["not_converged"] = 1
         return out
 
@@ -1645,13 +1645,13 @@ def main(argv: List[str] = None) -> int:
         return self_test()
     if not args.tex:
         ap.error("give a .tex file or --self-test")
+    n = Normalizer(paper=args.paper_id or "")
 
     with open(args.tex, encoding="utf-8", errors="replace") as fh:
         tex = fh.read() if args.no_inputs else read_source(args.tex)
     styles = list(args.style)
     if not args.no_inputs:
         styles += local_styles(args.tex, tex)
-    n = Normalizer()
     out = n.normalize(tex, styles)
     vocab = n.vocabulary(out)
 
@@ -1667,7 +1667,7 @@ def main(argv: List[str] = None) -> int:
                               for k, v in n.unrendered.most_common()},
     }
     if args.check:
-        again = Normalizer().normalize(out)
+        again = Normalizer(n.names).normalize(out)
         report["idempotent"] = again == out
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:

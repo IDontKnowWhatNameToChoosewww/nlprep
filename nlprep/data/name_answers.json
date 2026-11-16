@@ -111,6 +111,33 @@
   }
  },
  "papers": {
+  "1512.07573": {
+   "bsegment": {
+    "action": "ignore",
+    "source": "answer",
+    "note": "Command in texdraw environment for drawing segments; not part of mathematical content."
+   },
+   "esegment": {
+    "action": "ignore",
+    "source": "answer",
+    "note": "Command in texdraw environment for ending segments; not part of mathematical content."
+   },
+   "fcir": {
+    "action": "ignore",
+    "source": "answer",
+    "note": "Command in texdraw environment for drawing circles; not part of mathematical content."
+   },
+   "lvec": {
+    "action": "ignore",
+    "source": "answer",
+    "note": "Command in texdraw environment for drawing vectors; not part of mathematical content."
+   },
+   "move": {
+    "action": "ignore",
+    "source": "answer",
+    "note": "Command in texdraw environment for drawing coordinates; not part of mathematical content."
+   }
+  },
   "2309.06261": {
    "VN": {
     "action": "allow",
