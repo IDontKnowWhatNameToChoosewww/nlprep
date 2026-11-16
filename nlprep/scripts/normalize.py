@@ -398,7 +398,8 @@ class NameTable:
     """
 
     def __init__(self, tex_path: str = TEX_NAMES_PATH,
-                 answers_path: str = ANSWERS_PATH) -> None:
+                 answers_path: str = ANSWERS_PATH,
+                 paper: str = "") -> None:
         #: name -> class, for names that stay in the text
         self.allowed: Dict[str, str] = {}
         #: names whose argument is the content
@@ -407,15 +408,29 @@ class NameTable:
         self.ignore: set = set()
         #: name -> replacement body
         self.expand: Dict[str, str] = {}
-        #: name -> where the decision came from
+        #: name -> where the decision came from: "tex", "answer", "answer:<pid>"
         self.origin: Dict[str, str] = {}
+        #: the paper this table was built for, if any
+        self.paper = paper
+        doc = _load_optional(answers_path)
+        #: paper id -> names that paper answered for itself
+        self.paper_names: Dict[str, List[str]] = {
+            p: sorted(recs or {}) for p, recs in (doc.get("papers") or {}).items()}
         for name, rec in (_load_optional(tex_path).get("names") or {}).items():
             self._add(name, rec, "tex")
-        for name, rec in (_load_optional(answers_path).get("names") or {}).items():
+        for name, rec in (doc.get("names") or {}).items():
             self._add(name, rec, "answer")
+        # what this paper says about its own notation.  A paper overrides a
+        # general answer (``\Z`` may be the integers in one paper and a set in
+        # another) but never a decision TeX makes (``\cr`` is a primitive
+        # everywhere).
+        if paper:
+            for name, rec in ((doc.get("papers") or {}).get(paper) or {}).items():
+                self._add(name, rec, "answer:" + paper, force=True)
 
-    def _add(self, name: str, rec: dict, origin: str) -> None:
-        if name in self.origin and origin == "answer":
+    def _add(self, name: str, rec: dict, origin: str, force: bool = False) -> None:
+        prev = self.origin.get(name)
+        if prev is not None and (not force or prev == "tex"):
             return                                  # TeX decides, not an answer
         act = (rec or {}).get("action")
         if act in ("allow", "font"):
@@ -441,7 +456,7 @@ class NameTable:
 
 
 class Normalizer:
-    def __init__(self, names: "NameTable" = None) -> None:
+    def __init__(self, names: "NameTable" = None, paper: str = "") -> None:
         self.name_to = build_name_map(_load(ENV_PATH))
         # a picture-label list is a drawing, whatever env_classes.json says
         self.name_to.setdefault("labellist", ("diagram", None))
@@ -452,7 +467,8 @@ class Normalizer:
         self.layout_cmds = self.aliases_doc.get("layout_commands", [])
         self.thin = self.aliases_doc.get("thin_spaces", [])
         self.extra = set(self.aliases_doc.get("extra_commands", []))
-        self.names = names if names is not None else NameTable()
+        self.names = names if names is not None else NameTable(paper=paper)
+        self.paper = paper
         self.extra |= set(self.names.allowed) | set(self.names.expand)
         self.defaults = self.aliases_doc.get("list_depth_defaults", {})
         self.lexicon = build_lexicon()
@@ -1580,6 +1596,18 @@ def self_test() -> int:
                                         "body": "\\loop"}},
            lambda o: "\\loop" in o)          # a self-referential body is refused
 
+    # -- a paper may use a name in its own sense -------------------------
+    table = NameTable(tex_path="", answers_path="")
+    table._add("Zz", {"action": "allow", "class": "letter"}, "answer")
+    checks.append(("global answer applies", table.allowed.get("Zz") == "letter"))
+    table._add("Zz", {"action": "allow", "class": "const"}, "answer:p", True)
+    checks.append(("a paper overrides a general answer",
+                   table.allowed.get("Zz") == "const"))
+    table._add("cr", {"action": "ignore"}, "tex")
+    table._add("cr", {"action": "allow", "class": "letter"}, "answer:p", True)
+    checks.append(("a paper cannot override TeX",
+                   "cr" in table.ignore and "cr" not in table.allowed))
+
     bad = [name for name, ok in checks if not ok]
     for name, ok in checks:
         print("  %-46s %s" % (name, "ok" if ok else "FAIL"))
@@ -1607,6 +1635,9 @@ def main(argv: List[str] = None) -> int:
     ap.add_argument("--stats", help="write a JSON report here")
     ap.add_argument("--check", action="store_true",
                     help="assert fixed point and closed vocabulary")
+    ap.add_argument("--paper-id",
+                    help="select the per-paper answers in data/name_answers.json"
+                         " (a paper may give its own meaning to a name)")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
 

@@ -541,3 +541,48 @@ TeX 判定；`\pnode` 属 `pst-node.sty`（不在 base 里），仍然未定。
 
 修完：全语料收集到 7159 个词表外名字，TeX 判定 953 个（原先 404/1344）。401 篇
 抽样 31442 对 / 1150 个名字，中位数 3、p90 130；`articles/` 238 对 / 40 个。
+
+### 补记：每篇论文自己的名字表（`papers.<id>`）
+
+`data/tex_names.json` 是全局的，这没问题：TeX 说 `\cr` 是基元命令，在哪篇论文里都一样。
+但论文自己的记号不是：`\Z` 在一篇里是整数，在另一篇里可能是某个集合。这类名字语料里
+有 907 个只出现在 1 篇中，用一条全局答案去覆盖是不对的。
+
+现在 `data/name_answers.json` 分成两节：
+
+```json
+{"names":  {"rtimes": {"action": "allow", "class": "binop"}},
+ "papers": {"2309.06261": {"VN": {"action": "allow", "class": "const",
+                                  "note": "this paper's remainder"}}}}
+```
+
+规则：`papers.<id>` 覆盖 `names` 里的同名答案，但**永远不覆盖 TeX 的判定**
+（`NameTable._add(..., force=True)` 里唯一被拦下的情况就是 `prev == "tex"`）。
+
+具体操作：
+
+```bash
+# 导出：只出现在一篇里的名字会自动带上 "paper": "<id>"
+python3 nlprep/scripts/pending_names.py --export pending.json --step 14
+
+# 合并：带 paper 的条目写进 papers.<id>，不带的写进 names
+python3 nlprep/scripts/pending_names.py --merge pending.json
+
+# 用某一篇自己的表跑
+python3 nlprep/scripts/normalize.py paper.tex --paper-id 2309.06261
+
+# 看某篇自己答过哪些名字
+python3 -c "import sys; sys.path.insert(0,'nlprep/scripts'); import normalize as N; \
+  print(N.NameTable().paper_names)"
+```
+
+自测新增 3 项（全局答案生效、论文覆盖全局答案、论文不能覆盖 TeX），共 53 项。
+
+### 每篇论文里其实已经有一张表了
+
+| 表 | 范围 | 存哪儿 | 谁在读 |
+|:--|:--|:--|:--|
+| 宏定义表（`MacroTable`） | 每篇（论文＋它自带的 `.sty`） | 运行时构造，不落盘 | `normalize.py` 展开宏 |
+| 环境声明（`env_decls`） | 每篇 | 运行时 | 三条 `\newenvironment` 规则 |
+| 并置读法（`paper_lexicon.json`） | 每篇 | `nlprep/out/<论文>/` | `lexicon.py`，答案存 `data/judgements.json` |
+| 名字判定 | 全局 + 每篇 | `data/tex_names.json`、`data/name_answers.json` | `NameTable` |

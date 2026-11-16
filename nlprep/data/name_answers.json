@@ -109,5 +109,15 @@
    "class": "accent",
    "note": "mathabx's wide hat: an accent with one argument, \\widecheck{h\\star\\varphi}"
   }
+ },
+ "papers": {
+  "2309.06261": {
+   "VN": {
+    "action": "allow",
+    "class": "const",
+    "source": "answer",
+    "note": "this paper's nonlinear remainder; see its own decomposition formula"
+   }
+  }
  }
 }

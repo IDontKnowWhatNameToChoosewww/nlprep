@@ -50,10 +50,11 @@ STEP = 1
 EMPTY_TABLE = False
 
 
-def _normaliser():
+def _normaliser(paper: str = ""):
     if EMPTY_TABLE:
-        return N.Normalizer(N.NameTable(tex_path="", answers_path=""))
-    return N.Normalizer()
+        return N.Normalizer(N.NameTable(tex_path="", answers_path=""),
+                            paper=paper)
+    return N.Normalizer(paper=paper)
 
 
 def _rows(corpus: str, step: int):
@@ -104,7 +105,7 @@ def one(job):
     try:
         src = N.read_source(tex)
         styles = N.local_styles(tex, src)
-        n = _normaliser()
+        n = _normaliser(pid)
         out = n.normalize(src, styles)
         outside = n.vocabulary(out)
         raw = n.vocabulary(out, count_allowed_names=False)
@@ -124,6 +125,7 @@ def one(job):
                 continue
             rec[name] = {
                 "count": cnt,
+                "papers": [pid],
                 "settled": bool(n.names.known(name)),
                 "shape": "",
                 "examples": [],
@@ -144,8 +146,8 @@ def one(job):
             rec[name]["shape"] = _shape(out, *hits[0]) if hits else ""
             rec[name]["examples"] = [_excerpt(out, h[0]) for h in hits]
         for name, cnt in allowed_hits.items():
-            rec[name] = {"count": cnt, "settled": True, "shape": "",
-                         "examples": []}
+            rec[name] = {"count": cnt, "papers": [pid], "settled": True,
+                         "shape": "", "examples": []}
         return pid, rec
     except Exception as exc:                       # noqa: BLE001
         return pid, {"__error__": {"count": 1, "examples": [repr(exc)],
@@ -161,12 +163,12 @@ def collect(step: int, corpus: str) -> dict:
     agg: dict = {}
     for pid, rec in recs:
         for name, info in rec.items():
-            slot = agg.setdefault(name, {"count": 0, "papers": 0,
+            slot = agg.setdefault(name, {"count": 0, "papers": [] ,
                                          "settled": False,
                                          "shapes": collections.Counter(),
                                          "examples": []})
             slot["count"] += info["count"]
-            slot["papers"] += 1
+            slot["papers"].extend(info.get("papers") or [pid])
             slot["settled"] = slot["settled"] or info.get("settled", False)
             if info.get("shape"):
                 slot["shapes"][info["shape"]] += 1
@@ -186,14 +188,20 @@ def do_export(a) -> int:
         order = order[:a.limit]
     items = []
     for name, slot in order:
-        items.append({
+        slot["papers"] = sorted(set(slot["papers"]))
+        item = {
             "name": name,
             "count": slot["count"],
-            "papers": slot["papers"],
+            "papers": len(slot["papers"]),
             "shape": (list(slot["shapes"]) or [""])[0],
             "examples": slot["examples"],
             "action": None, "class": None, "body": None, "note": None,
-        })
+        }
+        if len(slot["papers"]) == 1:
+            # the name appears in one paper only: answer it for that paper, so
+            # another paper using the same name differently is not overridden
+            item["paper"] = slot["papers"][0]
+        items.append(item)
     doc = {
         "_about": "Command names that TeX does not define and the paper does "
                   "not define, so only a reader can say what they are.  Fill "
@@ -233,9 +241,12 @@ def do_merge(a) -> int:
     tex = N.NameTable.__new__(N.NameTable)
     N.NameTable.__init__(tex, answers_path="")     # only TeX decisions
     current = {}
+    papers: dict = {}
     try:
         with open(ANSWERS_PATH, encoding="utf-8") as fh:
-            current = json.load(fh).get("names") or {}
+            doc_old = json.load(fh)
+            current = doc_old.get("names") or {}
+            papers = doc_old.get("papers") or {}
     except (OSError, ValueError):
         pass
     added, changed, rejected = 0, 0, []
@@ -271,6 +282,15 @@ def do_merge(a) -> int:
             rec["body"] = body
         if item.get("note"):
             rec["note"] = item["note"]
+        paper = (item.get("paper") or "").strip()
+        if paper:
+            bucket = papers.setdefault(paper, {})
+            if bucket.get(name, {}).get("action") != action or \
+                    bucket.get(name, {}).get("body") != rec.get("body") or \
+                    bucket.get(name, {}).get("class") != rec.get("class"):
+                changed += 1
+            bucket[name] = rec
+            continue
         if name in current:
             if current[name].get("action") != action or \
                     current[name].get("body") != rec.get("body") or \
@@ -281,14 +301,20 @@ def do_merge(a) -> int:
         current[name] = rec
     out = {
         "_about": "Answers for command names TeX does not define and the paper "
-                  "does not define.  Written by `pending_names.py --merge`; "
-                  "read by `normalize.py` through NameTable.  An answer never "
-                  "overrides what TeX says.",
+                  "does not define.  `names` applies to every paper; `papers` "
+                  "holds what one paper says about its own notation, which "
+                  "overrides a general answer but never a TeX decision.  "
+                  "Written by `pending_names.py --merge`, read by "
+                  "`normalize.py` through NameTable.",
         "names": {k: current[k] for k in sorted(current)},
+        "papers": {p: {n: papers[p][n] for n in sorted(papers[p])}
+                   for p in sorted(papers)},
     }
     with open(ANSWERS_PATH, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
-    print("merged: added=%d changed=%d total=%d" % (added, changed, len(current)))
+    print("merged: added=%d changed=%d global=%d papers=%d"
+          % (added, changed, len(current),
+             sum(len(v) for v in papers.values())))
     for name, why in rejected[:20]:
         print("  rejected \\%s: %s" % (name, why))
     return 0
@@ -312,6 +338,10 @@ def do_report(a) -> int:
     rest = sorted((v["count"], n) for n, v in agg.items() if not v["settled"])
     print("  still open:    %d names, %d uses" % (len(rest),
                                                   sum(c for c, _ in rest)))
+    per_paper = sum(len(v) for v in (names.paper_names or {}).values())
+    if per_paper:
+        print("  of which answered for one paper: %d (in %d papers)"
+              % (per_paper, len(names.paper_names or {})))
     for count, name in list(reversed(rest))[:12]:
         print("     %-16s %5d" % ("\\" + name, count))
     return 0
