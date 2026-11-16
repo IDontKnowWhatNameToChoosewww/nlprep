@@ -749,6 +749,10 @@ class Normalizer:
             body = self._wrap_arg(body, name, left, right)
         # a delimiter drawn at a chosen size is the delimiter
         body = self._drop_size_name(body)
+        # \ifnum\mathgroup=\symbold: a test of which maths font is current.  The
+        # test is machinery, and \symbold is a font number, not a word -- one
+        # paper's \Greekmath produces it 3,726 times
+        body = re.sub(r"\\ifnum\s*\\[A-Za-z@]+\s*=\s*\\[A-Za-z@]+", " ", body)
         # the typeset branch of \texorpdfstring is the content
         body = self._keep_first_of_two(body, "texorpdfstring")
         # \theequation, \thesection: a counter's value, which the reference
@@ -836,12 +840,20 @@ class Normalizer:
                 "newfloat", "newlist", "newcases")
 
     def _drop_bare_bibliography(self, body: str) -> str:
-        """Drop a bibliography that was opened without ``\\begin``.
+        """Drop a bibliography, complete or opened without ``\\begin``.
 
         ``\\thebibliography{999}`` is a typo for ``\\begin{thebibliography}{999}``,
         but the missing ``\\begin`` meant the environment table never saw it and
         every ``\\bibitem`` plus the reference text reached the sentence stream.
+        The complete form is cut here too: leaving the decision to the
+        environment pass let one paper's markers be cleaned as nesting leftovers
+        while its entries stayed.
         """
+        body, k = re.subn(
+            r"\\begin\{thebibliography\}.*?\\end\{thebibliography\}",
+            " ", body, flags=re.S)
+        if k:
+            self.stats["bibliography_dropped"] += k
         m = re.search(r"\\thebibliography(?![A-Za-z@])\s*(?:\{[^{}]*\})?", body)
         if not m:
             return body

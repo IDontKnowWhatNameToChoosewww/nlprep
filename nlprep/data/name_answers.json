@@ -354,6 +354,12 @@
    "action": "unwrap",
    "source": "answer",
    "note": "It takes a group containing the tableau entries; keep the content, drop the command."
+  },
+  "vb": {
+   "action": "unwrap",
+   "source": "answer",
+   "class": "letter",
+   "note": "\\vb{v} prints a bold v (a vector); the paper uses it inside \\vv = {\\vb{v}} but ships no definition, so the argument is the content and the boldness is styling"
   }
  },
  "papers": {

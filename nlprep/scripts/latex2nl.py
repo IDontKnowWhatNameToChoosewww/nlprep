@@ -1257,14 +1257,19 @@ def find_math_spans(text: str) -> List[Span]:
             if nxt == "[":
                 end = text.find("\\]", i + 2)
                 if end == -1:
-                    break
+                    # unclosed: the rest is still a display, not prose
+                    spans.append(Span(i, n, "display", text[i + 2:]))
+                    i = n
+                    continue
                 spans.append(Span(i, end + 2, "display", text[i + 2: end]))
                 i = end + 2
                 continue
             if nxt == "(":
                 end = text.find("\\)", i + 2)
                 if end == -1:
-                    break
+                    spans.append(Span(i, n, "inline", text[i + 2:]))
+                    i = n
+                    continue
                 spans.append(Span(i, end + 2, "inline", text[i + 2: end]))
                 i = end + 2
                 continue
@@ -1323,7 +1328,13 @@ def find_math_spans(text: str) -> List[Span]:
                     break
                 j += 1
             if j >= n:
-                break
+                # an unclosed $: the rest of the block is still mathematics, and
+                # leaving it as prose put \mathfrak, \mathcal and \mathbb into
+                # 8,000 sentences.  A span to the end keeps the content in the
+                # formula table and out of the sentences.
+                spans.append(Span(i, n, "inline", text[i + 1:]))
+                i = n
+                continue
             spans.append(Span(i, j + 1, "inline", text[i + 1: j]))
             i = j + 1
             continue
@@ -2884,6 +2895,14 @@ def _self_test() -> int:
           and refs[0]["ref_target"] == "sec:one,sec:two"
           and refs[1]["ref_target"] == "sec:three", str(refs))
     check("no raw LaTeX left in the sentence", "crefrange" not in txt, txt)
+    # an unclosed $ used to abandon the rest of the block as prose, which is how
+    # \mathfrak and \mathcal reached thousands of sentences
+    r = run("We have $\\mathfrak{F}_i and that is all.")
+    text = r["sentences"][0]["text"]
+    check("an unclosed dollar keeps the maths out of the sentence",
+          "\\mathfrak" not in text
+          and any("\\mathfrak" in f["expanded"] for f in r["formulas"]),
+          "%r / %r" % (text, [f["expanded"] for f in r["formulas"]]))
     # nested inline math survives a dropped box: ``\raisebox{..}{\(x\)}``
     r = run("We get $a+\\(y\\)$ here.")
     got = [" ".join(f["expanded"].split()) for f in r["formulas"]]
