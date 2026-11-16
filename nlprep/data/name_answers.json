@@ -73,11 +73,6 @@
    "class": "const",
    "note": "the cut-off function, \\chinull[...]; symbol"
   },
-  "draw": {
-   "action": "ignore",
-   "source": "answer",
-   "note": "a drawing command"
-  },
   "fint": {
    "action": "allow",
    "source": "answer",
