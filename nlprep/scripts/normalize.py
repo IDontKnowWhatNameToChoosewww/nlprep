@@ -264,6 +264,56 @@ def read_env_decls(text: str) -> Dict[str, EnvDecl]:
     return out
 
 
+#: how a \newtheorem display name becomes a statement kind.  Anything not here
+#: keeps its own name, lowercased: a paper that calls it "Notation" gets the
+#: kind "notation" rather than being rounded to something it is not.
+THEOREM_KINDS = {
+    "theorem": "theorem", "proposition": "proposition", "lemma": "lemma",
+    "corollary": "corollary", "definition": "definition", "remark": "remark",
+    "remarks": "remark", "example": "example", "examples": "example",
+    "claim": "claim", "conjecture": "conjecture", "question": "question",
+    "problem": "problem", "assumption": "assumption", "notation": "notation",
+    "observation": "observation", "fact": "fact", "exercise": "exercise",
+    "hypothesis": "hypothesis", "property": "property", "result": "result",
+    "algorithm": "algorithm", "setting": "setting", "recall": "recall",
+    "answer": "answer", "solution": "solution", "proof": "proof",
+}
+
+
+def read_theorem_decls(text: str) -> Dict[str, str]:
+    """Map each environment the paper declares as theorem-like to its kind.
+
+    ``\\newtheorem{rmk}{Remark}``, ``\\newtheorem{Thm}[theorem]{Theorem}`` and
+    ``\\newtheorem*{Claim}{Claim}`` are the three forms; the counter argument is
+    optional and carries no content.
+    """
+    out: Dict[str, str] = {}
+    pat = re.compile(r"\\newtheorem\*?\s*\{\s*([A-Za-z@]+)\s*\}")
+    for m in pat.finditer(text):
+        i = m.end()
+        # an optional [counter] may come before the display name
+        while i < len(text) and text[i] in " \t\r\n":
+            i += 1
+        if i < len(text) and text[i] == "[":
+            end = L.find_group_end(text, i)
+            if end is not None:
+                i = end
+        while i < len(text) and text[i] in " \t\r\n":
+            i += 1
+        if i >= len(text) or text[i] != "{":
+            continue
+        end = L.find_group_end(text, i)
+        if end is None:
+            continue
+        display = re.sub(r"\\[A-Za-z]+|[{}~]", " ", text[i + 1: end - 1])
+        words = re.findall(r"[A-Za-z]+", display)
+        kind = THEOREM_KINDS.get((words[0].lower() if words else ""), "")
+        if not kind:
+            kind = (words[0].lower() if words else m.group(1).lower())
+        out[m.group(1)] = kind
+    return out
+
+
 # --------------------------------------------------------------------------
 # list label rendering
 # --------------------------------------------------------------------------
@@ -527,6 +577,11 @@ class Normalizer:
         augment_macros(macros, tex)
         macros.parse(tex)                    # picks up declarers named by the paper
         self.env_decls = read_env_decls(tex)
+        # the theorem-like environments the paper names for itself:
+        # \newtheorem{rmk}{Remark} means \begin{rmk} is a remark, not an
+        # unknown container.  These are the largest class of unknown
+        # environment in the corpus (rmk alone: 89 papers, 850 uses).
+        self.theorem_envs = read_theorem_decls(tex)
         for path in style_paths:
             try:
                 with open(path, encoding="utf-8", errors="replace") as fh:
@@ -538,6 +593,8 @@ class Normalizer:
             macros.parse(sty)
             for name, decl in read_env_decls(sty).items():
                 self.env_decls.setdefault(name, decl)
+            for name, kind in read_theorem_decls(sty).items():
+                self.theorem_envs.setdefault(name, kind)
         self._def_cmds = tuple(self.DEF_CMDS) + tuple(macros.decl_aliases)
         # A declared alphabet is read from its font family, and a family whose
         # name says nothing becomes upright.  Counting them per family keeps
@@ -620,7 +677,6 @@ class Normalizer:
         # that were nothing but coordinates
         "special",
     )
-
     #: front-matter commands: their arguments are names and addresses, never a
     #: proposition, so the whole argument list goes
     TITLE_CMDS = ("title", "author", "date", "thanks", "address", "email",
@@ -1101,6 +1157,15 @@ class Normalizer:
             return self._stash_diagram(name or env, rest)
 
         cls, kind = self.name_to.get(env, (None, None))
+        if cls is None and env.lower() != env:
+            # papers capitalise: \begin{Lemma}, \begin{Theorem}, \begin{Def}
+            cls, kind = self.name_to.get(env.lower(), (None, None))
+        if cls is None:
+            # and they invent their own: \newtheorem{propn}{Proposition}
+            kind = self.theorem_envs.get(env) or self.theorem_envs.get(
+                env.lower())
+            if kind:
+                cls = "statement"
         opt, rest = self._opt_arg(inner)
 
         if cls == "float" or cls == "bibliography" or cls == "drop":
@@ -1703,6 +1768,19 @@ def _toy_cases() -> List[Tuple[str, str, str, "callable"]]:
         ("a name with @ is TeX plumbing and goes",
          "", "Text \\m@th still \\if@compatibility here.",
          lambda o: "@" not in o and "still" in o and "here." in o),
+        # the corpus names its own environments: rmk, Lem, Prop, defi.  A
+        # declared one is a statement of that kind, a capitalised standard one
+        # is the standard kind, and a diagram package's CD is a diagram.
+        ("a declared theorem environment becomes a statement",
+         "\\newtheorem{rmk}{Remark}",
+         "\\begin{rmk}\nOne point.\\end{rmk}",
+         lambda o: "\\begin{statement}{remark}" in o and "rmk" not in o),
+        ("a capitalised standard environment is that kind",
+         "", "\\begin{Lemma}\nOne point.\\end{Lemma}",
+         lambda o: "\\begin{statement}{lemma}" in o and "Lemma" not in o),
+        ("CD is a diagram",
+         "", "$$\\begin{CD} A @>f>> B \\end{CD}$$",
+         lambda o: "\\begin{diagram}" in o),
         # a number inside braces is content, not a length: this rule deleted
         # every {2} in the corpus for a while
         ("a number in braces survives",

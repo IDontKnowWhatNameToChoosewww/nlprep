@@ -1,72 +1,211 @@
 {
-  "_about": "Environment names -> function class. Built from a survey of 17 papers (nlprep/out + articles/, 62 distinct names). 'classes' names a function; 'statement_kinds' subdivides the one class that needs subtypes.",
-  "version": 1,
-
-  "statement_kinds": {
-    "theorem": ["theorem", "theorem*", "THEOREM", "thm"],
-    "lemma": ["lemma", "lem"],
-    "proposition": ["proposition", "prop", "pro"],
-    "corollary": ["corollary", "corollary*", "cor"],
-    "claim": ["claim"],
-    "conjecture": ["conjecture", "conjecture*", "conj"],
-    "definition": ["definition", "definition*", "defn"],
-    "example": ["example", "exmp"],
-    "remark": ["remark", "remarks", "rem"],
-    "question": ["question"],
-    "proof": ["proof"],
-    "assumption": ["assumption", "ipotesi", "condition"],
-    "observation": ["observation"],
-    "fact": ["fact"],
-    "notation": ["notation"],
-    "construction": ["construction"],
-    "warning": ["warning"],
-    "thought": ["thought"],
-    "plan": ["plan"],
-    "guess": ["guess"],
-    "algorithm": ["algorithm"],
-    "counterexample": ["counterexample"],
-    "exercise": ["exercise"],
-    "problem": ["problem"],
-    "homework": ["homework", "readinghomework"]
-  },
-
-  "classes": {
-    "display": [
-      "equation", "equation*", "align", "align*", "gather", "gather*",
-      "multline", "multline*", "flalign", "flalign*", "eqnarray", "eqnarray*",
-      "displaymath", "subequations"
-    ],
-    "inner_display": [
-      "split", "aligned", "gathered", "multlined", "alignedat", "alignat",
-      "alignat*"
-    ],
-    "grid": [
-      "cases", "dcases", "rcases", "array", "matrix", "pmatrix", "bmatrix",
-      "vmatrix", "Vmatrix", "smallmatrix"
-    ],
-    "list": ["enumerate", "enumerate*", "itemize", "itemize*", "description"],
-    "text_block": [
-      "abstract", "center", "flushleft", "flushright", "quote", "quotation",
-      "dedication", "verse"
-    ],
-    "float": [
-      "figure", "figure*", "table", "table*", "tabular", "tabular*",
-      "minipage", "longtable", "wrapfigure", "subfigure"
-    ],
-    "bibliography": ["thebibliography", "bibdiv", "biblist", "bibliography"],
-    "diagram": [
-      "tikzpicture", "tikzcd", "xymatrix", "picture", "pspicture",
-      "tikzcd*", "pspicture*", "xy", "xygraph", "pgfpicture", "pgfonlayer",
-      "tikz", "feynman", "feynmp", "asy", "circuitikz"
-    ],
-    "drop": ["comment", "verbatim", "filecontents", "filecontents*"],
-    "document": ["document"]
-  },
-
-  "_notes": [
-    "proof is a statement kind, not a separate class: it is a block with a heading and a body.",
-    "inner_display has no wrapper of its own after normalisation: its rows join the enclosing display.",
-    "grid keeps its delimiter because cases/array/matrix differ in the rendered delimiter, which is content.",
-    "float and bibliography are dropped wholesale; the count is reported, not silently discarded."
+ "_about": "Environment names -> function class. Built from a survey of 17 papers (nlprep/out + articles/, 62 distinct names). 'classes' names a function; 'statement_kinds' subdivides the one class that needs subtypes.",
+ "version": 1,
+ "statement_kinds": {
+  "theorem": [
+   "theorem",
+   "theorem*",
+   "THEOREM",
+   "thm"
+  ],
+  "lemma": [
+   "lemma",
+   "lem"
+  ],
+  "proposition": [
+   "proposition",
+   "prop",
+   "pro"
+  ],
+  "corollary": [
+   "corollary",
+   "corollary*",
+   "cor"
+  ],
+  "claim": [
+   "claim"
+  ],
+  "conjecture": [
+   "conjecture",
+   "conjecture*",
+   "conj"
+  ],
+  "definition": [
+   "definition",
+   "definition*",
+   "defn"
+  ],
+  "example": [
+   "example",
+   "exmp"
+  ],
+  "remark": [
+   "remark",
+   "remarks",
+   "rem"
+  ],
+  "question": [
+   "question"
+  ],
+  "proof": [
+   "proof"
+  ],
+  "assumption": [
+   "assumption",
+   "ipotesi",
+   "condition"
+  ],
+  "observation": [
+   "observation"
+  ],
+  "fact": [
+   "fact"
+  ],
+  "notation": [
+   "notation"
+  ],
+  "construction": [
+   "construction"
+  ],
+  "warning": [
+   "warning"
+  ],
+  "thought": [
+   "thought"
+  ],
+  "plan": [
+   "plan"
+  ],
+  "guess": [
+   "guess"
+  ],
+  "algorithm": [
+   "algorithm"
+  ],
+  "counterexample": [
+   "counterexample"
+  ],
+  "exercise": [
+   "exercise"
+  ],
+  "problem": [
+   "problem"
+  ],
+  "homework": [
+   "homework",
+   "readinghomework"
   ]
+ },
+ "classes": {
+  "display": [
+   "equation",
+   "equation*",
+   "align",
+   "align*",
+   "gather",
+   "gather*",
+   "multline",
+   "multline*",
+   "flalign",
+   "flalign*",
+   "eqnarray",
+   "eqnarray*",
+   "displaymath",
+   "subequations"
+  ],
+  "inner_display": [
+   "split",
+   "aligned",
+   "gathered",
+   "multlined",
+   "alignedat",
+   "alignat",
+   "alignat*",
+   "subarray"
+  ],
+  "grid": [
+   "cases",
+   "dcases",
+   "rcases",
+   "array",
+   "matrix",
+   "pmatrix",
+   "bmatrix",
+   "vmatrix",
+   "Vmatrix",
+   "smallmatrix",
+   "ytableau",
+   "ytableaushort"
+  ],
+  "list": [
+   "enumerate",
+   "enumerate*",
+   "itemize",
+   "itemize*",
+   "description"
+  ],
+  "text_block": [
+   "abstract",
+   "center",
+   "flushleft",
+   "flushright",
+   "quote",
+   "quotation",
+   "dedication",
+   "verse"
+  ],
+  "float": [
+   "figure",
+   "figure*",
+   "table",
+   "table*",
+   "tabular",
+   "tabular*",
+   "minipage",
+   "longtable",
+   "wrapfigure",
+   "subfigure"
+  ],
+  "bibliography": [
+   "thebibliography",
+   "bibdiv",
+   "biblist",
+   "bibliography"
+  ],
+  "diagram": [
+   "tikzpicture",
+   "tikzcd",
+   "xymatrix",
+   "picture",
+   "pspicture",
+   "tikzcd*",
+   "pspicture*",
+   "xy",
+   "xygraph",
+   "pgfpicture",
+   "pgfonlayer",
+   "tikz",
+   "feynman",
+   "feynmp",
+   "asy",
+   "circuitikz",
+   "CD",
+   "CD*"
+  ],
+  "drop": [
+   "comment",
+   "verbatim",
+   "filecontents",
+   "filecontents*"
+  ],
+  "document": [
+   "document"
+  ]
+ },
+ "_notes": [
+  "proof is a statement kind, not a separate class: it is a block with a heading and a body.",
+  "inner_display has no wrapper of its own after normalisation: its rows join the enclosing display.",
+  "grid keeps its delimiter because cases/array/matrix differ in the rendered delimiter, which is content.",
+  "float and bibliography are dropped wholesale; the count is reported, not silently discarded."
+ ]
 }
