@@ -153,11 +153,71 @@ def check(section: str) -> int:
     return 0
 
 
+
+def outside(run: str, limit: int) -> int:
+    """Names that survive the rules, grouped by what they would need.
+
+    The table defines "known".  Everything the corpus still shows is therefore
+    either a missing row or a queue item, and this prints which -- the loop the
+    table exists for.
+    """
+    import collections
+    import glob
+
+    sys.path.insert(0, HERE)
+    import normalize as N
+
+    known = set(N.Normalizer().name_to) | set(N.Normalizer.BARE_ONE) \
+        | set(N.Normalizer.BARE_DROP) | set(N.Normalizer.UNWRAP_ONE) \
+        | set(N.Normalizer.PLUMBING) | set(N.Normalizer.DEF_CMDS)
+    answers = json.load(open(N.ANSWERS_PATH, encoding="utf-8"))
+    known |= set(answers.get("names") or {})
+
+    uses = collections.Counter()
+    papers = collections.defaultdict(set)
+    for path in glob.glob(os.path.join(run, "*", "normalize_stats.json")):
+        pid = os.path.basename(os.path.dirname(path))
+        doc = json.load(open(path, encoding="utf-8"))
+        for name, n in (doc.get("outside_vocabulary") or {}).items():
+            uses[name] += n
+            papers[name].add(pid)
+
+    rows = []
+    for name, n in uses.most_common():
+        if name in known:
+            bucket = "in the table (should not happen)"
+        elif "@" in name:
+            bucket = "plumbing: add to PLUMBING"
+        elif len(papers[name]) == 1:
+            bucket = "private to one paper: queue"
+        elif name[0].isupper():
+            bucket = "looks like a macro: read its definition"
+        else:
+            bucket = "queue"
+        rows.append((name, n, len(papers[name]), bucket))
+
+    groups = collections.Counter(r[3] for r in rows)
+    print("papers: %s" % run)
+    print("names outside the table: %d | uses: %d" %
+          (len(rows), sum(r[1] for r in rows)))
+    for bucket, k in groups.most_common():
+        print("   %-42s %4d names" % (bucket, k))
+    print("\ntop %d:" % limit)
+    for name, n, p, bucket in rows[:limit]:
+        print("   %-18s %6d uses / %3d papers  %s" % (name, n, p, bucket))
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--outside", metavar="RUN",
+                    help="report names a run still shows outside the table")
+    ap.add_argument("--limit", type=int, default=25)
     a = ap.parse_args()
+    if a.outside:
+        return outside(a.outside, a.limit)
     section = render(collect())
     if a.check:
         return check(section)
