@@ -272,6 +272,26 @@ def ask_batch(cfg: dict, items: list, timeout: int = 180) -> list:
     return out
 
 
+def do_check_config(a) -> int:
+    """Print what the backend resolves to, with the key masked."""
+    from_files = _env_file_values()
+    for name in ("api-openai", "api-anthropic", "local-openai"):
+        cfg = backend_config(name)
+        key = cfg["key"]
+        shown = ("%s…%s (%d chars)" % (key[:6], key[-4:], len(key))
+                 if len(key) > 10 else ("(empty)" if not key else "(short)"))
+        where = "from file" if cfg["key_var"] in from_files and \
+            cfg["key_var"] not in os.environ else (
+                "from shell" if os.environ.get(cfg["key_var"]) else "unset")
+        mark = "->" if name == (a.backend or _setting("NL_PREP_BACKEND")
+                                or DEFAULT_BACKEND) else "  "
+        print("%s %-13s %-9s %s" % (mark, cfg["backend"], cfg["protocol"],
+                                    cfg["base"]))
+        print("     model=%s  %s=%s %s" % (cfg["model"], cfg["key_var"], shown,
+                                           where))
+    return 0
+
+
 def do_answer(a) -> int:
     cfg = backend_config(a.backend)
     with open(a.answer_with_model, encoding="utf-8") as fh:
@@ -738,7 +758,11 @@ def main(argv=None) -> int:
     ap.add_argument("--batch", type=int, default=20)
     ap.add_argument("--dry-run", action="store_true",
                     help="print the prompt instead of calling anything")
+    ap.add_argument("--check-config", action="store_true",
+                    help="show which endpoint and key a run would use")
     a = ap.parse_args(argv)
+    if a.check_config:
+        return do_check_config(a)
     if a.export:
         return do_export(a)
     if a.merge:
