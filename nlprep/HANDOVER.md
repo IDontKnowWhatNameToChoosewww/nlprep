@@ -264,7 +264,8 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
    数字见 §4。`run_corpus.py` 的 `--jobs N`（真并行）与 `--cleanup`（记录完就删该篇输出，
    否则 5614 篇约 9GB）就是为这一次加的。重跑约 20 分钟。
 8. **最大的待判队列是并置读法，不是角色**：全语料 115 万个并置构造里有 **87.9 万（76%）
-   还没有判定**（`lexicon.py` 的 `open`），答案文件 `data/judgements.json` 只有 388 条。
+   还没有判定**（`lexicon.py` 的 `open`），而 `data/judgements.json` 里只有 **388 个问题、没有一个答案**
+   （每个签名带 `default_if_unanswered`，所以运行时不至于卡住，但那条默认值没人核过）。
    想推这一层，先得决定用模型批量答还是按出现频率挑前 N 个。
 
 ### 6.2 怎么扩人工答案
@@ -274,7 +275,7 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 | 库 | 管什么 | 现在 | 谁读 |
 |:--|:--|:--|:--|
 | `data/judgements_roles.json` | 公式角色 constraint / proposition | 145 条（35 人 + 110 助手），全答 | `roles.py --judgements` |
-| `data/judgements.json` | 并置读法 apply / multiply / label / index | 388 条，全答 | `lexicon.py --judgements` |
+| `data/judgements.json` | 并置读法 apply / multiply / label / index | **388 条问题，一条都没答**（`reading` 全为 null） | `lexicon.py --judgements` |
 | `data/name_answers.json` | 命令名 | 18 全局 + 6 按篇 | `normalize.py` 的 `NameTable` |
 
 **已经导好、等人来答的一批**（2026-11-16）：
