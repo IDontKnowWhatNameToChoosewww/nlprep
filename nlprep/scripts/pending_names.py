@@ -19,6 +19,24 @@ A command name that survives normalisation is settled by whoever can settle it:
 
     # how much is closed by TeX, by answers, and how much is left
     python3 pending_names.py --report --step 14
+
+Endpoints are chosen by environment, so the hosted API and a local server are
+both available without changing code:
+
+    NL_PREP_BACKEND=api-openai|api-anthropic|local-openai   (default api-openai)
+    NL_PREP_API_BASE        default https://maas.qianwenaiapi.com/compatible-mode/v1
+    NL_PREP_ANTHROPIC_BASE  default https://maas.qianwenaiapi.com/apps/anthropic
+    NL_PREP_API_KEY         the key for either API protocol
+    NL_PREP_API_MODEL       default qwen3.7-flash
+    NL_PREP_LOCAL_BASE      default http://127.0.0.1:11434/v1 (Ollama)
+    NL_PREP_LOCAL_KEY       usually empty for a local server
+    NL_PREP_LOCAL_MODEL     default qwen3:8b
+
+    # what a backend is worth, measured on the names TeX already decided
+    python3 pending_names.py --calibrate --backend api-openai --limit 40
+    # then fill and merge
+    python3 pending_names.py --answer-with-model pending.json
+    python3 pending_names.py --merge pending.json
 """
 
 from __future__ import annotations
@@ -30,6 +48,8 @@ import multiprocessing as mp
 import os
 import re
 import sys
+import urllib.error
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -40,6 +60,302 @@ import normalize as N  # noqa: E402
 
 GTED = os.path.dirname(os.path.dirname(HERE))
 ANSWERS_PATH = os.path.join(HERE, "..", "data", "name_answers.json")
+
+# --------------------------------------------------------------------------
+# talking to a model
+# --------------------------------------------------------------------------
+#: One entry per backend.  ``(base var, key var, model var, protocol)``.  The
+#: local deployment and the hosted API are both kept: either can answer, and the
+#: answer file records which one did.
+BACKENDS = {
+    "api-openai": ("NL_PREP_API_BASE", "NL_PREP_API_KEY",
+                   "NL_PREP_API_MODEL", "openai"),
+    "api-anthropic": ("NL_PREP_ANTHROPIC_BASE", "NL_PREP_API_KEY",
+                      "NL_PREP_API_MODEL", "anthropic"),
+    "local-openai": ("NL_PREP_LOCAL_BASE", "NL_PREP_LOCAL_KEY",
+                     "NL_PREP_LOCAL_MODEL", "openai"),
+}
+DEFAULT_BACKEND = "api-openai"
+
+SYS_PROMPT = """You classify LaTeX command names for a pipeline that turns a \
+mathematics paper into a sentence stream.  Each item gives a command name, how \
+it is called, and real contexts from the paper.  Decide exactly one action:
+
+- allow: it is a math symbol or an operator; keep it.  Give "class".
+- font: it only selects a typeface for its argument (a font switch).  class is "font".
+- unwrap: it takes one group that holds the content; keep the group, drop the name.
+- ignore: it carries nothing of its own; drop the name.
+- expand: it stands for something expressible in an existing command; give "body".
+- unknown: the paper's own convention only; do not guess.
+
+"class" must be one of: letter, bigop, binop, relation, open, close, separator, \
+const, font, named_operator, fence, accent, text.  A single symbol used as a \
+value or a variable is "const"; a blackboard or fraktur letter is "letter"; an \
+integral, sum or product is "bigop"; an operator name such as Aut or Hom is \
+"named_operator".
+
+Answer with JSON only, no prose:
+{"answers": [{"name": "...", "action": "...", "class": "...|null", \
+"body": "...|null", "note": "one short reason"}]}
+One entry per item, in the same order."""
+
+
+def backend_config(name: str = "") -> dict:
+    """Read one backend's settings from the environment.
+
+    ``NL_PREP_BACKEND`` picks which, so the same code runs against the hosted
+    API or a local server without a flag: set the variables and go.
+    """
+    name = name or os.environ.get("NL_PREP_BACKEND") or DEFAULT_BACKEND
+    if name not in BACKENDS:
+        raise SystemExit("unknown backend %r; one of %s"
+                         % (name, ", ".join(BACKENDS)))
+    base_var, key_var, model_var, protocol = BACKENDS[name]
+    base = (os.environ.get(base_var) or "").strip().rstrip("/")
+    if not base and name == "api-openai":
+        base = "https://maas.qianwenaiapi.com/compatible-mode/v1"
+    if not base and name == "api-anthropic":
+        base = "https://maas.qianwenaiapi.com/apps/anthropic"
+    if not base and name == "local-openai":
+        base = "http://127.0.0.1:11434/v1"
+    model = (os.environ.get(model_var) or "").strip()
+    if not model:
+        model = "qwen3.7-flash" if name.startswith("api") else "qwen3:8b"
+    return {
+        "backend": name,
+        "protocol": protocol,
+        "base": base,
+        "key": (os.environ.get(key_var) or "").strip(),
+        "model": model,
+        "key_var": key_var,
+        "base_var": base_var,
+        "model_var": model_var,
+    }
+
+
+def _post(url: str, payload: dict, headers: dict, timeout: int) -> dict:
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=data, method="POST")
+    req.add_header("Content-Type", "application/json")
+    for k, v in headers.items():
+        req.add_header(k, v)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def call_model(cfg: dict, user: str, timeout: int = 180) -> str:
+    """Send one prompt, return the text of the reply."""
+    if cfg["protocol"] == "anthropic":
+        url = cfg["base"] + "/v1/messages"
+        headers = {"x-api-key": cfg["key"], "anthropic-version": "2023-06-01"}
+        payload = {"model": cfg["model"], "max_tokens": 4000,
+                   "temperature": 0, "system": SYS_PROMPT,
+                   "messages": [{"role": "user", "content": user}]}
+        out = _post(url, payload, headers, timeout)
+        parts = out.get("content") or []
+        return "".join(p.get("text", "") for p in parts
+                       if isinstance(p, dict))
+    url = cfg["base"] + "/chat/completions"
+    headers = {}
+    if cfg["key"]:
+        headers["Authorization"] = "Bearer " + cfg["key"]
+    payload = {"model": cfg["model"], "temperature": 0,
+               "messages": [{"role": "system", "content": SYS_PROMPT},
+                            {"role": "user", "content": user}],
+               "response_format": {"type": "json_object"}}
+    out = _post(url, payload, headers, timeout)
+    return (out.get("choices") or [{}])[0].get("message", {}).get("content", "")
+
+
+def _json_from(text: str):
+    """The JSON object in a reply, tolerating a fenced code block."""
+    t = text.strip()
+    m = re.search(r"```(?:json)?\s*(.*?)```", t, re.S)
+    if m:
+        t = m.group(1).strip()
+    try:
+        return json.loads(t)
+    except ValueError:
+        pass
+    i, j = t.find("{"), t.rfind("}")
+    if i >= 0 and j > i:
+        try:
+            return json.loads(t[i:j + 1])
+        except ValueError:
+            return None
+    return None
+
+
+def make_user_prompt(items: list) -> str:
+    lines = []
+    for k, it in enumerate(items, 1):
+        lines.append("%d. name: \\%s\n   called: %s" % (k, it["name"],
+                                                       it.get("shape") or "?"))
+        for ex in (it.get("examples") or [])[:3]:
+            lines.append("   context: %s" % ex.replace("\n", " ")[:220])
+    return "\n".join(lines)
+
+
+def ask_batch(cfg: dict, items: list, timeout: int = 180) -> list:
+    """Ask for one batch; return the answers that parse, keyed by name."""
+    text = call_model(cfg, make_user_prompt(items), timeout=timeout)
+    doc = _json_from(text)
+    if not doc:
+        return []
+    got = doc.get("answers") if isinstance(doc, dict) else doc
+    if not isinstance(got, list):
+        return []
+    by_name = {it["name"]: it for it in items}
+    out = []
+    for a in got:
+        if not isinstance(a, dict):
+            continue
+        name = str(a.get("name") or "").strip().lstrip("\\")
+        if name not in by_name:
+            continue
+        act = str(a.get("action") or "").strip()
+        cls = a.get("class")
+        cls = str(cls).strip() if isinstance(cls, str) else None
+        out.append({"name": name, "action": act, "class": cls,
+                    "body": a.get("body"), "note": a.get("note")})
+    return out
+
+
+def do_answer(a) -> int:
+    cfg = backend_config(a.backend)
+    with open(a.answer_with_model, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    items = [it for it in (doc.get("items") or [])
+             if it.get("action") in (None, "", "unknown")]
+    if a.limit:
+        items = items[:a.limit]
+    if not items:
+        print("nothing to ask: every item already has an action")
+        return 0
+    print("backend %s (%s) model %s, %d item(s), batch %d"
+          % (cfg["backend"], cfg["protocol"], cfg["model"], len(items),
+             a.batch))
+    if not cfg["key"] and cfg["backend"] != "local-openai":
+        print("  note: %s is empty" % cfg["key_var"])
+    if a.dry_run:
+        print("\n--- prompt for the first batch ---")
+        print(make_user_prompt(items[:a.batch])[:1500])
+        return 0
+    by_name = {}
+    asked = answered = rejected = 0
+    for i in range(0, len(items), a.batch):
+        batch = items[i:i + a.batch]
+        asked += len(batch)
+        try:
+            got = ask_batch(cfg, batch)
+        except (urllib.error.URLError, OSError, ValueError) as exc:
+            print("  batch %d failed: %r" % (i // a.batch, exc))
+            continue
+        for ans in got:
+            if ans["action"] not in N.NAME_ACTIONS:
+                rejected += 1
+                continue
+            if ans["action"] in ("allow", "font") and \
+                    ans["class"] not in N.NAME_CLASSES:
+                rejected += 1
+                continue
+            by_name[ans["name"]] = ans
+            answered += 1
+        print("  batch %d/%d: %d answered so far"
+              % (i // a.batch + 1, (len(items) + a.batch - 1) // a.batch,
+                 len(by_name)))
+    for it in doc["items"]:
+        ans = by_name.get(it["name"])
+        if not ans:
+            continue
+        it["action"] = ans["action"]
+        it["class"] = ans["class"]
+        it["body"] = ans["body"]
+        it["note"] = ans["note"] or ""
+        it["by"] = "model:%s:%s" % (cfg["backend"], cfg["model"])
+    with open(a.answer_with_model, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
+    print("asked=%d answered=%d rejected=%d; written back to %s"
+          % (asked, answered, rejected, a.answer_with_model))
+    print("now run: pending_names.py --merge %s" % a.answer_with_model)
+    return 0
+
+
+def do_calibrate(a) -> int:
+    """Measure a backend against the names TeX already decided.
+
+    ``data/tex_names.json`` is a labelled set: TeX states the class of a math
+    symbol and whether a name is a font switch, has an argument, or carries
+    nothing.  The model is asked the same question with the label hidden, so
+    accuracy can be measured before any money is spent on the open names.
+    """
+    cfg = backend_config(a.backend)
+    oracle = json.load(open(os.path.join(HERE, "..", "data",
+                                         "tex_names.json"),
+                            encoding="utf-8"))["names"]
+    truth = {n: r for n, r in oracle.items()
+             if r.get("action") in N.NAME_ACTIONS}
+    if not truth:
+        print("no labelled names in tex_names.json; build it first")
+        return 2
+    P_EMPTY, P_STEP = True, a.step
+    global EMPTY_TABLE
+    EMPTY_TABLE = True
+    agg = collect(a.step, a.corpus)
+    pool = []
+    for name, slot in agg.items():
+        if name in truth and slot["examples"]:
+            pool.append({"name": name,
+                         "shape": (list(slot["shapes"]) or [""])[0],
+                         "examples": slot["examples"]})
+    pool.sort(key=lambda it: (-agg[it["name"]]["count"], it["name"]))
+    # a spread over classes rather than only the frequent ones
+    picked, seen_cls = [], collections.Counter()
+    for it in pool:
+        cls = truth[it["name"]].get("class") or truth[it["name"]]["action"]
+        if seen_cls[cls] >= max(1, a.limit // 8):
+            continue
+        picked.append(it)
+        seen_cls[cls] += 1
+        if len(picked) >= a.limit:
+            break
+    print("calibrating %s (%s) model %s on %d names TeX decided"
+          % (cfg["backend"], cfg["protocol"], cfg["model"], len(picked)))
+    if a.dry_run:
+        print(make_user_prompt(picked[:a.batch])[:1200])
+        return 0
+    ok_action = ok_class = n = 0
+    wrong = []
+    for i in range(0, len(picked), a.batch):
+        batch = picked[i:i + a.batch]
+        try:
+            got = ask_batch(cfg, batch)
+        except (urllib.error.URLError, OSError, ValueError) as exc:
+            print("  batch failed: %r" % exc)
+            continue
+        for ans in got:
+            t = truth[ans["name"]]
+            n += 1
+            same_act = ans["action"] == t["action"]
+            ok_action += same_act
+            want_cls = t.get("class") or ""
+            same_cls = (ans["class"] or "") == want_cls
+            ok_class += same_cls
+            if not (same_act and same_cls):
+                wrong.append((ans["name"], ans["action"], ans["class"],
+                              t["action"], want_cls))
+    if not n:
+        print("no answers parsed; check the endpoint and the key")
+        return 1
+    print("\nscored %d names" % n)
+    print("  action agreed : %d/%d (%.1f%%)" % (ok_action, n,
+                                                100.0 * ok_action / n))
+    print("  class agreed  : %d/%d (%.1f%%)" % (ok_class, n,
+                                                100.0 * ok_class / n))
+    for name, act, cls, tact, tcls in wrong[:15]:
+        print("  \\%-14s said %s/%s, TeX says %s/%s"
+              % (name, act, cls, tact, tcls))
+    return 0
 
 CORPUS = None
 STEP = 1
@@ -355,11 +671,26 @@ def main(argv=None) -> int:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--merge", metavar="FILE")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--answer-with-model", metavar="FILE",
+                    help="fill in the answers of an exported file (see "
+                         "NL_PREP_* variables below)")
+    ap.add_argument("--calibrate", action="store_true",
+                    help="score a backend against the names TeX decided")
+    ap.add_argument("--backend", default="",
+                    help="api-openai | api-anthropic | local-openai "
+                         "(default: $NL_PREP_BACKEND or api-openai)")
+    ap.add_argument("--batch", type=int, default=20)
+    ap.add_argument("--dry-run", action="store_true",
+                    help="print the prompt instead of calling anything")
     a = ap.parse_args(argv)
     if a.export:
         return do_export(a)
     if a.merge:
         return do_merge(a)
+    if a.answer_with_model:
+        return do_answer(a)
+    if a.calibrate:
+        return do_calibrate(a)
     if a.report:
         return do_report(a)
     ap.print_help()

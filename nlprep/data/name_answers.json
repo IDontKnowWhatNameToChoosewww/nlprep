@@ -1,5 +1,5 @@
 {
- "_about": "Answers for command names TeX does not define and the paper does not define.  Written by `pending_names.py --merge`; read by `normalize.py` through NameTable.  An answer never overrides what TeX says.",
+ "_about": "Answers for command names TeX does not define and the paper does not define.  `names` applies to every paper; `papers` holds what one paper says about its own notation, which overrides a general answer but never a TeX decision.  Written by `pending_names.py --merge`, read by `normalize.py` through NameTable.",
  "names": {
   "Aut": {
    "action": "allow",
@@ -47,7 +47,7 @@
    "action": "allow",
    "source": "answer",
    "class": "const",
-   "note": "\\VN[..][..] is the paper's own name for the nonlinear remainder; \\NewDocumentCommand with two optional arguments, so the body cannot be inlined. Reading the two definitions it is a symbol, not a word."
+   "note": "paper's own remainder"
   },
   "Wuv": {
    "action": "allow",
@@ -72,6 +72,11 @@
    "source": "answer",
    "class": "const",
    "note": "the cut-off function, \\chinull[...]; symbol"
+  },
+  "draw": {
+   "action": "ignore",
+   "source": "answer",
+   "note": "a drawing command"
   },
   "fint": {
    "action": "allow",

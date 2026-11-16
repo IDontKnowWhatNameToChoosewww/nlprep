@@ -586,3 +586,39 @@ python3 -c "import sys; sys.path.insert(0,'nlprep/scripts'); import normalize as
 | 环境声明（`env_decls`） | 每篇 | 运行时 | 三条 `\newenvironment` 规则 |
 | 并置读法（`paper_lexicon.json`） | 每篇 | `nlprep/out/<论文>/` | `lexicon.py`，答案存 `data/judgements.json` |
 | 名字判定 | 全局 + 每篇 | `data/tex_names.json`、`data/name_answers.json` | `NameTable` |
+
+### 接模型：本地和云端两套后端，同一条代码路径
+
+驱动在 `pending_names.py --answer-with-model`，协议用标准库 `urllib` 实现，没有第三方依赖。
+
+| 环境变量 | 含义 | 默认值 |
+|:--|:--|:--|
+| `NL_PREP_BACKEND` | 用哪个后端 | `api-openai` |
+| `NL_PREP_API_BASE` | 云端 OpenAI 协议 | `https://maas.qianwenaiapi.com/compatible-mode/v1` |
+| `NL_PREP_ANTHROPIC_BASE` | 云端 Anthropic 协议 | `https://maas.qianwenaiapi.com/apps/anthropic` |
+| `NL_PREP_API_KEY` | key（两种协议共用） | 无 |
+| `NL_PREP_API_MODEL` | 模型名 | `qwen3.7-flash` |
+| `NL_PREP_LOCAL_BASE` | 本地部署（Ollama 等 OpenAI 兼容） | `http://127.0.0.1:11434/v1` |
+| `NL_PREP_LOCAL_KEY` | 本地 key，通常留空 | 无 |
+| `NL_PREP_LOCAL_MODEL` | 本地模型名 | `qwen3:8b` |
+
+`NL_PREP_BACKEND` 取 `api-openai`（**OpenAI 协议**）、`api-anthropic`（**Anthropic 协议**）、
+`local-openai`（**本地部署**）。三个走同一个函数，区别只有 url 拼接和鉴权头：
+OpenAI 是 `POST {base}/chat/completions` + `Authorization: Bearer`，Anthropic 是
+`POST {base}/v1/messages` + `x-api-key` + `anthropic-version`。
+
+```bash
+export NL_PREP_API_KEY=sk-...
+# 1. 先量一下这个后端值不值得信：拿 TeX 已判定的 953 个名字当标注集
+python3 nlprep/scripts/pending_names.py --calibrate --limit 40
+# 2. 答题
+python3 nlprep/scripts/pending_names.py --export pending.json --step 14
+python3 nlprep/scripts/pending_names.py --answer-with-model pending.json
+# 3. 校验后并入（不合格的会被拒绝并列原因）
+python3 nlprep/scripts/pending_names.py --merge pending.json
+```
+
+`--dry-run` 只打印将要发送的提示，不联网。回答里每条会带
+`"by": "model:<backend>:<model>"`，能看出是谁答的。
+
+已用一个本地假服务器验证过两条协议（url、鉴权头、请求体、解析、写回、合并都走通）。
