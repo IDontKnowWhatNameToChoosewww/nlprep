@@ -5,7 +5,8 @@
 
 **一句话现状**：四段能自动跑完、全语料收敛、判定可复现；20 篇抽样里**只有一个命令**
 既不在词表、TeX 也不认识，而且那是论文自己写错的名字（`\notequiv`）；公式角色的答案库
-从 35 条扩到 **145 条**，其中仍是人写的只有 35 条。三处已知缺口见第 6 节。
+从 35 条扩到 **145 条**，其中仍是人写的只有 35 条。还剩多少要判、多少要修，见第 6 节
+（那里是实测出来的队列，不是清单）。
 
 > **开新会话之前先看 §11**。管线本身没有会话大小的限制，但 DSH 侧有：会话超过 ~30 万
 > token 就不能切到声明窗口 262,144 的第三方路由（现象是"输出 token 上限"），压缩也救不
@@ -131,7 +132,7 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 
 **三层检查现在给出同一个答案：只剩 `\notequiv`**（1901.04848 第 3141 行）——论文自己写错
 的名字，TeX 也说不认识。以前三处各报各的（580 / 180 / 5），因为它们对"认识"的定义不同，
-见 §6.2 末尾。
+见 §6.3 末尾。
 
 "实际应用了答案"从 700 掉到 110 是**修好了**：700 = 20 × 35，即每篇都套用了 Norin 那 35 条
 答案（那些公式在别的论文里根本不存在）。现在每篇只用自己那几条，110 条里有 65 条把机械
@@ -189,18 +190,46 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 
 ---
 
-## 6. 已知缺口，按收益排序
+## 6. 还有什么要做（20 篇抽样实测的存量，2026-11-16）
 
-1. **角色答案里人写的只有 35 条**（可比较 31 条）。其余 110 条是助手按同一套约定读
-   锚定窗口标的，只能用来量"跨模型一致率"，不能证明准确率——两者必须分开报。扩法见 §6.1。
-2. **`\section*` 的星号**没识别，`\section*{Intro}` 留在正文里。
-3. **词表里还有几百个 TeX 判过类、但从未在语料里出现的名字**（`\apprge`、`\therefore`、
-   `\Vdash`、`\beth`…）。只有真出现时才值得补：20 篇里这一类已经降到 **0**，全语料下一次
-   出现再补。补的规则不是照搬 atom 类（见 §8 最后一条），而是按语义一个一个定。
-4. **`\symbolfootnote`/`\dedicatory` 的正文被故意丢掉**（73 词，见 §5）。要留就得同时改
+先把"要判的"和"要修的"分开。判的东西都有答案接口，修的东西才是代码。
+
+### 6.0 待判的队列（跑一遍 20 篇就能重新数出来）
+
+| 队列 | 20 篇里的量 | 落在哪 | 谁来答 |
+|:--|--:|:--|:--|
+| 公式角色候选 | **1127 条**（18 篇） | `out/<p>/role_todo.json` | 人 / 模型 → `data/judgements_roles.json` |
+| `\text{...}` 槽没有角色 | **240 条**（252 个不同短语，16 篇） | `out/<p>/slot_todo.json` | 人 / 模型 → `data/slot_roles.json` |
+| 句子边界（句号 + 非大写等） | **87 条**（17 篇） | `out/<p>/sentence_todo.json` | 人 / 模型 → `sentence_answers.json` |
+| display 结尾标点/大小写不一致 | 34 行（10 篇） | `out/<p>/unresolved.log` | 同上，先看是不是真错 |
+| tokenisation 不是无损 | **197 行（10 篇）** | `out/<p>/unresolved.log` | **这是缺陷**，见下 |
+| 命令不认识 | 1（`\notequiv`，论文笔误） | 同上 | 不用答 |
+
+**最该先做的两件**：
+
+1. **人工角色答案**。人写的只有 35 条，110 条是助手标的；`reports/roles_todo_human.json`
+   已经导好 60 条（13 篇，30 constraint + 30 proposition，每篇最多 5 条、每单元 1 条，
+   已答的排除），配一份可读的 `reports/roles_sheet_human.md`。填完
+   `roles.py --merge-answers` 合并，`--check-answers` 校验。
+2. **text slot 的角色**（240 条）。这是第二大的"未知"，比角色更靠近词表外的语义：
+   `\text{no tangent map at}`、`\text{be the smallest}` 这种短语到底是谓词、关系还是标签，
+   现在没有答案表就按"无角色"记着。接口现成：`data/slot_roles.json`。
+
+### 6.1 待修的（代码）
+
+1. **tokenisation 不是无损**（197 行 / 10 篇）：切出来的 token 拼不回原句。先分类——是
+   中文/全角字符、`&`、还是数学里的特殊符号——再决定是修 tokenizer 还是白名单。
+   这条影响下游喂 CCG/SPRING，优先级最高。
+2. **`\section*` 的星号**没识别，`\section*{Intro}` 留在正文里（一行正则）。
+3. **词表里还有几百个 TeX 判过类、但 20 篇里没出现过的名字**（`\apprge`、`\Vdash`…）。
+   出现再补，补的规则按语义不按 atom 类（§6.4、§8 末条）。
+4. **`\symbolfootnote`/`\dedicatory` 的正文被故意丢掉**（73 词，§5）。要留就得同时改
    `\footnote`、`\thanks`、`\dedication` 的既有决定。
+5. **全语料只跑过 `normalize`**（`measure.py` 只做不动点和词表外）。四段串联跑满 5614 篇
+   从没做过，`latex2nl`/`lexicon`/`roles` 在长尾论文上的崩溃点还没暴露。`run_corpus.py`
+   支持 `--step 1`，按 0.5s/篇约 45 分钟。
 
-### 6.1 怎么扩人工答案
+### 6.2 怎么扩人工答案
 
 **三个答案库，各管一件事**
 
@@ -209,6 +238,20 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 | `data/judgements_roles.json` | 公式角色 constraint / proposition | 145 条（35 人 + 110 助手），全答 | `roles.py --judgements` |
 | `data/judgements.json` | 并置读法 apply / multiply / label / index | 388 条，全答 | `lexicon.py --judgements` |
 | `data/name_answers.json` | 命令名 | 18 全局 + 6 按篇 | `normalize.py` 的 `NameTable` |
+
+**已经导好、等人来答的一批**（2026-11-16）：
+
+* `nlprep/reports/roles_todo_human.json` —— 60 条，13 篇，30 constraint + 30 proposition；
+  每篇最多 5 条、每个单元 1 条，已答过的 (paper, fid) 全部排除，所以不会和现有 145 条撞。
+* `nlprep/reports/roles_sheet_human.md` —— 同一批的可读版：编号、机械判定、构造、公式、
+  三段锚定窗口，后面留 `introducer`/`answer` 空位。
+* 填完合并（每篇一次，`--merge-answers` 是整篇应用，会自动只取该篇的条目）：
+
+```bash
+python3 nlprep/scripts/roles.py --merge-answers nlprep/reports/roles_todo_human.json \
+        /tmp/run/<论文>/formulas.json /tmp/run/<论文>/sentences.jsonl
+python3 nlprep/scripts/roles.py --check-answers /tmp/run/*/formulas.json
+```
 
 **扩 roles**
 
@@ -274,7 +317,7 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 独立对照，只能用于"扩覆盖面"，不能用来证明模型准确率——两者要分开存、分开报。
 `data/judgements_roles.json` 的 `by` 字段就是为此存在，`meta.provenance` 写明了这一点。
 
-### 6.2 `\mathbbe` 和 `\Set` 为什么没被展开（已修，附整个长尾的根因）
+### 6.3 `\mathbbe` 和 `\Set` 为什么没被展开（已修，附整个长尾的根因）
 
 上一版交接把这两个列成"下一个该查的"。查完的结论：**它们不是一个问题，是四个**，而
 20 篇剩余的 580 次"命令不认识"全部落在这四个桶里，没有一个需要问模型。
@@ -286,7 +329,7 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 | 已答过的名字 227 | 208 + 19 | `unknown_commands()` 只查词表，**不查 TeX 的判定和答案文件**；TeX 说 `\ncong` 是关系、`\bigm` 是文本命令，照样报"不认识" | 认识的来源并列：词表 ∪ `tex_names.json` ∪ `name_answers.json` |
 | 自己造的名字 71 | `\betan`、`\betap`、`\lambdau`、`\sigmau`、`\inftyr`、`\varepsilonV`… 12 个 | 细间距 `\, \; \: \!` 是**无条件字符串删除**：`\e^{\b\,n}` 展开成 `\varepsilon^{\beta n}` 后再删 `\,`，就成了 `^{\betan}`——一个不存在的命令。上一轮修的是宏展开时的粘接，同一类错误在删间距时又发生了一次 | 删间距时若两侧都是字母（或 `}` + 字母）就留一个空格；`\ ` 同样处理 |
 | `\Set` 40 | 40 | **不是论文宏**：它是 `braket` 宏包的一参数定界符，定义了 `\Set{x | p(x)}` = `\{x \mid p(x)\}`，论文只 `\usepackage{braket}`，正文里没有定义 | 进 LaTeX 词表（`structure`，arity 1）——它是宏包语义，任何加载它的论文都一样 |
-| 其余 4 | `\s`、`\xymatrixrowsep`、`\xymatrixcolsep`、`\notequiv` | `\\s_0` 被读成 `\s`（扫描没跳换行）；`\xymatrix` 的 `@…` 选项；`\notequiv` 是论文自己写错的名字（TeX 也说不认识） | 扫描器改成 `control_words()`，换行与控制符号跳过；后两个留在 §6 |
+| 其余 4 | `\s`、`\xymatrixrowsep`、`\xymatrixcolsep`、`\notequiv` | `\\s_0` 被读成 `\s`（扫描没跳换行）；`\xymatrix` 的 `@…` 选项；`\notequiv` 是论文自己写错的名字（TeX 也说不认识） | 扫描器改成 `control_words()`，换行与控制符号跳过；后两个留在 §6.1 |
 
 **验证方式**：每改一处跑一次 20 篇，比"公式里不认识"的次/名字数：
 
@@ -303,9 +346,9 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 需要把旧表一起喂回去（`--names` 传旧 `names` + 旧 `unresolved` 的并集），否则
 `unresolved` 那 6209 条会被清空。
 
-### 6.3 剩下的七个名字：哪些该丢，哪些绝不能丢
+### 6.4 剩下的七个名字：哪些该丢，哪些绝不能丢
 
-修完 §6.2 还剩 7 个，其中 6 个属于"该丢或该转占位符"的文档命令，1 个是论文笔误。
+修完 §6.3 还剩 7 个，其中 6 个属于"该丢或该转占位符"的文档命令，1 个是论文笔误。
 处理它们之前要先分清两件经常被混为一谈的事：
 
 | 问题 | 判据 | 例子 |
@@ -353,7 +396,7 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 | **角色答案只按 `fid` 存，跨论文套用** | 20 篇抽样的 700 次"已答"全是 Norin 的答案套到别的论文上，因为键里没有论文。键改成 `paper` + `fid` 后降到 110 次，且每条都对得上自己的论文 |
 | **只比计数就宣布修好** | 这一轮四次修复，每次都要三个判据同时成立（正文词集不变、结构不变差、自测全绿）才算数 |
 | **一个正则同时吃两种写法** | `\crefrange{a}{b}` 和 `\ref{a}{\bf (i)}` 长得一样：把第二组当范围标签，就把参考文献后面的 "(i)" 删掉了。逐词检查抓回来的，不是计数 |
-| **把"他是排版类"当成"他是排版"** | `\Bbbk` 的 TeX atom 类是 close（排版时当右括号留空），但它本身是域 k，是内容。删不删看它是不是符号，归哪类看它在论文里是什么意思——两件事，两个判据（§6.3） |
+| **把"他是排版类"当成"他是排版"** | `\Bbbk` 的 TeX atom 类是 close（排版时当右括号留空），但它本身是域 k，是内容。删不删看它是不是符号，归哪类看它在论文里是什么意思——两件事，两个判据（§6.4） |
 | **答案写下来就会腐坏** | 公式 id 是位置索引：Norin 重跑后公式从 313 变 305，35 条答案里 7 条已经指向别的公式。所以 `roles.py` 现在逐字比公式，不一致就跳过并打印证据 |
 | **"看起来处理了一半"最骗人** | `\raisebox{-0.25ex}[0ex][0ex]{x}` 出来的结果是 `\raisebox [0ex][0ex]{x}`：`{-0.25ex}` 被"删掉纯数字组"那条规则顺手删了，命令名和 `[...]` 留着。半截的痕迹让人以为已经处理过，其实是两条规则各做了一半。拆参数要整条一起看 |
 | 顺手把同类命令一起丢 | `\symbolfootnote` 与 `\footnote` 一致地丢掉是对的，但那 69 词致谢确实没了。丢内容要写进交接、给出词数，不能只报"数字变好了" |

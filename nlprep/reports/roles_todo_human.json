@@ -1,0 +1,1347 @@
+{
+ "instructions": "For each item, decide what the target formula does in its sentence. The distinction is the one a reader of the paper makes:\n- constraint: the formula RESTRICTS the range of something the sentence has already introduced ('Let n >= 2', 'with f continuous', 'such that det(A) != 0').\n- proposition: the formula NAMES or DEFINES an object, or the sentence asserts something about it. A definition by assignment is a proposition, not a constraint ('and put W = ...', 'and set d = ...', 'define H_i = ...', 'we have MATH4').\n- unsure: the sentence does not settle it.\nIn short: a formula used to *bound* a variable is a constraint, a formula used to *know what a symbol stands for* is a proposition. Give 'introducer' as the words that decided it, then 'answer'.\nA model asked with this wording agreed with the paper's reader on 14 of 15 scored items, against 8 of 15 for the previous wording -- which said a definition should be 'unsure' and was simply wrong.",
+ "allowed_answers": [
+  "constraint",
+  "proposition",
+  "unsure"
+ ],
+ "answer_meaning": {
+  "constraint": "a condition on something the sentence chooses/assumes",
+  "proposition": "an assertion the sentence makes",
+  "unsure": "cannot tell; keep the mechanical role and flag it"
+ },
+ "meta": {
+  "items": 60,
+  "sentences": 60,
+  "papers": 13,
+  "blocks": 60,
+  "how_to_fill": "set 'introducer' to the words that decided it and 'answer' to one of allowed_answers; leave note optional",
+  "merge_back": "python3 nlprep/scripts/roles.py --merge-answers <this file> <paper formulas.json> <paper sentences.jsonl>",
+  "selection": "one item per (paper, unit); at most 5 per paper; constraint cases first, then propositions; items already in data/judgements_roles.json excluded",
+  "run": "/tmp/run20z"
+ },
+ "blocks": {
+  "0708.2512|df.1.6/item3": [
+   "MATH276"
+  ],
+  "0708.2512|pr.1.2": [
+   "MATH123"
+  ],
+  "0708.2512|prose#133": [
+   "MATH787"
+  ],
+  "0708.2512|prose#36": [
+   "MATH110"
+  ],
+  "0708.2512|prose#45": [
+   "MATH159"
+  ],
+  "1504.04132|eq:13": [
+   "MATH300"
+  ],
+  "1504.04132|eq:51": [
+   "MATH339"
+  ],
+  "1504.04132|eq:52": [
+   "MATH137"
+  ],
+  "1504.04132|prose#3": [
+   "MATH2"
+  ],
+  "1504.04132|th:4": [
+   "MATH307"
+  ],
+  "1607.08880|definition#75": [
+   "MATH381"
+  ],
+  "1607.08880|prose#22": [
+   "MATH72"
+  ],
+  "1607.08880|prose#29": [
+   "MATH107"
+  ],
+  "1607.08880|prose#35": [
+   "MATH115"
+  ],
+  "1607.08880|prose#62": [
+   "MATH267"
+  ],
+  "1708.05648|IterationS": [
+   "MATH331"
+  ],
+  "1708.05648|prose#123": [
+   "MATH732"
+  ],
+  "1708.05648|prose#32": [
+   "MATH161"
+  ],
+  "1708.05648|prose#88": [
+   "MATH525"
+  ],
+  "1708.05648|q-regularity": [
+   "MATH806"
+  ],
+  "1802.02089|def: order V": [
+   "MATH103"
+  ],
+  "1802.02089|prose#25": [
+   "MATH82"
+  ],
+  "1802.02089|thm: non-deg V": [
+   "MATH157"
+  ],
+  "1802.02089|thm: strong intro": [
+   "MATH134"
+  ],
+  "1802.02089|thm: very strong V": [
+   "MATH150"
+  ],
+  "1808.01468|lem:si": [
+   "MATH516"
+  ],
+  "1808.01468|prose#110": [
+   "MATH397"
+  ],
+  "1808.01468|prose#134": [
+   "MATH472"
+  ],
+  "1808.01468|prose#136": [
+   "MATH485"
+  ],
+  "1808.01468|prose#67": [
+   "MATH307"
+  ],
+  "1901.04848|prose#14": [
+   "MATH93"
+  ],
+  "1901.04848|prose#255": [
+   "MATH1361"
+  ],
+  "1901.04848|prose#296": [
+   "MATH1580"
+  ],
+  "1901.04848|prose#59": [
+   "MATH299"
+  ],
+  "1901.04848|prose#9": [
+   "MATH71"
+  ],
+  "1906.11723|proof#35": [
+   "MATH139"
+  ],
+  "1912.05938|prose#106": [
+   "MATH476"
+  ],
+  "1912.05938|prose#114": [
+   "MATH493"
+  ],
+  "1912.05938|prose#175": [
+   "MATH697"
+  ],
+  "1912.05938|prose#180": [
+   "MATH731"
+  ],
+  "1912.05938|theorem#62": [
+   "MATH266"
+  ],
+  "2006.04872|prose#167": [
+   "MATH718"
+  ],
+  "2006.04872|prose#179": [
+   "MATH837"
+  ],
+  "2006.04872|prose#221": [
+   "MATH964"
+  ],
+  "2006.04872|theorem#30": [
+   "MATH110"
+  ],
+  "2006.04872|theorem#32": [
+   "MATH116"
+  ],
+  "2011.07716|eqn:globalsectionpq": [
+   "MATH672"
+  ],
+  "2011.07716|prop:fiber": [
+   "MATH285"
+  ],
+  "2011.07716|prose#2": [
+   "MATH16"
+  ],
+  "2011.07716|prose#62": [
+   "MATH489"
+  ],
+  "2011.07716|prose#85": [
+   "MATH773"
+  ],
+  "2105.02998|proof#56": [
+   "MATH345"
+  ],
+  "2105.02998|prose#42": [
+   "MATH212"
+  ],
+  "2105.02998|thm:main": [
+   "MATH41"
+  ],
+  "2105.02998|thm:main1": [
+   "MATH34"
+  ],
+  "2105.02998|thm:tamelyramified": [
+   "MATH143"
+  ],
+  "2111.12660|lem:RSphere": [
+   "MATH243"
+  ],
+  "2111.12660|lem:squarefree_nocommon": [
+   "MATH334"
+  ],
+  "2111.12660|proof#45": [
+   "MATH173"
+  ],
+  "2111.12660|thm:squarefree": [
+   "MATH483"
+  ]
+ },
+ "items": [
+  {
+   "group": "for each | ≤",
+   "block": "df.1.6/item3",
+   "paper": "0708.2512",
+   "fid": "MATH276",
+   "sid": "s133",
+   "unit": "df.1.6/item3",
+   "speech_act": "definition",
+   "sentence": "We put MATH272 for MATH273 and denote by MATH274 the greatest common divisor of MATH275 for each <<MATH276>>.",
+   "window": [
+    "Note that the equality MATH271 always holds by definition.",
+    "We put MATH272 for MATH273 and denote by MATH274 the greatest common divisor of MATH275 for each <<MATH276>>.",
+    "We define the function MATH277 by MATH278 for MATH279."
+   ],
+   "formula": "1\\leq w\\leq q",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "number with | ≥",
+   "block": "pr.1.2",
+   "paper": "0708.2512",
+   "fid": "MATH123",
+   "sid": "s62",
+   "unit": "pr.1.2",
+   "speech_act": "definition",
+   "sentence": "Let MATH122 be a natural number with <<MATH123>> and suppose that a polynomial map MATH124 has no multiple fixed point.",
+   "window": [
+    "Note that a fixed point MATH120 is multiple if and only if MATH121.",
+    "Let MATH122 be a natural number with <<MATH123>> and suppose that a polynomial map MATH124 has no multiple fixed point.",
+    "Then we have MATH125."
+   ],
+   "formula": "d \\geq 2",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "in with | =",
+   "block": "prose#133",
+   "paper": "0708.2512",
+   "fid": "MATH787",
+   "sid": "s318",
+   "unit": "prose#133",
+   "speech_act": "definition",
+   "sentence": "Let MATH785 be algebraic varieties in MATH786 with <<MATH787>> and MATH788, and MATH789 the irreducible components of MATH790.",
+   "window": [
+    "Next we state the relation among the intersection multiplicities defined above.",
+    "Let MATH785 be algebraic varieties in MATH786 with <<MATH787>> and MATH788, and MATH789 the irreducible components of MATH790.",
+    "Suppose that the equality MATH791 holds for any MATH792."
+   ],
+   "formula": "\\dim C =k",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "put for | ∈",
+   "block": "prose#36",
+   "paper": "0708.2512",
+   "fid": "MATH110",
+   "sid": "s57",
+   "unit": "prose#36",
+   "speech_act": "definition",
+   "sentence": "We put MATH109 for <<MATH110>>, where MATH111 is considered counted with multiplicity.",
+   "window": [
+    "Since MATH104 naturally acts on MATH105 by MATH106, we can define its quotient MATH107, which we usually call the moduli space of polynomial maps of degree MATH108.",
+    "We put MATH109 for <<MATH110>>, where MATH111 is considered counted with multiplicity.",
+    "Hence we always have MATH112."
+   ],
+   "formula": "f \\in \\mathrm{Poly}_d",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "number with | ≥",
+   "block": "prose#45",
+   "paper": "0708.2512",
+   "fid": "MATH159",
+   "sid": "s76",
+   "unit": "prose#45",
+   "speech_act": "definition",
+   "sentence": "Let MATH158 be a natural number with <<MATH159>> and suppose MATH160.",
+   "window": [
+    "We now state the first main theorem in this paper.",
+    "Let MATH158 be a natural number with <<MATH159>> and suppose MATH160.",
+    "Then the following statements hold:"
+   ],
+   "formula": "d \\geq 4",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "where for | ∈",
+   "block": "eq:13",
+   "paper": "1504.04132",
+   "fid": "MATH300",
+   "sid": "s158",
+   "unit": "eq:13",
+   "speech_act": "definition",
+   "sentence": "Let MATH298 be the Hardy-Littlewood maximal function where MATH299 for <<MATH300>> and MATH301.",
+   "window": [
+    "Therefore, MATH294 where MATH295 is a continuous Fejér kernel, defined for MATH296 by MATH297.",
+    "Let MATH298 be the Hardy-Littlewood maximal function where MATH299 for <<MATH300>> and MATH301.",
+    "Since for every MATH302 we have the following pointwise bound MATH303, we immediately conclude that MATH304, where MATH305."
+   ],
+   "formula": "x \\in \\mathbb{R}",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "for each | ∈",
+   "block": "eq:51",
+   "paper": "1504.04132",
+   "fid": "MATH339",
+   "sid": "s178",
+   "unit": "eq:51",
+   "speech_act": "definition",
+   "sentence": "Let MATH335 be a Littlewood-Paley projection MATH336 associated with MATH337 a smooth partition of unity of MATH338 such that for each <<MATH339>> we have MATH340 and MATH341.",
+   "window": [
+    "Hence, it suffices to show that there is a constant MATH330 such that for all MATH331 MATH332 where MATH333 and MATH334.",
+    "Let MATH335 be a Littlewood-Paley projection MATH336 associated with MATH337 a smooth partition of unity of MATH338 such that for each <<MATH339>> we have MATH340 and MATH341.",
+    "Then we have MATH342."
+   ],
+   "formula": "j \\in \\mathbb{Z}",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | =",
+   "block": "eq:52",
+   "paper": "1504.04132",
+   "fid": "MATH137",
+   "sid": "s90",
+   "unit": "eq:52",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH137>>.",
+   "window": [
+    "We are going to construct a sequence MATH134 such that for all MATH135 MATH136.",
+    "Let <<MATH137>>.",
+    "Having chosen MATH138, by REF34, we can find MATH139 so that MATH140."
+   ],
+   "formula": "N_1 = 1",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | =",
+   "block": "prose#3",
+   "paper": "1504.04132",
+   "fid": "MATH2",
+   "sid": "s5",
+   "unit": "prose#3",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH2>> for MATH3.",
+   "window": [
+    "The method allows us to control an oscillation seminorm as well.",
+    "Let <<MATH2>> for MATH3.",
+    "Suppose that MATH4 is a finite set satisfying the following separation condition: for any MATH5, if MATH6 then MATH7."
+   ],
+   "formula": "A_n=(-2^{-n-1}, 2^{-n-1})",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | ∈",
+   "block": "th:4",
+   "paper": "1504.04132",
+   "fid": "MATH307",
+   "sid": "s164",
+   "unit": "th:4",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH307>> and MATH308 be a lacunary sequence.",
+   "window": [
+    "In the two-parameter setup we do not have this property anymore so we have to provide a second proof.",
+    "Let <<MATH307>> and MATH308 be a lacunary sequence.",
+    "Then there is a constant MATH309 such that for all MATH310 MATH311."
+   ],
+   "formula": "p \\in (1, \\infty)",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "composition for | ∈",
+   "block": "definition#75",
+   "paper": "1607.08880",
+   "fid": "MATH381",
+   "sid": "s193",
+   "unit": "definition#75",
+   "speech_act": "definition",
+   "sentence": "Let us define for each MATH378 the endomorphism MATH379 as the composition MATH380 for <<MATH381>>.",
+   "window": [
+    "The inclusion of the pairs MATH376 induces a morphism of the homology sequences",
+    "Let us define for each MATH378 the endomorphism MATH379 as the composition MATH380 for <<MATH381>>.",
+    "In particular, MATH382 on MATH383."
+   ],
+   "formula": "y\\in H_i(V,V_b)",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "denote by | =",
+   "block": "prose#22",
+   "paper": "1607.08880",
+   "fid": "MATH72",
+   "sid": "s59",
+   "unit": "prose#22",
+   "speech_act": "definition",
+   "sentence": "We denote by <<MATH72>> the (complex) dimension of MATH73 and MATH74.",
+   "window": [
+    "Assume that we are given a Landau-Ginzburg model MATH70 with a tame compactification MATH71 as above.",
+    "We denote by <<MATH72>> the (complex) dimension of MATH73 and MATH74.",
+    "Choose a point MATH75 which is near MATH76 and such that the fiber MATH77 is smooth."
+   ],
+   "formula": "n=\\dim Y=\\dim Z",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "such that | =",
+   "block": "prose#29",
+   "paper": "1607.08880",
+   "fid": "MATH107",
+   "sid": "s71",
+   "unit": "prose#29",
+   "speech_act": "definition",
+   "sentence": "Let MATH105 be a nilpotent operator on a finite dimensional vector space MATH106 such that <<MATH107>>.",
+   "window": [
+    "The Landau-Ginzburg Hodge numbers MATH103 are defined as follows:",
+    "Let MATH105 be a nilpotent operator on a finite dimensional vector space MATH106 such that <<MATH107>>.",
+    "Recall that this data defines a canonical (monodromy) { weight filtration centered at MATH108}, MATH109 of MATH110"
+   ],
+   "formula": "N^{m+1}=0",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | ⊂",
+   "block": "prose#35",
+   "paper": "1607.08880",
+   "fid": "MATH115",
+   "sid": "s76",
+   "unit": "prose#35",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH115>> be a smooth loop passing through the point MATH116 that goes once around MATH117 in the counter clockwise direction in such a way that there are no singular points of MATH118 on or inside MATH119.",
+   "window": [
+    "[2.] the map MATH113 is an isomorphism for all MATH114.",
+    "Let <<MATH115>> be a smooth loop passing through the point MATH116 that goes once around MATH117 in the counter clockwise direction in such a way that there are no singular points of MATH118 on or inside MATH119.",
+    "It gives the monodromy transformation MATH120 and also the corresponding monodromy transformation on the relative cohomology MATH121 in such a way that the sequence MATH122 is MATH123-equivariant, where MATH124 acts trivially on MATH125."
+   ],
+   "formula": "S^1\\simeq C\\subset {\\mathbb P} ^1",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | ∈",
+   "block": "prose#62",
+   "paper": "1607.08880",
+   "fid": "MATH267",
+   "sid": "s148",
+   "unit": "prose#62",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH267>> be a regular value of MATH268.",
+   "window": [
+    "Let MATH264 be a smooth complex algebraic variety of dimension MATH265 with a proper morphism MATH266.",
+    "Let <<MATH267>> be a regular value of MATH268.",
+    "In this section we construct the monodromy action on the relative homology MATH269, which by duality will induce the desired action on MATH270."
+   ],
+   "formula": "b \\in {\\mathbb C}",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "suppose | ∈",
+   "block": "IterationS",
+   "paper": "1708.05648",
+   "fid": "MATH331",
+   "sid": "s174",
+   "unit": "IterationS",
+   "speech_act": "assumption",
+   "sentence": "Suppose <<MATH331>> satisfies equation (REF108) with MATH332.",
+   "window": [
+    "There exists a constant MATH327 depending on MATH328, MATH329 and MATH330 such that the following holds.",
+    "Suppose <<MATH331>> satisfies equation (REF108) with MATH332.",
+    "Then MATH333 for any MATH334."
+   ],
+   "formula": "u\\in H^1(B_r(x_0),N)",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "and for | =",
+   "block": "prose#123",
+   "paper": "1708.05648",
+   "fid": "MATH732",
+   "sid": "s354",
+   "unit": "prose#123",
+   "speech_act": "assumption",
+   "sentence": "Assume now that we have a covering which satisfies (REF196) and (REF197) for <<MATH732>>.",
+   "window": [
+    "This will follow by Lemma REF195.",
+    "Assume now that we have a covering which satisfies (REF196) and (REF197) for <<MATH732>>.",
+    "We leave the balls with property MATH733 as they are and we use a rescaled version of the Lemma REF198 to cover again the balls centered at MATH734 which satisfy the drop condition MATH735 for all MATH736."
+   ],
+   "formula": "i=j",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "with for | ∈",
+   "block": "prose#32",
+   "paper": "1708.05648",
+   "fid": "MATH161",
+   "sid": "s86",
+   "unit": "prose#32",
+   "speech_act": "definition",
+   "sentence": "Define the vector field MATH157 as follows: let MATH158 be a compactly supported smooth function on MATH159 with MATH160 for <<MATH161>>.",
+   "window": [
+    "Without loss of generality we can assume MATH154 and MATH155 for some MATH156.",
+    "Define the vector field MATH157 as follows: let MATH158 be a compactly supported smooth function on MATH159 with MATH160 for <<MATH161>>.",
+    "Then we define MATH162."
+   ],
+   "formula": "x\\in B_{r(1-\\epsilon)}(0)",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | ∈",
+   "block": "prose#88",
+   "paper": "1708.05648",
+   "fid": "MATH525",
+   "sid": "s252",
+   "unit": "prose#88",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH525>> be a stationary F-harmonic map.",
+   "window": [
+    "To see that MATH521 satisfies (REF139), note that for every MATH522 in MATH523 MATH524.",
+    "Let <<MATH525>> be a stationary F-harmonic map.",
+    "Define the map MATH526 for MATH527 and MATH528."
+   ],
+   "formula": "u\\in H^1(B_ (0),N)",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | ∈",
+   "block": "q-regularity",
+   "paper": "1708.05648",
+   "fid": "MATH806",
+   "sid": "s388",
+   "unit": "q-regularity",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH806>> be a minimizing F-harmonic map.",
+   "window": [
+    "Let MATH805.",
+    "Let <<MATH806>> be a minimizing F-harmonic map.",
+    "Then there exists MATH807 such that if MATH808 is not MATH809-symmetric, then MATH810."
+   ],
+   "formula": "u\\in H_\\Lambda",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "and let | ∈",
+   "block": "def: order V",
+   "paper": "1802.02089",
+   "fid": "MATH103",
+   "sid": "s65",
+   "unit": "def: order V",
+   "speech_act": "definition",
+   "sentence": "Let MATH102 be a solution to REF45, and let <<MATH103>>.",
+   "window": [
+    "We define the regular part MATH96 and the singular part MATH97 by MATH98; MATH99 is in fact locally a MATH100 MATH101-dimensional hypersurface by the implicit function theorem.",
+    "Let MATH102 be a solution to REF45, and let <<MATH103>>.",
+    "The vanishing order of MATH104 in MATH105 is defined as the number MATH106 with the property that MATH107."
+   ],
+   "formula": "x_0 \\in Z(u)",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | =",
+   "block": "prose#25",
+   "paper": "1802.02089",
+   "fid": "MATH82",
+   "sid": "s59",
+   "unit": "prose#25",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH82>> denote the ball of center MATH83 and radius MATH84 in MATH85, MATH86, and let MATH87 (most of the paper will actually deal with the case MATH88).",
+   "window": [
+    "In the next subsection we state our results in a precise form, and introduce the notation and the terminology which will be used throughout the paper.",
+    "Let <<MATH82>> denote the ball of center MATH83 and radius MATH84 in MATH85, MATH86, and let MATH87 (most of the paper will actually deal with the case MATH88).",
+    "We consider weak solutions MATH89 of the the second order equation REF44, and we describe the structure of the zero level set MATH90."
+   ],
+   "formula": "B_1= B_1(0)",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "and let | ∈",
+   "block": "thm: non-deg V",
+   "paper": "1802.02089",
+   "fid": "MATH157",
+   "sid": "s86",
+   "unit": "thm: non-deg V",
+   "speech_act": "definition",
+   "sentence": "Let MATH154, MATH155, MATH156 solve REF55, and let <<MATH157>>.",
+   "window": [
+    "We also have an important non-degeneracy property.",
+    "Let MATH154, MATH155, MATH156 solve REF55, and let <<MATH157>>.",
+    "Then MATH158."
+   ],
+   "formula": "x_0 \\in Z(u)",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "and let | ∈",
+   "block": "thm: strong intro",
+   "paper": "1802.02089",
+   "fid": "MATH134",
+   "sid": "s77",
+   "unit": "thm: strong intro",
+   "speech_act": "definition",
+   "sentence": "Let MATH130, MATH131, MATH132, MATH133 solve REF52, and let <<MATH134>>.",
+   "window": [
+    "Our first main result establishes the validity of the strong unique continuation principle for every MATH127, for every MATH128 and MATH129.",
+    "Let MATH130, MATH131, MATH132, MATH133 solve REF52, and let <<MATH134>>.",
+    "If MATH135, then necessarily MATH136; in particular, if for every MATH137 it results that MATH138, then necessarily MATH139."
+   ],
+   "formula": "x_0 \\in Z(u)",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "and let | ∈",
+   "block": "thm: very strong V",
+   "paper": "1802.02089",
+   "fid": "MATH150",
+   "sid": "s82",
+   "unit": "thm: very strong V",
+   "speech_act": "definition",
+   "sentence": "Let MATH147, MATH148, MATH149 solve REF54, and let <<MATH150>>.",
+   "window": [
+    "Let MATH144 be the larger positive integer strictly smaller than MATH145:",
+    "Let MATH147, MATH148, MATH149 solve REF54, and let <<MATH150>>.",
+    "Then MATH151."
+   ],
+   "formula": "x_0 \\in Z(u)",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | ∈",
+   "block": "lem:si",
+   "paper": "1808.01468",
+   "fid": "MATH516",
+   "sid": "s176",
+   "unit": "lem:si",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH516>> and MATH517.",
+   "window": [
+    "Take and fix MATH514 such that MATH515.",
+    "Let <<MATH516>> and MATH517.",
+    "Then, MATH518."
+   ],
+   "formula": "x \\in (W^{J})_{\\mathrm{af}}",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "to for | ∈",
+   "block": "prose#110",
+   "paper": "1808.01468",
+   "fid": "MATH397",
+   "sid": "s137",
+   "unit": "prose#110",
+   "speech_act": "definition",
+   "sentence": "Let MATH391 and MATH392 be the (finite) Weyl group of MATH393 and the (affine) Weyl group of MATH394, respectively, where MATH395 is the simple reflection with respect to MATH396 for <<MATH397>>.",
+   "window": [
+    "We remark that for each MATH388, MATH389 is identical to MATH390, which is called the level-zero fundamental weight in REF94.",
+    "Let MATH391 and MATH392 be the (finite) Weyl group of MATH393 and the (affine) Weyl group of MATH394, respectively, where MATH395 is the simple reflection with respect to MATH396 for <<MATH397>>.",
+    "We denote by MATH398 the length function on MATH399, whose restriction to MATH400 agrees with the one on MATH401, by MATH402 the identity element, and by MATH403 the longest element."
+   ],
+   "formula": "i \\in I_{\\mathrm{af}}",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "projection where | =",
+   "block": "prose#134",
+   "paper": "1808.01468",
+   "fid": "MATH472",
+   "sid": "s161",
+   "unit": "prose#134",
+   "speech_act": "definition",
+   "sentence": "denote the projection, where <<MATH472>> with MATH473 and MATH474.",
+   "window": [
+    "We know from REF99 (see also REF100) that for each MATH467, there exist a unique MATH468 and a unique MATH469 such that MATH470; let",
+    "denote the projection, where <<MATH472>> with MATH473 and MATH474.",
+    "{enumerate}"
+   ],
+   "formula": "x= x_1 x_2",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | ∈",
+   "block": "prose#136",
+   "paper": "1808.01468",
+   "fid": "MATH485",
+   "sid": "s166",
+   "unit": "prose#136",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH485>>, and write it as MATH486 with MATH487 and MATH488.",
+   "window": [
+    "[3.] For MATH482, MATH483 if and only if MATH484.",
+    "Let <<MATH485>>, and write it as MATH486 with MATH487 and MATH488.",
+    "We define the semi-infinite length MATH489 of MATH490 by: MATH491."
+   ],
+   "formula": "x \\in W_{\\mathrm{af}}",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "set for | ∈",
+   "block": "prose#67",
+   "paper": "1808.01468",
+   "fid": "MATH307",
+   "sid": "s90",
+   "unit": "prose#67",
+   "speech_act": "definition",
+   "sentence": "Let MATH303 be dominant integral weights such that MATH304, and set MATH305, MATH306 for <<MATH307>>{;} note that MATH308 for all MATH309.",
+   "window": [
+    "Based on this fact, we make essential use of standard monomial theory for semi-infinite LS paths (established in REF60) to prove the following theorem (see Theorem REF58); we also need a string property of Demazure-like subsets of the crystal basis of an extremal weight module (see Proposition REF59).",
+    "Let MATH303 be dominant integral weights such that MATH304, and set MATH305, MATH306 for <<MATH307>>{;} note that MATH308 for all MATH309.",
+    "Then, for MATH310, we have"
+   ],
+   "formula": "i \\in I",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "stability condition | ∈",
+   "block": "prose#14",
+   "paper": "1901.04848",
+   "fid": "MATH93",
+   "sid": "s44",
+   "unit": "prose#14",
+   "speech_act": "definition",
+   "sentence": "Let MATH92 be a smooth projective variety, and suppose we are given a stability condition <<MATH93>> on a wall MATH94 for MATH95 and a sequence of Mukai vectors (or Chern characters) MATH96 of descending slope with respect to a nearby generic stability condition MATH97.",
+   "window": [
+    "In fact, the first author has already used this tool to obtain analogous results for bielliptic surfaces REF14.",
+    "Let MATH92 be a smooth projective variety, and suppose we are given a stability condition <<MATH93>> on a wall MATH94 for MATH95 and a sequence of Mukai vectors (or Chern characters) MATH96 of descending slope with respect to a nearby generic stability condition MATH97.",
+    "Then under some mild assumptions on MATH98, we prove in REF15 that the substack of MATH99-semistable objects whose Harder-Narasimhan filtration with respect to MATH100 has MATH101-th MATH102-semistable factor of class MATH103 has dimension MATH104."
+   ],
+   "formula": "\\sigma\\in\\mathop{\\mathop{\\mathrm{Stab}}\\nolimits^{\\dagger}}\\nolimits(Y)",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | ⊂",
+   "block": "prose#255",
+   "paper": "1901.04848",
+   "fid": "MATH1361",
+   "sid": "s541",
+   "unit": "prose#255",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH1361>> be the group generated by spherical and exceptional reflections associated to effective spherical and exceptional classes in MATH1362.",
+   "window": [
+    "Such a Mukai vector is called minimal in its MATH1360-orbit, or simply minimal for short, because of the following definition.",
+    "Let <<MATH1361>> be the group generated by spherical and exceptional reflections associated to effective spherical and exceptional classes in MATH1362.",
+    "For a given positive class MATH1363, the MATH1364-orbit of MATH1365 contains a unique class MATH1366 such that MATH1367 for all effective spherical and exceptional classes MATH1368."
+   ],
+   "formula": "G_{\\mathcal H}\\subset\\mathop{\\mathrm{Aut}}\\nolimits(\\mathcal H)",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "with for | =",
+   "block": "prose#296",
+   "paper": "1901.04848",
+   "fid": "MATH1580",
+   "sid": "s633",
+   "unit": "prose#296",
+   "speech_act": "definition",
+   "sentence": "Let MATH1576 and MATH1577 be MATH1578-semistable objects with MATH1579 for <<MATH1580>> and MATH1581, respectively.",
+   "window": [
+    "It follows that MATH1574 for all MATH1575.",
+    "Let MATH1576 and MATH1577 be MATH1578-semistable objects with MATH1579 for <<MATH1580>> and MATH1581, respectively.",
+    "By construction, MATH1582 is MATH1583-stable, and we claim that MATH1584 is as well."
+   ],
+   "formula": "i=0",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | =",
+   "block": "prose#59",
+   "paper": "1901.04848",
+   "fid": "MATH299",
+   "sid": "s142",
+   "unit": "prose#59",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH299>> or MATH300.",
+   "window": [
+    "Similarly, for the Enriques surface MATH296, we define MATH297, where MATH298.",
+    "Let <<MATH299>> or MATH300.",
+    "{enumerate}"
+   ],
+   "formula": "Y=X",
+   "role_now": "constraint",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | ∈",
+   "block": "prose#9",
+   "paper": "1901.04848",
+   "fid": "MATH71",
+   "sid": "s35",
+   "unit": "prose#9",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH71>> satisfy MATH72, and let MATH73 be generic stability conditions with respect to MATH74 (that is, they are not contained on any wall for MATH75).",
+   "window": [
+    "Our first main result states that any two Bridgeland moduli spaces are birational.",
+    "Let <<MATH71>> satisfy MATH72, and let MATH73 be generic stability conditions with respect to MATH74 (that is, they are not contained on any wall for MATH75).",
+    "{enumerate}"
+   ],
+   "formula": "\\mathbf{v}\\in H^*_{\\mathrm{alg}}(X,\\mathbb{Z})",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "sequence of | ∈",
+   "block": "proof#35",
+   "paper": "1906.11723",
+   "fid": "MATH139",
+   "sid": "s88",
+   "unit": "proof#35",
+   "speech_act": "assumption",
+   "sentence": "Assume to the contrary that there exists an exhausting sequence MATH136 of MATH137, MATH138, <<MATH139>> and MATH140, such that MATH141 for any MATH142.",
+   "window": [
+    "If the Martin boundary of MATH129 with respect to MATH130 is trivial, then for any exhausting sequence MATH131 of MATH132 and MATH133, we have that MATH134 as MATH135.",
+    "Assume to the contrary that there exists an exhausting sequence MATH136 of MATH137, MATH138, <<MATH139>> and MATH140, such that MATH141 for any MATH142.",
+    "Since MATH143 is diverging, it follows that after passing to a subsequence, if necessary, we may assume that MATH144 pointwise as MATH145, for some positive MATH146-superharmonic function MATH147 on MATH148."
+   ],
+   "formula": "z_{n} \\in \\Gamma \\smallsetminus S_{n}",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "denote by | ⊂",
+   "block": "prose#106",
+   "paper": "1912.05938",
+   "fid": "MATH476",
+   "sid": "s270",
+   "unit": "prose#106",
+   "speech_act": "definition",
+   "sentence": "We denote by MATH475, <<MATH476>> the sets of zeros and poles of MATH477, respectively.",
+   "window": [
+    "where MATH474 is a meromorphic function in the local coordinate.",
+    "We denote by MATH475, <<MATH476>> the sets of zeros and poles of MATH477, respectively.",
+    "The union MATH478 forms the set of critical points of MATH479."
+   ],
+   "formula": "\\operatorname{\\operatorname{Pol}}(\\phi)\\subset S",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "the points | ∈",
+   "block": "prose#114",
+   "paper": "1912.05938",
+   "fid": "MATH493",
+   "sid": "s282",
+   "unit": "prose#114",
+   "speech_act": "definition",
+   "sentence": "Let MATH490 be a GMN differential on a compact Riemann surface MATH491 with poles of order MATH492 at the points <<MATH493>>.",
+   "window": [
+    "A GMN differential is said to be complete if it has no simple poles so that every pole has order MATH489.",
+    "Let MATH490 be a GMN differential on a compact Riemann surface MATH491 with poles of order MATH492 at the points <<MATH493>>.",
+    "We can also view MATH494 as a holomorphic section"
+   ],
+   "formula": "p_i\\in S",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "and let | =",
+   "block": "prose#175",
+   "paper": "1912.05938",
+   "fid": "MATH697",
+   "sid": "s405",
+   "unit": "prose#175",
+   "speech_act": "definition",
+   "sentence": "Let MATH696 be a marked bordered surface, and let <<MATH697>> be the associated punctured surface.",
+   "window": [
+    "Our treatment is based on REF85.",
+    "Let MATH696 be a marked bordered surface, and let <<MATH697>> be the associated punctured surface.",
+    "In the following, we will always write MATH698 for the group MATH699."
+   ],
+   "formula": "\\mathbb{S}^*=\\mathbb{S}\\setminus\\mathbb{P}",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "a basepoint | ∈",
+   "block": "prose#180",
+   "paper": "1912.05938",
+   "fid": "MATH731",
+   "sid": "s413",
+   "unit": "prose#180",
+   "speech_act": "definition",
+   "sentence": "Let us fix a basepoint <<MATH731>>.",
+   "window": [
+    "An isomorphism of two framed MATH722-local systems MATH723 and MATH724 on MATH725 is an isomorphism MATH726 of the underlying MATH727-local systems on MATH728 which preserves the framings in the sense that MATH729 for all MATH730.",
+    "Let us fix a basepoint <<MATH731>>.",
+    "By a rigidified framed MATH732-local system on MATH733, we mean a framed MATH734-local system MATH735 together with a chosen point MATH736 of the fiber MATH737."
+   ],
+   "formula": "x\\in\\mathbb{S}^*",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | ∈",
+   "block": "theorem#62",
+   "paper": "1912.05938",
+   "fid": "MATH266",
+   "sid": "s157",
+   "unit": "theorem#62",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH266>> be a generic stability condition where MATH267 is the quiver with potential associated to an ideal triangulation of an amenable marked bordered surface MATH268.",
+   "window": [
+    "We will refer to this modified problem as the weak Riemann-Hilbert problem.",
+    "Let <<MATH266>> be a generic stability condition where MATH267 is the quiver with potential associated to an ideal triangulation of an amenable marked bordered surface MATH268.",
+    "Then there is a canonical solution of the weak Riemann-Hilbert problem associated to MATH269 and the distinguished point MATH270."
+   ],
+   "formula": "\\sigma\\in\\Sigma(Q,W)",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "we set | =",
+   "block": "prose#167",
+   "paper": "2006.04872",
+   "fid": "MATH718",
+   "sid": "s412",
+   "unit": "prose#167",
+   "speech_act": "definition",
+   "sentence": "We denote this set of geodesic rays by MATH717 and we set <<MATH718>>.",
+   "window": [
+    "We consider the set of geodesic rays based in MATH712 whose initial point is a distance less than MATH713 from MATH714 along MATH715 which have a lift asymptotic to MATH716 (see Figure REF34).",
+    "We denote this set of geodesic rays by MATH717 and we set <<MATH718>>.",
+    "While the geodesic rays in the set MATH719 do not necessarily stay in MATH720 they do stay within a distance MATH721 of MATH722."
+   ],
+   "formula": "\\Lambda_{\\epsilon}=\\cup_{\\rho \\in \\Lambda} \\Lambda_{\\rho, \\epsilon}",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | ∈",
+   "block": "prose#179",
+   "paper": "2006.04872",
+   "fid": "MATH837",
+   "sid": "s460",
+   "unit": "prose#179",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH837>> be the immersed pair of pants associated to MATH838.",
+   "window": [
+    "Consider MATH832, a MATH833-prime orthogeodesic between MATH834 and MATH835, boundary elements of MATH836.",
+    "Let <<MATH837>> be the immersed pair of pants associated to MATH838.",
+    "To each MATH839, we associate an orthoray MATH840."
+   ],
+   "formula": "Q_\\mu \\in \\mathcal P_{\\vec{k}}(X)",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "another way | =",
+   "block": "prose#221",
+   "paper": "2006.04872",
+   "fid": "MATH964",
+   "sid": "s521",
+   "unit": "prose#221",
+   "speech_act": "definition",
+   "sentence": "Put another way, <<MATH964>> is a solution of the equation, \\label MATH965.",
+   "window": [
+    "We see that MATH962 is the solution when MATH963.",
+    "Put another way, <<MATH964>> is a solution of the equation, \\label MATH965.",
+    "Note that in the case MATH966 is the same measure as in the orthogeodesic identity of REF46, namely MATH967."
+   ],
+   "formula": "M=\\coth \\mu",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "cusps with | ≤",
+   "block": "theorem#30",
+   "paper": "2006.04872",
+   "fid": "MATH110",
+   "sid": "s81",
+   "unit": "theorem#30",
+   "speech_act": "definition",
+   "sentence": "Let MATH107 be a surface of genus MATH108 and MATH109 cusps with <<MATH110>> and MATH111.",
+   "window": [
+    "Here MATH103 is the geometric length of the boundary curve of the immersed pair of pants associated to MATH104, and this is the \"simplest\" form of the identity, because all of the grades are set to be MATH105 (we use the notation MATH106).",
+    "Let MATH107 be a surface of genus MATH108 and MATH109 cusps with <<MATH110>> and MATH111.",
+    "Then MATH112."
+   ],
+   "formula": "\\chi(X) = 2-2g -n \\leq -1",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "so that | >",
+   "block": "theorem#32",
+   "paper": "2006.04872",
+   "fid": "MATH116",
+   "sid": "s88",
+   "unit": "theorem#32",
+   "speech_act": "definition",
+   "sentence": "Let MATH114 be the thrice punctured sphere and let MATH115 be positive integers so that <<MATH116>>.",
+   "window": [
+    "As an example of these, we get the following identity for thrice punctured spheres.",
+    "Let MATH114 be the thrice punctured sphere and let MATH115 be positive integers so that <<MATH116>>.",
+    "Then MATH117."
+   ],
+   "formula": "k + l + m >4",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "group and | ∈",
+   "block": "eqn:globalsectionpq",
+   "paper": "2011.07716",
+   "fid": "MATH672",
+   "sid": "s212",
+   "unit": "eqn:globalsectionpq",
+   "speech_act": "assumption",
+   "sentence": "Suppose MATH671 has trivial isotropy group and <<MATH672>>.",
+   "window": [
+    "It is equivalent to show MATH669 separates tangent vectors away from isotropy since the quotient map MATH670 is an isomorphism on tangent spaces away from isotropy.",
+    "Suppose MATH671 has trivial isotropy group and <<MATH672>>.",
+    "Choose a hyperplane MATH673 passing through MATH674, disjoint from MATH675, and not tangent to MATH676."
+   ],
+   "formula": "0\\neq v\\in T_P(\\mathbb P)",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let | ∈",
+   "block": "prop:fiber",
+   "paper": "2011.07716",
+   "fid": "MATH285",
+   "sid": "s99",
+   "unit": "prop:fiber",
+   "speech_act": "definition",
+   "sentence": "Let <<MATH285>>.",
+   "window": [
+    "For MATH279-torsors MATH280 obtained by pulling back MATH281 along an MATH282-point MATH283 of MATH284, the next proposition gives a formula for such a section after a suitable base change.",
+    "Let <<MATH285>>.",
+    "Let MATH286 be an MATH287-algebra and suppose there is an MATH288-algebra homomorphism MATH289."
+   ],
+   "formula": "(S,x)\\in \\mathcal X (R)",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "and let | =",
+   "block": "prose#2",
+   "paper": "2011.07716",
+   "fid": "MATH16",
+   "sid": "s4",
+   "unit": "prose#2",
+   "speech_act": "definition",
+   "sentence": "Let MATH14 be a finite group acting linearly on a finite-dimensional rational vector space MATH15, and let <<MATH16>> denote the projective space of MATH17.",
+   "window": [
+    "We provide a formula for the height of any pair MATH10 in terms of algebraic invariants of MATH11 and MATH12 with respect to a natural adelic metric on the anticanonical divisor of MATH13.",
+    "Let MATH14 be a finite group acting linearly on a finite-dimensional rational vector space MATH15, and let <<MATH16>> denote the projective space of MATH17.",
+    "In this paper we study heights of rational points on MATH18."
+   ],
+   "formula": "\\mathbb P = \\mathbb P(V)",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "projective space | =",
+   "block": "prose#62",
+   "paper": "2011.07716",
+   "fid": "MATH489",
+   "sid": "s162",
+   "unit": "prose#62",
+   "speech_act": "definition",
+   "sentence": "Let MATH486 denote the {regular representation of MATH487}, and write MATH488 for the projective space <<MATH489>> of MATH490 regarded as a variety over MATH491.",
+   "window": [
+    "{Quotient of the regular representation}",
+    "Let MATH486 denote the {regular representation of MATH487}, and write MATH488 for the projective space <<MATH489>> of MATH490 regarded as a variety over MATH491.",
+    "Let MATH492 denote the quotient map MATH493."
+   ],
+   "formula": "\\mathbb P(V)=\\operatorname{Proj} \\operatorname{Sym} V^\\vee",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "of heights | =",
+   "block": "prose#85",
+   "paper": "2011.07716",
+   "fid": "MATH773",
+   "sid": "s245",
+   "unit": "prose#85",
+   "speech_act": "definition",
+   "sentence": "(We call this the standard metric on MATH772.) By the theory of heights, <<MATH773>> for a bounded function MATH774.",
+   "window": [
+    "\\varphi(g(x)) |_w^{{d_w}/[K:\\mathbb Q]} =H_\\infty(u) H_f(u) where MATH769 is the local degree of MATH770 at MATH771.",
+    "(We call this the standard metric on MATH772.) By the theory of heights, <<MATH773>> for a bounded function MATH774.",
+    "Let MATH775 be the local degree of MATH776 at any of its infinite places."
+   ],
+   "formula": "h(\\phi(L,x)) = |G|\\log H(u) + O(1)",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "so that | >",
+   "block": "proof#56",
+   "paper": "2105.02998",
+   "fid": "MATH345",
+   "sid": "s163",
+   "unit": "proof#56",
+   "speech_act": "definition",
+   "sentence": "We choose MATH344 so that <<MATH345>>.",
+   "window": [
+    "Now for any MATH337, and any MATH338, note that MATH339 has a normal-cofinite pro-MATH340 subgroup MATH341, all of whose elements are MATH342-powers in MATH343.",
+    "We choose MATH344 so that <<MATH345>>.",
+    "If the kernel of the quotient map to MATH346 doesn't contain MATH347, it follows that MATH348 must contain an element whose order is a multiple of MATH349, which is impossible as MATH350 is also a quotient of MATH351."
+   ],
+   "formula": "\\ell^{\\alpha}> |\\operatorname{GL}_g(\\mathbb{F}_p)|",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "the formula | =",
+   "block": "prose#42",
+   "paper": "2105.02998",
+   "fid": "MATH212",
+   "sid": "s119",
+   "unit": "prose#42",
+   "speech_act": "definition",
+   "sentence": "We define the Hecke operator MATH210 to be the correspondence from MATH211 to itself, defined by the formula <<MATH212>>.",
+   "window": [
+    "Further, the level MATH206-structure on MATH207 uniquely determines a level-MATH208 structure on each MATH209.",
+    "We define the Hecke operator MATH210 to be the correspondence from MATH211 to itself, defined by the formula <<MATH212>>.",
+    "We may similarly define MATH213-power Hecke operators by going through the same process, except we replace MATH214 with the principal congruence subgroup MATH215 consisting of those elements of MATH216 that are congruent to 1 mod MATH217."
+   ],
+   "formula": "\\tau_{\\gamma}[A] = \\bigsqcup_{i} [A_i]",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let and | >",
+   "block": "thm:main",
+   "paper": "2105.02998",
+   "fid": "MATH41",
+   "sid": "s32",
+   "unit": "thm:main",
+   "speech_act": "definition",
+   "sentence": "Let MATH40, and <<MATH41>>.",
+   "window": [
+    "As a stepping stone to our main theorem, we first prove the following (which is sufficient for the case of the Torelli locus):",
+    "Let MATH40, and <<MATH41>>.",
+    "Let MATH42 be a divisor, where MATH43 is a power of MATH44."
+   ],
+   "formula": "g>1",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "let and | >",
+   "block": "thm:main1",
+   "paper": "2105.02998",
+   "fid": "MATH34",
+   "sid": "s28",
+   "unit": "thm:main1",
+   "speech_act": "definition",
+   "sentence": "Let MATH33, and <<MATH34>>.",
+   "window": [
+    "Our main theorem is as follows:",
+    "Let MATH33, and <<MATH34>>.",
+    "Let MATH35 be a divisor."
+   ],
+   "formula": "g>1",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "such that | ∤",
+   "block": "thm:tamelyramified",
+   "paper": "2105.02998",
+   "fid": "MATH143",
+   "sid": "s95",
+   "unit": "thm:tamelyramified",
+   "speech_act": "assumption",
+   "sentence": "Suppose that MATH142 is an integer such that <<MATH143>>, and let MATH144 be a field having characteristic MATH145.",
+   "window": [
+    "The assumptions above yield the following result:",
+    "Suppose that MATH142 is an integer such that <<MATH143>>, and let MATH144 be a field having characteristic MATH145.",
+    "Then the local system MATH146 is tamely ramifed at the boundary MATH147."
+   ],
+   "formula": "p\\nmid n",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "suppose | =",
+   "block": "lem:RSphere",
+   "paper": "2111.12660",
+   "fid": "MATH243",
+   "sid": "s121",
+   "unit": "lem:RSphere",
+   "speech_act": "assumption",
+   "sentence": "Suppose <<MATH243>>.",
+   "window": [
+    "We assume these polynomials have all roots in MATH242.",
+    "Suppose <<MATH243>>.",
+    "Then the measures MATH244 converge to MATH245 in the MATH246 topology on MATH247."
+   ],
+   "formula": "\\lim_{n \\rightarrow \\infty} ||w_{\\mu}^{\\deg P_n} P_n||_{\\Sigma}^{1/\\deg P_n} = 1",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "choose integers | ≥",
+   "block": "lem:squarefree_nocommon",
+   "paper": "2111.12660",
+   "fid": "MATH334",
+   "sid": "s154",
+   "unit": "lem:squarefree_nocommon",
+   "speech_act": "definition",
+   "sentence": "Choose integers <<MATH334>> and MATH335, and choose nonzero integer polynomials MATH336 of degree at most MATH337.",
+   "window": [
+    "By Gauss's lemma, we see that MATH332 is an integer polynomial for MATH333.",
+    "Choose integers <<MATH334>> and MATH335, and choose nonzero integer polynomials MATH336 of degree at most MATH337.",
+    "We assume some MATH338 has degree exactly MATH339."
+   ],
+   "formula": "k\\geq 1",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "choose | ∈",
+   "block": "proof#45",
+   "paper": "2111.12660",
+   "fid": "MATH173",
+   "sid": "s92",
+   "unit": "proof#45",
+   "speech_act": "definition",
+   "sentence": "Choose <<MATH173>> and take MATH174.",
+   "window": [
+    "Choose MATH170 so that REF53 holds for the measure MATH171 with MATH172.",
+    "Choose <<MATH173>> and take MATH174.",
+    "The statement is clear if MATH175, so we suppose MATH176."
+   ],
+   "formula": "x, y \\in \\mathbb{R}",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  },
+  {
+   "group": "suppose | ≥",
+   "block": "thm:squarefree",
+   "paper": "2111.12660",
+   "fid": "MATH483",
+   "sid": "s209",
+   "unit": "thm:squarefree",
+   "speech_act": "assumption",
+   "sentence": "Suppose <<MATH483>> for every nonzero integer polynomial MATH484.",
+   "window": [
+    "Choose a compact subset MATH479 of MATH480, and choose a Hölder probability measure MATH481 on MATH482.",
+    "Suppose <<MATH483>> for every nonzero integer polynomial MATH484.",
+    "Then there is a MATH485 determined from MATH486 and MATH487 so, for all degrees MATH488, there is a squarefree integer polynomial MATH489 of degree MATH490 satisfying MATH491."
+   ],
+   "formula": "\\int \\log|Q| d\\mu \\geq 0",
+   "role_now": "proposition",
+   "introducer": null,
+   "answer": null
+  }
+ ]
+}
