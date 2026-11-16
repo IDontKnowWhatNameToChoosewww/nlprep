@@ -612,6 +612,9 @@ class Normalizer:
         defined = set(macros.macros) | set(macros.decl_aliases) | set(
             re.findall(r"\\(?:def|gdef|edef|xdef|let)\s*\\([A-Za-z@]+)", tex))
         body = L.resolve_conditionals(body, defined.__contains__)
+        # a bibliography written without \begin: one corpus paper writes
+        # "\thebibliography{999}" and the whole reference list came out as prose
+        body = self._drop_bare_bibliography(body)
         # before the definitions are dropped: the names they declare are needed
         # to know that a later \bshft is a length, not a word
         for m in re.finditer(r"\\(?:newlength|newdimen|newskip|newcount|newtoks)"
@@ -676,6 +679,12 @@ class Normalizer:
         # drawing instructions, and leaving them in the text produced sentences
         # that were nothing but coordinates
         "special",
+        # spacing commands: they print nothing, and one of them arrived as a
+        # sentence of its own
+        "medspace", "negmedspace", "thickspace", "negthickspace", "enspace",
+        "thinspace", "negthinspace", "!",
+        # original delimiters are delimiters: the name goes, the mark stays
+        "originalleft", "originalright",
     )
     #: front-matter commands: their arguments are names and addresses, never a
     #: proposition, so the whole argument list goes
@@ -818,6 +827,23 @@ class Normalizer:
                 "NewDocumentEnvironment", "RenewDocumentEnvironment",
                 "newtcolorbox", "newmdenv", "lstnewenvironment",
                 "newfloat", "newlist", "newcases")
+
+    def _drop_bare_bibliography(self, body: str) -> str:
+        """Drop a bibliography that was opened without ``\\begin``.
+
+        ``\\thebibliography{999}`` is a typo for ``\\begin{thebibliography}{999}``,
+        but the missing ``\\begin`` meant the environment table never saw it and
+        every ``\\bibitem`` plus the reference text reached the sentence stream.
+        """
+        m = re.search(r"\\thebibliography(?![A-Za-z@])\s*(?:\{[^{}]*\})?", body)
+        if not m:
+            return body
+        if body[max(0, m.start() - 12): m.start()].rstrip().endswith("\\begin{"):
+            return body                      # a real environment, handled below
+        end = re.search(r"\\end\{thebibliography\}", body[m.end():])
+        cut = m.end() + end.start() if end else len(body)
+        self.stats["bibliography_bare"] += 1
+        return body[:m.start()] + " " + body[cut:]
 
     def _drop_definitions(self, body: str) -> str:
         for _ in range(6):
