@@ -253,10 +253,20 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
      `\move`/`\bsegment`/`\special` 坐标**。现在图是一条 `diagram` 记录，正文只剩占位符。
      真正原因是 display 里的空行被当成段落分隔，把 `\begin{display}` 和 `\end{display}`
      切开了；另外 `\special{…}`（LAMS-TeX 画图指令）在 `normalize` 里连参数丢掉了。
-4. **正文里还剩 138 次 LaTeX**（35 个名字）：`\SREF` 36（论文自己的宏，定义形式没读到）、
+4. ~~未知环境~~ **已按频次修完**（`0b55a96`，2026-11-16 晚）。1,123 篇抽样：未知环境
+   12,066 次 / 686 名 → **379 次（−96.9%）**；20 篇样本 330 次 / 31 名 → 3 次 / 2 名。三条规则：
+   - 读 `\newtheorem{X}{Display}`（三种写法）→ `\begin{X}` 映射为 `\begin{statement}{kind}`；
+   - 标准环境的大写形式（`Lemma`、`Theorem`、`Def`）按小写再查一次；
+   - 补包环境：`CD`/`CD*`→diagram，`subarray`→inner_display，`ytableau`→grid。
+5. ~~包命令长尾~~ **按复现频率修完**（`87d9746`）。1,346 个词表外名字里只有 103 个跨 3 篇以上，
+   其中包族明确的都加了规则：`\scalerel*{delim}{ref}` 保分隔符、`\colonequals`/`\coloneqq`/
+   `\coloneq`/`\eqqcolon`→`:=`/`=:`、`\mfrac`→`\frac`、`\abs`/`\norm`（论文没定义时）→
+   `|x|`/`\|x\|`。20 篇样本与基线**逐字节相同**（这二十篇不用这些包），词表外只剩 1 名
+   `\notequiv`（论文笔误）。
+6. **正文里还剩 138 次 LaTeX**（35 个名字）：`\SREF` 36（论文自己的宏，定义形式没读到）、
    `\label` 19（正文里的 `\label` 没被剥）、`\bullet` 15、`\mathbf` 6、`\log`/`\hbox` 各 4。
    长尾，逐个看一眼再修。
-5. **词表里还有几百个 TeX 判过类、但 20 篇里没出现过的名字**（`\apprge`、`\Vdash`…）。
+7. **词表里还有几百个 TeX 判过类、但 20 篇里没出现过的名字**（`\apprge`、`\Vdash`…）。
    出现再补，补的规则按语义不按 atom 类（§6.4、§8 末条）。
 6. **`\symbolfootnote`/`\dedicatory` 的正文被故意丢掉**（73 词，§5）。要留就得同时改
    `\footnote`、`\thanks`、`\dedication` 的既有决定。
