@@ -22,10 +22,13 @@ that stage is supposed to produce, so a failure is visible instead of silent.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import os
+import shutil
 import subprocess
 import sys
+import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -281,6 +284,14 @@ def main(argv=None) -> int:
                     help="feed latex2nl the normalised text (default) or the "
                          "original .tex")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="papers to run at once; each one is separate "
+                         "processes, so this is real parallelism")
+    ap.add_argument("--cleanup", action="store_true",
+                    help="delete a paper's output once its numbers are "
+                         "recorded.  The whole corpus writes ~9GB otherwise, "
+                         "and this is how a smoke run over all 5614 papers is "
+                         "affordable")
     a = ap.parse_args(argv)
     CORPUS = os.path.abspath(a.corpus)
 
@@ -292,7 +303,10 @@ def main(argv=None) -> int:
 
     os.makedirs(a.out, exist_ok=True)
     summary = {"corpus": CORPUS, "papers": []}
-    for i, (pid, root) in enumerate(picked, 1):
+    lock = threading.Lock()
+    done = [0]
+
+    def one_paper(pid: str, root: str) -> dict:
         outdir = os.path.join(a.out, pid)
         os.makedirs(outdir, exist_ok=True)
         rec = {"id": pid, "root": root, "stages": {}}
@@ -317,13 +331,32 @@ def main(argv=None) -> int:
                                           "outside_names", "outside_uses",
                                           "roles_candidates", "diagrams",
                                           "env_decls_expanded", "input"))
-                print("[%2d/%2d] %-12s %-10s %s" % (i, len(picked), pid, stage,
-                                                    brief), flush=True)
+                with lock:
+                    print("[%4d/%4d] %-12s %-10s %s"
+                          % (done[0] + 1, len(picked), pid, stage, brief),
+                          flush=True)
         rec["ok"] = all(s.get("ok") for s in rec["stages"].values())
-        summary["papers"].append(rec)
-        with open(os.path.join(a.out, "summary.json"), "w",
-                  encoding="utf-8") as fh:
-            json.dump(summary, fh, ensure_ascii=False, indent=1)
+        if a.cleanup:
+            # after the numbers are in the record, the outputs are dead weight
+            try:
+                shutil.rmtree(outdir)
+            except OSError:
+                pass
+        with lock:
+            done[0] += 1
+            summary["papers"].append(rec)
+            with open(os.path.join(a.out, "summary.json"), "w",
+                      encoding="utf-8") as fh:
+                json.dump(summary, fh, ensure_ascii=False, indent=1)
+        return rec
+
+    if a.jobs > 1:
+        with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
+            list(pool.map(lambda pr: one_paper(*pr), picked))
+    else:
+        for pid, root in picked:
+            one_paper(pid, root)
+    summary["papers"].sort(key=lambda r: r["id"])
 
     ok = sum(1 for p in summary["papers"] if p["ok"])
     print("\n%d/%d papers finished every stage" % (ok, len(picked)))

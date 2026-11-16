@@ -587,6 +587,9 @@ class Normalizer:
         "ignorespaces", "unskip", "qed", "qedhere", "endproof", "endproofqed",
         "boldmath", "unboldmath", "fussy", "sloppy", "raggedbottom",
         "flushbottom",
+        # a spacing macro: it prints nothing, and 79 of them were still sitting
+        # in sentence text of the 20-paper sample
+        "xspace",
     )
 
     #: commands whose whole argument list is document machinery
@@ -603,6 +606,10 @@ class Normalizer:
         # "baselineskip", \symbolfootnote[1]{..} kept its argument
         "xymatrixrowsep", "xymatrixcolsep", "symbolfootnote", "Needspace",
         "dedicatory",
+        # a LAMS-TeX picture is a run of \special{..} commands; each one is
+        # drawing instructions, and leaving them in the text produced sentences
+        # that were nothing but coordinates
+        "special",
     )
 
     #: front-matter commands: their arguments are names and addresses, never a
@@ -1635,6 +1642,9 @@ def _toy_cases() -> List[Tuple[str, str, str, "callable"]]:
         ("\\xymatrixrowsep inside a drawing is dropped",
          "", "$$\\xymatrixrowsep{8pt}\\xymatrix{A \\ar[r] & B}$$",
          lambda o: "xymatrixrowsep" not in o),
+        ("a LAMS-TeX picture is dropped",
+         "", "Text. \\special{pn 8} \\special{pa 2000 3200} \\special{fp} End.",
+         lambda o: "special" not in o and "Text." in o and "End." in o),
         # and these two are symbols: they must survive, with a class that says
         # what they mean, not the atom class TeX happens to use for spacing
         ("\\Re and \\Bbbk stay in the formula",

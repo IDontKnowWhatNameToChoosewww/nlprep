@@ -1199,7 +1199,7 @@ TOKEN_RE = re.compile(r"""
     | [^\W\d_]+['\u2019]s(?![^\W\d_])  # Norine's -> Norine | 's handled below
     | [^\W\d_]+
     | \d+(?:[.,]\d+)*
-    | [^\w\s]
+    | [^\s]
 """ % {"abbr": "|".join(re.escape(a) for a in TOKEN_ABBREVIATIONS)}, re.X)
 
 POSSESSIVE_RE = re.compile(r"^([^\W\d_]+)(['\u2019]s)$")
@@ -1213,6 +1213,12 @@ def tokenize(sentence: str) -> List[str]:
     * hyphenated compounds stay single tokens (CCGbank treats them so);
     * possessives are split into ``Norine`` + ``'s``;
     * every other punctuation mark becomes its own token.
+
+    The last alternative used to be ``[^\\w\\s]``, which leaves out everything
+    ``\\w`` matches -- and ``\\w`` includes the underscore.  So ``_`` matched no
+    alternative at all and was silently deleted: ``x_1`` came out as ``x 1`` and
+    the promised round trip failed on 197 sentences of the 20-paper sample.  Any
+    leftover non-space character now becomes a token of its own.
     """
     out: List[str] = []
     for tok in TOKEN_RE.findall(sentence):
@@ -1266,6 +1272,21 @@ def find_math_spans(text: str) -> List[Span]:
                 i += 2
                 continue
             m = re.match(r"\\begin\{([A-Za-z]+\*?)\}", text[i:])
+            if m and m.group(1) == "diagram":
+                # a drawing that is not inside a display is still an opaque
+                # object, not prose: left in the text, a texdraw body became 108
+                # "sentences" of \move/\bsegment/\special.  It becomes one
+                # formula record marked as a diagram, so the reader still sees
+                # that something was drawn here.
+                after = i + m.end()
+                em = find_env_end(text, after, "diagram")
+                if em is None:
+                    i = after
+                    continue
+                spans.append(Span(i, em.end(), "inline",
+                                  text[i: em.end()], env="diagram"))
+                i = em.end()
+                continue
             if m and m.group(1) in MATH_ENVS:
                 env = m.group(1)
                 after = i + m.end()
@@ -2103,6 +2124,7 @@ class LatexToNL:
 
     def _prose_units(self, text: str, section: str) -> List[Unit]:
         units: List[Unit] = []
+        text = self._tighten_math_blocks(text)
         for kind, content in self._blocks(text):
             if kind == "item":
                 self._unit_count += 1
@@ -2117,6 +2139,39 @@ class LatexToNL:
                                   section, None, para))
         return units
 
+    @staticmethod
+    def _tighten_math_blocks(text: str) -> str:
+        """Drop blank lines inside a display or a diagram.
+
+        Paragraphs are split on a blank line, and a drawing is full of them
+        (texdraw emits a blank line between segments).  Splitting there cut the
+        ``\\begin{display}`` from its ``\\end``, so no span could be found and
+        the drawing's body came out as 89 sentences of ``\\move``/``\\bsegment``
+        in one paper.  The blank lines inside these blocks are layout, not
+        paragraph breaks.
+        """
+        for env in ("display", "diagram"):
+            pat = re.compile(r"\\begin\{" + env + r"\}")
+            pos = 0
+            while True:
+                m = pat.search(text, pos)
+                if not m:
+                    break
+                end = find_env_end(text, m.end(), env)
+                if end is None:
+                    pos = m.end()
+                    continue
+                block = text[m.start(): end.end()]
+                tight = re.sub(r"\n\s*\n+", "\n", block)
+                if tight != block:
+                    text = text[:m.start()] + tight + text[end.end():]
+                    end = find_env_end(text, m.start() + m.end() - m.start(),
+                                       env)
+                    pos = end.end() if end else m.end()
+                else:
+                    pos = end.end()
+        return text
+
     def _blocks(self, text: str) -> List[Tuple[str, str]]:
         """Split prose into ``("prose"|"item", text)``, consuming list envs.
 
@@ -2124,8 +2179,12 @@ class LatexToNL:
         and after it stays prose while each ``\\item`` becomes its own block.
         """
         blocks: List[Tuple[str, str]] = []
+        # the canonical container carries its kind as an argument -- the
+        # ``{enumerate}`` in ``\begin{list}{enumerate}`` -- and not consuming it
+        # made that brace the first item, so every list contributed a sentence
+        # consisting of nothing but ``{enumerate}``
         pat = re.compile(r"\\begin\{(" + "|".join(LIST_ENVS)
-                         + r")\}\s*(?:\[[^\]]*\])?")
+                         + r")\}\s*(?:\{[^{}]*\})?\s*(?:\[[^\]]*\])?")
         pos = 0
         while True:
             m = pat.search(text, pos)
@@ -2140,6 +2199,9 @@ class LatexToNL:
                 continue
             inner = text[m.end(): em.start()]
             for piece in re.split(r"\\item(?![A-Za-z])", inner):
+                # ``\item[(i)] x`` renders as "[(i)] x" if the bracket stays;
+                # the label is text, the brackets are its syntax
+                piece = re.sub(r"^\s*\[([^\]]*)\]\s*", r"\1 ", piece)
                 if collapse_ws(piece):
                     blocks.append(("item", piece))
             pos = em.end()
@@ -2150,7 +2212,7 @@ class LatexToNL:
     def _split_items(self, content: str) -> List[str]:
         """Split an ``enumerate``/``itemize`` body into item texts."""
         env_m = re.search(r"\\begin\{(" + "|".join(LIST_ENVS)
-                          + r")\}\s*(?:\[[^\]]*\])?", content)
+                          + r")\}\s*(?:\{[^{}]*\})?\s*(?:\[[^\]]*\])?", content)
         if not env_m:
             return [content]
         env = env_m.group(1)
@@ -2266,7 +2328,16 @@ class LatexToNL:
         text = re.sub(r"\\(?:vspace|hspace|vskip|hskip|kern|rule)\*?"
                       r"\s*(?:\{[^{}]*\}|\d+\s*[A-Za-z]{2})", " ", text)
         # a container marker left in prose is a nesting leftover: the content
-        # is already here, only the \begin/\end pair is noise
+        # is already here, only the \begin/\end pair is noise.  The canonical
+        # containers carry their kind as an argument -- ``\begin{statement}{proof}``,
+        # ``\begin{list}{enumerate}``, ``\begin{grid}{matrix}``,
+        # ``\begin{diagram}{xymatrix}`` -- and a unit may follow it with a title,
+        # ``\begin{statement}{proof}[Proof of Proposition 2.8]``.  Stripping only
+        # the name left ``{proof}[Proof of ...]`` at the head of the sentence, on
+        # 55 sentences of the 20-paper sample.
+        text = re.sub(
+            r"\\(?:begin|end)\s*\{(?:statement|list|grid|diagram)\}"
+            r"\s*\{[^{}]*\}\s*(?:\[[^\]]*\])?", " ", text)
         text = re.sub(r"\\(?:begin|end)\s*\{[^{}]*\}\s*(?:\[[^\]]*\])?", " ",
                       text)
         text = re.sub(r"\\item(?![A-Za-z])\s*(?:\[[^\]]*\])?", " ", text)
@@ -3183,6 +3254,13 @@ def _self_test() -> int:
           str(toks))
     check("tokens on every sentence",
           all(s["tokens"] for s in r["sentences"]))
+    # the round trip must hold for every character, not just the ones that
+    # happened to appear in that sentence: ``_`` used to vanish silently
+    for probe in (r"W_{\mathrm{af}}", "x_1 and y_2", "MATH12_3", "a^2_b",
+                  "caf\u00e9 na\u00efve", "a\u00a0b"):
+        got = tokenize(probe)
+        check("round trip on %r" % probe,
+              "".join(got) == re.sub(r"\s+", "", probe), str(got))
     r = run("Kirchweger et al. improved this to $O(n)$, and Hollom did too.")
     toks = r["sentences"][0]["tokens"]
     check("et al. keeps its dot", "al." in toks and "." not in toks[:-1],
@@ -3231,6 +3309,19 @@ def _self_test() -> int:
               str(texts))
         check("nothing left to review in canonical form",
               not r["unresolved"], str(r["unresolved"]))
+        # the kind brace and the title of a canonical container belong to the
+        # marker, not to the prose: ``\begin{statement}{proof}[Proof of 2.8]``
+        # used to leave ``{proof}[Proof of 2.8]`` at the head of the sentence
+        r = run_canonical(
+            "We have\n\\begin{statement}{proof}[Proof of Proposition 2.8]\n"
+            "The map is injective.\\end{statement}\nand that is all.\n")
+        texts = [s["text"] for s in r["sentences"]]
+        check("a container keeps neither its kind nor its title in the prose",
+              all("{proof}" not in t and "Proof of Proposition" not in t
+                  for t in texts), str(texts))
+        check("the title reaches the unit instead",
+              any(s.get("title") == "Proof of Proposition 2.8"
+                  for s in r["sentences"]), str([s.get("title") for s in r["sentences"]]))
     finally:
         MATH_ENVS, MATH_INNER_ENVS, LIST_ENVS = saved
 
