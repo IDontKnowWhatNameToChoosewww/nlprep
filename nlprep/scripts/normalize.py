@@ -718,6 +718,19 @@ class Normalizer:
         # \nicefrac{a}{b} is a fraction; \frac is its closest equivalent and
         # both arguments survive
         body = re.sub(r"\\nicefrac(?![A-Za-z@])", r"\\frac", body)
+        # the same for the text-style fraction package's relative
+        body = re.sub(r"\\mfrac(?![A-Za-z@])", r"\\frac", body)
+        # ":=" and "=:" are single relations, and the corpus writes them with
+        # three different names
+        body = re.sub(r"\\coloneq(?:q|uals)?(?![A-Za-z@])", " :=", body)
+        body = re.sub(r"\\eqqcolon(?![A-Za-z@])", " =:", body)
+        # \scalerel*{delim}{ref}: the delimiter is the content
+        for cmd in ("scalerel",):
+            body = self._unwrap_first_arg(body, cmd)
+        # absolute value and norm, for a paper that never defined the name
+        for name, (left, right) in (("abs", ("|", "|")),
+                                    ("norm", (r"\|", r"\|"))):
+            body = self._wrap_arg(body, name, left, right)
         # an accent over a base: the last group is the content, what precedes it
         # only says how to draw it
         for cmd in ("accentset", "underaccent"):
@@ -1310,6 +1323,52 @@ class Normalizer:
                 return body
             body = body[:m.start()] + body[m.end(): end - 1] + body[end:]
 
+    def _unwrap_first_arg(self, body: str, name: str) -> str:
+        """Keep the first group, drop what follows.
+
+        ``\\scalerel*{(}{\\strut}`` means "draw this ( at the size of a strut":
+        the delimiter is the content, the reference is only the size.
+        """
+        pat = re.compile(r"\\" + name + r"\*?(?![A-Za-z@])\s*(\{)")
+        while True:
+            m = pat.search(body)
+            if not m:
+                return body
+            first = L.find_group_end(body, m.start(1))
+            if first is None:
+                return body
+            i = first
+            while True:                      # the reference argument, if any
+                j = i
+                while j < len(body) and body[j] in " \t\n":
+                    j += 1
+                if j < len(body) and body[j] in "{[":
+                    end = L.find_group_end(body, j)
+                    if end is None:
+                        break
+                    i = end
+                    continue
+                break
+            body = body[:m.start()] + body[m.start(1) + 1: first - 1] + body[i:]
+
+    def _wrap_arg(self, body: str, name: str, left: str, right: str) -> str:
+        """``\\abs{x}`` -> ``|x|`` for a name the paper never defined.
+
+        A paper that defines the name has already had its body expanded, so a
+        call still spelled ``\\abs`` here is the package convention: absolute
+        value, or norm.
+        """
+        pat = re.compile(r"\\" + name + r"(?![A-Za-z@])\s*\{")
+        while True:
+            m = pat.search(body)
+            if not m:
+                return body
+            end = L.find_group_end(body, m.end() - 1)
+            if end is None:
+                return body
+            inner = body[m.end(): end - 1]
+            body = body[:m.start()] + left + inner + right + body[end:]
+
     def _unwrap_last_arg(self, body: str, name: str) -> str:
         """``\\scalebox{0.7}{x}`` -> ``x`` (drop the size, keep the content).
 
@@ -1781,6 +1840,17 @@ def _toy_cases() -> List[Tuple[str, str, str, "callable"]]:
         ("CD is a diagram",
          "", "$$\\begin{CD} A @>f>> B \\end{CD}$$",
          lambda o: "\\begin{diagram}" in o),
+        # package conventions the corpus uses, all taken from how the papers
+        # spell them rather than from a list of names
+        ("a scaled delimiter keeps the delimiter",
+         "", "Open $\\scalerel*{(}{\\strut} x$ here.",
+         lambda o: "(" in o and "scalerel" not in o and "strut" not in o),
+        (":= keeps its meaning",
+         "", "Set $A\\colonequals B$ and $C\\eqqcolon D$.",
+         lambda o: ":=" in o and "=:" in o and "coloneq" not in o),
+        ("absolute value and norm survive",
+         "", "We have $\\abs{x}$ and $\\norm{y}$.",
+         lambda o: "|x|" in o and "\\|y\\|" in o and "abs" not in o),
         # a number inside braces is content, not a length: this rule deleted
         # every {2} in the corpus for a while
         ("a number in braces survives",
