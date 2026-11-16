@@ -8,6 +8,8 @@
 从 35 条扩到 **145 条**，其中仍是人写的只有 35 条。还剩多少要判、多少要修，见第 6 节
 （那里是实测出来的队列，不是清单）。
 
+**两份配套文档**：`DESIGN.md` 说**为什么**这么设计（控制1/控制2 的原始意图、名字层无界而类层有界）；`RULES.md` 说**遇到一种构造怎么判**（六动作、十类、三个结构坑），其中生成段由 `scripts/rules_table.py --write` 从代码生成、`--check` 守门。本文件只说**现在到哪了**。
+
 > **开新会话之前先看 §11**。管线本身没有会话大小的限制，但 DSH 侧有：会话超过 ~30 万
 > token 就不能切到声明窗口 262,144 的第三方路由（现象是"输出 token 上限"），压缩也救不
 > 回来。§11 有实测数字和已改的配置。
@@ -161,6 +163,17 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 每个签名带一个 `default_if_unanswered`（`apply`/`multiply`/`label`/`index`）；规则表
 `latex_lexicon.json` 的 `_juxtaposition` 已覆盖 `number*const`、`paren*const` 这类机械情形。
 
+**有界性实测（600 篇，按 arXiv 号顺序累计，图 `reports/env_growth.png`）**：
+
+| 论文数 | 环境名 | 功能类 | 源码命令名 | 词表外 |
+|--:|--:|--:|--:|--:|
+| 100 | 236 | 28 | 5,861 | 174 |
+| 200 | 355 | 30 | 11,067 | 329 |
+| 400 | 539 | 30 | 17,028 | 633 |
+| 600 | 686 | **30** | 22,086 | 877 |
+
+功能类到第 60 篇左右封顶在 30；最后 100 篇仍新增 86 个环境名、2,841 个命令名。**要维护的是 30 类，不是 686 个名字**（这就是 `DESIGN.md` 第三节那条判据的实测依据）。复跑：`python3 scripts/env_growth.py --run /tmp/curve --limit 600`。
+
 **全语料，只测 normalize**（`measure.py --step 1 --workers 8`）：**5614 篇全部收敛**；
 词表外 385036 对 / 4948 个名字，每篇中位 **0**、p90 80。（上一轮 433920 对 / 6516 个名字，
 中位 1、p90 109。）
@@ -223,17 +236,25 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 带上"修前"是为了说明为什么有的数字**变大**：原来漏成正文的公式结构现在被认出来了，
 候选自然变多——这是变好，不是变坏。
 
-| 队列 | 修前 | 现在 | 落在哪 | 谁来答 |
-|:--|--:|--:|:--|:--|
-| 公式角色候选 | 1127（18 篇） | **1166（19 篇）** | `out/<p>/role_todo.json` | 人 / 模型 → `data/judgements_roles.json` |
-| `\text{...}` 槽没有角色 | 240（16 篇） | **264（16 篇）** | `out/<p>/slot_todo.json` | 人 / 模型 → `data/slot_roles.json` |
-| 句子边界（句号 + 非大写等） | 87（17 篇） | **81（17 篇）** | `out/<p>/sentence_todo.json` | 人 / 模型 → `sentence_answers.json` |
-| display 结尾标点/大小写不一致 | 34 行 | **34 行** | `out/<p>/unresolved.log` | 同上，先看是不是真错 |
-| tokenisation 不是无损 | 197 行 | **0** | — | 已修，见 §6.1 |
-| 正文里残留的 LaTeX | 2904 次 / 137 名 | **138 次 / 35 名** | `out/<p>/sentences.jsonl` | 长尾，见 §6.1 |
-| 命令不认识 | 1 | 1（`\notequiv`） | `unresolved.log` | 论文笔误，不用答 |
+1,123 篇抽样的口径（2026-11-17 凌晨，`run_corpus --step 5 --limit 100000`）：
 
-**最该先做的两件**：
+| 队列 | 起点（11-16 晚） | 现在 | 落在哪 | 谁来答 |
+|:--|--:|--:|:--|:--|
+| 词表外命令 | 51,694 次 / 1,346 名 | **34,481 次 / 1,165 名** | `normalize_stats.json` | 见下面四桶 |
+| 未知环境 | 12,066 次 / 686 名 | **623 次 / 132 名** | 同上 | 只剩单篇个案 |
+| 句中残留 LaTeX | 44,847 次 | **32,607 次** | `sentences.jsonl` | 论文自己的括号错 |
+| 待答名字（队列口径） | 627 名 / 12,429 次 | **292 名 / 1,541 次** | `pending_names` | 模型或人 |
+| 公式角色候选 | — | 1,166（19 篇） | `out/<p>/role_todo.json` | → `judgements_roles.json` |
+| `\text{...}` 槽角色 | — | 264（16 篇） | `out/<p>/slot_todo.json` | → `slot_roles.json` |
+| 句子边界 | — | 81（17 篇） | `out/<p>/sentence_todo.json` | 人 / 模型 |
+| 并置读法未定 | — | 820,656 次 | `paper_lexicon.json` | **暂无消费方，先不动** |
+
+词表外的四桶（`rules_table.py --outside` 直接给）：945 个名字只在一篇出现（进队列）、
+162 个跨篇但没有类（进队列）、33 个是漏掉的管道名、19 个像宏但定义没读到、6 个是表与代码不一致。
+最头部的私有宏是 `sm` 1,143、`nbd` 951、`qty` 870、`diagArrow` 865、`eps` 757。
+
+**最该先做的两件**（注：另有一件是控制2 seq=4813 问的“每篇的表建出来了吗”——
+`paper_lexicon.json` 是有的，但还没有完整性验收，见 §6.2 末尾）：
 
 1. **人工角色答案**。人写的只有 35 条，110 条是助手标的；`reports/roles_todo_human.json`
    已经导好 60 条（13 篇，30 constraint + 30 proposition，每篇最多 5 条、每单元 1 条，
@@ -372,6 +393,14 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 独立对照，只能用于"扩覆盖面"，不能用来证明模型准确率——两者要分开存、分开报。
 `data/judgements_roles.json` 的 `by` 字段就是为此存在，`meta.provenance` 写明了这一点。
 
+**每篇论文自己的表，建出来了吗？**（控制2 seq=4813 的原问题）
+
+有，但没有验收。`out/<篇>/paper_lexicon.json` 已经按篇给出符号、算子、并置构造和读法；
+`data/name_answers.json` 的 `papers` 段是按篇答案（296 条），`normalize_stats.json` 的
+`outside_vocabulary` 是按篇的词表外清单。缺的是**一句"这篇的表完整吗"的判据**，例如：
+四类（命令、环境、符号、并置）各有多少条、多少已定、多少在队列——现在要人肉去数。
+建议下一步做 `--audit`：给每篇出一行这样的账，20 篇一起看，才回答得了当时那个问题。
+
 ### 6.3 `\mathbbe` 和 `\Set` 为什么没被展开（已修，附整个长尾的根因）
 
 上一版交接把这两个列成"下一个该查的"。查完的结论：**它们不是一个问题，是四个**，而
@@ -506,6 +535,21 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 | 11-16 | 第二轮：角色答案带论文（`paper`+`fid`）、`--check-answers`、答案 35 → 145 | `8dc4311` |
 | 11-16 | 第三轮：TeX 认识的名字按语义进词表、文档命令进 `BARE_ONE`、`\crefrange` 变 REF | `b5b5a44` |
 | 11-16 | 第三轮：`\raisebox`/`\rotatebox` 拆参数、公式里的 `\(..\)` 去掉 | `0d86355` |
+| 11-16 | 第四轮：交接补运行环境（会话大小、切模型、压缩实测） | `e3fda82` |
+| 11-16 | 第五轮：tokeniser 下划线、容器标记、texdraw、`\special`、`\xspace` | `c1e7ad5` |
+| 11-16 | 第五轮：答案按新 id 重锚定、§6 重写 | `05dc4f7` |
+| 11-16 | 全语料四段跑通（5614/5614）、`--jobs`/`--cleanup` | `bfc4e65` |
+| 11-16 | **花括号里的数字被当长度删掉**（`\Phi_d^{-1}`→`\Phi_d^`）、`@` 管道、`\nicefrac`/`\accentset` | `49e97bb` |
+| 11-16 | mathstyle 占位符、`\newlength` 声明的名字是寄存器 | `1606542` |
+| 11-16 | 环境按频次修：`\newtheorem`（含 `*`）、大写回退、`CD`/`subarray`/矩阵变体 | `1925e97` |
+| 11-16 | 名字队列跑通模型（400 导出 → 333 答 → 合并），待答 627 → 292 | `f091220` |
+| 11-17 | `\addcontentsline` 一族以外的散文命令：`\hyperref`/`\marginpar`/`\tag`/`\proof`/省略号 | `48d086b` |
+| 11-17 | 未闭合 `$`/`\(`/`\[` 仍是公式；整块 bibliography 被正确丢弃 | `5714e2e` |
+| 11-17 | 声明驱动的寄存器（`\newsavebox` 等）、`\@` 名、`\m@thV` | `bffd369` |
+| 11-17 | 规则总表 `RULES.md`（六动作、十类、三坑） | `b3ce22e` |
+| 11-17 | 规则表由代码生成，`--check` 守门 | `18fbddd` |
+| 11-17 | `--outside` 分诊报告（945 私有 / 162 队列 / 33 管道 / 19 宏 / 6 不一致） | `4d6bf9e` |
+| 11-17 | 增长曲线（600 篇：功能类封顶 30，名字层不收敛）+ 机器可读表 `handling_table.json` | `0c86a22` |
 
 ---
 
