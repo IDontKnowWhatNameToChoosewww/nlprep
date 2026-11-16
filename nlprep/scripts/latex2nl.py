@@ -2462,6 +2462,12 @@ class LatexToNL:
 
         records: List[FormulaRecord] = []
         for idx, part in enumerate(parts):
+            # ``\(..\)`` inside a formula is nested math, which TeX does not
+            # allow: the author meant the content, and the delimiters arrive
+            # from a macro that wrapped its argument in inline math (a
+            # ``\raisebox{..}{\(x\)}`` whose box was dropped).  They are not
+            # tokens of the formula.
+            part = re.sub(r"\\[()]", " ", part)
             core, punct = strip_trailing_punct(part)
             if not core:
                 continue
@@ -2807,6 +2813,11 @@ def _self_test() -> int:
           and refs[0]["ref_target"] == "sec:one,sec:two"
           and refs[1]["ref_target"] == "sec:three", str(refs))
     check("no raw LaTeX left in the sentence", "crefrange" not in txt, txt)
+    # nested inline math survives a dropped box: ``\raisebox{..}{\(x\)}``
+    r = run("We get $a+\\(y\\)$ here.")
+    got = [" ".join(f["expanded"].split()) for f in r["formulas"]]
+    check("nested \\(..\\) inside a formula is not a token",
+          [g.replace(" ", "") for g in got] == ["a+y"], str(got))
     # a reference followed by a sub-item marker is not a range
     r = run("We apply Theorem~\\ref{thm:main}{\\bf (i)} now.")
     txt = r["sentences"][0]["text"]

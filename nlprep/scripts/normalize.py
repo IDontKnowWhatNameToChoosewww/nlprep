@@ -613,7 +613,8 @@ class Normalizer:
                   "AMSclass")
 
     #: one-argument commands whose braces hold the content we want to keep
-    UNWRAP_ONE = ("ensuremath", "enquote", "emph", "textnormal")
+    UNWRAP_ONE = ("ensuremath", "enquote", "emph", "textnormal",
+                  "reflectbox")
 
     def _drop_bare(self, body: str) -> str:
         for cmd in self.BARE_ONE:
@@ -622,7 +623,7 @@ class Normalizer:
             body = re.sub(r"\\" + cmd + r"(?![A-Za-z@])", " ", body)
         # boxes: keep the content, drop the size.  Early, because a drawing
         # inside a box must still be reachable by the environment pass.
-        for cmd in ("scalebox", "resizebox", "raisebox"):
+        for cmd in ("scalebox", "resizebox", "raisebox", "rotatebox"):
             body = self._unwrap_last_arg(body, cmd)
         return body
 
@@ -1201,6 +1202,14 @@ class Normalizer:
 
         As a META command the whole call went, so a drawing wrapped in
         ``\\scalebox`` vanished and left an empty display behind.
+
+        These calls have one argument that is content and one or more that are
+        not: a raise, an angle, a scale, or an optional ``[0ex]`` height and
+        depth.  The content is the last brace group, the rest is size.  Only the
+        brace groups were counted, so ``\\raisebox{-0.25ex}[0ex][0ex]{x}``
+        stopped at the first ``[`` and the call came out as
+        ``\\raisebox [0ex][0ex]{x}`` -- a command that means nothing, inside a
+        formula.  The optional groups are skipped, not counted.
         """
         pat = re.compile(r"\\" + name + r"(?![A-Za-z@])\s*")
         pos = 0
@@ -1214,11 +1223,12 @@ class Normalizer:
                 j = i
                 while j < len(body) and body[j] in " \t\n":
                     j += 1
-                if j < len(body) and body[j] == "{":
+                if j < len(body) and body[j] in "{[":
                     end = L.find_group_end(body, j)
                     if end is None:
                         break
-                    groups.append((j + 1, end - 1))
+                    if body[j] == "{":
+                        groups.append((j + 1, end - 1))
                     i = end
                     continue
                 break
@@ -1630,6 +1640,18 @@ def _toy_cases() -> List[Tuple[str, str, str, "callable"]]:
         ("\\Re and \\Bbbk stay in the formula",
          "", "$\\Re z$ and $\\Bbbk$.",
          lambda o: "\\Re z" in o and "\\Bbbk" in o),
+        # these three put a size between the name and the content; the content
+        # is the point, the size is not, and the optional groups must not be
+        # mistaken for content
+        ("\\raisebox keeps its content and drops raise, height and depth",
+         "", "$A^{\\raisebox{-0.25ex}[0ex][0ex]{x}}B$",
+         lambda o: "raisebox" not in o and "0ex" not in o and "A^{x}B" in o),
+        ("\\rotatebox keeps its content and drops the angle",
+         "", "$\\rotatebox[origin=c]{180}{x}$",
+         lambda o: "rotatebox" not in o and "180" not in o and "$x$" in o),
+        ("\\reflectbox keeps its content",
+         "", "$\\reflectbox{x}$",
+         lambda o: "reflectbox" not in o and "$x$" in o),
     ]
 
 
