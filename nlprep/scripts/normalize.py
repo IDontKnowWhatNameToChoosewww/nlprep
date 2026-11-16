@@ -623,11 +623,36 @@ class Normalizer:
     UNWRAP_ONE = ("ensuremath", "enquote", "emph", "textnormal",
                   "reflectbox")
 
+    #: TeX's own plumbing that is spelled with an @, listed rather than matched
+    #: by pattern because ``\xymatrix@R=5pt`` is a command and an option
+    PLUMBING = ("m@th", "m@the", "if@compatibility", "if@tempswa", "tf@size",
+                "sf@size", "ssf@size", "tagform@", "y@ng", "y@@optargI",
+                "to@size", "p@", "ex@", "@tempskipa")
+
     def _drop_bare(self, body: str) -> str:
+        # TeX's own plumbing: these are package internals and never a word of
+        # the paper (11,493 uses of one \if@compatibility).  Matched by name,
+        # not by pattern: \xymatrix@R=5pt is a command followed by an option,
+        # not a name that contains @.  \@startsection is left alone -- its whole
+        # argument list is dropped by _drop_section_machinery, which needs the
+        # name still there to find it.
+        body = re.sub(r"\\@(?!startsection)[A-Za-z@]*(?![A-Za-z@])", " ", body)
+        for cmd in self.PLUMBING:
+            body = re.sub(r"\\" + re.escape(cmd) + r"(?![A-Za-z@])", " ", body)
         for cmd in self.BARE_ONE:
             body = self._drop_arg_cmd(body, cmd)
         for cmd in self.BARE_DROP:
             body = re.sub(r"\\" + cmd + r"(?![A-Za-z@])", " ", body)
+        # \nicefrac{a}{b} is a fraction; \frac is its closest equivalent and
+        # both arguments survive
+        body = re.sub(r"\\nicefrac(?![A-Za-z@])", r"\\frac", body)
+        # an accent over a base: the last group is the content, what precedes it
+        # only says how to draw it
+        for cmd in ("accentset", "underaccent"):
+            body = self._unwrap_last_arg(body, cmd)
+        # a bigger version of something is that thing
+        for cmd in ("mathlarger",):
+            body = self._unwrap_one(body, cmd)
         # boxes: keep the content, drop the size.  Early, because a drawing
         # inside a box must still be reachable by the environment pass.
         for cmd in ("scalebox", "resizebox", "raisebox", "rotatebox"):
@@ -1359,11 +1384,22 @@ class Normalizer:
         body, k2 = re.subn(r"\\z@(?![A-Za-z@])\s*(?:\{[^{}]*\})?", " ", body)
         body, k3 = re.subn(r"\\@(?:plus|minus)(?![A-Za-z@])", " ", body)
         body, k4 = re.subn(r"\\@tempskipa(?![A-Za-z@])", " ", body)
-        # what is left of a length: the name of the length, and a group holding
-        # nothing but the number that was measured in it (``{.5\linespacing}``)
+        # what is left of a length: the name of the length, and the group that
+        # held the number measured in it (``{.5\linespacing}``).  The group is
+        # consumed here, with the name.  It used to be a rule of its own that
+        # matched *any* brace group holding nothing but a number, and that
+        # silently deleted every ``{2}`` in the corpus: ``x^{2}`` became ``x^``,
+        # ``\frac{1}{2}`` became ``\frac``, ``\theta_{1}`` became ``\theta_``.
+        # Nothing caught it, because the checks count formulas, not their
+        # contents.
         body, k5 = re.subn(r"\\(?:linespacing|baselineskip|parindent|"
-                           r"parskip|topsep|parsep)(?![A-Za-z@])", " ", body)
-        body, k6 = re.subn(r"\{\s*[-+.\d]*(?:\s*(?:pt|em|ex|bp|cm|mm|in|sp))?"
+                           r"parskip|topsep|parsep)(?![A-Za-z@])\s*"
+                           r"(?:\{\s*[-+.\d]*(?:\s*(?:pt|em|ex|bp|cm|mm|in|sp))?"
+                           r"\s*\})?", " ", body)
+        # a group that carries a *unit* is a length, wherever it sits; a group
+        # that is only a number is content (``x^{2}``).  The old rule could not
+        # tell them apart and deleted both.
+        body, k6 = re.subn(r"\{\s*[-+]?\d*\.?\d+\s*(?:pt|em|ex|bp|cm|mm|in|sp)"
                            r"\s*\}", " ", body)
         if k1 + k2 + k3 + k4 + k5 + k6:
             self.stats["section_machinery"] += k1 + k2 + k3 + k4 + k5 + k6
@@ -1645,6 +1681,26 @@ def _toy_cases() -> List[Tuple[str, str, str, "callable"]]:
         ("a LAMS-TeX picture is dropped",
          "", "Text. \\special{pn 8} \\special{pa 2000 3200} \\special{fp} End.",
          lambda o: "special" not in o and "Text." in o and "End." in o),
+        # the off-vocabulary triage: package plumbing, and package commands
+        # whose meaning is known, taken from how they are used in the corpus
+        ("a name with @ is TeX plumbing and goes",
+         "", "Text \\m@th still \\if@compatibility here.",
+         lambda o: "@" not in o and "still" in o and "here." in o),
+        # a number inside braces is content, not a length: this rule deleted
+        # every {2} in the corpus for a while
+        ("a number in braces survives",
+         "", "We have $x^{2}$, $\\frac{1}{2}$, $a_{0}$ and $\\sqrt{2}$.",
+         lambda o: "x^{2}" in o and "\\frac{1}{2}" in o and "a_{0}" in o
+         and "\\sqrt{2}" in o),
+        ("an accent over a base keeps the base",
+         "", "The value $\\accentset{\\ast}{W}$ is finite.",
+         lambda o: "W" in o and "accentset" not in o and "ast" not in o),
+        ("a nice fraction becomes a fraction",
+         "", "We get $\\nicefrac{1}{2}$ of it.",
+         lambda o: "\\frac{1}{2}" in o and "nicefrac" not in o),
+        ("a larger version of a symbol is the symbol",
+         "", "Let $\\mathlarger{\\mathcal{S}}$ be the set.",
+         lambda o: "\\mathcal{S}" in o and "mathlarger" not in o),
         # and these two are symbols: they must survive, with a class that says
         # what they mean, not the atom class TeX happens to use for spacing
         ("\\Re and \\Bbbk stay in the formula",

@@ -1350,7 +1350,7 @@
   {
    "group": "assume that | =",
    "block": "eq: 1,1 case I",
-   "fid": "MATH3160",
+   "fid": "MATH3161",
    "sid": "s1252",
    "unit": "eq: 1,1 case I",
    "speech_act": "assumption",
@@ -1362,7 +1362,8 @@
    "paper": "1901.04848",
    "note": "assumed equalities",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH3160"
   },
   {
    "group": "that and | =",
@@ -2264,7 +2265,7 @@
   {
    "group": "and let | ∈",
    "block": "GeneralRZ",
-   "fid": "MATH196",
+   "fid": "MATH197",
    "sid": "s113",
    "unit": "GeneralRZ",
    "speech_act": "definition",
@@ -2276,7 +2277,8 @@
    "paper": "2307.14871",
    "note": "range of r",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH196"
   },
   {
    "group": "such that | ∈",
