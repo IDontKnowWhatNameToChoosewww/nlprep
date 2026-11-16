@@ -49,6 +49,25 @@ done
 > `--canonical` 必须给，否则 `latex2nl` 不认识 `statement`，一整个 127 词的定理会被
 > 切成一堆 14 词的碎片（1140 句 vs 839 句，definition 46 vs 65）。
 
+### 脚本清单
+
+| 脚本 | 干什么 |
+|:--|:--|
+| `normalize.py` | 主规范化器：宏展开、环境收成 5 种、删排版、每篇建表（宏表 + `NameTable`） |
+| `latex2nl.py` | 切单元和句子、抽公式、判 speech act；`--canonical` 吃规范文本 |
+| `lexicon.py` | 并置读法（apply / multiply / label / index），带导出与合并接口 |
+| `roles.py` | 公式角色（constraint / proposition），每条候选带锚定窗口，导出按块分组 |
+| `review_tokens.py` | token 化复核 |
+| `run_corpus.py` | 批量驱动：四段串联，逐段记退出码、耗时和产出数字 |
+| `tex_oracle.py` | 问 TeX 一个名字是什么，生成 `data/tex_names.json` |
+| `pending_names.py` | 名字的导出 / 答题 / 合并；模型客户端（本地与云端同一路径） |
+| `ask_roles.py` | 角色的按块提问驱动，以及和人工答案的对照 |
+| `measure.py` | 语料规模测量：不动点、词表外、未知环境，写 JSON |
+| `verify_text.py` | 输出级检查：裸命令旁的文字是否丢、空 display、残留尺寸值 |
+| `fixpoint.py` | 诊断：打印非不动点论文第 2 遍的差异（全语料收敛后暂无用，留作回归工具） |
+| `survey_formats.py` | 语料格式多样性统计（**独立交付物**，不在管线上） |
+| `plot_format_growth.py` | 把格式统计画成图（**唯一需要 matplotlib 的脚本**） |
+
 ---
 
 ## 3. 谁定什么
