@@ -622,3 +622,40 @@ python3 nlprep/scripts/pending_names.py --merge pending.json
 `"by": "model:<backend>:<model>"`，能看出是谁答的。
 
 已用一个本地假服务器验证过两条协议（url、鉴权头、请求体、解析、写回、合并都走通）。
+
+### 设置 key：三种方式，按可靠程度排
+
+`pending_names.py` 读设置时先看真环境变量，再看环境文件（`$NL_PREP_ENV_FILE`、
+`~/.config/nlprep/env`、`./.env`，先命中者生效）。环境变量优先。
+
+**1. 环境文件（推荐）**——`wsl.exe --exec bash -c` 是非交互 shell，不读 `~/.bashrc`，
+所以写进 bashrc 的 `export` 在这种调用里看不到；环境文件不受这个影响。
+
+```bash
+mkdir -p ~/.config/nlprep
+cat > ~/.config/nlprep/env <<'EOF'
+NL_PREP_API_KEY=sk-你的key
+NL_PREP_API_MODEL=qwen3.7-flash
+EOF
+chmod 600 ~/.config/nlprep/env     # 只有自己能读
+```
+
+**2. 单次命令**——只在这一次运行里有效，不落到任何文件：
+
+```bash
+NL_PREP_API_KEY=sk-你的key python3 nlprep/scripts/pending_names.py --calibrate --limit 20
+```
+
+注意这会留在 shell 历史里；`echo $NL_PREP_API_KEY` 之后记得 `history -d`。
+
+**3. 从 Windows 侧传进来**——WSL 默认不继承 Windows 环境变量，要显式声明：
+
+```powershell
+setx NL_PREP_API_KEY "sk-你的key"
+$env:WSLENV = "NL_PREP_API_KEY/u"
+wsl.exe --exec bash -c "cd /home/roger/gted && python3 nlprep/scripts/pending_names.py --calibrate --limit 20"
+```
+
+`/u` 表示把变量带进 WSL。这条依赖 `WSLENV` 在每次调用时都存在，容易忘，所以只作备选。
+
+`.env`、`nlprep/.env` 已加进 `.gitignore`；`data/` 里存的是答案，不含 key。

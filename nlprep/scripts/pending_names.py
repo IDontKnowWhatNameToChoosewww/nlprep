@@ -100,32 +100,83 @@ Answer with JSON only, no prose:
 One entry per item, in the same order."""
 
 
+_ENV_FILE_CACHE: dict = {}
+
+
+def _env_file_values() -> dict:
+    """Values from an env file, so a key need not sit in a shell or in history.
+
+    Looked for, in order, first hit per name: ``$NL_PREP_ENV_FILE``,
+    ``~/.config/nlprep/env``, ``./.env``.  An already-set environment variable
+    always wins, so a one-off ``NL_PREP_API_KEY=... command`` still works.
+    Format: one ``NAME=VALUE`` per line, ``#`` starts a comment, quotes and a
+    leading ``export`` are tolerated (a shell rc file can be used as-is).
+    """
+    if _ENV_FILE_CACHE:
+        return _ENV_FILE_CACHE
+    out: dict = {}
+    paths = []
+    if os.environ.get("NL_PREP_ENV_FILE"):
+        paths.append(os.path.expanduser(os.environ["NL_PREP_ENV_FILE"]))
+    paths.append(os.path.expanduser("~/.config/nlprep/env"))
+    paths.append(os.path.abspath(".env"))
+    for path in paths:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                lines = fh.read().splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            s = line.strip()
+            if not s or s.startswith("#"):
+                continue
+            if s.startswith("export "):
+                s = s[7:].lstrip()
+            if "=" not in s:
+                continue
+            k, v = s.split("=", 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            if k.startswith("NL_PREP_") and k not in out:
+                out[k] = v
+    _ENV_FILE_CACHE.update(out)
+    return out
+
+
+def _setting(name: str, default: str = "") -> str:
+    """An environment variable, or the same name from an env file."""
+    v = (os.environ.get(name) or "").strip()
+    if v:
+        return v
+    return (_env_file_values().get(name) or "").strip() or default
+
+
 def backend_config(name: str = "") -> dict:
     """Read one backend's settings from the environment.
 
     ``NL_PREP_BACKEND`` picks which, so the same code runs against the hosted
     API or a local server without a flag: set the variables and go.
     """
-    name = name or os.environ.get("NL_PREP_BACKEND") or DEFAULT_BACKEND
+    name = name or _setting("NL_PREP_BACKEND") or DEFAULT_BACKEND
     if name not in BACKENDS:
         raise SystemExit("unknown backend %r; one of %s"
                          % (name, ", ".join(BACKENDS)))
     base_var, key_var, model_var, protocol = BACKENDS[name]
-    base = (os.environ.get(base_var) or "").strip().rstrip("/")
+    base = _setting(base_var).rstrip("/")
     if not base and name == "api-openai":
         base = "https://maas.qianwenaiapi.com/compatible-mode/v1"
     if not base and name == "api-anthropic":
         base = "https://maas.qianwenaiapi.com/apps/anthropic"
     if not base and name == "local-openai":
         base = "http://127.0.0.1:11434/v1"
-    model = (os.environ.get(model_var) or "").strip()
+    model = _setting(model_var)
     if not model:
         model = "qwen3.7-flash" if name.startswith("api") else "qwen3:8b"
     return {
         "backend": name,
         "protocol": protocol,
         "base": base,
-        "key": (os.environ.get(key_var) or "").strip(),
+        "key": _setting(key_var),
         "model": model,
         "key_var": key_var,
         "base_var": base_var,
@@ -235,8 +286,13 @@ def do_answer(a) -> int:
     print("backend %s (%s) model %s, %d item(s), batch %d"
           % (cfg["backend"], cfg["protocol"], cfg["model"], len(items),
              a.batch))
-    if not cfg["key"] and cfg["backend"] != "local-openai":
-        print("  note: %s is empty" % cfg["key_var"])
+    if cfg["key"]:
+        k = cfg["key"]
+        print("  key: %s…%s (%d chars)"
+              % (k[:6], k[-4:] if len(k) > 10 else "", len(k)))
+    else:
+        print("  note: %s is empty -- set it in the environment or in "
+              "~/.config/nlprep/env" % cfg["key_var"])
     if a.dry_run:
         print("\n--- prompt for the first batch ---")
         print(make_user_prompt(items[:a.batch])[:1500])

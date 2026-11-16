@@ -18,3 +18,7 @@
 
 __pycache__/
 *.pyc
+
+# model keys: never commit these
+.env
+nlprep/.env
