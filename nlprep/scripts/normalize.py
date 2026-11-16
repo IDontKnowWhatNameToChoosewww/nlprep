@@ -487,6 +487,10 @@ class Normalizer:
         self.env_decls: Dict[str, EnvDecl] = {}
         self._def_cmds: Tuple[str, ...] = self.DEF_CMDS
         self._skip_aliases: set = set()
+        #: names the paper declares as a length or a counter with \newlength and
+        #: friends: they hold numbers, never words.  One paper's \bshft
+        #: (\kern-\bshft) alone accounted for 1,930 off-vocabulary uses.
+        self.dimension_names: set = set()
 
     # -- entry ----------------------------------------------------------
     def normalize(self, tex: str, style_paths: List[str] = ()) -> str:
@@ -551,6 +555,11 @@ class Normalizer:
         defined = set(macros.macros) | set(macros.decl_aliases) | set(
             re.findall(r"\\(?:def|gdef|edef|xdef|let)\s*\\([A-Za-z@]+)", tex))
         body = L.resolve_conditionals(body, defined.__contains__)
+        # before the definitions are dropped: the names they declare are needed
+        # to know that a later \bshft is a length, not a word
+        for m in re.finditer(r"\\(?:newlength|newdimen|newskip|newcount|newtoks)"
+                             r"\s*\\?\{?([A-Za-z@]+)\}?", tex):
+            self.dimension_names.add(m.group(1))
         body = self._drop_definitions(body)
         body = macros.expand(body)
         # before the cleanup passes: the code the paper's own environment
@@ -621,7 +630,7 @@ class Normalizer:
 
     #: one-argument commands whose braces hold the content we want to keep
     UNWRAP_ONE = ("ensuremath", "enquote", "emph", "textnormal",
-                  "reflectbox")
+                  "reflectbox", "ThisStyle", "ooalign")
 
     #: TeX's own plumbing that is spelled with an @, listed rather than matched
     #: by pattern because ``\xymatrix@R=5pt`` is a command and an option
@@ -637,6 +646,13 @@ class Normalizer:
         # argument list is dropped by _drop_section_machinery, which needs the
         # name still there to find it.
         body = re.sub(r"\\@(?!startsection)[A-Za-z@]*(?![A-Za-z@])", " ", body)
+        # \SavedStyleL and friends belong to the mathstyle package: the style is
+        # a placeholder for how the maths is drawn, the symbol next to it is the
+        # content
+        body = re.sub(r"\\SavedStyle[A-Za-z]*(?![A-Za-z@])", " ", body)
+        # a length the paper declared: \bshft is a number, not a word
+        for name in self.dimension_names:
+            body = re.sub(r"\\" + re.escape(name) + r"(?![A-Za-z@])", " ", body)
         for cmd in self.PLUMBING:
             body = re.sub(r"\\" + re.escape(cmd) + r"(?![A-Za-z@])", " ", body)
         for cmd in self.BARE_ONE:
@@ -1505,6 +1521,7 @@ class Normalizer:
             # much as one it says to keep: counting it as outside the
             # vocabulary reports a gap that does not exist
             extra = extra | set(self.names.unwrap) | set(self.names.ignore)
+        extra = extra | self.dimension_names
         allowed = (self.lexicon | extra |
                    {"begin", "end", "item", "label", "tag", "ref", "cite",
                     "section", "subsection", "subsubsection", "paragraph",
@@ -1692,6 +1709,13 @@ def _toy_cases() -> List[Tuple[str, str, str, "callable"]]:
          "", "We have $x^{2}$, $\\frac{1}{2}$, $a_{0}$ and $\\sqrt{2}$.",
          lambda o: "x^{2}" in o and "\\frac{1}{2}" in o and "a_{0}" in o
          and "\\sqrt{2}" in o),
+        # mathstyle's placeholders, and a length the paper declares: neither is
+        # a word, and between them they were 9,650 uses in one paper
+        ("mathstyle placeholders and a declared length go",
+         "\\newlength\\bshft",
+         "Set $\\ThisStyle{\\SavedStyle A}$ and $\\kern-\\bshft x$.",
+         lambda o: "ThisStyle" not in o and "SavedStyle" not in o
+         and "bshft" not in o and "A" in o and "x" in o),
         ("an accent over a base keeps the base",
          "", "The value $\\accentset{\\ast}{W}$ is finite.",
          lambda o: "W" in o and "accentset" not in o and "ast" not in o),
