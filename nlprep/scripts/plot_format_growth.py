@@ -38,6 +38,15 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     rows = read_tsv(args.tsv)
+    if not rows:
+        print("%s has no rows" % args.tsv)
+        return 1
+    need = ["idx", "cum_env", "cum_class", "cum_cmd", "cum_math",
+            "cum_off", "cum_display", "cum_list"]
+    missing = [k for k in need if k not in rows[0]]
+    if missing:
+        print("%s lacks %s" % (args.tsv, ", ".join(missing)))
+        return 1
     x = [r["idx"] for r in rows]
     series = {k: [r[k] for r in rows] for k in
               ("cum_env", "cum_class", "cum_cmd", "cum_math", "cum_off",

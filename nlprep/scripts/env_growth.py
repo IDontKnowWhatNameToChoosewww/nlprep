@@ -60,6 +60,7 @@ def main():
     classes = load_classes()
 
     seen_env, seen_cls, seen_cmd, seen_out = set(), set(), set(), set()
+    seen_unknown = set()      # env names the static table cannot classify
     curve = []
     for i, pid in enumerate(papers, 1):
         try:
@@ -71,13 +72,16 @@ def main():
         seen_env |= envs
         seen_cmd |= cmds
         for e in envs:
-            seen_cls.add(classes.get(e, "unclassified"))
+            if e in classes:
+                seen_cls.add(classes[e])
+            else:
+                seen_unknown.add(e)
         stats = os.path.join(a.run, pid, "normalize_stats.json")
         if os.path.exists(stats):
             doc = json.load(open(stats, encoding="utf-8"))
             seen_out |= set((doc.get("outside_vocabulary") or {}).keys())
         curve.append((i, len(seen_env), len(seen_cls), len(seen_cmd),
-                      len(seen_out)))
+                      len(seen_out), len(seen_unknown)))
 
     if not curve:
         raise SystemExit("no papers read")
@@ -95,6 +99,8 @@ def main():
          "#d62728"),
         ("functional classes of environments", [c[2] for c in curve],
          "#2ca02c"),
+        ("environment names the static table cannot classify",
+         [c[5] for c in curve], "#ff7f0e"),
     ]
     for label, ys, colour in series:
         ax.plot(xs, ys, label=label, color=colour, linewidth=1.6)
@@ -111,11 +117,13 @@ def main():
     fig.savefig(a.out)
 
     marks = [m for m in (100, 200, 400, 600, 800) if m <= len(curve)]
-    print("%6s %10s %10s %10s %10s" % ("papers", "env names", "classes",
-                                       "commands", "outside"))
+    print("%6s %10s %10s %10s %10s %10s"
+          % ("papers", "env names", "classes", "unclassified",
+             "commands", "outside"))
     for m in marks:
         c = curve[m - 1]
-        print("%6d %10d %10d %10d %10d" % (m, c[1], c[2], c[3], c[4]))
+        print("%6d %10d %10d %10d %10d %10d"
+              % (m, c[1], c[2], c[5], c[3], c[4]))
     # new names in the last block of 100 papers: is it flattening?
     for k in (100, 200):
         if len(curve) > k:

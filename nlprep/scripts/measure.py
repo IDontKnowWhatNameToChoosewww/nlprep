@@ -92,7 +92,7 @@ def main(argv=None):
         out.update(r["outside"])
         env.update(r["unknown_envs"])
         stats.update(r["stats"])
-    per = sorted(sum(r["outside"].values()) for r in good)
+    per = sorted(sum(r["outside"].values()) for r in good) or [0]
     res = {
         "corpus": CORPUS, "step": a.step, "papers": len(recs),
         "failed": dict(collections.Counter(r["error"] for r in bad)),

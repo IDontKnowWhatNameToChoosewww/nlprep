@@ -210,7 +210,7 @@ def call_model(cfg: dict, user: str, timeout: int = 180) -> str:
     headers = {}
     if cfg["key"]:
         headers["Authorization"] = "Bearer " + cfg["key"]
-    payload = {"model": cfg["model"], "temperature": 0,
+    payload = {"model": cfg["model"], "temperature": 0, "max_tokens": 4000,
                "messages": [{"role": "system", "content": SYS_PROMPT},
                             {"role": "user", "content": user}],
                "response_format": {"type": "json_object"}}

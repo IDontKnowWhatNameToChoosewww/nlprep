@@ -11,13 +11,14 @@ import os
 import re
 import sys
 
-GTED = "/home/roger/gted"
+GTED = os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(GTED, "nlprep", "scripts"))
 import latex2nl as L  # noqa: E402
 import normalize as N  # noqa: E402
 
 CORPUS = os.path.join(GTED, "newarticle")
-STEP = int(sys.argv[sys.argv.index("--step") + 1]) if "--step" in sys.argv else 14
+STEP = 14          # replaced by main() once the arguments are parsed
 
 SITES = re.compile(r"\\(noindent|quad|qquad|rm|bf|it|sf|tt|sc|em|small|tiny)"
                    r"\s*(\{[^{}]{4,80}\}|\[[^\[\]]{4,80}\])")
@@ -68,11 +69,18 @@ def work(row):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--step", type=int, default=14)
+    ap.add_argument("--workers", type=int, default=os.cpu_count() or 4)
+    a = ap.parse_args()
+    global STEP
+    STEP = a.step
     with open(os.path.join(CORPUS, "manifest.tsv"), encoding="utf-8") as fh:
         next(fh)
         rows = [(p[0], p[5]) for p in (l.rstrip("\n").split("\t") for l in fh)
                 if len(p) >= 6][::STEP]
-    with multiprocessing.Pool(16) as pool:
+    with multiprocessing.Pool(a.workers) as pool:
         recs = pool.map(work, rows, chunksize=4)
     good = [r for r in recs if "error" not in r]
     print("papers=%d errors=%d" % (len(recs), len(recs) - len(good)))

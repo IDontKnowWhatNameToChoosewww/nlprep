@@ -9,8 +9,15 @@ sys.path.insert(0, os.path.join(GTED, "nlprep", "scripts"))
 import normalize as N  # noqa: E402
 
 CORPUS = os.path.join(GTED, "newarticle")
-STEP = int(sys.argv[1]) if len(sys.argv) > 1 else 14
-LIMIT = int(sys.argv[2]) if len(sys.argv) > 2 else 4
+import argparse  # noqa: E402
+
+ap = argparse.ArgumentParser(description=__doc__)
+ap.add_argument("step", nargs="?", type=int, default=14,
+                help="take every STEP-th paper")
+ap.add_argument("limit", nargs="?", type=int, default=4,
+                help="show at most LIMIT diffs")
+a = ap.parse_args()
+STEP, LIMIT = a.step, a.limit
 
 with open(os.path.join(CORPUS, "manifest.tsv"), encoding="utf-8") as fh:
     next(fh)
