@@ -34,7 +34,7 @@ REGEX_RULES = [
     (r"\@… (not \@startsection)", r"\\@(?!startsection)[A-Za-z@]*"),
     (r"\SavedStyle* (mathstyle placeholder)", r"\\SavedStyle[A-Za-z]*"),
     (r"\m@th glued to a letter (\m@thV)", r"\\m@th[A-Za-z]*"),
-    (r"\ifnum\mathgroup=\X (font test)", r"\\ifnum\s*\\[A-Za-z@]+\s*=\s*\\[A-Za-z@]+"),
+    (r"\ifnum\mathgroup=\X (font test)", "_resolve_mathgroup_tests"),
     (r"\the<counter>", r"\\the(?:equation|eqnarray|section"),
     (r"declared register names", r"for name in self.dimension_names"),
     (r"\big/\Big/\bigg/\Bigg (+l/m/r)", r"\\[bB]igg?[lrm]?"),
