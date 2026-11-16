@@ -731,6 +731,30 @@ class Normalizer:
         for name, (left, right) in (("abs", ("|", "|")),
                                     ("norm", (r"\|", r"\|"))):
             body = self._wrap_arg(body, name, left, right)
+        # a delimiter drawn at a chosen size is the delimiter
+        body = self._drop_size_name(body)
+        # the typeset branch of \texorpdfstring is the content
+        body = self._keep_first_of_two(body, "texorpdfstring")
+        # \theequation, \thesection: a counter's value, which the reference
+        # table already carries.  The counter names are listed, because \the is
+        # a prefix of \theorem and \thebibliography.
+        body = re.sub(r"\\the(?:equation|eqnarray|section|subsection|"
+                      r"subsubsection|figure|table|chapter|part|page|"
+                      r"appendix|footnote|enumi|enumii|enumiii|enumiv|"
+                      r"theorem|lemma|definition|proposition|corollary|"
+                      r"remark|example)(?![A-Za-z@])", " ", body)
+        # text ligatures that arrive as commands
+        body = re.sub(r"\\ae(?![A-Za-z@])", "\u00e6", body)
+        body = re.sub(r"\\oe(?![A-Za-z@])", "\u0153", body)
+        body = re.sub(r"\\aa(?![A-Za-z@])", "\u00e5", body)
+        body = re.sub(r"\\o(?![A-Za-z@])", "\u00f8", body)
+        # \SREF34 is a section reference the paper never defines; the section
+        # sign is what it prints, and \S is the same sign
+        body = re.sub(r"\\SREF(?![A-Za-z@])", "\u00a7", body)
+        body = re.sub(r"\\S(?![A-Za-z@])", "\u00a7", body)
+        # a vertical rule with its dimensions carries no words
+        body = self._drop_arg_cmd(body, "vrule", limit=0)
+        body = re.sub(r"\\nobreak(?![A-Za-z@])", " ", body)
         # an accent over a base: the last group is the content, what precedes it
         # only says how to draw it
         for cmd in ("accentset", "underaccent"):
@@ -1369,6 +1393,35 @@ class Normalizer:
             inner = body[m.end(): end - 1]
             body = body[:m.start()] + left + inner + right + body[end:]
 
+    def _drop_size_name(self, body: str) -> str:
+        """``\\big(``, ``\\Bigl[``, ``\\Biggr|``: the delimiter is the content.
+
+        These are sizing wrappers around one delimiter, and all six sizes are
+        the same word to a reader.
+        """
+        return re.sub(r"\\[bB]igg?[lrm]?(?![A-Za-z@])\s*", "", body)
+
+    def _keep_first_of_two(self, body: str, name: str) -> str:
+        """``\\texorpdfstring{tex}{pdf}``: the typeset one is the content."""
+        pat = re.compile(r"\\" + name + r"(?![A-Za-z@])\s*(\{)")
+        while True:
+            m = pat.search(body)
+            if not m:
+                return body
+            first = L.find_group_end(body, m.start(1))
+            if first is None:
+                return body
+            second = first
+            while second < len(body) and body[second] in " \t\n":
+                second += 1
+            if second < len(body) and body[second] == "{":
+                end = L.find_group_end(body, second)
+                if end is None:
+                    return body
+                second = end
+            body = (body[:m.start()] + body[m.start(1) + 1: first - 1]
+                    + body[second:])
+
     def _unwrap_last_arg(self, body: str, name: str) -> str:
         """``\\scalebox{0.7}{x}`` -> ``x`` (drop the size, keep the content).
 
@@ -1851,6 +1904,15 @@ def _toy_cases() -> List[Tuple[str, str, str, "callable"]]:
         ("absolute value and norm survive",
          "", "We have $\\abs{x}$ and $\\norm{y}$.",
          lambda o: "|x|" in o and "\\|y\\|" in o and "abs" not in o),
+        ("a sized delimiter keeps the delimiter",
+         "", "Take $\\big(A\\Bigr)B$ here.",
+         lambda o: "(" in o and ")" in o and "big" not in o.lower()),
+        ("the typeset branch of texorpdfstring survives",
+         "", "We study \\texorpdfstring{$G$}{G}-bundles.",
+         lambda o: "$G$" in o and "texorpdfstring" not in o),
+        ("a counter value goes, a theorem name stays",
+         "", "By (\\theequation) and \\theorem{} here.",
+         lambda o: "theequation" not in o and "\\theorem" in o),
         # a number inside braces is content, not a length: this rule deleted
         # every {2} in the corpus for a while
         ("a number in braces survives",

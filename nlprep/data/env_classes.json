@@ -111,7 +111,9 @@
    "eqnarray",
    "eqnarray*",
    "displaymath",
-   "subequations"
+   "subequations",
+   "alignat",
+   "alignat*"
   ],
   "inner_display": [
    "split",
@@ -119,8 +121,6 @@
    "gathered",
    "multlined",
    "alignedat",
-   "alignat",
-   "alignat*",
    "subarray"
   ],
   "grid": [
