@@ -141,10 +141,57 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 1. **`\mathbbe`(91 次)、`\Set`(42 次) 没被展开**。这两个占了 20 篇剩余词表外的 74%。
    要么定义没被读到（`\input` 链断、`.sty` 没找到），要么读到了但被自引用/环拒绝。
    **这是下一个该查的**。
-2. **人工答案只有 31 条**。模型 93% 的准确率建立在 15 条评分项上，1 条错误就是 7 个
-   百分点。全量跑之前应扩到 100 条以上。
+2. **人工答案只有 35 条**（可比较 31 条）。模型 93% 的准确率建立在 15 条评分项上，1 条
+   错误就是 7 个百分点。扩法见 §6.1。
 3. **`\xymatrixrowsep`/`xymatrixcolsep`（4 次）**：`\xymatrix` 的选项参数没跳过，一行正则。
 4. **`\section*` 的星号**没识别，`\section*{Intro}` 留在正文里。
+
+### 6.1 怎么扩人工答案
+
+**三个答案库，各管一件事**
+
+| 库 | 管什么 | 现在 | 谁读 |
+|:--|:--|:--|:--|
+| `data/judgements_roles.json` | 公式角色 constraint / proposition | 35 条，全答 | `roles.py --judgements` |
+| `data/judgements.json` | 并置读法 apply / multiply / label / index | 388 条，全答 | `lexicon.py --judgements` |
+| `data/name_answers.json` | 命令名 | 18 全局 + 6 按篇 | `normalize.py` 的 `NameTable` |
+
+**扩 roles（当前最该做的）**
+
+```bash
+# 1. 导出候选，每条自带锚定窗口（上一句 / 目标句 / 下一句）
+python3 nlprep/scripts/roles.py /tmp/run/<id>/formulas.json \
+        /tmp/run/<id>/sentences.jsonl -o /tmp/x.json --todo /tmp/t_<id>.json
+
+# 2. 把几篇的 items 合成一个文件，按优先级挑
+# 3. 人逐条填 answer / introducer / note
+# 4. 追加进 data/judgements_roles.json 的 items（字段与 --todo 输出一致），
+#    保留 instructions / allowed_answers / answer_meaning 三个键
+# 5. 校验
+python3 nlprep/scripts/roles.py --self-test
+python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
+```
+
+**挑哪些条目答**：优先答"模型与机械规则不一致"和"模型说 unsure"的，随机抽的收益低得多。
+按 `unit` 分层，避免全落在同一篇。
+
+**回答的约定**（这是上一轮踩过的坑）：限制已有变量范围的 → `constraint`；
+给对象命名/定义、或断言某事的 → `proposition`；句子不表态 → `unsure`。
+判定依据写进 `note`，`introducer` 填决定性的那两三个词。
+
+**规矩**
+
+- 标注时**不能先看模型答案**，否则不构成对照；
+- 示例集与评分集**不可重叠**（`ask_roles --compare` 按 `fid` 奇偶切分，一半进示例、一半评分）；
+- 不要覆盖 `nlprep/out/<论文>/` 里的 `judgements*.json`、`sentence_answers.json`——那是既有
+  答案，重跑会让公式 id 位移、判定挂到别的公式上；
+- 改 `data/*.json` 之后跑一次对应的 `--self-test`，确认没破坏读取。
+
+**工作量**（估算，未实测）：一条要读三句话，20–40 秒；35 → 100 条约半小时到 45 分钟，
+到 200 条约 1.5 小时。
+
+**另一条路（要标注清楚）**：先让模型预填、人只做纠正，快 3–5 倍。但这样得到的就不再是
+独立对照，只能用于"扩覆盖面"，不能用来证明模型准确率——两者要分开存、分开报。
 
 ---
 
