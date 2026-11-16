@@ -167,7 +167,11 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 2. **`\xymatrixrowsep`/`xymatrixcolsep`（4 次）**：`\xymatrix` 的选项参数没跳过，一行正则。
 3. **文档命令没归类**：`\symbolfootnote`、`\crefrange`、`\Needspace`、`\dedicatory`
    （1–3 次各一）该按 `BARE_ONE` 丢掉，`\crefrange` 还应该先变成 REF 占位符。
-4. **`\section*` 的星号**没识别，`\section*{Intro}` 留在正文里。
+4. **词表该从 `tex_names.json` 补一批**：`\Im`、`\Re`、`\mho`、`\ncong` 等 TeX 已经判了
+   类，但词表里没有——`lexicon.py` 现在把它们报成"词表外但有判定"，只有并置解析仍按
+   未知处理。补进词表要先定这些类的语义（TeX 的 atom 类是排版分类：`\Bbbk` 是 close、
+   `\Re` 是 binop），不能直接照搬。
+5. **`\section*` 的星号**没识别，`\section*{Intro}` 留在正文里。
 
 ### 6.1 怎么扩人工答案
 
@@ -330,7 +334,7 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 | 11-16 | 定义不当问题问、去掉只有公式的句子、驱动入库 | `e6d7dca` |
 | 11-16 | 提示词写对约定、三类残留清理 | `8282a16` |
 | 11-16 | 单 token 参数 | `32763fc` |
-| 11-16 | 第二轮：`\DeclareMathAlphabet`、`diagram` 两个阶段都认、答案来源并列、`\Set` 进词表、细间距删除不再造名字、`\\` 不再读成命令、TeX 补判 9 个名字 | `95dcf1b` |
+| 11-16 | 第二轮：`\DeclareMathAlphabet`、`diagram` 两个阶段都认、答案来源并列、`\Set` 进词表、细间距删除不再造名字、`\\` 不再读成命令、TeX 补判 9 个名字 | `2330edb` |
 | 11-16 | 第二轮：角色答案带论文（`paper`+`fid`）、`--check-answers`、答案 35 → 145 | `8dc4311` |
 
 ---

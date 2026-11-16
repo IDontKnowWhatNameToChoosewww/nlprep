@@ -28,6 +28,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)              # nlprep/
 DATA = os.path.join(ROOT, "data")
 
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import latex2nl as L                      # noqa: E402  (the answer tables)
+
 
 def first_existing(*paths):
     """First path that exists, else the last one (so errors name a real place)."""
@@ -51,6 +56,11 @@ BARE_WORD_RE = re.compile(r"[A-Za-z]{2,}\Z")
 #: token kinds that end adjacency and carry no operand of their own
 BREAK_KINDS = {"relation", "arrow", "logic", "binop", "punct", "colon",
                "fence", "sep", "ellipsis", "separator", "text", "other"}
+
+#: names TeX, or a person, has already classified.  The word table is the LaTeX
+#: layer, and a name it lacks is not automatically a question: \Im, \Re, \mho,
+#: \ncong all have a decision on file.
+ANSWERED_ELSEWHERE = L.ANSWERED_COMMANDS
 
 
 class Lexicon:
@@ -552,7 +562,13 @@ def build_paper_lexicon(formulas, lex, previous=None):
         },
         "constructions": _ordered(constructions),
         "operators": dict(operators.most_common()),
-        "unknown_commands": {k: v for k, v in sorted(unknown.items())},
+        # a name the word table lacks but TeX, or a person, has classified is
+        # not an open question: it is a gap in the table, and it is reported as
+        # its own list rather than mixed in with the names nobody knows
+        "unknown_commands": {k: v for k, v in sorted(unknown.items())
+                             if k.lstrip("\\") not in ANSWERED_ELSEWHERE},
+        "known_outside_the_table": {k: v for k, v in sorted(unknown.items())
+                                    if k.lstrip("\\") in ANSWERED_ELSEWHERE},
         "symbols": {k: symbols[k] for k in sorted(
             symbols, key=lambda s: (-symbols[s]["count"], s))},
     }
@@ -771,6 +787,13 @@ def _self_test():
             "f(x", "\\begin{cases}1,&x>0,\\\\0,&<TXT1>.\\end{cases}", "")
     check("unknown command reported", "\\weirdop" in r["unknown_commands"],
           str(r["unknown_commands"]))
+    # a name TeX has classified is a gap in the word table, not an open
+    # question: \ncong is a relation in tex_names.json
+    r2 = run("a \\ncong b")
+    check("a name classified elsewhere is not called unknown",
+          "\\ncong" not in r2["unknown_commands"]
+          and "\\ncong" in r2["known_outside_the_table"],
+          str((r2["unknown_commands"], r2["known_outside_the_table"])))
     check("unbalanced input does not crash", True)
 
     print("[7] export and merge")
@@ -905,6 +928,9 @@ def main(argv=None):
         if not c["reading"]:
             print("    %-22s x%-3d default=%-8s %s"
                   % (key, c["count"], c["default"], c["example"]))
+    if result["known_outside_the_table"]:
+        print("classified elsewhere  : %s (TeX or an answer knows them, the word "
+              "table does not)" % ", ".join(result["known_outside_the_table"]))
     if result["unknown_commands"]:
         print("unknown commands      : %s" % ", ".join(result["unknown_commands"]))
     print("written               : %s" % out)
