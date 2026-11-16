@@ -2067,7 +2067,10 @@ class LatexToNL:
                     break
                 em = find_env_end(body, m.end(), env)
                 if em is None:
-                    body = body[: m.start()]
+                    # unclosed: drop the opening marker only.  Cutting the body
+                    # here deleted every sentence after an unclosed \begin{figure}.
+                    body = body[: m.start()] + " " + body[m.end():]
+                    self._note("unclosed", env)
                     break
                 body = body[: m.start()] + " " + body[em.end():]
         return body
@@ -2269,9 +2272,26 @@ class LatexToNL:
         inner = content[env_m.end(): em.start()]
         parts = [p for p in re.split(r"\\item(?![A-Za-z])", inner)
                  if collapse_ws(p)]
+        # whatever came before the first \item is prose, not an item: it used
+        # to be numbered as item 1 and shift every label.  The text sits both
+        # before \begin{...} and between the marker and the first \item.
+        lead_parts = []
+        if collapse_ws(content[:env_m.start()]):
+            lead_parts.append(collapse_ws(content[:env_m.start()]))
+        first = re.search(r"\\item(?![A-Za-z])", inner)
+        if first is not None:
+            pre = collapse_ws(inner[:first.start()])
+            if pre:
+                lead_parts.append(pre)
+            inner = inner[first.start():]
+            parts = [p for p in re.split(r"\\item(?![A-Za-z])", inner)
+                     if collapse_ws(p)]
+        lead = "\n".join(lead_parts)
         tail = content[em.end():]
         if collapse_ws(re.sub(r"\\end\{" + re.escape(env) + r"\}", "", tail)):
             parts.append(tail)
+        if lead:
+            parts.insert(0, lead)
         return parts if parts else [content]
 
     # -- stage: one unit -> sentences -----------------------------------
@@ -2427,7 +2447,10 @@ class LatexToNL:
         text = re.sub(r"\\(cite[pt]?|nocite|parencite|textcite|autocite"
                       r"|citeauthor|citeyear|citep|citet)\*?\s*"
                       r"(?:\[[^\]]*\]\s*){0,2}\{([^}]*)\}", cite_repl, text)
-        text = re.sub(r"\\(url|href)\s*\{([^}]*)\}", lambda m: m.group(2), text)
+        # \href{url}{text}: the URL is the link target, the text is the content.
+        text = re.sub(r"\\href\s*\{([^{}]*)\}\s*\{([^{}]*)\}",
+                      lambda m: m.group(2), text)
+        text = re.sub(r"\\url\s*\{([^{}]*)\}", lambda m: m.group(1), text)
         return text
 
     # -- stage: formula -> placeholder ----------------------------------

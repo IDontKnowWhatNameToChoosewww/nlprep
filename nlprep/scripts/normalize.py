@@ -698,6 +698,13 @@ class Normalizer:
     UNWRAP_ONE = ("ensuremath", "enquote", "emph", "textnormal",
                   "reflectbox", "ThisStyle", "ooalign")
 
+    #: declarers whose argument is a *name*, not a group: \newlength\bshft,
+    #: \newif\if@submit.  Consuming a following control sequence as a "second
+    #: argument" is how \newif\if@submit used to leave "@submit" in the prose.
+    NAME_ONLY_DECL = ("newlength", "newdimen", "newskip", "newcount", "newtoks",
+                      "newsavebox", "newbox", "newif", "chardef",
+                      "mathchardef", "newfont")
+
     #: commands that take no argument at all: the name goes, the text after it
     #: stays.  ``\!{+}`` used to lose the ``+`` by being treated as a command
     #: with one argument.
@@ -735,7 +742,9 @@ class Normalizer:
         for cmd in self.NO_ARG_DROP:
             body = self._drop_arg_cmd(body, cmd, limit=0)
         for cmd in self.BARE_ONE:
-            body = self._drop_arg_cmd(body, cmd)
+            # the name of the list says "bare one": one group, not three.
+            # With three, {\color{red}{Main Theorem}} lost "Main Theorem".
+            body = self._drop_arg_cmd(body, cmd, limit=1)
         for cmd in self.BARE_DROP:
             body = re.sub(r"\\" + cmd + r"(?![A-Za-z@])", " ", body)
         # \nicefrac{a}{b} is a fraction; \frac is its closest equivalent and
@@ -878,7 +887,7 @@ class Normalizer:
         if body[max(0, m.start() - 12): m.start()].rstrip().endswith("\\begin{"):
             return body                      # a real environment, handled below
         end = re.search(r"\\end\{thebibliography\}", body[m.end():])
-        cut = m.end() + end.start() if end else len(body)
+        cut = m.end() + end.end() if end else len(body)
         self.stats["bibliography_bare"] += 1
         return body[:m.start()] + " " + body[cut:]
 
@@ -895,24 +904,32 @@ class Normalizer:
                     if not m:
                         break
                     i = m.end()
-                    n = 0
-                    while n < 6:                       # up to six arguments
+                    # How many arguments to swallow is a property of the
+                    # declarer, not of the text: \newcommand takes two groups,
+                    # \newlength takes one control sequence.  Swallowing "up to
+                    # six of anything" ate the \section or \begin that
+                    # followed a definition.
+                    if cmd in self.NAME_ONLY_DECL:
                         j = i
                         while j < len(body) and body[j] in " \t\n":
                             j += 1
-                        if j < len(body) and body[j] in "{[":
-                            end = L.find_group_end(body, j)
-                            if end is None:
-                                break
-                            i = end
-                            n += 1
-                            continue
-                        if j < len(body) and body[j] == "\\":
-                            k = L.skip_control_sequence(body, j)
-                            i = k
-                            n += 1
-                            continue
-                        break
+                        m2 = re.match(r"\\[A-Za-z@]+", body[j:])
+                        if m2:
+                            i = j + m2.end()
+                    else:
+                        n = 0
+                        while n < 2:                   # two groups at most
+                            j = i
+                            while j < len(body) and body[j] in " \t\n":
+                                j += 1
+                            if j < len(body) and body[j] in "{[":
+                                end = L.find_group_end(body, j)
+                                if end is None:
+                                    break
+                                i = end
+                                n += 1
+                                continue
+                            break
                     self.stats["definition_dropped:" + cmd] += 1
                     body = body[:m.start()] + " " + body[i:]
                     pos = m.start()
