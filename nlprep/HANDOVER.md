@@ -196,14 +196,19 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 
 ### 6.0 待判的队列（跑一遍 20 篇就能重新数出来）
 
-| 队列 | 20 篇里的量 | 落在哪 | 谁来答 |
-|:--|--:|:--|:--|
-| 公式角色候选 | **1127 条**（18 篇） | `out/<p>/role_todo.json` | 人 / 模型 → `data/judgements_roles.json` |
-| `\text{...}` 槽没有角色 | **240 条**（252 个不同短语，16 篇） | `out/<p>/slot_todo.json` | 人 / 模型 → `data/slot_roles.json` |
-| 句子边界（句号 + 非大写等） | **87 条**（17 篇） | `out/<p>/sentence_todo.json` | 人 / 模型 → `sentence_answers.json` |
-| display 结尾标点/大小写不一致 | 34 行（10 篇） | `out/<p>/unresolved.log` | 同上，先看是不是真错 |
-| tokenisation 不是无损 | **197 行（10 篇）** | `out/<p>/unresolved.log` | **这是缺陷**，见下 |
-| 命令不认识 | 1（`\notequiv`，论文笔误） | 同上 | 不用答 |
+下面"现在"这一列是**修完 §6.1 之后**的实测（2026-11-16 晚，`run_corpus --step 280 --limit 20`）。
+带上"修前"是为了说明为什么有的数字**变大**：原来漏成正文的公式结构现在被认出来了，
+候选自然变多——这是变好，不是变坏。
+
+| 队列 | 修前 | 现在 | 落在哪 | 谁来答 |
+|:--|--:|--:|:--|:--|
+| 公式角色候选 | 1127（18 篇） | **1166（19 篇）** | `out/<p>/role_todo.json` | 人 / 模型 → `data/judgements_roles.json` |
+| `\text{...}` 槽没有角色 | 240（16 篇） | **264（16 篇）** | `out/<p>/slot_todo.json` | 人 / 模型 → `data/slot_roles.json` |
+| 句子边界（句号 + 非大写等） | 87（17 篇） | **81（17 篇）** | `out/<p>/sentence_todo.json` | 人 / 模型 → `sentence_answers.json` |
+| display 结尾标点/大小写不一致 | 34 行 | **34 行** | `out/<p>/unresolved.log` | 同上，先看是不是真错 |
+| tokenisation 不是无损 | 197 行 | **0** | — | 已修，见 §6.1 |
+| 正文里残留的 LaTeX | 2904 次 / 137 名 | **138 次 / 35 名** | `out/<p>/sentences.jsonl` | 长尾，见 §6.1 |
+| 命令不认识 | 1 | 1（`\notequiv`） | `unresolved.log` | 论文笔误，不用答 |
 
 **最该先做的两件**：
 
@@ -211,23 +216,37 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
    已经导好 60 条（13 篇，30 constraint + 30 proposition，每篇最多 5 条、每单元 1 条，
    已答的排除），配一份可读的 `reports/roles_sheet_human.md`。填完
    `roles.py --merge-answers` 合并，`--check-answers` 校验。
-2. **text slot 的角色**（240 条）。这是第二大的"未知"，比角色更靠近词表外的语义：
+2. **text slot 的角色**（264 条）。这是第二大的"未知"，比角色更靠近词表外的语义：
    `\text{no tangent map at}`、`\text{be the smallest}` 这种短语到底是谓词、关系还是标签，
    现在没有答案表就按"无角色"记着。接口现成：`data/slot_roles.json`。
 
 ### 6.1 待修的（代码）
 
-1. **tokenisation 不是无损**（197 行 / 10 篇）：切出来的 token 拼不回原句。先分类——是
-   中文/全角字符、`&`、还是数学里的特殊符号——再决定是修 tokenizer 还是白名单。
-   这条影响下游喂 CCG/SPRING，优先级最高。
-2. **`\section*` 的星号**没识别，`\section*{Intro}` 留在正文里（一行正则）。
-3. **词表里还有几百个 TeX 判过类、但 20 篇里没出现过的名字**（`\apprge`、`\Vdash`…）。
+1. ~~tokenisation 不是无损~~ **已修**。根因是一个字符：`TOKEN_RE` 的最后一条是 `[^\w\s]`，
+   而 `\w` 包含下划线，于是 `_` 落到"任何规则都不匹配"，被静默删掉——`x_1` 切成 `x 1`，
+   197 句往返校验全失败。改成 `[^\s]`（其余非空白字符各自成 token）后 197 → **0**。
+2. ~~`\section*` 的星号~~ **不是问题**（原记录有误）。`normalize` 保留 `\section{...}` 是
+   设计如此（结构要给下一段用），`latex2nl` 的标题正则本来就带 `\*?`；1708.05648 的
+   18 个 `\subsubsection*` 全部变成句子的 `section` 元数据，没有一句把标题漏进正文。
+3. **容器标记的三处泄漏，已修**（正文里残留的 LaTeX 2904 → 138 次）：
+   - `\begin{statement}{proof}[Proof of …]` 只剥命令名，`{proof}[…]` 留在句首（55 句）；
+   - `\begin{list}{enumerate}` 的 `{enumerate}` 成了列表第一项，于是每个列表都贡献一句
+     `{enumerate}`；顺带把 `\item[(i)]` 的方括号去掉，读作 `(i)`；
+   - `\begin{diagram}` 不在公式里时（texdraw 图），整块图变成正文——**108 句全是
+     `\move`/`\bsegment`/`\special` 坐标**。现在图是一条 `diagram` 记录，正文只剩占位符。
+     真正原因是 display 里的空行被当成段落分隔，把 `\begin{display}` 和 `\end{display}`
+     切开了；另外 `\special{…}`（LAMS-TeX 画图指令）在 `normalize` 里连参数丢掉了。
+4. **正文里还剩 138 次 LaTeX**（35 个名字）：`\SREF` 36（论文自己的宏，定义形式没读到）、
+   `\label` 19（正文里的 `\label` 没被剥）、`\bullet` 15、`\mathbf` 6、`\log`/`\hbox` 各 4。
+   长尾，逐个看一眼再修。
+5. **词表里还有几百个 TeX 判过类、但 20 篇里没出现过的名字**（`\apprge`、`\Vdash`…）。
    出现再补，补的规则按语义不按 atom 类（§6.4、§8 末条）。
-4. **`\symbolfootnote`/`\dedicatory` 的正文被故意丢掉**（73 词，§5）。要留就得同时改
+6. **`\symbolfootnote`/`\dedicatory` 的正文被故意丢掉**（73 词，§5）。要留就得同时改
    `\footnote`、`\thanks`、`\dedication` 的既有决定。
-5. **全语料只跑过 `normalize`**（`measure.py` 只做不动点和词表外）。四段串联跑满 5614 篇
-   从没做过，`latex2nl`/`lexicon`/`roles` 在长尾论文上的崩溃点还没暴露。`run_corpus.py`
-   支持 `--step 1`，按 0.5s/篇约 45 分钟。
+7. **全语料四段串联**：`run_corpus.py` 现在有 `--jobs N`（真并行，每篇独立进程）和
+   `--cleanup`（记录完就删该篇输出；不删 5614 篇约 9GB）。所以
+   `--step 1 --limit 100000 --jobs 8 --cleanup` 约 15 分钟能跑完。这一轮试跑过一次，但
+   中途改了代码所以作废，**要用当前代码重跑一次**才是干净基线。
 
 ### 6.2 怎么扩人工答案
 

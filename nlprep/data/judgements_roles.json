@@ -46,7 +46,8 @@
   },
   "convention": "proposition: the formula is what the sentence defines or names, or what it asserts. constraint: the formula is a condition, a range or a membership that a let/assume/suppose/with/such that/if/for each clause imposes. unsure: the window does not settle it.",
   "key": "paper + fid. A formula id is unique inside one paper only, so an answer is applied only to the paper it was recorded for; roles.py --paper-id defaults to the directory holding formulas.json.",
-  "provenance": "The 35 items marked by 'person' were read by the paper's reader and are the only independent check on a model. The 110 marked by 'assistant:deepseek-flash (2026-11-16)' were labelled by an assistant against anchor windows cut by roles.py, without seeing any model's answers to these items: they measure cross-model agreement, not human accuracy, and must be reported separately."
+  "provenance": "The 35 items marked by 'person' were read by the paper's reader and are the only independent check on a model. The 110 marked by 'assistant:deepseek-flash (2026-11-16)' were labelled by an assistant against anchor windows cut by roles.py, without seeing any model's answers to these items: they measure cross-model agreement, not human accuracy, and must be reported separately.",
+  "reanchored": "formula ids moved when the container/tokeniser fixes changed what is extracted; answers were re-anchored only where exactly one formula with the same body in the same unit existed"
  },
  "items": [
   {
@@ -1207,7 +1208,7 @@
   {
    "group": "assume that | =",
    "block": "c:str3",
-   "fid": "MATH2124",
+   "fid": "MATH2149",
    "sid": "s867",
    "unit": "c:str3",
    "speech_act": "assumption",
@@ -1219,12 +1220,13 @@
    "paper": "1808.01468",
    "note": "hypothesis on the ball",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH2124"
   },
   {
    "group": "note that | ∈",
    "block": "c:str3",
-   "fid": "MATH2125",
+   "fid": "MATH2150",
    "sid": "s867",
    "unit": "c:str3",
    "speech_act": "assumption",
@@ -1236,12 +1238,13 @@
    "paper": "1808.01468",
    "note": "assertion about pi_L",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH2125"
   },
   {
    "group": "assume that | =",
    "block": "c:str4",
-   "fid": "MATH2152",
+   "fid": "MATH2177",
    "sid": "s885",
    "unit": "c:str4",
    "speech_act": "assumption",
@@ -1253,12 +1256,13 @@
    "paper": "1808.01468",
    "note": "hypothesis on the ball",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH2152"
   },
   {
    "group": "let | ∈",
    "block": "cor:maxs",
-   "fid": "MATH953",
+   "fid": "MATH965",
    "sid": "s356",
    "unit": "cor:maxs",
    "speech_act": "definition",
@@ -1270,12 +1274,13 @@
    "paper": "1808.01468",
    "note": "membership of y",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH953"
   },
   {
    "group": "let and | ∈",
    "block": "cor:maxs",
-   "fid": "MATH954",
+   "fid": "MATH966",
    "sid": "s356",
    "unit": "cor:maxs",
    "speech_act": "definition",
@@ -1287,12 +1292,13 @@
    "paper": "1808.01468",
    "note": "membership of zeta",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH954"
   },
   {
    "group": "let | ∈",
    "block": "cor:mins",
-   "fid": "MATH887",
+   "fid": "MATH899",
    "sid": "s332",
    "unit": "cor:mins",
    "speech_act": "definition",
@@ -1304,7 +1310,8 @@
    "paper": "1808.01468",
    "note": "membership of y",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH887"
   },
   {
    "group": "such that | ∈",
@@ -1360,7 +1367,7 @@
   {
    "group": "that and | =",
    "block": "eq: 1,1 case I",
-   "fid": "MATH3161",
+   "fid": "MATH3162",
    "sid": "s1252",
    "unit": "eq: 1,1 case I",
    "speech_act": "assumption",
@@ -1372,12 +1379,13 @@
    "paper": "1901.04848",
    "note": "second assumed equality",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH3161"
   },
   {
    "group": "assume that | ∈",
    "block": "eq:Phi2",
-   "fid": "MATH1789",
+   "fid": "MATH1790",
    "sid": "s717",
    "unit": "eq:Phi2",
    "speech_act": "assumption",
@@ -1389,7 +1397,8 @@
    "paper": "1901.04848",
    "note": "membership assumed",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH1789"
   },
   {
    "group": "first that | =",
@@ -1666,7 +1675,7 @@
   {
    "group": "suppose | ∈",
    "block": "eqn:globalsectionpq",
-   "fid": "MATH650",
+   "fid": "MATH653",
    "sid": "s205",
    "unit": "eqn:globalsectionpq",
    "speech_act": "assumption",
@@ -1678,7 +1687,8 @@
    "paper": "2011.07716",
    "note": "hypothesis on the orbits",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH650"
   },
   {
    "group": "a hyperplane | ⊂",
@@ -1700,7 +1710,7 @@
   {
    "group": "over over | ∈",
    "block": "eqn:imageofphi",
-   "fid": "MATH795",
+   "fid": "MATH801",
    "sid": "s258",
    "unit": "eqn:imageofphi",
    "speech_act": "definition",
@@ -1712,12 +1722,13 @@
    "paper": "2011.07716",
    "note": "membership of the point",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH795"
   },
   {
    "group": "a point | ∈",
    "block": "lemma:uniquedescent",
-   "fid": "MATH460",
+   "fid": "MATH463",
    "sid": "s154",
    "unit": "lemma:uniquedescent",
    "speech_act": "assumption",
@@ -1729,12 +1740,13 @@
    "paper": "2011.07716",
    "note": "membership of the point",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH460"
   },
   {
    "group": "point with | ≠",
    "block": "lemma:uniquedescent",
-   "fid": "MATH461",
+   "fid": "MATH464",
    "sid": "s154",
    "unit": "lemma:uniquedescent",
    "speech_act": "assumption",
@@ -1746,12 +1758,13 @@
    "paper": "2011.07716",
    "note": "condition on the character",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH461"
   },
   {
    "group": "suppose | ≠",
    "block": "proof#64",
-   "fid": "MATH516",
+   "fid": "MATH519",
    "sid": "s170",
    "unit": "proof#64",
    "speech_act": "assumption",
@@ -1763,7 +1776,8 @@
    "paper": "2011.07716",
    "note": "hypothesis on the group order",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH516"
   },
   {
    "group": "let | ⊂",
@@ -1972,7 +1986,7 @@
   {
    "group": "let | ⊂",
    "block": "gluing error senza rate",
-   "fid": "MATH810",
+   "fid": "MATH804",
    "sid": "s209",
    "unit": "gluing error senza rate",
    "speech_act": "definition",
@@ -1984,12 +1998,13 @@
    "paper": "2206.12386",
    "note": "defines E_eps",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH810"
   },
   {
    "group": "let and | ⊂",
    "block": "gluing error senza rate",
-   "fid": "MATH811",
+   "fid": "MATH805",
    "sid": "s209",
    "unit": "gluing error senza rate",
    "speech_act": "definition",
@@ -2001,12 +2016,13 @@
    "paper": "2206.12386",
    "note": "defines the rescaled set",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH811"
   },
   {
    "group": "with boundary | ∈",
    "block": "lemma boundary concentration",
-   "fid": "MATH693",
+   "fid": "MATH687",
    "sid": "s175",
    "unit": "lemma boundary concentration",
    "speech_act": "definition",
@@ -2018,12 +2034,13 @@
    "paper": "2206.12386",
    "note": "condition on the open set",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH693"
   },
   {
    "group": "and let | =",
    "block": "lemma boundary concentration",
-   "fid": "MATH694",
+   "fid": "MATH688",
    "sid": "s175",
    "unit": "lemma boundary concentration",
    "speech_act": "definition",
@@ -2035,12 +2052,13 @@
    "paper": "2206.12386",
    "note": "defines f_hat",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH694"
   },
   {
    "group": "let | ≥",
    "block": "lemma lions",
-   "fid": "MATH292",
+   "fid": "MATH286",
    "sid": "s83",
    "unit": "lemma lions",
    "speech_act": "definition",
@@ -2052,12 +2070,13 @@
    "paper": "2206.12386",
    "note": "range of n",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH292"
   },
   {
    "group": "let | ∈",
    "block": "lemma lions",
-   "fid": "MATH293",
+   "fid": "MATH287",
    "sid": "s83",
    "unit": "lemma lions",
    "speech_act": "definition",
@@ -2069,7 +2088,8 @@
    "paper": "2206.12386",
    "note": "range of p",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH293"
   },
   {
    "group": "suppose | =",
@@ -2261,7 +2281,7 @@
   {
    "group": "such that | ∈",
    "block": "GeneralRZ",
-   "fid": "MATH197",
+   "fid": "MATH198",
    "sid": "s113",
    "unit": "GeneralRZ",
    "speech_act": "definition",
@@ -2273,12 +2293,13 @@
    "paper": "2307.14871",
    "note": "lacunarity condition",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH197"
   },
   {
    "group": "let | ∈",
    "block": "decSmueq",
-   "fid": "MATH1355",
+   "fid": "MATH1359",
    "sid": "s529",
    "unit": "decSmueq",
    "speech_act": "definition",
@@ -2290,12 +2311,13 @@
    "paper": "2402.19174",
    "note": "defines the module",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH1355"
   },
   {
    "group": "given by | ∈",
    "block": "decompnoneq",
-   "fid": "MATH781",
+   "fid": "MATH785",
    "sid": "s321",
    "unit": "decompnoneq",
    "speech_act": "definition",
@@ -2307,12 +2329,13 @@
    "paper": "2402.19174",
    "note": "defines R as a span",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH781"
   },
   {
    "group": "operator on | ≅",
    "block": "decompnoneq",
-   "fid": "MATH791",
+   "fid": "MATH795",
    "sid": "s326",
    "unit": "decompnoneq",
    "speech_act": "definition",
@@ -2324,7 +2347,8 @@
    "paper": "2402.19174",
    "note": "identifies the module up to isomorphism",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH791"
   },
   {
    "group": "let | ≥",
@@ -2346,7 +2370,7 @@
   {
    "group": "let | ≥",
    "block": "decomposition_thm_2",
-   "fid": "MATH644",
+   "fid": "MATH648",
    "sid": "s263",
    "unit": "decomposition_thm_2",
    "speech_act": "definition",
@@ -2358,7 +2382,8 @@
    "paper": "2402.19174",
    "note": "range of n and k",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH644"
   },
   {
    "group": "form where | ∈",
@@ -2380,7 +2405,7 @@
   {
    "group": "let | ∈",
    "block": "conj-1",
-   "fid": "MATH1078",
+   "fid": "MATH1079",
    "sid": "s424",
    "unit": "conj-1",
    "speech_act": "definition",
@@ -2392,12 +2417,13 @@
    "paper": "2410.11622",
    "note": "the ring the functions live in",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH1078"
   },
   {
    "group": "assume that | ∈",
    "block": "conj-1",
-   "fid": "MATH1080",
+   "fid": "MATH1081",
    "sid": "s424",
    "unit": "conj-1",
    "speech_act": "definition",
@@ -2409,7 +2435,8 @@
    "paper": "2410.11622",
    "note": "condition on the monomial",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH1080"
   },
   {
    "group": "let | ⊂",
@@ -2431,7 +2458,7 @@
   {
    "group": "let | =",
    "block": "lem-1",
-   "fid": "MATH841",
+   "fid": "MATH842",
    "sid": "s334",
    "unit": "lem-1",
    "speech_act": "definition",
@@ -2443,7 +2470,8 @@
    "paper": "2410.11622",
    "note": "defines w_0",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH841"
   },
   {
    "group": "and let | ∈",
@@ -2465,7 +2493,7 @@
   {
    "group": "let | ⊂",
    "block": "prop-mathieu2",
-   "fid": "MATH1059",
+   "fid": "MATH1060",
    "sid": "s414",
    "unit": "prop-mathieu2",
    "speech_act": "definition",
@@ -2477,7 +2505,8 @@
    "paper": "2410.11622",
    "note": "defines A(K)",
    "by": "assistant:deepseek-flash (2026-11-16)",
-   "source": "assistant"
+   "source": "assistant",
+   "reanchored_from": "MATH1059"
   }
  ]
 }
