@@ -50,6 +50,7 @@ Only the Python standard library is used.
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import os
 import re
@@ -445,6 +446,81 @@ DECLARERS = ("newcommand", "renewcommand", "providecommand", "def", "gdef",
              "NewDocumentCommand", "RenewDocumentCommand",
              "DeclareDocumentCommand", "ProvideDocumentCommand")
 
+#: every way a definition can start; used only to find where its text ends
+DEF_HEADS = (r"(?:re)?newcommand|providecommand|DeclareRobustCommand"
+             r"|DeclareMathOperator"
+             r"|(?:New|Renew|Declare|Provide)Document(?:Command|Environment)"
+             r"|(?:re)?newenvironment|[gex]?def")
+
+
+def definition_spans(text: str, extra_heads: Sequence[str] = ()
+                     ) -> List[Tuple[int, int]]:
+    """``(start, end)`` of every definition that is not inside another one.
+
+    A definition written inside the replacement text of another macro takes
+    effect only while that macro runs, usually inside a group.  We never run
+    macros, so such a definition must not be read as if it held for the whole
+    paper: a ``biblatex.sty`` shipped with three papers contains
+
+        \\protected\\def\\blx@bbl@warn#1{\\begingroup \\def\\item{\\MessageBreak-\\space}...
+
+    and reading the inner ``\\def\\item`` rewrote every ``\\item`` of the paper.
+    """
+    heads = DEF_HEADS
+    if extra_heads:
+        heads += "|" + "|".join(re.escape(h) for h in extra_heads)
+    head_re = re.compile(r"\\(" + heads + r")\*?(?![A-Za-z@])")
+    n = len(text)
+    spans: List[Tuple[int, int]] = []
+    outer_end = -1
+    for m in head_re.finditer(text):
+        if m.start() < outer_end:
+            continue                    # inside the previous top-level one
+        i = m.end()
+        end: Optional[int] = None
+        if m.group(1).endswith("def"):
+            # \def\x<parameter text>{body}: the first brace opens the body
+            j = text.find("{", i)
+            if j < 0 or j - i > 200 or "\n\n" in text[i:j]:
+                continue
+            end = find_group_end(text, j)
+        else:
+            named = False
+            while True:
+                newlines = 0
+                while i < n and text[i] in " \t\r\n*":
+                    newlines += text[i] == "\n"
+                    i += 1
+                if newlines > 1:
+                    break               # a blank line ends the definition
+                if i < n and text[i] in "{[":
+                    e = find_group_end(text, i)
+                    if e is None:
+                        break
+                    end = i = e
+                    continue
+                if i < n and text[i] == "\\" and end is None and not named:
+                    j = i + 1
+                    while j < n and (text[j].isalpha() or text[j] == "@"):
+                        j += 1
+                    if j == i + 1:
+                        break
+                    named = True        # \newcommand\x{..}: a bare name
+                    i = j
+                    continue
+                break
+        if end is None:
+            continue
+        spans.append((m.start(), end))
+        outer_end = end
+    return spans
+
+
+def inside_definition(spans: List[Tuple[int, int]], pos: int) -> bool:
+    """Is ``pos`` strictly inside one of the top-level definitions?"""
+    k = bisect.bisect_right(spans, (pos, float("inf"))) - 1
+    return k >= 0 and spans[k][0] < pos < spans[k][1]
+
 
 class MacroTable:
     """Collects ``\\newcommand`` and the other ways a paper defines a macro."""
@@ -466,6 +542,8 @@ class MacroTable:
         #: paper-defined aliases of a declarer, e.g. ``nc`` for ``newcommand``
         self.decl_aliases: Dict[str, str] = {}
         self._lets: List[Tuple[str, str]] = []
+        #: definitions not read because they sit inside another definition
+        self.nested_skipped = 0
 
     # -- parsing --------------------------------------------------------
     def parse(self, text: str) -> None:
@@ -479,8 +557,18 @@ class MacroTable:
         self._resolve_lets()
 
     def _parse_once(self, text: str) -> None:
+        spans = definition_spans(text, tuple(self.decl_aliases))
+
+        def nested(m) -> bool:
+            if inside_definition(spans, m.start()):
+                self.nested_skipped += 1
+                return True
+            return False
+
         for _name, kind, pat in DECL_FORMS:
             for m in pat.finditer(text):
+                if nested(m):
+                    continue
                 end = find_group_end(text, m.end() - 1)
                 if end is None:
                     continue
@@ -493,12 +581,16 @@ class MacroTable:
                 default = m.group(3)
                 self.macros[m.group(1)] = (nargs, body, default)
         for m in XPARS_NEW_RE.finditer(text):
+            if nested(m):
+                continue
             end = find_group_end(text, m.end() - 1)
             if end is None:
                 continue
             self.macros[m.group(1)] = (
                 xparse_nargs(m.group(2)), text[m.end(): end - 1], None)
         for m in self.DEF_RE.finditer(text):
+            if nested(m):
+                continue
             end = find_group_end(text, m.end() - 1)
             if end is None:
                 continue
@@ -506,18 +598,23 @@ class MacroTable:
                 len(re.findall(r"#[1-9]", m.group(2))),
                 text[m.end(): end - 1], None)
         for alias, declarer in self.decl_aliases.items():
-            self._parse_alias(text, alias, declarer)
+            self._parse_alias(text, alias, declarer, nested)
         for m in self.LET_RE.finditer(text):
+            if nested(m):
+                continue
             self._lets.append((m.group(1), m.group(2)))
         for m in self.THEOREM_RE.finditer(text):
             self.envs.add(m.group(1))
 
-    def _parse_alias(self, text: str, alias: str, declarer: str) -> None:
+    def _parse_alias(self, text: str, alias: str, declarer: str,
+                     nested=lambda m: False) -> None:
         # ``(?![A-Za-z])``: an alias ``\nc`` must not match inside ``\ncong``
         a = (r"\\" + re.escape(alias) + r"(?![A-Za-z@])\*?\s*\{?\s*"
              r"\\([A-Za-z@]+)\s*\}?\s*")
         if declarer in ("DeclareMathOperator",):
             for m in re.finditer(a + r"\{", text):
+                if nested(m):
+                    continue
                 end = find_group_end(text, m.end() - 1)
                 if end is not None:
                     self.macros[m.group(1)] = (
@@ -525,6 +622,8 @@ class MacroTable:
             return
         pat = re.compile(a + r"(?:\[(\d)\])?\s*(?:\[([^\]]*)\])?\s*\{")
         for m in pat.finditer(text):
+            if nested(m):
+                continue
             end = find_group_end(text, m.end() - 1)
             if end is None:
                 continue

@@ -179,8 +179,11 @@ def local_styles(root_path: str, text: str) -> List[str]:
 
 def augment_macros(macros, text: str) -> None:
     """Extra forms ``MacroTable.parse`` does not read: ``\\providecommand``."""
+    spans = L.definition_spans(text, tuple(macros.decl_aliases))
     for m in re.finditer(r"\\providecommand\*?\s*\{?\s*\\([A-Za-z@]+)\s*\}?"
                          r"\s*(?:\[(\d)\])?\s*(?:\[([^\]]*)\])?\s*\{", text):
+        if L.inside_definition(spans, m.start()):
+            continue                     # local to the macro that contains it
         end = L.find_group_end(text, m.end() - 1)
         if end is not None:
             nargs = int(m.group(2) or 0)
@@ -217,8 +220,11 @@ def read_env_decls(text: str) -> Dict[str, EnvDecl]:
             return None
         return text[i + 1: j - 1], text[k + 1: e - 1]
 
+    spans = L.definition_spans(text)
     for m in re.finditer(r"\\(?:re)?newenvironment\*?\s*\{\s*([A-Za-z@*]+)\s*\}",
                          text):
+        if L.inside_definition(spans, m.start()):
+            continue
         i = m.end()
         nargs, default = 0, None
         seen = 0
@@ -392,6 +398,12 @@ class Normalizer:
                 break
             out = nxt
             self.stats["extra_round"] += 1
+        else:
+            # The cap is a safety net, not an answer.  Text that is still
+            # changing after it is wrong somewhere, and the caller must be able
+            # to see that without running the whole thing a second time.
+            if Normalizer()._run(out, style_paths) != out:
+                self.stats["not_converged"] = 1
         return out
 
     def _run(self, tex: str, style_paths: List[str] = ()) -> str:
@@ -629,9 +641,16 @@ class Normalizer:
         otherwise the first branch is kept, as ``L.resolve_conditionals`` does.
         Always taking the first branch dropped real content: 358 of 969 calls
         in the sample choose the second one.
+
+        There is no cap on the number of calls.  There used to be one (400 per
+        pass).  In 1801.04845 a reference macro expands to a block of two dozen
+        at every use, far more than the cap in total, so the tail was left in
+        the output and a second run of the normaliser picked it up -- which is
+        how the paper failed the fixed-point check.  The loop ends on its own:
+        every step either removes one ``\\ifthenelse`` or moves past one.
         """
         pos = 0
-        for _ in range(400):
+        while True:
             m = self.IFTHEN_RE.search(body, pos)
             if not m:
                 break
@@ -658,7 +677,7 @@ class Normalizer:
             else:
                 self.stats["ifthenelse_first_branch"] += 1
             body = body[:m.start()] + " " + pick + body[i:]
-            pos = m.start() + 1 + len(pick)
+            pos = m.start()                    # the branch may hold another one
         return body
 
     def _stash_xymatrix(self, body: str) -> str:
@@ -1239,6 +1258,16 @@ def _toy_cases() -> List[Tuple[str, str, str, "callable"]]:
         ("an alias does not rewrite a name the paper defines",
          "\\newcommand{\\mathbb}[1]{\\mathrm{#1}}\\let\\Bbb\\mathbb",
          "$\\mathbb{n}$.", lambda o: "\\mathrm{n}" in o),
+        ("a definition inside another macro's body is not global",
+         "\\newcommand{\\warn}[1]{\\begingroup\\def\\item{BREAK}#1\\endgroup}",
+         "\\begin{itemize}\\item first\\end{itemize}",
+         lambda o: "BREAK" not in o and "first" in o),
+        ("every \\ifthenelse is decided, however many there are",
+         "", "Start " + "\\ifthenelse{\\equal{a}{b}}{Y}{N} " * 450 + "end.",
+         lambda o: "\\ifthenelse" not in o and o.count("N") >= 450),
+        ("an \\ifthenelse inside a chosen branch is decided too",
+         "", "\\ifthenelse{\\equal{a}{a}}{\\ifthenelse{\\equal{a}{b}}{P}{Q}}{R}.",
+         lambda o: "Q" in o and "P" not in o and "\\ifthenelse" not in o),
         ("a self-referential definition does not grow",
          "\\def\\text#1{\\text{$#1$}}", "$\\text{n}$.",
          lambda o: o.count("\\text") <= 1),
