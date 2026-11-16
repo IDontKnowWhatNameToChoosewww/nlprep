@@ -517,3 +517,27 @@ python3 nlprep/scripts/pending_names.py --merge pending.json
   没把握整条删干净，留着。
 - 917 个开放名字还没答；`--report` 列出的头几个（`\s`、`\calA`、`\move`、
   `\SN`、`\pSN`、`\widebar`）都是论文自己的记号，答一条就少一批。
+
+### 补记：`pstricks` 装到 `~/texmf`，以及收集名单时踩的三个坑
+
+**`pstricks`**：本机没装，`kpsewhich pstricks.sty` 返回空；语料里 187 篇用了
+`\usepackage{pstricks}`、35 篇用了 `\begin{pspicture}`。从 CTAN 下 `base.zip`
+（12 MB），用 Python 的 `zipfile` 把 36 个 `.sty/.tex/.con/.pro/.def` 解到
+`/home/roger/texmf/tex/latex/pstricks/`（TEXMFHOME，不需要 sudo），`mktexlsr` 之后
+`latex` 编译 `pspicture` 通过。`pstricks.sty` 的依赖 `pst-xkey.sty`、`xcolor.sty`
+本来就在 `~/texmf` 里。装完之后 `\psline`、`\psframe`、`\rput`、`\uput` 都能被
+TeX 判定；`\pnode` 属 `pst-node.sty`（不在 base 里），仍然未定。
+
+**三个坑，都会静默丢名字**：
+
+1. `\typeout` 的长行由 TeX 在任意位置折行，定界符被切开就整条读不出。原来
+   `\aligned`、`\alle` 就是这么丢的。现在每个探针前后加 `^^J`，定界符永远独占一行。
+2. 一个名字处于"已经被忽略/解包"的状态时，它会从输出里消失，于是下一轮收集
+   *收不到它*，重建表时就把这条决定忘了——`\cr`、`\begingroup` 等 98 个基元命令
+   一度因此重新出现在计数里，样本数从 31458 涨到 34727。现在收集时关掉名字表
+   （`pending_names.EMPTY_TABLE`），且 `--build` 与旧文件合并（`keep_path`）。
+3. 探针块里有一个名字会弄坏整次运行（不是"未定义"，是让 TeX 提前结束）。重试
+   从对半拆三层改成拆八层，坏名字只连累它自己。
+
+修完：全语料收集到 7159 个词表外名字，TeX 判定 953 个（原先 404/1344）。401 篇
+抽样 31442 对 / 1150 个名字，中位数 3、p90 130；`articles/` 238 对 / 40 个。

@@ -43,6 +43,17 @@ ANSWERS_PATH = os.path.join(HERE, "..", "data", "name_answers.json")
 
 CORPUS = None
 STEP = 1
+#: collect names as if no name table existed.  A name the table already settles
+#: (``\cr`` is ignored, ``\hbox`` unwrapped) no longer appears in the output, so
+#: collecting from the pipeline as it stands would drop it from the list and the
+#: next rebuild would forget the decision.
+EMPTY_TABLE = False
+
+
+def _normaliser():
+    if EMPTY_TABLE:
+        return N.Normalizer(N.NameTable(tex_path="", answers_path=""))
+    return N.Normalizer()
 
 
 def _rows(corpus: str, step: int):
@@ -93,7 +104,7 @@ def one(job):
     try:
         src = N.read_source(tex)
         styles = N.local_styles(tex, src)
-        n = N.Normalizer()
+        n = _normaliser()
         out = n.normalize(src, styles)
         outside = n.vocabulary(out)
         raw = n.vocabulary(out, count_allowed_names=False)
