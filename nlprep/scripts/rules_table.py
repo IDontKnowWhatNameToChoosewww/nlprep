@@ -208,6 +208,43 @@ def outside(run: str, limit: int) -> int:
     return 0
 
 
+
+def machine(d: dict) -> dict:
+    """The same tables as data, for anything downstream that wants to consume them."""
+    return {
+        "_about": ("how this pipeline handles LaTeX constructs: the name lists, "
+                   "the environment classes, the statement kinds and the answer "
+                   "files, dumped from the code by rules_table.py --json"),
+        "actions": {
+            "read_declaration": "the paper declares it; the name is a register "
+                                "or an environment, not a word",
+            "keep_content": "the shell only says how it is drawn; keep the body",
+            "drop": "prints nothing; the name and its arguments go",
+            "rewrite": "same meaning, different spelling",
+            "environment": "a container, handled by its class",
+            "queue": "neither TeX nor the paper defines it; ask a model or a person",
+        },
+        "name_lists": {
+            "BARE_ONE": d["bare_one"],
+            "BARE_DROP": d["bare_drop"],
+            "UNWRAP_ONE": d["unwrap_one"],
+            "PLUMBING": d["plumbing"],
+            "DEF_CMDS": d["def_cmds"],
+            "TITLE_CMDS": d["title_cmds"],
+        },
+        "regex_rules": [{"rule": label} for label, _lit in REGEX_RULES],
+        "environment_classes": d["classes"],
+        "statement_kinds": d["kinds"],
+        "answers": {"global": d["answers"], "per_paper": d["paper_answers"]},
+        "counts": {
+            "name_lists": {k: len(v) for k, v in d.items()
+                           if isinstance(v, list)},
+            "classes": len(d["classes"]),
+            "statement_kinds": len(d["kinds"]),
+        },
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
@@ -215,7 +252,17 @@ def main() -> int:
     ap.add_argument("--outside", metavar="RUN",
                     help="report names a run still shows outside the table")
     ap.add_argument("--limit", type=int, default=25)
+    ap.add_argument("--json", metavar="FILE",
+                    help="write the tables as data")
     a = ap.parse_args()
+    if a.json:
+        doc = machine(collect())
+        os.makedirs(os.path.dirname(os.path.abspath(a.json)),
+                    exist_ok=True)
+        json.dump(doc, open(a.json, "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+        print("written:", a.json)
+        return 0
     if a.outside:
         return outside(a.outside, a.limit)
     section = render(collect())
