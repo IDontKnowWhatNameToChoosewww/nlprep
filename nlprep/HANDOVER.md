@@ -7,6 +7,10 @@
 既不在词表、TeX 也不认识，而且那是论文自己写错的名字（`\notequiv`）；公式角色的答案库
 从 35 条扩到 **145 条**，其中仍是人写的只有 35 条。三处已知缺口见第 6 节。
 
+> **开新会话之前先看 §11**。管线本身没有会话大小的限制，但 DSH 侧有：会话超过 ~30 万
+> token 就不能切到声明窗口 262,144 的第三方路由（现象是"输出 token 上限"），压缩也救不
+> 回来。§11 有实测数字和已改的配置。
+
 ---
 
 ## 1. 三十秒上手
@@ -419,3 +423,72 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 - 兄弟仓库 `GTED/`、`dsr/`、`DepCCG/`、`SPRING/` 是独立仓库，不要动。
 - Windows 侧编辑要用暂存目录 `/mnt/c/Users/asus/AppData/Local/Temp/nlprep_stage/`，
   `write` 工具写不了 `\\wsl.localhost` 路径（`read` 可以）。
+
+---
+
+## 11. 运行环境：会话大小、切模型与压缩（2026-11-16 实测）
+
+这一节不属于管线，但它能让一整轮工作白做，所以写在这里。
+
+**症状**：切到 `ifapi/claude-opus-5-5`，每个 turn 立刻结束，界面报输出 token 上限，回答空白。
+
+**根因不是"模型输出太多"，是输入就超窗**：
+
+| 事实 | 数值 |
+|:--|--:|
+| 那个 turn 发出去的 prompt | 574,629 token（`usage`: input 4 + cacheWrite 574,624） |
+| 该路由声明的窗口 | 262,144（插件默认值，见下） |
+| provider 的返回 | `stopReason: "length"`，`outputTokens: 1` |
+| 切模型后第一个 turn 压缩了吗 | **没有**，直接发 |
+| 第二个 turn 压缩了吗 | 压了，摘要撞上 65,536 上限 → `summarization truncated at the token cap` |
+
+**为什么窗口只有 262,144**：`cordis.patch.yml` 里的第三方 provider（`ifapi`、`codexforme`、
+`sub2api`）在 `models:` 下只写了 `id/name/input`，没有 `contextWindow`/`maxTokens`。
+`@deepseek-ai/dsh-llm-pi-ai` 的解析顺序是
+`entry.contextWindow ?? base?.contextWindow ?? defaultContextWindow`，而这些 id 不在 DSH
+自带目录里，于是落到插件默认 `DEFAULT_CONTEXT_WINDOW = 262144`、`DEFAULT_MAX_TOKENS = 32768`。
+`deepseek-official/deepseek-flash` 在自带目录里，是 `contextWindow 1000000` / `maxTokens 256000`。
+
+**为什么压缩救不回来**：`dsh-compaction-basic` 的摘要输出预算默认 `maxTokens = headroomTokens
+= 65,536`，压缩失败是 fail-closed（`error.code = MAX_TOKENS`），失败后照样发原请求。
+控制1 会话的记录给出阈值：197k / 322k / 330k 时会话能压进去（成功），488k / 570k 起全部失败。
+**结论：会话 ≲33 万 token 才压得动。**
+
+**已改的配置**（2026-11-16，用户定的方案）：`cordis.patch.yml` 末尾加
+
+```yaml
+- id: compaction-basic
+  name: "@deepseek-ai/dsh-compaction-basic"
+  config:
+    modelPolicies:
+      - provider: deepseek-official
+        model: deepseek-flash
+        thresholdRatio: 0.2
+```
+
+`dsh-compaction-basic` 的算法与代入值：
+
+```
+messageBudget  = contextWindow - reservedCompletionTokens = 1,000,000 - 256,000 = 744,000
+pressureBudget = messageBudget - headroomTokens(65,536)                        = 678,464
+threshold      = min(contextWindow * thresholdRatio, pressureBudget)
+retainTokens   = messageBudget * retainRatio(0.16)                             = 119,040
+```
+
+所以触发点 678,464（ratio 0.8）→ **200,000**（ratio 0.2），保留尾巴 119,040 < 触发点
+（插件有 `retainTokens < thresholdTokens` 的断言，不满足会直接报配置错误）。目的是让
+会话长期待在 20 万以下，任何 262k 窗口的路由都能切过去。原文件备份在
+`cordis.patch.yml.bak-20261116-171615`。
+
+**这一改治不了当时的会话**：它已经 ~47 万 token，摘要预算仍是 65,536，压不动。想救得在同一个
+block 里再加 `maxTokens: 120000`（摘要走 `deepseek-flash`：1M 窗口、256k 输出上限，放得下）。
+新会话从 20 万开始压，就不会再走到这一步。
+
+**两个 DSH 侧的问题（都复现过，不是我们的代码）**：
+
+1. 切模型后的**第一个** turn 不拿新窗口做检查，直接发；压缩要等下一个 turn 才开始。
+2. 压缩失败后照原样发送，不拒发，也不强制重压——所以"失败"只表现为一次空的回答。
+
+**判据**：写论文处理任务时，会话 prompt 超过 ~30 万就不要往 262k 的路由上切；要切就先在
+1M 窗口的模型上压到 20 万以下。`request/context` 事件里有每次请求的实际窗口值，
+`assistant/message` 的 `usage` 里有实际 token 数，两个数一比就知道能不能切。
