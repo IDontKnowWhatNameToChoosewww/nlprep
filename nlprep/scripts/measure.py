@@ -47,9 +47,9 @@ def one(job):
         tex = os.path.join(CORPUS, pid, root)
         src = N.read_source(tex)
         styles = N.local_styles(tex, src)
-        n = N.Normalizer()
+        n = N.Normalizer(paper=pid)
         out = n.normalize(src, styles)
-        again = N.Normalizer().normalize(out, styles)
+        again = N.Normalizer(n.names)._run(out, styles)
         rec["fixed"] = again == out
         rec["len"] = len(out)
         rec["unknown_envs"] = dict(n.unknown_envs)
@@ -57,7 +57,8 @@ def one(job):
         rec["unrendered"] = sum(n.unrendered.values())
         rec["stats"] = {k: v for k, v in n.stats.items()
                         if k.startswith(("def_", "declared_env", "diagram",
-                                         "xymatrix"))}
+                                         "xymatrix"))
+                        or k in ("not_converged", "extra_round")}
     except Timeout:
         rec["error"] = "timeout"
     except Exception as exc:                        # noqa: BLE001

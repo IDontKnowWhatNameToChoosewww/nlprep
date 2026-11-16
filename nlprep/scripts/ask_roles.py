@@ -115,6 +115,8 @@ def do_answer(a) -> int:
             continue
         want = {it["fid"] for it in items}
         for ans in answers:
+            if not isinstance(ans, dict):
+                continue
             fid = str(ans.get("fid") or "").strip()
             act = str(ans.get("answer") or "").strip()
             if fid not in want or act not in R.ALLOWED:
@@ -128,8 +130,12 @@ def do_answer(a) -> int:
         print("  block %-24s %d items, %d answered"
               % ("%s|%s" % key, len(items),
                  sum(1 for ans in answers if str(ans.get("fid")) in want)))
-    json.dump(doc, open(a.answer, "w", encoding="utf-8"), ensure_ascii=False,
-              indent=1)
+    # write beside the file and rename: a Ctrl-C must not truncate the answers
+    # that were paid for in this run
+    tmp = a.answer + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
+    os.replace(tmp, a.answer)
     print("requests=%d answers written=%d" % (asked, filled))
     return 0
 
@@ -138,17 +144,21 @@ def do_compare(a) -> int:
     doc = json.load(open(a.compare, encoding="utf-8"))
     human = json.load(open(a.judgements, encoding="utf-8"))
     items = human.get("items") if isinstance(human, dict) else human
-    truth = {it["fid"]: it["answer"] for it in items if it.get("answer")
-             and it["answer"] in R.ALLOWED}
+    # a fid is only unique inside a paper: the file has 7 fids answered by
+    # two papers each, two of them with *conflicting* answers.  Keying by fid
+    # alone let one paper's answer overwrite the other's.
+    truth = {(it.get("paper"), it["fid"]): it["answer"] for it in items
+             if it.get("answer") and it["answer"] in R.ALLOWED}
     print("human answers available: %d" % len(truth))
-    rows = [it for it in doc["items"] if it["fid"] in truth]
+    rows = [it for it in doc["items"]
+            if (it.get("paper"), it["fid"]) in truth]
     print("items we asked that a person also answered: %d" % len(rows))
     if not rows:
         return 1
     table = collections.Counter()
     model_ok = mech_ok = 0
     for it in rows:
-        h = truth[it["fid"]]
+        h = truth[(it.get("paper"), it["fid"])]
         m = it.get("answer")
         mech = it.get("role_now")
         table[(h, m)] += 1
@@ -162,8 +172,12 @@ def do_compare(a) -> int:
           % (model_ok, n, 100.0 * model_ok / n))
     print("mechanical role agrees     : %d/%d (%.0f%%)"
           % (mech_ok, n, 100.0 * mech_ok / n))
-    bad = [(it["fid"], it.get("role_now"), it.get("answer"), truth[it["fid"]])
-           for it in rows if it.get("answer") != truth[it["fid"]]]
+    # an unanswered item is not a disagreement
+    bad = [(it["fid"], it.get("role_now"), it.get("answer"),
+            truth[(it.get("paper"), it["fid"])])
+           for it in rows
+           if it.get("answer") is not None
+           and it["answer"] != truth[(it.get("paper"), it["fid"])]]
     for fid, mech, m, h in bad[:10]:
         print("  %-8s mechanical=%-12s model=%-12s human=%s" % (fid, mech, m, h))
     return 0

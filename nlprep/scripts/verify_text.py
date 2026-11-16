@@ -36,7 +36,8 @@ def work(row):
     rec = {"pid": pid}
     try:
         src = N.read_source(tex)
-        out = N.Normalizer().normalize(src, N.local_styles(tex, src))
+        out = N.Normalizer(paper=pid).normalize(src,
+                                                N.local_styles(tex, src))
     except Exception as exc:                      # noqa: BLE001
         rec["error"] = repr(exc)
         return rec

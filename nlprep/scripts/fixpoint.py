@@ -29,9 +29,15 @@ for pid, root in rows:
     tex = os.path.join(CORPUS, pid, root)
     src = N.read_source(tex)
     styles = N.local_styles(tex, src)
-    a = N.Normalizer().normalize(src, styles)
-    b = N.Normalizer().normalize(a, styles)
-    if a != b:
+    # paper=pid: the per-paper answers (296 names in 55 papers) only apply
+    # when the normaliser knows which paper it is looking at.
+    n = N.Normalizer(paper=pid)
+    a = n.normalize(src, styles)
+    # compare one _run pass on the same name table, which is what "idempotent"
+    # means here; normalize() already loops internally, so normalizing the
+    # output again can never differ and measured nothing.
+    b = N.Normalizer(n.names)._run(a, styles)
+    if a != b or n.stats.get("not_converged"):
         bad.append((pid, a, b))
 print("not fixed: %d of %d" % (len(bad), len(rows)))
 for pid, a, b in bad[:LIMIT]:

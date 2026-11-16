@@ -384,8 +384,12 @@ def do_answer(a) -> int:
         it["body"] = ans["body"]
         it["note"] = ans["note"] or ""
         it["by"] = "model:%s:%s" % (cfg["backend"], cfg["model"])
-    with open(a.answer_with_model, "w", encoding="utf-8") as fh:
+    # write beside the file and rename: a Ctrl-C must not truncate the answers
+    # that were just paid for
+    tmp = a.answer_with_model + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
+    os.replace(tmp, a.answer_with_model)
     print("asked=%d answered=%d rejected=%d; written back to %s"
           % (asked, answered, rejected, a.answer_with_model))
     print("now run: pending_names.py --merge %s" % a.answer_with_model)
