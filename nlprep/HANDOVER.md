@@ -3,8 +3,9 @@
 把一篇数学论文的 LaTeX 变成"句子流 + 公式表"，再在此基础上判符号读法和公式角色。
 目标不是排版，是让下游拿到干净、可追溯的结构。
 
-**一句话现状**：四段能自动跑完、全语料收敛、人工判定可复现；词表外命令从 6.9 万降到
-每篇中位 3 个；还有三处已知缺口，见第 6 节。
+**一句话现状**：四段能自动跑完、全语料收敛、判定可复现；20 篇抽样里**只有一个命令**
+既不在词表、TeX 也不认识，而且那是论文自己写错的名字（`\notequiv`）；公式角色的答案库
+从 35 条扩到 **145 条**，其中仍是人写的只有 35 条。三处已知缺口见第 6 节。
 
 ---
 
@@ -23,9 +24,12 @@ python3 nlprep/scripts/roles.py    /tmp/out/formulas.json /tmp/out/sentences.jso
 # 一批（推荐）
 python3 nlprep/scripts/run_corpus.py --step 280 --limit 20 --out /tmp/run
 
+# 答案库有没有挂错公式
+python3 nlprep/scripts/roles.py --check-answers /tmp/run/*/formulas.json
+
 # 自测
 for f in normalize latex2nl roles tex_oracle lexicon survey_formats; do
-  python3 nlprep/scripts/$f.py --self-test | tail -1
+  python3 nlprep/scripts/$f.py --self-test | grep -c FAIL
 done
 ```
 
@@ -44,7 +48,9 @@ done
 | `roles.py` | `formulas.json` + `sentences.jsonl` | `roles.json` | 公式角色（constraint / proposition） |
 
 规范形式只有五种：`\begin{statement}{kind}`、`display`、`grid`、`list`、`diagram`。
-`diagram` 体是不透明的（画图内容不算词）。
+`diagram` 体是不透明的（画图内容不算词）——**两个阶段都要认这个名字**：`normalize` 里
+它本来就不透明，`latex2nl` 以前不认识它，于是整套图被当成正文，图里的 `\ar`、`\save`
+成了"词"，`\makebox` 里包着的 `$…$` 还变成了一条独立公式（见 §7 第一条）。
 
 > `--canonical` 必须给，否则 `latex2nl` 不认识 `statement`，一整个 127 词的定理会被
 > 切成一堆 14 词的碎片（1140 句 vs 839 句，definition 46 vs 65）。
@@ -56,7 +62,7 @@ done
 | `normalize.py` | 主规范化器：宏展开、环境收成 5 种、删排版、每篇建表（宏表 + `NameTable`） |
 | `latex2nl.py` | 切单元和句子、抽公式、判 speech act；`--canonical` 吃规范文本 |
 | `lexicon.py` | 并置读法（apply / multiply / label / index），带导出与合并接口 |
-| `roles.py` | 公式角色（constraint / proposition），每条候选带锚定窗口，导出按块分组 |
+| `roles.py` | 公式角色（constraint / proposition），每条候选带锚定窗口，导出按块分组；`--check-answers` 校验答案有没有挂错公式 |
 | `review_tokens.py` | token 化复核 |
 | `run_corpus.py` | 批量驱动：四段串联，逐段记退出码、耗时和产出数字 |
 | `tex_oracle.py` | 问 TeX 一个名字是什么，生成 `data/tex_names.json` |
@@ -74,13 +80,18 @@ done
 
 | 判断 | 谁定 | 存在哪 |
 |:--|:--|:--|
-| 一个命令名是什么 | **TeX 自己**（`\meaning`） | `data/tex_names.json`（953 条） |
+| 一个命令名是什么 | **TeX 自己**（`\meaning`） | `data/tex_names.json`（962 条） |
 | 论文自己的记号 | **人 / 模型**，按篇可覆盖 | `data/name_answers.json`（`names` 全局，`papers.<id>` 按篇） |
 | 并置读法 | 人 / 模型 | `data/judgements.json` |
-| 公式角色 | 机械规则 + 争议项问模型 | `data/judgements_roles.json` |
+| 公式角色 | 机械规则 + 争议项问模型 | `data/judgements_roles.json`（键是 `paper` + `fid`） |
 | 宏展开、环境、排版删除 | 代码 | 运行时构造，不落盘 |
 
 **优先级：TeX > 按篇答案 > 全局答案**。模型答案永远不会覆盖 TeX 的判定。
+
+**答案的键里必须带论文。** `MATH65` 只在一篇之内唯一，换一篇就是另一条公式。`roles.py`
+现在把 `paper` 写进每条候选，`--paper-id` 默认取 `formulas.json` 所在目录名，答案只在
+同一篇上生效。这条以前没有，20 篇抽样的 700 次"已答"全是另一篇（Norin）的答案被套上去
+（见 §7）。
 
 模型接口（本地和云端同一套代码）：
 
@@ -100,23 +111,28 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 
 ---
 
-## 4. 当前数字（实测，2026-11-16）
+## 4. 当前数字（实测，2026-11-16，第二轮）
 
-**全语料**：5614 篇，**0 篇不收敛**；词表外 433920 对 / 6516 个名字，每篇中位 **1**、p90 109。
-词表外名字收集到 7159 个，其中 **953 个由 TeX 判定**。
+**20 篇抽样**（`run_corpus.py --step 280 --limit 20`，四段全绿），换一套修法前后：
 
-**20 篇抽样**（`run_corpus.py --step 280 --limit 20`，四段全绿）：
+| 指标 | 修前 | 修后 |
+|:--|--:|--:|
+| 公式里"命令不认识"（`unresolved.log`，次 / 名字数） | 580 / 70 | **1 / 1** |
+| 规范化阶段的词表外（次 / 名字数） | 180 / 26 | **12 / 7** |
+| 句 / 公式 | 12660 / 33491 | 12604 / 33528 |
+| roles 候选 / 实际应用了答案 / 机械判定被改 | 1237 / 700 / 65 | 1237 / **110** / 65 |
+| `unresolved.log` 行数 | 1093 | 554 |
 
-| 指标 | 值 |
-|:--|--:|
-| 句 / 公式 | 12660 / 33491 |
-| 词表外命令（篇×命令） | 180 |
-| 词表外名字数 | 26 |
-| roles 候选 | 1237 |
-| 每段耗时中位数 | 0.2s（normalize 最长 2.7s） |
+"实际应用了答案"从 700 掉到 110 是**修好了**：700 = 20 × 35，即每篇都套用了 Norin 那 35 条
+答案（那些公式在别的论文里根本不存在）。现在每篇只用自己那几条（6 条左右），110 条里
+有 65 条把机械判定改了。
 
-**401 篇抽样**：词表外 31442 对 / 1150 个名字，每篇中位 3、p90 130。
-（会话开始时是 68886 对 / 1564 个名字，中位 43。）
+修后唯一剩下的"不认识"是 `\notequiv`（1901.04848）——**论文自己写错了名字**，TeX 也说
+未定义。规范化阶段剩下的 7 个名字各有归属：`symbolfootnote`、`crefrange`、`Needspace`、
+`dedicatory`（宏包/文档命令，该丢或该转 REF，还没做）、`xymatrixrowsep`/`colsep`（§6 第 2 条）、
+`notequiv`。
+
+**全语料**（上一轮测的，本轮只改了展开规则，不动点未重测）：5614 篇 0 篇不收敛。
 
 ---
 
@@ -124,26 +140,33 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 
 | 检查 | 结果 | 方法 |
 |:--|:--|:--|
-| 不动点 | 全语料 **5614/5614**；20 篇抽样 20/20 | `measure.py --step 1`（全语料） / `run_corpus` |
+| 不动点 | 全语料 **5614/5614**（上一轮）；20 篇抽样 20/20 | `measure.py --step 1` / `run_corpus` |
 | 结构没被破坏 | 20 篇 **0 篇**变差 | 花括号平衡、`\begin`/`\end` 配对，修前 vs 修后 |
-| 正文没丢字 | 20 篇 **0 词**丢失 | 剥掉命令名后比较词集 |
+| 正文没丢字 | 20 篇 **0 词**丢失（本轮逐词重查） | 剥掉公式、图、命令名后比较词集 |
 | 单 token 参数正确 | 逐条核对 | `\B r x` → `B_{r}(x)`，`\B` 定义 `B_{#1}\pr{#2}` |
-| 自测 | normalize 53、tex_oracle 10、其余 all | `--self-test` |
-| 角色判定 | 模型 14/15 vs 机械 8/15 | 人工 31 条，模型与评分集不重叠 |
+| 自测 | normalize 53、latex2nl all（含新加的 9 条）、roles all、tex_oracle 10、lexicon all | `--self-test` |
+| 答案库没挂错公式 | 145/145 条的公式仍逐字相同 | `roles.py --check-answers` |
+| 角色判定 | 模型 14/15 vs 机械 8/15 | 人工 31 条，模型与评分集不重叠（**这 15 条是唯一的人写答案**） |
 
-**没验证的**：展开的语义正确性（宏体解析错了文本照样完整）；`texdraw` 体里若有说明
-文字会被一起收进图；只剩单字母变量的句子会被当"无词句"丢掉。
+**这一轮改的东西是怎么验的**：改一处、跑 20 篇、比数字，再逐词查有没有丢正文。四次
+"修好了"的判据都不是计数下降，而是三件事同时成立：正文词集不变、结构不变差、自测全绿。
+第一次只比计数时，`\mathbbe` 数字掉了 84，但同一批里 700 条角色答案悄悄套错了论文——
+计数完全看不出来（§7）。
+
+**没验证的**：展开的语义正确性（宏体解析错了文本照样完整）；字体族 → 字体命令的映射是
+按族名猜的（`bbold`/`bbm`/`msb` → `\mathbb`，`rsfs`/`pzc`/`cal*` → `\mathcal`，
+`euf*`/`eur` → `\mathfrak`），猜不出来的族落成 `\mathrm` 并记进 `stats["alphabet:<族>"]`；
+`texdraw` 体里若有说明文字会被一起收进图；只剩单字母变量的句子会被当"无词句"丢掉。
 
 ---
 
 ## 6. 已知缺口，按收益排序
 
-1. **`\mathbbe`(91 次)、`\Set`(42 次) 没被展开**。这两个占了 20 篇剩余词表外的 74%。
-   要么定义没被读到（`\input` 链断、`.sty` 没找到），要么读到了但被自引用/环拒绝。
-   **这是下一个该查的**。
-2. **人工答案只有 35 条**（可比较 31 条）。模型 93% 的准确率建立在 15 条评分项上，1 条
-   错误就是 7 个百分点。扩法见 §6.1。
-3. **`\xymatrixrowsep`/`xymatrixcolsep`（4 次）**：`\xymatrix` 的选项参数没跳过，一行正则。
+1. **角色答案里人写的只有 35 条**（可比较 31 条）。其余 110 条是助手按同一套约定读
+   锚定窗口标的，只能用来量"跨模型一致率"，不能证明准确率——两者必须分开报。扩法见 §6.1。
+2. **`\xymatrixrowsep`/`xymatrixcolsep`（4 次）**：`\xymatrix` 的选项参数没跳过，一行正则。
+3. **文档命令没归类**：`\symbolfootnote`、`\crefrange`、`\Needspace`、`\dedicatory`
+   （1–3 次各一）该按 `BARE_ONE` 丢掉，`\crefrange` 还应该先变成 REF 占位符。
 4. **`\section*` 的星号**没识别，`\section*{Intro}` 留在正文里。
 
 ### 6.1 怎么扩人工答案
@@ -152,23 +175,26 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 
 | 库 | 管什么 | 现在 | 谁读 |
 |:--|:--|:--|:--|
-| `data/judgements_roles.json` | 公式角色 constraint / proposition | 35 条，全答 | `roles.py --judgements` |
+| `data/judgements_roles.json` | 公式角色 constraint / proposition | 145 条（35 人 + 110 助手），全答 | `roles.py --judgements` |
 | `data/judgements.json` | 并置读法 apply / multiply / label / index | 388 条，全答 | `lexicon.py --judgements` |
 | `data/name_answers.json` | 命令名 | 18 全局 + 6 按篇 | `normalize.py` 的 `NameTable` |
 
-**扩 roles（当前最该做的）**
+**扩 roles**
 
 ```bash
 # 1. 导出候选，每条自带锚定窗口（上一句 / 目标句 / 下一句）
 python3 nlprep/scripts/roles.py /tmp/run/<id>/formulas.json \
         /tmp/run/<id>/sentences.jsonl -o /tmp/x.json --todo /tmp/t_<id>.json
+#    或者一次导出多篇（每篇带自己的 paper 字段）
+python3 nlprep/scripts/ask_roles.py --export /tmp/todo.json /tmp/run/*/formulas.json
 
 # 2. 把几篇的 items 合成一个文件，按优先级挑
-# 3. 人逐条填 answer / introducer / note
+# 3. 人逐条填 answer / introducer / note，并写 by / source
 # 4. 追加进 data/judgements_roles.json 的 items（字段与 --todo 输出一致），
-#    保留 instructions / allowed_answers / answer_meaning 三个键
+#    保留 instructions / allowed_answers / answer_meaning 三个键，更新 meta
 # 5. 校验
 python3 nlprep/scripts/roles.py --self-test
+python3 nlprep/scripts/roles.py --check-answers /tmp/run/*/formulas.json
 python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 ```
 
@@ -179,19 +205,71 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 给对象命名/定义、或断言某事的 → `proposition`；句子不表态 → `unsure`。
 判定依据写进 `note`，`introducer` 填决定性的那两三个词。
 
+这轮把这条约定写成了可核对的判据，145 条都按它标：
+
+| 公式在句子里干什么 | 答案 |
+|:--|:--|
+| 定义式 / 集合构造 / "write X for …"（公式就是被定义的那个东西） | `proposition` |
+| "note that …"、"so that …"（句子在断言） | `proposition` |
+| `let / assume / suppose / with / such that / if / for each` 里的条件、范围、隶属 | `constraint` |
+| 引入的新对象带类型（"choose a hyperplane H⊂P"、"let α∈Q^± be a point"） | `constraint`（隶属就是在下的条件） |
+
 **规矩**
 
 - 标注时**不能先看模型答案**，否则不构成对照；
 - 示例集与评分集**不可重叠**（`ask_roles --compare` 按 `fid` 奇偶切分，一半进示例、一半评分）；
 - 不要覆盖 `nlprep/out/<论文>/` 里的 `judgements*.json`、`sentence_answers.json`——那是既有
   答案，重跑会让公式 id 位移、判定挂到别的公式上；
+- 每加一批答案就跑 `roles.py --check-answers <各篇 formulas.json>`：它逐条比"存的公式"和
+  "现在的公式"，id 位移一出现就报错，不会静默套错；
 - 改 `data/*.json` 之后跑一次对应的 `--self-test`，确认没破坏读取。
 
-**工作量**（估算，未实测）：一条要读三句话，20–40 秒；35 → 100 条约半小时到 45 分钟，
-到 200 条约 1.5 小时。
+**现在的存量**（2026-11-16，第二轮）
+
+| 来源 | 条数 | 用途 |
+|:--|--:|:--|
+| 人（论文读者，`by: "person"`） | 35（可比较 31） | 唯一能用来证明模型准确率的对照 |
+| 助手（`by: "assistant:deepseek-flash (2026-11-16)"`） | 110 | 只能量"跨模型一致率"，不能当人的答案报 |
+
+助手那 110 条的挑法：20 篇全量候选 1237 条里，按（论文 × 单元 × 构造）去重，每篇最多 6 条、
+每个单元最多 2 条，得 110 条；**没有看任何模型对这 110 条的答案**，所以它不是模型自评。
+它们分布在 20 篇、20 个单元类型上，覆盖了 83 条机械判 `proposition` 和 27 条判
+`constraint` 的候选。
+
+**工作量**（实测）：助手一条 10–20 秒（窗口已是代码切好的三段）；人一条 20–40 秒。
 
 **另一条路（要标注清楚）**：先让模型预填、人只做纠正，快 3–5 倍。但这样得到的就不再是
 独立对照，只能用于"扩覆盖面"，不能用来证明模型准确率——两者要分开存、分开报。
+`data/judgements_roles.json` 的 `by` 字段就是为此存在，`meta.provenance` 写明了这一点。
+
+### 6.2 `\mathbbe` 和 `\Set` 为什么没被展开（已修，附整个长尾的根因）
+
+上一版交接把这两个列成"下一个该查的"。查完的结论：**它们不是一个问题，是四个**，而
+20 篇剩余的 580 次"命令不认识"全部落在这四个桶里，没有一个需要问模型。
+
+| 桶 | 次数 | 根因 | 修法 |
+|:--|--:|:--|:--|
+| `\mathbbe` 84 | 84 | 论文用 `\DeclareMathAlphabet{\mathbbe}{U}{bbold}{m}{n}` 声明，**这种声明形式没被读成宏**（宏表只认 `\newcommand`/`\def`/`\let`/`\DeclareMathOperator`） | 读 `\DeclareMathAlphabet` 与 `\DeclareSymbolFontAlphabet`（后者经 `\DeclareSymbolFont` 解析族名），按族名映射到字体命令：`bbold`/`bbm`/`msb` → `\mathbb`，`rsfs`/`pzc`/`cmsy`/`calligra`… → `\mathcal`，`euf*`/`eur` → `\mathfrak`，认不出的落 `\mathrm` 并计数 |
+| 绘图命令 118 | `\ar` 44、`\save`/`\restore` 40、`\arrow` 21… | **`\begin{diagram}` 只有 `normalize` 认**，`latex2nl` 把它当未知环境拆掉，整套 xy/tikz 落到正文；图里 `\makebox{$…$}` 的公式还单独成了一条记录 | `use_canonical_names()` 加上 `diagram`，判定正则加 `\begin\{diagram\}` |
+| 已答过的名字 227 | 208 + 19 | `unknown_commands()` 只查词表，**不查 TeX 的判定和答案文件**；TeX 说 `\ncong` 是关系、`\bigm` 是文本命令，照样报"不认识" | 认识的来源并列：词表 ∪ `tex_names.json` ∪ `name_answers.json` |
+| 自己造的名字 71 | `\betan`、`\betap`、`\lambdau`、`\sigmau`、`\inftyr`、`\varepsilonV`… 12 个 | 细间距 `\, \; \: \!` 是**无条件字符串删除**：`\e^{\b\,n}` 展开成 `\varepsilon^{\beta n}` 后再删 `\,`，就成了 `^{\betan}`——一个不存在的命令。上一轮修的是宏展开时的粘接，同一类错误在删间距时又发生了一次 | 删间距时若两侧都是字母（或 `}` + 字母）就留一个空格；`\ ` 同样处理 |
+| `\Set` 40 | 40 | **不是论文宏**：它是 `braket` 宏包的一参数定界符，定义了 `\Set{x | p(x)}` = `\{x \mid p(x)\}`，论文只 `\usepackage{braket}`，正文里没有定义 | 进 LaTeX 词表（`structure`，arity 1）——它是宏包语义，任何加载它的论文都一样 |
+| 其余 4 | `\s`、`\xymatrixrowsep`、`\xymatrixcolsep`、`\notequiv` | `\\s_0` 被读成 `\s`（扫描没跳换行）；`\xymatrix` 的 `@…` 选项；`\notequiv` 是论文自己写错的名字（TeX 也说不认识） | 扫描器改成 `control_words()`，换行与控制符号跳过；后两个留在 §6 |
+
+**验证方式**：每改一处跑一次 20 篇，比"公式里不认识"的次/名字数：
+
+| 步 | 改了什么 | 次 / 名字 |
+|:--|:--|--:|
+| 0 | 修前 | 580 / 70 |
+| 1 | 答案来源并列 + 绘图不透明 + 字母表声明（+ `\Set` 进词表） | 90 / 25 |
+| 2 | 细间距删除不再粘名字 | 71 / 11 |
+| 3 | 用 TeX 判掉剩下 9 个标准命令（`\lesssim`、`\Re`、`\Im`、`\coth`、`\choose`、`\ltimes`、`\coloneqq`、`\sharp`、`\lefteqn`） | 2 / 2 |
+| 4 | `\\` 不再读成命令 | **1 / 1**（`\notequiv`） |
+
+第 3 步是照设计走的：这 9 个名字本来该由 `tex_oracle.py` 答，它们只是**从来没被问过**
+（`tex_names.json` 里既不在 `names` 也不在 `unresolved`）。重跑 `tex_oracle.py --build`
+需要把旧表一起喂回去（`--names` 传旧 `names` + 旧 `unresolved` 的并集），否则
+`unresolved` 那 6209 条会被清空。
 
 ---
 
@@ -206,6 +284,12 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 | `\typeout` 长行被折行切开 | 定界符要独占一行，不能靠位置 |
 | 一次 `cp` 把改好的文件覆盖回去 | 暂存目录与仓库要 `cmp` 确认，再提交 |
 | 减法式修复（删名字）可能连内容一起删 | 每次减少都要配一个"内容没少"的检查 |
+| **`diagram` 只在 `normalize` 里不透明，`latex2nl` 不认识它** | 同一份规范形式，两个阶段都得认；否则整套图变成正文，图里的 `\ar` 成了词，`\makebox{$…$}` 里的公式还单独成了一条 |
+| **`\,` 被无条件删掉** | 细间距不是分隔符：`\beta\,n` 删掉后成了 `\betan`（`\lambdau`、`\sigmau`、`\inftyr`、`\varepsilonV` 同理，12 个不存在的地名全是这么造的）。删间距要留一个空格，不然就造出新名字 |
+| **`\\s_0` 被读成 `\s`** | 扫描命令名要跳过 `\\`（换行）和控制符号；`latex2nl` 与 `normalize` 现在共用一个 `control_words()` |
+| **角色答案只按 `fid` 存，跨论文套用** | 20 篇抽样的 700 次"已答"全是 Norin 的答案套到别的论文上，因为键里没有论文。键改成 `paper` + `fid` 后降到 110 次，且每条都对得上自己的论文 |
+| **只比计数就宣布修好** | 这一轮四次修复，每次都要三个判据同时成立（正文词集不变、结构不变差、自测全绿）才算数 |
+| `tail -1` 看自测结果，把 FAIL 藏了起来 | 看 `grep -c FAIL` 或退出码 |
 
 ---
 
@@ -216,8 +300,13 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 - **默认值不算结论**。`lexicon` 的 `default_if_unanswered` 只是回退，`open` 计数才是事实。
 - **`--canonical` 是开关**，默认关闭，原始输入的行为一字不变（4 篇样例和 19 条角色判定
   依赖它）。
+- **答案的键带论文**：`paper` + `fid`。宁可让一条答案因为"没写是哪篇"而少生效，也不要
+  让它悄悄套到另一篇的同名 id 上。
 - **一个不动的验收**：不动点 + 词表封闭。但它们看不见"内容错位"，所以另有
-  `verify_text.py`（裸命令旁的文字是否丢）和每次减少时的内容对比。
+  `verify_text.py`（裸命令旁的文字是否丢）、`roles.py --check-answers`（答案有没有挂错
+  公式）和每次减少时的内容对比。
+- **命令名的"认识"不只来自词表**：词表、TeX 的判定、人/模型的答案，三者任一认识就算
+  认识。判"认不认识"的地方要和其它检查共用同一套表，否则会报出一批已经答过的名字。
 
 ---
 
@@ -241,15 +330,20 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 | 11-16 | 定义不当问题问、去掉只有公式的句子、驱动入库 | `e6d7dca` |
 | 11-16 | 提示词写对约定、三类残留清理 | `8282a16` |
 | 11-16 | 单 token 参数 | `32763fc` |
+| 11-16 | 第二轮：`\DeclareMathAlphabet`、`diagram` 两个阶段都认、答案来源并列、`\Set` 进词表、细间距删除不再造名字、`\\` 不再读成命令、TeX 补判 9 个名字 | `95dcf1b` |
+| 11-16 | 第二轮：角色答案带论文（`paper`+`fid`）、`--check-answers`、答案 35 → 145 | `8dc4311` |
 
 ---
 
 ## 10. 仓库约定
 
 - 不改 `articles/` 与 `articles/format_survey/`（基线）。
-- 不改 `data/*.json` 里的人工判定；新判定走 `--export` / `--merge` 接口。
+- 不改 `data/*.json` 里的人工判定；新判定走 `--export` / `--merge` 接口，并在加完后跑
+  `roles.py --check-answers`。
+- `data/judgements_roles.json` 里 `by` 是 `person` 的那些是**唯一能做独立对照的答案**；
+  加新条目时不要把助手的标注混进去，`by` 和 `source` 要写清。
 - `out/<论文>/` 里的 `judgements*.json`、`sentence_answers.json` 是人工答案，重跑会
   让公式 id 位移、判定挂错，**不要覆盖**。
 - 兄弟仓库 `GTED/`、`dsr/`、`DepCCG/`、`SPRING/` 是独立仓库，不要动。
 - Windows 侧编辑要用暂存目录 `/mnt/c/Users/asus/AppData/Local/Temp/nlprep_stage/`，
-  `write` 工具写不了 `\\wsl.localhost` 路径。
+  `write` 工具写不了 `\\wsl.localhost` 路径（`read` 可以）。
