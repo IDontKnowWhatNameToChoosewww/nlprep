@@ -535,6 +535,11 @@ class Normalizer:
             for name, decl in read_env_decls(sty).items():
                 self.env_decls.setdefault(name, decl)
         self._def_cmds = tuple(self.DEF_CMDS) + tuple(macros.decl_aliases)
+        # A declared alphabet is read from its font family, and a family whose
+        # name says nothing becomes upright.  Counting them per family keeps
+        # that fallback reviewable: it is a guess, not a reading.
+        for family, n in getattr(macros, "alphabet_families", {}).items():
+            self.stats["alphabet:" + family] += n
         # An alias must not rewrite a name the paper defines itself:
         # lacromay.sty writes
         # ``\newcommand{\mathbb}[1]{\protect\text{$\protect\Bbb{#1}$}}``, so
@@ -658,6 +663,7 @@ class Normalizer:
                 "newcount", "newcounter", "newdimen", "newbox", "newsavebox",
                 "newtoks",
                 "DeclareMathSymbol", "DeclareMathAlphabet", "DeclareSymbolFont",
+                "DeclareSymbolFontAlphabet",
                 "DeclareMathDelimiter", "DeclareMathAccent", "newfont",
                 "NewDocumentCommand", "RenewDocumentCommand",
                 "DeclareDocumentCommand", "ProvideDocumentCommand",
@@ -1265,12 +1271,11 @@ class Normalizer:
         if k:
             self.stats["size_stripped"] += k
         for thin in self.thin:
-            k = body.count(thin)
+            body, k = self._drop_thin(body, thin)
             if k:
-                body = body.replace(thin, "")
                 self.stats["thin_removed"] += k
         # control space, but never the second half of a row break ``\\ ``
-        body, k = re.subn(r"(?<!\\)\\ ", "", body)
+        body, k = self._drop_thin(body, "\\ ", control_space=True)
         if k:
             self.stats["thin_removed"] += k
         for cmd in self.layout_cmds:
@@ -1280,6 +1285,42 @@ class Normalizer:
         body = self._drop_section_machinery(body)
         body = self._drop_inline_tikz(body)
         return self._apply_names(body)
+
+    @staticmethod
+    def _drop_thin(body: str, thin: str, control_space: bool = False
+                   ) -> Tuple[str, int]:
+        """Remove a spacing command, but never let it fuse two tokens.
+
+        A thin space is spacing, not a separator, so it goes.  Removed blindly
+        it joins the two names around it: ``\\e^{\\b\\,n}`` is
+        ``\\varepsilon^{\\beta n}`` in TeX, and deleting the ``\\,`` produced
+        ``\\varepsilon^{\\betan}`` -- a command that exists nowhere.  The
+        sample's remaining "unknown names" were largely of this kind
+        (``\\betap``, ``\\lambdau``, ``\\sigmau``, ``\\inftyr``,
+        ``\\varepsilonV``).
+
+        One space is left behind in exactly the case that would change the
+        token: a letter on both sides, or a closing group and a letter.
+        """
+        if control_space:
+            pat = re.compile(r"(?<!\\)\\ ")
+        else:
+            pat = re.compile(re.escape(thin))
+        out: List[str] = []
+        pos = 0
+        removed = 0
+        for m in pat.finditer(body):
+            before = body[m.start() - 1:m.start()]
+            after = body[m.end():m.end() + 1]
+            out.append(body[pos:m.start()])
+            if after.isalpha() and (before.isalpha() or before == "}"):
+                out.append(" ")
+            pos = m.end()
+            removed += 1
+        if not removed:
+            return body, 0
+        out.append(body[pos:])
+        return "".join(out), removed
 
     def _drop_section_machinery(self, body: str) -> str:
         """Residue of ``\\@startsection`` and the TeX arithmetic around it.
@@ -1401,13 +1442,17 @@ class Normalizer:
             # what the count would be without the names an entry allowed, so a
             # report can say how many of them it accounts for
             extra = extra - set(self.names.allowed) - set(self.names.expand)
+        else:
+            # a name TeX says to unwrap or to drop has been decided just as
+            # much as one it says to keep: counting it as outside the
+            # vocabulary reports a gap that does not exist
+            extra = extra | set(self.names.unwrap) | set(self.names.ignore)
         allowed = (self.lexicon | extra |
                    {"begin", "end", "item", "label", "tag", "ref", "cite",
                     "section", "subsection", "subsubsection", "paragraph",
                     "statement", "display", "list", "grid", "diagram"})
         out = Counter()
-        for m in re.finditer(r"\\([A-Za-z@]+)", body):
-            name = m.group(1)
+        for name in L.control_words(body):
             if name not in allowed:
                 out[name] += 1
         return dict(out)

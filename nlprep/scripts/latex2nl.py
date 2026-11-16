@@ -355,12 +355,20 @@ def use_canonical_names() -> Tuple[str, ...]:
     it is one place to change if that ever stops being true.
 
     ``statement`` is different -- it is a unit, and units live on the instance.
+
+    ``diagram`` is here for the same reason ``grid`` is: normalize.py puts
+    every drawing into one opaque ``\\begin{diagram}{kind}`` block, and without
+    this name the block was read as an unknown environment.  Its markers went,
+    its body stayed, and the drawing's own commands became words of the prose
+    (``\\ar`` 44 uses in one paper, ``\\save``/``\\restore`` 20 each).
     """
     global MATH_ENVS, MATH_INNER_ENVS, LIST_ENVS
     if "display" not in MATH_ENVS:
         MATH_ENVS = tuple(MATH_ENVS) + ("display",)
     if "grid" not in MATH_INNER_ENVS:
         MATH_INNER_ENVS = tuple(MATH_INNER_ENVS) + ("grid",)
+    if "diagram" not in MATH_INNER_ENVS:
+        MATH_INNER_ENVS = tuple(MATH_INNER_ENVS) + ("diagram",)
     if "list" not in LIST_ENVS:
         LIST_ENVS = tuple(LIST_ENVS) + ("list",)
     return MATH_ENVS
@@ -497,6 +505,55 @@ XPARS_NEW_RE = re.compile(
     r"\\(?:New|Renew|Declare|Provide)DocumentCommand\s*\{?\s*"
     r"\\([A-Za-z@]+)\s*\}?\s*\{([^{}]*)\}")
 
+#: alphabet declarations: ``\DeclareMathAlphabet{\mathbbe}{U}{bbold}{m}{n}``
+#: makes ``\mathbbe`` a one-argument name that switches to the named font
+#: family.  It is a definition like any other, but its arguments are a font
+#: specification rather than a replacement body: ``bbold`` is a blackboard
+#: font, so ``\mathbbe{x}`` means what ``\mathbb{x}`` means.  Without this the
+#: name was never in the table and every use was reported as a command the
+#: pipeline does not understand (84 uses in one paper).
+ALPHABET_DECL_RE = re.compile(
+    r"\\DeclareMathAlphabet\s*\{?\s*\\([A-Za-z@]+)\s*\}?\s*"
+    r"\{([^{}]*)\}\s*\{([^{}]*)\}\s*\{([^{}]*)\}\s*\{([^{}]*)\}")
+#: ``\DeclareSymbolFont{name}{encoding}{family}{weight}{shape}``: the family
+#: behind a symbol font, needed to read ``\DeclareSymbolFontAlphabet``
+SYMBOL_FONT_RE = re.compile(
+    r"\\DeclareSymbolFont\s*\{?\s*([A-Za-z@]+)\s*\}?\s*"
+    r"\{([^{}]*)\}\s*\{([^{}]*)\}")
+#: ``\DeclareSymbolFontAlphabet{\Z}{msb}``: the second argument names the
+#: symbol font, so it has to be resolved through the line above
+SYMBOL_ALPHABET_RE = re.compile(
+    r"\\DeclareSymbolFontAlphabet\s*\{?\s*\\([A-Za-z@]+)\s*\}?\s*\{([^{}]*)\}")
+
+#: A font family, read from its name, and the font command it stands for.  The
+#: name is split on everything that is not a letter, and a *word* of it has to
+#: start with the key: ``BOONDOX-calo`` and ``rsfs`` match, but ``zeus`` does
+#: not match ``eus`` (Euler script) just because the letters are there.  Only
+#: families whose name states their shape are mapped; anything else (``zeus``,
+#: ``mathc``, ``zplm``) falls back to upright, and the family is counted so the
+#: fallback can be reviewed.
+ALPHABET_FAMILIES = (
+    (("bbold", "bbm", "msb", "msbm", "bb", "blackboard"), "mathbb"),
+    (("calligra", "dutchcal", "stixscr", "rsfs", "cmsy", "script", "cal",
+      "pzc", "eus", "rsf", "scr"), "mathcal"),
+    (("eufrak", "eufm", "frak", "goth", "euf", "eur"), "mathfrak"),
+    (("sans", "cmss", "sf"), "mathsf"),
+    (("bold", "bf"), "mathbf"),
+    (("typewriter", "cmtt", "tt"), "mathtt"),
+)
+#: what an unreadable family becomes: upright, the neutral choice
+ALPHABET_FALLBACK = "mathrm"
+
+
+def alphabet_font_command(family: str) -> str:
+    """The font command an ``\\DeclareMathAlphabet`` family stands for."""
+    words = re.split(r"[^a-z]+", (family or "").strip().strip("\\").lower())
+    for keys, command in ALPHABET_FAMILIES:
+        for word in words:
+            if any(word.startswith(key) for key in keys):
+                return command
+    return ALPHABET_FALLBACK
+
 #: the paper may name a declarer and then use that name: ``\nc{\Hom}{...}``
 DECLARERS = ("newcommand", "renewcommand", "providecommand", "def", "gdef",
              "edef", "xdef", "DeclareMathOperator", "DeclareRobustCommand",
@@ -505,7 +562,8 @@ DECLARERS = ("newcommand", "renewcommand", "providecommand", "def", "gdef",
 
 #: every way a definition can start; used only to find where its text ends
 DEF_HEADS = (r"(?:re)?newcommand|providecommand|DeclareRobustCommand"
-             r"|DeclareMathOperator"
+             r"|DeclareMathOperator|DeclareMathAlphabet|DeclareSymbolFont"
+             r"|DeclareSymbolFontAlphabet"
              r"|(?:New|Renew|Declare|Provide)Document(?:Command|Environment)"
              r"|(?:re)?newenvironment|[gex]?def")
 
@@ -599,6 +657,12 @@ class MacroTable:
         #: paper-defined aliases of a declarer, e.g. ``nc`` for ``newcommand``
         self.decl_aliases: Dict[str, str] = {}
         self._lets: List[Tuple[str, str]] = []
+        #: symbol font name -> font family, from ``\DeclareSymbolFont``
+        self._symbol_families: Dict[str, str] = {}
+        #: font family -> how many alphabet names were declared with it.  A
+        #: family the table does not recognise is not an error: it becomes the
+        #: neutral upright font, and this count says how often that happened.
+        self.alphabet_families: Dict[str, int] = {}
         #: definitions not read because they sit inside another definition
         self.nested_skipped = 0
 
@@ -621,6 +685,20 @@ class MacroTable:
                 self.nested_skipped += 1
                 return True
             return False
+
+        # the symbol fonts first: an alphabet may name one of them, and the
+        # declaration may sit anywhere in the file
+        for m in SYMBOL_FONT_RE.finditer(text):
+            self._symbol_families[m.group(1)] = m.group(3).strip()
+        for m in ALPHABET_DECL_RE.finditer(text):
+            if nested(m):
+                continue
+            self._add_alphabet(m.group(1), m.group(3))
+        for m in SYMBOL_ALPHABET_RE.finditer(text):
+            if nested(m):
+                continue
+            font = m.group(2).strip()
+            self._add_alphabet(m.group(1), self._symbol_families.get(font, font))
 
         for _name, kind, pat in DECL_FORMS:
             for m in pat.finditer(text):
@@ -662,6 +740,19 @@ class MacroTable:
             self._lets.append((m.group(1), m.group(2)))
         for m in self.THEOREM_RE.finditer(text):
             self.envs.add(m.group(1))
+
+    def _add_alphabet(self, name: str, family: str) -> None:
+        """One declared alphabet: ``\\name{arg}`` is the font applied to ``arg``.
+
+        A paper is free to declare its own alphabet names -- ``\\mathbbe`` for
+        blackboard bold, ``\\Cat`` for calligraphic -- and then use them as if
+        they were ordinary commands.  The declaration states the font family,
+        so the name can be read without asking anything.
+        """
+        command = alphabet_font_command(family)
+        self.alphabet_families[(family or "").strip() or "?"] = (
+            self.alphabet_families.get((family or "").strip() or "?", 0) + 1)
+        self.macros[name] = (1, "\\%s{#1}" % command, None)
 
     def _parse_alias(self, text: str, alias: str, declarer: str,
                      nested=lambda m: False) -> None:
@@ -1612,21 +1703,87 @@ def lexicon_commands() -> set:
 
 LEXICON_COMMANDS = lexicon_commands()
 
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        os.pardir, "data")
+#: the two files where an authority other than the word table records what a
+#: command is: TeX's own answer (``tex_oracle.py``) and a person's or a model's
+#: answer for the names TeX does not know
+ANSWER_PATHS = (os.path.join(DATA_DIR, "tex_names.json"),
+                os.path.join(DATA_DIR, "name_answers.json"))
+#: the actions that mean "this name is understood": it stays as a symbol, its
+#: argument is the content, or it carries nothing
+ANSWERED_ACTIONS = ("allow", "font", "expand", "unwrap", "ignore", "drop")
+
+
+def answered_commands(paths: Sequence[str] = ANSWER_PATHS) -> set:
+    """Names that TeX or an answer has already decided about.
+
+    The word table says what a *standard* command is.  A command TeX itself
+    classified -- ``\\ncong`` is a relation, ``\\bigm`` is a text command --
+    is understood just as well, and so is a name a person answered for.  They
+    used to be reported as unknown anyway: 208 of the 580 remaining uses in the
+    20-paper sample came from this file, and every one of them had an answer.
+    """
+    names = set()
+    for path in paths:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                doc = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        for name, rec in (doc.get("names") or {}).items():
+            if ((rec or {}).get("action") in ANSWERED_ACTIONS):
+                names.add(name)
+    return names
+
+
+ANSWERED_COMMANDS = answered_commands()
+
+
+def control_words(text: str) -> List[str]:
+    """Every control *word* in ``text``, in order, without repeats removed.
+
+    A backslash followed by a backslash is a row break, and a backslash followed
+    by one non-letter is a control symbol (``\\,`` ``\\%``).  Neither is a
+    command name, and reading them as one invented names out of nothing:
+    ``\\\\s_0`` in a display was reported as an unknown ``\\s``, and
+    ``\\\\alpha`` as ``\\alpha``.  One walker, used by every check that counts
+    names, so the checks cannot disagree about what a name is.
+    """
+    out: List[str] = []
+    i, n = 0, len(text)
+    while i < n:
+        if text[i] != "\\":
+            i += 1
+            continue
+        if i + 1 < n and text[i + 1] == "\\":
+            i += 2                       # row break
+            continue
+        j = i + 1
+        while j < n and (text[j].isalpha() or text[j] == "@"):
+            j += 1
+        if j == i + 1:                   # a control symbol
+            i += 2
+            continue
+        out.append(text[i + 1: j])
+        i = j
+    return out
+
 
 def unknown_commands(body: str) -> List[str]:
-    """Commands in a formula that neither the word table nor LaTeX explains.
+    """Commands in a formula that no table, TeX, or an answer explains.
 
-    ``data/latex_lexicon.json`` is the only list.  There used to be a second,
-    hardcoded list here; it drifted from the table (``\\wedge`` and
-    ``\\simeq`` had a category but were still reported) and, once the table
-    was read, held nothing the table did not.
+    Two sources of truth sit behind this: ``data/latex_lexicon.json``, which is
+    the word table, and the answer files, which hold what TeX said about a name
+    it knows and what a person or a model said about the rest.  There used to be
+    a second, hardcoded list here as well; it drifted from the table
+    (``\\wedge`` and ``\\simeq`` had a category but were still reported) and,
+    once the table was read, held nothing the table did not.
     """
     out = []
-    for m in re.finditer(r"\\([A-Za-z]+)", body):
-        name = m.group(1)
-        if name in LEXICON_COMMANDS:
-            continue
-        out.append("\\" + name)
+    for name in control_words(body):
+        if name not in LEXICON_COMMANDS and name not in ANSWERED_COMMANDS:
+            out.append("\\" + name)
     return sorted(set(out))
 
 
@@ -2298,9 +2455,15 @@ class LatexToNL:
             if not core:
                 continue
             # a commutative diagram is one opaque object: keep the record so the
-            # sentence still has a placeholder, but do not parse the drawing
+            # sentence still has a placeholder, but do not parse the drawing.
+            # ``diagram`` is the canonical form normalize.py puts every drawing
+            # into, so it has to be recognised here as well: the raw names below
+            # never appear in canonical text, and the drawing's body was being
+            # read as a formula (its ``$..$`` inside a ``\makebox`` even became a
+            # separate record), with ``\ar`` and friends counted as words.
             diagram = bool(re.search(
-                r"\\(?:xymatrix\b|begin\{(?:tikzcd|tikzpicture|xy)\})", core))
+                r"\\(?:xymatrix\b|begin\{(?:tikzcd|tikzpicture|xy)\})"
+                r"|\\begin\{diagram\}", core))
             if diagram:
                 core = "\\operatorname{diagram}"
             core, extra_side = split_side_condition(core)
@@ -2800,6 +2963,44 @@ def _self_test() -> int:
           not any("arrows" in u for u in r["unresolved"]),
           str(r["unresolved"]))
 
+    print("[12e4] an alphabet declaration is a definition")
+    r = run("\\DeclareMathAlphabet{\\bb}{U}{bbold}{m}{n}\n"
+            "\\DeclareMathAlphabet{\\Cat}{U}{rsfs}{m}{n}\n"
+            "\\DeclareSymbolFont{mysym}{U}{msb}{m}{n}\n"
+            "\\DeclareSymbolFontAlphabet{\\Zs}{mysym}\n"
+            "We have $\\bb{\\Delta}$, $\\Cat{A}$ and $\\Zs{Q}$.")
+    done = [f["expanded"] for f in r["formulas"]]
+    check("bbold reads as blackboard, rsfs as calligraphic, msb as blackboard",
+          done == ["\\mathbb{\\Delta}", "\\mathcal{A}", "\\mathbb{Q}"], str(done))
+    check("no unknown command from the declared names",
+          not r["unresolved"], str(r["unresolved"]))
+    r = run("\\DeclareMathAlphabet{\\odd}{U}{zeus}{m}{n}\nUse $\\odd{x}$.")
+    check("an unreadable family falls back to upright",
+          [f["expanded"] for f in r["formulas"]] == ["\\mathrm{x}"],
+          str([f["expanded"] for f in r["formulas"]]))
+
+    print("[12e5] a name an authority decided is understood")
+    # 208 of the 580 remaining uses in the 20-paper sample were names TeX had
+    # already classified; they were reported as unknown all the same.
+    answered = [n for n in ("ncong", "heartsuit", "Bbbk")
+                if n in ANSWERED_COMMANDS]
+    check("the answer files are read", bool(answered), str(answered))
+    known = unknown_commands("a \\ncong b \\heartsuit c")
+    check("an answered name is not reported",
+          "\\ncong" not in known and "\\heartsuit" not in known, str(known))
+    check("a name nobody answered still is",
+          unknown_commands("\\definitelynotacommand x")
+          == ["\\definitelynotacommand"],
+          str(unknown_commands("\\definitelynotacommand x")))
+    # a row break followed by a letter is not a command: ``\\s_0`` in an
+    # ``aligned`` block was read as ``\s`` and reported as an unknown name
+    check("a row break is not a command",
+          unknown_commands("a &= b \\\\s_0(c)") == [],
+          str(unknown_commands("a &= b \\\\s_0(c)")))
+    check("a control symbol is not a name",
+          unknown_commands("x\\,y \\\\ \\alpha") == [],
+          str(unknown_commands("x\\,y \\\\ \\alpha")))
+
     print("[12f] what ends the sentence after a display")
     r = run("We say that $T$ is PIC if\n\\begin{equation} Z(T)\\ge 0 \\end{equation}\n"
             "for every frame $F$.")
@@ -2960,6 +3161,43 @@ def _self_test() -> int:
     toks = r["sentences"][0]["tokens"]
     check("unknown abbreviation keeps its dot",
           "J." in toks and toks.count(".") == 1, str(toks))
+
+    print("[16] the canonical pipeline, end to end")
+    # Everything above runs on raw LaTeX.  The pipeline does not: it feeds
+    # latex2nl the normalised text and passes ``--canonical``, so the canonical
+    # container names have to be exercised here too or the two can drift.
+    global MATH_ENVS, MATH_INNER_ENVS, LIST_ENVS
+    saved = (MATH_ENVS, MATH_INNER_ENVS, LIST_ENVS)
+
+    def run_canonical(tex: str) -> Dict[str, object]:
+        use_canonical_names()
+        conv = LatexToNL()
+        conv.canonical = True
+        return conv.convert(tex)
+
+    try:
+        r = run_canonical(
+            "\\DeclareMathAlphabet{\\mathbbe}{U}{bbold}{m}{n}\n"
+            "\\begin{statement}{lemma}\nThe subcategory $\\mathbbe{\\Delta}$ "
+            "is not functorial.\n"
+            "\\begin{display}\\begin{diagram}{xymatrix}\n"
+            " [0] \\ar@{ >->}[r] & [n] \\ar[d]\\\\\n"
+            " [m] \\ar[r] & [m]\\vee[n] \\makebox[0em][l]{${}=[m+n]$}"
+            "\\save@^{|-}\\restore\n"
+            " \\end{diagram}\\end{display}\n"
+            "\\end{statement}\n")
+        texts = [s["text"] for s in r["sentences"]]
+        f = r["formulas"]
+        check("statement is one unit, display one formula",
+              len(f) == 2 and f[0]["expanded"] == "\\mathbb{\\Delta}"
+              and "diagram" in f[1]["flags"], str(f))
+        check("no drawing command in the prose",
+              all("xymatrix" not in t and "\\ar" not in t for t in texts),
+              str(texts))
+        check("nothing left to review in canonical form",
+              not r["unresolved"], str(r["unresolved"]))
+    finally:
+        MATH_ENVS, MATH_INNER_ENVS, LIST_ENVS = saved
 
     print()
     if failures:

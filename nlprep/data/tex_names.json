@@ -263,6 +263,12 @@
    "body": "\\protect \\IfFileExists",
    "source": "meaning"
   },
+  "Im": {
+   "kind": "mathchar",
+   "class": "binop",
+   "action": "allow",
+   "source": "meaning"
+  },
   "Join": {
    "kind": "mathchar",
    "class": "relation",
@@ -380,6 +386,12 @@
    "kind": "other",
    "class": "",
    "action": "ignore",
+   "source": "meaning"
+  },
+  "Re": {
+   "kind": "mathchar",
+   "class": "binop",
+   "action": "allow",
    "source": "meaning"
   },
   "Ref": {
@@ -1124,6 +1136,13 @@
    "action": "ignore",
    "source": "meaning"
   },
+  "choose": {
+   "kind": "macro",
+   "class": "text",
+   "action": "allow",
+   "body": "\\atopwithdelims ()",
+   "source": "meaning"
+  },
   "cir": {
    "kind": "other",
    "class": "",
@@ -1202,6 +1221,13 @@
    "body": "\\MATHT@coloneq",
    "source": "meaning"
   },
+  "coloneqq": {
+   "kind": "macro",
+   "class": "text",
+   "action": "allow",
+   "body": "\\MATHT@coloneq",
+   "source": "meaning"
+  },
   "colorbox": {
    "kind": "other",
    "class": "",
@@ -1245,6 +1271,13 @@
    "kind": "primitive",
    "class": "",
    "action": "ignore",
+   "source": "meaning"
+  },
+  "coth": {
+   "kind": "macro",
+   "class": "text",
+   "action": "allow",
+   "body": "\\qopname \\relax o{coth}",
    "source": "meaning"
   },
   "counterwithin": {
@@ -2675,6 +2708,12 @@
    "action": "allow",
    "source": "meaning"
   },
+  "lefteqn": {
+   "kind": "other",
+   "class": "",
+   "action": "ignore",
+   "source": "meaning"
+  },
   "leftharpoondown": {
    "kind": "mathchar",
    "class": "relation",
@@ -2769,6 +2808,12 @@
    "source": "meaning"
   },
   "lessgtr": {
+   "kind": "mathchar",
+   "class": "relation",
+   "action": "allow",
+   "source": "meaning"
+  },
+  "lesssim": {
    "kind": "mathchar",
    "class": "relation",
    "action": "allow",
@@ -2942,6 +2987,12 @@
    "class": "text",
    "action": "allow",
    "body": "\\protect \\lsstyle",
+   "source": "meaning"
+  },
+  "ltimes": {
+   "kind": "mathchar",
+   "class": "binop",
+   "action": "allow",
    "source": "meaning"
   },
   "lvertneqq": {
@@ -4577,6 +4628,12 @@
    "kind": "primitive",
    "class": "",
    "action": "ignore",
+   "source": "meaning"
+  },
+  "sharp": {
+   "kind": "mathchar",
+   "class": "bigop",
+   "action": "allow",
    "source": "meaning"
   },
   "shortdownarrow": {
