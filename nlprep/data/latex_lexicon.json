@@ -1,5 +1,5 @@
 {
-  "_about": "LaTeX layer: what a math token is, independent of any paper. Paper-specific readings never go here; they go to out/paper_lexicon.json. Set/set/Bra/Ket/Braket are the braket package's one-argument delimiters: \\Set{x | p(x)} is a set given by braces, and the package defines them the same way in every paper that loads it.",
+  "_about": "LaTeX layer: what a math token is, independent of any paper. Paper-specific readings never go here; they go to out/paper_lexicon.json. Set/set/Bra/Ket/Braket are the braket package's one-argument delimiters: \\Set{x | p(x)} is a set given by braces, and the package defines them the same way in every paper that loads it. A name here is classified by what it *means in a formula*, never by TeX's atom class: TeX space-classifies \\Bbbk as a closing atom and \\Re as a binary operator, which says how they are typeset and nothing about the object they name.",
   "version": 1,
 
   "commands": {
@@ -10,7 +10,9 @@
       "supset", "supsetneq", "nsubseteq", "nsupseteq", "mid", "nmid", "ll",
       "gg", "preceq", "succeq", "prec", "succ", "models", "vdash", "dashv",
       "perp", "parallel", "nleq", "ngeq", "triangleleft", "triangleright",
-      "vartriangle", "lhd", "rhd", "unlhd", "unrhd"
+      "vartriangle", "lhd", "rhd", "unlhd", "unrhd",
+      "ncong", "lesssim", "gtrsim", "coloneqq", "coloneq", "eqqcolon",
+      "Subset", "Supset", "owns", "bowtie"
     ],
     "arrow": [
       "to", "rightarrow", "leftarrow", "mapsto", "Rightarrow", "Leftarrow",
@@ -21,7 +23,9 @@
       "twoheadleftarrow", "rightsquigarrow", "leadsto", "xrightarrow",
       "xleftarrow", "uparrow", "downarrow", "nearrow", "searrow", "swarrow",
       "nwarrow", "Uparrow", "Downarrow", "dasharrow", "dashrightarrow",
-      "rightrightarrows", "leftleftarrows", "rightleftarrows"
+      "rightrightarrows", "leftleftarrows", "rightleftarrows",
+      "rightarrowtail", "rightharpoonup", "mapsfrom", "mapsfromchar",
+      "Mapsfromchar", "longmapsfrom"
     ],
     "logic": ["land", "lor", "lnot", "neg", "forall", "exists", "nexists", "wedge", "vee"],
     "binop": [
@@ -38,20 +42,21 @@
       "boxdot", "boxslash", "boxbslash", "boxcircle", "boxbox", "boxempty",
       "merge", "fatsemi", "varsemi", "fatslash", "fatbslash", "lbag", "rbag",
       "varbigcirc", "leftslice", "rightslice", "talloblong", "interleave",
-      "nplus"
+      "nplus", "ltimes", "choose", "smallsetminus"
     ],
     "bigop": [
       "sum", "prod", "coprod", "int", "oint", "iint", "iiint", "bigcup",
       "bigcap", "bigsqcup", "bigoplus", "bigotimes", "bigvee", "bigwedge",
-      "varprojlim", "varinjlim", "projlim", "injlim"
+      "varprojlim", "varinjlim", "projlim", "injlim", "fint"
     ],
     "function": [
       "lim", "limsup", "liminf", "min", "max", "sup", "inf", "log", "ln",
       "lg", "exp", "sin", "cos", "tan", "cot", "sec", "csc", "sinh", "cosh",
       "tanh", "arcsin", "arccos", "arctan", "arg", "det", "dim", "ker",
-      "deg", "gcd", "hom", "Pr", "partial", "nabla"
+      "deg", "gcd", "hom", "Pr", "partial", "nabla",
+      "Re", "Im", "coth"
     ],
-    "named_operator": ["operatorname", "mathop"],
+    "named_operator": ["operatorname", "mathop", "operatornamewithlimits"],
     "structure": [
       "frac", "dfrac", "tfrac", "binom", "dbinom", "tbinom", "sqrt",
       "overset", "underset", "stackrel", "substack", "boxed", "fbox",
@@ -88,9 +93,10 @@
     "const": [
       "infty", "varnothing", "emptyset", "top", "bot", "prime", "angle",
       "triangle", "square", "blacksquare", "checkmark", "copyright",
-      "backslash", "lrcorner", "llcorner", "urcorner", "ulcorner"
+      "backslash", "lrcorner", "llcorner", "urcorner", "ulcorner",
+      "Bbbk", "mho", "sharp", "heartsuit"
     ],
-    "ellipsis": ["ldots", "cdots", "vdots", "ddots", "dots", "dotsc", "dotsb", "dotso"],
+    "ellipsis": ["ldots", "cdots", "vdots", "ddots", "dots", "dotsc", "dotsb", "dotso", "hdots"],
     "separator": [
       "quad", "qquad", "enspace", "hspace", "vspace", "colon", "ldotp",
       "pmod", "mathrel", "mathbin", "mathpunct", "tag", "text", "textrm",
@@ -103,7 +109,11 @@
       "not", "limits", "nolimits", "phantom", "hphantom", "vphantom",
       "label", "ref", "eqref",
       "baselineskip", "raisetag", "centering", "noindent", "indent",
-      "smallskip", "medskip", "bigskip"
+      "smallskip", "medskip", "bigskip",
+      "lefteqn",
+      "autoref", "cref", "Cref", "crefrange", "Crefrange", "pageref",
+      "bigm", "Bigm", "nobreak", "hline", "intertext", "theequation",
+      "sideset"
     ]
   },
 

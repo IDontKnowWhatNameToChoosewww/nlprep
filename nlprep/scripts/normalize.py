@@ -598,6 +598,11 @@ class Normalizer:
         # package configuration: it sets up a package, it says nothing
         "ytableausetup", "setunitscale", "usetikzlibrary", "hypersetup",
         "geometry", "definecolor", "ctikzset", "tikzset", "pgfplotsset",
+        # xy-pic spacing inside a drawing, and the typographic leftovers that
+        # still reached the prose: \Needspace{3\baselineskip} kept the word
+        # "baselineskip", \symbolfootnote[1]{..} kept its argument
+        "xymatrixrowsep", "xymatrixcolsep", "symbolfootnote", "Needspace",
+        "dedicatory",
     )
 
     #: front-matter commands: their arguments are names and addresses, never a
@@ -1605,6 +1610,26 @@ def _toy_cases() -> List[Tuple[str, str, str, "callable"]]:
         ("front matter is dropped whole",
          "", "\\author{A. Person}\\title{On \\emph{X}} Text.",
          lambda o: "Person" not in o and "Text." in o),
+        # these four are typesetting, not mathematics: the command and its
+        # argument both go, because the argument is a length or a credit line
+        ("\\Needspace and its length are dropped",
+         "", "\\Needspace*{3\\baselineskip}Text.",
+         lambda o: "Needspace" not in o and "baselineskip" not in o
+         and "Text." in o),
+        ("\\symbolfootnote keeps neither the name nor its argument",
+         "", "Text.\\symbolfootnote[1]{\\normalsize More.}",
+         lambda o: "symbolfootnote" not in o and "normalsize" not in o),
+        ("\\dedicatory is dropped whole",
+         "", "\\dedicatory{\\em Dedicated to X.}Body.",
+         lambda o: "Dedicated" not in o and "Body." in o),
+        ("\\xymatrixrowsep inside a drawing is dropped",
+         "", "$$\\xymatrixrowsep{8pt}\\xymatrix{A \\ar[r] & B}$$",
+         lambda o: "xymatrixrowsep" not in o),
+        # and these two are symbols: they must survive, with a class that says
+        # what they mean, not the atom class TeX happens to use for spacing
+        ("\\Re and \\Bbbk stay in the formula",
+         "", "$\\Re z$ and $\\Bbbk$.",
+         lambda o: "\\Re z" in o and "\\Bbbk" in o),
     ]
 
 

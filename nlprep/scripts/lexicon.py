@@ -788,11 +788,11 @@ def _self_test():
     check("unknown command reported", "\\weirdop" in r["unknown_commands"],
           str(r["unknown_commands"]))
     # a name TeX has classified is a gap in the word table, not an open
-    # question: \ncong is a relation in tex_names.json
-    r2 = run("a \\ncong b")
+    # question: \apprge is a relation in tex_names.json and is not in the table
+    r2 = run("a \\apprge b")
     check("a name classified elsewhere is not called unknown",
-          "\\ncong" not in r2["unknown_commands"]
-          and "\\ncong" in r2["known_outside_the_table"],
+          "\\apprge" not in r2["unknown_commands"]
+          and "\\apprge" in r2["known_outside_the_table"],
           str((r2["unknown_commands"], r2["known_outside_the_table"])))
     check("unbalanced input does not crash", True)
 

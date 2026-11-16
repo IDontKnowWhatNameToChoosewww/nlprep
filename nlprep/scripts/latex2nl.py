@@ -2277,13 +2277,24 @@ class LatexToNL:
 
         def ref_repl(m: "re.Match[str]") -> str:
             rid = self._next_ref_id()
+            target = m.group(2)
+            if m.lastindex and m.lastindex >= 3 and m.group(3):
+                target = "%s,%s" % (target, m.group(3))   # a range names two
             self.formulas.append(FormulaRecord(
                 id=rid, raw=m.group(0), expanded=m.group(0), kind="ref",
-                role="term", ref_target=m.group(2), ref_kind=m.group(1),
+                role="term", ref_target=target, ref_kind=m.group(1),
             ))
             return rid
 
-        text = re.sub(r"\\(eqref|ref|autoref|cref)\{([^}]*)\}", ref_repl, text)
+        # ``\crefrange{a}{b}`` is one reference to a range: both labels stay in
+        # ref_target and the sentence keeps one placeholder.  Left alone it
+        # reached the prose as raw LaTeX.  It is matched first and separately:
+        # ``\ref{thm:main}{\bf (i)}`` is a reference followed by a sub-item
+        # marker, and reading that second group as a range label deleted the
+        # marker from the sentence.
+        text = re.sub(r"\\([Cc]refrange)\s*\{([^}]*)\}\s*\{([^}]*)\}",
+                      ref_repl, text)
+        text = re.sub(r"\\(eqref|ref|autoref|[Cc]ref)\{([^}]*)\}", ref_repl, text)
 
         def cite_repl(m: "re.Match[str]") -> str:
             rid = self._next_ref_id()
@@ -2788,6 +2799,19 @@ def _self_test() -> int:
     refs = [f for f in r["formulas"] if f["kind"] == "ref"]
     check("ref target", bool(refs) and refs[0]["ref_target"] == "thm:main",
           str(refs))
+    r = run("See \\crefrange{sec:one}{sec:two} and \\Cref{sec:three}.")
+    txt = r["sentences"][0]["text"]
+    refs = [f for f in r["formulas"] if f["kind"] == "ref"]
+    check("a range reference keeps both labels",
+          len(refs) == 2
+          and refs[0]["ref_target"] == "sec:one,sec:two"
+          and refs[1]["ref_target"] == "sec:three", str(refs))
+    check("no raw LaTeX left in the sentence", "crefrange" not in txt, txt)
+    # a reference followed by a sub-item marker is not a range
+    r = run("We apply Theorem~\\ref{thm:main}{\\bf (i)} now.")
+    txt = r["sentences"][0]["text"]
+    check("the sub-item marker after a reference survives",
+          "(i)" in txt, txt)
 
     print("[8] abbreviations do not split")
     r = run("Let $x$ be a vertex, e.g. $x=(0,1)$. Then $x$ is fine.")
