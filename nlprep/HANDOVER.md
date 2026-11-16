@@ -836,3 +836,52 @@ TeX 记的是排版类（`\Bbbk` 在 amssymb 里声明成 close），Qwen 给的
   库调用要走这个开关得自己设置。
 - 句数在个别论文上反而变多，没查清。
 - 按块提问的驱动还是临时脚本，没进仓库；`roles.py` 只提供了 `window` 和 `blocks`。
+
+### 收尾：那 11 条、"句数变多"、按块提问的驱动、`--canonical` 的全局量
+
+**11 条 `We put …` 的正确处理是不问。** 原文是 `We put Z := \{…\}` 和
+`We put #(I_u)=r_u+1, (x_i)=…, …, |x|=\max…`——这是**用赋值定义对象**，公式本身就是被
+定义的那个，既不是"条件"也不是"断言"。`roles.py` 的答案集只有
+`constraint/proposition/unsure`，机械判 `proposition`、Qwen 判 `constraint`，两边都被迫选错。
+
+修法两步，都机械：
+
+1. 公式体里有 `:=` / `\coloneqq` / `\overset{def}{=}` → 它在定义，不是候选；
+2. 句子本身是"put/set/write/define + 一串公式占位符"（`We put MATH1457.`，
+   `We put MATH1504, …, and MATH1513.`）→ 这些公式都在被定义。
+
+第 2 条一开始只写了"单个公式"的形式，结果 11 条里还剩 10 条在问——多公式那一句
+（`We put MATH1504, …, and MATH1513.`）没被识别。改成提取整串 id 后，11 条全部消失
+（0708.2512 候选 76 → 59）。
+
+**"句数变多"查清了：整段只有公式的"句子"。** 占位符本身是 `MATH1000`，四个字母，
+所以"这一句里至少要有两个字母"的过滤放过了它。1912.05938 的 996 → 1163 里多出来的
+正是这些只在段落里独立成行的 display。修法：判断前先把占位符去掉再查字母。
+20 篇合计句数 13177 → 12570（原始输入 11572），roles 候选 1240。
+
+**按块提问的驱动进了仓库**：`scripts/ask_roles.py`
+
+```bash
+python3 nlprep/scripts/ask_roles.py --export /tmp/todo.json nlprep/out/*/formulas.json
+python3 nlprep/scripts/ask_roles.py --answer /tmp/todo.json      # 一块一次请求
+python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json     # 和人工答案对照
+```
+
+**`--canonical` 的全局量**：`display`/`grid`/`list` 被没有 `self` 的模块级函数读取
+（数学区间查找、列表切分），只能加在模块级。现在收成一个具名入口
+`use_canonical_names()`，注释写明"按设计是进程级，本文档一条论文一个进程"。
+
+**对照实验（决定性的一次）**：`judgements_roles.json` 里人工判过 35 条，清洗后可与
+模型比较的有 31 条（6 条被上面两条规则正确地移出候选）：
+
+| 谁 | 与人工一致 |
+|:--|--:|
+| Qwen（按块提问 + 锚定窗口） | 21/31 = **68%** |
+| 机械角色（前一个词 + 公式形状） | 19/31 = **61%** |
+
+差 2 条，n=31，**不足以说明模型更好**。而且模型的错法有系统偏向：10 处错误里 8 处是
+"机械说 proposition、人工也说 proposition，模型说 constraint"——它对"约束"过于宽松。
+上一轮（过滤前，n=37）它还是 57% 对 68%，说明这个差异在样本量下不稳定。
+
+结论：角色判定这一层，**先把机械规则修好（这次两条规则就是），模型只作为争议项的
+第二意见，不要全量替换**。全量跑 1240 条候选目前没有依据。

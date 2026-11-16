@@ -75,16 +75,58 @@ def group_key(sentence, formula, fid):
     return "%s | %s" % (tail, symbol)
 
 
+#: a formula that *defines* something: ``Z := \{..\}``, ``x \coloneqq ..``.
+#: Its role is the object being named, which is neither a condition nor an
+#: assertion, so it must never become a candidate.  Eleven formulas of one
+#: block in 0708.2512 ("We put Z := ..., and |x| = ...") were asked this way and
+#: both answers were wrong: the mechanical layer said ``proposition``, the model
+#: said ``constraint``, and neither is what a definition by assignment is.
+DEFINES_RE = re.compile(r":=|\\coloneqq|\\eqqcolon|\\overset\s*\{\s*(?:def|"
+                        r"\\mathrm\{def\})\s*\}\s*\{=\}")
+
+#: a sentence that stipulates a definition rather than asserting something:
+#: "We put MATH1457.", "Set MATH12.", "We write MATH9.".  A formula that follows
+#: the verb directly (nothing but the placeholder between them) is what is being
+#: *defined*, so it is not a condition and not an assertion.  The ``=`` cannot be
+#: looked for in the sentence -- the formula has already been replaced by its id
+#: there -- which is why an earlier attempt at this test caught only one of the
+#: eleven formulas of block eq.6.1.1/item5 in 0708.2512.
+STIPULATES_RE = re.compile(
+    r"^\s*(?:we\s+|one\s+)?(?:put|set|write|define)\s+"
+    r"((?:MATH\d+(?:\s*,\s*|\s+and\s+|\s*)?)+)\s*[.,;:]?\s*$", re.I)
+#: ``let`` is deliberately absent: "Let MATH10." is an assumption, and the
+#: person who answered the four sample papers called it a constraint.
+
+
+def defined_here(sentence_text: str):
+    """The formula ids a stipulating sentence is defining.
+
+    ``We put MATH1457.`` defines one; ``We put MATH1504, MATH1505, ... and
+    MATH1513.`` defines all eleven.  Handling only the single-formula form left
+    ten of the eleven still being asked as if they were conditions.
+    """
+    m = STIPULATES_RE.match(sentence_text or "")
+    if not m:
+        return set()
+    return set(re.findall(r"MATH\d+", m.group(1)))
+
+
 def collect_candidates(formulas, sentences):
     by_id = {f["id"]: f for f in formulas}
     out = []
     for sent in sentences:
         if sent.get("speech_act") not in CANDIDATE_ACTS:
             continue
+        defined = defined_here(sent.get("text"))
         for fid in sent.get("formulas") or []:
             f = by_id.get(fid)
             if f is None or f.get("role") not in CANDIDATE_ROLES:
                 continue
+            body = f.get("expanded") or f.get("text") or ""
+            if DEFINES_RE.search(body):
+                continue        # the formula is what is being defined
+            if fid in defined:
+                continue        # "We put MATHn": MATHn is the definition
             out.append((sent, f))
     return out
 

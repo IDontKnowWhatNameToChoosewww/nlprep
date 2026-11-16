@@ -344,6 +344,28 @@ def split_document(tex: str) -> Tuple[str, str]:
     return preamble, body
 
 
+def use_canonical_names() -> Tuple[str, ...]:
+    """Register the canonical container names for this process.
+
+    ``display``/``grid``/``list`` are read as module-level tuples by helpers
+    that have no ``self`` (the math-span finder, the list splitter), so the
+    canonical names have to be added there rather than on an instance.  That
+    makes this process-global by design: one paper per process is the unit this
+    pipeline works in, and the CLI is the only caller.  Named and documented so
+    it is one place to change if that ever stops being true.
+
+    ``statement`` is different -- it is a unit, and units live on the instance.
+    """
+    global MATH_ENVS, MATH_INNER_ENVS, LIST_ENVS
+    if "display" not in MATH_ENVS:
+        MATH_ENVS = tuple(MATH_ENVS) + ("display",)
+    if "grid" not in MATH_INNER_ENVS:
+        MATH_INNER_ENVS = tuple(MATH_INNER_ENVS) + ("grid",)
+    if "list" not in LIST_ENVS:
+        LIST_ENVS = tuple(LIST_ENVS) + ("list",)
+    return MATH_ENVS
+
+
 def find_group_end(text: str, open_idx: int) -> Optional[int]:
     """Index just past the group opened at ``open_idx`` (``{`` or ``[``)."""
     if open_idx >= len(text) or text[open_idx] not in "{[(":
@@ -1952,7 +1974,13 @@ class LatexToNL:
             for sent in self._join_sentences(split_sentences(chunk), unit):
                 if not sent:
                     continue
-                if not re.search(r"[A-Za-z]{2,}", sent):
+                # a sentence has to contain a word.  Testing the text as it
+                # stands is not enough: the placeholder itself reads ``MATH1000``,
+                # which is four letters, so a display standing alone in its own
+                # paragraph became a "sentence" of one formula (1912.05938:
+                # 996 sentences raw, 1163 canonical, and the extra ones are
+                # exactly these).
+                if not re.search(r"[A-Za-z]{2,}", PLACEHOLDER_RE.sub(" ", sent)):
                     continue
                 self._sentence_count += 1
                 ids = [m.group(1) for m in PLACEHOLDER_RE.finditer(sent)]
@@ -2936,15 +2964,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         parser.error("no input file given (or use --self-test)")
 
     if args.canonical:
-        # the canonical names of the containers.  Set here, not in convert(),
-        # because the helpers that read them are module-level functions.
-        global MATH_ENVS, MATH_INNER_ENVS, LIST_ENVS
-        if "display" not in MATH_ENVS:
-            MATH_ENVS = tuple(MATH_ENVS) + ("display",)
-        if "grid" not in MATH_INNER_ENVS:
-            MATH_INNER_ENVS = tuple(MATH_INNER_ENVS) + ("grid",)
-        if "list" not in LIST_ENVS:
-            LIST_ENVS = tuple(LIST_ENVS) + ("list",)
+        use_canonical_names()
 
     with open(args.tex, "r", encoding="utf-8") as f:
         tex = f.read()
