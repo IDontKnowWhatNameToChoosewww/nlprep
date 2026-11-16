@@ -193,6 +193,34 @@ IF_OPENERS = {"ifdefined", "ifx", "ifnum", "ifdim", "ifcase", "iftrue",
 IF_NAME_RE = re.compile(r"\s*\\([A-Za-z@]+)")
 
 
+NUM_TOKEN_RE = re.compile(r"[+-]?\s*(?:\d+(?:\.\d+)?\s*(?:pt|em|ex|bp|cm|mm|in|sp)?|\\[A-Za-z@]+(?:\d+)?(?:\s*\{[^{}]*\})?)")
+
+
+def skip_ifnum_test(text: str, i: int) -> int:
+    r"""Where the test of ``\ifnum`` ends and its branch begins.
+
+    ``\ifnum\mathgroup=\symbold A\else B\fi`` -- the branch is `` A``; the test
+    is ``\mathgroup=\symbold``.  Leaving the test in place put its operands into
+    the text (``\mathgroup``, ``\symbold``), which is how 3,726 font numbers
+    reached the vocabulary.  Only the shape ``operand relation operand`` is
+    consumed; anything else is left where it was.
+    """
+    def operand(j: int) -> int:
+        m = NUM_TOKEN_RE.match(text, j)
+        return m.end() if m else j
+
+    j = operand(i)
+    while j < len(text) and text[j] in " \t\n":
+        j += 1
+    if j >= len(text) or text[j] not in "=<>":
+        return i
+    j += 1
+    while j < len(text) and text[j] in " \t\n":
+        j += 1
+    k = operand(j)
+    return k if k != j else i
+
+
 def resolve_conditionals(text: str, defined) -> str:
     """Keep the branch TeX would keep and drop the markers.
 
@@ -207,6 +235,10 @@ def resolve_conditionals(text: str, defined) -> str:
         nm = IF_NAME_RE.match(text, m.end())
         if nm:
             keep, body_start = defined(nm.group(1)), nm.end()
+    elif m.group(1) in ("ifnum", "ifdim"):
+        body_start = skip_ifnum_test(text, m.end())
+    elif m.group(1) == "ifodd":
+        body_start = skip_ifnum_test(text, m.end()) if False else m.end()
     depth, else_pos, else_end, end_pos, end_end = 1, None, None, None, None
     for t in IF_TOKEN_RE.finditer(text, body_start):
         cmd = t.group(1)
@@ -226,7 +258,11 @@ def resolve_conditionals(text: str, defined) -> str:
         # result depend on how much text surrounds them, so a second pass can
         # decide differently -- that is how a fixed point was lost.  Keep every
         # branch's text but drop the markers: stable, and nothing disappears.
-        return IF_TOKEN_RE.sub(" ", text)
+        # A numeric test is still machinery, so its expression goes too.
+        cut = m.end()
+        if m.group(1) in ("ifnum", "ifdim"):
+            cut = skip_ifnum_test(text, m.end())
+        return IF_TOKEN_RE.sub(" ", text[:m.start()] + text[cut:])
     if keep:
         inner = text[body_start: else_pos if else_pos is not None else end_pos]
     else:

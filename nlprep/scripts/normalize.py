@@ -680,10 +680,8 @@ class Normalizer:
         # drawing instructions, and leaving them in the text produced sentences
         # that were nothing but coordinates
         "special",
-        # spacing commands: they print nothing, and one of them arrived as a
-        # sentence of its own
-        "medspace", "negmedspace", "thickspace", "negthickspace", "enspace",
-        "thinspace", "negthinspace", "!",
+        # spacing commands are listed in NO_ARG_DROP, not here: they take no
+        # arguments, and eating the group after them lost content (\!{+})
         # original delimiters are delimiters: the name goes, the mark stays
         "originalleft", "originalright",
         # bibliography machinery: an entry is a reference, not a proposition
@@ -699,6 +697,13 @@ class Normalizer:
     #: one-argument commands whose braces hold the content we want to keep
     UNWRAP_ONE = ("ensuremath", "enquote", "emph", "textnormal",
                   "reflectbox", "ThisStyle", "ooalign")
+
+    #: commands that take no argument at all: the name goes, the text after it
+    #: stays.  ``\!{+}`` used to lose the ``+`` by being treated as a command
+    #: with one argument.
+    NO_ARG_DROP = ("medspace", "negmedspace", "thickspace", "negthickspace",
+                   "enspace", "thinspace", "negthinspace", "!", "nobreak",
+                   "allowbreak", "relax", "protect")
 
     #: TeX's own plumbing that is spelled with an @, listed rather than matched
     #: by pattern because ``\xymatrix@R=5pt`` is a command and an option
@@ -727,6 +732,8 @@ class Normalizer:
             body = re.sub(r"\\" + re.escape(name) + r"(?![A-Za-z@])", " ", body)
         for cmd in self.PLUMBING:
             body = re.sub(r"\\" + re.escape(cmd) + r"(?![A-Za-z@])", " ", body)
+        for cmd in self.NO_ARG_DROP:
+            body = self._drop_arg_cmd(body, cmd, limit=0)
         for cmd in self.BARE_ONE:
             body = self._drop_arg_cmd(body, cmd)
         for cmd in self.BARE_DROP:
@@ -749,10 +756,10 @@ class Normalizer:
             body = self._wrap_arg(body, name, left, right)
         # a delimiter drawn at a chosen size is the delimiter
         body = self._drop_size_name(body)
-        # \ifnum\mathgroup=\symbold: a test of which maths font is current.  The
-        # test is machinery, and \symbold is a font number, not a word -- one
-        # paper's \Greekmath produces it 3,726 times
-        body = re.sub(r"\\ifnum\s*\\[A-Za-z@]+\s*=\s*\\[A-Za-z@]+", " ", body)
+        # \ifnum\mathgroup=\symbold: a test of which maths font is current.
+        # The whole conditional goes, keeping the first branch -- replacing only
+        # the test left ``\else B\fi`` behind, which is worse than not firing.
+        body = self._resolve_mathgroup_tests(body)
         # the typeset branch of \texorpdfstring is the content
         body = self._keep_first_of_two(body, "texorpdfstring")
         # \hyperref[label]{text}: the text is the content, the label is the link
@@ -1463,6 +1470,41 @@ class Normalizer:
                 return body
             inner = body[m.end(): end - 1]
             body = body[:m.start()] + left + inner + right + body[end:]
+
+    @staticmethod
+    def _resolve_mathgroup_tests(body: str) -> str:
+        """Drop ``\ifnum\mathgroup=<name> ... \else ... \fi`` whole.
+
+        Keeping the first branch is what a reader of the source sees, and the
+        two branches differ only in which font the maths is drawn in.
+        """
+        pat = re.compile(r"\\ifnum\s*\\mathgroup\s*=\s*\\[A-Za-z@]+")
+        out, pos = [], 0
+        while True:
+            m = pat.search(body, pos)
+            if not m:
+                out.append(body[pos:])
+                return "".join(out)
+            out.append(body[pos: m.start()])
+            depth, else_at, end_at, end_end = 1, None, None, None
+            for t in L.IF_TOKEN_RE.finditer(body, m.end()):
+                cmd = t.group(1)
+                if cmd in L.IF_OPENERS:
+                    depth += 1
+                elif cmd == "else":
+                    if depth == 1 and else_at is None:
+                        else_at = t.start()
+                else:                                   # \fi
+                    depth -= 1
+                    if depth == 0:
+                        end_at, end_end = t.start(), t.end()
+                        break
+            if end_at is None:
+                # unbalanced: keep the rest untouched rather than cutting it
+                out.append(body[m.end():])
+                return "".join(out)
+            out.append(body[m.end(): else_at if else_at is not None else end_at])
+            pos = end_end
 
     def _drop_size_name(self, body: str) -> str:
         """``\\big(``, ``\\Bigl[``, ``\\Biggr|``: the delimiter is the content.
