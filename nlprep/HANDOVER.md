@@ -659,3 +659,26 @@ wsl.exe --exec bash -c "cd /home/roger/gted && python3 nlprep/scripts/pending_na
 `/u` 表示把变量带进 WSL。这条依赖 `WSLENV` 在每次调用时都存在，容易忘，所以只作备选。
 
 `.env`、`nlprep/.env` 已加进 `.gitignore`；`data/` 里存的是答案，不含 key。
+
+## 2026-11-16 整理：删掉旧产物，留下最新结果
+
+删掉的（都在 `.gitignore` 里，`grep` 确认管线代码不引用）：
+
+| 路径 | 大小 | 是什么 |
+|:--|--:|:--|
+| `.audit/` | 34M | 早前一轮的编译核查产物（`.aux`/`.log`/`.pdf`），15 篇 |
+| `.fetch/` | 37M | 下载缓存（`src.bin`）；15 篇里有 8 篇没进 `newarticle/`，arXiv 按 id 可重下 |
+| `.tmp/` | 6.2M | 抓取阶段草稿（`cand.tsv`、`feed.xml`、`format_growth.png`） |
+| `/tmp/*.json`、`/tmp/*.py`、`/tmp/*.log` | 约 2M | 本次会话的中间测量（`m8`–`m15`）、名字清单、诊断脚本、假服务器 |
+
+留下的（当前结果，不能删）：
+
+| 路径 | 内容 |
+|:--|:--|
+| `data/tex_names.json` | 7159 个词表外名字，953 个由 TeX 判定 |
+| `data/name_answers.json` | 18 条全局答案 + `2309.06261` 的 1 条每篇答案 |
+| `data/judgements.json`、`judgements_roles.json` | 人工判定，逐条不可重建 |
+| `out/<论文>/` | 4 篇样例输出，含人工判定；重跑会让 `fid` 位移，判定挂到别的公式上 |
+| 本文档 | 历次修复与数字 |
+
+删除前后自测都是 53 + 10 项全绿，工作树干净。
