@@ -1835,21 +1835,6 @@
       "source": "llm",
       "default": "multiply"
     },
-    "I · I": {
-      "form": "ident ident",
-      "left": "I",
-      "right": "I",
-      "context": "top",
-      "count": 4,
-      "sites": [
-        "MATH1205",
-        "MATH1209"
-      ],
-      "example": "\\\\ \\tag{II} 0 &\\leq T_{1212} + \\frac{1",
-      "reading": "label",
-      "source": "llm",
-      "default": "multiply"
-    },
     "O (…": {
       "form": "ident paren",
       "left": "O",
@@ -2400,21 +2385,6 @@
       "source": "llm",
       "default": "apply"
     },
-    "P · I": {
-      "form": "ident ident",
-      "left": "P",
-      "right": "I",
-      "context": "top",
-      "count": 2,
-      "sites": [
-        "MATH99",
-        "MATH106"
-      ],
-      "example": "\\tag{WPIC} Z_1(T;F) := T_{1313} + T_{141",
-      "reading": "label",
-      "source": "llm",
-      "default": "multiply"
-    },
     "P · \\xi": {
       "form": "ident ident",
       "left": "P",
@@ -2457,36 +2427,6 @@
       ],
       "example": "{Ric}(S)|^2 + Q \\sigma^2) - \\sigma ( \\operat",
       "reading": "multiply",
-      "source": "llm",
-      "default": "multiply"
-    },
-    "V · I": {
-      "form": "ident ident",
-      "left": "V",
-      "right": "I",
-      "context": "top",
-      "count": 2,
-      "sites": [
-        "MATH1205",
-        "MATH1209"
-      ],
-      "example": "\\beta}, \\tag{VI}",
-      "reading": "label",
-      "source": "llm",
-      "default": "multiply"
-    },
-    "W · P": {
-      "form": "ident ident",
-      "left": "W",
-      "right": "P",
-      "context": "top",
-      "count": 2,
-      "sites": [
-        "MATH99",
-        "MATH106"
-      ],
-      "example": "\\tag{WPIC} Z_1(T;F) := T_{1313} + T_{141",
-      "reading": "label",
       "source": "llm",
       "default": "multiply"
     },

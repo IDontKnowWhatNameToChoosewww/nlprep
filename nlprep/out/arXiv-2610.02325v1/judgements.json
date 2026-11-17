@@ -385,12 +385,6 @@
       "source": "llm"
     },
     {
-      "key": "I · I",
-      "answer": "label",
-      "count": 4,
-      "source": "llm"
-    },
-    {
       "key": "O (…",
       "answer": "apply",
       "count": 4,
@@ -589,12 +583,6 @@
       "source": "llm"
     },
     {
-      "key": "P · I",
-      "answer": "label",
-      "count": 2,
-      "source": "llm"
-    },
-    {
       "key": "P · \\xi",
       "answer": "multiply",
       "count": 2,
@@ -609,18 +597,6 @@
     {
       "key": "Q · \\sigma",
       "answer": "multiply",
-      "count": 2,
-      "source": "llm"
-    },
-    {
-      "key": "V · I",
-      "answer": "label",
-      "count": 2,
-      "source": "llm"
-    },
-    {
-      "key": "W · P",
-      "answer": "label",
       "count": 2,
       "source": "llm"
     },

@@ -57,6 +57,16 @@ BARE_WORD_RE = re.compile(r"[A-Za-z]{2,}\Z")
 BREAK_KINDS = {"relation", "arrow", "logic", "binop", "punct", "colon",
                "fence", "sep", "ellipsis", "separator", "text", "other"}
 
+#: separator commands whose argument is prose, a label or a length: it is
+#: consumed, never parsed as mathematics
+RAW_ARG_SEPARATORS = {"hspace", "vspace", "tag", "text", "textrm", "textup",
+                      "textsl", "textsf", "texttt", "textnormal", "textbf",
+                      "textit", "textsc", "mbox", "ldotp"}
+
+#: the text variants; they take one argument but are not all in the arity table
+TEXT_VARIANTS = {"text", "textrm", "textup", "textsl", "textsf", "texttt",
+                 "textnormal", "textbf", "textit", "textsc", "mbox", "ldotp"}
+
 #: names TeX, or a person, has already classified.  The word table is the LaTeX
 #: layer, and a name it lacks is not automatically a question: \Im, \Re, \mho,
 #: \ncong all have a decision on file.
@@ -337,8 +347,15 @@ class FormulaScan:
             self.i += 1
             if name in self.lex.optional:
                 self._skip_optional()
-            for _ in range(self.lex.arity.get(name, 0)):
-                self._arg(ctx)
+            if name in RAW_ARG_SEPARATORS:
+                # \tag{WPIC} and \hspace{0.5cm} carry a label and a length, not
+                # mathematics: parsing them as formulas turned the letters of a
+                # tag into symbols and "W · P" into a juxtaposition question
+                if name in self.lex.arity or name in TEXT_VARIANTS:
+                    self._raw_arg()
+            else:
+                for _ in range(self.lex.arity.get(name, 0)):
+                    self._arg(ctx)
             self._push(items, {"t": "break", "k": kind, "text": tok}, ctx)
             return
 
@@ -406,7 +423,8 @@ class FormulaScan:
         """Signatures declared by a top-level ``f, g : A \\to B``."""
         heads = []
         for n, item in enumerate(self.top):
-            if item["t"] == "break" and item["k"] == "colon":
+            if item["t"] == "break" and (item["k"] == "colon"
+                                         or item["text"] == "\\colon"):
                 rest = self.top[n + 1:]
                 if any(it["t"] == "break" and it["k"] == "arrow"
                        and it["text"].lstrip("\\") in self.lex.type_arrows
@@ -870,6 +888,10 @@ def main(argv=None):
     lex = Lexicon.load(args.lexicon)
     with open(args.formulas, encoding="utf-8") as fh:
         formulas = json.load(fh)
+    if isinstance(formulas, dict):
+        # a formulas.json may be a list or {"formulas": [...]}: iterating the
+        # dict gave "formulas" as the first record and crashed
+        formulas = formulas.get("formulas") or formulas.get("items") or []
     out = args.output or os.path.join(os.path.dirname(args.formulas) or ".",
                                       "paper_lexicon.json")
     previous = None

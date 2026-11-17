@@ -2620,21 +2620,6 @@
       "source": "llm",
       "default": "multiply"
     },
-    "c · m": {
-      "form": "ident ident",
-      "left": "c",
-      "right": "m",
-      "context": "top",
-      "count": 2,
-      "sites": [
-        "MATH826",
-        "MATH830"
-      ],
-      "example": "), \\hspace{0.5cm} y\\in E_2^{s+r,t+r-1}(X)",
-      "reading": "multiply",
-      "source": "llm",
-      "default": "multiply"
-    },
     "d_· · \\bar x": {
       "form": "ident ident",
       "left": "d_·",

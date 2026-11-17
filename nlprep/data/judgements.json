@@ -664,12 +664,6 @@
       "note": "judged on arXiv-2610.02325v1"
     },
     {
-      "key": "I · I",
-      "answer": "label",
-      "source": "llm",
-      "note": "judged on arXiv-2610.02325v1"
-    },
-    {
       "key": "O (…",
       "answer": "apply",
       "source": "llm",
@@ -868,12 +862,6 @@
       "note": "judged on arXiv-2610.02325v1"
     },
     {
-      "key": "P · I",
-      "answer": "label",
-      "source": "llm",
-      "note": "judged on arXiv-2610.02325v1"
-    },
-    {
       "key": "P · \\xi",
       "answer": "multiply",
       "source": "llm",
@@ -888,18 +876,6 @@
     {
       "key": "Q · \\sigma",
       "answer": "multiply",
-      "source": "llm",
-      "note": "judged on arXiv-2610.02325v1"
-    },
-    {
-      "key": "V · I",
-      "answer": "label",
-      "source": "llm",
-      "note": "judged on arXiv-2610.02325v1"
-    },
-    {
-      "key": "W · P",
-      "answer": "label",
       "source": "llm",
       "note": "judged on arXiv-2610.02325v1"
     },
@@ -1805,12 +1781,6 @@
     },
     {
       "key": "\\pi_· · g",
-      "answer": "multiply",
-      "source": "llm",
-      "note": "judged on arXiv-2412.10879v2"
-    },
-    {
-      "key": "c · m",
       "answer": "multiply",
       "source": "llm",
       "note": "judged on arXiv-2412.10879v2"
