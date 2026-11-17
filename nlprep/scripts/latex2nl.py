@@ -1631,60 +1631,198 @@ def extract_text_slots(body: str, promoted: Optional[List[str]] = None,
 SLOT_RE = re.compile(r"<TXT(\d+)>")
 
 
-def _scan_depth(body: str) -> List[Tuple[int, int, str]]:
-    """Tokens that sit at brace depth 0: (pos, end, kind)."""
+#: Brackets are depth.  ``\left( .. \right)`` always was; plain ``( .. )`` and
+#: ``[ .. ]`` were not, so ``f(x,y,z)`` was a list of three and the ``=`` of
+#: ``P(X=0)`` was the relation of the whole formula -- while the same two
+#: formulas written with ``\left(`` were a term.  One switch, so that a run with
+#: it off is the behaviour before.
+PAREN_DEPTH = True
+
+
+def _skip_sized(body: str, i: int) -> int:
+    """Step over the bracket a ``\\left`` or ``\\big`` command applies to.
+
+    The command has already changed the depth: counting its bracket as well
+    would count the pair twice, and ``\\left( .. \\right.`` would never close.
+    ``\\{``/``\\}`` count the same way, so they are stepped over too.
+    """
+    j = i
+    while j < len(body) and body[j] in " \t":
+        j += 1
+    if j < len(body) and body[j] in "()[]":
+        return j + 1
+    if j + 1 < len(body) and body[j] == "\\" and body[j + 1] in "{}|":
+        return j + 2
+    return i
+
+
+def _scan_tokens(body: str, parens: bool
+                 ) -> Tuple[List[Tuple[int, int, str]], bool, bool]:
+    """Tokens at depth 0, whether the brackets pair up, whether everything does.
+
+    ``parens`` makes ``( )`` and ``[ ]`` depth.  They share one counter, apart
+    from the one for braces and sized delimiters, so the half-open ``(a,b]``
+    pairs up.  The second value is False when a bracket closes that was never
+    opened or one is left open; the third is False as well when the same
+    happens to a brace or a sized delimiter.
+    """
     out: List[Tuple[int, int, str]] = []
-    depth = 0
+    depth = pdepth = 0
+    paired = strict = True
     i, n = 0, len(body)
     while i < n:
         c = body[i]
         if c == "\\":
+            # \{ .. \} names a set: what is inside is not the formula's
+            # statement, so it must be depth like a brace pair
+            if body.startswith("\\{", i):
+                depth += 1
+                i += 2
+                continue
+            if body.startswith("\\}", i):
+                if depth == 0:
+                    strict = False
+                depth = max(0, depth - 1)
+                i += 2
+                continue
             m = re.match(r"\\([A-Za-z]+)", body[i:])
             if not m:
                 i += 2
                 continue
             name = m.group(1)
-            if name in SIZE_DELIMS:
-                direction = delim_direction(body, i + m.end())
-                if direction > 0:
-                    out.append((i, i + m.end(), "left"))
-                    depth += 1
-                elif direction < 0:
-                    depth = max(0, depth - 1)
-                    out.append((i, i + m.end(), "right"))
-                elif depth == 0:
+            step = 0
+            if name in ("begin", "end"):
+                # a grid/cases block is one piece: its & and , are internal,
+                # and treating them as top level made a piecewise definition
+                # look like a sequence
+                step = 1 if name == "begin" else -1
+                if step < 0 and depth == 0:
+                    strict = False
+            elif name in SIZE_DELIMS:
+                step = delim_direction(body, i + m.end())
+                if step == 0 and depth == 0 and pdepth == 0:
                     out.append((i, i + m.end(), name))
-                i += m.end()
-                continue
-            if name in OPEN_DELIMS:
+            elif name in OPEN_DELIMS:
+                step = 1
+            elif name in CLOSE_DELIMS:
+                step = -1
+            elif depth == 0 and pdepth == 0:
+                out.append((i, i + m.end(), name))
+            if step > 0:
                 out.append((i, i + m.end(), "left"))
                 depth += 1
-                i += m.end()
-                continue
-            if name in CLOSE_DELIMS:
+            elif step < 0:
+                if depth == 0:
+                    strict = False
                 depth = max(0, depth - 1)
                 out.append((i, i + m.end(), "right"))
-                i += m.end()
-                continue
-            if depth == 0:
-                out.append((i, i + m.end(), name))
             i += m.end()
+            if step:
+                i = _skip_sized(body, i)
             continue
         if c == "{":
             depth += 1
         elif c == "}":
+            if depth == 0:
+                strict = False
             depth = max(0, depth - 1)
+        elif parens and c in "([":
+            pdepth += 1
+        elif parens and c in ")]":
+            if pdepth == 0:
+                paired = False
+            else:
+                pdepth -= 1
         elif c == "<" and SLOT_RE.match(body, i):
             # a text slot, not the relations "<" and ">"
             m = SLOT_RE.match(body, i)
-            if depth == 0:
+            if depth == 0 and pdepth == 0:
                 out.append((i, m.end(), "TXT" + m.group(1)))
             i = m.end()
             continue
-        elif depth == 0 and (c in "=<>" or c in ",;"):
+        elif depth == 0 and pdepth == 0 and c in "=<>,;:":
             out.append((i, i + 1, c))
         i += 1
-    return out
+    if pdepth:
+        paired = False
+    return out, paired, strict and paired and depth == 0
+
+
+def _scan_depth(body: str) -> List[Tuple[int, int, str]]:
+    """Tokens that sit at depth 0: (pos, end, kind).
+
+    Depth is braces, sized delimiters and brackets.  When the brackets of a
+    formula do not pair up -- ``]a,b[``, or one the author left open -- there is
+    no telling which part is inside, and the formula is read as it was before
+    brackets counted: braces and sized delimiters only.
+    """
+    if PAREN_DEPTH:
+        out, paired, _strict = _scan_tokens(body, True)
+        if paired:
+            return out
+    return _scan_tokens(body, False)[0]
+
+
+def brackets_pair_up(body: str) -> bool:
+    return _scan_tokens(body, True)[1]
+
+
+_OUTER_OPEN_RE = re.compile(r"\s*(?:\\(?:left|[bB]igg?l?)\s*)?\(")
+_OUTER_CLOSE_RE = re.compile(r"(?:\\(?:right|[bB]igg?r?)\s*)?\)\s*$")
+
+
+def inside_outer_brackets(body: str) -> Optional[str]:
+    """What one pair of round brackets holds, when it holds the whole formula.
+
+    ``(a)(b)`` starts and ends with a bracket too, but they are not one pair:
+    what is between them has to balance on its own.
+    """
+    mo = _OUTER_OPEN_RE.match(body)
+    mc = _OUTER_CLOSE_RE.search(body)
+    if not mo or not mc or mc.start() < mo.end():
+        return None
+    if ("\\" in mo.group(0)) != ("\\" in mc.group(0)):
+        return None
+    inner = body[mo.end(): mc.start()]
+    return inner if _scan_tokens(inner, True)[2] else None
+
+
+def statement_in_brackets(body: str,
+                          slots: Optional[Sequence[dict]] = None
+                          ) -> Optional[str]:
+    """``(n \\geq 2)`` states ``n \\geq 2``; return that, or None.
+
+    With brackets as depth a formula written inside one pair has nothing at the
+    top level, and the parenthetical condition would become a term.  So the
+    pair is taken off -- but only to find the relation, and only when what is
+    inside is a statement:
+
+    - ``(a_n : n \\in N)`` is a family, the round form of a set-builder.  The
+      colon makes ``n \\in N`` the range of the index, not what the formula
+      says;
+    - ``(N, \\mid)`` names a relation without using it: nothing stands on one
+      side of it.
+
+    Square brackets are left alone: ``[x=y]`` is a value, not a statement.
+    """
+    inner = body
+    while True:
+        deeper = inside_outer_brackets(inner)
+        if deeper is None:
+            break
+        inner = deeper
+    if inner is body:
+        return None
+    for _pos, end, kind in _scan_depth(inner):
+        if kind == "colon" or (kind == ":" and inner[end: end + 1] != "="):
+            return None
+    rels = top_level_relations(inner, slots)
+    if not rels:
+        return None
+    last = rels[-1]
+    if not inner[: last["pos"]].strip() or not inner[last["end"]:].strip():
+        return None
+    return inner
 
 
 def top_level_relations(body: str,
@@ -1728,14 +1866,11 @@ def _starts_row(text: str, i: int) -> bool:
     return text.endswith("\\\\", 0, j)
 
 
-def split_top_level(text: str, sep: str) -> List[str]:
-    """Split on ``sep`` occurrences that sit at depth 0.
-
-    Depth counts braces, ``\\left``/``\\right`` and ``\\begin``/``\\end``: a
-    ``split``, ``aligned`` or ``cases`` block is one piece, whatever spacing it
-    uses inside.
-    """
-    depth = 0
+def _split_top_level(text: str, sep: str, parens: bool
+                     ) -> Tuple[List[str], bool]:
+    """The pieces, and whether the brackets paired up (see _scan_tokens)."""
+    depth = pdepth = 0
+    paired = True
     parts: List[str] = []
     start = 0
     i, n = 0, len(text)
@@ -1744,31 +1879,70 @@ def split_top_level(text: str, sep: str) -> List[str]:
         if c == "\\":
             m = re.match(r"\\([A-Za-z]+)", text[i:])
             name = m.group(1) if m else ""
-            if name in SIZE_DELIMS:
-                direction = delim_direction(text, i + m.end())
-                if direction > 0:
-                    depth += 1
-                elif direction < 0:
-                    depth = max(0, depth - 1)
-            elif name in OPEN_DELIMS or name == "begin":
+            step = 0
+            sized = True
+            if text.startswith("\\{", i):
                 depth += 1
-            elif name in CLOSE_DELIMS or name == "end":
+                i += 2
+                continue
+            if text.startswith("\\}", i):
                 depth = max(0, depth - 1)
-            elif depth == 0 and text.startswith(sep, i) \
+                i += 2
+                continue
+            if name in SIZE_DELIMS:
+                step = delim_direction(text, i + m.end())
+            elif name in OPEN_DELIMS:
+                step = 1
+            elif name in CLOSE_DELIMS:
+                step = -1
+            elif name == "begin":
+                step, sized = 1, False
+            elif name == "end":
+                step, sized = -1, False
+            elif depth == 0 and pdepth == 0 and text.startswith(sep, i) \
                     and not _starts_row(text, i):
                 parts.append(text[start:i])
                 i += len(sep)
                 start = i
                 continue
+            if step > 0:
+                depth += 1
+            elif step < 0:
+                depth = max(0, depth - 1)
             i += m.end() if m else 2
+            if step and sized:
+                i = _skip_sized(text, i)
             continue
         if c == "{":
             depth += 1
         elif c == "}":
             depth = max(0, depth - 1)
+        elif parens and c in "([":
+            pdepth += 1
+        elif parens and c in ")]":
+            if pdepth == 0:
+                paired = False
+            else:
+                pdepth -= 1
         i += 1
     parts.append(text[start:])
-    return parts
+    return parts, paired and pdepth == 0
+
+
+def split_top_level(text: str, sep: str) -> List[str]:
+    """Split on ``sep`` occurrences that sit at depth 0.
+
+    Depth counts braces, brackets, ``\\left``/``\\right`` and
+    ``\\begin``/``\\end``: a ``split``, ``aligned`` or ``cases`` block is one
+    piece, whatever spacing it uses inside, and so is ``f(a \\qquad b)``.  A
+    text whose brackets do not pair up is split as if they were not depth, the
+    same fallback as in _scan_depth.
+    """
+    if PAREN_DEPTH:
+        parts, paired = _split_top_level(text, sep, True)
+        if paired:
+            return parts
+    return _split_top_level(text, sep, False)[0]
 
 
 # --------------------------------------------------------------------------
@@ -1792,15 +1966,23 @@ def classify_role(body: str, kind: str, before: str, after: str,
                   ) -> Tuple[str, List[str], Optional[dict]]:
     """Decide what the formula is doing in its sentence."""
     flags: List[str] = []
-    rels = top_level_relations(body, slots)
+    # ``scope`` is where the relation is looked for: the formula itself, or
+    # what "(n \\geq 2)" has inside its brackets.  Everything else below is
+    # asked of the formula as written -- "(X,m,e)" is one tuple, not a list.
+    scope = body
+    if PAREN_DEPTH:
+        if not brackets_pair_up(body):
+            flags.append("unbalanced")
+        scope = statement_in_brackets(body, slots) or body
+    rels = top_level_relations(scope, slots)
 
     top = None
     if rels:
         last = rels[-1]
         top = {
             "symbol": last["symbol"],
-            "lhs": body[: last["pos"]].strip(),
-            "rhs": body[last["end"]:].strip(),
+            "lhs": scope[: last["pos"]].strip(),
+            "rhs": scope[last["end"]:].strip(),
         }
         if len(rels) > 1:
             flags.append("relation_chain")
@@ -1823,8 +2005,8 @@ def classify_role(body: str, kind: str, before: str, after: str,
 
     if rels:
         last = rels[-1]
-        lhs = body[: last["pos"]]
-        rhs = body[last["end"]:]
+        lhs = scope[: last["pos"]]
+        rhs = scope[last["end"]:]
         neighbour = last_word_prefix(before)
         if neighbour in CONSTRAINT_TRIGGERS and (is_simple_identifier(lhs)
                                                  or is_simple_identifier(rhs)):
@@ -3524,6 +3706,64 @@ def _self_test() -> int:
                   for s in r["sentences"]), str([s.get("title") for s in r["sentences"]]))
     finally:
         MATH_ENVS, MATH_INNER_ENVS, LIST_ENVS = saved
+
+    print("[17] brackets are depth")
+    global PAREN_DEPTH
+
+    def judged(body: str, before: str = "") -> Tuple[str, object, List[str]]:
+        role, flags, top = classify_role(body, "inline", before, "")
+        return role, (top or {}).get("symbol"), flags
+
+    for body, role, symbol in (
+            (r"f(x,y,z)", "term", None),
+            (r"(X,m,e)", "term", None),
+            (r"\mathbb{P}(X=0)", "term", None),
+            (r"[x=y]", "term", None),
+            (r"a_1,\ldots,a_n", "sequence", None),
+            (r"g(a,b)=h(c,d)", "proposition", "="),
+            (r"x\in(a,b],\ y=1", "proposition", "="),
+            (r"F=\left(a,b\right.", "proposition", "="),
+            (r"(n \geq 2)", "proposition", "\u2265"),
+            (r"\bigl(n \geq 2\bigr)", "proposition", "\u2265"),
+            (r"(a)(b=c)", "term", None),
+            (r"(a_n: n\in\mathbb{N}_0)", "term", None),
+            (r"(\mathbb{N}^\times,\mid)", "term", None)):
+        got = judged(body)
+        check("%s is a %s" % (body, role),
+              got[:2] == (role, symbol) and "unbalanced" not in got[2],
+              str(got))
+    top = classify_role(r"(n \geq 2)", "inline", "", "")[2]
+    check("the outer brackets are on neither side of the relation",
+          bool(top) and (top["lhs"], top["rhs"]) == ("n", "2"), str(top))
+    check("a trigger word reaches the formula inside the brackets",
+          judged(r"(n \geq 2)", "for ")[0] == "constraint",
+          str(judged(r"(n \geq 2)", "for ")))
+    for body, role in ((r"]a,b[", "term"), (r"f(x=1", "proposition"),
+                       (r"x\in[0,1[,\ y=1", "proposition")):
+        got = judged(body)
+        check("%s does not pair up and is read as before" % body,
+              got[0] == role and "unbalanced" in got[2], str(got))
+    for body in (r"f(x,y,z)", r"\mathbb{P}(X=0)", r"(n \geq 2)",
+                 r"g(a,b)=h(c,d)", r"(a)(b=c)", r"(a_n: n\in\mathbb{N}_0)"):
+        sized = body.replace("(", "\\left(").replace(")", "\\right)")
+        a, b = judged(body), judged(sized)
+        check("%s is judged like its \\left( form" % body, a[:2] == b[:2],
+              "%s | %s" % (a, b))
+    r = run("We get\n\\[ f(a \\qquad b) = c \\]\nand stop.")
+    check("\\qquad inside brackets does not split the display",
+          len(r["formulas"]) == 1, str(r["formulas"]))
+    r = run("We get\n\\[ x\\in[0,1[ \\qquad y=1 \\]\nand stop.")
+    check("a display whose brackets do not pair up still splits",
+          len(r["formulas"]) == 2, str(r["formulas"]))
+    PAREN_DEPTH = False
+    try:
+        check("with the switch off it is as it was",
+              judged(r"f(x,y,z)")[0] == "sequence"
+              and judged(r"\mathbb{P}(X=0)")[:2] == ("proposition", "=")
+              and "unbalanced" not in judged(r"]a,b[")[2],
+              "%s %s" % (judged(r"f(x,y,z)"), judged(r"\mathbb{P}(X=0)")))
+    finally:
+        PAREN_DEPTH = True
 
     print()
     if failures:
