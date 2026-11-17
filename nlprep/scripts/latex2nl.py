@@ -1500,6 +1500,7 @@ SLOT_ANSWERS = (
     "default",          # "otherwise"
     "label",            # a name inside a subscript, not a statement
     "text",             # running words that carry no formula structure
+    "operator",         # an upright name that is a function: pr, gcd, Ric
 )
 
 SLOT_TABLE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -1536,20 +1537,53 @@ def classify_text_slot(raw: str, roles: Optional[Dict[str, str]] = None) -> str:
 OPERATOR_NAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9]+\Z")
 
 
-def is_operator_name(raw: str, roles: Optional[Dict[str, str]] = None) -> bool:
+#: function names the LaTeX layer already knows (\log, \sin, ...).  A paper
+#: that writes \text{log} means the same function.
+_LEXICON_FUNCTIONS: Optional[set] = None
+
+
+def lexicon_functions() -> set:
+    global _LEXICON_FUNCTIONS
+    if _LEXICON_FUNCTIONS is None:
+        try:
+            data = json.load(open(LEXICON_PATH, encoding="utf-8"))
+            _LEXICON_FUNCTIONS = set(
+                (data.get("commands") or {}).get("function") or [])
+        except (OSError, ValueError):
+            _LEXICON_FUNCTIONS = set()
+    return _LEXICON_FUNCTIONS
+
+
+def is_operator_name(raw: str, roles: Optional[Dict[str, str]] = None,
+                     declared: Optional[set] = None) -> bool:
     """``\\textup{Ric}`` is a name set upright, not a phrase.
 
-    Two things separate it from ``\\text{ on }`` or ``\\text{for every }``:
-    people who write English inside a formula put the spaces inside the braces,
-    and the word is not one already judged to be a phrase.  A single letter is
-    left alone: ``\\textbf{v}`` is a bold symbol, not an operator.
+    A word inside \\text{} is promoted only when something says it is a name:
+
+    - its slot answer is ``operator`` (someone judged it),
+    - the same paper writes ``\\operatorname{Ric}`` somewhere -- a
+      ``\\DeclareMathOperator`` expands to exactly that form,
+    - or it is a function the LaTeX layer already knows (log, sin, ...).
+
+    Anything else stays a text slot: two letters used to be enough, which turned
+    ``$x \\text{so} y$`` into ``x \\operatorname{so} y`` and kept "so" out of
+    the queue where someone could have judged it.
     """
-    return bool(OPERATOR_NAME_RE.match(raw)) \
-        and classify_text_slot(raw, roles) == "unclassified"
+    role = classify_text_slot(raw, roles)
+    if role == "operator":
+        return True
+    if role != "unclassified":
+        return False                    # already judged to be a phrase
+    if not OPERATOR_NAME_RE.match(raw):
+        return False                    # a single letter, or a phrase
+    if declared and (raw in declared or slot_key(raw) in declared):
+        return True
+    return slot_key(raw) in lexicon_functions()
 
 
 def extract_text_slots(body: str, promoted: Optional[List[str]] = None,
-                       roles: Optional[Dict[str, str]] = None
+                       roles: Optional[Dict[str, str]] = None,
+                       declared: Optional[set] = None
                        ) -> Tuple[str, List[dict]]:
     """Replace every ``\\text{...}`` by ``<TXT n>`` and record it.
 
@@ -1574,7 +1608,7 @@ def extract_text_slots(body: str, promoted: Optional[List[str]] = None,
             break
         out.append(body[cursor: m.start()])
         raw = body[m.end(): end - 1]
-        if is_operator_name(raw, roles):
+        if is_operator_name(raw, roles, declared):
             out.append("\\operatorname{%s}" % raw)
             if promoted is not None:
                 promoted.append(raw)
@@ -1979,6 +2013,9 @@ class LatexToNL:
         self.unresolved: List[str] = []
         #: upright names read as operators, e.g. \textup{Ric}; one per use
         self.operator_names: List[str] = []
+        #: names this paper writes as \operatorname{...} (or declares with
+        #: \DeclareMathOperator, which expands to that form)
+        self.declared_operators: set = set()
         #: boundary signature -> "split" | "join"
         self.sentence_answers: Dict[str, str] = dict(sentence_answers or {})
         #: full stops whose sentence role is not obvious; for the answer file
@@ -2031,6 +2068,12 @@ class LatexToNL:
         body = self._drop_meta(body)
         body = self._unwrap_unknown_envs(body)
 
+        self.declared_operators = {
+            m.group(1) for m in re.finditer(
+                r"\\operatorname\*?\s*\{\s*([A-Za-z][A-Za-z0-9]*)\s*\}",
+                body)} | {m.group(1) for m in re.finditer(
+                r"\\DeclareMathOperator\*?\s*\{\s*\\([A-Za-z]+)\s*\}",
+                body)}
         for unit in self._segment(body):
             self._process_unit(unit)
         self._resolve_boundary_sids()
@@ -2687,8 +2730,9 @@ class LatexToNL:
             if extra_side:
                 side.append(extra_side)
             pid = self._next_math_id()
-            core, raw_slots = extract_text_slots(core, self.operator_names,
-                                                 self.slot_roles)
+            core, raw_slots = extract_text_slots(
+                core, self.operator_names, self.slot_roles,
+                self.declared_operators)
             text_slots = [{
                 "id": "%s.t%d" % (pid, s["index"]),
                 "raw": s["raw"],
@@ -2811,7 +2855,8 @@ def write_slot_todo(items: List[dict], path: str) -> None:
                            "the 'then' of an implication",
                            "a quantifier", "and / or", "'where'", "'otherwise'",
                            "a name inside a subscript",
-                           "running words, no structure"))},
+                           "running words, no structure",
+                           "an upright name that is a function"))},
         "meta": {"items": len(items),
                  "occurrences": sum(i.get("count", 1) for i in items)},
         "items": items,
@@ -2849,6 +2894,7 @@ def merge_slot_answers(path: str, table_path: str = SLOT_TABLE_PATH
             continue
         table["roles"][sig] = answer
         applied += 1
+    table["allowed_answers"] = list(SLOT_ANSWERS)
     with open(table_path, "w", encoding="utf-8") as fh:
         json.dump(table, fh, ensure_ascii=False, indent=2, sort_keys=False)
         fh.write("\n")
@@ -3084,8 +3130,15 @@ def _self_test() -> int:
           str(r["unresolved"]))
 
     print("[12c] an upright name is an operator, not a text slot")
+    # the paper has to say the name is an operator somewhere: it writes
+    # \operatorname{Ric} (a \DeclareMathOperator expands to that form) and
+    # \operatorname{PIC}, so \textup{Ric} and C_{\textup{PIC}} are the same
+    # names set upright.  Without that evidence they stay text slots, which the
+    # check below [12d] covers.
     r = run("We have $\\textup{Ric}(S)\\ge 0\\quad\\text{for every } S"
-            "\\in C_{\\textup{PIC}}$ and $\\textbf{v}=0$ and $n\\text{ even}$.")
+            "\\in C_{\\textup{PIC}}$ and $\\textbf{v}=0$ and $n\\text{ even}$,"
+            " where $\\operatorname{Ric}(T)$ and $\\operatorname{PIC}$ are "
+            "the same objects.")
     f = r["formulas"][0]
     check("name kept in formula", "\\operatorname{Ric}(S)" in f["expanded"],
           f["expanded"])
@@ -3102,6 +3155,16 @@ def _self_test() -> int:
     check("word with a space inside the braces left alone",
           [s["raw"] for s in r["formulas"][2]["text_slots"]] == [" even"],
           str(r["formulas"][2]))
+
+    print("[12d] a word with no evidence stays a text slot")
+    r = run("We have $x \\text{so} y$ here.")
+    f = [x for x in r["formulas"] if x["text_slots"]][0]
+    check("no \\operatorname for a plain word",
+          "\\operatorname{so}" not in f["expanded"], f["expanded"])
+    check("it is a slot, and reported",
+          [s["raw"] for s in f["text_slots"]] == ["so"]
+          and any(i.get("sig") == "so" for i in r.get("slots_pending") or []),
+          "%s / %s" % (f["text_slots"], r.get("slots_pending")))
 
     print("[12c2] text slots are judged per phrase, from a data file")
     r = run("We have $\\text{for all } i$ and $\\text{~or~}$ and "
@@ -3527,6 +3590,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     if args.self_test:
         return _self_test()
+    if args.merge_slot_answers:
+        used, rejected = merge_slot_answers(args.merge_slot_answers,
+                                            args.slot_table)
+        for sig, answer in rejected:
+            print("rejected slot answer %r: %r is not one of %s"
+                  % (sig, answer, list(SLOT_ANSWERS)))
+        print("slot answers folded into %s: %d"
+              % (os.path.basename(args.slot_table), used))
+        if not args.tex:
+            return 0
     if not args.tex:
         parser.error("no input file given (or use --self-test)")
 
@@ -3539,14 +3612,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     answers = {}
     if args.merge_sentence_answers:
         answers = load_boundary_answers(args.merge_sentence_answers)
-    if args.merge_slot_answers:
-        used, rejected = merge_slot_answers(args.merge_slot_answers,
-                                            args.slot_table)
-        for sig, answer in rejected:
-            print("rejected slot answer %r: %r is not one of %s"
-                  % (sig, answer, list(SLOT_ANSWERS)))
-        print("slot answers folded into %s: %d"
-              % (os.path.basename(args.slot_table), used))
     conv = LatexToNL(
         proposition_form=args.proposition_form,
         max_words=args.max_words,

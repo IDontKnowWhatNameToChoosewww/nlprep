@@ -12,7 +12,8 @@
     "restriction",
     "default",
     "label",
-    "text"
+    "text",
+    "operator"
   ],
   "roles": {
     "if": "guard",
@@ -39,6 +40,14 @@
     "has exactly $k$ entangled tails,": "condition",
     "which are all fixed tails, of degrees": "condition",
     "-comod": "label",
-    "possibly": "text"
+    "possibly": "text",
+    "pr": "operator",
+    "res": "operator",
+    "gcd": "operator",
+    "trace": "operator",
+    "vol": "operator",
+    "id": "operator",
+    "gl": "operator",
+    "psl": "operator"
   }
 }
