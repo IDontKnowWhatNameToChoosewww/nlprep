@@ -58,7 +58,7 @@
 3. **解包**：自动识别 gzip 单文件、tar.gz、未压缩 tar、纯 PDF 四种载荷；tar 解包做了路径穿越与符号链接过滤。
 4. **索引**：下载时每个目录写入 `meta.json`，再汇总为 CSV 和 `meta.jsonl`；`meta.json` 本身在清理阶段已删除。
 
-复现：`python scripts/harvest.py && python scripts/download.py && python scripts/make_index.py`（`download.py` 可断点续传，已存在 `meta.json` 的目录会跳过）。
+复现：`python scripts/harvest.py && python scripts/download.py && python scripts/make_index.py`（`download.py` 可断点续传：目录里已经有 `.tex`/`.ltx` 就跳过；清理阶段删掉了全部 `meta.json`，所以不要再拿它当"已下载"的依据。`--force` 才会重下。`make_index.py` 在没有 `meta.json` 时退出 1、不覆盖已有的 CSV。）
 
 ## 注意事项
 

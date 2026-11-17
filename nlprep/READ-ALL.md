@@ -13,14 +13,17 @@
 
 三组并行读，每组只报"能给出触发输入"的缺陷。严重度 H/M/L。
 
+> 2026-11-17 由 `READ-ALL-review.md` 逐条复核（76 条：43 条按原样成立、33 条机制成立但触发条件/数字/严重度要改、0 条凭空）。**下面已按复核改正事实错误**；严重度变化与修法以复核文件为准。
+
 ---
 
 ## 一、`lexicon.py` 与 `verify_formulas.py`（15 条）
 
 1. **H** `verify_formulas.py:132`：`return 0`——**它打印，但永远不会失败**。实测
-   `python3 verify_formulas.py nlprep/out` 打印 `numbers lost: 1` / `commands lost: 2`
-   （Norin 的 MATH175，`\sum_st_s\ell_h(u_s)=0\quad(1\le h\le i)` 展开后区间条件整段没了，
-   `side_conditions` 是 `[]`），退出码仍是 0。上游没法拿它当门。
+   `python3 verify_formulas.py nlprep/out` 打印 `numbers lost: 1` / `commands lost: 2`，
+   退出码仍是 0。注意那两条证据来自 `out/` 里**冻结的旧产物**（Norin MATH175）；
+   当前代码会把那个区间条件放进 `side_conditions`，而检查只合并 `text_slots`，
+   **照现在的代码这条会变成误报**——所以修法是先合并 `side_conditions` 再开门。
 2. **H** `verify_formulas.py:92-99`：`cl = c.lower()`——命令名按小写比较，**字母根本不比**。
    `\Delta`/`\delta`、`\Gamma`/`\gamma`、`\Pi`/`\pi` 是不同的对象。实测
    `\Delta x` → `\delta x` 报"0 丢失"；`x=1` → `y=1` 也通过。docstring 里"有损改写无法满足的
@@ -50,22 +53,23 @@
    `summary["settled_by_paper"]` = 0（报告说"论文定的：0"）。`merge_answers`（677-680）又拒绝改
    arrow_decl 条目——两条优先级规则互相矛盾。
 7. **M** `verify_formulas.py:38-56`：`rewritten_names()` 给**任何** action 的已答名字发免死金牌，
-   包括 `action: "allow"`（62 个全局里 48 个、291 条按篇里 218 条）以及全部 `L.FORMAT_CMDS`。
+   包括 `action: "allow"`（62 个全局里 48 个、**296** 条按篇里 218 条）以及全部 `L.FORMAT_CMDS`。
    "allow" 意思是"保留这条命令"，它必须出现。实测 `\End(A)` → `(A)` 报"0 丢失"。
    另外 `answers["papers"]` 不分 pid 合并，**一篇的答案会给所有篇的同名命令免死**。
 8. **L-M** `verify_formulas.py:79-82`：数字从 `expanded` **加上每个 `text_slots[].raw`** 里数。实测
    `raw: x^2`、`expanded: x`、`slots: [{"raw":"2"}]` 通过——被删掉的指数只要在槽文本里活着就算保留。
 9. **L** `verify_formulas.py:66`：`glob(run/*/formulas.json)` 只有一层，且没有"什么都没检查"的保护：
    指向一篇论文目录时打印 `papers=0 records=0`、四个 0、**exit 0**。`records=%d` 打印的是文件数
-   （`out` → "records=4"，约 4 千条记录）。
+   （`out` → "records=4"，实际 **6,975** 条记录）。
 10. **L** `verify_formulas.py:70`：`{r["id"]: r for r in recs}`——重复 id 静默折叠，被遮住的那条
     既不查孤儿也不查引用。
 11. **L** `lexicon.py:131`（`return self.lex.csym.get(name, "literal")`）+ 380-383：**未知控制符号
     被猜成标识符**，永远不进 `unknown_commands`（它只收控制词；393 行注释还写着"报告它，不要猜"）。
     实测 `x\/y` → 符号 `x`、`\/`、`y` 和并置 `x · \/`、`\/ · y`。
 12. **L** `lexicon.py:167`（`"".join(out)`）+ 349-354：算子名参数无分隔拼接、控制符号原样保留：
-    `\operatorname{arg max}` → `argmax`，`\operatorname{arg\,max}` → `arg\,max`；
-    两种拼法在 `operators` 和 `sig` 里折成同一个键。
+    `\operatorname{arg max}` → `argmax`，`\operatorname{arg\,max}` → `arg\,max`。
+    **合并本身是对的**（数学模式下空格就被忽略）；只有 `arg\,max` 与 `argmax`
+    分成两个键是外观问题。
 13. **L** `lexicon.py:452-454` + 553：每个区间条件都被当成又一条"公式"追加，`summary["formulas"]`
     （打印成"formulas scanned"）每有一个区间条件就多算一条；`f.get("expanded") or ""` 让只有 `raw`
     的记录被当空公式扫描，且不报警。
@@ -119,7 +123,8 @@
    冻结数据里 Norin MATH76 就是 `Define ...` 的宾语、已经被问过；1512.07573 的 MATH1205
    来自 `Put <<MATH1205>> (...)`。
 6. **L-M** `:54-55`（`re.search(r"(?<![\w])%s(?!\d)" % ...)`）+ `:58-62` + `:65-71`：
-   `_find` 没有左边界，`mark_sentence` 找不到时**原样返回、不打标记**。真实句子里有
+   `_find` **有**左边界 `(?<![\w])`，问题是**太严**（`AFMATH207` 的 `F` 是 word 字符，
+   所以 `MATH207` 认不出来）；`mark_sentence` 找不到时**原样返回、不打标记**。真实句子里有
    `AFMATH207AFMATH208`（`out/arXiv-2412.10879v2` s146）和 `theoryREF30`（`out/quasimap` s90）。
    处在那里的候选，导出项的 `sentence`/`window` 里没有 `<<...>>`，`preceding_words` 返回 `[]`
    → group 变成 "(start) | <symbol>"。今天只有"不在任何句子列表里"的 id 会中，尚未影响候选。
@@ -181,11 +186,12 @@
    上一版文件已被毁、`harvest_summary.json`（107）永远不写。没有 tmp+rename、没有检查点。
 4. **H** `download.py:116` 与目录状态：`newarticle` 里 **0 个** `meta.json`（真正的索引是仓库根的
    `meta.jsonl`，这些脚本都不读），所以 `todo` = 全部 5,640 个 id，每个成功都 `rmtree(jdir)`+rename
-   （153-155）→ **重跑一次就把 5,616 个目录全部删掉重解压**。另外 `make_index.py:39`
+   （153-155）→ **重跑一次就把 5,614 个论文目录全部删掉重解压**（另两个是 `format_survey`、`prep`）。另外 `make_index.py:39`
    `fieldnames=list(rows[0].keys())` 在 0 行时抛 IndexError，而不是写表头。
 5. **M-H** `download.py:192-193`：`failures.txt` 原地 `"w"` 打开、无 try/finally；`fails` 只覆盖本轮
    `todo` → `download.py 50`（118 行）会**擦掉其他所有待处理论文的失败记录**；中断则留下空文件或
-   上一轮的旧列表，而 `fill_failures` 会照它去改错的 id。证据：26 个 id 既没有目录也没有任何失败记录。
+   上一轮的旧列表，而 `fill_failures` 会照它去改错的 id。证据不成立：`failures.txt` 本来就不存在，对所有 id 都是"无记录"；那 26 个在
+   `meta.jsonl` 里都有交代（3 个 e-print 404、3 个只有 PDF、20 个清理时删了目录）。
 6. **M** `download.py:73, 82`：成功靠字节嗅探——坏 gzip → `raw = b""`（60）→ 73 行把**仍是 gzip 的字节**
    当 `main.tex` 存；HTML/反爬/非 tar 载荷 → 82 行当 `main.tex` 存。两种都会让
    `tex=["main.tex"]` → `has_tex` True（158）、计入成功、永不重试。
@@ -193,7 +199,9 @@
    155 行才 rename），只在 except 分支清理（171），SIGKILL/KeyboardInterrupt 会留下
    `<id>.part` → 产生与真实 `arxiv_id` 重复的**幻影行**；根扫描还把
    `newarticle/format_survey` 与 `newarticle/prep` 当成论文。
-8. **M** `check.py` **不会失败**：直线打印、永远 exit 0、`bad[:20]` 截断且不落盘；
+8. **M** `check.py` **对"没有东西可查"不失败**：0 个 `meta.json` 时打印
+   `papers_with_tex=0 no_documentclass=0` 并 exit 0（坏 JSON 或根目录不存在时它会抛
+   traceback、exit 1，只是报错里不带文件名）；`bad[:20]` 截断且不落盘；
    9-11 行 `if not m["tex_files"]: continue` 恰好跳过 `fill_failures` 那些论文，
    所以全失败语料会打印 `papers_with_tex=0 no_documentclass=0`。9 行的无保护 `json.load`
    是唯一会报错的路径，而那时它什么也不报。
@@ -202,7 +210,9 @@
    换个检出位置或用户 → 读 A 处的 id、往 `~/gted/newarticle` 下载；`download.py:110`
    `makedirs(OUT, exist_ok=True)` 会**静默造出一个空语料**而不是报错。
 10. **M** `make_index.py:37-39/51-52`：写的是 `~/gted/newarticle_index.csv`，**从不写**
-    `newarticle/manifest.tsv`（仓库里根本不存在）；`"w"` 截断非原子，短 CSV 看起来也完整；
+    `newarticle/manifest.tsv`（**存在**：从初始提交就被跟踪，5,615 行 6 列含 `root_tex`，
+   由 `newarticle/prep/make_manifest.py` 生成；`measure`/`pending_names`/`env_growth`/
+   `survey_formats` 读的就是它）；`"w"` 截断非原子，短 CSV 看起来也完整；
     不记行数；`missing`（26 个 id）只打印前 20 个 → 清单不完整对消费者不可见。
 11. **L-M** `harvest.py:74-76`：去重按 `w["id"]`，但 `cnt+=1` 在检查前、`arx+=1` 在检查后 →
     每期刊计数含重复、`with_arxiv` 不含；交叉列出的论文只写在第一个期刊下。

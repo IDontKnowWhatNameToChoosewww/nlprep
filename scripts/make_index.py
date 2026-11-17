@@ -35,11 +35,26 @@ for name in sorted(os.listdir(OUT)):
 
 rows.sort(key=lambda r: (r["journal"], r["year"], r["arxiv_id"]))
 csvp = os.path.join(HOME, "gted", "newarticle_index.csv")
-with open(csvp, "w", encoding="utf-8-sig", newline="") as f:
+if not rows:
+    # an empty csv looks like a complete index with no papers.  Refuse, and do
+    # not touch the file that is there: the corpus has no meta.json left, so
+    # this is the expected state today, not an error to paper over.
+    print("no rows: %d directories, %d without meta.json -- csv not written"
+          % (len(missing), len(missing)))
+    if missing:
+        with open(os.path.join(WORK, "index_missing.txt"), "w",
+                  encoding="utf-8") as f:
+            f.write("\n".join(missing) + "\n")
+        print("missing list: %s/index_missing.txt" % WORK)
+    raise SystemExit(1)
+tmp = csvp + ".tmp"
+with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
     w.writeheader()
     w.writerows(rows)
-print("papers=%d missing_meta=%d csv=%s" % (len(rows), len(missing), csvp))
+os.replace(tmp, csvp)
+print("papers=%d missing_meta=%d rows=%d csv=%s"
+      % (len(rows), len(missing), len(rows), csvp))
 print("total tex MB=%.1f" % (sum(r["tex_bytes"] for r in rows) / 1e6))
 
 import collections
@@ -49,4 +64,8 @@ for k, v in c.most_common():
 y = collections.Counter(r["year"] for r in rows)
 print(sorted(y.items()))
 if missing:
-    print("missing:", missing[:20])
+    with open(os.path.join(WORK, "index_missing.txt"), "w",
+              encoding="utf-8") as f:
+        f.write("\n".join(missing) + "\n")
+    print("missing=%d (first 20): %s" % (len(missing), missing[:20]))
+    print("full list: %s/index_missing.txt" % WORK)

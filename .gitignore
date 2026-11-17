@@ -5,7 +5,9 @@
 /SPRING/
 
 # corpus: 5614 arXiv source directories (945 MB), rebuilt by scripts/download.py
-# from newarticle_index.csv.  Only the manifest and the derived tables are kept.
+# from scripts/works.jsonl (the OpenAlex harvest).  Only the manifest and the
+# derived tables are kept; the ebook records live in meta.jsonl and
+# newarticle_index.csv.
 /newarticle/*
 !/newarticle/manifest.tsv
 !/newarticle/prep/
@@ -22,3 +24,8 @@ __pycache__/
 # model keys: never commit these
 .env
 nlprep/.env
+
+# runtime lists written by the corpus scripts (next to themselves)
+scripts/failures.txt
+scripts/index_missing.txt
+scripts/check_bad.txt

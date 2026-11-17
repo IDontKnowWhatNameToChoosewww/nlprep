@@ -113,10 +113,33 @@ def main():
     for r in recs:
         if r["arxiv_id"]:
             by_id.setdefault(r["arxiv_id"], []).append(r)
-    todo = [a for a in sorted(by_id) if not os.path.exists(os.path.join(OUT, safe_dir(a), "meta.json"))]
-    if len(sys.argv) > 1:
+    force = "--force" in sys.argv
+    have_manifest = os.path.exists(os.path.join(OUT, "manifest.tsv"))
+    done_dirs = 0
+    for a in by_id:
+        jdir = os.path.join(OUT, safe_dir(a))
+        if os.path.isdir(jdir) and (find_tex(jdir) or have_manifest):
+            done_dirs += 1
+    if done_dirs and not have_manifest:
+        print("refusing: %s holds %d paper directories but no manifest.tsv; "
+              "run newarticle/prep/make_manifest.py first, or move the "
+              "directory away" % (OUT, done_dirs))
+        return 2
+    # the corpus is the set of directories that already hold their sources: a
+    # meta.json was deleted from every one of them when the corpus was cleaned,
+    # so keying "already downloaded" on it queued all 5,614 papers again and
+    # each success rmtree'd the directory it belonged to
+    pending_all = [a for a in sorted(by_id)
+                   if force or not os.path.isdir(os.path.join(OUT, safe_dir(a)))
+                   or not find_tex(os.path.join(OUT, safe_dir(a)))]
+    present = len(by_id) - len(pending_all)
+    print("total=%d present=%d pending=%d%s"
+          % (len(by_id), present, len(pending_all),
+             " (--force)" if force else ""), flush=True)
+    todo = pending_all
+    if len(sys.argv) > 1 and sys.argv[1].isdigit():
         todo = todo[: int(sys.argv[1])]
-    print("total=%d pending=%d" % (len(by_id), len(todo)), flush=True)
+    print("running=%d" % len(todo), flush=True)
 
     stats = {"ok": 0, "pdf_only": 0, "fail": 0, "note": 0}
     fails = []
@@ -189,10 +212,25 @@ def main():
     for t in threads:
         t.join()
 
-    with open(os.path.join(WORK, "failures.txt"), "w", encoding="utf-8") as f:
-        f.write("\n".join(fails))
+    fail_path = os.path.join(WORK, "failures.txt")
+    old_lines = []
+    if os.path.exists(fail_path):
+        try:
+            with open(fail_path, encoding="utf-8") as f:
+                old_lines = [l for l in f.read().splitlines() if l.strip()]
+        except OSError:
+            old_lines = []
+    seen = {l.split("\t")[0] for l in fails}
+    merged = list(fails) + [l for l in old_lines
+                            if l.split("\t")[0] not in seen]
+    tmp = fail_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write("\n".join(merged))
+    os.replace(tmp, fail_path)
     print("FINISHED ok=%d pdf_only=%d fail=%d elapsed=%.0fmin" % (stats["ok"], stats["pdf_only"], stats["fail"], (time.time() - t0) / 60), flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    # the plan stage returns 2 when it refuses to run; without sys.exit that
+    # code was thrown away and the script looked like a success
+    sys.exit(main())
