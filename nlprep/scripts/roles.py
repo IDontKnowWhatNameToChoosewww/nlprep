@@ -236,7 +236,12 @@ def apply_answers(roles, items, only_unset=False, paper="", current=None):
         if paper and item.get("paper") and item["paper"] != paper:
             skipped += 1
             continue
-        if current is not None and fid in current:
+        if current is not None:
+            if fid not in current:
+                # the id is gone: the upstream change removed or renumbered it
+                stale.append((fid, (item.get("formula") or "")[:60],
+                              "<no such id>"))
+                continue
             stored = re.sub(r"\s+", " ", (item.get("formula") or "")).strip()
             now = re.sub(r"\s+", " ", (current.get(fid) or "")).strip()
             if stored and now and stored != now:
@@ -251,6 +256,10 @@ def apply_answers(roles, items, only_unset=False, paper="", current=None):
             "source": item.get("source") or "manual",
             "introducer": item.get("introducer"),
         }
+        if current is not None:
+            # the text this answer was checked against, so that reusing an
+            # earlier roles.json can verify it instead of trusting the id
+            roles[fid]["formula"] = (current.get(fid) or "")
         if item.get("note"):
             roles[fid]["note"] = item["note"]
         if answer == "unsure":
@@ -556,11 +565,26 @@ def main(argv=None):
                                                   encoding="utf-8")]
     items = build_todo(formulas, sentences, paper=paper)
 
+    # the formula at every id, not only at the ids that are candidates: an id
+    # that moved onto a non-candidate formula used to skip the comparison
+    current = {f["id"]: (f.get("expanded") or "") for f in formulas}
+
     roles = {}
+    dropped = []
     if os.path.exists(out):
         old = json.load(open(out, encoding="utf-8"))
-        roles = {k: dict(v) for k, v in (old.get("roles") or {}).items()
-                 if v.get("final") or v.get("unsure")}
+        for k, v in (old.get("roles") or {}).items():
+            if not (v.get("final") or v.get("unsure")):
+                continue
+            was = re.sub(r"\s+", " ", (v.get("formula") or "")).strip()
+            now = re.sub(r"\s+", " ", (current.get(k) or "")).strip()
+            if was and now and was != now:
+                dropped.append(k)
+                continue
+            roles[k] = dict(v)
+        if dropped:
+            print("dropped %d entries carried over from an older roles.json "
+                  "(the formula at that id changed)" % len(dropped))
 
     # formula ids are paper-specific (MATH65 is a different formula in another
     # paper), so answers must not leak across papers
@@ -571,10 +595,9 @@ def main(argv=None):
     if judgements and os.path.exists(judgements):
         # the formula at each id in this run: an answer written for a different
         # formula at the same id is stale, and is reported, not applied
-        now = {i["fid"]: i.get("formula") or "" for i in items}
         applied, _skipped, rejected, stale = apply_answers(
             roles, _load_items(judgements), only_unset=True, paper=paper,
-            current=now)
+            current=current)
         if applied:
             print("from judgements_roles.json: %d (paper %s)" % (applied, paper))
         if stale:
@@ -589,7 +612,7 @@ def main(argv=None):
     if args.merge_answers:
         applied, skipped, rejected, stale = apply_answers(
             roles, _load_items(args.merge_answers), paper=paper,
-            current={i["fid"]: i.get("formula") or "" for i in items})
+            current=current)
         if stale:
             print("stale answers skipped : %d" % len(stale))
         for fid, answer in rejected:

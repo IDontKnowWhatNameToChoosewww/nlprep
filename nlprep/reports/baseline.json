@@ -1,0 +1,77 @@
+{
+ "head": "048ee67",
+ "papers": 20,
+ "formulas": 33938,
+ "sentences": 12160,
+ "roles": {
+  "term": 20706,
+  "proposition": 10186,
+  "constraint": 1049,
+  "sequence": 663,
+  "modifier": 1334
+ },
+ "top_relation_nonempty": 11235,
+ "operatorname_total": 1180,
+ "operatorname_words": 81,
+ "operatorname_top": [
+  [
+   "diagram",
+   137
+  ],
+  [
+   "log",
+   104
+  ],
+  [
+   "Dec",
+   48
+  ],
+  [
+   "Pic",
+   44
+  ],
+  [
+   "ord",
+   43
+  ],
+  [
+   "sgn",
+   42
+  ],
+  [
+   "GL",
+   38
+  ],
+  [
+   "sw",
+   38
+  ],
+  [
+   "Hom",
+   37
+  ],
+  [
+   "Spec",
+   37
+  ],
+  [
+   "MCG",
+   33
+  ],
+  [
+   "loc",
+   31
+  ]
+ ],
+ "check_answers_raw_tail": [
+  "answers 145 | formula still identical 22 | mismatched 88 | papers without a table 35",
+  "  0708.2512      MATH622  now='Q_d(\\\\lambda) := \\\\{ (\\\\zeta_1,…,\\\\zeta_d) \\\\in \\\\mathbb{C}^d \\\\ | ' was='G : \\\\mathrm{Poly}_d \\\\rightarrow \\\\mathrm{MP}_d = \\\\mathrm{Poly'",
+  "  0708.2512      MATH270  now='K_1,…,K_q' was='\\\\{K_1,\\\\dots,K_q\\\\}= \\\\{K\\\\in\\\\mathcal{K}(\\\\lambda) \\\\bigm| i\\\\in K,'",
+  "  0708.2512      MATH273  now='K_1 \\\\amalg … \\\\amalg K_q = \\\\{1,…,d \\\\}' was='1\\\\leq w\\\\leq q'",
+  "  0708.2512      MATH279  now='m' was='z\\\\in \\\\mathbb{C}\\\\setminus \\\\{1\\\\}'",
+  "  0708.2512      MATH800  now=\"\\\\deg C\\\\cdot\\\\deg C' = \\\\sum_{\\\\mu=1}^r \\\\mathrm{mult}_{C_{\\\\mu}}(\" was='m=1'",
+  "  0708.2512      MATH804  now='m=1' was='m\\\\geq 2'",
+  "  1504.04132     MATH251  now='f \\\\in L^1(\\\\mathbb{R}^2) \\\\cap L^p(\\\\mathbb{R}^2)' was='m_0 = \\\\sum_{n \\\\in 2 \\\\mathbb{Z}} ({\\\\mathbb _{{A_{n-1}}}} - {\\\\'"
+ ],
+ "check_answers_numbers": null
+}
