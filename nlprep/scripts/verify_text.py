@@ -55,6 +55,28 @@ def words_of(text):
             if w.lower() not in STOP]
 
 
+def blank_dropped(body):
+    """Blank every block that the normaliser drops on purpose.
+
+    A comment, a verbatim block, a float: the text inside is not expected in the
+    output, so a site there is not a lost one.  (#38 was a phrase inside
+    \begin{comment}: the check reported it, the normaliser was right.)
+    """
+    for env in L.DROP_ENVS:
+        pat = re.compile(r"\\begin\{" + re.escape(env) + r"\}")
+        pos = 0
+        while True:
+            m = pat.search(body, pos)
+            if not m:
+                break
+            end = L.find_env_end(body, m.end(), env)
+            if end is None:
+                break
+            body = body[:m.start()] + " " * (end.end() - m.start()) + body[end.end():]
+            pos = m.start()
+    return body
+
+
 def appears_in_order(words, out_words):
     """Are the words present, in this order and next to each other?"""
     if not words:
@@ -80,7 +102,7 @@ def work(row):
     except Exception as exc:                      # noqa: BLE001
         rec["error"] = repr(exc)
         return rec
-    body = L.split_document(L.strip_comments(src))[1]
+    body = blank_dropped(L.split_document(L.strip_comments(src))[1])
     out_words = words_of(out)
     lost, tested, examples = 0, 0, []
     dropped_words = 0

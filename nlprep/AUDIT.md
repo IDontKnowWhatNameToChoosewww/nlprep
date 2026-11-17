@@ -45,6 +45,13 @@
 `fixpoint.py` 仍报 0/12，但这次是“一次 `_run` 不变”而不变；
 `measure.py` / `verify_text.py` 跑 11 篇无异常。
 
+### 1.4 S7 的第一个"丢字"报告是误报（已修检查，不是修管线）
+
+站点检查扩到全部 `BARE_DROP` 后报出 `1710.07183` 的 `(ii) Choose primes` 缺失。
+查下去发现整段在 `\begin{comment}` 里——normalize 丢弃它是**对的**，是检查没跳过
+"故意丢弃的块"。`verify_text` 现在先把 `DROP_ENVS` 的块涂白再找站点：19 个站点、
+0 丢失。结论：**先查"这处该不该保留"，再报丢失**。
+
 ## 1.3 机械批（三段，51 条）：不影响语义
 
 | # | 修法 |
@@ -105,8 +112,6 @@
 
 # 二、未修：管线核心
 
-> 38 是 S7 新查出来的：站点检查覆盖全部 `BARE_DROP` 后第一次报出真实丢字。
-
 
 
 | # | 文件 | 缺陷 | 触发 |
@@ -129,7 +134,6 @@
 | 35 | latex2nl | `\ifodd` 测试不跳（`if False` 死代码） | `\ifodd\count0 A\else B\fi` → `\count0 A` |
 | 36 | latex2nl | `\tag` 先被丢，`_hoist` 拿不到 | `\begin{equation}\tag{3}x=1\end{equation}` |
 | 37 | normalize | 按篇答案不清除全局答案 | 全局 `ignore` + 按篇 `allow` → 仍被删（当前无冲突） |
-| 38 | normalize | `\vspace{2mm}` 之后的一整段在完整文档里消失，单独归一化同一段却保留 | `1710.07183`：`\vspace{2mm}` 后是 `(ii) Choose primes $p_i$ dividing $t_i$`，整句不在输出里；S7 的站点检查报出，单段归一化能复现不出来 |
 
 小项：`TRAILING_PUNCT_RE` 只认 `[.,;]`；`dcases` 未按分段函数处理；`$…$` 留在 display 里原样进
 `expanded`；`_clean_heading` 不清数学；`\paragraph{Run-in.}` 被当标题；`proof of lemma#1` 用 uid；
