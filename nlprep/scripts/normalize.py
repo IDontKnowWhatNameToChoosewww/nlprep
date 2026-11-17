@@ -1234,6 +1234,25 @@ class Normalizer:
                 return j
             i = j + 1
 
+    @staticmethod
+    def _skip_command(body: str, i: int) -> int:
+        r"""Past ``\cmd`` and its star only: no attached group.
+
+        ``skip_control_sequence`` also swallows one ``[...]``/``{...}`` group,
+        which is right for macro detection and wrong inside a display walker:
+        ``\in[0,1)`` would jump over the closing ``]`` of something else and
+        take every ``$`` in between with it.
+        """
+        n = len(body)
+        j = i + 1
+        if j < n and body[j].isalpha():
+            while j < n and body[j].isalpha():
+                j += 1
+            while j < n and body[j] == "*":
+                j += 1
+            return j
+        return min(j + 1, n)
+
     def _bracket_doubles(self, body: str) -> str:
         """``$$...$$`` is a display -- unless the two dollars are two inline ends.
 
@@ -1251,7 +1270,10 @@ class Normalizer:
         while i < n:
             c = body[i]
             if c == "\\":
-                j = L.skip_control_sequence(body, i)
+                # skip the command, not its "argument": in maths ``\in[0,1)``
+                # the bracket is a bracket, and consuming it here ate the
+                # dollars that followed (506 of 4,152 files with ``$$``)
+                j = self._skip_command(body, i)
                 out.append(body[i:j])
                 i = j
                 continue
@@ -1572,7 +1594,7 @@ class Normalizer:
 
     @staticmethod
     def _resolve_mathgroup_tests(body: str) -> str:
-        """Drop ``\ifnum\mathgroup=<name> ... \else ... \fi`` whole.
+        r"""Drop ``\ifnum\mathgroup=<name> ... \else ... \fi`` whole.
 
         Keeping the first branch is what a reader of the source sees, and the
         two branches differ only in which font the maths is drawn in.

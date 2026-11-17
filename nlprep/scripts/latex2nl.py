@@ -1560,8 +1560,9 @@ def lexicon_functions() -> set:
     if _LEXICON_FUNCTIONS is None:
         try:
             data = json.load(open(LEXICON_PATH, encoding="utf-8"))
-            _LEXICON_FUNCTIONS = set(
-                (data.get("commands") or {}).get("function") or [])
+            _LEXICON_FUNCTIONS = {
+                n.lower() for n in
+                ((data.get("commands") or {}).get("function") or [])}
         except (OSError, ValueError):
             _LEXICON_FUNCTIONS = set()
     return _LEXICON_FUNCTIONS
@@ -2264,17 +2265,25 @@ class LatexToNL:
         body = self._unwrap_unknown_envs(body)
 
         self._by_id: Dict[str, FormulaRecord] = {}
+        # \DeclareMathOperator lives in the preamble, which _drop_meta has
+        # already removed from body: the declaration has to be read from the
+        # source, or it is never seen at all
         self.declared_operators = {
             m.group(1) for m in re.finditer(
                 r"\\operatorname\*?\s*\{\s*([A-Za-z][A-Za-z0-9]*)\s*\}",
                 body)} | {m.group(1) for m in re.finditer(
                 r"\\DeclareMathOperator\*?\s*\{\s*\\([A-Za-z]+)\s*\}",
-                body)}
+                tex)}
         self._by_id = {}
         for unit in self._segment(body):
             self._process_unit(unit)
         # every record should be reachable from a sentence, or say why not
-        used = {fid for sent in self.sentences for fid in sent.formulas}
+        # sent.formulas is filled with a \b-anchored pattern, so "MATH931th"
+        # never lands in it while the text does use the record; the text is
+        # what decides here, as in verify_formulas
+        used = set()
+        for sent in self.sentences:
+            used.update(re.findall(r"(MATH\d+|REF\d+)", sent.text))
         unmarked = [r.id for r in self.formulas
                     if r.id not in used and not r.orphan]
         if unmarked:
@@ -2736,10 +2745,14 @@ class LatexToNL:
             target = m.group(2)
             if m.lastindex and m.lastindex >= 3 and m.group(3):
                 target = "%s,%s" % (target, m.group(3))   # a range names two
-            self.formulas.append(FormulaRecord(
+            rec = FormulaRecord(
                 id=rid, raw=m.group(0), expanded=m.group(0), kind="ref",
                 role="term", ref_target=target, ref_kind=m.group(1),
-            ))
+            )
+            self.formulas.append(rec)
+            # registered like the others, so a dropped sentence can still mark
+            # it orphan instead of leaving it unanchored
+            self._by_id[rid] = rec
             return rid
 
         # ``\crefrange{a}{b}`` is one reference to a range: both labels stay in
@@ -2754,10 +2767,12 @@ class LatexToNL:
 
         def cite_repl(m: "re.Match[str]") -> str:
             rid = self._next_ref_id()
-            self.formulas.append(FormulaRecord(
+            rec = FormulaRecord(
                 id=rid, raw=m.group(0), expanded=m.group(0), kind="ref",
                 role="term", ref_target=m.group(2), ref_kind="cite",
-            ))
+            )
+            self.formulas.append(rec)
+            self._by_id[rid] = rec
             return rid
 
         # a citation is a cross-reference: dropping it leaves a hole in the
