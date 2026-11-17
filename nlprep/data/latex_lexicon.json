@@ -627,7 +627,7 @@
   ",": "thin",
   ";": "thin",
   ":": "thin",
-  "!": "thin",
+  "!": "postfix",
   " ": "thin",
   "#": "literal",
   "%": "literal",

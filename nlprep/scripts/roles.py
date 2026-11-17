@@ -80,7 +80,13 @@ def group_key(sentence, formula, fid):
     # the last two content words are a stable mechanical label, not a decision
     tail = " ".join(words[-2:]) if words else "(start)"
     symbol = (formula.get("top_relation") or {}).get("symbol") or "atomic"
-    return "%s | %s" % (tail, symbol)
+    # the rest of the sentence, with every formula id masked: two formulas from
+    # different sentences used to share a group whenever their last two words and
+    # their relation matched, and the conflict report then named formulas that
+    # were never in the same context
+    context = re.sub(r"MATH\d+|REF\d+", "<>", sentence.get("text") or "")
+    context = re.sub(r"\s+", " ", context).strip()[:40]
+    return "%s | %s | %s" % (tail, symbol, context)
 
 
 #: a formula that *defines* something: ``Z := \{..\}``, ``x \coloneqq ..``.
@@ -99,9 +105,14 @@ DEFINES_RE = re.compile(r":=|\\coloneqq|\\eqqcolon|\\overset\s*\{\s*(?:def|"
 #: looked for in the sentence -- the formula has already been replaced by its id
 #: there -- which is why an earlier attempt at this test caught only one of the
 #: eleven formulas of block eq.6.1.1/item5 in 0708.2512.
+#: the list after the verb: "MATH1", "MATH1, MATH2", "MATH1, MATH2, and MATH3",
+#: "MATH1 and MATH2, with MATH3".  The old pattern demanded a trailing end of
+#: sentence right after the ids, so an Oxford comma or a "with" clause made the
+#: whole sentence look like an assertion again.
 STIPULATES_RE = re.compile(
     r"^\s*(?:we\s+|one\s+)?(?:put|set|write|define)\s+"
-    r"((?:MATH\d+(?:\s*,\s*|\s+and\s+|\s*)?)+)\s*[.,;:]?\s*$", re.I)
+    r"(?P<ids>MATH\d+(?:\s*(?:,\s*(?:and\s+|with\s+)?|and\s+|with\s+)"
+    r"(?:MATH\d+|[a-z][a-z \-]*?))*)\s*[.,;:]?\s*$", re.I)
 #: ``let`` is deliberately absent: "Let MATH10." is an assumption, and the
 #: person who answered the four sample papers called it a constraint.
 
@@ -116,7 +127,9 @@ def defined_here(sentence_text: str):
     m = STIPULATES_RE.match(sentence_text or "")
     if not m:
         return set()
-    return set(re.findall(r"MATH\d+", m.group(1)))
+    # only the ids that follow the verb directly belong to the list; a later
+    # clause ("with MATH3") is part of the stipulation too
+    return set(re.findall(r"MATH\d+", m.group("ids")))
 
 
 def collect_candidates(formulas, sentences):
@@ -155,9 +168,16 @@ def anchor_window(sentences, index, width=1):
 
 def build_todo(formulas, sentences, paper=""):
     items = []
-    order = {s["sid"]: k for k, s in enumerate(sentences)}
+    # a sid can repeat when two papers' sentence files are concatenated: the map
+    # used to keep only the last one, so the window was cut around the wrong
+    # sentence and the formula's own sentence could be missing from it
+    order = {}
+    for k, sent in enumerate(sentences):
+        order.setdefault(sent["sid"], []).append(k)
     for sent, f in collect_candidates(formulas, sentences):
-        k = order.get(sent["sid"], 0)
+        positions = order.get(sent["sid"]) or []
+        k = next((p for p in positions
+                  if sentences[p] is sent), positions[0] if positions else 0)
         window = []
         for s in anchor_window(sentences, k):
             window.append(mark_sentence(s["text"], f["id"])

@@ -129,6 +129,7 @@ class FormulaScan:
         self.decided = collections.Counter()
         self.operators = collections.Counter()
         self.unknown = set()
+        self.negate_next = False
         self.top = self._seq("top", "top")
 
     # -- token helpers -------------------------------------------------
@@ -142,7 +143,7 @@ class FormulaScan:
                 return self.lex.cat.get(name.rstrip("*"), "unknown")
             if name.isspace():
                 return "thin"
-            return self.lex.csym.get(name, "literal")
+            return self.lex.csym.get(name, "unknown_symbol")
         if tok[0].isdigit():
             return "number"
         if tok in "{}_^":
@@ -313,6 +314,10 @@ class FormulaScan:
             return
         if kind in ("thin", "ignore", "postfix"):
             self.i += 1
+            if kind == "ignore" and name == "not":
+                # \not negates the relation that follows: consuming it silently
+                # turned "x \not\in H" into "x \in H"
+                self.negate_next = True
             for _ in range(self.lex.arity.get(name, 0)):
                 self._raw_arg()
             return
@@ -360,6 +365,11 @@ class FormulaScan:
             else:
                 for _ in range(self.lex.arity.get(name, 0)):
                     self._arg(ctx)
+            if getattr(self, "negate_next", False) and kind in (
+                    "relation", "arrow", "logic"):
+                # \not is not spacing: it flips the relation that follows
+                self.negate_next = False
+                tok = "\\not" + tok
             self._push(items, {"t": "break", "k": kind, "text": tok}, ctx)
             return
 
@@ -409,6 +419,12 @@ class FormulaScan:
         if kind == "number":
             self.i += 1
             self._push(items, _factor("number", tok, pos), ctx)
+            return
+
+        if kind == "unknown_symbol":
+            self.i += 1
+            self.unknown.add(tok)
+            self._push(items, {"t": "break", "k": "unknown", "text": tok}, ctx)
             return
 
         # unknown control word: report it, never guess -- but do not read a
@@ -471,12 +487,20 @@ def build_paper_lexicon(formulas, lex, previous=None):
     declared = {}                       # sig -> formula id
 
     bodies = []
+    side_bodies = 0
+    raw_only = 0
     for f in formulas:
         if f.get("kind") == "ref":
             continue
-        bodies.append((f["id"], f.get("expanded") or ""))
+        body = f.get("expanded") or ""
+        if not body:
+            # a record with no expanded form is scanned as empty and looks
+            # harmless; say so instead
+            raw_only += 1
+        bodies.append((f["id"], body))
         for n, side in enumerate(f.get("side_conditions") or [], 1):
             bodies.append(("%s.side%d" % (f["id"], n), side))
+            side_bodies += 1
 
     for fid, body in bodies:
         scan = FormulaScan(lex, body)
@@ -579,6 +603,9 @@ def build_paper_lexicon(formulas, lex, previous=None):
         if sig in symbols:
             symbols[sig]["declared"] = "function@" + fid
 
+    if raw_only:
+        print("  %d records have no expanded form and were scanned as empty"
+              % raw_only)
     if overridden:
         print("  %d answers overridden by the paper's own declaration:"
               % len(overridden))
@@ -587,7 +614,8 @@ def build_paper_lexicon(formulas, lex, previous=None):
     result = {
         "readings": lex.readings,
         "summary": {
-            "formulas": len(bodies),
+            "formulas": len(bodies) - side_bodies,
+            "side_conditions": side_bodies,
             "symbols": len(symbols),
             "decided_by_latex_layer": dict(sorted(decided.items())),
             "constructions": len(constructions),
