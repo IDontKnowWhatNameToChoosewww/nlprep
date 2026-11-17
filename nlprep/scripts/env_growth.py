@@ -103,6 +103,7 @@ def main():
     import matplotlib.pyplot as plt
 
     xs = [c[0] for c in curve]
+    print("papers read: %d (of %d selected)" % (len(curve), len(papers)))
     if skipped:
         print("skipped %d entries (not plotted): %s"
               % (len(skipped), ", ".join(skipped[:4])))
