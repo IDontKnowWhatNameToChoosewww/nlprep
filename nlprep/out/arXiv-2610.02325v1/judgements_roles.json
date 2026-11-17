@@ -1,112 +1,148 @@
 {
-  "items": [
-    {
-      "fid": "MATH92",
-      "answer": "constraint",
-      "introducer": "and let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH122",
-      "answer": "proposition",
-      "introducer": "componentwise as",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH248",
-      "answer": "constraint",
-      "introducer": "suppose that",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH249",
-      "answer": "unsure",
-      "introducer": "that and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH250",
-      "answer": "unsure",
-      "introducer": "and and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH327",
-      "answer": "constraint",
-      "introducer": "suppose that",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH376",
-      "answer": "unsure",
-      "introducer": "and use",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH377",
-      "answer": "proposition",
-      "introducer": "the term",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH408",
-      "answer": "proposition",
-      "introducer": "recall that",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH409",
-      "answer": "unsure",
-      "introducer": "that and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH447",
-      "answer": "proposition",
-      "introducer": "we have",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH569",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH653",
-      "answer": "unsure",
-      "introducer": "function by",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH758",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH759",
-      "answer": "constraint",
-      "introducer": "and let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH760",
-      "answer": "constraint",
-      "introducer": "such that",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH808",
-      "answer": "proposition",
-      "introducer": "the expression",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1132",
-      "answer": "proposition",
-      "introducer": "so that",
-      "source": "llm"
-    }
-  ]
+ "items": [
+  {
+   "fid": "MATH92",
+   "answer": "constraint",
+   "introducer": "and let",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "S^2_B(\\mathfrak{s} \\mathfrak{o}(n)) \\subset S^2( \\mathfrak{s} \\mathfrak{o}(n))"
+  },
+  {
+   "fid": "MATH122",
+   "answer": "proposition",
+   "introducer": "componentwise as",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "( A \\owedge B)_{ijk\\ell} = A_{ik} B_{j \\ell} - A_{i \\ell} B_{jk} - A_{jk} B_{i \\ell} + A_{j \\ell} B_{ik}"
+  },
+  {
+   "fid": "MATH248",
+   "answer": "constraint",
+   "introducer": "suppose that",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "\\xi \\geq 0"
+  },
+  {
+   "fid": "MATH249",
+   "answer": "unsure",
+   "introducer": "that and",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "\\tau \\geq - \\frac{2}{n} \\Bigl( 1 + \\frac{2}{5} b \\Bigr)"
+  },
+  {
+   "fid": "MATH250",
+   "answer": "unsure",
+   "introducer": "and and",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "s \\geq \\frac{2(n-2)(n-3) b \\xi^2 - (n-1)(n-4) \\tau - \\frac{2(n-2)^2}{n}}{n^2 - 7n+14}"
+  },
+  {
+   "fid": "MATH327",
+   "answer": "constraint",
+   "introducer": "suppose that",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "\\lambda_1 + \\lambda_2 = - \\frac{4}{5n} b\\,  \\operatorname{scal}(S)"
+  },
+  {
+   "fid": "MATH376",
+   "answer": "unsure",
+   "introducer": "and use",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "a = b + \\frac{n-1}{2} b^2"
+  },
+  {
+   "fid": "MATH377",
+   "answer": "proposition",
+   "introducer": "the term",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "V = - \\tfrac{1}{2} b^2 \\, \\overset{\\circ}{\\operatorname{Ric}}(S) \\owedge \\overset{\\circ}{\\operatorname{Ric}}(S) + ( b + \\tfrac{n-1}{2} b^2) \\, \\operatorname{Ric}(S) \\owedge \\operatorname{Ric}(S) + b^2 \\, \\overset{\\circ}{\\operatorname{Ric}}(S)^2 \\owedge \\operatorname{id} \\,"
+  },
+  {
+   "fid": "MATH408",
+   "answer": "proposition",
+   "introducer": "recall that",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "(S^2)_{ijk \\ell} = \\sum_{p,q=1}^n S_{ijpq} S_{k \\ell pq}"
+  },
+  {
+   "fid": "MATH409",
+   "answer": "unsure",
+   "introducer": "that and",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "(S^2)_{ijij} = \\sum_{\\alpha, \\beta=1}^n (S_{ij\\alpha \\beta})^2 = 2 \\sum_{1 \\leq \\alpha < \\beta \\leq n} (S_{ij \\alpha \\beta})^2"
+  },
+  {
+   "fid": "MATH447",
+   "answer": "proposition",
+   "introducer": "we have",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "\\operatorname{Ric}(S)_{22} - \\operatorname{Ric}(S)_{11} = \\left[ \\frac{\\operatorname{scal}(S)^{\\frac{1}{2}}}{(n-2) b} \\sum_{p=3}^n (N_{1p1p} +N_{2p2p}) \\right]^{\\frac{1}{2}}"
+  },
+  {
+   "fid": "MATH569",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "N \\in S^2 ( \\mathfrak{s} \\mathfrak{o}(n))"
+  },
+  {
+   "fid": "MATH653",
+   "answer": "unsure",
+   "introducer": "function by",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "\\zeta(b) &:= \\frac{1 + 2(n-1) a}{1 + 2(n-1) a_1} \\, \\frac{1 + (n-2) b_1}{1 + (n-2) b} \\, \\Bigl( 1 + \\frac{2}{5} b_1 \\Bigr) = \\Bigl( 1 + \\frac{2}{5} b_1 \\Bigr) \\frac{1 + (n-2) p}{1+2(n-1) q}"
+  },
+  {
+   "fid": "MATH758",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "n \\geq 5"
+  },
+  {
+   "fid": "MATH759",
+   "answer": "constraint",
+   "introducer": "and let",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "S \\in S^2_B(\\mathfrak{s} \\mathfrak{o}(n)) \\setminus \\{ 0 \\}"
+  },
+  {
+   "fid": "MATH760",
+   "answer": "constraint",
+   "introducer": "such that",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "T := \\ell^{-1}_{a_1, b_1} \\ell_{a,b}(S) \\in \\mathcal{E}_1(b_1)"
+  },
+  {
+   "fid": "MATH808",
+   "answer": "proposition",
+   "introducer": "the expression",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "D : = S_{1414} + S_{2424} - \\sqrt{2b} \\, \\bigl[  \\operatorname{Ric}(S)_{11} + \\operatorname{Ric}(S)_{22} + 2 B_n b \\,  \\operatorname{scal}(S) \\bigr]"
+  },
+  {
+   "fid": "MATH1132",
+   "answer": "proposition",
+   "introducer": "so that",
+   "source": "llm",
+   "paper": "arXiv-2610.02325v1",
+   "formula": "\\sum_{i=3}^n \\operatorname{Ric}(S)_{ii} =\\sigma (1-x)"
+  }
+ ]
 }

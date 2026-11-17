@@ -1,562 +1,748 @@
 {
-  "items": [
-    {
-      "fid": "MATH10",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH16",
-      "answer": "constraint",
-      "introducer": "we write",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH17",
-      "answer": "constraint",
-      "introducer": "write resp",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH146",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH207",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH244",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH249",
-      "answer": "constraint",
-      "introducer": "we define",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH260",
-      "answer": "constraint",
-      "introducer": "we define",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH265",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH266",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH299",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH300",
-      "answer": "constraint",
-      "introducer": "we define",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH302",
-      "answer": "constraint",
-      "introducer": "define",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH309",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH407",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH438",
-      "answer": "constraint",
-      "introducer": "set",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH441",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH451",
-      "answer": "constraint",
-      "introducer": "and let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH462",
-      "answer": "constraint",
-      "introducer": "we set",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH480",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH491",
-      "answer": "constraint",
-      "introducer": "set",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH495",
-      "answer": "unsure",
-      "introducer": "of in",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH510",
-      "answer": "constraint",
-      "introducer": "we write",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH515",
-      "answer": "constraint",
-      "introducer": "suppose",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH516",
-      "answer": "constraint",
-      "introducer": "and set",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH517",
-      "answer": "constraint",
-      "introducer": "set for",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH536",
-      "answer": "constraint",
-      "introducer": "we define",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH537",
-      "answer": "unsure",
-      "introducer": "requiring that",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH538",
-      "answer": "constraint",
-      "introducer": "for each",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH539",
-      "answer": "proposition",
-      "introducer": "we have",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH612",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH707",
-      "answer": "unsure",
-      "introducer": "normalization of",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH742",
-      "answer": "unsure",
-      "introducer": "image in",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH745",
-      "answer": "constraint",
-      "introducer": "for some",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH746",
-      "answer": "unsure",
-      "introducer": "some and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH747",
-      "answer": "unsure",
-      "introducer": "some and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH784",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH786",
-      "answer": "unsure",
-      "introducer": "of for",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH793",
-      "answer": "unsure",
-      "introducer": "projective bundle",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH870",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH976",
-      "answer": "unsure",
-      "introducer": "the node",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH993",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1021",
-      "answer": "constraint",
-      "introducer": "assume that",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1026",
-      "answer": "proposition",
-      "introducer": "so that",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1028",
-      "answer": "unsure",
-      "introducer": "all and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1042",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1052",
-      "answer": "unsure",
-      "introducer": "rational tails",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1056",
-      "answer": "unsure",
-      "introducer": "singularity of",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1079",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1085",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1213",
-      "answer": "constraint",
-      "introducer": "we write",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1214",
-      "answer": "constraint",
-      "introducer": "write where",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1215",
-      "answer": "constraint",
-      "introducer": "where and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1257",
-      "answer": "unsure",
-      "introducer": "of for",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1271",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1273",
-      "answer": "unsure",
-      "introducer": "tail and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1274",
-      "answer": "constraint",
-      "introducer": "marking if",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1293",
-      "answer": "constraint",
-      "introducer": "we write",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1296",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1297",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1350",
-      "answer": "unsure",
-      "introducer": "same for",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1369",
-      "answer": "constraint",
-      "introducer": "we write",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1374",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1375",
-      "answer": "constraint",
-      "introducer": "let for",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1441",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1478",
-      "answer": "constraint",
-      "introducer": "assume that",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1489",
-      "answer": "constraint",
-      "introducer": "set",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1516",
-      "answer": "unsure",
-      "introducer": "to by",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1526",
-      "answer": "constraint",
-      "introducer": "set",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1585",
-      "answer": "constraint",
-      "introducer": "we write",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1742",
-      "answer": "constraint",
-      "introducer": "we write",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1743",
-      "answer": "constraint",
-      "introducer": "write and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1857",
-      "answer": "constraint",
-      "introducer": "write",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1865",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1934",
-      "answer": "constraint",
-      "introducer": "write",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1935",
-      "answer": "constraint",
-      "introducer": "write and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1941",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1944",
-      "answer": "unsure",
-      "introducer": "point and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1979",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2010",
-      "answer": "unsure",
-      "introducer": "chow class",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2168",
-      "answer": "constraint",
-      "introducer": "define",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2169",
-      "answer": "constraint",
-      "introducer": "and set",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2276",
-      "answer": "unsure",
-      "introducer": "of for",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2277",
-      "answer": "unsure",
-      "introducer": "and obtain",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2299",
-      "answer": "constraint",
-      "introducer": "set",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2306",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2329",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2330",
-      "answer": "unsure",
-      "introducer": "open substack",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2331",
-      "answer": "unsure",
-      "introducer": "closed substack",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2341",
-      "answer": "constraint",
-      "introducer": "we write",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2368",
-      "answer": "constraint",
-      "introducer": "write",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2593",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH2594",
-      "answer": "constraint",
-      "introducer": "and let",
-      "source": "llm"
-    }
-  ]
+ "items": [
+  {
+   "fid": "MATH10",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "{\\mathcal M}_{g,n}(X,d)\\subset \\overline{\\mathcal M}_{g,n}(X,d)"
+  },
+  {
+   "fid": "MATH16",
+   "answer": "constraint",
+   "introducer": "we write",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\epsilon = 0^+"
+  },
+  {
+   "fid": "MATH17",
+   "answer": "constraint",
+   "introducer": "write resp",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\epsilon = \\infty"
+  },
+  {
+   "fid": "MATH146",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "I_{\\mu} X = \\coprod_r I_{\\mu_r} X"
+  },
+  {
+   "fid": "MATH207",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "f(z)=\\sum_{n}a_nz^n"
+  },
+  {
+   "fid": "MATH244",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\Lambda := \\{\\sum_{\\beta \\geq\n0}a_{\\beta}q^\\beta \\mid a_{\\beta}\\in \\mathbb Q\\}"
+  },
+  {
+   "fid": "MATH249",
+   "answer": "constraint",
+   "introducer": "we define",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "I(q,z) = 1 + \\sum_{\\beta > 0}\n    (-z \\mathbf r^2 ) q^{\\beta} \\check{\\mathrm{ev}}_*\n    \\Big(\n    \\frac{[F^{0,\\beta}_{\\star,0}]^{\\mathrm{vir}}}{e_{\\mathbb\n        C^*}(N^{\\mathrm{vir}}_{F^{0,\\beta}_{\\star,0}/ QG_{0,1}(X,\\beta)})}\n    \\Big) \\in A^*(  I_{\\mu}X) [z^{\\pm 1}] \\widehat{\\otimes}_{\\mathbb Q} \\Lambda"
+  },
+  {
+   "fid": "MATH260",
+   "answer": "constraint",
+   "introducer": "we define",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mu_{\\beta}(z) \\in A^*( I_{\\mu}X)[z]"
+  },
+  {
+   "fid": "MATH265",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\epsilon_0 =1/d_0"
+  },
+  {
+   "fid": "MATH266",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\epsilon_-<\\epsilon_+"
+  },
+  {
+   "fid": "MATH299",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathbf t(z)\\in H^*_{\\mathrm{CR}}(X, \\mathbb Q)[\\![z]\\!]"
+  },
+  {
+   "fid": "MATH300",
+   "answer": "constraint",
+   "introducer": "we define",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "F^{\\epsilon}_{g}(\\mathbf t(z)) =\n  \\sum_{n=0}^\\infty\\sum_{\\beta\\geq 0} \\frac{q^\\beta}{n!} \\langle \\mathbf t(\\psi)\n  ,\\ldots, \\mathbf t(\\psi) \\rangle^{X, \\epsilon}_{g,n,\\beta}"
+  },
+  {
+   "fid": "MATH302",
+   "answer": "constraint",
+   "introducer": "define",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mu^{\\geq \\epsilon}(q,z) =\n  \\sum_{\\epsilon\\leq 1/\\deg(\\beta)<\\infty} \\mu_\\beta(z)q^{\\beta}"
+  },
+  {
+   "fid": "MATH309",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\epsilon_-<\\epsilon_0 = \\frac{1}{d_0} < \\epsilon_+"
+  },
+  {
+   "fid": "MATH407",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\epsilon_0=1/d_0"
+  },
+  {
+   "fid": "MATH438",
+   "answer": "constraint",
+   "introducer": "set",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "m=\\lfloor d/d_0\\rfloor, \\quad \\mathfrak U_m= \\mathfrak M^{\\mathrm{wt},\\mathrm{ss}}_{g,n,d}"
+  },
+  {
+   "fid": "MATH441",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathfrak Z_i\\subset \\mathfrak U_m"
+  },
+  {
+   "fid": "MATH451",
+   "answer": "constraint",
+   "introducer": "and let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathfrak E_{m-1}\\subset \\mathfrak\nU_{m-1}"
+  },
+  {
+   "fid": "MATH462",
+   "answer": "constraint",
+   "introducer": "we set",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\widetilde{\\mathfrak M}_{g,n,d} = \\mathfrak U_{0}"
+  },
+  {
+   "fid": "MATH480",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\xi = (\\pi: C\\to \\operatorname{Spec}  K, \\mathbf x ,e)"
+  },
+  {
+   "fid": "MATH491",
+   "answer": "constraint",
+   "introducer": "set",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "k = \\min\\{i \\mid <TXT1>\\}"
+  },
+  {
+   "fid": "MATH495",
+   "answer": "unsure",
+   "introducer": "of in",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i=1 ,\\ldots, \\ell"
+  },
+  {
+   "fid": "MATH510",
+   "answer": "constraint",
+   "introducer": "we write",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "C = C^\\prime \\cup E_1 \\cup  \\cdots \\cup E_\\ell"
+  },
+  {
+   "fid": "MATH515",
+   "answer": "constraint",
+   "introducer": "suppose",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "E_i\\cap C^\\prime = \\{p_i\\}"
+  },
+  {
+   "fid": "MATH516",
+   "answer": "constraint",
+   "introducer": "and set",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\Theta_i = T_{p_i}E_i \\otimes T_{p_i}C_0"
+  },
+  {
+   "fid": "MATH517",
+   "answer": "constraint",
+   "introducer": "set for",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i=1 ,\\ldots, \\ell"
+  },
+  {
+   "fid": "MATH536",
+   "answer": "constraint",
+   "introducer": "we define",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "V_{\\mathcal I}\\subset F_C"
+  },
+  {
+   "fid": "MATH537",
+   "answer": "unsure",
+   "introducer": "requiring that",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\xi\\in V_{\\mathcal I}"
+  },
+  {
+   "fid": "MATH538",
+   "answer": "constraint",
+   "introducer": "for each",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i=1 ,\\ldots,\n\\ell-1"
+  },
+  {
+   "fid": "MATH539",
+   "answer": "proposition",
+   "introducer": "we have",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\{j\\mid \\xi <TXT1>\\mathfrak H_{j,i}\\subset \\mathfrak U_{i}\\} = I_i"
+  },
+  {
+   "fid": "MATH612",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathfrak V\\subset \\mathfrak Z^{\\mathrm{nor}}_{k}"
+  },
+  {
+   "fid": "MATH707",
+   "answer": "unsure",
+   "introducer": "normalization of",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i = k+1,\\ldots, m"
+  },
+  {
+   "fid": "MATH742",
+   "answer": "unsure",
+   "introducer": "image in",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathfrak Z_{(k)}\\subset \\mathfrak U_k"
+  },
+  {
+   "fid": "MATH745",
+   "answer": "constraint",
+   "introducer": "for some",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\xi^\\prime \\in \\widetilde {\\mathfrak\n    M}_{g,n+k,d-kd_0}"
+  },
+  {
+   "fid": "MATH746",
+   "answer": "unsure",
+   "introducer": "some and",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "(E_i,y_i)\\in \\mathfrak M_{0,1,d_0}^{\\mathrm{wt,ss}}"
+  },
+  {
+   "fid": "MATH747",
+   "answer": "unsure",
+   "introducer": "some and",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i=1 ,\\ldots, k"
+  },
+  {
+   "fid": "MATH784",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "D_i\\subset \\widetilde {\\mathbb P }(L_1,\\ldots,L_k)"
+  },
+  {
+   "fid": "MATH786",
+   "answer": "unsure",
+   "introducer": "of for",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i=0,\\ldots,k-2"
+  },
+  {
+   "fid": "MATH793",
+   "answer": "unsure",
+   "introducer": "projective bundle",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i=0 ,\\ldots, k-2"
+  },
+  {
+   "fid": "MATH870",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "H_1 ,\\ldots, H_k\\subset\n  \\widetilde{\\mathrm{gl}}_{k}^*\\mathfrak E_{k-1}"
+  },
+  {
+   "fid": "MATH976",
+   "answer": "unsure",
+   "introducer": "the node",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "p_i\\in \\mathcal C"
+  },
+  {
+   "fid": "MATH993",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathcal E_{1},\\ldots,\\mathcal E_{\\ell }\\subset \\mathcal C"
+  },
+  {
+   "fid": "MATH1021",
+   "answer": "constraint",
+   "introducer": "assume that",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "a_1=\\cdots=a_k,\\quad k\\leq \\ell"
+  },
+  {
+   "fid": "MATH1026",
+   "answer": "proposition",
+   "introducer": "so that",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "a_i\\geq 0"
+  },
+  {
+   "fid": "MATH1028",
+   "answer": "unsure",
+   "introducer": "all and",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "a_i=0"
+  },
+  {
+   "fid": "MATH1042",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathbb M_{h_i} = h_i^*(\\mathcal O_{\\mathfrak M_{g,n,d}^{\\mathrm{wt,ss}}}(-\\mathfrak\nZ_1))"
+  },
+  {
+   "fid": "MATH1052",
+   "answer": "unsure",
+   "introducer": "rational tails",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "k\\geq 0"
+  },
+  {
+   "fid": "MATH1056",
+   "answer": "unsure",
+   "introducer": "singularity of",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i = 1 ,\\ldots, k"
+  },
+  {
+   "fid": "MATH1079",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "d = \\deg(\\beta)"
+  },
+  {
+   "fid": "MATH1085",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathfrak{Qmap}^{\\mathrm{ss}}_{g,n}(X,\\beta)\\subset\n\\mathfrak{Qmap}_{g,n}(X,\\beta)"
+  },
+  {
+   "fid": "MATH1213",
+   "answer": "constraint",
+   "introducer": "we write",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "(\\pi:\\mathcal C\\to S, \\mathbf x ,e,u,N,v_1,v_2) \\in\n  M \\mathfrak {Qmap}^{\\sim}_{g,n}(X,\\beta)(S)"
+  },
+  {
+   "fid": "MATH1214",
+   "answer": "constraint",
+   "introducer": "write where",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "(\\pi:\\mathcal C\\to S, \\mathbf x ,e,u)\\in \\mathfrak\n{Qmap}^{\\sim}_{g,n}(X,\\beta)"
+  },
+  {
+   "fid": "MATH1215",
+   "answer": "constraint",
+   "introducer": "where and",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "(\\pi:\\mathcal C\\to S, \\mathbf x ,e,N,v_1,v_2) \\in M\\widetilde {\\mathfrak\n    M}_{g,n,d}(S)"
+  },
+  {
+   "fid": "MATH1257",
+   "answer": "unsure",
+   "introducer": "of for",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i=1,\\ldots,\\ell"
+  },
+  {
+   "fid": "MATH1271",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "E\\subset C"
+  },
+  {
+   "fid": "MATH1273",
+   "answer": "unsure",
+   "introducer": "tail and",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "y\\in E"
+  },
+  {
+   "fid": "MATH1274",
+   "answer": "constraint",
+   "introducer": "marking if",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "g=0,n=1"
+  },
+  {
+   "fid": "MATH1293",
+   "answer": "constraint",
+   "introducer": "we write",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "C = C^\\prime\\cup E_1\\cup\\cdots\\cup E_k"
+  },
+  {
+   "fid": "MATH1296",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "y_i = C^\\prime\\cap E_i"
+  },
+  {
+   "fid": "MATH1297",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i=1 ,\\ldots, k"
+  },
+  {
+   "fid": "MATH1350",
+   "answer": "unsure",
+   "introducer": "same for",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i=1 ,\\ldots, k"
+  },
+  {
+   "fid": "MATH1369",
+   "answer": "constraint",
+   "introducer": "we write",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "C = C_g \\cup E_1 \\cup\\cdots\\cup E_{k+\\ell}"
+  },
+  {
+   "fid": "MATH1374",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "y_i = C_g\\cap E_i"
+  },
+  {
+   "fid": "MATH1375",
+   "answer": "constraint",
+   "introducer": "let for",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i=1\n  ,\\ldots, k+\\ell"
+  },
+  {
+   "fid": "MATH1441",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "E\\subset \\mathcal\n  C"
+  },
+  {
+   "fid": "MATH1478",
+   "answer": "constraint",
+   "introducer": "assume that",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "(g,n,d)\\neq (0,1,d_0)"
+  },
+  {
+   "fid": "MATH1489",
+   "answer": "constraint",
+   "introducer": "set",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\delta = \\operatorname{ord}(v_{1-})- \\operatorname{ord}(v_{2-})"
+  },
+  {
+   "fid": "MATH1516",
+   "answer": "unsure",
+   "introducer": "to by",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\eta^\\prime=(\\pi^\\prime:\\mathcal C^\n  \\prime \\to  \\operatorname{Spec}  R^\\prime, \\mathbf x^\\prime, u^\\prime)"
+  },
+  {
+   "fid": "MATH1526",
+   "answer": "constraint",
+   "introducer": "set",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathbf\n  x^{\\prime\\prime} = \\tau(\\widetilde{\\mathbf x})"
+  },
+  {
+   "fid": "MATH1585",
+   "answer": "constraint",
+   "introducer": "we write",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "B = \\coprod_{i=1}^{s}B_i"
+  },
+  {
+   "fid": "MATH1742",
+   "answer": "constraint",
+   "introducer": "we write",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\delta = \\operatorname{ord}(v_{1-})- \\operatorname{ord} ( v_{2-})"
+  },
+  {
+   "fid": "MATH1743",
+   "answer": "constraint",
+   "introducer": "write and",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "|\\vec a| = \\sum_{j=1}^k a_j"
+  },
+  {
+   "fid": "MATH1857",
+   "answer": "constraint",
+   "introducer": "write",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\delta = \\operatorname{ord}(v_{1+}) - \\operatorname{ord}(v_{2+})"
+  },
+  {
+   "fid": "MATH1865",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathcal C^*_g\\subset \\mathcal C^*"
+  },
+  {
+   "fid": "MATH1934",
+   "answer": "constraint",
+   "introducer": "write",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\delta = \\operatorname{ord}(v_{1+}) - \\operatorname{ord}(v_{2+})"
+  },
+  {
+   "fid": "MATH1935",
+   "answer": "constraint",
+   "introducer": "write and",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "|\\vec{a}^\\prime| = \\sum_{j=1}^\\ell a_{j}^\\prime"
+  },
+  {
+   "fid": "MATH1941",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "b_i=0"
+  },
+  {
+   "fid": "MATH1944",
+   "answer": "unsure",
+   "introducer": "point and",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "b_i=\\infty"
+  },
+  {
+   "fid": "MATH1979",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "QG^*_{0,1}(X,\\beta) \\subset QG_{0,1}(X,\\beta)"
+  },
+  {
+   "fid": "MATH2010",
+   "answer": "unsure",
+   "introducer": "chow class",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathcal I_{\\beta}(z) = \\frac{1}{e_{\\mathbb\n      C^*}\\big(\\big(R\\pi_*(u^*\\mathbb\n    T_{[W/G]})|_{F_{\\star,\\beta}}\\big)^{\\mathrm{mv}}\\big)}\\in A^*_{\\mathbb C^*}(F_{\\star,\\beta})"
+  },
+  {
+   "fid": "MATH2168",
+   "answer": "constraint",
+   "introducer": "define",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "Y^\\prime = V_1^* {\\times_Y} \\cdots \\times_Y V_k^*"
+  },
+  {
+   "fid": "MATH2169",
+   "answer": "constraint",
+   "introducer": "and set",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathcal E_i^{\\prime} = \\mathcal E_i \\times_Y Y^{\\prime} = \\mathcal\n  E_i\\times_{{\\widetilde{\\mathrm{gl}}_k^*}F_{\\vec\\beta}}\n  ({\\widetilde{\\mathrm{gl}}_k^*}F_{\\vec\\beta} \\times_YY^\\prime)"
+  },
+  {
+   "fid": "MATH2276",
+   "answer": "unsure",
+   "introducer": "of for",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "i=1 ,\\ldots, k"
+  },
+  {
+   "fid": "MATH2277",
+   "answer": "unsure",
+   "introducer": "and obtain",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathcal O_S \\cong T_{p_1}\\mathcal E^{\\prime\\prime}_1 \\cong \\cdots \\cong\n    T_{p_k}\\mathcal E^{\\prime\\prime}_k"
+  },
+  {
+   "fid": "MATH2299",
+   "answer": "constraint",
+   "introducer": "set",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "v_1 = v_1/v_2"
+  },
+  {
+   "fid": "MATH2306",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "[Y]^{\\mathrm{vir}}\\in A_*(Y)"
+  },
+  {
+   "fid": "MATH2329",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "M^* \\mathfrak E^*_{k-1}\\subset M\\widetilde{\\mathfrak M}_{g,n,d}"
+  },
+  {
+   "fid": "MATH2330",
+   "answer": "unsure",
+   "introducer": "open substack",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\{v_1\\neq 0, v_2\\neq 0\\}"
+  },
+  {
+   "fid": "MATH2331",
+   "answer": "unsure",
+   "introducer": "closed substack",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathfrak E^*_{k-1}\\subset \\widetilde{\\mathfrak M}_{g,n,d}"
+  },
+  {
+   "fid": "MATH2341",
+   "answer": "constraint",
+   "introducer": "we write",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathbb\n  E_1 = \\big(R\\pi_{1*}u_1^*\\mathbb T_{[W/G]})^{\\vee}"
+  },
+  {
+   "fid": "MATH2368",
+   "answer": "constraint",
+   "introducer": "write",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mathbb E_2 = (R\\pi_{2*}u_2^*\\mathbb T_{[W/G]})^{\\vee}"
+  },
+  {
+   "fid": "MATH2593",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\epsilon_- < \\epsilon_0 = \\frac{1}{d_0} <\\epsilon_+"
+  },
+  {
+   "fid": "MATH2594",
+   "answer": "constraint",
+   "introducer": "and let",
+   "source": "llm",
+   "paper": "quasimap",
+   "formula": "\\mu^{\\epsilon_0}(q,z) = \\sum_{\\deg(\\beta)=1/\\epsilon_0} \\mu_\\beta(z) q^\\beta"
+  }
+ ]
 }

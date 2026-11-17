@@ -1,232 +1,308 @@
 {
-  "items": [
-    {
-      "fid": "MATH29",
-      "answer": "unsure",
-      "introducer": "the bidegree",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH152",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH155",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH158",
-      "answer": "constraint",
-      "introducer": "we define",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH159",
-      "answer": "constraint",
-      "introducer": "define and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH299",
-      "answer": "constraint",
-      "introducer": "there exists",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH300",
-      "answer": "constraint",
-      "introducer": "such that",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH301",
-      "answer": "unsure",
-      "introducer": "detected by",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH302",
-      "answer": "unsure",
-      "introducer": "by with",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH320",
-      "answer": "unsure",
-      "introducer": "to with",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH399",
-      "answer": "constraint",
-      "introducer": "assume",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH400",
-      "answer": "constraint",
-      "introducer": "assume and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH401",
-      "answer": "constraint",
-      "introducer": "for some",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH431",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH432",
-      "answer": "proposition",
-      "introducer": "we have",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH447",
-      "answer": "constraint",
-      "introducer": "assume that",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH455",
-      "answer": "unsure",
-      "introducer": "detected by",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH623",
-      "answer": "unsure",
-      "introducer": "spectra with",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH641",
-      "answer": "constraint",
-      "introducer": "such that",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH824",
-      "answer": "constraint",
-      "introducer": "suppose",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH825",
-      "answer": "constraint",
-      "introducer": "suppose and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH826",
-      "answer": "constraint",
-      "introducer": "and where",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH881",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH882",
-      "answer": "constraint",
-      "introducer": "let and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH883",
-      "answer": "constraint",
-      "introducer": "for some",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1215",
-      "answer": "unsure",
-      "introducer": "an extension",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1216",
-      "answer": "constraint",
-      "introducer": "extension where",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1217",
-      "answer": "constraint",
-      "introducer": "where and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1252",
-      "answer": "constraint",
-      "introducer": "suppose",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1254",
-      "answer": "unsure",
-      "introducer": "an extension",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1255",
-      "answer": "unsure",
-      "introducer": "extension for",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1256",
-      "answer": "unsure",
-      "introducer": "for and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1257",
-      "answer": "unsure",
-      "introducer": "the form",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1258",
-      "answer": "constraint",
-      "introducer": "for any",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1259",
-      "answer": "constraint",
-      "introducer": "for any",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1260",
-      "answer": "unsure",
-      "introducer": "any and",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1276",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    },
-    {
-      "fid": "MATH1451",
-      "answer": "constraint",
-      "introducer": "let",
-      "source": "llm"
-    }
-  ]
+ "items": [
+  {
+   "fid": "MATH29",
+   "answer": "unsure",
+   "introducer": "the bidegree",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "(s, t)=(1, 2^j)"
+  },
+  {
+   "fid": "MATH152",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "\\prescript{f\\!}{}{Z}^{s,t}_n(X)\\subset E^{s,t}_\\infty(X)"
+  },
+  {
+   "fid": "MATH155",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "\\prescript{f\\!}{}{B}^{s,t}_n(Y)\\subset E^{s,t}_\\infty(Y)"
+  },
+  {
+   "fid": "MATH158",
+   "answer": "constraint",
+   "introducer": "we define",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "\\prescript{f\\!}{}{B}^{s,t}_{-1}(Y)=0"
+  },
+  {
+   "fid": "MATH159",
+   "answer": "constraint",
+   "introducer": "define and",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "\\prescript{f\\!}{}{Z}^{s,t}_{-1}(X)=E^{s,t}_\\infty(X)"
+  },
+  {
+   "fid": "MATH299",
+   "answer": "constraint",
+   "introducer": "there exists",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "[x]\\in \\{x\\}"
+  },
+  {
+   "fid": "MATH300",
+   "answer": "constraint",
+   "introducer": "such that",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "f[x]=[y']\\notin \\{y\\}"
+  },
+  {
+   "fid": "MATH301",
+   "answer": "unsure",
+   "introducer": "detected by",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "y'\\in E_\\infty(Y)"
+  },
+  {
+   "fid": "MATH302",
+   "answer": "unsure",
+   "introducer": "by with",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "\\mathrm{AF}(y')\\ge p"
+  },
+  {
+   "fid": "MATH320",
+   "answer": "unsure",
+   "introducer": "to with",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "p\\le \\mathrm{AF}(y')\\le \\mathrm{AF}(y)"
+  },
+  {
+   "fid": "MATH399",
+   "answer": "constraint",
+   "introducer": "assume",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "\\prescript{p\\!}{}{E}_0^{*,*}=\\prescript{p\\!}{}{E}_r^{*,*}"
+  },
+  {
+   "fid": "MATH400",
+   "answer": "constraint",
+   "introducer": "assume and",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "\\prescript{q\\!}{}{E}_0^{*,*}=\\prescript{q\\!}{}{E}_r^{*,*}"
+  },
+  {
+   "fid": "MATH401",
+   "answer": "constraint",
+   "introducer": "for some",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "r\\ge 0"
+  },
+  {
+   "fid": "MATH431",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "[y]=f([x])\\in \\{y\\}"
+  },
+  {
+   "fid": "MATH432",
+   "answer": "proposition",
+   "introducer": "we have",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "g([y])=g(f([x]))=0"
+  },
+  {
+   "fid": "MATH447",
+   "answer": "constraint",
+   "introducer": "assume that",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "y\\in E^{*,*}_\\infty(Y)"
+  },
+  {
+   "fid": "MATH455",
+   "answer": "unsure",
+   "introducer": "detected by",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "x\\in E^{*,*}_\\infty(X)"
+  },
+  {
+   "fid": "MATH623",
+   "answer": "unsure",
+   "introducer": "spectra with",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "\\mathrm{AF}(h)>0"
+  },
+  {
+   "fid": "MATH641",
+   "answer": "constraint",
+   "introducer": "such that",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "e(f)+e(g)+e(h)=1"
+  },
+  {
+   "fid": "MATH824",
+   "answer": "constraint",
+   "introducer": "suppose",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "r\\ge n+1"
+  },
+  {
+   "fid": "MATH825",
+   "answer": "constraint",
+   "introducer": "suppose and",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "d_r(x)=y"
+  },
+  {
+   "fid": "MATH826",
+   "answer": "constraint",
+   "introducer": "and where",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "x\\in E_2^{s,t}(X), \\hspace{0.5cm} y\\in E_2^{s+r,t+r-1}(X)"
+  },
+  {
+   "fid": "MATH881",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "x\\in Z^{s,t}_{r-1}(X)"
+  },
+  {
+   "fid": "MATH882",
+   "answer": "constraint",
+   "introducer": "let and",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "y\\in Z^{s+n,t+n}_{r-1-n+e(f)}(Y)"
+  },
+  {
+   "fid": "MATH883",
+   "answer": "constraint",
+   "introducer": "for some",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "e(f)\\le n\\le r-2+e(f)"
+  },
+  {
+   "fid": "MATH1215",
+   "answer": "unsure",
+   "introducer": "an extension",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "d^{f,E_r}_n(x)=y"
+  },
+  {
+   "fid": "MATH1216",
+   "answer": "constraint",
+   "introducer": "extension where",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "x\\in Z_{r-1}^{s,t}(X)"
+  },
+  {
+   "fid": "MATH1217",
+   "answer": "constraint",
+   "introducer": "where and",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "y\\in Z_{r-1-n+e(f)}^{s+n,t+n}(Y)"
+  },
+  {
+   "fid": "MATH1252",
+   "answer": "constraint",
+   "introducer": "suppose",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "r\\ge r'"
+  },
+  {
+   "fid": "MATH1254",
+   "answer": "unsure",
+   "introducer": "an extension",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "d^{f,E_{r'}}_n(x)=y"
+  },
+  {
+   "fid": "MATH1255",
+   "answer": "unsure",
+   "introducer": "extension for",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "x\\in Z_{r-1}^{s,t}(X)"
+  },
+  {
+   "fid": "MATH1256",
+   "answer": "unsure",
+   "introducer": "for and",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "y\\in Z_{r'-1-n+e(f)}^{s+n,t+n}(Y)"
+  },
+  {
+   "fid": "MATH1257",
+   "answer": "unsure",
+   "introducer": "the form",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "d^{f,E_{r'-a}}_{n-a-b}(x')=y'"
+  },
+  {
+   "fid": "MATH1258",
+   "answer": "constraint",
+   "introducer": "for any",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "b>0"
+  },
+  {
+   "fid": "MATH1259",
+   "answer": "constraint",
+   "introducer": "for any",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "0<a\\le n-e(f)"
+  },
+  {
+   "fid": "MATH1260",
+   "answer": "unsure",
+   "introducer": "any and",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "x'\\in Z_{r'-1-a}^{s+a,t+a}(X)\\backslash Z_{r-1-a}^{s+a,t+a}(X)"
+  },
+  {
+   "fid": "MATH1276",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "\\theta_5 = [h_5^2]"
+  },
+  {
+   "fid": "MATH1451",
+   "answer": "constraint",
+   "introducer": "let",
+   "source": "llm",
+   "paper": "arXiv-2412.10879v2",
+   "formula": "\\alpha_1 = [x_{123,9}+h_0x_{123,8}] \\in \\pi_{123,123+9} S^{0,0}/\\lambda^{11}"
+  }
+ ]
 }
