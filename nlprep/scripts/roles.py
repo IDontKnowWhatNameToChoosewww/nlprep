@@ -524,19 +524,25 @@ def _run_index(run_dir: str) -> dict:
 
 
 def reanchor(judgements_path: str, run_dir: str, report_path: str = "",
-             dry_run: bool = False) -> int:
+             dry_run: bool = False, allow_missing: bool = False) -> int:
     """Move each answer to the formula it was written for, or take it out.
 
     The rule was fixed in advance: the sentence words and the formula text must
     both match, and exactly one place must match.  Anything else is dropped --
     and written to the report with its full content, so a label is redone
     instead of silently lost.
+
+    A paper the run has no table for is *not* an answer that went stale: there
+    is nothing to compare it with.  Those items are kept and counted as
+    unverified, and the run refuses to write unless --allow-missing-papers says
+    the missing papers are intended.  Keying the old behaviour on "the id moved"
+    deleted every answer of a paper outside the run directory.
     """
     doc = json.load(open(judgements_path, encoding="utf-8"))
     items = doc.get("items") or []
     index = _run_index(run_dir)
 
-    kept, dropped, moved = [], [], []
+    kept, dropped, moved, unverified, marker_fixed = [], [], [], [], 0
     for it in items:
         if it.get("by") == "person":
             kept.append(it)                      # the human answers are not ours
@@ -544,7 +550,9 @@ def reanchor(judgements_path: str, run_dir: str, report_path: str = "",
         paper, fid = it.get("paper"), it.get("fid")
         data = index.get(paper or "")
         if data is None:
-            dropped.append((it, "no formulas.json/sentences.jsonl for this paper"))
+            kept.append(it)
+            unverified.append((it, "no formulas.json/sentences.jsonl for this "
+                                   "paper in %s" % run_dir))
             continue
         cands = data["sentences"].get(skeleton(it.get("sentence") or ""), [])
         exact = []
@@ -560,7 +568,18 @@ def reanchor(judgements_path: str, run_dir: str, report_path: str = "",
         if len(exact) == 1:
             sent, target = exact[0]
             if target == fid:
-                kept.append(it)                  # already right
+                marked = re.search(r"<<([^>]+)>>", it.get("sentence") or "")
+                if marked and marked.group(1) != target:
+                    # the id is right but the marker in the sentence is not: the
+                    # sentence was rewritten upstream and never re-marked
+                    new = dict(it)
+                    new["sentence"] = re.sub(
+                        r"<<[^>]+>>", "<<" + target + ">>",
+                        it.get("sentence") or "", count=1)
+                    kept.append(new)
+                    marker_fixed += 1
+                else:
+                    kept.append(it)
                 continue
             new = dict(it)
             new["fid"] = target
@@ -582,38 +601,65 @@ def reanchor(judgements_path: str, run_dir: str, report_path: str = "",
         else:
             dropped.append((it, "no sentence with the same words"))
 
-    print("answers: %d | kept as they were: %d | re-anchored: %d | dropped: %d"
-          % (len(items), len(kept) - len(moved), len(moved), len(dropped)))
+    by_reason = collections.Counter(why for _it, why in dropped)
+    print("answers: %d | re-anchored: %d | markers fixed: %d | dropped: %d | "
+          "unverified: %d" % (len(items), len(moved), marker_fixed,
+                              len(dropped), len(unverified)))
     for paper, old, new, sent in moved[:5]:
         print("   %-12s %-8s -> %-8s  %s" % (paper, old, new, (sent or "")[:60]))
-    for it, why in dropped[:5]:
-        print("   dropped %-12s %-8s  %s" % (it.get("paper"), it.get("fid"), why))
+    for why, n in by_reason.most_common():
+        print("   dropped %3d  %s" % (n, why))
+    if unverified:
+        papers = sorted({(it.get("paper") or "?") for it, _w in unverified})
+        print("   unverified %3d  (papers not in %s: %s)"
+              % (len(unverified), run_dir, ", ".join(papers[:6])))
+    if dry_run:
+        print("   dry run: nothing written")
 
     doc["items"] = kept
     meta = doc.setdefault("meta", {})
     meta["items"] = len(kept)
+    meta["papers"] = dict(sorted(collections.Counter(
+        it.get("paper") or "?" for it in kept).items()))
+    meta["by"] = dict(sorted(collections.Counter(
+        it.get("by") or "?" for it in kept).items()))
+    meta["answers"] = dict(sorted(collections.Counter(
+        it.get("answer") for it in kept if it.get("answer")).items()))
     meta["reanchored"] = ("moved to the formula they were written for; the "
                           "sentence words and the formula text both matched, "
                           "and exactly one place matched")
-    if not dry_run:
-        tmp = judgements_path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as fh:
-            json.dump(doc, fh, ensure_ascii=False, indent=1)
-            fh.write("\n")
-        os.replace(tmp, judgements_path)
-        if report_path:
-            with open(report_path, "w", encoding="utf-8") as fh:
-                json.dump({"moved": [{"paper": paper, "from": old, "to": new,
-                                      "sentence": sent}
-                                     for paper, old, new, sent in moved],
-                           "dropped": [{"item": it, "why": why}
-                                       for it, why in dropped]},
-                          fh, ensure_ascii=False, indent=1)
-            print("report: %s" % report_path)
+    meta["unverified_papers"] = sorted({(it.get("paper") or "?")
+                                        for it, _w in unverified})
+
+    report = {
+        "run": run_dir,
+        "moved": [{"paper": paper, "from": old, "to": new, "sentence": sent}
+                  for paper, old, new, sent in moved],
+        "dropped": [{"item": it, "why": why} for it, why in dropped],
+        "unverified": [{"item": it, "why": why} for it, why in unverified],
+        "markers_fixed": marker_fixed,
+        "dry_run": dry_run,
+    }
+    if report_path:
+        with open(report_path, "w", encoding="utf-8") as fh:
+            json.dump(report, fh, ensure_ascii=False, indent=1)
+        print("report: %s" % report_path)
+    if unverified and not allow_missing:
+        print("refusing to write: %d answers belong to papers this run does not "
+              "contain; pass --allow-missing-papers if that is intended"
+              % len(unverified))
+        return 2
+    if dry_run:
+        return 0
+    tmp = judgements_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    os.replace(tmp, judgements_path)
     return 0
 
 
-def check_answers(judgements_path, formulas_paths):
+def check_answers(judgements_path, formulas_paths, allow_missing=False):
     """Every stored answer must still name the formula it was written for.
 
     The key is ``paper + fid`` and a formula id is positional: one formula added
@@ -640,6 +686,14 @@ def check_answers(judgements_path, formulas_paths):
     ok, bad, absent = 0, [], collections.Counter()
     for it in items:
         paper, fid = it.get("paper"), it.get("fid")
+        # the <<...>> marker in the stored sentence is the readable record of
+        # which formula the answer is about; when it names another id the
+        # sentence was rewritten and the marker never followed
+        marked = re.search(r"<<([^>]+)>>", it.get("sentence") or "")
+        if marked and marked.group(1) != fid:
+            bad.append((paper, fid, "sentence marks %s" % marked.group(1),
+                        (it.get("sentence") or "")[:60]))
+            continue
         table = tables.get(paper)
         if table is None:
             absent[paper] += 1
@@ -660,7 +714,13 @@ def check_answers(judgements_path, formulas_paths):
     if absent:
         print("  no formulas.json given for: %s"
               % ", ".join(sorted(k or "?" for k in absent)))
-    return 1 if bad else 0
+        print("  %d answers could not be compared; they are not a pass"
+              % sum(absent.values()))
+    if bad:
+        return 1
+    if absent and not allow_missing:
+        return 2
+    return 0
 
 
 def main(argv=None):
@@ -695,6 +755,12 @@ def main(argv=None):
     ap.add_argument("--report", metavar="PATH",
                     help="where --reanchor writes the dropped answers")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--allow-missing-papers", action="store_true",
+                    help="with --reanchor: write even though some answers "
+                         "belong to papers this run does not contain")
+    ap.add_argument("--allow-missing", action="store_true",
+                    help="with --check-answers: exit 0 even though some answers "
+                         "had no formula table to be compared with")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
 
@@ -704,10 +770,12 @@ def main(argv=None):
         if not args.run:
             ap.error("--reanchor needs --run DIR")
         return reanchor(args.judgements or _default_judgements(), args.run,
-                        args.report or "", args.dry_run)
+                        args.report or "", args.dry_run,
+                        args.allow_missing_papers)
     if args.check_answers:
         judgements = args.judgements or _default_judgements()
-        return check_answers(judgements, args.check_answers)
+        return check_answers(judgements, args.check_answers,
+                             args.allow_missing)
     if not args.formulas or not args.sentences:
         ap.error("formulas.json and sentences.jsonl are required")
 
