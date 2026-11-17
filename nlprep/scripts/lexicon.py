@@ -67,6 +67,10 @@ RAW_ARG_SEPARATORS = {"hspace", "vspace", "tag", "text", "textrm", "textup",
 TEXT_VARIANTS = {"text", "textrm", "textup", "textsl", "textsf", "texttt",
                  "textnormal", "textbf", "textit", "textsc", "mbox", "ldotp"}
 
+#: prose-taking commands the word table does not know (they appear inside
+#: displays as interruptions); the argument is consumed raw, never parsed
+PROSE_ARG_UNKNOWN = {"intertext", "shortintertext", "textintertext"}
+
 #: names TeX, or a person, has already classified.  The word table is the LaTeX
 #: layer, and a name it lacks is not automatically a question: \Im, \Re, \mho,
 #: \ncong all have a decision on file.
@@ -407,9 +411,12 @@ class FormulaScan:
             self._push(items, _factor("number", tok, pos), ctx)
             return
 
-        # unknown control word: report it, never guess
+        # unknown control word: report it, never guess -- but do not read a
+        # prose argument as mathematics either
         self.i += 1
         self.unknown.add(tok)
+        if name in PROSE_ARG_UNKNOWN and self._peek() == "{":
+            self._raw_arg()
         self._push(items, {"t": "break", "k": "unknown", "text": tok}, ctx)
 
     def _ident(self, items, sig, pos, ctx):
@@ -544,7 +551,10 @@ def build_paper_lexicon(formulas, lex, previous=None):
             entry["reading"] = "apply"
             entry["source"] = "tuple_arg:" + tuple_at
 
-    # answers given earlier (by hand or by an LLM) are kept
+    # answers given earlier (by hand or by an LLM) are kept, unless the paper
+    # itself now settles the construction: a declaration overwrites a stale
+    # guess, and the disagreement is reported instead of being buried
+    overridden = []
     for key, old in ((previous or {}).get("constructions") or {}).items():
         new = constructions.get(key)
         if new is None or not old.get("reading"):
@@ -555,8 +565,12 @@ def build_paper_lexicon(formulas, lex, previous=None):
         if old["reading"] not in lex.readings:
             raise ValueError("%r: reading %r is not one of %s"
                              % (key, old["reading"], lex.readings))
-        if new["reading"] and new["reading"] != old["reading"]:
-            new["conflict"] = "%s says %s" % (new["source"], new["reading"])
+        owner = (new.get("source") or "").split(":")[0]
+        if owner in ("arrow_decl", "tuple_arg") and \
+                old["reading"] != new["reading"]:
+            overridden.append((key, old["reading"], new["source"],
+                               new["reading"]))
+            continue
         new["reading"], new["source"] = old["reading"], source
         if old.get("note"):
             new["note"] = old["note"]
@@ -565,7 +579,12 @@ def build_paper_lexicon(formulas, lex, previous=None):
         if sig in symbols:
             symbols[sig]["declared"] = "function@" + fid
 
-    return {
+    if overridden:
+        print("  %d answers overridden by the paper's own declaration:"
+              % len(overridden))
+        for key, was, why, now in overridden[:5]:
+            print("    %-24s %r -> %r (%s)" % (key, was, now, why))
+    result = {
         "readings": lex.readings,
         "summary": {
             "formulas": len(bodies),
@@ -589,7 +608,11 @@ def build_paper_lexicon(formulas, lex, previous=None):
                                     if k.lstrip("\\") in ANSWERED_ELSEWHERE},
         "symbols": {k: symbols[k] for k in sorted(
             symbols, key=lambda s: (-symbols[s]["count"], s))},
+        "overridden_by_paper": [
+            {"key": key, "was": was, "why": why, "now": now}
+            for key, was, why, now in overridden],
     }
+    return result
 
 
 def _ordered(constructions):
@@ -683,10 +706,19 @@ def merge_answers(result, answers_path, only_unset=False):
         raise ValueError("%s: expected a list under 'items'" % answers_path)
     allowed = set(result["readings"])
     applied, skipped, rejected = 0, 0, []
+    #: answers whose construction is not in this paper: if construction_key
+    #: ever changes, every committed answer lands here, and "skipped" would
+    #: look like "already answered"
+    unknown_key = []
     for item in items:
         key, answer = item.get("key"), item.get("answer")
         entry = result["constructions"].get(key)
-        if entry is None or not answer:
+        if entry is None:
+            if answer:
+                unknown_key.append((key, answer))
+            skipped += 1
+            continue
+        if not answer:
             skipped += 1
             continue
         if answer not in allowed:
@@ -706,7 +738,10 @@ def merge_answers(result, answers_path, only_unset=False):
         entry.pop("conflict", None)
         applied += 1
     _resummarise(result)
-    return applied, skipped, rejected
+    if unknown_key:
+        print("  %d answers name a construction this paper does not have "
+              "(first: %r)" % (len(unknown_key), unknown_key[0][0]))
+    return applied, skipped, rejected, unknown_key
 
 
 def _self_test():
@@ -833,7 +868,7 @@ def _self_test():
             item["answer"] = "apply" if item["key"].startswith("p") else "label"
         with open(pending, "w", encoding="utf-8") as fh:
             json.dump(payload, fh)
-        applied, skipped, rejected = merge_answers(r, pending)
+        applied, skipped, rejected, _unknown = merge_answers(r, pending)
         check("all three applied", applied == 3 and not rejected,
               "%d %s" % (applied, rejected))
         check("summary updated", r["summary"]["open"] == 0
@@ -847,7 +882,7 @@ def _self_test():
         payload["items"][0]["answer"] = "product"
         with open(pending, "w", encoding="utf-8") as fh:
             json.dump(payload, fh)
-        applied, skipped, rejected = merge_answers(r, pending)
+        applied, skipped, rejected, _unknown = merge_answers(r, pending)
         check("bad reading rejected", rejected and rejected[0][1] == "product",
               str(rejected))
 
@@ -911,7 +946,8 @@ def main(argv=None):
             os.path.join(DATA, "judgements.json"),
             os.path.join(HERE, "judgements.json"))
     if judgements and os.path.exists(judgements):
-        applied, _skipped, rejected = merge_answers(result, judgements,
+        applied, _skipped, rejected, _unknown = merge_answers(
+            result, judgements,
                                                    only_unset=True)
         if applied:
             print("from judgements.json  : %d" % applied)
@@ -921,13 +957,14 @@ def main(argv=None):
 
     merged = None
     if args.merge_answers:
-        merged = merge_answers(result, args.merge_answers)
-        applied, skipped, rejected = merged
+        applied, skipped, rejected, unknown_key = merge_answers(
+            result, args.merge_answers)
         for key, answer in rejected:
             print("rejected %r: %r is not one of %s"
                   % (key, answer, lex.readings))
-        print("answers applied       : %d (skipped %d, rejected %d)"
-              % (applied, skipped, len(rejected)))
+        print("answers applied       : %d (skipped %d, rejected %d, "
+              "unknown construction %d)"
+              % (applied, skipped, len(rejected), len(unknown_key)))
 
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(result, fh, ensure_ascii=False, indent=2)
