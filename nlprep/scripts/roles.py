@@ -224,7 +224,14 @@ def apply_answers(roles, items, only_unset=False, paper="", current=None):
     is what re-running a frozen paper looks like (Norin: 305 formulas today
     against 313 when the answers were written).
     """
+    if not paper:
+        # a formula id is unique inside one paper only: without the paper there
+        # is nothing to check the answer against, and applying it would put one
+        # paper's reading on another's formula
+        raise ValueError("apply_answers needs the paper id")
     applied, skipped, rejected, stale = 0, 0, [], []
+    conflicts = []
+    seen = set()
     for item in items:
         fid, answer = item.get("fid"), item.get("answer")
         if not fid or not answer:
@@ -233,21 +240,37 @@ def apply_answers(roles, items, only_unset=False, paper="", current=None):
         if answer not in ALLOWED:
             rejected.append((fid, answer))
             continue
-        if paper and item.get("paper") and item["paper"] != paper:
+        if not item.get("paper"):
+            # an answer without a paper is from a run-local file; it cannot be
+            # matched to this paper, so it is skipped instead of applied by id
+            skipped += 1
+            stale.append((fid, "<no paper>", paper))
+            continue
+        if item["paper"] != paper:
             skipped += 1
             continue
+        if fid in seen:
+            conflicts.append((fid, answer))
+            skipped += 1
+            continue
+        seen.add(fid)
         if current is not None:
             if fid not in current:
                 # the id is gone: the upstream change removed or renumbered it
                 stale.append((fid, (item.get("formula") or "")[:60],
                               "<no such id>"))
                 continue
+            if not (item.get("formula") or "").strip():
+                # no text to compare with: this answer cannot be verified
+                stale.append((fid, "<no formula text>", "<cannot check>"))
+                continue
             stored = re.sub(r"\s+", " ", (item.get("formula") or "")).strip()
             now = re.sub(r"\s+", " ", (current.get(fid) or "")).strip()
             if stored and now and stored != now:
                 stale.append((fid, stored[:60], now[:60]))
                 continue
-        if only_unset and fid in roles and roles[fid].get("final"):
+        if only_unset and fid in roles and (roles[fid].get("final")
+                                            or roles[fid].get("unsure")):
             skipped += 1
             continue
         roles[fid] = {
@@ -266,6 +289,14 @@ def apply_answers(roles, items, only_unset=False, paper="", current=None):
             roles[fid]["unsure"] = True
         applied += 1
     return applied, skipped, rejected, stale
+
+
+def _load_formulas(path):
+    """The formula list of a formulas.json, whichever shape it was written in."""
+    doc = json.load(open(path, encoding="utf-8"))
+    if isinstance(doc, dict):
+        doc = doc.get("formulas") or doc.get("items") or []
+    return doc
 
 
 def _load_items(path):
@@ -305,6 +336,7 @@ def summarise(items, roles, formulas):
 
 def _self_test():
     failures = []
+    PAPER = "0708.2512"
 
     def check(label, ok, detail=""):
         print("  %s %s" % ("ok  " if ok else "FAIL", label))
@@ -330,7 +362,7 @@ def _self_test():
     ]
 
     print("[1] candidate selection")
-    items = build_todo(formulas, sentences)
+    items = build_todo(formulas, sentences, paper=PAPER)
     check("only definition/assumption sentences", len(items) == 2,
           str([i["fid"] for i in items]))
     check("sequence role skipped", "MATH1" not in [i["fid"] for i in items])
@@ -351,7 +383,8 @@ def _self_test():
     roles = {}
     items[0].update(answer="constraint", introducer="such that")
     items[1].update(answer="unsure")
-    applied, skipped, rejected, stale = apply_answers(roles, items)
+    applied, skipped, rejected, stale = apply_answers(roles, items,
+                                                     paper=PAPER)
     check("both applied", applied == 2 and not rejected,
           "%d %s" % (applied, rejected))
     check("changed recorded", roles["MATH2"]["final"] == "constraint")
@@ -365,12 +398,13 @@ def _self_test():
     print("[4] validation and precedence")
     roles = {}
     bad = [{"fid": "MATH2", "answer": "condition"}]
-    applied, skipped, rejected, stale = apply_answers(roles, bad)
+    applied, skipped, rejected, stale = apply_answers(roles, bad, paper=PAPER)
     check("bad answer rejected", rejected and not roles, str(rejected))
     roles = {"MATH2": {"role_now": "proposition", "final": "constraint",
                        "source": "manual"}}
     applied, skipped, rejected, stale = apply_answers(
-        roles, [{"fid": "MATH2", "answer": "proposition"}], only_unset=True)
+        roles, [{"fid": "MATH2", "answer": "proposition"}], paper=PAPER,
+        only_unset=True)
     check("only_unset keeps the earlier answer",
           applied == 0 and roles["MATH2"]["final"] == "constraint")
 
@@ -382,14 +416,14 @@ def _self_test():
     s2 = [{"sid": "s3", "speech_act": "definition", "unit": "u3",
            "text": "Choose MATH7 such that MATH5, MATH6.", "formulas":
            ["MATH5", "MATH6"]}]
-    items2 = build_todo(f2, s2)
+    items2 = build_todo(f2, s2, paper=PAPER)
     check("same group for identical constructions",
           items2[0]["group"] == items2[1]["group"],
           str([i["group"] for i in items2]))
     items2[0].update(answer="constraint")
     items2[1].update(answer="proposition")
     roles = {}
-    apply_answers(roles, items2)
+    apply_answers(roles, items2, paper=PAPER)
     summary, _, _ = summarise(items2, roles, f2)
     check("conflict visible when one group gets two answers",
           summary["groups_with_conflicting_answers"], str(summary))
@@ -407,30 +441,53 @@ def _self_test():
     check("only this paper's answer is applied",
           applied == 1 and "MATH5" in roles and "MATH6" not in roles,
           "%d %s %s" % (applied, sorted(roles), rejected))
+    try:
+        apply_answers({}, answers)
+        check("no paper id at all is an error", False, "no exception")
+    except ValueError:
+        check("no paper id at all is an error", True)
     roles = {}
-    applied, _, _, _ = apply_answers(roles, answers)
-    check("without a paper id the old behaviour holds",
-          applied == 2, str(sorted(roles)))
+    applied, skipped, _, stale = apply_answers(
+        roles, [dict(fid="MATH5", answer="constraint")], paper="0708.2512")
+    check("an answer with no paper is skipped and reported",
+          applied == 0 and skipped == 1 and stale, "%d %s %s"
+          % (applied, skipped, stale))
+
+    print("[6b] an answer without the formula text or with a duplicate")
+    roles = {}
+    applied, _, _, stale = apply_answers(
+        roles, [dict(fid="MATH5", answer="constraint", paper=PAPER)],
+        paper=PAPER, current={"MATH5": "a=b"})
+    check("no formula text: skipped, not applied",
+          applied == 0 and stale and "<no formula text>" in str(stale),
+          "%d %s" % (applied, stale))
     roles = {}
     applied, _, _, _ = apply_answers(
-        roles, [dict(fid="MATH5", answer="constraint")], paper="0708.2512")
-    check("an answer with no paper is still applied",
-          applied == 1, str(sorted(roles)))
+        roles, [dict(fid="MATH5", answer="constraint", paper=PAPER,
+                     formula="a=b"),
+                dict(fid="MATH5", answer="proposition", paper=PAPER,
+                     formula="a=b")], paper=PAPER,
+        current={"MATH5": "a=b"})
+    check("a duplicate answer for one fid applies once, first wins",
+          applied == 1 and roles["MATH5"]["final"] == "constraint",
+          "%d %s" % (applied, roles.get("MATH5")))
 
     print("[8] an answer that no longer names its formula is skipped")
     # Norin: 313 formulas when the answers were written, 305 after later fixes,
     # and the ids after the first change no longer mean the same formula
     roles = {}
     applied, _, _, stale = apply_answers(
-        roles, [dict(fid="MATH5", answer="constraint", formula="a=b")],
-        paper="0708.2512", current={"MATH5": "a+c=d"})
+        roles, [dict(fid="MATH5", answer="constraint", formula="a=b",
+                     paper=PAPER)],
+        paper=PAPER, current={"MATH5": "a+c=d"})
     check("a shifted formula is not answered",
           applied == 0 and len(stale) == 1 and not roles,
           "%d %s %s" % (applied, stale, sorted(roles)))
     roles = {}
     applied, _, _, stale = apply_answers(
-        roles, [dict(fid="MATH5", answer="constraint", formula="a=b")],
-        paper="0708.2512", current={"MATH5": "a=b"})
+        roles, [dict(fid="MATH5", answer="constraint", formula="a=b",
+                     paper=PAPER)],
+        paper=PAPER, current={"MATH5": "a=b"})
     check("the same formula is still answered",
           applied == 1 and not stale, "%d %s" % (applied, stale))
 
@@ -510,8 +567,7 @@ def _run_index(run_dir: str) -> dict:
         sp = os.path.join(path, "sentences.jsonl")
         if not (os.path.isfile(fp) and os.path.isfile(sp)):
             continue
-        doc = json.load(open(fp, encoding="utf-8"))
-        recs = doc["formulas"] if isinstance(doc, dict) else doc
+        recs = _load_formulas(fp)
         by_skel: dict = {}
         for line in open(sp, encoding="utf-8"):
             if not line.strip():
@@ -675,10 +731,7 @@ def check_answers(judgements_path, formulas_paths, allow_missing=False):
     tables = {}
     for path in formulas_paths:
         paper = os.path.basename(os.path.dirname(os.path.abspath(path)))
-        doc = json.load(open(path, encoding="utf-8"))
-        if isinstance(doc, dict):
-            doc = doc.get("formulas") or []
-        tables[paper] = {f["id"]: f for f in doc}
+        tables[paper] = {f["id"]: f for f in _load_formulas(path)}
 
     def norm(text):
         return re.sub(r"\s+", " ", (text or "").replace("\n", " ")).strip()
@@ -784,8 +837,11 @@ def main(argv=None):
     todo_path = args.todo or os.path.join(base, "role_todo.json")
     paper = args.paper_id if args.paper_id is not None else os.path.basename(
         os.path.abspath(base))
+    if not paper:
+        ap.error("the paper id is empty: an answer is only valid inside one "
+                 "paper, so roles.py has to know which one it is reading")
 
-    formulas = json.load(open(args.formulas, encoding="utf-8"))
+    formulas = _load_formulas(args.formulas)
     sentences = [json.loads(line) for line in open(args.sentences,
                                                   encoding="utf-8")]
     items = build_todo(formulas, sentences, paper=paper)
@@ -793,6 +849,19 @@ def main(argv=None):
     # the formula at every id, not only at the ids that are candidates: an id
     # that moved onto a non-candidate formula used to skip the comparison
     current = {f["id"]: (f.get("expanded") or "") for f in formulas}
+
+    # the answer library, by (paper, fid): used to verify an entry that an
+    # older roles.json carries without the text it was checked against
+    lib = {}
+    if args.judgements and not os.path.exists(args.judgements):
+        ap.error("--judgements %s does not exist" % args.judgements)
+    if not args.no_judgements:
+        try:
+            for item in _load_items(args.judgements or _default_judgements()):
+                if item.get("paper") and item.get("formula"):
+                    lib[(item["paper"], item["fid"])] = item["formula"]
+        except OSError:
+            lib = {}
 
     roles = {}
     dropped = []
@@ -806,10 +875,21 @@ def main(argv=None):
             if was and now and was != now:
                 dropped.append(k)
                 continue
+            if not was:
+                # the entry does not say what it was checked against.  Trusting
+                # it kept a stale reading and stopped the question being asked
+                store = re.sub(r"\s+", " ",
+                               lib.get((paper, k)) or "").strip()
+                if not store or store != now:
+                    dropped.append(k)
+                    continue
+                v = dict(v)
+                v["formula"] = now
             roles[k] = dict(v)
         if dropped:
             print("dropped %d entries carried over from an older roles.json "
-                  "(the formula at that id changed)" % len(dropped))
+                  "(the formula at that id changed, or was never checked)"
+                  % len(dropped))
 
     # formula ids are paper-specific (MATH65 is a different formula in another
     # paper), so answers must not leak across papers
@@ -823,8 +903,8 @@ def main(argv=None):
         applied, _skipped, rejected, stale = apply_answers(
             roles, _load_items(judgements), only_unset=True, paper=paper,
             current=current)
-        if applied:
-            print("from judgements_roles.json: %d (paper %s)" % (applied, paper))
+        print("from judgements_roles.json: %d applied, %d skipped, %d stale "
+              "(paper %s)" % (applied, _skipped, len(stale), paper))
         if stale:
             print("stale answers skipped : %d (the formula at that id changed; "
                   "re-anchor or drop them)" % len(stale))
