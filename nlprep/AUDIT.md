@@ -105,6 +105,10 @@
 
 # 二、未修：管线核心
 
+> 38 是 S7 新查出来的：站点检查覆盖全部 `BARE_DROP` 后第一次报出真实丢字。
+
+
+
 | # | 文件 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
 | 20 | latex2nl | 未闭合 unit 环境让前面正文**重复一遍** | `First. Second.\n\begin{lemma}\nUnclosed…` → 4 句，后两句是副本 |
@@ -125,6 +129,7 @@
 | 35 | latex2nl | `\ifodd` 测试不跳（`if False` 死代码） | `\ifodd\count0 A\else B\fi` → `\count0 A` |
 | 36 | latex2nl | `\tag` 先被丢，`_hoist` 拿不到 | `\begin{equation}\tag{3}x=1\end{equation}` |
 | 37 | normalize | 按篇答案不清除全局答案 | 全局 `ignore` + 按篇 `allow` → 仍被删（当前无冲突） |
+| 38 | normalize | `\vspace{2mm}` 之后的一整段在完整文档里消失，单独归一化同一段却保留 | `1710.07183`：`\vspace{2mm}` 后是 `(ii) Choose primes $p_i$ dividing $t_i$`，整句不在输出里；S7 的站点检查报出，单段归一化能复现不出来 |
 
 小项：`TRAILING_PUNCT_RE` 只认 `[.,;]`；`dcases` 未按分段函数处理；`$…$` 留在 display 里原样进
 `expanded`；`_clean_heading` 不清数学；`\paragraph{Run-in.}` 被当标题；`proof of lemma#1` 用 uid；

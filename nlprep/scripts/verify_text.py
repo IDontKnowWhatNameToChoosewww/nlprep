@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Check the output itself: did any prose disappear, and what is left?
 
-The word filter skips command names (it used to count ``\\bf`` as a lost word,
-which made the earlier numbers meaningless).
+Every command that is dropped by name alone is a site: the words in the group
+after it must still be in the output, in order and next to each other.  A
+command whose argument is dropped on purpose (\\footnote, \\thanks) is checked
+only for the text after the argument, and the dropped words are counted apart.
+
+The word filter drops control words first: ``\\bf{P\\arabic*}`` used to report
+"arabic" as a lost word of the paper.
 
 usage: verify_text.py [--step 14]
 """
@@ -20,14 +25,48 @@ import normalize as N  # noqa: E402
 CORPUS = os.path.join(GTED, "newarticle")
 STEP = 14          # replaced by main() once the arguments are parsed
 
-SITES = re.compile(r"\\(noindent|quad|qquad|rm|bf|it|sf|tt|sc|em|small|tiny)"
-                   r"\s*(\{[^{}]{4,80}\}|\[[^\[\]]{4,80}\])")
+#: commands that lose only their name: the text after them must stay
+DROP_NAMES = sorted(set(N.Normalizer.BARE_DROP) | set(N.Normalizer.NO_ARG_DROP))
+DROP_SITE = re.compile(r"\\(?:" + "|".join(
+    re.escape(n) for n in DROP_NAMES) + r")(?![A-Za-z@])"
+                       r"\s*(\{[^{}]{4,80}\}|\[[^\[\]]{4,80}\])")
+
+#: commands that lose their argument too: the argument is dropped on purpose,
+#: only the text after it has to survive
+#: front matter: the names after these are authors, not prose that has to
+#: survive in the body (a paper's author line is dropped with the title block)
+FRONT_MATTER = {"thanks", "author", "title", "date", "affil", "orcid",
+                "email", "address", "dedicatory"}
+ONE_NAMES = sorted(set(N.Normalizer.BARE_ONE) - FRONT_MATTER)
+ONE_SITE = re.compile(r"\\(?:" + "|".join(
+    re.escape(n) for n in ONE_NAMES) + r")(?![A-Za-z@])\*?"
+                      r"\s*(?:\[[^\]]{0,40}\]\s*)?(\{[^{}]{0,120}\})")
+
 WORD = re.compile(r"[A-Za-z]{4,}")
+#: a control word inside the site text is LaTeX, not a word of the paper
+CONTROL = re.compile(r"\\[A-Za-z@]+")
 STOP = {"begin", "end", "item", "label", "text", "frac", "left", "right",
         "mathrm", "textbf", "emph", "quad", "qquad", "displaystyle", "limits",
         "operatorname", "mathbb", "mathcal", "hline", "nonumber", "proof"}
-STOP |= {c.lower() for c in N.Normalizer.BARE_DROP}
-STOP |= {c.lower() for c in N.Normalizer.BARE_ONE}
+
+
+def words_of(text):
+    return [w for w in WORD.findall(CONTROL.sub(" ", text))
+            if w.lower() not in STOP]
+
+
+def appears_in_order(words, out_words):
+    """Are the words present, in this order and next to each other?"""
+    if not words:
+        return True
+    n = len(words)
+    first = words[0]
+    for i, w in enumerate(out_words):
+        if w != first:
+            continue
+        if out_words[i:i + n] == words:
+            return True
+    return False
 
 
 def work(row):
@@ -42,18 +81,36 @@ def work(row):
         rec["error"] = repr(exc)
         return rec
     body = L.split_document(L.strip_comments(src))[1]
+    out_words = words_of(out)
     lost, tested, examples = 0, 0, []
-    for m in SITES.finditer(body):
-        inner = m.group(2)[1:-1]
-        words = [w for w in WORD.findall(inner) if w.lower() not in STOP]
+    dropped_words = 0
+    # a name-only command: everything in its group has to survive, in order
+    for m in DROP_SITE.finditer(body):
+        words = words_of(m.group(1)[1:-1])
         if not words:
             continue
         tested += 1
-        if words[0] not in out:
+        if not appears_in_order(words, out_words):
             lost += 1
             if len(examples) < 2:
-                examples.append((m.group(0)[:60], words[0]))
-    rec.update(tested=tested, lost=lost, lost_examples=examples)
+                examples.append((m.group(0)[:60], " ".join(words)[:40]))
+    # a command with an argument: the argument is dropped on purpose, so only
+    # the words after it are checked, and the dropped ones are counted apart
+    for m in ONE_SITE.finditer(body):
+        dropped_words += len(words_of(m.group(1)[1:-1]))
+        # the text after the argument, cut at the next command or formula: what
+        # follows a \stepcounter{...} is usually more LaTeX, not prose
+        after = re.split(r"[\\$]", body[m.end():], 1)[0]
+        words = words_of(after)
+        if len(words) < 2:
+            continue
+        tested += 1
+        if not appears_in_order(words[:3], out_words):
+            lost += 1
+            if len(examples) < 2:
+                examples.append((m.group(0)[:40] + "…", " ".join(words[:3])))
+    rec.update(tested=tested, lost=lost, lost_examples=examples,
+               dropped_words=dropped_words)
     rec["ifthenelse_left"] = out.count("\\ifthenelse")
     rec["footnote_left"] = len(re.findall(r"\\footnote(?![A-Za-z])", out))
     rec["empty_display"] = len(re.findall(
@@ -87,8 +144,10 @@ def main():
     print("papers=%d errors=%d" % (len(recs), len(recs) - len(good)))
     t = sum(r["tested"] for r in good)
     l = sum(r["lost"] for r in good)
-    print("prose next to a bare command: %d sites, %d lost (%.2f%%)"
+    dw = sum(r.get("dropped_words", 0) for r in good)
+    print("prose next to a bare command: checked %d sites, %d lost (%.2f%%)"
           % (t, l, 100.0 * l / t if t else 0))
+    print("words inside an argument that is dropped on purpose: %d" % dw)
     for r in good:
         if r["lost"]:
             for site, word in r["lost_examples"][:1]:
