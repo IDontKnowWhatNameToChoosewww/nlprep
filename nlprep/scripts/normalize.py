@@ -483,6 +483,31 @@ class NameTable:
         if prev is not None and (not force or prev == "tex"):
             return                                  # TeX decides, not an answer
         act = (rec or {}).get("action")
+        # Validate first: a per-paper entry that is then refused must not have
+        # removed the general decision it was going to replace.
+        if act in ("allow", "font"):
+            pass
+        elif act == "unwrap":
+            pass
+        elif act in ("ignore", "drop"):
+            pass
+        elif act == "expand":
+            body = rec.get("body")
+            if not body or re.search(r"\\" + re.escape(name) + r"(?![A-Za-z@])",
+                                     body):
+                return                              # refuse a self-reference
+        else:
+            return
+
+        # A paper's own answer replaces the general one: the name must leave
+        # every container it was in, or _apply_names applies the general rule
+        # last and the paper's decision is silently lost.
+        if force and prev is not None:
+            self.allowed.pop(name, None)
+            self.unwrap.discard(name)
+            self.ignore.discard(name)
+            self.expand.pop(name, None)
+
         if act in ("allow", "font"):
             cls = (rec.get("class") or "").strip()
             self.allowed[name] = cls if cls in NAME_CLASSES else "const"
@@ -491,13 +516,7 @@ class NameTable:
         elif act in ("ignore", "drop"):
             self.ignore.add(name)
         elif act == "expand":
-            body = rec.get("body")
-            if not body or re.search(r"\\" + re.escape(name) + r"(?![A-Za-z@])",
-                                     body):
-                return                              # refuse a self-reference
-            self.expand[name] = body
-        else:
-            return
+            self.expand[name] = rec["body"]
         self.origin[name] = origin
 
     def known(self, name: str) -> bool:
