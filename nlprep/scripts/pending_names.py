@@ -194,13 +194,18 @@ def _post(url: str, payload: dict, headers: dict, timeout: int) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def call_model(cfg: dict, user: str, timeout: int = 180) -> str:
-    """Send one prompt, return the text of the reply."""
+def call_model(cfg: dict, user: str, timeout: int = 180,
+               system: str = SYS_PROMPT) -> str:
+    """Send one prompt, return the text of the reply.
+
+    ``system`` lets another question kind reuse the same backend: the boundary
+    asker sends its own instructions instead of the name-classification ones.
+    """
     if cfg["protocol"] == "anthropic":
         url = cfg["base"] + "/v1/messages"
         headers = {"x-api-key": cfg["key"], "anthropic-version": "2023-06-01"}
         payload = {"model": cfg["model"], "max_tokens": 4000,
-                   "temperature": 0, "system": SYS_PROMPT,
+                   "temperature": 0, "system": system,
                    "messages": [{"role": "user", "content": user}]}
         out = _post(url, payload, headers, timeout)
         parts = out.get("content") or []
@@ -211,7 +216,7 @@ def call_model(cfg: dict, user: str, timeout: int = 180) -> str:
     if cfg["key"]:
         headers["Authorization"] = "Bearer " + cfg["key"]
     payload = {"model": cfg["model"], "temperature": 0, "max_tokens": 4000,
-               "messages": [{"role": "system", "content": SYS_PROMPT},
+               "messages": [{"role": "system", "content": system},
                             {"role": "user", "content": user}],
                "response_format": {"type": "json_object"}}
     out = _post(url, payload, headers, timeout)
