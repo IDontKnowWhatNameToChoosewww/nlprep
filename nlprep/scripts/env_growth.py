@@ -49,13 +49,21 @@ def main():
     ap.add_argument("--out", default=os.path.join(GTED, "nlprep", "reports",
                                                   "env_growth.png"))
     a = ap.parse_args()
+    if not os.path.isdir(a.run):
+        raise SystemExit("no run directory: %s (run run_corpus.py first)"
+                         % a.run)
     import normalize as N
 
     rows = {}
-    for line in open(os.path.join(a.corpus, "manifest.tsv"), encoding="utf-8"):
-        parts = line.rstrip("\n").split("\t")
-        if len(parts) >= 6:
-            rows[parts[0]] = parts[5]
+    skipped = []
+    with open(os.path.join(a.corpus, "manifest.tsv"), encoding="utf-8") as fh:
+        next(fh, None)                     # the header is not a paper
+        for line in fh:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 6:
+                rows[parts[0]] = parts[5]
+            elif line.strip():
+                skipped.append(line.strip()[:40])
     papers = sorted(rows)[: a.limit]
     classes = load_classes()
 
@@ -65,7 +73,11 @@ def main():
     for i, pid in enumerate(papers, 1):
         try:
             src = N.read_source(os.path.join(a.corpus, pid, rows[pid]))
-        except Exception:                       # noqa: BLE001
+        except Exception as exc:                # noqa: BLE001
+            skipped.append("%s: %s" % (pid, exc))
+            continue
+        if not src.strip():
+            skipped.append(pid + ": source is empty")
             continue
         envs = set(BEGIN_RE.findall(src))
         cmds = set(NAME_RE.findall(src))
@@ -91,6 +103,9 @@ def main():
     import matplotlib.pyplot as plt
 
     xs = [c[0] for c in curve]
+    if skipped:
+        print("skipped %d entries (not plotted): %s"
+              % (len(skipped), ", ".join(skipped[:4])))
     fig, ax = plt.subplots(figsize=(9, 5.2), dpi=160)
     series = [
         ("all command names in the source", [c[3] for c in curve], "#7a7a7a"),
@@ -121,7 +136,7 @@ def main():
           % ("papers", "env names", "classes", "unclassified",
              "commands", "outside"))
     for m in marks:
-        c = curve[m - 1]
+        c = curve[min(m, len(curve)) - 1]
         print("%6d %10d %10d %10d %10d %10d"
               % (m, c[1], c[2], c[5], c[3], c[4]))
     # new names in the last block of 100 papers: is it flattening?

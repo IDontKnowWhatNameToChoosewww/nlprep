@@ -80,22 +80,28 @@ def math_bodies(text: str) -> str:
     parts = re.split(r"(?<!\\)\$", text)            # odd chunks: inline
     text = "".join(p if i % 2 == 0 else (out.append(p) or " ")
                    for i, p in enumerate(parts))
-    out.extend(m.group(1) for m in re.finditer(r"\\\[(.*?)\\\]", text, re.S))
+    out.extend(m.group(1) for m in
+               re.finditer(r"(?<!\\)\\\[(.*?)(?<!\\)\\\]", text, re.S))
     out.extend(m.group(1) for m in re.finditer(r"\\\((.*?)\\\)", text, re.S))
     return "\n".join(out)
 
 
+NOT_A_COMMAND = {"begin", "end"}
+
+
 def survey(text: str, name_map: Dict[str, Tuple[str, str]]) -> dict:
     envs = Counter(m.group(1) for m in BEGIN_RE.finditer(text))
-    cmds = Counter(m.group(1) for m in CMD_RE.finditer(text))
+    cmds = Counter(m.group(1) for m in CMD_RE.finditer(text)
+                   if m.group(1) not in NOT_A_COMMAND)
     custom = set()
     for rx in DEF_RES:
         custom.update(m.group(1) for m in rx.finditer(text))
 
-    math_cmds = Counter(m.group(1) for m in CMD_RE.finditer(math_bodies(text)))
+    math_cmds = Counter(m.group(1) for m in CMD_RE.finditer(math_bodies(text))
+                        if m.group(1) not in NOT_A_COMMAND)
 
     display = set()
-    if "\\[" in text:
+    if re.search(r"(?<!\\)\\\[", text):
         display.add("\\[...\\]")
     if "$$" in text:
         display.add("$$...$$")
@@ -187,6 +193,7 @@ def main(argv: List[str] = None) -> int:
     seen_math, seen_disp, seen_list = set(), set(), set()
     first_seen: Dict[str, int] = {}
 
+    skipped = []
     for i, (pid, root) in enumerate(rows, 1):
         if root is None:
             text = all_text(os.path.join(corpus, pid))
@@ -199,6 +206,9 @@ def main(argv: List[str] = None) -> int:
                         text += "\n" + L.strip_comments(fh.read())
                 except OSError:
                     continue
+        if not text.strip():
+            skipped.append(pid)
+            continue
         s = survey(text, name_map)
         seen_env |= set(s["envs"])
         seen_cmd |= set(s["cmds"])

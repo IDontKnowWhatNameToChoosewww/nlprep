@@ -28,6 +28,9 @@ bad = []
 for pid, root in rows:
     tex = os.path.join(CORPUS, pid, root)
     src = N.read_source(tex)
+    if not src.strip():
+        bad.append((pid, "<empty source>", "<not read>"))
+        continue
     styles = N.local_styles(tex, src)
     # paper=pid: the per-paper answers (296 names in 55 papers) only apply
     # when the normaliser knows which paper it is looking at.

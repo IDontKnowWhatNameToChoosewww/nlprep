@@ -129,7 +129,9 @@ def do_answer(a) -> int:
                     filled += 1
         print("  block %-24s %d items, %d answered"
               % ("%s|%s" % key, len(items),
-                 sum(1 for ans in answers if str(ans.get("fid")) in want)))
+                 sum(1 for ans in answers
+                     if isinstance(ans, dict)
+                     and str(ans.get("fid") or "").strip() in want)))
     # write beside the file and rename: a Ctrl-C must not truncate the answers
     # that were paid for in this run
     tmp = a.answer + ".tmp"

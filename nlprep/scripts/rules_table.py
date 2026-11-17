@@ -130,6 +130,8 @@ def splice(text: str, section: str) -> str:
         raise SystemExit("RULES.md is missing the generated markers")
     head, rest = text.split(BEGIN, 1)
     _old, tail = rest.split(END, 1)
+    if not section.endswith("\n"):
+        section += "\n"
     return head + BEGIN + "\n" + section + END + tail
 
 
@@ -138,6 +140,13 @@ def check(section: str) -> int:
         print("RULES.md is missing")
         return 1
     text = open(DOC, encoding="utf-8").read()
+    if BEGIN not in text or END not in text:
+        print("RULES.md 缺少生成标记（<!-- BEGIN/END GENERATED -->）")
+        return 1
+    if text.count(BEGIN) > 1:
+        print("RULES.md 里有 %d 组生成标记；--write 只会重写第一组"
+              % text.count(BEGIN))
+        return 1
     current = text.split(BEGIN, 1)[1].split(END, 1)[0]
     if current.strip() != ("\n" + section).strip():
         print("RULES.md 与代码不一致：运行 --write 重新生成")
@@ -148,8 +157,9 @@ def check(section: str) -> int:
     if missing:
         print("这些规则的正则已不在 normalize.py 里：", missing)
         return 1
+    tables = section.count("\n|:--")          # one separator row per table
     print("RULES.md 与代码一致（%d 张表，%d 条正则）"
-          % (5, len(REGEX_RULES)))
+          % (tables, len(REGEX_RULES)))
     return 0
 
 

@@ -68,8 +68,8 @@ def main(argv=None):
     ap.add_argument("jsonl", nargs="?",
                     default=os.path.join(out_dir, "sentences.jsonl"),
                     help="out/<paper>/sentences.jsonl")
-    ap.add_argument("-o", "--output",
-                    default=os.path.join(out_dir, "review_tokens.md"))
+    ap.add_argument("-o", "--output", default=None,
+                    help="default: review_tokens.md beside the jsonl")
     args = ap.parse_args(argv)
 
     if not os.path.exists(args.jsonl):
@@ -80,17 +80,32 @@ def main(argv=None):
                  + "\n".join("  out/%s/sentences.jsonl" % p for p in papers))
 
     base = os.path.dirname(args.jsonl) or "."
-    recs = [json.loads(line) for line in open(args.jsonl, encoding="utf-8")]
+    out_path = args.output or os.path.join(base, "review_tokens.md")
+    recs = []
+    for n, line in enumerate(open(args.jsonl, encoding="utf-8"), 1):
+        if not line.strip():
+            continue
+        try:
+            recs.append(json.loads(line))
+        except ValueError:
+            ap.error("%s line %d is not JSON" % (args.jsonl, n))
+    if not recs:
+        ap.error("%s holds no sentences" % args.jsonl)
     tok_path = os.path.join(base, "sentences.tok.txt")
     tok_lines = (open(tok_path, encoding="utf-8").read().splitlines()
                  if os.path.exists(tok_path) else [])
-    fdata = load_formulas(os.path.join(base, "formulas.json"))
+    fpath = os.path.join(base, "formulas.json")
+    fdata = load_formulas(fpath)
+    if not fdata:
+        print("note: %s missing or empty -- no formula flags in the sheet" % fpath)
     fflags = {fid: sorted({h.split(":")[0] for h in rec.get("flags") or []})
               for fid, rec in fdata.items() if rec.get("flags")}
     roles = None
     roles_path = os.path.join(base, "roles.json")
     if os.path.exists(roles_path):
         roles = json.load(open(roles_path, encoding="utf-8"))
+    else:
+        print("note: %s missing -- the role section is omitted" % roles_path)
 
     sid_order = {}
     for rec in recs:
@@ -154,8 +169,13 @@ def main(argv=None):
     w("| 往返检查（词元拼回 = 去空白原句） | %s |"
       % ("%d/%d 通过" % (len(recs), len(recs)) if not roundtrip_bad
          else "失败 %d 句：%s" % (len(roundtrip_bad), "、".join(roundtrip_bad[:8]))))
-    w("| `sentences.tok.txt` 与 jsonl 逐行一致 | %s |"
-      % ("是" if not tok_mismatch else "否：%s" % tok_mismatch[:5]))
+    if not os.path.exists(tok_path):
+        tok_verdict = "**未检查**（没有 %s）" % os.path.basename(tok_path)
+    elif tok_mismatch:
+        tok_verdict = "否：%s" % tok_mismatch[:5]
+    else:
+        tok_verdict = "是（%d 行）" % min(len(tok_lines), len(recs))
+    w("| `sentences.tok.txt` 与 jsonl 逐行一致 | %s |" % tok_verdict)
     w("| 句末标点 | %s |"
       % "、".join("%s %d 句" % (p, n) for p, n in endings.most_common()))
     if roles:
@@ -184,10 +204,14 @@ def main(argv=None):
     w("| 1 | 每句都有结尾标点 | %d 句 | %s |  |"
       % (len(recs), "；".join("%s %d" % (p, n)
                              for p, n in endings.most_common())))
-    w("| 2 | 占位符+后缀不被拆开 | %d 个整词 | %d |  |"
-      % (kinds.get("affix", 0), kinds.get("affix", 0)))
-    w("| 3 | 所有格分成 `词` + `'s` | %d 处 | %d |  |"
-      % (kinds.get("possessive", 0), kinds.get("possessive", 0)))
+    affix_whole = sum(1 for r in recs for t in r["tokens"]
+                      if re.match(r"^(MATH|REF)\d+[A-Za-z]", t))
+    w("| 2 | 占位符+后缀不被拆开 | %d 个整词 | %d 个整词 |  |"
+      % (kinds.get("affix", 0), affix_whole))
+    poss_ok = sum(1 for r in recs for i, t in enumerate(r["tokens"][:-1])
+                  if t.endswith("'") and r["tokens"][i + 1] == "s")
+    w("| 3 | 所有格分成 `词` + `'s` | %d 处 | %d 处 |  |"
+      % (kinds.get("possessive", 0), poss_ok))
     w("| 4 | 连字符复合词整体保留 | — | %d |  |" % kinds.get("hyphenated", 0))
     w("| 5 | 没有标点粘在字母上 | 0 | %d |  |" % kinds.get("glued", 0))
     w("| 6 | 句中小数点只出现在公式里 | — | %d 句中句中出现 `.` |"
@@ -199,9 +223,9 @@ def main(argv=None):
     if inner_dots:
         w("> 第 6 项涉及：%s。多半是行间公式并句造成的，逐句确认即可。\n"
           % "、".join("`%s`" % s for s in inner_dots))
-    w("两句以 `:` 结尾的是引出下文的句子，属正常（`%s`）。\n"
-      % "`、`".join(r["sid"] for r in recs
-                   if r["tokens"] and r["tokens"][-1] == ":") or "（无）")
+    colon = [r["sid"] for r in recs if r["tokens"] and r["tokens"][-1] == ":"]
+    w("以 `:` 结尾、引出下文的句子 %d 句，属正常（%s）。\n"
+      % (len(colon), "、".join("`%s`" % s for s in colon) or "无"))
 
     w("### 建议先看这几句\n")
     w("都是分词器做了判断的地方，看一遍就能确认规则对不对。\n")
@@ -267,8 +291,9 @@ def main(argv=None):
             now, final = rec.get("role_now"), rec.get("final")
             changed = bool(final) and final != now
             body = re.sub(r"\s+", " ", (fdata.get(fid) or {}).get("expanded") or "")
+            sid = ("s%d" % sid_order[fid] if fid in sid_order else "（无）")
             rows.append((0 if changed else 1, sid_order.get(fid, 9999), fid,
-                         "s%d" % sid_order.get(fid, 0), now,
+                         sid, now,
                          final or ("?" if rec.get("unsure") else "—"),
                          rec.get("introducer") or "", body[:56],
                          rec.get("note") or "", changed))
@@ -306,11 +331,13 @@ def main(argv=None):
         n += 1
 
     text = "\n".join(out).rstrip() + "\n"
-    with open(args.output, "w", encoding="utf-8") as fh:
+    tmp = out_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
         fh.write(text)
     print("sentences : %d" % len(recs))
     print("tokens    : %d (%d types)" % (total, types))
-    print("written   : %s (%d bytes)" % (args.output, len(text.encode("utf-8"))))
+    os.replace(tmp, out_path)
+    print("written   : %s (%d bytes)" % (out_path, len(text.encode("utf-8"))))
     if no_final:
         # the list itself is in the sheet; here a count and a few ids are enough
         print("no final punctuation: %d  (%s%s)"

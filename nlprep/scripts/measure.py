@@ -46,6 +46,9 @@ def one(job):
     try:
         tex = os.path.join(CORPUS, pid, root)
         src = N.read_source(tex)
+        if not src.strip():
+            rec["error"] = "empty source"
+            return rec
         styles = N.local_styles(tex, src)
         n = N.Normalizer(paper=pid)
         out = n.normalize(src, styles)

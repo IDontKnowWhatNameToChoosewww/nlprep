@@ -55,6 +55,8 @@ def main(argv=None):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2))
     ax1.plot(x, series["cum_env"], "o-", lw=2,
              label="environment names (%d)" % series["cum_env"][-1])
+    ax1.plot(x, series["cum_cmd"], "o-", lw=1.2, alpha=.6,
+             label="all command names (%d)" % series["cum_cmd"][-1])
     ax1.plot(x, series["cum_math"], "s-", lw=2,
              label="commands used in math (%d)" % series["cum_math"][-1])
     ax1.set_title("Name-level vocabulary: does not saturate")

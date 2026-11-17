@@ -45,6 +45,31 @@
 `fixpoint.py` 仍报 0/12，但这次是“一次 `_run` 不变”而不变；
 `measure.py` / `verify_text.py` 跑 11 篇无异常。
 
+## 1.3 机械批（`<本提交>`）：不影响语义的 20 条
+
+| # | 修法 |
+|--:|:--|
+| 71 | tok 文件缺失时打「未检查」，不再打「是」 |
+| 72 | 清单第 2、3 项改为真实比对（整词数 / `'s` 拆分） |
+| 73 | 空或坏 jsonl 打印用法错误，不再抛 traceback |
+| 74 | 无句子引用的公式显示「（无）」 |
+| 75 | 缺 formulas/roles 时打印提示 |
+| 76 | `:` 结尾句计数用括号纠正优先级 |
+| 77 | 输出改为 jsonl 同级 + 原子写 |
+| 78 | 「两句」改为按实数统计 |
+| 80 | `\begin`/`\end` 不计入命令（cmd_occ 99,846 → 93,658） |
+| 81 | 空源文件跳过并计数，不再算作干净论文 |
+| 84 | `\[` 不再误配 `\\[2mm]` 的第二个反斜杠 |
+| 87 | `splice` 补换行，END 不再粘在表格行尾 |
+| 88 | 标记缺失/重复时给提示，不再 IndexError |
+| 89 | 表数从文档里数，不再写死 |
+| 91 | 统计时对 fid 做 strip，与写入一致 |
+| 93 | manifest 表头跳过（`next(fh)`） |
+| 94 | 空源与读不出时跳过并打印 |
+| 95 | 曲线下标用真实论文序号；`--run` 不存在时直接报错 |
+| 96 | `cum_cmd` 补画进左图 |
+| 98 | 空源论文记为错误，不再算「干净且已修」 |
+
 ---
 
 # 二、未修：管线核心
@@ -125,25 +150,14 @@
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
-| 71 | H | `sentences.tok.txt` 缺失/截断时 `zip()` 截断，一致性检查报“是” | 删掉 tok 文件 → 仍打印“逐行一致 \| 是” |
-| 72 | M | 清单第 2、3 行恒真（期望值与实际值是同一个数） | 永远打勾 |
-| 73 | M | 空/坏 `sentences.jsonl` → `max()` ValueError / JSONDecodeError | 空文件 → rc 1 traceback |
-| 74 | M | 无句子引用的公式显示为 `s0` 并排最后 | `"s%d" % sid_order.get(fid, 0)` |
-| 75 | M | 缺 `formulas.json`/`roles.json` 时整节省略且不提示 | 复核单看起来仍然完整 |
-| 76 | L | `"…%s…" % join(…) or "（无）"` 优先级错，恒打印前缀 | 没有以 `:` 结尾的句子 |
-| 77 | L | 输出恒为 `out/review_tokens.md`，各篇互相覆盖、非原子 | 先跑 A 再跑 B → A 的复核单没了 |
-| 78 | L | 清单里“两句”是写死的 | 句数不是 2 |
 
 ## survey_formats.py
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
 | 79 | H | `MATH_BODY_RE` 在未展开源码里配对，把 `\newcommand{\beq}{\begin{equation}}` 的两个定义当一段公式 | `articles/0912.5021/ArchimZ.tex`：155 个 `\beq…\eeq` 公式**一个都没收集**，`off_lexicon.tsv` 里出现 `newcommand 1` |
-| 80 | M | `\begin`/`\end` 被当命令计两次 | 13 篇里 12 篇的 `math_cmds` 含 `begin`/`end`，`math`/`in_lex` 各 +2/次 |
-| 81 | M | root .tex 缺失/CRLF manifest → 全零行仍计入 `papers=N` | `ArchimZ.tex\r` → isfile False |
 | 82 | M | 短 manifest 行、0 或 2+ 个 .tex 的目录被静默丢弃 | 无跳过计数 |
 | 83 | M | lexicon 缺失 → `build_lexicon()` 返回空集，所有数学命令都成“词表外” | `in_lex`=0，无警告 |
-| 84 | L | `"\\["` 误配 `\\[2mm]` 的第二个反斜杠 | 本语料 0 次，潜在 |
 | 85 | L | 计数包含 `\newcommand` 体内的 `\begin` | 1205.3189：290 个 `\begin` 里 16 个在定义体内 |
 
 ## rules_table.py
@@ -151,25 +165,18 @@
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
 | 86 | M | 一行写多条规则，只核对第一条字面量 | 删掉 `\mfrac`/`\eqqcolon`/`\vdots`/`\ddots` 四条改写后 `--check` 仍 exit 0 |
-| 87 | L | `splice` 少一个换行，`END` 粘在最后一行表格上 | 已提交的 RULES.md 可见 `…\|<!-- END GENERATED -->` |
-| 88 | L | `split(BEGIN,1)[1]` 无保护；重复标记只校验第一块 | 删标记 → IndexError；第二块陈旧仍绿 |
-| 89 | L | `actions` 词表与数据零重叠；写死“5 张表” | 数据里是 allow/ignore/unwrap/expand/font |
 | 90 | L | `outside()` 的 `known` 漏掉 `TITLE_CMDS` | 标题类名字落到“队列”桶 |
 
 ## ask_roles.py（A–C 之外）
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
-| 91 | L | 应用时 `strip()`，统计时不 strip → 打印“0 answered” | 回复里 `" MATH12"` |
 | 92 | L | 同一 fid 两条回复重复计数、后者覆盖、无冲突提示 | `filled` 大于实际条目 |
 
 ## env_growth.py
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
-| 93 | M | manifest 表头被当成一篇论文 | 无 `next(fh)`；`rows["arxiv_id"]="root_tex"`，在 `articles/` 上成为第 14 篇，曲线右端多一个零点 |
-| 94 | M | `read_source` 返回 `""` 而不抛错，`except: continue` 永不触发 | 语料路径写错 → 平线 PNG + “written:”，`SystemExit` 不可达 |
-| 95 | L | `continue` 跳过 `append` 但 `enumerate` 继续，`xs` 出现空洞 | `curve[m-1]` 与第 m 篇错位 |
 
 ## 其余小的
 
