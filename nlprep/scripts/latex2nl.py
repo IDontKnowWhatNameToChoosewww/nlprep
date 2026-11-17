@@ -163,9 +163,50 @@ HARD_BREAK = "\x00"
 #: sentinel protecting a period that does not end a sentence
 PROTECTED_DOT = "\x01"
 
-#: delimiter commands that open/close a group for depth tracking
-OPEN_DELIMS = {"left", "bigl", "Bigl", "biggl", "Biggl", "big", "Big"}
+#: delimiter commands whose direction the *name* states
+OPEN_DELIMS = {"left", "bigl", "Bigl", "biggl", "Biggl"}
 CLOSE_DELIMS = {"right", "bigr", "Bigr", "biggr", "Biggr"}
+
+#: \big, \Big, \bigg, \Bigg are one name for both directions: only the
+#: delimiter that follows says whether it opens or closes.  Keeping them in
+#: OPEN_DELIMS made \big(x\big) add two levels of depth and never come back.
+SIZE_DELIMS = {"big", "Big", "bigg", "Bigg"}
+
+_OPEN_AFTER = {"(", "["}
+_CLOSE_AFTER = {")", "]"}
+_OPEN_NAMES = {"{", "langle", "lfloor", "lceil", "lbrack"}
+_CLOSE_NAMES = {"}", "rangle", "rfloor", "rceil", "rbrack"}
+
+
+def delim_direction(body: str, after: int) -> int:
+    """+1 opens, -1 closes, 0 neither: what follows a \big-style command."""
+    j = after
+    while j < len(body) and body[j] in " \t":
+        j += 1
+    if j >= len(body):
+        return 0
+    ch = body[j]
+    if ch in _OPEN_AFTER:
+        return 1
+    if ch in _CLOSE_AFTER:
+        return -1
+    if ch in "|/":                       # |, \| and / look the same both ways
+        return 0
+    if ch == "\\" and j + 1 < len(body):
+        nxt = body[j + 1]
+        if nxt == "{":
+            return 1
+        if nxt == "}":
+            return -1
+        if nxt == "|":
+            return 0
+        m = re.match(r"\\([A-Za-z]+)", body[j:])
+        if m:
+            if m.group(1) in _OPEN_NAMES:
+                return 1
+            if m.group(1) in _CLOSE_NAMES:
+                return -1
+    return 0
 
 PLACEHOLDER_RE = re.compile(r"\b(MATH\d+|REF\d+)\b")
 
@@ -1569,6 +1610,18 @@ def _scan_depth(body: str) -> List[Tuple[int, int, str]]:
                 i += 2
                 continue
             name = m.group(1)
+            if name in SIZE_DELIMS:
+                direction = delim_direction(body, i + m.end())
+                if direction > 0:
+                    out.append((i, i + m.end(), "left"))
+                    depth += 1
+                elif direction < 0:
+                    depth = max(0, depth - 1)
+                    out.append((i, i + m.end(), "right"))
+                elif depth == 0:
+                    out.append((i, i + m.end(), name))
+                i += m.end()
+                continue
             if name in OPEN_DELIMS:
                 out.append((i, i + m.end(), "left"))
                 depth += 1
@@ -1657,7 +1710,13 @@ def split_top_level(text: str, sep: str) -> List[str]:
         if c == "\\":
             m = re.match(r"\\([A-Za-z]+)", text[i:])
             name = m.group(1) if m else ""
-            if name in OPEN_DELIMS or name == "begin":
+            if name in SIZE_DELIMS:
+                direction = delim_direction(text, i + m.end())
+                if direction > 0:
+                    depth += 1
+                elif direction < 0:
+                    depth = max(0, depth - 1)
+            elif name in OPEN_DELIMS or name == "begin":
                 depth += 1
             elif name in CLOSE_DELIMS or name == "end":
                 depth = max(0, depth - 1)
