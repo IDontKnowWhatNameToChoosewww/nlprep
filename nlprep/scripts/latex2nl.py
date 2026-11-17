@@ -138,6 +138,10 @@ REL_COMMANDS = {
     "supseteq": "\u2287", "supset": "\u2283", "supsetneq": "\u228b",
     "nsubseteq": "\u2288", "nsupseteq": "\u2289",
     "approx": "\u2248", "sim": "\u223c", "simeq": "\u2243",
+    # \lesssim is "less than or similar": a relation, and the only one of
+    # the three candidates whose scale is small (21 formulas, 14 of them
+    # terms); \rightarrow is a function arrow in most of its 1,179 uses
+    "lesssim": "\u2272", "gtrsim": "\u2273",
     "cong": "\u2245", "asymp": "\u224d",
     "mid": "\u2223", "nmid": "\u2224",
     "ll": "\u226a", "gg": "\u226b",

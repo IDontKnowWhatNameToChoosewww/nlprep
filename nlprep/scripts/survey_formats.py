@@ -70,8 +70,44 @@ LIST_OPT_RE = re.compile(
 # --------------------------------------------------------------------------
 
 
-def math_bodies(text: str) -> str:
+#: a macro whose body is exactly \begin{X} or \end{X}: a spelling of the
+#: environment, not a new one.  A paper that writes 155 displays as \beq..\eeq
+#: otherwise contributes none of them, because the regex looks for the literal
+#: environment name.
+ALIAS_DEF_RES = (
+    re.compile(r"\\(?:re)?newcommand\*?\s*\{\\([A-Za-z@]+)\}\s*"
+               r"\{\s*(\\begin\{[A-Za-z*]+\})\s*\}"),
+    re.compile(r"\\def\\([A-Za-z@]+)\s*\{\s*(\\begin\{[A-Za-z*]+\})"
+               r"\s*\}"),
+    re.compile(r"\\(?:re)?newcommand\*?\s*\{\\([A-Za-z@]+)\}\s*"
+               r"\{\s*(\\end\{[A-Za-z*]+\})\s*\}"),
+    re.compile(r"\\def\\([A-Za-z@]+)\s*\{\s*(\\end\{[A-Za-z*]+\})"
+               r"\s*\}"),
+)
+
+
+def alias_environments(text: str) -> Dict[str, str]:
+    r"""macro name -> the \begin{X}/\end{X} it stands for."""
+    out: Dict[str, str] = {}
+    for rx in ALIAS_DEF_RES:
+        for m in rx.finditer(text):
+            out.setdefault(m.group(1), m.group(2))
+    return out
+
+
+def expand_env_aliases(text: str, aliases: Dict[str, str]) -> str:
+    for name, body in aliases.items():
+        # a callable replacement: "\end{equation}" in a replacement string is
+        # read as the escape \e and raises
+        text = re.sub(r"\\" + re.escape(name) + r"(?![A-Za-z@])",
+                      lambda _m, b=body: b, text)
+    return text
+
+
+def math_bodies(text: str, aliases: Optional[Dict[str, str]] = None) -> str:
     """Everything that was typeset in math mode, concatenated."""
+    if aliases:
+        text = expand_env_aliases(text, aliases)
     out: List[str] = []
     text = MATH_BODY_RE.sub(lambda m: out.append(m.group(0)) or " ", text)
     parts = re.split(r"(?<!\\)\$\$", text)          # odd chunks: display
@@ -90,7 +126,8 @@ NOT_A_COMMAND = {"begin", "end"}
 
 
 def survey(text: str, name_map: Dict[str, Tuple[str, str]],
-           definitions_from: Optional[str] = None) -> dict:
+           definitions_from: Optional[str] = None,
+           aliases: Optional[Dict[str, str]] = None) -> dict:
     envs = Counter(m.group(1) for m in BEGIN_RE.finditer(text))
     cmds = Counter(m.group(1) for m in CMD_RE.finditer(text)
                    if m.group(1) not in NOT_A_COMMAND)
@@ -101,7 +138,8 @@ def survey(text: str, name_map: Dict[str, Tuple[str, str]],
     for rx in DEF_RES:
         custom.update(m.group(1) for m in rx.finditer(src))
 
-    math_cmds = Counter(m.group(1) for m in CMD_RE.finditer(math_bodies(text))
+    math_cmds = Counter(m.group(1) for m in
+                        CMD_RE.finditer(math_bodies(text, aliases))
                         if m.group(1) not in NOT_A_COMMAND)
 
     display = set()
@@ -232,7 +270,8 @@ def main(argv: List[str] = None) -> int:
         raw_text = text
         for a, b in reversed(L.definition_spans(text)):
             text = text[:a] + " " * (b - a) + text[b:]
-        s = survey(text, name_map, definitions_from=raw_text)
+        s = survey(text, name_map, definitions_from=raw_text,
+                   aliases=alias_environments(raw_text))
         seen_env |= set(s["envs"])
         seen_cmd |= set(s["cmds"])
         seen_class |= s["classes"]
@@ -282,6 +321,10 @@ def main(argv: List[str] = None) -> int:
     with open(os.path.join(outdir, "growth.md"), "w", encoding="utf-8") as fh:
         fh.write("# 格式调研：%d 篇的字表增长\n\n" % len(inv))
         fh.write("由 `survey_formats.py` 生成。命令按数学模式内出现计。\n\n")
+        fh.write("统计口径：按**源码里的写法**计，定义别名只有在本脚本识别为"
+                 "「宏体恰好是 \\begin{X}/\\end{X}」时才展开；其余宏不展开，"
+                 "所以把公式写成 `\\beq…\\eeq` 的论文，公式次数可能偏低。"
+                 "\n\n")
         fh.write("## 每篇\n\n| # | arXiv | 环境种 | 环境次 | 功能类 | 命令种 | "
                  "命令次 | 自定义宏 | 数学命令 | 在词表 | 词表外 | 公式写法 | 列表写法 |\n")
         fh.write("|--:|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|\n")
