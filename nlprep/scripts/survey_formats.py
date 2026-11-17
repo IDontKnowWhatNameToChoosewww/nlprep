@@ -89,13 +89,17 @@ def math_bodies(text: str) -> str:
 NOT_A_COMMAND = {"begin", "end"}
 
 
-def survey(text: str, name_map: Dict[str, Tuple[str, str]]) -> dict:
+def survey(text: str, name_map: Dict[str, Tuple[str, str]],
+           definitions_from: Optional[str] = None) -> dict:
     envs = Counter(m.group(1) for m in BEGIN_RE.finditer(text))
     cmds = Counter(m.group(1) for m in CMD_RE.finditer(text)
                    if m.group(1) not in NOT_A_COMMAND)
     custom = set()
+    # definitions are read from the untouched text: blanking their spans (so a
+    # \begin inside a body is not counted) must not hide the paper's own macros
+    src = definitions_from if definitions_from is not None else text
     for rx in DEF_RES:
-        custom.update(m.group(1) for m in rx.finditer(text))
+        custom.update(m.group(1) for m in rx.finditer(src))
 
     math_cmds = Counter(m.group(1) for m in CMD_RE.finditer(math_bodies(text))
                         if m.group(1) not in NOT_A_COMMAND)
@@ -138,6 +142,9 @@ def all_text(base: str) -> str:
     return "\n".join(parts)
 
 
+SKIPPED: List[str] = []
+
+
 def read_manifest(corpus: str) -> List[Tuple[str, str]]:
     path = os.path.join(corpus, "manifest.tsv")
     rows: List[Tuple[str, str]] = []
@@ -148,6 +155,9 @@ def read_manifest(corpus: str) -> List[Tuple[str, str]]:
                 parts = line.rstrip("\n").split("\t")
                 if len(parts) >= 6:
                     rows.append((parts[0], parts[5]))
+                elif line.strip():
+                    SKIPPED.append("manifest row too short: %s"
+                                   % line.strip()[:40])
         return rows
     for name in sorted(os.listdir(corpus)):       # fall back: *.tex in each dir
         d = os.path.join(corpus, name)
@@ -156,6 +166,11 @@ def read_manifest(corpus: str) -> List[Tuple[str, str]]:
         tex = [f for f in sorted(os.listdir(d)) if f.endswith(".tex")]
         if len(tex) == 1:
             rows.append((name, tex[0]))
+        elif tex:
+            SKIPPED.append("%s: %d .tex files, cannot pick one"
+                           % (name, len(tex)))
+        else:
+            SKIPPED.append("%s: no .tex file" % name)
     return rows
 
 
@@ -212,7 +227,12 @@ def main(argv: List[str] = None) -> int:
         if not text.strip():
             skipped.append(pid)
             continue
-        s = survey(text, name_map)
+        # a \begin inside a \newcommand body is not an environment of the
+        # paper; the normaliser already knows where definitions live
+        raw_text = text
+        for a, b in reversed(L.definition_spans(text)):
+            text = text[:a] + " " * (b - a) + text[b:]
+        s = survey(text, name_map, definitions_from=raw_text)
         seen_env |= set(s["envs"])
         seen_cmd |= set(s["cmds"])
         seen_class |= s["classes"]
@@ -281,6 +301,12 @@ def main(argv: List[str] = None) -> int:
 
     print("wrote %s/{inventory,growth}.tsv, off_lexicon.tsv, growth.md"
           % outdir)
+    if skipped:
+        print("skipped %d unreadable papers: %s"
+              % (len(skipped), ", ".join(skipped[:5])))
+    if SKIPPED:
+        print("skipped %d inputs: %s"
+              % (len(SKIPPED), ", ".join(SKIPPED[:5])))
     print("papers=%d  envs=%d  classes=%d  cmds=%d  math=%d  off-lexicon=%d"
           % (len(inv), len(seen_env), len(seen_class), len(seen_cmd),
              len(seen_math), len(first_seen)))

@@ -153,6 +153,15 @@ def classify_meaning(meaning: str, name: str) -> Optional[Dict[str, str]]:
     if mc:
         cls = MATH_CLASS.get(mc.group(1).upper(), "const")
         return {"kind": "mathchar", "class": cls, "action": "allow"}
+    # TeX prints a parameterised body as "macro:#1#2->..." and may put
+    # \long/\protected in front: "\protected\long macro:#1->".  Matching only
+    # "macro:->" sent 137 such names to other/ignore.
+    if re.match(r"(\\[A-Za-z]+\\s*)*(\\long\\s+)?macro:#\d", m):
+        body = m.split("->", 1)[-1].strip()
+        if FONT_BODY.match(body):
+            return {"kind": "font", "class": "font", "action": "font"}
+        cls = "text" if not _runs_in_math(body) else "const"
+        return {"kind": "macro", "class": cls, "action": "allow", "body": body}
     if m.startswith("\\long macro:->") or m.startswith("macro:->"):
         body = m.split("->", 1)[1].strip()
         if FONT_BODY.match(body):

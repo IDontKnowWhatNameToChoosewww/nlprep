@@ -367,8 +367,11 @@ def do_answer(a) -> int:
             if ans["action"] not in N.NAME_ACTIONS:
                 rejected += 1
                 continue
-            if ans["action"] in ("allow", "font") and \
-                    ans["class"] not in N.NAME_CLASSES:
+            if ans["action"] in ("allow", "font") and (
+                    ans["class"] not in N.NAME_CLASSES
+                    or (ans["action"] == "font") != (ans["class"] == "font")):
+                # do_merge refuses exactly these, so accepting them here only
+                # moved the failure to the next command
                 rejected += 1
                 continue
             if ans["action"] == "expand":
@@ -510,10 +513,22 @@ def _rows(corpus: str, step: int):
 
 
 def _in_math(text: str, pos: int) -> bool:
-    """Cheap: an odd number of unescaped ``$`` before ``pos`` on its line."""
+    r"""Cheap: is ``pos`` inside maths on its line?
+
+    ``$`` is the common case, but ``$$`` and ``\[`` open display maths and
+    ``\(`` opens inline maths; counting only ``$`` labelled every name in those
+    spans "in text".
+    """
     line_start = text.rfind("\n", 0, pos) + 1
     window = text[line_start:pos]
-    return len(re.findall(r"(?<!\\)\$", window)) % 2 == 1
+    if window.count(r"\[") > window.count(r"\]"):
+        return True
+    if window.count(r"\(") > window.count(r"\)"):
+        return True
+    if len(re.findall(r"(?<!\\)\$\$", window)) % 2 == 1:
+        return True
+    dollars = re.sub(r"\\.", "", window).count("$")
+    return dollars % 2 == 1
 
 
 def _shape(text: str, pos: int, end: int) -> str:
@@ -548,6 +563,9 @@ def one(job):
     tex = os.path.join(corpus, pid, root)
     try:
         src = N.read_source(tex)
+        if not src.strip():
+            return pid, {"__error__": {"count": 0, "papers": [pid],
+                                       "examples": ["empty or missing source"]}}
         styles = N.local_styles(tex, src)
         n = _normaliser(pid)
         out = n.normalize(src, styles)

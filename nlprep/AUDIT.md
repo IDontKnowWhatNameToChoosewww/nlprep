@@ -45,7 +45,7 @@
 `fixpoint.py` 仍报 0/12，但这次是“一次 `_run` 不变”而不变；
 `measure.py` / `verify_text.py` 跑 11 篇无异常。
 
-## 1.3 机械批（两段，45 条）：不影响语义
+## 1.3 机械批（三段，51 条）：不影响语义
 
 | # | 修法 |
 |--:|:--|
@@ -94,6 +94,12 @@
 | 86 | 多规则行拆成一行一条，删掉任一条 `--check` 都会红 |
 | 90 | `outside()` 的 known 加入 `TITLE_CMDS` |
 | 92 | 同一 fid 的重复回答只取第一条并提示 |
+| 45 | 读不出/空源的论文记为失败并计数，不再静默消失 |
+| 48 | `do_answer` 与 `do_merge` 用同一条 `allow/font` 规则 |
+| 52 | `_in_math` 认 `$$`、`\[`、`\(`，不再只数 `$` |
+| 65 | 带参宏（`macro:#1#2->`、`\protected\long macro:`）不再归 `other/ignore` |
+| 82 | manifest 短行、0/2+ 个 .tex 的目录都打印跳过原因 |
+| 85 | 计数前先抹掉定义体，`\newcommand` 里的 `\begin` 不再算环境 |
 
 ---
 
@@ -133,10 +139,7 @@
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
-| 45 | M | root_tex 缺失的论文静默消失（`read_source` 返回 `""`） | manifest 行指向不存在的文件 → `one()` 返回 `{}` |
 | 46 | M | `CORPUS` 只在 fork 下可见；spawn（macOS/Windows）下全部变 `__error__` | `multiprocessing` 默认 spawn 的平台 |
-| 48 | L | `do_answer` 接受 `allow+font`，`do_merge` 拒绝；`body` 为对象时 `AttributeError` | 模型返回 `{"body": {...}}` |
-| 52 | L | `_in_math` 只数 `$` | `$$…$$` 被标成正文，`\[…\]` 不识别 |
 
 ## run_corpus.py
 
@@ -147,7 +150,6 @@
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
-| 65 | H | 带参宏的前缀没匹配 → 归 `other/ignore` | `bordermatrix` → `macro:#1->…`；`typeout` → `\protected\long macro:#1->…`；现有表里 **137 条** |
 | 67 | H | 子进程返回码被丢弃，引擎缺失/超时/前导失败都当“未定义” | 无 pdflatex 时 `probe()` 0.0s 返回 `{}`，全表 `unresolved` |
 
 ## review_tokens.py
@@ -160,8 +162,6 @@
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
 | 79 | H | `MATH_BODY_RE` 在未展开源码里配对，把 `\newcommand{\beq}{\begin{equation}}` 的两个定义当一段公式 | `articles/0912.5021/ArchimZ.tex`：155 个 `\beq…\eeq` 公式**一个都没收集**，`off_lexicon.tsv` 里出现 `newcommand 1` |
-| 82 | M | 短 manifest 行、0 或 2+ 个 .tex 的目录被静默丢弃 | 无跳过计数 |
-| 85 | L | 计数包含 `\newcommand` 体内的 `\begin` | 1205.3189：290 个 `\begin` 里 16 个在定义体内 |
 
 ## rules_table.py
 
@@ -182,9 +182,7 @@
 
 | # | 脚本 | 缺陷 |
 |--:|:--|:--|
-| 96 | `plot_format_growth.py` | `cum_cmd` 算了却没画（文档说左图有命令名） |
 | 97 | `verify_text.py` | 只在**整篇**里查每个站点第一个词，且只查第一个词；站点只覆盖 12 个命令 → “0 词丢失”是抽样，不是保证 |
-| 98 | `measure.py`/`fixpoint.py` | 读不到 root_tex 的论文被算成“干净且已修”（`a == b == "\n"`） |
 
 ---
 
