@@ -59,7 +59,8 @@ def rewritten_names():
 def main():
     run = sys.argv[1] if len(sys.argv) > 1 else "/tmp/audit20"
     known = rewritten_names()
-    lost_num = lost_cmd = orphan_site = orphan_rec = 0
+    lost_num = lost_cmd = orphan_site = 0
+    orphan_marked = orphan_unmarked = 0
     papers = 0
     examples = []
     for fpath in sorted(glob.glob(os.path.join(run, "*", "formulas.json"))):
@@ -108,7 +109,11 @@ def main():
                 used.add(s)
                 if s not in table:
                     orphan_site += 1
-        orphan_rec += len(set(table) - used)
+        for fid in set(table) - used:
+            if table[fid].get("orphan"):
+                orphan_marked += 1
+            else:
+                orphan_unmarked += 1
 
     print("papers=%d records=%d" % (papers, sum(
         1 for f in glob.glob(os.path.join(run, "*", "formulas.json"))
@@ -116,7 +121,11 @@ def main():
     print("numbers lost in a formula : %d" % lost_num)
     print("commands lost in a formula: %d" % lost_cmd)
     print("MATH/REF not in the table : %d" % orphan_site)
-    print("records no sentence uses  : %d" % orphan_rec)
+    print("records no sentence uses  : %d (marked orphan %d, unmarked %d)"
+          % (orphan_marked + orphan_unmarked, orphan_marked, orphan_unmarked))
+    if orphan_unmarked:
+        print("  %d of them carry no anchor; S6 says this should be 0"
+              % orphan_unmarked)
     for pid, fid, what, raw, exp in examples:
         print("   %s %s  lost %s\n      raw: %s\n      exp: %s"
               % (pid, fid, what, raw, exp))

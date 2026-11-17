@@ -355,9 +355,18 @@ class FormulaRecord:
     context_after: str = ""
     ref_target: Optional[str] = None
     ref_kind: Optional[str] = None
+    #: the sentence this formula came from was dropped, so nothing points at
+    #: the record; the anchors say where it stood
+    orphan: bool = False
+    prev_sentence: Optional[str] = None
 
     def to_dict(self) -> dict:
-        return dict(self.__dict__)
+        out = dict(self.__dict__)
+        if not self.orphan:
+            # a normal record does not carry the two keys at all
+            out.pop("orphan", None)
+            out.pop("prev_sentence", None)
+        return out
 
 
 @dataclass
@@ -2254,14 +2263,24 @@ class LatexToNL:
         body = self._drop_meta(body)
         body = self._unwrap_unknown_envs(body)
 
+        self._by_id: Dict[str, FormulaRecord] = {}
         self.declared_operators = {
             m.group(1) for m in re.finditer(
                 r"\\operatorname\*?\s*\{\s*([A-Za-z][A-Za-z0-9]*)\s*\}",
                 body)} | {m.group(1) for m in re.finditer(
                 r"\\DeclareMathOperator\*?\s*\{\s*\\([A-Za-z]+)\s*\}",
                 body)}
+        self._by_id = {}
         for unit in self._segment(body):
             self._process_unit(unit)
+        # every record should be reachable from a sentence, or say why not
+        used = {fid for sent in self.sentences for fid in sent.formulas}
+        unmarked = [r.id for r in self.formulas
+                    if r.id not in used and not r.orphan]
+        if unmarked:
+            self._note("formulas", "%d records are referenced by no sentence "
+                       "and carry no orphan anchor: %s"
+                       % (len(unmarked), ", ".join(unmarked[:5])))
         self._resolve_boundary_sids()
 
         names: Dict[str, int] = {}
@@ -2587,6 +2606,7 @@ class LatexToNL:
         out, records = self._rewrite(unit.body, unit)
         for rec in records:
             rec.unit = unit.uid
+            self._by_id[rec.id] = rec
         self.formulas.extend(records)
         out = re.sub(r"[ \t]*\n[ \t]*", " ", out)
         for chunk in out.split(HARD_BREAK):
@@ -2600,6 +2620,16 @@ class LatexToNL:
                 # 996 sentences raw, 1163 canonical, and the extra ones are
                 # exactly these).
                 if not re.search(r"[A-Za-z]{2,}", PLACEHOLDER_RE.sub(" ", sent)):
+                    # the sentence is not prose, so it is dropped -- but its
+                    # formulas stay in the table: mark them, and remember the
+                    # last sentence that was kept, because formulas.json is not
+                    # in document order
+                    prev = self.sentences[-1].sid if self.sentences else None
+                    for fid in [m.group(1) for m in PLACEHOLDER_RE.finditer(sent)]:
+                        rec = self._by_id.get(fid)
+                        if rec is not None:
+                            rec.orphan = True
+                            rec.prev_sentence = prev
                     continue
                 self._sentence_count += 1
                 ids = [m.group(1) for m in PLACEHOLDER_RE.finditer(sent)]
