@@ -648,6 +648,9 @@ class Normalizer:
         body = L.drop_command_all_args(body, L.META_CMDS)
         body = L.drop_command_all_args(body, self.TITLE_CMDS)
         body = self._drop_bare(body)
+        # _drop_bare leaves a marker where a font switch was; this unwraps the
+        # group that held it
+        body = self._font_groups(body)
         body = self._bracket_displays(body)
         body = self._ifthenelse(body)
         body = self._stash_labellist(body)
@@ -694,6 +697,7 @@ class Normalizer:
         # still reached the prose: \Needspace{3\baselineskip} kept the word
         # "baselineskip", \symbolfootnote[1]{..} kept its argument
         "xymatrixrowsep", "xymatrixcolsep", "symbolfootnote", "Needspace",
+        "footnotetext",
         "dedicatory",
         # a LAMS-TeX picture is a run of \special{..} commands; each one is
         # drawing instructions, and leaving them in the text produced sentences
@@ -765,7 +769,14 @@ class Normalizer:
             # With three, {\color{red}{Main Theorem}} lost "Main Theorem".
             body = self._drop_arg_cmd(body, cmd, limit=1)
         for cmd in self.BARE_DROP:
-            body = re.sub(r"\\" + cmd + r"(?![A-Za-z@])", " ", body)
+            if cmd in self.FONT_SWITCH_SET:
+                # a marker, not a space: the group around it is formatting, and
+                # _font_groups (next pass) has to recognise it after the name is
+                # gone -- "{\\bf Proposition ...}" used to keep its braces
+                body = re.sub(r"\\" + cmd + r"(?![A-Za-z@])", self.FONT_MARK,
+                              body)
+            else:
+                body = re.sub(r"\\" + cmd + r"(?![A-Za-z@])", " ", body)
         # \nicefrac{a}{b} is a fraction; \frac is its closest equivalent and
         # both arguments survive
         body = re.sub(r"\\nicefrac(?![A-Za-z@])", r"\\frac", body)
@@ -1252,6 +1263,60 @@ class Normalizer:
                 j += 1
             return j
         return min(j + 1, n)
+
+    #: where a dropped font switch was; _font_groups turns it back into nothing
+    FONT_MARK = "\x01"
+
+    #: a group whose content starts with a font switch: {\bf X}, {\it X}
+    FONT_SWITCHES = ("bf", "it", "em", "sc", "sl", "tt", "rm", "sf", "cal",
+                     "bfseries", "itshape", "upshape", "scshape", "slshape",
+                     "rmfamily", "sffamily", "ttfamily", "normalfont",
+                     "boldmath", "unboldmath", "tiny", "scriptsize",
+                     "footnotesize", "small", "normalsize", "large", "Large",
+                     "LARGE", "huge", "Huge")
+
+    @property
+    def FONT_SWITCH_SET(self) -> set:
+        return set(self.FONT_SWITCHES)
+
+    def _font_groups(self, text: str) -> str:
+        """``{\\bf X}`` -> ``X``: drop the braces, keep what they hold.
+
+        ``_drop_bare`` removes the name and deliberately does not touch a
+        following group (``\noindent{\\bf Step 1.}`` must keep the heading), so
+        the empty-looking ``{ X }`` survived and the braces reached the sentence
+        text.  Only a group that *starts* with a font switch is unwrapped, and
+        only when its braces balance.
+        """
+        switch = "|".join(self.FONT_SWITCHES)
+        pattern = re.compile(r"\{\s*(?:%s|\\(?:%s)\b)\s*"
+                             % (re.escape(self.FONT_MARK), switch))
+        out: List[str] = []
+        i, n = 0, len(text)
+        #: a group that is the argument of a command must keep its braces:
+        #: \subsubsection*{\bf Proof} is dropped whole by the section pass, and
+        #: unwrapping it turned the command name into prose
+        argument = re.compile(r"\\[A-Za-z@]+\*?\s*$")
+        while i < n:
+            if text[i] == "{":
+                tail = "".join(out[-24:])
+                if not argument.search(tail):
+                    m = pattern.match(text, i)
+                    if m:
+                        end = L.find_group_end(text, i)
+                        if end:
+                            inner = text[m.end():end - 1].strip()
+                            # {\\it{Word}} nests one more group, and that group
+                            # is the whole argument
+                            while (inner.startswith("{")
+                                   and L.find_group_end(inner, 0) == len(inner)):
+                                inner = inner[1:-1].strip()
+                            out.append(self._font_groups(inner))
+                            i = end
+                            continue
+            out.append(text[i])
+            i += 1
+        return "".join(out).replace(self.FONT_MARK, "")
 
     def _bracket_doubles(self, body: str) -> str:
         """``$$...$$`` is a display -- unless the two dollars are two inline ends.

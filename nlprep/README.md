@@ -335,7 +335,8 @@ unresolved: 5
 
 | 层 | 文件 | 范围 | 内容 |
 |:--|:--|:--|:--|
-| LaTeX 层 | `data/latex_lexicon.json` | 所有论文共用，手工维护 | 每个命令/字符的类别（关系、二元运算、大算子、前缀函数、定界符、字母……）、参数个数、并置判定表 |
+| LaTeX 层 | `data/abbreviations.json` | 句末缩写表（`always` 无条件保护，`before_digit` 只在其后跟数字/括号时保护） |
+| `data/latex_lexicon.json` | 所有论文共用，手工维护 | 每个命令/字符的类别（关系、二元运算、大算子、前缀函数、定界符、字母……）、参数个数、并置判定表 |
 | 论文层 | `out/<论文>/paper_lexicon.json` | 每篇论文生成一份 | 本篇的符号清单、`\operatorname` 名字、LaTeX 层判不了的并置构造及其读法 |
 
 ```bash

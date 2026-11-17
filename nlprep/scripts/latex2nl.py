@@ -113,6 +113,7 @@ ACCENTS = {
 #: abbreviations that must not end a sentence.  Latin and reference forms are a
 #: closed set in practice; add one here and both the sentence splitter and the
 #: tokeniser pick it up, so the two can no longer drift apart.
+#: the built-in list, used when data/abbreviations.json is absent
 ABBREVIATIONS = (
     "e.g.", "i.e.", "cf.", "c.f.", "et al.", "resp.", "vs.", "w.r.t.", "s.t.",
     "no.",
@@ -121,11 +122,32 @@ ABBREVIATIONS = (
     "vol.", "ed.", "trans.", "w.l.o.g.", "i.i.d.", "a.s.", "a.e.",
 )
 
+#: the table: "always" protects the dot anywhere, "before_digit" only when a
+#: number follows ("No. 5" is an abbreviation, "No. We disagree." is a sentence)
+ABBREVIATIONS_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), os.pardir, "data",
+    "abbreviations.json")
+
+
+def load_abbreviations(path: str = ABBREVIATIONS_PATH):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return tuple(ABBREVIATIONS), ()
+    always = tuple(doc.get("always") or ()) or tuple(ABBREVIATIONS)
+    return always, tuple(doc.get("before_digit") or ())
+
+
+ABBREVIATIONS_ALWAYS, ABBREVIATIONS_BEFORE_DIGIT = load_abbreviations()
+
 #: the forms that can appear as one token: keep every single word entry, plus
 #: the tail of each multi-word one ("et al." -> "al.")
+_ALL_ABBREVIATIONS = tuple(dict.fromkeys(
+    ABBREVIATIONS_ALWAYS + ABBREVIATIONS_BEFORE_DIGIT))
 TOKEN_ABBREVIATIONS = sorted(
-    {a for a in ABBREVIATIONS if " " not in a}
-    | {a.split()[-1] for a in ABBREVIATIONS if " " in a},
+    {a for a in _ALL_ABBREVIATIONS if " " not in a}
+    | {a.split()[-1] for a in _ALL_ABBREVIATIONS if " " in a},
     key=len, reverse=True)
 
 #: relation control sequences, mapped to the symbol stored in the table
@@ -1220,8 +1242,12 @@ def collapse_ws(text: str) -> str:
 def split_sentences(text: str) -> List[str]:
     """Split prose into sentences, protecting abbreviations and initials."""
     t = text
-    for ab in ABBREVIATIONS:
+    for ab in ABBREVIATIONS_ALWAYS:
         t = re.sub(r"(?<![A-Za-z])" + re.escape(ab),
+                   ab[:-1] + PROTECTED_DOT, t)
+    for ab in ABBREVIATIONS_BEFORE_DIGIT:
+        # "Vol. 3" and "No. 12" are labels; "No. We disagree." is a sentence
+        t = re.sub(r"(?<![A-Za-z])" + re.escape(ab) + r"(?=\s*[\d(\[])",
                    ab[:-1] + PROTECTED_DOT, t)
     t = re.sub(r"\b([A-Z])\.(?=\s+[A-Z])", r"\1" + PROTECTED_DOT, t)
     t = re.sub(r"(?<=\d)\.(?=\d)", PROTECTED_DOT, t)

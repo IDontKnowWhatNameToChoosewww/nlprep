@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Probes for the font-group rule and the abbreviation table.
+
+The two defects goldbach.tex exposed: `{\\bf Proposition ...}` kept its braces in
+the sentence text (408 of 12,160 sentences in the 20-paper sample), and a
+capitalised abbreviation ("No. 5") was not in the list, so it split a sentence.
+"""
+import os
+import sys
+
+GTED = "/home/roger/gted"
+sys.path.insert(0, os.path.join(GTED, "nlprep", "scripts"))
+import latex2nl as L  # noqa: E402
+import normalize as N  # noqa: E402
+
+RESULTS = []
+
+
+def check(label, ok, detail=""):
+    RESULTS.append((label, ok))
+    print("  %-58s %s%s" % (label, "green" if ok else "RED",
+                            ("  " + detail) if not ok else ""))
+
+
+def sentences(tex):
+    doc = L.LatexToNL().convert(N.Normalizer().normalize(tex))
+    return [s["text"] for s in doc["sentences"]]
+
+
+# ---- the font group loses its braces, keeps its words --------------------
+texts = sentences(r"{\bf Proposition $(1+a)$.} Fix $n$ first.")
+check("1. {\\bf ...} keeps the words, drops the braces",
+      texts and "{" not in texts[0] and "}" not in texts[0]
+      and "Proposition" in texts[0], str(texts[:2]))
+
+texts = sentences(r"We have {\it{stationary maps}} here.")
+check("2. {\\it{...}} nested group is unwrapped",
+      texts and "{" not in texts[0] and "stationary maps" in texts[0],
+      str(texts[:1]))
+
+texts = sentences(r"{\em A heading.} Body follows.")
+check("3. a group at the start of a sentence is unwrapped",
+      texts and not any("{" in t for t in texts), str(texts[:2]))
+
+texts = sentences(r"Noindent. \noindent{\bf Step 1.} We show it.")
+check("4. the heading after \\noindent survives without braces",
+      any("Step 1" in t for t in texts)
+      and not any("{" in t for t in texts), str(texts[:3]))
+
+# ---- abbreviations ------------------------------------------------------
+cases = [
+    ("See No. 5 for the proof. Then it ends.", 2),
+    ("No. We disagree. That is all.", 3),
+    ("Vol. 3 of the series. Next.", 2),
+    ("Ref. [3] gives it. Next.", 2),
+    ("The map is onto, e.g. the case n=1. Next.", 2),
+]
+for text, want in cases:
+    got = len(L.split_sentences(text))
+    check("5. %-44s -> %d" % (text[:44], want), got == want, "got %d" % got)
+
+# ---- a footnote body is not a sentence ----------------------------------
+texts = sentences(r"Text. \footnotetext{Date: \today} More.")
+check("6. \\footnotetext is not a sentence",
+      not any("footnotetext" in t for t in texts), str(texts[:3]))
+
+bad = [x for x in RESULTS if not x[1]]
+print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
+sys.exit(1 if bad else 0)
