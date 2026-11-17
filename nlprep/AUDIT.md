@@ -52,6 +52,20 @@
 "故意丢弃的块"。`verify_text` 现在先把 `DROP_ENVS` 的块涂白再找站点：19 个站点、
 0 丢失。结论：**先查"这处该不该保留"，再报丢失**。
 
+### 1.6 S1–S9 关掉的条目
+
+| # | 修法 | 提交 |
+|--:|:--|:--|
+| 25 | 孤儿公式：S6 给每条被丢句子里的记录标 orphan + prev_sentence，verify_formulas 拆成已标记/未标记（618 条全部已标记） | `94d337f` |
+| 29 | `$$` 误配：`$a$$b$` 改成按 TeX 读法走状态机，空 display 846 → 617 | `e079073` |
+| 30 | `\text{so}` 不再自动成为算子：三种依据之外一律进 slot 队列 | `0b7fd3c` |
+| 31 | `\big(` 按后面的定界符判方向，深度回得到 0 | `d110a4a` |
+| 32 | 括号算深度：`f(x,y,z)` 与 `f\left(x,y,z\right)` 同判 | `f33ca56` |
+| 37 | 按篇答案覆盖全局：先校验再从四个容器里移走旧记录 | `4ee4b24` |
+| 67 | 没有 TeX 引擎时 `--build` 金丝雀失败即退出，且不写文件 | `405d4a0` |
+| 79 | `survey_formats` 不展开宏，口径写进 `growth.md`；只展开 `\begin{X}` 别名 | `de6b11e` |
+| 97 | `verify_text` 扩到全部 `BARE_DROP`，整串比对，跳过故意丢弃的块 | `c601f14` |
+
 ### 1.5 `$$` 的配对（`$a$$b$` 之前被当成 display）
 
 两个行内公式紧挨着写成 `$a$$b$` 时，`$$` 被当成分隔符，display 从这里开、到下一个 `$$`
@@ -133,18 +147,13 @@
 | 22 | latex2nl | 未闭合 display 环境变正文 | `\begin{equation}\mathfrak{F}=1` → 句子含 `\mathfrak` |
 | 23 | latex2nl | `\newcommand*`/`\def`/`\let`/`\newenvironment` 不在 `META_CMDS` | `\def\foo{bar}` → 正文 `\def bar{bar}` |
 | 24 | latex2nl | 相邻占位符粘连 | `\ref{a}\ref{b}` → `REF1REF2`，两条记录失联 |
-| 25 | latex2nl | 只有公式的句子被删，公式成孤儿 | `$A$, $B$, $C$.` → 0 句、3 条公式（20 篇里 619 条，1.9%） |
 | 26 | latex2nl | initials 规则吞句界 | `We denote the set by A. This set is open.` → 一句 |
 | 27 | normalize | 未闭合图吞到**最后一个** `\end` | 缺 `\end` 的 `tikzpicture` + 后文 |
 | 28 | normalize | 嵌套图输出控制字符 | `\begin{tikzpicture}\xymatrix{…}` → `\x02DIAG0\x02` |
-| 30 | latex2nl | 单项 `\text{…}` 升成算子且不进 slot 队列 | `$x \text{so} y$` → `\operatorname{so}` |
-| 31 | latex2nl | `\big(` 不计深度 | `$P\big(x\big)=0$` → `term`，`$P(x)=0$` → `proposition` |
-| 32 | latex2nl | 括号不计深度 | `$f(x,y,z)$` → `sequence`（与 `\left(…\right)` 不一致） |
 | 33 | latex2nl | `count_top_level(body,"\\ldots")` 恒 0 | `$a_1 \ldots a_n$` 被判 `term` |
 | 34 | latex2nl | `\ifcase` 无 `\or` 分隔 | 三个分支全留，粘着字面 `\or` |
 | 35 | latex2nl | `\ifodd` 测试不跳（`if False` 死代码） | `\ifodd\count0 A\else B\fi` → `\count0 A` |
 | 36 | latex2nl | `\tag` 先被丢，`_hoist` 拿不到 | `\begin{equation}\tag{3}x=1\end{equation}` |
-| 37 | normalize | 按篇答案不清除全局答案 | 全局 `ignore` + 按篇 `allow` → 仍被删（当前无冲突） |
 
 小项：`TRAILING_PUNCT_RE` 只认 `[.,;]`；`dcases` 未按分段函数处理；`$…$` 留在 display 里原样进
 `expanded`；`_clean_heading` 不清数学；`\paragraph{Run-in.}` 被当标题；`proof of lemma#1` 用 uid；
@@ -170,7 +179,6 @@
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
-| 67 | H | 子进程返回码被丢弃，引擎缺失/超时/前导失败都当“未定义” | 无 pdflatex 时 `probe()` 0.0s 返回 `{}`，全表 `unresolved` |
 
 ## review_tokens.py
 
@@ -181,7 +189,6 @@
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
-| 79 | H | `MATH_BODY_RE` 在未展开源码里配对，把 `\newcommand{\beq}{\begin{equation}}` 的两个定义当一段公式 | `articles/0912.5021/ArchimZ.tex`：155 个 `\beq…\eeq` 公式**一个都没收集**，`off_lexicon.tsv` 里出现 `newcommand 1` |
 
 ## rules_table.py
 
@@ -202,7 +209,6 @@
 
 | # | 脚本 | 缺陷 |
 |--:|:--|:--|
-| 97 | `verify_text.py` | 只在**整篇**里查每个站点第一个词，且只查第一个词；站点只覆盖 12 个命令 → “0 词丢失”是抽样，不是保证 |
 
 ---
 

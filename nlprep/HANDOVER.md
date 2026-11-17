@@ -451,7 +451,7 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 需要把旧表一起喂回去（`--names` 传旧 `names` + 旧 `unresolved` 的并集），否则
 `unresolved` 那 6209 条会被清空。
 
-### 6.3b 逐行通读发现的缺陷（2026-11-17，**还剩 10 条**）
+### 6.3b 逐行通读发现的缺陷（2026-11-17，**还剩 13 条**）
 
 `--self-test` 全绿、不动点全绿、保真检查全绿的情况下，五组子代理逐行读
 `normalize.py`、`latex2nl.py` 与十二个脚本，报出 **90 余条可复现缺陷**，
@@ -459,10 +459,10 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 
 | 状态 | 条数 | 说明 |
 |:--|--:|:--|
-| 已修 | **71** | 间距/`\ifnum` 2（`739ce9e`）+ 核心 9（`c479f7f`）+ A–C 7（`d856d3a`）+ 数据销毁 4（`de81292`）+ 机械批 51（`b72061f` `6a9e047` `b819a60`） |
-| 待拍板 | **8** | 见 [DECISIONS.md](DECISIONS.md)，未定之前不动那部分代码 |
-| 结构批 | 13 | #20–37 里除去已并入 DECISIONS 的 5 条，每条要改判定逻辑并看 20 篇 diff |
-| 机械收尾 | 1 | #46（spawn 平台）；另有 11 个小项不单独编号 |
+| 已修 | **80** | 间距/`\ifnum` 2、核心 9、A–C 7、数据销毁 4、机械批 51、S1–S9 关掉的 9 条（见 `AUDIT.md` 1.6） |
+| 结构批 | **12** | #20–24、26–28、33–36：正文重复、未闭合的 `$$`/display/图、`\def` 类不在 META_CMDS、占位符粘连、initials 吞句界、`\ifcase`/`\ifodd`/`\tag`、`count_top_level` 恒 0 |
+| 机械收尾 | **1** | #46（spawn 平台） |
+| 未定量的 | 2 | `DECISIONS.md` D9（617 个空 display 的构成）、D10（display 里是否还有正文） |
 
 结构批里最该先做的四条（都是"输出里出现了不该有的东西"）：
 
