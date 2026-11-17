@@ -1,6 +1,287 @@
-# READ-ALL.md 的核对：76 条里哪些成立、怎么修
+# 读代码的记录
 
-2026-11-17。对 `READ-ALL.md`（HEAD `c57958f`，提交信息写"69 findings"，各节编号合计 **76 条**）逐条核对。**只读，仓库文件一个没改**，跑完 `git status --short` 为空。
+三次读：第一次读从未读过的文件，第二次核对第一次的结论，第三次读“读完之后才写进去”的行。只记录，出问题的都在 `AUDIT.md` 或已修。
+
+
+---
+
+## 第一部分：第一次通读（42 条）
+
+
+2026-11-17。范围是仓库里**从未逐行读过**的代码，只读、不改：
+
+| 区域 | 文件 | 行数 |
+|:--|:--|--:|
+| 管线 | `lexicon.py`、`verify_formulas.py`、`roles.py`（此前只读过一半） | 1,888 |
+| 语料维护 | `scripts/`（5 个文件） | 415 |
+
+**范围**：只算本仓库跟踪的文件（`git ls-files`）。`GTED/`、`dsr/`、`DepCCG/`、`SPRING/`
+是并排放置的**另外几个 git 仓库**，`.gitignore` 里写明了，不是本项目的代码——第一版误读进来
+（34 条），已移除。
+
+三组并行读，每组只报"能给出触发输入"的缺陷。严重度 H/M/L。
+
+> 2026-11-17 由**第二部分**逐条复核（复核时含 `GTED/`、`dsr/` 共 76 条：43 条按原样成立、33 条机制成立但触发条件/数字/严重度要改、0 条凭空；其中 34 条属于那两个项目，已随范围修正移除，剩 42 条）。**下面已按复核改正事实错误**。
+
+**已经修掉的批次**（按第二部分的顺序）：
+
+| 批次 | 内容 | 提交 |
+|:--|:--|:--|
+| 1 | `scripts/` 的语料销毁链（下载跳过依据、CSV 与检查的退出码、失败记录合并） | `e27f3a4` |
+| 2 | `roles.py --reanchor`（缺表算未核对、rc 2、报告、meta、7 条标记）与 `--check-answers` 变成门 | `40037c9` |
+| 3 | `verify_formulas.py` 从"永远 0"变成门（并入 `side_conditions`、大小写、控制符号、`allow` 不再免死、重复 id） | `ce0984c` |
+| 5 | `roles.py` 答案核对（无 paper 不套用、无 formula 不比、`unsure` 不被覆盖、重复答案、形状、少表报错）＋一次性迁移 | `0249b48`、`3410d70` |
+| 6 | `lexicon.py` 分支划分（`\tag`/`\hspace` 的参数不再按数学解析、`\colon` 声明、`\intertext`） | `721c78a` |
+| 8 | `lexicon.py` 答案优先级（论文自己的声明赢过旧答案，覆盖可见）与未知构造键可见 | `a1c3487` |
+| 11 | `scripts/` 原子写（`meta.json`、`works.jsonl`、失败记录）、id 过期跳过、路径不再写死 `~/gted` | `529d6da` |
+
+| 11 尾巴 | `lexicon`：未知控制符号进"报告"名单、`\not` 否定后一个关系、`!` 是后缀、区间条件不再算公式；`roles`：定义句的列表容忍逗号/and/with、重复 sid 定位、分组键带上下文 | `be669ba` |
+
+**还剩**：批次 4、7–10 属于 `GTED/`、`dsr/`（不是本仓库，不做）；`二.6`
+（`_find` 的左边界 `(?<!\w)` 太严，`AFMATH207` 认不出）在真实语料上不触发——
+只在把两篇的句子拼在一起时出现，改边界的风险大于收益，**只记录不改**。
+
+---
+---
+
+### 一、`lexicon.py` 与 `verify_formulas.py`（15 条）
+
+1. **H** `verify_formulas.py:132`：`return 0`——**它打印，但永远不会失败**。实测
+   `python3 verify_formulas.py nlprep/out` 打印 `numbers lost: 1` / `commands lost: 2`，
+   退出码仍是 0。注意那两条证据来自 `out/` 里**冻结的旧产物**（Norin MATH175）；
+   当前代码会把那个区间条件放进 `side_conditions`，而检查只合并 `text_slots`，
+   **照现在的代码这条会变成误报**——所以修法是先合并 `side_conditions` 再开门。
+2. **H** `verify_formulas.py:92-99`：`cl = c.lower()`——命令名按小写比较，**字母根本不比**。
+   `\Delta`/`\delta`、`\Gamma`/`\gamma`、`\Pi`/`\pi` 是不同的对象。实测
+   `\Delta x` → `\delta x` 报"0 丢失"；`x=1` → `y=1` 也通过。docstring 里"有损改写无法满足的
+   两条不变量"对大小写和字母不成立。
+3. **H-M** `verify_formulas.py:34`：`CMD_RE = re.compile(r"\\([A-Za-z@]+)")` 只认控制词，
+   **控制符号从不检查**（`\{ \} \% \& \, \; \| \_ \#`）。实测 `\{x\}` → `x` 报"0 丢失"：
+   一个集合变成了它的元素。定界符是内容。
+4. **M-H** `lexicon.py:336-343`（341 行 `self._arg(ctx)`）+ `398-401`（`_ident` 在还不知道参数是散文
+   之前就记录）+ `data/latex_lexicon.json:101-102`（`hspace`、`tag` 在 `separator`）：
+   **分隔符命令的参数被当数学解析**，于是标签/散文变成论文符号和并置问题。语料证据：
+   - `out/arXiv-2610.02325v1` MATH99 `\tag{WPIC} Z_1(T;F):=...` → 符号 W,P,I,C，并置 `W · P`、`P · I`；
+     MATH1209 `\tag{VII}` → `V · I`、`I · I`；提交的 `paper_lexicon.json` 里有
+     `"W · P": {"reading": "label", "source": "llm"}`——**模型被问过标签字母的数学含义**，答案进了共享空间。
+   - `out/arXiv-2412.10879v2` MATH826 `...\hspace{0.5cm}...` → 幻影符号 `c`,`m` 和并置 `"c · m"`
+     （提交的读法是 "multiply"）。`\operatorname`/`\label` 走 `_raw_arg`（146-167）不受影响，
+     所以问题在分支划分，不在表。
+   （另外 `textup/textsl/textsf/texttt/textnormal` 在 `separator` 里但**不在 `arity`**，
+   一旦有一个活到这一步，它的参数连消费都不会被消费，字母直接成为顶层因子。）
+5. **M** `lexicon.py:409-415`（`if item["t"] == "break" and item["k"] == "colon":`）+
+   `data:101`（`"colon"` 在 `separator`）：`:` 是 chars→colon，但 `\colon` 是 separator，
+   所以最地道的写法 `f\colon A\to B` **什么都不声明**。实测：`f\colon A\to B` + `f(x)=0` →
+   并置 `f (…` 读法 None（仍 open）；写成 `f: A\to B` 则是 `apply`、`source=arrow_decl:F1`。
+   自测（752 行）只用了裸 `:`，所以测不到。当前 4 个语料没有这种写法，属结构缺陷。
+6. **M** `lexicon.py:530-544`（冲突写在 540-542）：**过期答案静默盖住论文自己已经确定的读法**，
+   `conflict` 写进文件但从不打印。实测：第一轮 `p(x)=0` 答 `label`；第二轮加上 `p: A\to B`，
+   读法仍是 `label`/`llm`，`conflict: "arrow_decl:F1 says apply"`，而
+   `summary["settled_by_paper"]` = 0（报告说"论文定的：0"）。`merge_answers`（677-680）又拒绝改
+   arrow_decl 条目——两条优先级规则互相矛盾。
+7. **M** `verify_formulas.py:38-56`：`rewritten_names()` 给**任何** action 的已答名字发免死金牌，
+   包括 `action: "allow"`（62 个全局里 48 个、**296** 条按篇里 218 条）以及全部 `L.FORMAT_CMDS`。
+   "allow" 意思是"保留这条命令"，它必须出现。实测 `\End(A)` → `(A)` 报"0 丢失"。
+   另外 `answers["papers"]` 不分 pid 合并，**一篇的答案会给所有篇的同名命令免死**。
+8. **L-M** `verify_formulas.py:79-82`：数字从 `expanded` **加上每个 `text_slots[].raw`** 里数。实测
+   `raw: x^2`、`expanded: x`、`slots: [{"raw":"2"}]` 通过——被删掉的指数只要在槽文本里活着就算保留。
+9. **L** `verify_formulas.py:66`：`glob(run/*/formulas.json)` 只有一层，且没有"什么都没检查"的保护：
+   指向一篇论文目录时打印 `papers=0 records=0`、四个 0、**exit 0**。`records=%d` 打印的是文件数
+   （`out` → "records=4"，实际 **6,975** 条记录）。
+10. **L** `verify_formulas.py:70`：`{r["id"]: r for r in recs}`——重复 id 静默折叠，被遮住的那条
+    既不查孤儿也不查引用。
+11. **L** `lexicon.py:131`（`return self.lex.csym.get(name, "literal")`）+ 380-383：**未知控制符号
+    被猜成标识符**，永远不进 `unknown_commands`（它只收控制词；393 行注释还写着"报告它，不要猜"）。
+    实测 `x\/y` → 符号 `x`、`\/`、`y` 和并置 `x · \/`、`\/ · y`。
+12. **L** `lexicon.py:167`（`"".join(out)`）+ 349-354：算子名参数无分隔拼接、控制符号原样保留：
+    `\operatorname{arg max}` → `argmax`，`\operatorname{arg\,max}` → `arg\,max`。
+    **合并本身是对的**（数学模式下空格就被忽略）；只有 `arg\,max` 与 `argmax`
+    分成两个键是外观问题。
+13. **L** `lexicon.py:452-454` + 553：每个区间条件都被当成又一条"公式"追加，`summary["formulas"]`
+    （打印成"formulas scanned"）每有一个区间条件就多算一条；`f.get("expanded") or ""` 让只有 `raw`
+    的记录被当空公式扫描，且不报警。
+14. **L** `lexicon.py:668-672` + 892：不存在的键算作"skipped"，而 judgements 路径把 `_skipped`
+    整个丢掉。`construction_key` 一变，所有提交的判断会被丢弃，运行时仍打印 "written"；
+    "未知键"与"已答过"不可分。
+15. **L** `lexicon.py:300-304` + `data:110`（`"not"` 在 ignore）、`data:146`（`"!"`→postfix）：
+    `\not` 与 `!` 被吞掉。真实语料 `out/quasimap` MATH549 `\xi_4 \not\in \mathfrak H_{4,4}`、
+    MATH559 都判成普通 `\in`（因为关系不落盘，今天看不出）。
+
+**读下来是干净的**：并置表的种类词表与 `_step` 产出的分类一致；`rule()` 里没有通配行遮住后面的
+具体行（1-6 行一侧是 `*`，7-11 行只认 ident 在左）；`commands` 的每个类别都被 `_step` 处理；
+`commands` 里没有重名（否则 `Lexicon.__init__` 会抛）；`\left|…\right|`、`\right.`、`\left.`、
+花括号透明、`\frac12` 的数字拆分、`\operatorname*` 行为都正确；`lexicon --self-test` 通过。
+
+
+### 二、`roles.py`（15 条；1、2 是数据销毁级）
+
+1. **H** `:544-547`（`data = index.get(paper or "")`；`if data is None: dropped...`）+
+   `:592-603`（无条件 `doc["items"] = kept`）+ `:604-611`（`report_path` 才写报告）+
+   `:507-511`（只索引 `run_dir/<paper>/`）：**`--reanchor` 会把"这篇没有输出"当成"答案过期"，
+   把整篇的答案删掉**，而且报告是可选的。实测（只读 dry run）：
+   `python3 nlprep/scripts/roles.py --reanchor --run nlprep/out --dry-run` →
+   `answers: 125 | kept as they were: 35 | re-anchored: 0 | dropped: 90`，
+   理由全是 "no formulas.json/sentences.jsonl for this paper"。把 `--run` 指错（`out/`、
+   `out/quasimap`）而不加 `--dry-run`，库就被改写成只剩 35 条人答，**90 条没了**，
+   而且只打印前 5 条。`--dry-run --report X` 也不写报告。
+2. **H** `:236-238`（`if paper and item.get("paper") and item["paper"] != paper`）+
+   `:245-249`（`stored` 非空才比对）：**没有 `paper`/`formula` 字段的答案会套到任何一篇上**。
+   仓库里的运行内答案文件正是这种（`out/quasimap/judgements_roles.json`：93 条，只有
+   `fid`/`answer`/`introducer`/`source`）。实测：
+   `roles.py out/Norin_Antipodal-2/... --merge-answers out/quasimap/judgements_roles.json`
+   按"碰巧同号"应用了 10 条到 Norin、0 条被拒、无警告：quasimap 的 MATH16 `constraint`
+   落到 Norin 的 MATH16（`2\le n\le6`，本应是 proposition）；MATH146/249/260（role 是 term）
+   被改成 constraint。同一批文件也绕过了 39c06e1 的 `formula` 守卫。
+3. **M-H** `:250-252`（`if only_unset and fid in roles ...`）+ `:253`：`roles` 只按 `fid` 做键，
+   **多篇答案集会静默丢答案**。实测 `apply_answers({}, data/judgements_roles.json items)` →
+   应用 120 条、**静默跳过 5 条**：MATH15/121/198/804/805 各自被两篇答过
+   （MATH804：0708.2512 的 `m=1` 是 constraint，2206.12386 的 `E_\varepsilon=...` 是 proposition）。
+   `only_unset` 时先到先得，不设时后到覆盖；没有重复报告。自测 `:411-413` 反而**祝福**了这条路径。
+4. **M** `:731-741`（`was = ... (v.get("formula") or "")`；`if was and now and was != now`）：
+   仓库里 4 个 `out/*/roles.json` 的 `formula` 字段全是 0 条（0/35、0/38、0/18、0/93），
+   所以这个"沿用旧答案前先比对"的守卫**永远不会生效**。上游改了文本、id 没变时，旧的 `final`
+   被保留，`pending`（`:787-788`）又把这条候选当成"已答"，于是问题也不导出。
+5. **M** `:102-104`（`STIPULATES_RE = ... \s*[.,;:]?\s*$`）+ `:109-119` + `:128`：
+   `defined_here` 是整句正则、全有或全无，**大部分"赋值式定义"的公式仍然会变成候选**。
+   实测：`We put MATH1504, MATH1505, MATH1506, and MATH1513.` → `set()`（牛津逗号）；
+   `We put MATH1, and MATH2.` → `set()`；`Define MATH76 and MATH77, with MATH78.` → `set()`。
+   当前运行里有 20 个候选的 id 就紧跟在 put/set/write/define 之后（Norin 的
+   MATH39/52/76/121/200/202；quasimap 14 个），而 86-115 行说这类"绝不能成为候选"。
+   冻结数据里 Norin MATH76 就是 `Define ...` 的宾语、已经被问过；1512.07573 的 MATH1205
+   来自 `Put <<MATH1205>> (...)`。
+6. **L-M** `:54-55`（`re.search(r"(?<![\w])%s(?!\d)" % ...)`）+ `:58-62` + `:65-71`：
+   `_find` **有**左边界 `(?<![\w])`，问题是**太严**（`AFMATH207` 的 `F` 是 word 字符，
+   所以 `MATH207` 认不出来）；`mark_sentence` 找不到时**原样返回、不打标记**。真实句子里有
+   `AFMATH207AFMATH208`（`out/arXiv-2412.10879v2` s146）和 `theoryREF30`（`out/quasimap` s90）。
+   处在那里的候选，导出项的 `sentence`/`window` 里没有 `<<...>>`，`preceding_words` 返回 `[]`
+   → group 变成 "(start) | <symbol>"。今天只有"不在任何句子列表里"的 id 会中，尚未影响候选。
+7. **L-M** `:158`（`order = {s["sid"]: k for k, s in enumerate(sentences)}`）+ `:160`
+   （`k = order.get(sent["sid"], 0)`）：sid→下标映射会把重复 sid 折叠，**公式自己那句可能不在窗口里**。
+   实测：`sentences.jsonl` 里 `s1` 出现两次（候选在第一条、另一条 `s1` 在最后）→
+   `window == ['Note MATH3.', 'Then MATH3.']`，目标句缺失且没标记，而 `item["sentence"]` 是有标记的。
+   `0` 这个默认值还把"sid 根本不存在"藏起来。
+8. **M** `:306-465` 自测**测不到窗口、导出、定义排除**。实测用 monkeypatch：
+   `anchor_window = lambda *a, **k: []` → 仍 rc 0；`defined_here = lambda t: set()` → 仍 rc 0；
+   调用计数显示 `export_todo`、`reanchor`、`_run_index`、`skeleton`、`_target_at_marker`
+   **从未被调用**。空转的检查：`:385-388`（相同构造同 group）对任何忽略 fid 的键都通过
+   （只有常数 `group_key` 会被 `:346` 的 with/that 子串检查抓住）；`:398-401`
+   （"论文是条目的一部分"）读的是 `:172` 刚写进去的字面量 `"paper": paper`，不可能失败。
+9. **L-M** `:640-646` + `:663`（`return 1 if bad else 0`）：`check_answers` 对**从没比对过的答案**
+   退出 0。实测 `--check-answers out/*/formulas.json` → `answers 125 | identical 35 | mismatched 0 |
+   papers without a table 90`，rc 0。自测 `:438-456` 只喂了有表的那种。
+10. **L** `:250` 的 `only_unset` 会覆盖冻结的 `unsure`（只看 `final`）。实测
+    `{"MATH5":{"final":None,"unsure":True}}` + 一个 `proposition` 答案 → applied 1、final 变成
+    proposition。自测 `:374-375` 只覆盖 `final` 那条。
+11. **L** `:129-138`、`:187-189`、`:248-252`：重复答案/重复条目静默通过。实测
+    `formulas: ["MATH2","MATH2"]` → 两条同 fid 的条目，`blocks` 里列两次；合并文件里同 fid 两条
+    都会应用，先/后取决于 flag，不报冲突。
+12. **L** `:78-83`（key = 前两个词 + `top_relation.symbol`）+ `:289-294`：group 键会把不相关的公式
+    并到一起，冲突报告因此不可靠。Norin 候选里的真实碰撞：`and put | =` 覆盖
+    MATH39(s49)、MATH121(s106)、MATH202(s154)；`choose | ≥` 覆盖 MATH38 与 MATH128；
+    `_find` 定位不到的 id 全落在 `(start) | <symbol>`。于是**假冲突**出现，真冲突也定位不到。
+13. **L-M** `:236-238`、`:714-718`、`:752`（`os.path.exists(judgements)`）、`:755`
+    （`_skipped` 被丢弃）、`:758`（`if applied:` 才打印）：paper 键可能是错的或空的，被跳过的答案
+    不报告。实测模块 docstring 里自己那条命令
+    `roles.py out/formulas.json out/sentences.jsonl` 得到 paper="out" → 125 条全部 skipped
+    （applied 0、skipped 125），一句话都不打。`--paper-id ""` 让守卫失效；
+    `--judgements` 路径拼错则静默忽略。
+14. **L** `:592-597` 只更新 `meta["items"]`；提交的数据里 items=125，而 `meta.papers` 求和是 145、
+    `meta.answers` 说 98+47=145。`:560-563` 在 `target == fid` 时直接保留、不检查 `<<...>>` 里的 id；
+    `_target_at_marker`（`:492-501`）只用序号。提交的 125 条里**有 7 条的标记 ≠ fid**
+    （2206.12386 的 MATH804/805/687/688/286/287、2307.14871 的 MATH198）；`--check-answers`
+    从不读 `sentence`。
+15. **L** 类型假设不一致：`:133`（`f.get("expanded") or f.get("text")`）放过了只有 `text` 的记录，
+    接着 `:178` 的 `shape(f["expanded"])` KeyError；`:514`、`:720-723` 假定 formulas.json 是 list，
+    而 `check_answers`（`:632-635`）与 `ask_roles`（`:49-50`）接受 dict 形状。
+
+**这一组的结论**：真正没被审过的部分里，最实的是 **5（定义句识别不全，20 个不该问的候选被问了）**、
+**6/7（句子定位与窗口）**、**8（自测测不到关键路径）**、**11/12（重复与分组的假冲突）**；
+但**最该先修的是 1 和 2**——它们能一次毁掉 90 条答案。
+
+
+### 三、`scripts/`（12 条）
+
+1. **H** `fill_failures.py:25` + `download.py:116`：**所有**失败原因（429/403 耗尽、120s 超时、解压错误、
+   磁盘错误——`download.py:169` 不记错误码）都被写成 `"arxiv source unavailable (e-print 404)"`；
+   而它建出的 `meta.json` 让 `download.py:116`（`if not os.path.exists(.../meta.json)`）**永远跳过**这篇。
+   一次瞬时 503 就变成一篇永久排除、原因还是假的、无法恢复的论文。
+2. **H** `fill_failures.py:27`：`json.dump(meta, open(<final>/meta.json,"w"))` 在**最终路径**上非原子
+   （`download.py` 用 `.part`+rename）。中断留下截断 JSON，而那正是 `download.py:116` 信任"完整"的路径；
+   `make_index.py:17`/`check.py:9` 的 `json.load` 无保护 → 一个坏文件中止整个索引构建和整个检查。
+3. **H** `harvest.py:62`（`with open(out_path, "w")`）：`works.jsonl` 逐期刊**原地截断**写入；
+   `get()` 重试 5 次后抛异常且无 handler。一次 OpenAlex 500 中途失败 → 只剩前 N 个期刊、
+   上一版文件已被毁、`harvest_summary.json`（107）永远不写。没有 tmp+rename、没有检查点。
+4. **H** `download.py:116` 与目录状态：`newarticle` 里 **0 个** `meta.json`（真正的索引是仓库根的
+   `meta.jsonl`，这些脚本都不读），所以 `todo` = 全部 5,640 个 id，每个成功都 `rmtree(jdir)`+rename
+   （153-155）→ **重跑一次就把 5,614 个论文目录全部删掉重解压**（另两个是 `format_survey`、`prep`）。另外 `make_index.py:39`
+   `fieldnames=list(rows[0].keys())` 在 0 行时抛 IndexError，而不是写表头。
+5. **M-H** `download.py:192-193`：`failures.txt` 原地 `"w"` 打开、无 try/finally；`fails` 只覆盖本轮
+   `todo` → `download.py 50`（118 行）会**擦掉其他所有待处理论文的失败记录**；中断则留下空文件或
+   上一轮的旧列表，而 `fill_failures` 会照它去改错的 id。证据不成立：`failures.txt` 本来就不存在，对所有 id 都是"无记录"；那 26 个在
+   `meta.jsonl` 里都有交代（3 个 e-print 404、3 个只有 PDF、20 个清理时删了目录）。
+6. **M** `download.py:73, 82`：成功靠字节嗅探——坏 gzip → `raw = b""`（60）→ 73 行把**仍是 gzip 的字节**
+   当 `main.tex` 存；HTML/反爬/非 tar 载荷 → 82 行当 `main.tex` 存。两种都会让
+   `tex=["main.tex"]` → `has_tex` True（158）、计入成功、永不重试。
+7. **M** `make_index.py:9-19`（与 `check.py:5`）：`.part` 目录里有完整的 `meta.json`（151 行写入、
+   155 行才 rename），只在 except 分支清理（171），SIGKILL/KeyboardInterrupt 会留下
+   `<id>.part` → 产生与真实 `arxiv_id` 重复的**幻影行**；根扫描还把
+   `newarticle/format_survey` 与 `newarticle/prep` 当成论文。
+8. **M** `check.py` **对"没有东西可查"不失败**：0 个 `meta.json` 时打印
+   `papers_with_tex=0 no_documentclass=0` 并 exit 0（坏 JSON 或根目录不存在时它会抛
+   traceback、exit 1，只是报错里不带文件名）；`bad[:20]` 截断且不落盘；
+   9-11 行 `if not m["tex_files"]: continue` 恰好跳过 `fill_failures` 那些论文，
+   所以全失败语料会打印 `papers_with_tex=0 no_documentclass=0`。9 行的无保护 `json.load`
+   是唯一会报错的路径，而那时它什么也不报。
+9. **M** 写死 `~/gted`：`download.py:4`、`make_index.py:4/37`、`check.py:3`、`fill_failures.py:4`，
+   而 `works.jsonl` 是相对 `WORK` 的（`download.py:6`、`harvest.py:59`、`fill_failures.py:7`）。
+   换个检出位置或用户 → 读 A 处的 id、往 `~/gted/newarticle` 下载；`download.py:110`
+   `makedirs(OUT, exist_ok=True)` 会**静默造出一个空语料**而不是报错。
+10. **M** `make_index.py:37-39/51-52`：写的是 `~/gted/newarticle_index.csv`，**从不写**
+    `newarticle/manifest.tsv`（**存在**：从初始提交就被跟踪，5,615 行 6 列含 `root_tex`，
+   由 `newarticle/prep/make_manifest.py` 生成；`measure`/`pending_names`/`env_growth`/
+   `survey_formats` 读的就是它）；`"w"` 截断非原子，短 CSV 看起来也完整；
+    不记行数；`missing`（26 个 id）只打印前 20 个 → 清单不完整对消费者不可见。
+11. **L-M** `harvest.py:74-76`：去重按 `w["id"]`，但 `cnt+=1` 在检查前、`arx+=1` 在检查后 →
+    每期刊计数含重复、`with_arxiv` 不含；交叉列出的论文只写在第一个期刊下。
+    `download.py:142`/`fill_failures.py:22` 把 `journals` 建成 list 期待重复，实测 0 个 id 有 >1 条记录，
+    所以它永远是长度 1。
+12. **L** `fill_failures.py:15` `by_id[aid][0]`：`failures.txt` 过期或异常串多行（`download.py:169`
+    写 `%s`，193 行按行拼）→ KeyError 中止整个填充；`harvest.py:107` 在不关闭的 handle 上 dump；
+    `harvest.py:95` 死代码 `cursor = None`、99-100 的 `page > 50` 把每期刊静默截断在 1 万条；
+    `make_index.py:26` 作者名为 null 时 `"; ".join` TypeError（当前 0 例，潜在）；
+    `download.py:154-155` 先 rmtree 再 rename 是两步非原子切换。
+
+**结论**：这 5 个文件没有一个是干净的；`check.py` 最主要的缺陷是**它不会失败**。
+
+---
+
+### 汇总
+
+三组共 **42 条**（`lexicon`/`verify_formulas` 15、`roles` 15、`scripts` 12，
+其中若干条同源）。按"会不会毁掉数据或让错误结果看起来正常"排前七：
+
+| # | 位置 | 后果 |
+|--:|:--|:--|
+| 1 | `roles.py --reanchor`（二.1） | `--run` 指错就删掉 90/125 条答案并写回文件；实测 dry run 复现 |
+| 2 | `roles.py` 无 paper/formula 的答案（二.2） | 按碰巧同号套到别的论文：quasimap 的答案改掉了 Norin 的 term |
+| 3 | `scripts/fill_failures.py:25` + `download.py:116` | 一次瞬时 503 被写成"e-print 404"并**永久跳过**该论文 |
+| 4 | `verify_formulas.py:132` | 检查器永远 exit 0；实测它已经在 `out/` 上报出 1 个数字、2 个命令丢失 |
+| 5 | `lexicon.py:341` + `data:101` | `\tag{WPIC}`、`\hspace{0.5cm}` 的参数被当数学，标签字母进了符号表，还被问过读法 |
+| 6 | `verify_formulas.py:34/92` | 只比控制词、且按小写比：`\Delta`→`\delta`、`\{x\}`→`x` 都通过 |
+| 7 | `roles.py --check-answers`（二.9） | 90 条"没有表可比"的答案不比对，退出码仍是 0 |
+
+**共同模式**：失败被当成"没有"/"不同"/"不能比"，于是错误的结果看起来像正常结果。
+"检查不会失败"出现了三次（`scripts/check.py`、`verify_formulas.py`、`roles.py --self-test`），
+"写的东西没人读"出现了两次（`roles.json` 的 `formula` 字段、`verify_formulas` 的退出码）。
+
+**这轮没改任何代码**；下一步按上表顺序修，每条仍走"探针跑红 → 改 → 验收 → 提交"。
+
+---
+
+## 第二部分：对那 42 条的复核
+
+
+2026-11-17。对**第一部分**（HEAD `c57958f`，当时含 `GTED/`、`dsr/`，编号合计 76 条）逐条核对；其中 34 条属于那两个项目，判完即随范围修正移除。**只读，仓库文件一个没改**，跑完 `git status --short` 为空。
 
 方法：五个区域各起一组，读代码、用最小输入复现、判定、给修法与"先红后绿"的验收探针。实验都在 `/tmp/ra1`…`/tmp/ra5` 的副本里做；GTED 与 dsr 缺的包（vllm、openai、apted、kimina_client 等）用进程内桩替换；没联网、没启动 Lean/LLM、没跑 `killall`；`/tmp/run20sb` 只读。
 
@@ -8,7 +289,7 @@
 
 ---
 
-## 一、结论
+### 一、结论
 
 | 区域 | 条数 | 对 | 部分对 | 错 | 无法验证 |
 |:--|--:|--:|--:|--:|--:|
@@ -32,7 +313,7 @@
 
 ---
 
-## 二、报告需要更正的事实
+### 二、报告需要更正的事实
 
 | 位置 | 报告的说法 | 实际 |
 |:--|:--|:--|
@@ -53,11 +334,11 @@
 
 ---
 
-## 三、逐条判定
+### 三、逐条判定
 
 表中"证据"只写复核时**实跑出来的**关键输出；每条都已在副本上重跑过报告标了"实测"的部分。
 
-### 3.1 `lexicon.py` / `verify_formulas.py`（15 条：对 14 / 部分对 1）
+#### 3.1 `lexicon.py` / `verify_formulas.py`（15 条：对 14 / 部分对 1）
 
 | # | 判定 | 严重度 | 证据（实测） | 修法与探针 |
 |--:|:--|:--|:--|:--|
@@ -79,7 +360,7 @@
 
 **"读下来是干净的"一段：基本成立，但要加两点保留。** `rule()` 的行序核对过（一侧是 `*` 的 1-6 行不遮 7-11 行）；并置表覆盖 `_step` 产出的全部因子种类；每个 commands 类别都有分支；`--self-test` 实测通过。保留：① "花括号透明"本身没错，但它正是 #4 里 `textup` 类命令参数泄漏的通道（缺 arity 时 `{ab}` 被当透明组）② self-test 只用裸 `:` 测声明，覆盖不到 #5。
 
-### 3.2 `roles.py`（15 条：对 10 / 部分对 5）
+#### 3.2 `roles.py`（15 条：对 10 / 部分对 5）
 
 | # | 判定 | 严重度 | 证据（实测） | 修法与探针 |
 |--:|:--|:--|:--|:--|
@@ -101,7 +382,7 @@
 
 **"最该先修的是 1 和 2"**：基本成立，但改两点——1 排第一没问题（唯一能静默缩减答案库的路径，误把 `--run` 指错就触发；不过 git 能恢复）；2 不是"数据销毁级"，**该与它并列第二的是 4**，因为 4 在正常操作下就触发。2 与 4 根因相同（把"没有 formula 文本"当成"已核对"），应一起修。
 
-### 3.3 `GTED/`（17 条：对 5 / 部分对 12）
+#### 3.3 `GTED/`（17 条：对 5 / 部分对 12）
 
 | # | 判定 | 严重度 | 证据（实测） | 修法与探针 |
 |--:|:--|:--|:--|:--|
@@ -125,7 +406,7 @@
 
 **"没有发现"一段：基本成立，补两点。** `node_retry_counts` 每轮每条重建属实；`_MODEL_CONFIGS_RAW` 是浅拷贝但 `sampling_params` 另拷了一份，`template_args` 没拷也没被改；`generate_batch` 按提交顺序取结果，对齐正确（这与 #10 不矛盾：#10 错在**投票文件的持久化顺序**，不是 `generate_batch` 的返回顺序）。补充：① 所有本地+全局修复共用一个 logger（#17），按顺序跑无害 ② `Compiler.compile` 按下标对齐 Kimina 返回结果，是否保序取决于 `kimina_client`，本机没装该包，**这一点无法验证**。
 
-### 3.4 `dsr/`（17 条：对 8 / 部分对 9）
+#### 3.4 `dsr/`（17 条：对 8 / 部分对 9）
 
 | # | 判定 | 严重度 | 证据（实测） | 修法与探针 |
 |--:|:--|:--|:--|:--|
@@ -149,7 +430,7 @@
 
 **"没有发现"一段：基本成立。** `node_retry_counts` 每轮每条重建；`_MODEL_CONFIGS_RAW` 浅拷贝但 `sampling_params` 另拷；`generate_batch` 按提交顺序回填。补两点：共用 logger（#17）；Kimina 返是否保序取决于 `kimina_client`，未装该包，无法验证。
 
-### 3.5 `scripts/`（12 条：对 6 / 部分对 6）
+#### 3.5 `scripts/`（12 条：对 6 / 部分对 6）
 
 | # | 判定 | 严重度 | 证据（实测） | 修法与探针 |
 |--:|:--|:--|:--|:--|
@@ -170,11 +451,11 @@
 
 ---
 
-## 四、修复批次
+### 四、修复批次
 
 按"会毁掉什么"排，不按报告的编号排。每批内仍是**先写探针跑红 → 改 → 验收 → 提交**。
 
-### 批次 1：会毁掉不可恢复资产的（最先）
+#### 批次 1：会毁掉不可恢复资产的（最先）
 **五.4 + 五.10 + 五.8**，一个 PR。
 - `download.py:116` 跳过依据改 `os.path.isdir(jdir)`；`OUT` 有目录但无 meta.json 时拒绝运行；加 `--force`。
 - `make_index` 0 行时非零退出且**不打开 csv**；写 csv 改 tmp+replace。
@@ -182,48 +463,48 @@
 - 同步改 `.gitignore` 与 README:61 的错误说法。
 - 语料目录不在 git 里，唯一一条真正无法回退的路径。
 
-### 批次 2：`roles.py --reanchor`
+#### 批次 2：`roles.py --reanchor`
 **二.1 + 二.9 + 二.14**。缺表算"未核对"、rc≠0、报告总是写；写回时重算 meta；修 7 条标记≠fid。这是唯一能静默缩减答案库的路径（git 可恢复）。
 
-### 批次 3：`verify_formulas.py` 从"永远 0"变成门
+#### 批次 3：`verify_formulas.py` 从"永远 0"变成门
 **一.1 + 一.9 + 一.10**，再做 **一.2 + 一.3 + 一.7**，最后 **一.8**。
 - 硬性顺序：**先把 `side_conditions` 并入 `exp`，再让检查失败**，否则一开门就是误报。
 - 一.2/一.3/一.7 三处白名单收紧实测在 20 篇与 `out/` 上都是 0 新增，不会重演 HANDOVER:202-206 记录的那种大量误报。
 - 字母多重集比对**不要**同批做门（20 篇会多报 24 条）。
 
-### 批次 4：GTED 的已发布数字
+#### 批次 4：GTED 的已发布数字
 **三.2 + 三.14**，然后 **三.10**。分数写到 `TreeSimilarer` 读的位置、赢家写回 `accuracy.json`（不先修这个，后面的修复都不会反映到结果里）；投票按题目对齐，并**据此更正已发布的 minif2f `majority_vote`（0.683/0.397 → 0.668/0.368）**。
 
-### 批次 5：`roles.py` 的答案核对
+#### 批次 5：`roles.py` 的答案核对
 **二.2 + 二.4**（同一根因：把"没有 formula 文本"当成"已核对"），加 **二.3 + 二.11 + 二.13 + 二.10**；每处按 **二.8** 补一条自测。附一次性迁移：给 `out/*/judgements_roles.json` 补 paper 与 formula。
 
-### 批次 6：`lexicon.py` 的分支划分
+#### 批次 6：`lexicon.py` 的分支划分
 **一.4 + 一.5**（同一根因：`separator` 同时装了"参数是散文的命令"和 `\colon`）。最好在 json 里拆成三类：colon、参数原样跳过、参数按数学解析。修完清理已提交的污染答案（`W · P`、`c · m`）。再 **一.6 + 一.14**（答案合并的优先级与可见性）。
 
-### 批次 7：GTED 基础设施失败三态化
+#### 批次 7：GTED 基础设施失败三态化
 **三.3 + 三.4 + 三.11 + 三.16**。infra 失败单独计数、不计成 different；`sys.exit` 换 raise；超时不无限循环；捕获 stderr。
 
-### 批次 8：GTED hover/建树失败显式化
+#### 批次 8：GTED hover/建树失败显式化
 **三.1 + 三.5 + 三.7 + 三.8**。空树、TBD、None 都记为 failed，不能互判满分。
 
-### 批次 9：GTED 三.6 单独一个 PR
+#### 批次 9：GTED 三.6 单独一个 PR
 **先固定基线**：用当前代码从存档 extract 重算，只有 102/205 与 34/93 与存档一致，最大偏差 0.41/0.14。改之前先存一份基线，改完对比。
 
-### 批次 10：dsr
+#### 批次 10：dsr
 1. **四.4**（一个逗号）
 2. **四.1**（编译三态，评测端共用）
 3. **四.2**（标签数必须够、先 major/minor 后 perfectly）
 4. **四.3 + 四.5 + 四.9 + 四.12**（同一原则：解析失败必须显式报出，不能当"没有"也不能当内容）
 5. **四.6 + 四.8 + 四.10 + 四.11**（修复循环：加上限、去随机、同步 `fl_*`、按行列换算偏移）
 
-### 批次 11：原子写与杂项
+#### 批次 11：原子写与杂项
 - 五.2 + 五.3 + 五.7（tmp+replace）；五.1 + 五.12 + 五.5（failures.txt 链路）；五.9 + 五.11。
 - 一.11、一.13、一.15；二.5、二.6 + 二.7、二.12、二.15。
 - 三.9、三.12、三.13、三.15、三.17；四.7、四.13、四.14、四.15、四.17。
 
 ---
 
-## 五、不改的、只写文档的
+### 五、不改的、只写文档的
 
 - **四.16**：粘连很可能与上游官方提示词原样一致，**先核实再决定**；当前不动，只加注释。
 - **一.12**：`arg max`/`argmax` 合并是对的；只去掉 `arg\,max` 里的 `\,`，或写进文档。
@@ -235,7 +516,7 @@
 
 ---
 
-## 六、核对方法与可复现
+### 六、核对方法与可复现
 
 | 区域 | 副本 | 替身/限制 |
 |:--|:--|:--|
@@ -246,3 +527,80 @@
 | 五 | `/tmp/ra5/scripts` | `HOME=/tmp/ra5/home`，每次 import 前断言 OUT 在 `/tmp/ra5/` 下；只读统计真实语料 |
 
 五组结束时都确认过 `git status --short` 为空。GTED 与 dsr 没有启动 Lean/LLM/`killall`，没有联网；唯一未核实的点是四.16 与上游提示词的一致性（本环境取不到 HuggingFace 页面）与三.11 的 Kimina 返回顺序（本机没装 `kimina_client`）。
+
+---
+
+## 第三部分：改完之后的 1,312 行再读（15 条）
+
+
+2026-11-17。范围是**被独立读者读过之后才写进仓库**的行，只读、不改：
+
+| 区间 | 文件 | 新增行 |
+|:--|:--|--:|
+| A：审计之后、S1–S9（`048ee67..c57958f`） | `latex2nl.py`（+453/−55）、`normalize.py`（+89/−7） | 542 |
+| B：第一部分之后、11 个批次（`c57958f..HEAD`） | `lexicon.py`、`roles.py`、`verify_formulas.py`、`scripts/` 5 个 | 770 |
+
+两组读者，一组读一段。判据与上一轮相同：只报能给出触发输入的缺陷。
+
+---
+
+### A：S1–S9
+
+
+| # | 位置 | 触发 | 后果 | 修法 |
+|--:|:--|:--|:--|:--|
+| 1 | `normalize.py` `_bracket_doubles` | `Let $x\in[0,1)$ and` 后面跟两段 `$$…$$` | 它用 `skip_control_sequence` 跳 `\in[0,1)`，把 `[` 当成命令参数一路吃到后面的 `]`，**中间的 `$` 全被吞**，`in_inline` 翻转 → 后面所有 `$$` 原样留在正文里（作者抽样：506/4,152 个含 `$$` 的文件受影响；1307.7168 只剩 18/68 个 display） | 新写 `_skip_command`：只跳命令名和星号，**不吃括号组** |
+| 2 | `latex2nl.py` 未标记检查 | `the $k$th power`（占位符粘着单词） | `sent.formulas` 用 `\b` 边界匹配，粘着的 `MATH931th` 进不去 → **用到的记录被报成"没有句子引用"** | 改成按句子文本无边界扫描，与 `verify_formulas` 一致 |
+| 3 | `latex2nl.py` `\DeclareMathOperator` | 导言区声明、正文用 `\Ric` | 声明扫描的是已被 `_drop_meta` 剥掉的 `body`，**这个分支永不命中** | 改扫 `tex`（原始源码） |
+| 4 | `latex2nl.py` `lexicon_functions()` | `$\text{Im}(z)$` | `slot_key` 转小写，函数表返回 `Im`/`Pr`/`Re` 原样 → **三条永远匹配不上** | 表里统一转小写 |
+| 5 | `latex2nl.py` 引用记录 | 只有 `\ref{a}.` 的句子被丢 | REF 记录直接 append 到 `self.formulas`，不进 `_by_id` → **永远标不上 orphan**，`verify_formulas` 判红 | 记录同时登记进 `_by_id` |
+
+### 验收
+
+- 触发器：修前 **0 个 display、4 个 `$$` 残留**；修后 **2 个 display、0 残留**；
+- 真实论文 1307.7168：138 个 `$$` → 85 个 display，**输出里 0 个 `$$`**；
+- 200 篇含 `$$` 的抽样：仍残留 `$$` 的 11 篇，逐条看过都是**源文件里 `$$` 本身没配对**
+  （`$$u\geq 0$`、`\subsubsection{ $$ Proof…}`、`..._k$$ = ...`），不是扫描器的问题；
+- 20 篇：12,160 句 / 33,938 公式，与修前**完全一致**（这 20 篇没吃到这个 bug）；
+- `verify_formulas` 全绿（0 丢失、618 孤儿全标记、rc 0）；`normalize 79/79`、`latex2nl` 自测通过。
+
+
+### B：11 个批次
+
+
+| # | 位置 | 触发 | 后果 | 修法 |
+|--:|:--|:--|:--|:--|
+| 1 | `scripts/download.py` 参数 | `download.py --force 50` | `--force` 占住 `argv[1]`，限额被忽略 → **全量重下 5,640 篇**（我上一批引入的） | 先把 `--force` 从 argv 里摘掉，再取第一个数字参数 |
+| 2 | `download.py` + `fill_failures.py` | 先失败、后成功 | `failures.txt` 只增不减，`fill_failures` 用那行把**已下好的论文**写成 `tex_files: []` + “404” | 本轮成功的 id 从失败记录里删掉 |
+| 3 | `lexicon.py` `\intertext` | `\intertext{for every n} x=1` | 表格把 `intertext` 归为 `ignore`，我的守护写在 unknown 分支里**永不执行**，散文仍被当数学 | 守护同时放进 `ignore` 分支 |
+| 4 | `lexicon.py` `\ldotp` | `a \ldotp b` | `\ldotp` 不吃参数却被列进 raw-arg 表 → **吞掉下一个 token**（`b` 消失） | 从两张表里删掉 |
+| 5 | `lexicon.py` 星号形式 | `x=1 \tag*{WPIC}` | `*` 当成了参数被吃掉，`{WPIC}` 仍按数学解析（W,P,I,C） | 先消费 `*` 再取参数 |
+| 6 | `roles.py` 重复答案 | 第一条过期、第二条正确 | `seen` 在核对前就登记，**正确的第二条被当重复丢掉** | 登记移到所有检查之后 |
+| 7 | `fill_failures.py` 路径 | 仓库不在 `~/gted` | 只有它改成跟检出目录，其它三个仍写死 → 写进第二个语料 | 四个脚本统一 `GTED_NEWARTICLE` / 检出目录 |
+| 8 | `harvest.py` 收尾 | OpenAlex 返回空 | 用**空文件替换** `works.jsonl`（5,640 条），打印 `TOTAL works=0` 并 exit 0 | 结果为 0 时拒绝替换并报错 |
+| 9 | `roles.py --reanchor` | `--dry-run` 且缺论文 | 先报“拒绝写回”再查 dry-run → **预览也要授权**，rc 2 | dry-run 判断提前 |
+| 10 | `make_index.py` | 无 `meta.json` | 打印 “N directories” 用的是 missing 数；退出码 1 与别处 2 不一致 | 数扫描过的目录；统一 exit 2 |
+
+**读者确认干净的部分**：`verify_formulas.py` 新白名单（按篇、区分大小写）在四个 `out/` 上
+0 条新增误报；退出码阶梯可达；`check.py`、`make_index` 原子写、`harvest` 抑制逻辑无可触发缺陷。
+
+**探针**：新增 `probe_b12`（10 条），加上原有 9 组（共 68 条）全绿；其中 3 条探针本身写错了
+（期望值、测试顺序、stub 环境），改正后才真正确认缺陷已修。
+
+
+---
+
+### 汇总
+
+两段 diff 共 2,957 行，读者报 **15 条**，**全部复现、全部修好**：
+
+| 段 | 条数 | 其中高危 |
+|:--|--:|:--|
+| A（S1–S9） | 5 | 1（`\in[0,1)` 吞掉后续 `$$`，影响 506 个文件） |
+| B（11 个批次） | 10 | 1（`--force 50` 变成全量重下） |
+
+**这 15 条没有一条被探针抓到**，包括我写的那 68 条探针：它们测的是"我想得到的行为"，
+而这里的每一条都是"我没想到的输入"——`\in[0,1)`、`--force` 在 argv[1]、`	ag*`、
+粘着单词的占位符、`\ldotp`。这正是逐句读与探针的分工。
+
+修复都带探针（`probe_a` 6 条、`probe_b12` 10 条），加上原有 9 组 58 条，全绿。
