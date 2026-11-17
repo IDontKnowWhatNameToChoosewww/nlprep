@@ -186,6 +186,9 @@ def main(argv: List[str] = None) -> int:
         return 1
 
     lex = N.build_lexicon()
+    if not lex:
+        print("warning: data/latex_lexicon.json is missing or empty, so every "
+              "math command counts as off-lexicon")
     name_map = N.build_name_map(json.load(open(ENV_PATH, encoding="utf-8")))
 
     inv: List[OrderedDict] = []

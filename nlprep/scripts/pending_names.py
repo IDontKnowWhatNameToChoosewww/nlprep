@@ -336,9 +336,7 @@ def do_answer(a) -> int:
           % (cfg["backend"], cfg["protocol"], cfg["model"], len(items),
              a.batch))
     if cfg["key"]:
-        k = cfg["key"]
-        print("  key: %s…%s (%d chars)"
-              % (k[:6], k[-4:] if len(k) > 10 else "", len(k)))
+        print("  key: set (%d chars, not printed)" % len(cfg["key"]))
     else:
         print("  note: %s is empty -- set it in the environment or in "
               "~/.config/nlprep/env" % cfg["key_var"])
@@ -347,14 +345,23 @@ def do_answer(a) -> int:
         print(make_user_prompt(items[:a.batch])[:1500])
         return 0
     by_name = {}
-    asked = answered = rejected = 0
+    asked = answered = rejected = failed = 0
     for i in range(0, len(items), a.batch):
         batch = items[i:i + a.batch]
         asked += len(batch)
-        try:
-            got = ask_batch(cfg, batch)
-        except (urllib.error.URLError, OSError, ValueError) as exc:
-            print("  batch %d failed: %r" % (i // a.batch, exc))
+        got = None
+        for attempt in (1, 2):
+            try:
+                got = ask_batch(cfg, batch)
+                break
+            except (urllib.error.URLError, OSError, ValueError) as exc:
+                if attempt == 2:
+                    print("  batch %d failed twice: %r" % (i // a.batch, exc))
+                else:
+                    print("  batch %d failed, retrying: %r"
+                          % (i // a.batch, exc))
+        if got is None:
+            failed += 1
             continue
         for ans in got:
             if ans["action"] not in N.NAME_ACTIONS:
@@ -390,10 +397,10 @@ def do_answer(a) -> int:
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
     os.replace(tmp, a.answer_with_model)
-    print("asked=%d answered=%d rejected=%d; written back to %s"
-          % (asked, answered, rejected, a.answer_with_model))
+    print("asked=%d answered=%d rejected=%d failed_batches=%d; written back "
+          "to %s" % (asked, answered, rejected, failed, a.answer_with_model))
     print("now run: pending_names.py --merge %s" % a.answer_with_model)
-    return 0
+    return 1 if failed and not answered else 0
 
 
 def do_calibrate(a) -> int:
@@ -415,8 +422,13 @@ def do_calibrate(a) -> int:
         return 2
     P_EMPTY, P_STEP = True, a.step
     global EMPTY_TABLE
+    global EMPTY_TABLE
+    saved = EMPTY_TABLE
     EMPTY_TABLE = True
-    agg = collect(a.step, a.corpus)
+    try:
+        agg = collect(a.step, a.corpus)
+    finally:
+        EMPTY_TABLE = saved
     pool = []
     for name, slot in agg.items():
         if name in truth and slot["examples"]:
@@ -426,13 +438,14 @@ def do_calibrate(a) -> int:
     pool.sort(key=lambda it: (-agg[it["name"]]["count"], it["name"]))
     # a spread over classes rather than only the frequent ones
     picked, seen_cls = [], collections.Counter()
+    cap_cls = a.limit // 8 if a.limit else 40
     for it in pool:
         cls = truth[it["name"]].get("class") or truth[it["name"]]["action"]
-        if seen_cls[cls] >= max(1, a.limit // 8):
+        if seen_cls[cls] >= cap_cls:
             continue
         picked.append(it)
         seen_cls[cls] += 1
-        if len(picked) >= a.limit:
+        if a.limit and len(picked) >= a.limit:
             break
     print("calibrating %s (%s) model %s on %d names TeX decided"
           % (cfg["backend"], cfg["protocol"], cfg["model"], len(picked)))
@@ -825,8 +838,16 @@ def main(argv=None) -> int:
     ap.add_argument("--check-config", action="store_true",
                     help="show which endpoint and key a run would use")
     a = ap.parse_args(argv)
+    if a.step < 1:
+        ap.error("--step must be 1 or more (got %d)" % a.step)
     if a.check_config:
         return do_check_config(a)
+    chosen = [n for n in ("export", "report", "merge", "calibrate",
+                          "answer_with_model")
+              if getattr(a, n.replace("-", "_"), None)]
+    if len(chosen) > 1:
+        ap.error("pick one of --%s" % ", --".join(c.replace("_", "-")
+                                                  for c in chosen))
     if a.export:
         return do_export(a)
     if a.merge:

@@ -109,7 +109,11 @@ def probe(names: List[str], timeout: int = 240, _depth: int = 0) -> Dict[str, st
             with open(log_path, encoding="utf-8", errors="replace") as fh:
                 log = fh.read()
         for m in re.finditer(r"@@NM@@(.*?)@@>>>>(.*?)<<<<@@", log, re.S):
-            out[m.group(1)] = " ".join(m.group(2).split())
+            # a 79-column wrap can land inside a name: "\hype\n r@link".
+            # Joining with a space invented a control word that never existed.
+            body = re.sub(r"(\\)[ \t]*\n[ \t]*", r"\1", m.group(2))
+            body = re.sub(r"[ \t]*\n[ \t]*", " ", body)
+            out[m.group(1)] = " ".join(body.split())
         for n in chunk:
             if n not in out:
                 missing.append(n)
@@ -216,8 +220,9 @@ def scan_tree(dirs: Sequence[str] = TREE_DIRS_DEFAULT) -> Dict[str, Dict[str, st
     """
     found: Dict[str, Dict[str, str]] = {}
     for root in dirs:
-        for dirpath, _dirnames, filenames in os.walk(root):
-            for fn in filenames:
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames.sort()
+            for fn in sorted(filenames):
                 if not fn.endswith((".sty", ".cls", ".ltx", ".def", ".fd")):
                     continue
                 path = os.path.join(dirpath, fn)

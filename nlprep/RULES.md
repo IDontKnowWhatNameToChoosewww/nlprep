@@ -42,13 +42,20 @@
 | `\SavedStyle* (mathstyle placeholder)` | 见表头动作 |
 | `\m@th glued to a letter (\m@thV)` | 见表头动作 |
 | `\ifnum\mathgroup=\X (font test)` | 见表头动作 |
-| `\the<counter>` | 见表头动作 |
+| `\the<counter> (head)` | 见表头动作 |
+| `\the<counter> (tail)` | 见表头动作 |
 | `declared register names` | 见表头动作 |
 | `\big/\Big/\bigg/\Bigg (+l/m/r)` | 见表头动作 |
-| `\ae \oe \aa \o` | 见表头动作 |
-| `\dots \ldots \cdots \vdots \ddots` | 见表头动作 |
-| `\nicefrac / \mfrac -> \frac` | 见表头动作 |
-| `\colonequals / \coloneqq / \eqqcolon` | 见表头动作 |
+| `\ae` | 见表头动作 |
+| `\oe` | 见表头动作 |
+| `\aa` | 见表头动作 |
+| `\dots / \ldots / \cdots` | 见表头动作 |
+| `\vdots` | 见表头动作 |
+| `\ddots` | 见表头动作 |
+| `\nicefrac -> \frac` | 见表头动作 |
+| `\mfrac -> \frac` | 见表头动作 |
+| `\colonequals / \coloneqq` | 见表头动作 |
+| `\eqqcolon` | 见表头动作 |
 | `\SREF -> section sign` | 见表头动作 |
 | `brace group with a unit is a length` | 见表头动作 |
 
@@ -81,7 +88,8 @@
 | 按篇 | `expand` | 5 | 1706.00750:lfloorj, 1811.02461:lRa, 1811.02461:op, 2106.00631:bigcupdot, 2106.05334:lfloorZ |
 | 按篇 | `font` | 17 | 1701.08152:scriptscriptstyleaff, 1809.03803:delimsize, 1904.09434:mathfontb, 2102.08797:itshapeProof, 2103.10137:sffamilyH, 2103.10137:sffamilyIndCoh |
 | 按篇 | `ignore` | 48 | 1309.3267:needspace, 1405.2608:psfrag, 1409.0501:example, 1505.06548:boxrwidth, 1505.06548:boxwidth, 1505.06548:sembox |
-| 按篇 | `unwrap` | 8 | 1811.02461:setP, 1912.12721:cyrs, 2010.02884:stackinset, 2103.04368:widering, 2103.10137:sffamilyE, 2103.10137:sffamilyEis |<!-- END GENERATED -->
+| 按篇 | `unwrap` | 8 | 1811.02461:setP, 1912.12721:cyrs, 2010.02884:stackinset, 2103.04368:widering, 2103.10137:sffamilyE, 2103.10137:sffamilyEis |
+<!-- END GENERATED -->
 
 ## 五、公式里的三个结构性坑（已修，容易复发）
 

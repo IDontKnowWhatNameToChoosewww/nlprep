@@ -35,13 +35,22 @@ REGEX_RULES = [
     (r"\SavedStyle* (mathstyle placeholder)", r"\\SavedStyle[A-Za-z]*"),
     (r"\m@th glued to a letter (\m@thV)", r"\\m@th[A-Za-z]*"),
     (r"\ifnum\mathgroup=\X (font test)", "_resolve_mathgroup_tests"),
-    (r"\the<counter>", r"\\the(?:equation|eqnarray|section"),
+    (r"\the<counter> (head)",
+     r"\\the(?:equation|eqnarray|section|subsection|"),
+    (r"\the<counter> (tail)",
+     r"remark|example)(?![A-Za-z@])"),
     (r"declared register names", r"for name in self.dimension_names"),
     (r"\big/\Big/\bigg/\Bigg (+l/m/r)", r"\\[bB]igg?[lrm]?"),
-    (r"\ae \oe \aa \o", r"\\ae(?![A-Za-z@])"),
-    (r"\dots \ldots \cdots \vdots \ddots", r"\\[lc]?dots(?![A-Za-z@])"),
-    (r"\nicefrac / \mfrac -> \frac", r"\\nicefrac(?![A-Za-z@])"),
-    (r"\colonequals / \coloneqq / \eqqcolon", r"\\coloneq(?:q|uals)?(?![A-Za-z@])"),
+    (r"\ae", r"\\ae(?![A-Za-z@])"),
+    (r"\oe", r"\\oe(?![A-Za-z@])"),
+    (r"\aa", r"\\aa(?![A-Za-z@])"),
+    (r"\dots / \ldots / \cdots", r"\\[lc]?dots(?![A-Za-z@])"),
+    (r"\vdots", r"\\vdots(?![A-Za-z@])"),
+    (r"\ddots", r"\\ddots(?![A-Za-z@])"),
+    (r"\nicefrac -> \frac", r"\\nicefrac(?![A-Za-z@])"),
+    (r"\mfrac -> \frac", r"\\mfrac(?![A-Za-z@])"),
+    (r"\colonequals / \coloneqq", r"\\coloneq(?:q|uals)?(?![A-Za-z@])"),
+    (r"\eqqcolon", r"\\eqqcolon(?![A-Za-z@])"),
     (r"\SREF -> section sign", r"\\SREF(?![A-Za-z@])"),
     (r"brace group with a unit is a length",
      r"\{\s*[-+]?\d*\.?\d+\s*(?:pt|em|ex"),
@@ -178,6 +187,7 @@ def outside(run: str, limit: int) -> int:
     import normalize as N
 
     known = set(N.Normalizer().name_to) | set(N.Normalizer.BARE_ONE) \
+        | set(N.Normalizer.TITLE_CMDS) \
         | set(N.Normalizer.BARE_DROP) | set(N.Normalizer.UNWRAP_ONE) \
         | set(N.Normalizer.PLUMBING) | set(N.Normalizer.DEF_CMDS)
     answers = json.load(open(N.ANSWERS_PATH, encoding="utf-8"))

@@ -114,6 +114,7 @@ def do_answer(a) -> int:
             print("  block %s: no usable answer (%r)" % (key[0], text[:80]))
             continue
         want = {it["fid"] for it in items}
+        seen_fid = set()
         for ans in answers:
             if not isinstance(ans, dict):
                 continue
@@ -121,6 +122,10 @@ def do_answer(a) -> int:
             act = str(ans.get("answer") or "").strip()
             if fid not in want or act not in R.ALLOWED:
                 continue
+            if fid in seen_fid:
+                print("  duplicate answer for %s ignored" % fid)
+                continue
+            seen_fid.add(fid)
             for it in items:
                 if it["fid"] == fid:
                     it["answer"] = act

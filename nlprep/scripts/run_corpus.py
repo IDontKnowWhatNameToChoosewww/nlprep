@@ -28,6 +28,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 
@@ -51,7 +52,9 @@ def load_manifest(corpus: str) -> dict:
 def pick(step: int, limit: int, only: str = "") -> list:
     rows = load_manifest(CORPUS)
     ids = sorted(rows)
-    picked = ids[::max(1, step)]
+    if step < 1:
+        raise SystemExit("--step must be 1 or more (got %d)" % step)
+    picked = ids[::step]
     if limit:
         picked = picked[:limit]
     return [(pid, rows[pid]) for pid in picked]
@@ -61,7 +64,7 @@ def run(cmd: list, cwd: str, timeout: int) -> tuple:
     t0 = time.time()
     try:
         r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
-                           timeout=timeout)
+                           errors="replace", timeout=timeout)
         return r.returncode, time.time() - t0, (r.stdout or "") + (r.stderr or "")
     except subprocess.TimeoutExpired:
         return 124, time.time() - t0, "timeout after %ds" % timeout
@@ -107,11 +110,12 @@ def build_table(pid: str, root: str) -> dict:
         m.parse(sty)
         N.augment_macros(m, sty)
         m.parse(sty)
-    for name, decl in N.read_env_decls(src).items():
-        m.envs.add(name) if hasattr(m, "envs") else None
+    decls = N.read_env_decls(src)
+    theorem_decls = N.read_theorem_decls(src)
     return {
         "macros": len(m.macros),
-        "newtheorem": len(m.envs),
+        "newtheorem": len(theorem_decls),
+        "newenvironment": len(decls),
         "env_decls": len(N.read_env_decls(src)),
         "decl_aliases": len(m.decl_aliases),
         "nested_skipped": m.nested_skipped,
@@ -179,6 +183,14 @@ def stage_normalize(pid: str, root: str, outdir: str) -> dict:
     return rec
 
 
+def _fresh(path: str, t0: float) -> bool:
+    """True when ``path`` was written by this run, not by an earlier one."""
+    try:
+        return os.path.getmtime(path) >= t0 - 1
+    except OSError:
+        return False
+
+
 def stage_latex2nl(pid: str, root: str, outdir: str, mode: str = "canonical") -> dict:
     """Sentences and formulas.
 
@@ -193,6 +205,8 @@ def stage_latex2nl(pid: str, root: str, outdir: str, mode: str = "canonical") ->
                "-o", outdir, "--canonical"]
     else:
         src = os.path.join(CORPUS, pid, root)
+        if mode == "canonical":
+            print("  [%s] normalized.tex missing: feeding the raw .tex" % pid)
         cmd = [sys.executable, os.path.join(HERE, "latex2nl.py"), src,
                "-o", outdir]
         with open(src, encoding="utf-8", errors="replace") as fh:
@@ -200,10 +214,13 @@ def stage_latex2nl(pid: str, root: str, outdir: str, mode: str = "canonical") ->
         for s in local_styles(src, head):
             cmd += ["--style", s]
         mode = "raw"
+    t0 = time.time()
     code, sec, log = run(cmd, GTED, 900)
     rec = {"ok": code == 0, "sec": round(sec, 1), "input": mode}
     f = os.path.join(outdir, "formulas.json")
-    if os.path.exists(f):
+    if os.path.exists(f) and not _fresh(f, t0):
+        rec["stale"] = "formulas.json is older than this run"
+    elif os.path.exists(f):
         try:
             with open(f, encoding="utf-8") as fh:
                 doc = json.load(fh)
@@ -215,7 +232,9 @@ def stage_latex2nl(pid: str, root: str, outdir: str, mode: str = "canonical") ->
         except ValueError:
             rec["formulas"] = None
     s = os.path.join(outdir, "sentences.jsonl")
-    if os.path.exists(s):
+    if os.path.exists(s) and not _fresh(s, t0):
+        rec["stale"] = "sentences.jsonl is older than this run"
+    elif os.path.exists(s):
         with open(s, encoding="utf-8") as fh:
             rec["sentences"] = sum(1 for line in fh if line.strip())
     if code != 0:
@@ -278,8 +297,10 @@ def main(argv=None) -> int:
     ap.add_argument("--step", type=int, default=280)
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--papers", nargs="*", default=None)
-    ap.add_argument("--out", default=os.path.join(GTED, ".run"))
-    ap.add_argument("--only", default="", help="one of: " + ", ".join(STAGES))
+    ap.add_argument("--out", default=os.path.join(
+        tempfile.gettempdir(), "nlprep-run"))
+    ap.add_argument("--only", default="", choices=("",) + tuple(STAGES),
+                    help="run one stage only")
     ap.add_argument("--l2n", choices=("canonical", "raw"), default="canonical",
                     help="feed latex2nl the normalised text (default) or the "
                          "original .tex")
@@ -295,9 +316,17 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     CORPUS = os.path.abspath(a.corpus)
 
+    if a.papers is not None and not a.papers:
+        ap.error("--papers needs at least one id")
     if a.papers:
         rows = load_manifest(CORPUS)
         picked = [(p, rows[p]) for p in a.papers if p in rows]
+        missing = [p for p in a.papers if p not in rows]
+        if missing:
+            print("not in the manifest: %s" % ", ".join(missing))
+        if not picked:
+            print("none of the requested papers is in the manifest")
+            return 2
     else:
         picked = pick(a.step, a.limit)
 
@@ -320,7 +349,7 @@ def main(argv=None) -> int:
                 else:
                     res = fn(pid, root, outdir)
             except Exception as exc:                    # noqa: BLE001
-                res = {"ok": False, "exc": repr(exc),
+                res = {"ok": False, "exc": repr(exc), "log": repr(exc),
                        "sec": round(time.time() - t0, 1)}
             rec["stages"][stage] = res
             if not a.quiet:
@@ -336,7 +365,10 @@ def main(argv=None) -> int:
                           % (done[0] + 1, len(picked), pid, stage, brief),
                           flush=True)
         rec["ok"] = all(s.get("ok") for s in rec["stages"].values())
-        if a.cleanup:
+        # a paper that did not converge is not "finished every stage"
+        rec["unconverged"] = bool(
+            (rec["stages"].get("normalize") or {}).get("not_converged"))
+        if a.cleanup and rec["ok"] and not rec["unconverged"]:
             # after the numbers are in the record, the outputs are dead weight
             try:
                 shutil.rmtree(outdir)
@@ -345,9 +377,11 @@ def main(argv=None) -> int:
         with lock:
             done[0] += 1
             summary["papers"].append(rec)
-            with open(os.path.join(a.out, "summary.json"), "w",
-                      encoding="utf-8") as fh:
+            path = os.path.join(a.out, "summary.json")
+            tmp = path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as fh:
                 json.dump(summary, fh, ensure_ascii=False, indent=1)
+            os.replace(tmp, path)
         return rec
 
     if a.jobs > 1:
@@ -359,7 +393,11 @@ def main(argv=None) -> int:
     summary["papers"].sort(key=lambda r: r["id"])
 
     ok = sum(1 for p in summary["papers"] if p["ok"])
+    unconv = [p["id"] for p in summary["papers"] if p.get("unconverged")]
     print("\n%d/%d papers finished every stage" % (ok, len(picked)))
+    if unconv:
+        print("  %d converged only after the extra rounds: %s"
+              % (len(unconv), ", ".join(unconv[:5])))
     for stage in STAGES:
         done = sum(1 for p in summary["papers"]
                    if p["stages"].get(stage, {}).get("ok"))

@@ -45,7 +45,7 @@
 `fixpoint.py` 仍报 0/12，但这次是“一次 `_run` 不变”而不变；
 `measure.py` / `verify_text.py` 跑 11 篇无异常。
 
-## 1.3 机械批（`<本提交>`）：不影响语义的 20 条
+## 1.3 机械批（两段，45 条）：不影响语义
 
 | # | 修法 |
 |--:|:--|
@@ -69,6 +69,31 @@
 | 95 | 曲线下标用真实论文序号；`--run` 不存在时直接报错 |
 | 96 | `cum_cmd` 补画进左图 |
 | 98 | 空源论文记为错误，不再算「干净且已修」 |
+| 42 | 失败的批次重试一次；全部失败时 exit 1；打印 failed_batches |
+| 43 | `--calibrate` 默认不再只取 1 个名字（总上限 200、每类 40） |
+| 44 | `--step < 1` 直接报错，不再抛 slice ValueError |
+| 47 | 导出改 `tmp`+`os.replace` |
+| 49 | 同时给两个动作 flag 时报错 |
+| 50 | API key 不再打印前后 6/4 位，只报长度 |
+| 51 | `EMPTY_TABLE` 用 try/finally 复位 |
+| 53 | `formulas.json`/`sentences.jsonl` 比本轮开始时间旧时标 `stale` |
+| 54 | `not_converged` 计入 `unconverged` 并在摘要里列出 |
+| 55 | `summary.json` 改 `tmp`+`os.replace` |
+| 56 | `--only` 加 `choices`，拼错给出合法值 |
+| 57 | `--papers` 空值报错；不在 manifest 的 id 打印；全不匹配 rc 2 |
+| 58 | `--step < 1` 报错（此前静默跑全部 5,614 篇） |
+| 59 | 缺 `normalized.tex` 时打印“喂原始 .tex” |
+| 60 | 只有成功且收敛的论文才 `--cleanup` 删除产物 |
+| 61 | 子进程输出 `errors="replace"`，非 ASCII 不再顶掉退出码 |
+| 62 | 异常路径补 `log`，FAIL 行不再为空 |
+| 63 | `newtheorem` 与 `newenvironment` 分开计数 |
+| 64 | 默认 `--out` 改到系统临时目录 |
+| 68 | 日志 79 列换行不再在命令名里插空格 |
+| 69 | `os.walk` 的目录与文件排序，结果可复现 |
+| 83 | lexicon 缺失时打印警告 |
+| 86 | 多规则行拆成一行一条，删掉任一条 `--check` 都会红 |
+| 90 | `outside()` 的 known 加入 `TITLE_CMDS` |
+| 92 | 同一 fid 的重复回答只取第一条并提示 |
 
 ---
 
@@ -108,34 +133,15 @@
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
-| 42 | M | 批次失败只打印、不重试、exit 仍 0；HTTP 错误体不读 | `NL_PREP_API_KEY=bad … --answer-with-model` |
-| 43 | M | `--calibrate` 默认 `--limit 0` → 只校准 **1** 个名字 | `--calibrate --dry-run --step 400` 打印“on 1 names” |
-| 44 | M | `--step 0` 抛 `ValueError`；负 step 静默反向重采样 | `--export x.json --step 0` |
 | 45 | M | root_tex 缺失的论文静默消失（`read_source` 返回 `""`） | manifest 行指向不存在的文件 → `one()` 返回 `{}` |
 | 46 | M | `CORPUS` 只在 fork 下可见；spawn（macOS/Windows）下全部变 `__error__` | `multiprocessing` 默认 spawn 的平台 |
-| 47 | L | 模型答案与导出文件非原子写 | kill/ENOSPC |
 | 48 | L | `do_answer` 接受 `allow+font`，`do_merge` 拒绝；`body` 为对象时 `AttributeError` | 模型返回 `{"body": {...}}` |
-| 49 | L | if 链分发，后置 flag 被忽略 | `--report --export p.json` 只导出 |
-| 50 | L | API key 前 6 + 后 4 字符打到 stdout | 每次 `--answer`/`--check-config` |
-| 51 | L | `EMPTY_TABLE` 全局置位后不复位 | 同进程第二次 `main()` |
 | 52 | L | `_in_math` 只数 `$` | `$$…$$` 被标成正文，`\[…\]` 不识别 |
 
 ## run_corpus.py
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
-| 53 | M | 复用 outdir 时直接读上一轮的 `formulas.json` 等，`ok` 只看退出码 | 同一 `--out` 重跑且 latex2nl 被杀 → 仍显示 formulas=N |
-| 54 | M | `not_converged`、`build_table` 异常都不影响 `ok` | 论文“finished every stage”但归一化未收敛 |
-| 55 | M | `summary.json` 是唯一记录，却在 `rmtree` 之后非原子重写 | SIGKILL/ENOSPC + `--cleanup` → 无输出可恢复 |
-| 56 | M | `--only` 无 `choices`，拼错抛裸 `KeyError` | `--only normlaize --limit 1` |
-| 57 | M | `--papers` 空值当成“未指定” | `run_corpus.py --papers` 跑了 20 篇；`--papers 9999.99999` exit 0 |
-| 58 | M | `--step 0`/负数被 `max(1, step)` 吞掉 | `--step 0 --limit 0` 静默跑全部 5,614 篇（约 9 GB） |
-| 59 | L | `--l2n canonical` 缺 `normalized.tex` 时静默退化 | `--only latex2nl` / `--cleanup` 之后 |
-| 60 | L | 失败论文也 `rmtree`，且 `OSError` 被吞 | 诊断所需的产物被删 |
-| 61 | L | `text=True` 严格解码，非 ASCII 输出抛 `UnicodeDecodeError` | `LC_ALL=C` + 非 ASCII 路径 |
-| 62 | L | 跳过阶段没有 `log`/`sec`，FAIL 行原因为空 | `FAIL pid lexicon: ` |
-| 63 | L | `newtheorem` 计数混入 `newenvironment`；`name_answers_used` 对 allow/font 恒 0 | 报表数字 |
-| 64 | L | 默认 `--out` 是安装树里的 `.run`（约 9 GB） | 只读安装直接失败 |
 
 ## tex_oracle.py
 
@@ -143,8 +149,6 @@
 |--:|:--|:--|:--|
 | 65 | H | 带参宏的前缀没匹配 → 归 `other/ignore` | `bordermatrix` → `macro:#1->…`；`typeout` → `\protected\long macro:#1->…`；现有表里 **137 条** |
 | 67 | H | 子进程返回码被丢弃，引擎缺失/超时/前导失败都当“未定义” | 无 pdflatex 时 `probe()` 0.0s 返回 `{}`，全表 `unresolved` |
-| 68 | L | 日志 79 列换行被 `split()` 变成控制词中间的空格 | `\hype r@link`、`\@kernel@after @enddocument` |
-| 69 | L | `os.walk` 首个命中胜出，类与来源依赖文件系统顺序 | 两个包声明同名 |
 
 ## review_tokens.py
 
@@ -157,21 +161,17 @@
 |--:|:--|:--|:--|
 | 79 | H | `MATH_BODY_RE` 在未展开源码里配对，把 `\newcommand{\beq}{\begin{equation}}` 的两个定义当一段公式 | `articles/0912.5021/ArchimZ.tex`：155 个 `\beq…\eeq` 公式**一个都没收集**，`off_lexicon.tsv` 里出现 `newcommand 1` |
 | 82 | M | 短 manifest 行、0 或 2+ 个 .tex 的目录被静默丢弃 | 无跳过计数 |
-| 83 | M | lexicon 缺失 → `build_lexicon()` 返回空集，所有数学命令都成“词表外” | `in_lex`=0，无警告 |
 | 85 | L | 计数包含 `\newcommand` 体内的 `\begin` | 1205.3189：290 个 `\begin` 里 16 个在定义体内 |
 
 ## rules_table.py
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
-| 86 | M | 一行写多条规则，只核对第一条字面量 | 删掉 `\mfrac`/`\eqqcolon`/`\vdots`/`\ddots` 四条改写后 `--check` 仍 exit 0 |
-| 90 | L | `outside()` 的 `known` 漏掉 `TITLE_CMDS` | 标题类名字落到“队列”桶 |
 
 ## ask_roles.py（A–C 之外）
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
-| 92 | L | 同一 fid 两条回复重复计数、后者覆盖、无冲突提示 | `filled` 大于实际条目 |
 
 ## env_growth.py
 
