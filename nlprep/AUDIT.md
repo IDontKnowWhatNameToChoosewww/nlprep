@@ -52,6 +52,18 @@
 "故意丢弃的块"。`verify_text` 现在先把 `DROP_ENVS` 的块涂白再找站点：19 个站点、
 0 丢失。结论：**先查"这处该不该保留"，再报丢失**。
 
+### 1.5 `$$` 的配对（`$a$$b$` 之前被当成 display）
+
+两个行内公式紧挨着写成 `$a$$b$` 时，`$$` 被当成分隔符，display 从这里开、到下一个 `$$`
+才关——那之后整篇的 `$$` 全部错位：公式跑到 display 外面成了正文，正文被包进 display
+成了公式。43 篇以上受影响。
+
+改成按 TeX 的读法走：先看行内公式是否打开，行内已开时遇到的 `$` 只负责关闭它，不会和
+后面的 `$` 配对成 `$$`。
+
+全语料量到的效果（159 篇有空 display 的论文）：**846 → 617**，32 篇改善，最极端的
+1512.02547 从 69 降到 1、2412.11094 从 45 降到 0。
+
 ## 1.3 机械批（三段，51 条）：不影响语义
 
 | # | 修法 |
@@ -125,7 +137,6 @@
 | 26 | latex2nl | initials 规则吞句界 | `We denote the set by A. This set is open.` → 一句 |
 | 27 | normalize | 未闭合图吞到**最后一个** `\end` | 缺 `\end` 的 `tikzpicture` + 后文 |
 | 28 | normalize | 嵌套图输出控制字符 | `\begin{tikzpicture}\xymatrix{…}` → `\x02DIAG0\x02` |
-| 29 | normalize | `$$` 误配行内公式 | `$a$$b$$c$` → `$a` + display + `c$` |
 | 30 | latex2nl | 单项 `\text{…}` 升成算子且不进 slot 队列 | `$x \text{so} y$` → `\operatorname{so}` |
 | 31 | latex2nl | `\big(` 不计深度 | `$P\big(x\big)=0$` → `term`，`$P(x)=0$` → `proposition` |
 | 32 | latex2nl | 括号不计深度 | `$f(x,y,z)$` → `sequence`（与 `\left(…\right)` 不一致） |

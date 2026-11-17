@@ -1217,8 +1217,71 @@ class Normalizer:
                 label, tag, inner.strip())
 
         body = re.sub(r"(?<!\\)\\\[(.+?)(?<!\\)\\\]", repl, body, flags=re.S)
-        body = re.sub(r"(?<!\\)\$\$(.+?)(?<!\\)\$\$", repl, body, flags=re.S)
-        return body
+        return self._bracket_doubles(body)
+
+    @staticmethod
+    def _double_close(body: str, start: int):
+        """Where the display that opens at ``start`` closes, or None."""
+        i = start
+        while True:
+            j = body.find("$$", i)
+            if j == -1:
+                return None
+            k = j - 1
+            while k >= 0 and body[k] == "\\":
+                k -= 1
+            if (j - 1 - k) % 2 == 0:          # not escaped
+                return j
+            i = j + 1
+
+    def _bracket_doubles(self, body: str) -> str:
+        """``$$...$$`` is a display -- unless the two dollars are two inline ends.
+
+        A regex that pairs ``$$`` blindly turns ``$x$$y$`` into a display that
+        starts between the two inline formulas: everything after it is off by
+        one, so the prose lands inside displays and the formulas land in the
+        prose (43 papers at least).  Walking the dollars and keeping track of
+        whether an inline formula is open gives TeX's reading: after ``$x$``
+        closes, the next ``$`` opens a new inline formula, it does not pair with
+        the preceding one.
+        """
+        out: List[str] = []
+        i, n = 0, len(body)
+        in_inline = False
+        while i < n:
+            c = body[i]
+            if c == "\\":
+                j = L.skip_control_sequence(body, i)
+                out.append(body[i:j])
+                i = j
+                continue
+            if c != "$":
+                out.append(c)
+                i += 1
+                continue
+            if in_inline:
+                in_inline = False
+                out.append("$")
+                i += 1
+                continue
+            run = 1
+            while i + run < n and body[i + run] == "$":
+                run += 1
+            if run >= 2:
+                close = self._double_close(body, i + 2)
+                if close is None:
+                    out.append(body[i:])
+                    break
+                label, tag, inner = self._hoist(body[i + 2: close])
+                self.stats["display_bracket"] += 1
+                out.append("\n%s%s\\begin{display}%s\\end{display}\n"
+                           % (label, tag, inner.strip()))
+                i = close + 2
+                continue
+            in_inline = True
+            out.append("$")
+            i += 1
+        return "".join(out)
 
     def _envs(self, text: str, depth: int) -> str:
         out: List[str] = []
