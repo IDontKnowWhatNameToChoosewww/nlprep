@@ -1278,10 +1278,32 @@ def boundary_sig(left: str, right: str, width: int = 32) -> str:
             + collapse_ws(right)[:width])
 
 
+#: a full stop that belongs to the token in front of it: initials ("S.N.") or an
+#: abbreviation the splitter already protects.  Joining must not eat it, or the
+#: acknowledgement "S.N. was supported by ..." loses the dot in the name.
+_KEEP_DOT_RE = re.compile(r"(?:[A-Za-z]\.)+$")
+
+
+_ABBREVIATION_KEYS = {a.lower() for a in
+                      ABBREVIATIONS_ALWAYS + ABBREVIATIONS_BEFORE_DIGIT}
+
+
+def _keeps_its_dot(left: str) -> bool:
+    tail = left.rstrip().rsplit(" ", 1)[-1]
+    if _KEEP_DOT_RE.fullmatch(tail):
+        return True
+    # case-insensitive: "No." is in the before_digit list, "no." in always
+    return tail.lower() in _ABBREVIATION_KEYS
+
+
 def join_boundary(left: str, right: str) -> str:
-    """Glue two halves back together, dropping a full stop that was not one."""
+    """Glue two halves back together.
+
+    A stop that was not a sentence end is dropped, unless it belongs to the
+    token before it: "No." and "S.N." keep their dot, "the map." does not.
+    """
     left = left.rstrip()
-    if left.endswith("."):
+    if left.endswith(".") and not _keeps_its_dot(left):
         left = left[:-1].rstrip()
     return left + " " + right.lstrip()
 

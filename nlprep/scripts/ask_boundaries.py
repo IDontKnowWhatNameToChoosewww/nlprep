@@ -47,9 +47,18 @@ the text on both sides.  Answer:
 
 Judge only from the text.  A lower-case word after the stop is weak evidence for
 join but not proof: authors do start sentences with a symbol or a variable name.
-Reply with one line per item and nothing else, in the form:
+Two cases that repeat in this corpus:
 
-<n>: <join|split>
+- an author's initials followed by a verb are one sentence: "S.N. was supported
+  by ..." -> join.  The stop belongs to the initials, not to the sentence.
+- an enumerated item is a new sentence: "..., as desired." then "(2) As in the
+  proof of (1), ..." -> split, although the item starts with "(" and a number.
+
+Reply with one JSON object and nothing else, in exactly this shape:
+
+{"answers": [{"n": 1, "answer": "join"}, {"n": 2, "answer": "split"}]}
+
+"n" is the item number, "answer" is "join" or "split".  Answer every item.
 """
 
 
@@ -59,20 +68,66 @@ def build_prompt(items, offset=0):
         lines.append("%d. before: %s" % (n, (it.get("before") or "")[-90:]))
         lines.append("   after : %s" % ((it.get("after") or "")[:90]))
         lines.append("")
-    lines.append("Answer with one line per item: <n>: <join|split>")
+    lines.append('Answer as JSON: {"answers": [{"n": 1, "answer": "join"},'
+                 ' ...]}')
     return "\n".join(lines)
 
 
 def parse_answers(reply, count):
-    """{index: answer} from the model's lines; anything else is ignored."""
+    """{index: answer} from the model's reply; anything else is ignored.
+
+    Real replies are not always "1: join": they carry markdown, "Item 1", a JSON
+    block, or a bare list of answers.  Strip the decoration, then look for the
+    number and the word; a line with no number is taken in order.
+    """
+    text = (reply or "").replace("**", "").replace("`", "")
     found = {}
-    for line in (reply or "").splitlines():
-        m = re.match(r"\s*(\d+)\s*[:.)]\s*(join|split)\b", line.strip(), re.I)
-        if not m:
+    order = []
+    try:
+        import pending_names as P
+        doc = P._json_from(text)
+    except Exception:
+        doc = None
+    if isinstance(doc, dict):
+        doc = doc.get("answers") or doc.get("items") or []
+    for it in doc or []:
+        if not isinstance(it, dict):
             continue
-        n = int(m.group(1))
-        if 1 <= n <= count:
-            found[n] = m.group(2).lower()
+        n = it.get("n") or it.get("index") or it.get("item")
+        a = (it.get("answer") or "").strip().lower()
+        try:
+            n = int(n)
+        except (TypeError, ValueError):
+            continue
+        if 1 <= n <= count and a in ("join", "split"):
+            found[n] = a
+    if found:
+        return found
+    for line in text.splitlines():
+        # a JSON array or object of {"n": 1, "answer": "join"} is accepted too
+        m = re.search(r"\{?\s*\"?\s*(?:n|item|index)?\"?\s*:?\s*(\d+)\s*,?"
+                      r"\s*\"?\s*(?:answer)?\"?\s*:?\s*\"?(join|split)\w*",
+                      line, re.I)
+        if m:
+            n, answer = int(m.group(1)), m.group(2).lower()
+            if 1 <= n <= count:
+                found[n] = answer
+            continue
+        m = re.match(r"\s*(?:item\s*)?(\d+)\s*[:.)\-]\s*(join|split)\b",
+                     line.strip(), re.I)
+        if m:
+            n = int(m.group(1))
+            if 1 <= n <= count:
+                found[n] = m.group(2).lower()
+            continue
+        m = re.match(r"\s*[-*\d.]*\s*(join|split)\s*$", line.strip(), re.I)
+        if m:
+            order.append(m.group(1).lower())
+    if found:
+        return found
+    for n, answer in enumerate(order, 1):
+        if n <= count:
+            found[n] = answer
     return found
 
 
@@ -165,6 +220,8 @@ def main(argv=None):
                     help="ask at most this many items")
     ap.add_argument("--dry-run", action="store_true",
                     help="print the prompts, call nothing")
+    ap.add_argument("--show-reply", action="store_true",
+                    help="print the raw reply of every batch")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
 
@@ -201,12 +258,16 @@ def main(argv=None):
     for start in range(0, len(pending), args.batch):
         batch = pending[start:start + args.batch]
         try:
-            reply = P.call_model(cfg, build_prompt(batch), timeout=180)
+            reply = P.call_model(cfg, build_prompt(batch), timeout=180,
+                                 system=SYS_PROMPT)
         except Exception as exc:                    # network, rate limit, JSON
             print("  batch at %d failed: %s" % (start, exc))
             failed += 1
             continue
         got = parse_answers(reply, len(batch))
+        if args.show_reply or not got:
+            print("  raw reply (%d chars): %r" % (len(reply or ""),
+                                                  (reply or "")[:400]))
         for n, answer in sorted(got.items()):
             it = batch[n - 1]
             if it["sig"] in old_answers:

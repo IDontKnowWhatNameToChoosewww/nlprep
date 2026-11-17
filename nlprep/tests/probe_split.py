@@ -64,6 +64,15 @@ texts = sentences(r"Text. \footnotetext{Date: \today} More.")
 check("6. \\footnotetext is not a sentence",
       not any("footnotetext" in t for t in texts), str(texts[:3]))
 
+# ---- joining keeps a dot that belongs to the token ----------------------
+pairs = [("S.N.", "was supported", "S.N. was supported"),
+         ("No.", "5 is odd", "No. 5 is odd"),
+         ("e.g.", "the map", "e.g. the map"),
+         ("the map.", "we then", "the map we then")]
+for left, right, want in pairs:
+    got = L.join_boundary(left, right)
+    check("7. join %-10s -> %r" % (left, want), got == want, repr(got))
+
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
 sys.exit(1 if bad else 0)

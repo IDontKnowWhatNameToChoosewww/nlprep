@@ -190,8 +190,17 @@ def _post(url: str, payload: dict, headers: dict, timeout: int) -> dict:
     req.add_header("Content-Type", "application/json")
     for k, v in headers.items():
         req.add_header(k, v)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        # the body says *why* the endpoint refused; without it a 400 is opaque
+        try:
+            detail = exc.read().decode("utf-8", "replace")[:400]
+        except Exception:
+            detail = ""
+        raise RuntimeError("HTTP %s from %s: %s"
+                           % (exc.code, url, detail)) from exc
 
 
 def call_model(cfg: dict, user: str, timeout: int = 180,
