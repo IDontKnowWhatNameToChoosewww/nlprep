@@ -601,7 +601,7 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 
 ## 10. 仓库约定
 
-- 不改 `articles/` 与 `articles/format_survey/`（基线）。
+- `articles/` 与 `articles/format_survey/` 是基线，不随每次改动重跑。2026-11-17 按 S9 重跑过一次（口径变了：`\begin`/`\end` 不再算命令、定义体不再计数、`\beq` 类别名展开），旧版在 tag `survey-baseline`（5df57aa），要对比 `git show survey-baseline:articles/format_survey/growth.tsv`。
 - 不改 `data/*.json` 里的人工判定；新判定走 `--export` / `--merge` 接口，并在加完后跑
   `roles.py --check-answers`。
 - `data/judgements_roles.json` 里 `by` 是 `person` 的那些是**唯一能做独立对照的答案**；
