@@ -197,7 +197,7 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 | 自测 | normalize 58、latex2nl all（含新加的 13 条）、roles all、tex_oracle 10、lexicon all | `--self-test` |
 | 答案库没挂错公式 | 对冻结输出 145/145 逐字相同；重跑 Norin 时 28 条仍落在同一条公式上，**7 条被拒**（见下） | `roles.py --check-answers` / `roles.py` 的 stale 报告 |
 | 角色判定 | 模型 14/15 vs 机械 8/15 | 人工 31 条，模型与评分集不重叠（**这 15 条是唯一的人写答案**） |
-| **公式内容**（新） | 20 篇：**数字 0 丢失、命令 0 丢失、MATH 引用 0 悬空**；非图记录的长度比全部 ≥80% | `verify_formulas.py RUN`：`raw` 里的数字/命令必须出现在 `expanded`（或它的 text slot）里 |
+| **公式内容**（是门，不是报告） | 20 篇：**数字 0 丢失、命令 0 丢失、控制符号 0 丢失、MATH 引用 0 悬空、未标记孤儿 0**，rc 0；冻结的旧 `out/` 报 1 个数字 + 2 个命令丢失，rc 1；空目录 rc 2 | `verify_formulas.py DIR`：`raw` 里的数字/命令/控制符号必须出现在它保留下来的内容里（`expanded` + text slot + `side_conditions`） |
 
 **"数量对、内容错"这一类，现在有检查了——但只在数字和命令名上。** `verify_formulas.py`
 是照 `{2}` 那个 bug 写的（那条规则删掉 `\Phi_d^{-1}` 的 `-1`，而不动点、条数、词集全过）。
