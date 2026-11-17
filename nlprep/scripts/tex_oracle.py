@@ -319,11 +319,26 @@ def main(argv=None) -> int:
             print("\\%-14s no definition in TeX or in the tree" % name)
         return 0
     if a.build:
+        # the cache is also the input: a file that does not parse is a broken
+        # table, not an empty one, and rewriting it would lose what it held
+        if os.path.exists(a.build):
+            try:
+                with open(a.build, encoding="utf-8") as fh:
+                    json.load(fh)
+            except ValueError as exc:
+                print("refusing: %s is not valid JSON (%s)" % (a.build, exc))
+                print("  repair it, or move it aside, before rebuilding")
+                return 2
+        if not a.names:
+            print("--build needs --names FILE")
+            return 2
         with open(a.names, encoding="utf-8") as fh:
             names = sorted({l.strip().lstrip("\\") for l in fh if l.strip()})
         recs = build(names, tree=not a.no_tree, keep_path=a.build)
-        with open(a.build, "w", encoding="utf-8") as fh:
+        tmp = a.build + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
             json.dump(recs, fh, ensure_ascii=False, indent=1)
+        os.replace(tmp, a.build)
         known = len(recs["names"])
         print("names=%d known=%d unresolved=%d -> %s" % (
             len(names), known, len(recs["unresolved"]), a.build))

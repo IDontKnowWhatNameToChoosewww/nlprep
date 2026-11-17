@@ -592,7 +592,13 @@ def collect(step: int, corpus: str) -> dict:
     with mp.Pool(min(16, os.cpu_count() or 4), maxtasksperchild=40) as pool:
         recs = pool.map(one, rows, chunksize=4)
     agg: dict = {}
+    failed = []
     for pid, rec in recs:
+        if "__error__" in rec:
+            # A paper that raised is not a command: it used to become the name
+            # "__error__", which --export asked about and --merge could persist.
+            failed.append(pid)
+            continue
         for name, info in rec.items():
             slot = agg.setdefault(name, {"count": 0, "papers": [] ,
                                          "settled": False,
@@ -608,6 +614,9 @@ def collect(step: int, corpus: str) -> dict:
                     slot["examples"].append(ex)
     for name, slot in agg.items():
         slot["shapes"] = dict(slot["shapes"].most_common(3))
+    if failed:
+        print("  %d papers failed and were not counted: %s"
+              % (len(failed), ", ".join(failed[:5])))
     return agg
 
 
@@ -673,13 +682,23 @@ def do_merge(a) -> int:
     N.NameTable.__init__(tex, answers_path="")     # only TeX decisions
     current = {}
     papers: dict = {}
+    # A missing file is a first run; a file that does not parse is a broken
+    # answer library.  Treating the two alike meant one truncated write became
+    # "no answers yet" and the next merge overwrote everything with silence.
     try:
         with open(ANSWERS_PATH, encoding="utf-8") as fh:
             doc_old = json.load(fh)
-            current = doc_old.get("names") or {}
-            papers = doc_old.get("papers") or {}
-    except (OSError, ValueError):
-        pass
+    except FileNotFoundError:
+        doc_old = {}
+    except ValueError as exc:
+        print("refusing: %s is not valid JSON (%s)" % (ANSWERS_PATH, exc))
+        print("  repair it, or move it aside, before merging")
+        return 2
+    except OSError as exc:
+        print("refusing: cannot read %s (%s)" % (ANSWERS_PATH, exc))
+        return 2
+    current = doc_old.get("names") or {}
+    papers = doc_old.get("papers") or {}
     added, changed, rejected = 0, 0, []
     for item in doc.get("items") or []:
         name = (item.get("name") or "").strip().lstrip("\\")
@@ -745,8 +764,10 @@ def do_merge(a) -> int:
         "papers": {p: {n: papers[p][n] for n in sorted(papers[p])}
                    for p in sorted(papers)},
     }
-    with open(ANSWERS_PATH, "w", encoding="utf-8") as fh:
+    tmp = ANSWERS_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
+    os.replace(tmp, ANSWERS_PATH)
     print("merged: added=%d changed=%d global=%d papers=%d"
           % (added, changed, len(current),
              sum(len(v) for v in papers.values())))

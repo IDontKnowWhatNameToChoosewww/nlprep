@@ -25,7 +25,7 @@
 | 8 | 列表前引导句被丢 | 定理内 `Before list.\begin{enumerate}` | 引导句回到 items 之前 |
 | 9 | `\href` 丢链接文字 | `\href{url}{Theorem 3}` | 保留第二参数 |
 
-## 1.2 十二个脚本（A–C 批，`<本提交>`）
+## 1.2 十二个脚本（A–C 批）
 
 | # | 脚本 | 缺陷 | 触发 | 修法 |
 |--:|:--|:--|:--|:--|
@@ -36,6 +36,10 @@
 | 14 | `measure.py` `fixpoint.py` `verify_text.py` | `Normalizer()` 没传 `paper=pid` | 55 篇的 296 条按篇答案被忽略（1706.00750 的 `\lfloorj` 残留 9 次） | 传 `paper=pid` |
 | 15 | `fixpoint.py` `measure.py` | 第二遍用全新实例，**永远等于第一遍** | `normalize()` 内部已收敛到不动点，`normalize(a)` 必然返回 `a` | 改为 `Normalizer(n.names)._run(a)`，并读 `not_converged` |
 | 16 | `measure.py` | `not_converged` 被统计过滤器丢掉 | 过滤器只留 `def_/declared_env/diagram/xymatrix` | 白名单加 `not_converged`、`extra_round` |
+| 17 | `pending_names.py` | 答案库损坏被当成空、**整份覆盖**，exit 0 | 截断 `data/name_answers.json` 后 `--merge` | 坏了就拒绝（rc 2），缺文件才当首次；写入改 `tmp`+`os.replace` |
+| 18 | `pending_names.py` | 抛异常的论文变成假名字 `__error__` | 任一 `normalize()` 抛错 | `collect()` 把它计入失败并打印，绝不进名字表 |
+| 19 | `tex_oracle.py` | 缓存损坏被当成空表重写，exit 0 | 截断 `data/tex_names.json` 后 `--build` | 先解析，坏了拒绝（rc 2）；写入改 `tmp`+`os.replace` |
+| 19b | `tex_oracle.py` | `--build` 不带 `--names` 抛 `TypeError` | `tex_oracle.py --build` | 打印用法并 rc 2 |
 
 **验证**：`ask_roles --compare` 两篇同 fid 的构造用例由 0/2 变成 **2/2**；
 `fixpoint.py` 仍报 0/12，但这次是“一次 `_run` 不变”而不变；
@@ -79,8 +83,6 @@
 
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
-| 40 | H | 一篇抛异常就变成假名字 `__error__`，并可能被 `--merge` 写进答案库 | 任一 `normalize()` 抛错；`--export` 里出现 `\__error__` |
-| 41 | H | 答案库损坏被当成空，然后**整份覆盖** | `printf '{"names":' > data/name_answers.json` + `--merge` → 全部旧答案消失，exit 0 |
 | 42 | M | 批次失败只打印、不重试、exit 仍 0；HTTP 错误体不读 | `NL_PREP_API_KEY=bad … --answer-with-model` |
 | 43 | M | `--calibrate` 默认 `--limit 0` → 只校准 **1** 个名字 | `--calibrate --dry-run --step 400` 打印“on 1 names” |
 | 44 | M | `--step 0` 抛 `ValueError`；负 step 静默反向重采样 | `--export x.json --step 0` |
@@ -115,11 +117,9 @@
 | # | 严重度 | 缺陷 | 触发 |
 |--:|:--|:--|:--|
 | 65 | H | 带参宏的前缀没匹配 → 归 `other/ignore` | `bordermatrix` → `macro:#1->…`；`typeout` → `\protected\long macro:#1->…`；现有表里 **137 条** |
-| 66 | H | 缓存读写同一路径、非原子；损坏后静默当空 | 截断 `data/tex_names.json` → 旧记录全丢，exit 0 |
 | 67 | H | 子进程返回码被丢弃，引擎缺失/超时/前导失败都当“未定义” | 无 pdflatex 时 `probe()` 0.0s 返回 `{}`，全表 `unresolved` |
 | 68 | L | 日志 79 列换行被 `split()` 变成控制词中间的空格 | `\hype r@link`、`\@kernel@after @enddocument` |
 | 69 | L | `os.walk` 首个命中胜出，类与来源依赖文件系统顺序 | 两个包声明同名 |
-| 70 | L | `--build` 不带 `--names` 抛 `TypeError` | `tex_oracle.py --build` |
 
 ## review_tokens.py
 
@@ -183,7 +183,7 @@
 
 # 四、怎么继续
 
-1. **先修 41**（答案库被覆盖）与 **40**（`__error__` 假名字）——它们是数据销毁级；
+1. ~~先修 41 / 40~~ —— 已修（第 17、18 条），并由探针在红→绿两态各验证一次；
 2. 再修 20–29（内容重复/丢失/控制字符）；
 3. `survey_formats` 的 79 决定它那份 13 篇统计是否可信，修完要重跑 `growth.tsv`；
 4. 每修一条：先写触发输入的探针 → 改 → 20 篇 before/after → 自测 → 单独提交。
