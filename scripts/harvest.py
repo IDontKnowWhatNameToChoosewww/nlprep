@@ -56,10 +56,14 @@ def find_arxiv(w):
 
 
 def harvest():
-    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "works.jsonl")
+    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "works.jsonl")
+    tmp_path = out_path + ".tmp"
     seen, total, with_arxiv = set(), 0, 0
     summary = {}
-    with open(out_path, "w", encoding="utf-8") as f:
+    # written to a temporary file and renamed at the end: the previous run's
+    # harvest used to be truncated in place, so one failure mid-run destroyed it
+    with open(tmp_path, "w", encoding="utf-8") as f:
         for name, key, issns in JOURNALS:
             cnt, arx = 0, 0
             page = 1
@@ -70,9 +74,9 @@ def harvest():
                 d = get(url)
                 results = d.get("results", [])
                 for w in results:
-                    cnt += 1
                     if w["id"] in seen:
                         continue
+                    cnt += 1
                     seen.add(w["id"])
                     ids = find_arxiv(w)
                     rec = {
@@ -104,7 +108,12 @@ def harvest():
             total += cnt
             with_arxiv += arx
     print("TOTAL works=%d with_arxiv=%d" % (total, with_arxiv))
-    json.dump(summary, open(os.path.join(os.path.dirname(out_path), "harvest_summary.json"), "w"), indent=2)
+    os.replace(tmp_path, out_path)
+    summary_path = os.path.join(os.path.dirname(out_path),
+                                "harvest_summary.json")
+    with open(summary_path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=2)
+    os.replace(summary_path + ".tmp", summary_path)
 
 
 if __name__ == "__main__":
