@@ -470,6 +470,149 @@ def _default_judgements():
     return os.path.join(os.path.dirname(here), "data", "judgements_roles.json")
 
 
+PLACEHOLDER = re.compile(r"(MATH|REF)(\d+)")
+
+
+def _ws(text: str) -> str:
+    return re.sub(r"\s+", " ", text or "").strip()
+
+
+def skeleton(sentence: str) -> str:
+    """The sentence with every formula id replaced by a placeholder.
+
+    A formula id is positional, so "Let <<MATH10>>." today may be
+    "Let <<MATH12>>." -- the words are what identifies the sentence.
+    """
+    # the marker <<...>> is only in the stored sentence: drop the bookkeeping
+    # before comparing, or every sentence looks different from its own record
+    text = (sentence or "").replace("<<", "").replace(">>", "")
+    return PLACEHOLDER.sub(r"\1#", text)
+
+
+def _target_at_marker(old_sentence: str, new_text: str):
+    """The placeholder in ``new_text`` that stands where ``<<...>>`` stood."""
+    m = re.search(r"<<(MATH\d+|REF\d+)>>", old_sentence or "")
+    if not m:
+        return None
+    before = len(PLACEHOLDER.findall((old_sentence or "")[:m.start()]))
+    hits = list(PLACEHOLDER.finditer(new_text or ""))
+    if before >= len(hits):
+        return None
+    return hits[before].group(0)
+
+
+def _run_index(run_dir: str) -> dict:
+    """paper -> sentences by skeleton, formulas by id."""
+    index: dict = {}
+    for d in sorted(os.listdir(run_dir)):
+        path = os.path.join(run_dir, d)
+        fp = os.path.join(path, "formulas.json")
+        sp = os.path.join(path, "sentences.jsonl")
+        if not (os.path.isfile(fp) and os.path.isfile(sp)):
+            continue
+        doc = json.load(open(fp, encoding="utf-8"))
+        recs = doc["formulas"] if isinstance(doc, dict) else doc
+        by_skel: dict = {}
+        for line in open(sp, encoding="utf-8"):
+            if not line.strip():
+                continue
+            sent = json.loads(line)
+            by_skel.setdefault(skeleton(sent["text"]), []).append(sent)
+        index[d] = {"formulas": {f["id"]: f for f in recs},
+                    "sentences": by_skel}
+    return index
+
+
+def reanchor(judgements_path: str, run_dir: str, report_path: str = "",
+             dry_run: bool = False) -> int:
+    """Move each answer to the formula it was written for, or take it out.
+
+    The rule was fixed in advance: the sentence words and the formula text must
+    both match, and exactly one place must match.  Anything else is dropped --
+    and written to the report with its full content, so a label is redone
+    instead of silently lost.
+    """
+    doc = json.load(open(judgements_path, encoding="utf-8"))
+    items = doc.get("items") or []
+    index = _run_index(run_dir)
+
+    kept, dropped, moved = [], [], []
+    for it in items:
+        if it.get("by") == "person":
+            kept.append(it)                      # the human answers are not ours
+            continue
+        paper, fid = it.get("paper"), it.get("fid")
+        data = index.get(paper or "")
+        if data is None:
+            dropped.append((it, "no formulas.json/sentences.jsonl for this paper"))
+            continue
+        cands = data["sentences"].get(skeleton(it.get("sentence") or ""), [])
+        exact = []
+        for sent in cands:
+            target = _target_at_marker(it.get("sentence") or "", sent["text"])
+            if not target:
+                continue
+            rec = data["formulas"].get(target)
+            if rec is None:
+                continue
+            if _ws(rec.get("expanded")) == _ws(it.get("formula")):
+                exact.append((sent, target))
+        if len(exact) == 1:
+            sent, target = exact[0]
+            if target == fid:
+                kept.append(it)                  # already right
+                continue
+            new = dict(it)
+            new["fid"] = target
+            new["sid"] = sent.get("sid")
+            new["unit"] = sent.get("unit")
+            if "block" in it:
+                new["block"] = sent.get("unit")
+            new["sentence"] = re.sub(
+                r"<<[^>]+>>", "<<" + target + ">>", it.get("sentence") or "",
+                count=1)
+            new["reanchored_from"] = it.get("reanchored_from") or fid
+            kept.append(new)
+            moved.append((it.get("paper"), fid, target, it.get("sentence")))
+        elif len(exact) > 1:
+            dropped.append((it, "%d places match" % len(exact)))
+        elif cands:
+            dropped.append((it, "the sentence matches but the formula text does "
+                                 "not"))
+        else:
+            dropped.append((it, "no sentence with the same words"))
+
+    print("answers: %d | kept as they were: %d | re-anchored: %d | dropped: %d"
+          % (len(items), len(kept) - len(moved), len(moved), len(dropped)))
+    for paper, old, new, sent in moved[:5]:
+        print("   %-12s %-8s -> %-8s  %s" % (paper, old, new, (sent or "")[:60]))
+    for it, why in dropped[:5]:
+        print("   dropped %-12s %-8s  %s" % (it.get("paper"), it.get("fid"), why))
+
+    doc["items"] = kept
+    meta = doc.setdefault("meta", {})
+    meta["items"] = len(kept)
+    meta["reanchored"] = ("moved to the formula they were written for; the "
+                          "sentence words and the formula text both matched, "
+                          "and exactly one place matched")
+    if not dry_run:
+        tmp = judgements_path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(doc, fh, ensure_ascii=False, indent=1)
+            fh.write("\n")
+        os.replace(tmp, judgements_path)
+        if report_path:
+            with open(report_path, "w", encoding="utf-8") as fh:
+                json.dump({"moved": [{"paper": paper, "from": old, "to": new,
+                                      "sentence": sent}
+                                     for paper, old, new, sent in moved],
+                           "dropped": [{"item": it, "why": why}
+                                       for it, why in dropped]},
+                          fh, ensure_ascii=False, indent=1)
+            print("report: %s" % report_path)
+    return 0
+
+
 def check_answers(judgements_path, formulas_paths):
     """Every stored answer must still name the formula it was written for.
 
@@ -543,11 +686,25 @@ def main(argv=None):
                          "to the name of the directory holding formulas.json. "
                          "An answer recorded for another paper is skipped, "
                          "because MATH65 means a different formula there")
+    ap.add_argument("--reanchor", action="store_true",
+                    help="move each answer to the formula it was written for, "
+                         "or take it out and write a report")
+    ap.add_argument("--run", metavar="DIR",
+                    help="the run whose formulas.json/sentences.jsonl are the "
+                         "current output (required with --reanchor)")
+    ap.add_argument("--report", metavar="PATH",
+                    help="where --reanchor writes the dropped answers")
+    ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
 
     if args.self_test:
         return _self_test()
+    if args.reanchor:
+        if not args.run:
+            ap.error("--reanchor needs --run DIR")
+        return reanchor(args.judgements or _default_judgements(), args.run,
+                        args.report or "", args.dry_run)
     if args.check_answers:
         judgements = args.judgements or _default_judgements()
         return check_answers(judgements, args.check_answers)
