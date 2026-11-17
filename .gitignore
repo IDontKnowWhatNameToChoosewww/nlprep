@@ -29,3 +29,7 @@ nlprep/.env
 scripts/failures.txt
 scripts/index_missing.txt
 scripts/check_bad.txt
+
+# a paper kept at the root for testing, and the output of running it
+/goldbach.tex
+/test-goldbach/
