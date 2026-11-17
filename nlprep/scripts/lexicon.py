@@ -61,7 +61,7 @@ BREAK_KINDS = {"relation", "arrow", "logic", "binop", "punct", "colon",
 #: consumed, never parsed as mathematics
 RAW_ARG_SEPARATORS = {"hspace", "vspace", "tag", "text", "textrm", "textup",
                       "textsl", "textsf", "texttt", "textnormal", "textbf",
-                      "textit", "textsc", "mbox", "ldotp"}
+                      "textit", "textsc", "mbox"}
 
 #: the text variants; they take one argument but are not all in the arity table
 TEXT_VARIANTS = {"text", "textrm", "textup", "textsl", "textsf", "texttt",
@@ -314,6 +314,12 @@ class FormulaScan:
             return
         if kind in ("thin", "ignore", "postfix"):
             self.i += 1
+            if name in PROSE_ARG_UNKNOWN and self._peek() == "{":
+                # \intertext is "ignore" in the table, so it never reaches the
+                # unknown branch: its prose argument was parsed as mathematics
+                self._raw_arg()
+                self._push(items, {"t": "break", "k": kind, "text": tok}, ctx)
+                return
             if kind == "ignore" and name == "not":
                 # \not negates the relation that follows: consuming it silently
                 # turned "x \not\in H" into "x \in H"
@@ -354,6 +360,11 @@ class FormulaScan:
 
         if kind in BREAK_KINDS:
             self.i += 1
+            if self._peek() == "*":
+                # \tag* / \hspace* : the star is a token of its own, and
+                # leaving it made _raw_arg consume the star instead of the
+                # argument, so {WPIC} was parsed as mathematics again
+                self.i += 1
             if name in self.lex.optional:
                 self._skip_optional()
             if name in RAW_ARG_SEPARATORS:

@@ -1,7 +1,7 @@
 import csv, json, os, re
 
-HOME = os.path.expanduser("~")
-OUT = os.path.join(HOME, "gted", "newarticle")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.environ.get("GTED_NEWARTICLE") or os.path.join(ROOT, "newarticle")
 WORK = os.path.dirname(os.path.abspath(__file__))
 
 rows = []
@@ -34,19 +34,21 @@ for name in sorted(os.listdir(OUT)):
     })
 
 rows.sort(key=lambda r: (r["journal"], r["year"], r["arxiv_id"]))
-csvp = os.path.join(HOME, "gted", "newarticle_index.csv")
+csvp = os.path.join(ROOT, "newarticle_index.csv")
 if not rows:
     # an empty csv looks like a complete index with no papers.  Refuse, and do
     # not touch the file that is there: the corpus has no meta.json left, so
     # this is the expected state today, not an error to paper over.
-    print("no rows: %d directories, %d without meta.json -- csv not written"
-          % (len(missing), len(missing)))
+    print("no rows: %d directories scanned, %d without meta.json "
+          "-- csv not written"
+          % (len([n for n in os.listdir(OUT)
+                  if os.path.isdir(os.path.join(OUT, n))]), len(missing)))
     if missing:
         with open(os.path.join(WORK, "index_missing.txt"), "w",
                   encoding="utf-8") as f:
             f.write("\n".join(missing) + "\n")
         print("missing list: %s/index_missing.txt" % WORK)
-    raise SystemExit(1)
+    raise SystemExit(2)
 tmp = csvp + ".tmp"
 with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))

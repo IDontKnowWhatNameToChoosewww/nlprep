@@ -108,6 +108,12 @@ def harvest():
             total += cnt
             with_arxiv += arx
     print("TOTAL works=%d with_arxiv=%d" % (total, with_arxiv))
+    if total == 0:
+        # an empty answer (a filter change, a 200 with an error body) is not a
+        # harvest: replacing works.jsonl with it would leave the corpus tools
+        # with nothing to fetch and no way back
+        os.remove(tmp_path)
+        sys.exit("harvest returned no works: works.jsonl left unchanged")
     os.replace(tmp_path, out_path)
     summary_path = os.path.join(os.path.dirname(out_path),
                                 "harvest_summary.json")

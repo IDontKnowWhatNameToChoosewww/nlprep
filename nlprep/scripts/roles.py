@@ -269,11 +269,6 @@ def apply_answers(roles, items, only_unset=False, paper="", current=None):
         if item["paper"] != paper:
             skipped += 1
             continue
-        if fid in seen:
-            conflicts.append((fid, answer))
-            skipped += 1
-            continue
-        seen.add(fid)
         if current is not None:
             if fid not in current:
                 # the id is gone: the upstream change removed or renumbered it
@@ -293,6 +288,13 @@ def apply_answers(roles, items, only_unset=False, paper="", current=None):
                                             or roles[fid].get("unsure")):
             skipped += 1
             continue
+        if fid in seen:
+            # only an answer that survived every check counts as applied, so a
+            # stale first copy cannot make the correct second one a duplicate
+            conflicts.append((fid, answer))
+            skipped += 1
+            continue
+        seen.add(fid)
         roles[fid] = {
             "role_now": roles.get(fid, {}).get("role_now") or item.get("role_now"),
             "final": None if answer == "unsure" else answer,
@@ -720,13 +722,13 @@ def reanchor(judgements_path: str, run_dir: str, report_path: str = "",
         with open(report_path, "w", encoding="utf-8") as fh:
             json.dump(report, fh, ensure_ascii=False, indent=1)
         print("report: %s" % report_path)
+    if dry_run:
+        return 0
     if unverified and not allow_missing:
         print("refusing to write: %d answers belong to papers this run does not "
               "contain; pass --allow-missing-papers if that is intended"
               % len(unverified))
         return 2
-    if dry_run:
-        return 0
     tmp = judgements_path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)

@@ -1,6 +1,8 @@
 import json, os
 
-root = os.path.join(os.path.expanduser("~"), "gted", "newarticle")
+# the same corpus location the other scripts use: the checkout, not ~/gted
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+root = os.environ.get("GTED_NEWARTICLE") or os.path.join(ROOT, "newarticle")
 bad, n, total_files = [], 0, 0
 for d in sorted(os.listdir(root)):
     p = os.path.join(root, d, "meta.json")

@@ -1,7 +1,7 @@
 ﻿import io, json, os, queue, random, re, shutil, sys, tarfile, threading, time, urllib.request, urllib.error
 
-HOME = os.path.expanduser("~")
-OUT = os.path.join(HOME, "gted", "newarticle")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.environ.get("GTED_NEWARTICLE") or os.path.join(ROOT, "newarticle")
 WORK = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(WORK, "works.jsonl")
 LOG_EVERY = 20
@@ -113,6 +113,7 @@ def main():
     for r in recs:
         if r["arxiv_id"]:
             by_id.setdefault(r["arxiv_id"], []).append(r)
+    rest = [a for a in sys.argv[1:] if a != "--force"]
     force = "--force" in sys.argv
     have_manifest = os.path.exists(os.path.join(OUT, "manifest.tsv"))
     done_dirs = 0
@@ -137,12 +138,14 @@ def main():
           % (len(by_id), present, len(pending_all),
              " (--force)" if force else ""), flush=True)
     todo = pending_all
-    if len(sys.argv) > 1 and sys.argv[1].isdigit():
-        todo = todo[: int(sys.argv[1])]
+    limit = next((int(a) for a in rest if a.isdigit()), None)
+    if limit is not None:
+        todo = todo[:limit]
     print("running=%d" % len(todo), flush=True)
 
     stats = {"ok": 0, "pdf_only": 0, "fail": 0, "note": 0}
     fails = []
+    ok_ids = set()
     cnt = [0]
 
     def work(aid):
@@ -178,6 +181,7 @@ def main():
             os.rename(tmp, jdir)
             with lock:
                 cnt[0] += 1
+                ok_ids.add(aid)
                 stats["ok" if tex else "pdf_only"] += 1
                 if cnt[0] % LOG_EVERY == 0:
                     el = time.time() - t0
@@ -221,8 +225,13 @@ def main():
         except OSError:
             old_lines = []
     seen = {l.split("\t")[0] for l in fails}
+    # an id that failed in an earlier run and downloaded now must leave the
+    # file: fill_failures rewrites that paper's meta.json with no tex_files and
+    # "404" on the strength of this line
+    gone = set(ok_ids)
     merged = list(fails) + [l for l in old_lines
-                            if l.split("\t")[0] not in seen]
+                            if l.split("\t")[0] not in seen
+                            and l.split("\t")[0] not in gone]
     tmp = fail_path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write("\n".join(merged))
