@@ -98,12 +98,15 @@
 
 | 情形 | 谁答 | 例子（`selecta.tex`） |
 |:--|:--|:--|
-| 宏包命令 | `tex_oracle.py`，探测时**加载论文自己的 `\usepackage`** | `\stackengine`：`tex_names.json` 把它记成 `unresolved`，原因是探测进程没加载这个包；加载后 TeX 能答 |
+| 宏包命令 | `tex_oracle.py`，探测时**加载论文自己的 `\usepackage`** | `\stackengine`：`tex_names.json` 记成 `unresolved`；本机加载不了（见下），所以它仍是代码缺陷而不是模型题 |
 | 论文自己声明的名字 | `normalize` 读声明（`\newlength`/`\def`/`\newcommand`…） | `\holwd` 是 `\def\holwd{3pt}`，一个长度，属 `dimension_names` |
 | 图的内部命令 | `normalize` 的 `diagram` 不透明 | `\move`、`\lvec`、`\htext` 是 texdraw 的绘图命令，从图里漏出来的，不是论文的数学 |
 
 这三条都是**代码缺陷**，不是“判不了”。把 `unresolved.log` 里的命令直接变成题目，会把
-缺陷变成给模型的噪声：`\stackengine` 那一族在 20 篇里就占 14 条题。
+缺陷变成给模型的噪声——但规模要看准：**20 篇抽样里的 14 条未知命令**是 10 条 texdraw
+绘图命令（`\avec`、`\htext`…，P3）、1 条 `\notequiv`（真名字题）、3 条数字残留；
+**`\stackengine` 一次都没出现**，它只属于 `selecta.tex`，而且是 `\hollowslash` 的体内画法，
+那条要按下面「宏体只是画图」处理。
 
 **"探针加载论文自己的 `\usepackage`"这条在本机不够用**（2026-11-18 实测）：
 
@@ -116,8 +119,10 @@
 - `\holwd` 是 `\newcommand\hollowslash` **体内**的 `\def`，不执行宏就永远 undefined，
   探针帮不上。
 
-所以顺序是：先按**参数形状**（第一个参数是尺寸）丢弃，再用静态的**宏包来源表**，探针只在
-包能干净加载时作为补充证据。
+所以顺序是：先用静态的**宏包来源表**，再按**参数形状**丢弃——但形状规则只用于**全部参数都是
+尺寸**的调用（纯间距、纯移位），第一个参数是尺寸、后面还有内容参数的不丢；**宏体只是画图的
+论文宏不展开**（`\hollowslash` 是画出来的二元运算符，展开或丢弃都会把符号变成并置），
+把名字留给名字层。探针只在包能干净加载时作为补充证据。
 
 ---
 
