@@ -2989,8 +2989,9 @@ class LatexToNL:
                 if not close:
                     continue
                 rid = self._next_ref_id()
+                raw_ref = text[m.start():close]
                 rec = FormulaRecord(
-                    id=rid, raw=text[m.start():close], expanded="",
+                    id=rid, raw=raw_ref, expanded=raw_ref,
                     kind="ref", role="term",
                     ref_target=text[j + 1:close - 1], ref_kind=m.group(1),
                 )

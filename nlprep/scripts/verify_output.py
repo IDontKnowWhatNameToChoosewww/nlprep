@@ -78,8 +78,13 @@ def check_c1(doc) -> List[dict]:
         if not f.get("orphan") or f.get("kind") != "display":
             continue
         before = (f.get("context_before") or "").rstrip()
-        if before and before[-1] not in TERMINAL:
-            hits.append({"where": "%s after %r" % (f["id"], before[-40:])})
+        if not before or before[-1] in TERMINAL:
+            continue
+        # a context that is only placeholders is the display before this one, not
+        # a lead-in sentence: two displays in a row are not a cut
+        if not re.search(r"[A-Za-z]{2,}", PLACEHOLDER.sub(" ", before)):
+            continue
+        hits.append({"where": "%s after %r" % (f["id"], before[-40:])})
     return hits
 
 
