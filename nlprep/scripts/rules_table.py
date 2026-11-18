@@ -195,7 +195,7 @@ def outside(run: str, limit: int) -> int:
 
     uses = collections.Counter()
     papers = collections.defaultdict(set)
-    for path in glob.glob(os.path.join(run, "*", "normalize_stats.json")):
+    for path in glob.glob(os.path.join(run, "*", "normalize-stats.json")):
         pid = os.path.basename(os.path.dirname(path))
         doc = json.load(open(path, encoding="utf-8"))
         for name, n in (doc.get("outside_vocabulary") or {}).items():

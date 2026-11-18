@@ -153,6 +153,10 @@ def build_lexicon() -> set:
 INPUT_RE = re.compile(r"\\(?:input|include|subfile)\s*\{([^}]+)\}")
 
 
+#: \input files that were not found; the CLI records them for a person
+MISSING_INPUTS: List[str] = []
+
+
 def read_source(path: str, seen: Optional[set] = None) -> str:
     """Read a root file and inline every ``\\input``/``\\include`` it reaches."""
     seen = seen if seen is not None else set()
@@ -168,6 +172,9 @@ def read_source(path: str, seen: Optional[set] = None) -> str:
         cand = os.path.join(os.path.dirname(ap), name)
         if not cand.endswith(".tex"):
             cand += ".tex"
+        if not os.path.isfile(cand) and cand not in MISSING_INPUTS:
+            # the paper is incomplete: the text that lives there is lost
+            MISSING_INPUTS.append(cand)
         return read_source(cand, seen)
 
     return INPUT_RE.sub(repl, raw)
@@ -878,8 +885,11 @@ class Normalizer:
         body = self._unwrap_last_arg(body, "hyperref", min_groups=1)
         # a marginal note, an edit tag and a proof heading print text that is
         # not part of the proposition; the tag's number is display metadata
-        for cmd, limit in (("marginpar", 3), ("tag", 1), ("proof", 1)):
+        for cmd, limit in (("marginpar", 3), ("tag", 1)):
             body = self._drop_arg_cmd(body, cmd, limit=limit)
+        # \proof{Of Lemma 2}: the title says what is being proved, so keep the
+        # words and drop only the command (GAPS.md D3)
+        body = self._unwrap_first_arg(body, "proof")
         # ellipses are symbols, and they were 400 uses of \dots in prose
         body = re.sub(r"\\[lc]?dots(?![A-Za-z@])", "\u2026", body)
         body = re.sub(r"\\vdots(?![A-Za-z@])", "\u22ee", body)
@@ -2712,6 +2722,9 @@ def main(argv: List[str] = None) -> int:
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:
             fh.write(out)
+    for missing in MISSING_INPUTS:
+        _issues.record("human:source_error", "normalize.read_source",
+                       where=os.path.basename(missing), size=0)
     if args.issues:
         _issues.write(args.issues)
         print("issues written: %s" % args.issues)

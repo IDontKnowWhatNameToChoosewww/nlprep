@@ -88,7 +88,7 @@ def main():
                 seen_cls.add(classes[e])
             else:
                 seen_unknown.add(e)
-        stats = os.path.join(a.run, pid, "normalize_stats.json")
+        stats = os.path.join(a.run, pid, "normalize-stats.json")
         if os.path.exists(stats):
             doc = json.load(open(stats, encoding="utf-8"))
             seen_out |= set((doc.get("outside_vocabulary") or {}).keys())

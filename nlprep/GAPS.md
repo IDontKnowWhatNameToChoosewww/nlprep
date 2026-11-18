@@ -372,3 +372,19 @@ run_paper.sh           退出码 1（verify_formulas 报了丢内容，正是 D2
 **没做**（同一步里点名、留给下一轮）：**M8**（`\def\7#1{..}` 控制符号宏、`\def\X(#1,#2)` 分隔参数、`\let\x=a`）——它在宏表里，改动面比这几个大，单独一轮。
 
 实测：`probe_j.py` 5 条（cases 判 piecewise、`\ifdraft` 取 else 支、`\showtrue` 取第一支、孤立 `\fi` 不致命、`\fi` 标记消失）；`run_all` **23/23**。
+
+### 第 6 步（其余小项）已实现（2026-11-18）
+
+| 项 | 改在 | 结果 |
+|:--|:--|:--|
+| **M12** `\%` | `strip_comments` 数反斜杠的奇偶 | `5\%` 保留成 `5%`，`% 注释` 仍被删 |
+| **M5** 带花括号的 label | `scan_refs()` 用 `find_group_end` 取整组 | `\ref{a{b}}` 的 `ref_target` 是 `a{b}`，句子里不再漏 `}` |
+| **D3** `\proof{标题}` | 改成 `_unwrap_first_arg`，保留标题文字 | `\proof{Of Lemma 2}` → `Of Lemma 2` 进句子 |
+| **D5** 缺失的 `\input` | `read_source` 记进 `MISSING_INPUTS`，CLI 写 `human:source_error` | 最小输入：`\input{chapters/missing}` → 账本 1 条，进人工表 |
+| **R2** 统计文件名 | `run_corpus`/`env_growth`/`rules_table` 统一成 `normalize-stats.json` | 按名读的下游不再漏单篇产物 |
+
+`probe_small.py` 7 条；`run_all` **24/24**。
+
+**仍未做**（按 §8 结尾的"其余小项"里更大或需决策的）：M4（`\mbox{$..$}` 里的 `$` 扫描）、
+M6（标题里的 `$` 建占位符）、M7（`\intertext`）、M8（宏表三类）、M9/M10/M11、
+D4（裸 `\thebibliography`）、D8/D9/D10/D11、G2/G3/G5、以及跨篇基线。

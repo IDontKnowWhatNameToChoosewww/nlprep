@@ -133,7 +133,7 @@ def stage_normalize(pid: str, root: str, outdir: str) -> dict:
     stys = local_styles(tex, src)
     cmd = [sys.executable, os.path.join(HERE, "normalize.py"), tex,
            "-o", os.path.join(outdir, "normalized.tex"),
-           "--stats", os.path.join(outdir, "normalize_stats.json"),
+           "--stats", os.path.join(outdir, "normalize-stats.json"),
            "--paper-id", pid]
     for s in stys:
         cmd += ["--style", s]
@@ -145,7 +145,7 @@ def stage_normalize(pid: str, root: str, outdir: str) -> dict:
         rec["macros_read"] = rec["table"]["macros"]
     except Exception as exc:                            # noqa: BLE001
         rec["table"] = {"error": repr(exc)}
-    stats_path = os.path.join(outdir, "normalize_stats.json")
+    stats_path = os.path.join(outdir, "normalize-stats.json")
     if os.path.exists(stats_path):
         try:
             with open(stats_path, encoding="utf-8") as fh:

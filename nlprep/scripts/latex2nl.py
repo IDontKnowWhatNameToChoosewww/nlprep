@@ -484,7 +484,13 @@ def strip_comments(tex: str) -> str:
             j = line.find("%", i)
             if j == -1:
                 break
-            if j > 0 and line[j - 1] == "\\":
+            # count the backslashes: \\% is a line break then a comment,
+            # \\% inside a line is an escaped percent (GAPS.md M12)
+            k, slashes = j - 1, 0
+            while k >= 0 and line[k] == "\\":
+                slashes += 1
+                k -= 1
+            if slashes % 2 == 1:
                 i = j + 1
                 continue
             cut = j
@@ -2968,7 +2974,35 @@ class LatexToNL:
         # marker from the sentence.
         text = re.sub(r"\\([Cc]refrange)\s*\{([^}]*)\}\s*\{([^}]*)\}",
                       ref_repl, text)
-        text = re.sub(r"\\(eqref|ref|autoref|[Cc]ref)\{([^}]*)\}", ref_repl, text)
+        # a label may hold braces: \ref{a{b}} used to match up to the first
+        # "}" and leave the rest in the sentence (GAPS.md M5)
+        def scan_refs(text: str) -> str:
+            pat = re.compile(r"\\(eqref|ref|autoref|[Cc]ref)(?![A-Za-z])")
+            out, pos = [], 0
+            for m in pat.finditer(text):
+                j = m.end()
+                while j < len(text) and text[j] in " \t\n":
+                    j += 1
+                if j >= len(text) or text[j] != "{":
+                    continue
+                close = find_group_end(text, j)
+                if not close:
+                    continue
+                rid = self._next_ref_id()
+                rec = FormulaRecord(
+                    id=rid, raw=text[m.start():close], expanded="",
+                    kind="ref", role="term",
+                    ref_target=text[j + 1:close - 1], ref_kind=m.group(1),
+                )
+                self.formulas.append(rec)
+                self._by_id[rid] = rec
+                out.append(text[pos:m.start()])
+                out.append(rid)
+                pos = close
+            out.append(text[pos:])
+            return "".join(out)
+
+        text = scan_refs(text)
 
         def cite_repl(m: "re.Match[str]") -> str:
             rid = self._next_ref_id()
