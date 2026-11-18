@@ -115,6 +115,18 @@ def _factor(kind, sig, pos, **extra):
     return item
 
 
+#: environments whose body is a table (rows and cells, ``&`` and ``\\``).
+#: Reading their interior invents factors: ``\begin{grid}{bmatrix}0 & 1 \\ 0 & 0``
+#: produced the construction ``x · 0`` out of a row separator, and every cell
+#: contributed a symbol.  One atom, no interior.
+GRID_ENVS = ("grid", "diagram", "cases", "dcases", "rcases", "array",
+             "matrix", "pmatrix",
+             "bmatrix", "vmatrix", "Vmatrix", "smallmatrix", "ytableau",
+             "ytableaushort", "pNiceArray", "bNiceArray", "NiceArray",
+             "VNiceArray", "pNiceMatrix", "bNiceMatrix", "NiceMatrix",
+             "NiceTabular")
+
+
 class FormulaScan:
     """Scan one formula: factors, juxtaposition sites, declarations."""
 
@@ -157,6 +169,23 @@ class FormulaScan:
         if j < len(self.toks):
             return self.toks[j][0]
         return None
+
+    def _raw_arg_name(self, offset=0):
+        """The environment name at ``offset`` tokens ahead, without consuming.
+
+        The tokenizer keeps letters apart (``{grid}`` is ``{`` ``g`` ``r``
+        ``i`` ``d`` ``}``), so the name has to be joined, not taken as one token.
+        """
+        j = self.i + offset
+        if j >= len(self.toks) or self.toks[j][0] != "{":
+            return ""
+        out = []
+        for k in range(j + 1, len(self.toks)):
+            tok = self.toks[k][0]
+            if tok == "}":
+                break
+            out.append(tok)
+        return "".join(out)
 
     def _raw_arg(self):
         """Source text of the next argument, without parsing it."""
@@ -340,6 +369,38 @@ class FormulaScan:
         if kind in ("close", "size_close", "size_fence"):
             self.i += 1 if kind == "close" else 2
             self._push(items, {"t": "break", "k": "fence", "text": tok}, ctx)
+            return
+        if kind == "env_begin" and self._raw_arg_name(1) in GRID_ENVS:
+            # A table is one object: its kind argument is not content (reading
+            # ``{bmatrix}`` as letters gave ``b · m`` ... and ``x · 0``), and a
+            # row or cell boundary is not a juxtaposition.  The cells themselves
+            # are still maths and still scanned.
+            env = self._raw_arg_name(1)
+            self.i += 1                       # \begin
+            self._raw_arg()                   # {grid}
+            if self._peek() == "{":
+                self._raw_arg()               # the kind: bmatrix, cases, ...
+            depth = 1
+            while self.i < len(self.toks) and depth:
+                tok = self.toks[self.i][0]
+                k = self._kind(tok)
+                if k == "env_begin":
+                    self.i += 1
+                    if self._peek() == "{":
+                        self._raw_arg()
+                    depth += 1
+                    continue
+                if k == "env_end":
+                    self.i += 1
+                    if self._peek() == "{":
+                        self._raw_arg()
+                    depth -= 1
+                    continue
+                if tok in ("&", "\\\\"):
+                    self.i += 1
+                    items.append({"t": "barrier"})
+                    continue
+                self._step(items, ctx)
             return
         if kind == "env_begin":
             self.i += 1

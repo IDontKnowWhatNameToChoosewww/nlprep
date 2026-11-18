@@ -6,7 +6,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SUITES = ["probe_split", "probe_boundaries", "probe_questions",
-          "probe_askers", "probe_drawing", "probe_envs", "probe_a",
+          "probe_askers", "probe_drawing", "probe_envs", "probe_grid",
+          "probe_a",
           "probe_b1",
           "probe_b2", "probe_b3",
           "probe_b5", "probe_b6", "probe_b8", "probe_b11", "probe_b12",
