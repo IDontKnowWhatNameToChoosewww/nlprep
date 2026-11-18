@@ -37,3 +37,5 @@ scripts/check_bad.txt
 # a paper kept at the root for testing
 /selecta.tex
 /test-selecta/
+/danmark.tex
+/test-danmark/
