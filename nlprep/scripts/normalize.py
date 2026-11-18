@@ -949,6 +949,15 @@ class Normalizer:
                         if m2:
                             i = j + m2.end()
                     else:
+                        # ``\newcommand\name{..}`` names the macro without
+                        # braces; without this the definition was kept, and its
+                        # body stayed in the text as if it were prose
+                        j = i
+                        while j < len(body) and body[j] in " \t\n":
+                            j += 1
+                        m_name = re.match(r"\\[A-Za-z@]+", body[j:])
+                        if m_name:
+                            i = j + m_name.end()
                         n = 0
                         while n < 2:                   # two groups at most
                             j = i

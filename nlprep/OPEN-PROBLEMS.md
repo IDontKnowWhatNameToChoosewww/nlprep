@@ -19,10 +19,11 @@
 
 | # | 问题 | 证据 | 归属 |
 |:--|:--|:--|:--|
-| P1 | 显示数学里的画图块不透明失效 | `1512.07573`：normalized 有 101 个 `\begin{diagram}{texdraw}`，仍有 **5 条公式**的 `expanded` 带 `\htext (48 15)` | 容器 |
+| P1 | ~~显示数学里的画图块不透明失效~~ **已修**（根因是 P18，不是容器） | `1512.07573` 的 5 条 `\htext` 公式：修后 **0 条**；公式 1,620 → 1,614 | 容器 |
 | P2 | `grid` 容器泄漏 | 20 篇中 **16 篇共 180 条**记录的 `expanded` 里带 `\begin{grid}` | 容器 |
 | P3 | 画图环境的认领不全 | 20 篇未知命令 **14 个**，其中 10 个是 texdraw（`\avec` `\bsegment` `\clvec` `\esegment` `\fcir` `\htext` `\lvec` `\move` `\ravec` `\rlvec`），参数是坐标对 `(0 -3)` 不是尺寸 | 容器 |
-| P18 | **宏体只是画图时仍被展开** | `selecta.tex:98` `\newcommand\hollowslash{\setbox0=\hbox{/}…\stackengine{-.3pt}{/}{…}}`，用在 `\stHig(…)\hollowslash Z_G`（936–938 行，4 处）；normalized 里 `\hollowslash` **0 次**，画图指令全进了公式，产生 5 条假构造 | 容器 / 宏表 |
+| P18 | ~~宏体只是画图时仍被展开~~ **已修** | `selecta.tex:98` `\newcommand\hollowslash{…\stackengine…}`，用在 `\stHig(…)\hollowslash Z_G`（936–938 行）；修后 normalized 里 `\hollowslash` **4 次**，open 构造 69 → **64**，5 条假构造消失，它本身进名字层 | 宏表 |
+| P19 | ~~`\newcommand\name{…}`（名字不带括号）没被删掉~~ **已修** | 修 P18 时暴露：旧的删除逻辑只认 `\newcommand{\name}{…}`，不带括号的定义体留在正文里当散文 | normalize |
 
 **根因**：normalize 已把 `texdraw`/`xypic`/`pspicture` 等映射成 `diagram`（`normalize.py:530`），
 但画图块**嵌在 `\begin{eqnarray}`/`$$` 里**时块边界没被完整吃掉；反过来，**宏表把一个

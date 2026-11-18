@@ -749,6 +749,38 @@ def inside_definition(spans: List[Tuple[int, int]], pos: int) -> bool:
     return k >= 0 and spans[k][0] < pos < spans[k][1]
 
 
+#: control words that move or rule a box.  A macro made only of these draws a
+#: symbol; expanding it hands the picture to the maths reader, which then reads
+#: the drawing's arguments as factors (``\stackengine``'s ``{O}{r}{F}{F}{S}``
+#: became five letter names, and ``\htext (48 15)`` five formulas in one paper).
+DRAWING_MARKERS = ("\\setbox", "\\rule", "\\stackengine", "\\htext",
+                   "\\bsegment", "\\esegment", "\\lvec", "\\clvec",
+                   "\\rlvec", "\\ravec", "\\avec", "\\move", "\\kern",
+                   "\\rlap", "\\llap", "\\clap", "\\smash", "\\hbox",
+                   "\\vbox", "\\raisebox")
+
+
+def only_draws(body: str) -> bool:
+    """True when a macro body is a picture and nothing else.
+
+    A drawing shows letters inside ``$..$`` labels and positions them with
+    dimensions; what is left once labels, commands and dimensions go is
+    punctuation.  A body with any letter left over is maths or text and must be
+    expanded as before.
+    """
+    if not any(marker in body for marker in DRAWING_MARKERS):
+        return False
+    stripped = re.sub(r"\$[^$]*\$", " ", body)
+    stripped = re.sub(r"\\[A-Za-z@]+\*?", " ", stripped)
+    stripped = re.sub(r"-?\d*\.?\d+\s*(?:pt|em|ex|cm|mm|in|bp|pc|sp)\b",
+                      " ", stripped)
+    # the arguments of a drawing command are positions, rules and alignment
+    # letters (\stackengine{..}{..}{..}{O}{r}{F}{F}{S}), never content
+    for _ in range(4):
+        stripped = re.sub(r"\{[^{}]*\}", " ", stripped)
+    return not re.search(r"[A-Za-z]", stripped)
+
+
 class MacroTable:
     """Collects ``\\newcommand`` and the other ways a paper defines a macro."""
 
@@ -777,6 +809,8 @@ class MacroTable:
         self.alphabet_families: Dict[str, int] = {}
         #: definitions not read because they sit inside another definition
         self.nested_skipped = 0
+        #: macros kept as they are because their body only draws a symbol
+        self.drawing_kept: set = set()
 
     # -- parsing --------------------------------------------------------
     def parse(self, text: str) -> None:
@@ -1000,6 +1034,9 @@ class MacroTable:
                     # cyclic: substituting would grow the text on every pass.
                     continue
                 nargs, body, default = spec
+                if only_draws(body):
+                    self.drawing_kept.add(name)
+                    continue
                 text = self._expand_one(text, name, nargs, body, default)
             if text == before:
                 break
