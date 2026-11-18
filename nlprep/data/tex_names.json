@@ -454,10 +454,9 @@
   },
   "SwapAboveDisplaySkip": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\noalign {\\vskip -\\abovedisplayskip \\vskip \\abovedisplayshortskip }",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "TH": {
    "kind": "macro",
@@ -676,10 +675,9 @@
   },
   "aligned": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\let \\@testopt \\alignsafe@testopt \\aligned@a",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "alph": {
    "kind": "other",
@@ -727,10 +725,9 @@
   },
   "arraybackslash": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\let \\\\\\tabularnewline",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "arraycolsep": {
    "kind": "other",
@@ -883,10 +880,9 @@
   },
   "bigbreak": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\protect \\bigbreak",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "biggm": {
    "kind": "macro",
@@ -1105,10 +1101,9 @@
   },
   "center": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\trivlist \\centering \\item \\relax",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "centerdot": {
    "kind": "mathchar",
@@ -1170,10 +1165,9 @@
   },
   "clap": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "unwrap",
    "body": "\\protect \\clap",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "cleaders": {
    "kind": "primitive",
@@ -1612,10 +1606,9 @@
   },
   "eject": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\par \\break",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "else": {
    "kind": "primitive",
@@ -1732,10 +1725,9 @@
   },
   "endlist": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\global \\advance \\@listdepth \\m@ne \\endtrivlist",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "endminipage": {
    "kind": "macro",
@@ -1815,10 +1807,9 @@
   },
   "eqno": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\@@eqno \\let \\eqno \\relax \\let \\leqno \\relax",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "eqsim": {
    "kind": "mathchar",
@@ -1913,10 +1904,9 @@
   },
   "filbreak": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\par \\vfil \\penalty -200\\vfilneg",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "fill": {
    "kind": "other",
@@ -1932,17 +1922,15 @@
   },
   "flushleft": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\trivlist \\raggedright \\item \\relax",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "flushright": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\trivlist \\raggedleft \\item \\relax",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "fnsymbol": {
    "kind": "other",
@@ -1977,31 +1965,27 @@
   },
   "fontfamily": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\protect \\fontfamily",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "fontseries": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\protect \\fontseries",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "fontshape": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\protect \\fontshape",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "fontsize": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\protect \\fontsize",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "footins": {
    "kind": "other",
@@ -2064,10 +2048,9 @@
   },
   "frenchspacing": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\sfcode `\\.1006\\sfcode `\\?1005\\sfcode `\\!1004\\sfcode `\\:1003\\sfcode `\\; 1002\\sfcode `\\,1001",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "frown": {
    "kind": "mathchar",
@@ -2279,10 +2262,9 @@
   },
   "hidewidth": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\hskip \\hideskip",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "hline": {
    "kind": "macro",
@@ -2510,10 +2492,9 @@
   },
   "ignorespacesafterend": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\global \\let \\if@ignore \\iftrue",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "iiiint": {
    "kind": "macro",
@@ -2784,10 +2765,9 @@
   },
   "leqno": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\@@leqno \\let \\leqno \\relax \\let \\eqno \\relax",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "leqq": {
    "kind": "mathchar",
@@ -2879,10 +2859,9 @@
   },
   "llap": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "unwrap",
    "body": "\\protect \\llap",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "llceil": {
    "kind": "mathchar",
@@ -3251,10 +3230,9 @@
   },
   "medbreak": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\protect \\medbreak",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "medmuskip": {
    "kind": "primitive",
@@ -3498,10 +3476,9 @@
   },
   "nobreak": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\protect \\nobreak",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "nobreakdash": {
    "kind": "macro",
@@ -3779,10 +3756,9 @@
   },
   "openup": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\afterassignment \\@penup \\dimen@",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "operatornamewithlimits": {
    "kind": "macro",
@@ -4270,10 +4246,9 @@
   },
   "quote": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\list {}{\\rightmargin \\leftmargin }\\item \\relax",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "r": {
    "kind": "macro",
@@ -4369,10 +4344,9 @@
   },
   "reversemarginpar": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\global \\@mparbottom \\z@ \\@reversemargintrue",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "rhook": {
    "kind": "mathchar",
@@ -4432,10 +4406,9 @@
   },
   "rightmark": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\expandafter \\@rightmark \\firstmark \\@empty \\@empty",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "rightthreetimes": {
    "kind": "mathchar",
@@ -4445,10 +4418,9 @@
   },
   "rlap": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "unwrap",
    "body": "\\protect \\rlap",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "rmdefault": {
    "kind": "macro",
@@ -4708,17 +4680,15 @@
   },
   "sloppypar": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\par \\sloppy",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "smallbreak": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\protect \\smallbreak",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "smallfrown": {
    "kind": "mathchar",
@@ -4863,10 +4833,9 @@
   },
   "subitem": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\@idxitem \\hspace *{20\\p@ }",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "subparagraph": {
    "kind": "macro",
@@ -4945,10 +4914,9 @@
   },
   "swapnumbers": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\edef \\thm@swap {\\if S\\thm@swap N\\else S\\fi }",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "symAMSb": {
    "kind": "other",
@@ -5354,10 +5322,9 @@
   },
   "thetag": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\leavevmode \\tagform@",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "thickapprox": {
    "kind": "mathchar",
@@ -6070,10 +6037,9 @@
   },
   "vglue": {
    "kind": "macro",
-   "class": "text",
-   "action": "allow",
+   "action": "ignore",
    "body": "\\afterassignment \\vgl@ \\skip@ =",
-   "source": "meaning"
+   "source": "reclassified"
   },
   "vline": {
    "kind": "macro",

@@ -52,24 +52,28 @@ def load(out: str) -> Dict[str, object]:
 
 
 def check_c1(doc) -> List[dict]:
-    """A sentence that does not end, i.e. the lead-in was cut.
+    """A sentence cut in the middle: no terminal punctuation, and the next
+    sentence starts in lower case.
 
-    The display that was removed is an orphan, so the sentence list cannot show
-    it directly; what it can show is a non-final sentence with no terminal
-    punctuation (GAPS.md C1: 784 lead-in sentences cut inside a paper).  The
-    record's own ``context_before`` is used when it is present, as a second
-    signal for the same defect.
+    The first half alone is not evidence -- a display can end a sentence without
+    a full stop ("Define MATH81"), and that is a different note.  What marks a
+    cut (GAPS.md M1) is the continuation: the next sentence begins as if the
+    sentence had not ended.  The record's ``context_before`` is the second
+    signal for the same defect, for displays whose lead-in was kept.
     """
     hits = []
     sents = doc["sentences"]
-    for i, sent in enumerate(sents):
+    for i, sent in enumerate(sents[:-1]):
         text = (sent.get("text") or "").rstrip()
         if not text or text[-1] in TERMINAL:
             continue
-        nxt = ""
-        if i + 1 < len(sents):
-            nxt = (sents[i + 1].get("text") or "").strip()[:40]
-        hits.append({"where": "%s %r -> %r" % (sent.get("sid"), text[-30:], nxt)})
+        nxt = (sents[i + 1].get("text") or "").strip()
+        if not nxt:
+            continue
+        first = next((ch for ch in nxt if ch.isalpha()), "")
+        if first and first.islower():
+            hits.append({"where": "%s %r -> %r"
+                                 % (sent.get("sid"), text[-30:], nxt[:30])})
     for f in doc["formulas"]:
         if not f.get("orphan") or f.get("kind") != "display":
             continue

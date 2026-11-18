@@ -92,7 +92,7 @@ check)
     QUICK=0
     [ "${1:-}" = "--quick" ] && QUICK=1
     fail=0
-    for s in normalize latex2nl lexicon ask_lexicon ask_slots; do
+    for s in normalize latex2nl lexicon ask_lexicon ask_slots reclassify_names; do
         if $PY "$SCRIPTS/$s.py" --self-test >/tmp/nlprep_self_$s.log 2>&1; then
             printf '  %-12s self-test ok\n' "$s"
         else

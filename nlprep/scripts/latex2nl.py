@@ -302,6 +302,12 @@ def resolve_conditionals(text: str, defined) -> str:
         nm = IF_NAME_RE.match(text, m.end())
         if nm:
             keep, body_start = defined(nm.group(1)), nm.end()
+    elif m.group(1) == "iffalse":
+        # \iffalse Draft ... \fi is how authors comment a draft out; taking the
+        # first branch put that draft back into the text (GAPS.md D6)
+        keep, body_start = False, m.end()
+    elif m.group(1) == "iftrue":
+        keep, body_start = True, m.end()
     elif m.group(1) in ("ifnum", "ifdim"):
         body_start = skip_ifnum_test(text, m.end())
     elif m.group(1) == "ifodd":
@@ -2618,9 +2624,29 @@ class LatexToNL:
         units.extend(self._prose_units(chunk[cursor:], section))
         return [u for u in units if collapse_ws(u.body)]
 
+    #: a blank line before a display; if the text before it does not end a
+    #: sentence, the display belongs to that sentence (GAPS.md M1)
+    BEFORE_DISPLAY = re.compile(r"(?s)([^\n]*?)\n\s*\n(?=\s*\\begin\{display\})")
+    AFTER_DISPLAY = re.compile(r"(?s)(\\end\{display\})\s*\n\s*\n(?=\s*[a-z(])")
+
+    @classmethod
+    def _join_display_breaks(cls, text: str) -> str:
+        def before(m):
+            head = m.group(1).rstrip()
+            if not head or head[-1] in ".!?:":
+                return m.group(0)          # a real paragraph end
+            return head + " "
+
+        def after(m):
+            return m.group(1) + " "
+
+        text = cls.BEFORE_DISPLAY.sub(before, text)
+        return cls.AFTER_DISPLAY.sub(after, text)
+
     def _prose_units(self, text: str, section: str) -> List[Unit]:
         units: List[Unit] = []
         text = self._tighten_math_blocks(text)
+        text = self._join_display_breaks(text)
         for kind, content in self._blocks(text):
             if kind == "item":
                 self._unit_count += 1

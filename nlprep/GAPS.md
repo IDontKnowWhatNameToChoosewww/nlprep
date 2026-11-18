@@ -301,3 +301,16 @@ C14    hard     16     outside_vocabulary 的名字出现在句子里
   （或 `run_corpus` 接上 `verify_output`）才能给出跨篇基线；现在只有 danmark 一篇的数。
 - **人工表**：`human_todo.json` 的登记与产出还没接（kind 已登记：`drop:footnote`、`human:source_error`、
   `human:model_refused`、`human:label_style`）。
+
+### 第 2 步已实现（2026-11-18）
+
+| 项 | 改在 | 结果 |
+|:--|:--|:--|
+| **M1** 句中 display | `latex2nl._join_display_breaks`：display 前的空行只在**前文有句末标点**时才算段落边界；display 后紧跟小写继续时并回 | `danmark` 的 C1 **320 → 1**；20 篇句子 12,234 → **12,014**（220 条被切断的引导句并回去了） |
+| **D6** `\iffalse` | `resolve_conditionals`：`\iffalse` 取第二支（`\else` 后），`\iftrue` 取第一支 | 注释掉的草稿不再回到正文 |
+| **M2** 名字表判错 | 新增 `scripts/reclassify_names.py`：按宏体判 `ignore`（间距/罚金/字体，无参数）与 `unwrap`（单组内容），对已有 `tex_names.json` 离线重算 | 34 条改为 `ignore`、4 条改为 `unwrap`；`danmark` 的 `\frenchspacing` 消失（C2 17 → 16） |
+
+新基线（M1 之后）：**20 篇 12,014 句 / 33,932 公式 / 59 花括号句**；`danmark` 1,366 句 / 2,860 公式。
+`verify_output` 的 C1 判据同时收紧：非末句没有句末标点**且下一句以小写开头**才算切断（原来把"display 结尾无标点"也算进去，`danmark` 因此虚高到 320）。
+
+探针：`tests/probe_m1d6.py` 7 条（display 留在句内、孤儿消失、真正分段不被合并、`\iffalse` 消失、`\iftrue` 保留）；`run_all` 20/20。
