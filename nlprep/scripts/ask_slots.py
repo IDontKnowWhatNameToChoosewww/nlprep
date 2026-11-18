@@ -38,6 +38,43 @@ Reply with one JSON object and nothing else:
 """
 
 
+
+
+def load_answers(path):
+    """Answers already in the file, by {id}; a missing file is an empty set."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    items = data.get("items") if isinstance(data, dict) else data
+    out = {}
+    for it in items or []:
+        ident = it.get("sig")
+        if ident and it.get("answer"):
+            out[ident] = it
+    return out
+
+
+def merge_items(old, new):
+    """Old answers plus new ones; a new answer replaces the old for the same id."""
+    by = dict(old)
+    for it in new:
+        ident = it.get("sig")
+        if ident:
+            by[ident] = it
+    return list(by.values())
+
+
+def save_answers(path, items):
+    """Write atomically, so a killed run leaves the previous file intact."""
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump({"items": items}, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    os.replace(tmp, path)
+
+
 def build_prompt(items, allowed, meaning):
     lines = ["Allowed answers:"]
     for key in allowed:
@@ -135,6 +172,8 @@ def main(argv=None):
                                                         "api-openai"))
     ap.add_argument("--batch", type=int, default=15)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--restart", action="store_true",
+                    help="ignore an existing answer file and ask everything again")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--show-reply", action="store_true")
     ap.add_argument("--self-test", action="store_true")
@@ -146,6 +185,15 @@ def main(argv=None):
         ap.error("a slot_todo.json is required (or --self-test)")
 
     pending, allowed, meaning = load_todo(args.todo)
+
+
+    out = args.out or os.path.join(os.path.dirname(args.todo) or ".",
+                                   "slot_answers.json")
+    existing = {} if args.restart else load_answers(out)
+    if existing:
+        pending = [it for it in pending
+                   if it.get("sig") not in existing]
+        print("resuming: %d already answered in %s" % (len(existing), out))
     if not allowed:
         print("the todo file lists no allowed answers: nothing to ask")
         return 2
@@ -154,8 +202,6 @@ def main(argv=None):
     if not pending:
         print("nothing to ask: every phrase already has an answer")
         return 0
-    out = args.out or os.path.join(os.path.dirname(args.todo) or ".",
-                                   "slot_answers.json")
 
     print("phrases: %d pending, %d batch, %d allowed answers"
           % (len(pending), args.batch, len(allowed)))
@@ -192,14 +238,12 @@ def main(argv=None):
                             "source": "model", "model": cfg["model"],
                             "asked_at": started})
         print("  batch at %d: %d of %d answered" % (start, len(got), len(batch)))
+        if written:
+            save_answers(out, merge_items(existing, written))
 
     if written:
-        tmp = out + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as fh:
-            json.dump({"items": written}, fh, ensure_ascii=False, indent=2)
-            fh.write("\n")
-        os.replace(tmp, out)
-        print("written %d answers to %s" % (len(written), out))
+        print("written %d answers to %s (file holds %d)"
+              % (len(written), out, len(merge_items(existing, written))))
         print("now run: latex2nl.py OUT/normalized.tex -o OUT --canonical "
               "--merge-slot-answers %s" % out)
     else:

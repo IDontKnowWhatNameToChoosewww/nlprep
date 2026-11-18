@@ -100,6 +100,54 @@ roles = json.load(open(table, encoding="utf-8"))["roles"] if os.path.exists(tabl
 check("8. the merge folds the answer into the table",
       r.returncode == 0 and roles, str(roles)[:120])
 
+# ---- 3. a rerun resumes instead of overwriting ---------------------------
+resume = os.path.join(tmp, "resume")
+os.makedirs(resume)
+f3 = os.path.join(resume, "formulas.json")
+json.dump({"formulas": [
+    {"id": "MATH1", "expanded": "x y", "kind": "inline", "role": "term"},
+    {"id": "MATH2", "expanded": "u v", "kind": "inline", "role": "term"},
+    {"id": "MATH3", "expanded": "p q", "kind": "inline", "role": "term"},
+]}, open(f3, "w"))
+out3 = os.path.join(resume, "lex.json")
+run("lexicon.py", [f3, "-o", out3, "--no-judgements"])
+todo3 = os.path.join(resume, "construction_todo.json")
+ans3 = os.path.join(resume, "construction_answers.json")
+
+# the first run answers only the first item of each batch
+P.call_model = lambda cfg, user, timeout=180, system="": (
+    '{"answers": [{"n": 1, "answer": "label"}]}')
+AL.main([todo3, "-o", ans3, "--backend", "local-openai"])
+first = json.load(open(ans3, encoding="utf-8"))["items"]
+check("9. a partial run keeps what it got", len(first) == 1, str(len(first)))
+
+# the second run resumes and asks only the rest
+calls = []
+
+
+def stub(cfg, user, timeout=180, system=""):
+    calls.append(user.count("\n1."))
+    return '{"answers": [{"n": 1, "answer": "multiply"}, ' \
+           '{"n": 2, "answer": "multiply"}, {"n": 3, "answer": "multiply"}]}'
+
+
+P.call_model = stub
+AL.main([todo3, "-o", ans3, "--backend", "local-openai"])
+second = json.load(open(ans3, encoding="utf-8"))["items"]
+check("10. the rerun completes the file", len(second) == 3, str(len(second)))
+check("11. and a single answer for the same id was replaced, not duplicated",
+      len({i["key"] for i in second}) == 3, str([i["key"] for i in second]))
+
+# --restart asks everything again
+P.call_model = lambda cfg, user, timeout=180, system="": (
+    '{"answers": [{"n": 1, "answer": "label"}, {"n": 2, "answer": "label"}, '
+    '{"n": 3, "answer": "label"}]}')
+AL.main([todo3, "-o", ans3, "--backend", "local-openai", "--restart"])
+third = json.load(open(ans3, encoding="utf-8"))["items"]
+check("12. --restart asks everything again",
+      len(third) == 3 and all(i["answer"] == "label" for i in third),
+      str([i["answer"] for i in third]))
+
 shutil.rmtree(tmp, ignore_errors=True)
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))

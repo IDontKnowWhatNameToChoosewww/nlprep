@@ -52,6 +52,9 @@
 | 构造读法 | `construction_todo.json` | `ask_lexicon.py` | `--merge-answers` |
 | 槽角色 | `slot_todo.json` | `ask_slots.py` | `--merge-slot-answers` |
 
+两个 asker 都支持**断点续问**：每批结束就把答案写进文件（原子替换），重跑时自动跳过已有答案、
+只问缺的那些；`--restart` 才清空重问。网络抖动只需重跑，不会丢已经拿到的答案。
+
 三类已接模型的共同点：**题目是一个片段 + 一个闭集答案**。答案库现状：公式角色 125 条
 （35 条人答 + 90 条模型答），并置读法 383 条（368 条 `source: llm`），槽角色 33 条。
 
