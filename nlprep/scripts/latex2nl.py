@@ -2165,6 +2165,31 @@ ANSWER_PATHS = (os.path.join(DATA_DIR, "tex_names.json"),
 ANSWERED_ACTIONS = ("allow", "font", "expand", "unwrap", "ignore", "drop")
 
 
+#: names answered for one paper only (``papers`` in the answer file).  Set by
+#: ``use_paper_id``; without it a per-paper answer reached normalize but the
+#: lexicon still called the name unknown.
+_PAPER_ANSWERED: set = set()
+
+
+def use_paper_id(paper: str, path: str = "") -> None:
+    """Load the per-paper answers so the unknown-command check honours them."""
+    global _PAPER_ANSWERED
+    _PAPER_ANSWERED = set()
+    if not paper:
+        return
+    target = path or os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "data", "name_answers.json")
+    try:
+        with open(target, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return
+    for name, rec in ((doc.get("papers") or {}).get(paper) or {}).items():
+        if (rec or {}).get("action") in ANSWERED_ACTIONS:
+            _PAPER_ANSWERED.add(name)
+
+
 def answered_commands(paths: Sequence[str] = ANSWER_PATHS) -> set:
     """Names that TeX or an answer has already decided about.
 
@@ -2232,7 +2257,8 @@ def unknown_commands(body: str) -> List[str]:
     """
     out = []
     for name in control_words(body):
-        if name not in LEXICON_COMMANDS and name not in ANSWERED_COMMANDS:
+        if (name not in LEXICON_COMMANDS and name not in ANSWERED_COMMANDS
+                and name not in _PAPER_ANSWERED):
             out.append("\\" + name)
     return sorted(set(out))
 
@@ -3973,6 +3999,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         default=[],
                         help="extra .sty file; the ones loaded by the paper "
                              "from its own directory are read automatically")
+    parser.add_argument("--paper-id", metavar="ID", default="",
+                        help="load this paper's name answers from data/name_answers.json")
     parser.add_argument("--canonical", action="store_true",
                         help="the input is normalize.py output: a statement is "
                              "\\begin{statement}{kind}, and display/grid/list "
@@ -4017,6 +4045,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         slot_roles=load_slot_roles(args.slot_table),
     )
     conv.canonical = bool(args.canonical)
+    use_paper_id(args.paper_id)
     result = conv.convert(tex)
     paths = write_outputs(result, args.out, write_tokens=not args.no_tok)
 

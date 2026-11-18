@@ -338,6 +338,12 @@
    "source": "answer",
    "note": "It is a formatting command for URLs, carrying no mathematical content."
   },
+  "vb": {
+   "action": "unwrap",
+   "source": "answer",
+   "class": "letter",
+   "note": "\\vb{v} prints a bold v (a vector); the paper uses it inside \\vv = {\\vb{v}} but ships no definition, so the argument is the content and the boldness is styling"
+  },
   "widecheck": {
    "action": "allow",
    "source": "answer",
@@ -354,12 +360,6 @@
    "action": "unwrap",
    "source": "answer",
    "note": "It takes a group containing the tableau entries; keep the content, drop the command."
-  },
-  "vb": {
-   "action": "unwrap",
-   "source": "answer",
-   "class": "letter",
-   "note": "\\vb{v} prints a bold v (a vector); the paper uses it inside \\vv = {\\vb{v}} but ships no definition, so the argument is the content and the boldness is styling"
   }
  },
  "papers": {
@@ -2191,6 +2191,14 @@
     "source": "answer",
     "class": "const",
     "note": "Custom symbol for a specific function or potential, used as a variable."
+   }
+  },
+  "selecta": {
+   "hollowslash": {
+    "action": "allow",
+    "source": "answer",
+    "class": "binop",
+    "note": "It is used as a binary operator (quotient action) between mathematical objects."
    }
   }
  }

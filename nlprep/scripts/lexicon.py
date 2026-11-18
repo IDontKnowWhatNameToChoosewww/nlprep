@@ -549,7 +549,29 @@ def construction_key(site):
     return key
 
 
-def build_paper_lexicon(formulas, lex, previous=None):
+#: names answered for one paper (``papers`` in data/name_answers.json).  A name
+#: the pipeline already knows for this paper is not an unknown command.
+PAPER_ID = ""
+
+
+def _paper_answered(paper):
+    if not paper:
+        return set()
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "data", "name_answers.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    out = set()
+    for name, rec in ((doc.get("papers") or {}).get(paper) or {}).items():
+        if (rec or {}).get("action") not in (None, "unknown"):
+            out.add(name)
+    return out
+
+
+def build_paper_lexicon(formulas, lex, previous=None, paper=""):
     """Scan every formula and assemble the paper layer."""
     symbols = {}
     constructions = {}
@@ -703,6 +725,7 @@ def build_paper_lexicon(formulas, lex, previous=None):
         # not an open question: it is a gap in the table, and it is reported as
         # its own list rather than mixed in with the names nobody knows
         "unknown_commands": {k: v for k, v in sorted(unknown.items())
+                             if k.lstrip("\\") not in _paper_answered(paper)
                              if k.lstrip("\\") not in ANSWERED_ELSEWHERE},
         "known_outside_the_table": {k: v for k, v in sorted(unknown.items())
                                     if k.lstrip("\\") in ANSWERED_ELSEWHERE},
@@ -1033,6 +1056,8 @@ def main(argv=None):
     ap.add_argument("--lexicon", default=DEFAULT_LEXICON)
     ap.add_argument("--judgements", help="committed answers, default "
                                         "data/judgements.json")
+    ap.add_argument("--paper-id", metavar="ID", default="",
+                    help="use this paper's name answers (data/name_answers.json)")
     ap.add_argument("--no-judgements", action="store_true",
                     help="ignore the committed answers; use for a new paper, "
                          "whose constructions only look alike")
@@ -1043,6 +1068,8 @@ def main(argv=None):
                     help="apply answers from such a list back into the output")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
+    global PAPER_ID
+    PAPER_ID = args.paper_id
 
     if args.self_test:
         return _self_test()
@@ -1062,7 +1089,7 @@ def main(argv=None):
     if os.path.exists(out):
         with open(out, encoding="utf-8") as fh:
             previous = json.load(fh)
-    result = build_paper_lexicon(formulas, lex, previous)
+    result = build_paper_lexicon(formulas, lex, previous, paper=PAPER_ID)
 
     # committed judgements fill whatever the output file does not already
     # answer, so wiping out/ does not throw the readings away.  They are keyed
