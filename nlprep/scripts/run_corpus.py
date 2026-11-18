@@ -202,7 +202,7 @@ def stage_latex2nl(pid: str, root: str, outdir: str, mode: str = "canonical") ->
     if mode == "canonical" and os.path.exists(norm):
         src = norm
         cmd = [sys.executable, os.path.join(HERE, "latex2nl.py"), src,
-               "-o", outdir, "--canonical"]
+               "-o", outdir, "--canonical", "--paper-id", pid]
     else:
         src = os.path.join(CORPUS, pid, root)
         if mode == "canonical":
@@ -247,7 +247,8 @@ def stage_lexicon(pid: str, root: str, outdir: str) -> dict:
     if not os.path.exists(f):
         return {"ok": False, "skipped": "no formulas.json"}
     cmd = [sys.executable, os.path.join(HERE, "lexicon.py"), f,
-           "-o", os.path.join(outdir, "paper_lexicon.json")]
+           "-o", os.path.join(outdir, "paper_lexicon.json"),
+           "--paper-id", pid]
     code, sec, log = run(cmd, GTED, 600)
     rec = {"ok": code == 0, "sec": round(sec, 1)}
     p = os.path.join(outdir, "paper_lexicon.json")
