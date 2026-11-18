@@ -73,6 +73,36 @@ for left, right, want in pairs:
     got = L.join_boundary(left, right)
     check("7. join %-10s -> %r" % (left, want), got == want, repr(got))
 
+# ---- the maths fonts: R1 (normalize) + R2 (latex2nl) ---------------------
+def expanded(tex):
+    doc = L.LatexToNL().convert(N.Normalizer().normalize(tex))
+    return [f["expanded"] for f in doc["formulas"]]
+
+
+checks = [
+    (r"${\rm WEH}(\theta)$ holds.", "\\mathrm{WEH}", "multi-letter name"),
+    (r"${\rm d}x$ holds.", "\\mathrm{d}", "single letter keeps its font"),
+    (r"${\bf R^2}$ holds.", "\\mathbf{R}^2", "structure is kept"),
+    (r"$\rm f(x)=0$ holds.", "\\mathrm{f}", "unbraced switch"),
+    (r"$\mathop{\rm deg}\nolimits f$ holds.", "\\mathop{deg}",
+     "operator argument: switch deleted"),
+    (r"$v\in{\rm Lip}(\Omega)$ holds.", "\\mathrm{Lip}",
+     "a group after a relation is content"),
+]
+for tex, want, label in checks:
+    got = expanded(tex)
+    check("8. %-38s -> %s" % (label, want),
+          bool(got) and want in got[0], str(got))
+
+texts = sentences(r"\noindent{\bf Step 1.} We show it.")
+check("9. a heading after \\noindent stays two sentences",
+      len(texts) == 2 and not any("{" in t for t in texts), str(texts))
+
+texts = sentences(r"We call them {\it{stationary maps}} and more.")
+check("9b. a nested prose group leaves no code letter",
+      texts and not any(ch.isdigit() for ch in texts[0])
+      and "c{" not in texts[0], str(texts[:1]))
+
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
 sys.exit(1 if bad else 0)

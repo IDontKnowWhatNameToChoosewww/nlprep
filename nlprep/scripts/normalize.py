@@ -770,10 +770,12 @@ class Normalizer:
             body = self._drop_arg_cmd(body, cmd, limit=1)
         for cmd in self.BARE_DROP:
             if cmd in self.FONT_SWITCH_SET:
-                # a marker, not a space: the group around it is formatting, and
-                # _font_groups (next pass) has to recognise it after the name is
-                # gone -- "{\\bf Proposition ...}" used to keep its braces
-                body = re.sub(r"\\" + cmd + r"(?![A-Za-z@])", self.FONT_MARK,
+                # the marker carries a one-letter code for which switch it was:
+                # _font_groups has to put the right font command back, and by
+                # then the name itself is gone.  A letter, never the name, or a
+                # group that survives this pass would show "normalsize" in prose.
+                body = re.sub(r"\\" + cmd + r"(?![A-Za-z@])",
+                              self.FONT_MARK + self.FONT_CODES.get(cmd, "z"),
                               body)
             else:
                 body = re.sub(r"\\" + cmd + r"(?![A-Za-z@])", " ", body)
@@ -1268,6 +1270,23 @@ class Normalizer:
     FONT_MARK = "\x01"
 
     #: a group whose content starts with a font switch: {\bf X}, {\it X}
+    #: the six switches that select a glyph in maths, and the command each one
+    #: stands for.  Every other BARE_DROP switch also leaves a marker, with the
+    #: code "z": it has no font of its own, only its braces have to go.
+    GLYPH_SWITCHES = ("rm", "bf", "it", "sf", "tt", "cal")
+    FONT_CODES = {"rm": "a", "bf": "b", "it": "c", "sf": "d", "tt": "e",
+                  "cal": "f"}
+    CODE_TO_COMMAND = {"a": "mathrm", "b": "mathbf", "c": "mathit",
+                       "d": "mathsf", "e": "mathtt", "f": "mathcal"}
+
+    #: commands whose group is an argument: the braces have to survive, or the
+    #: pass that drops the command cannot find it (\subsubsection*{\bf Proof}
+    #: would become \subsubsection*Proof and leak into the sentence)
+    ARG_TAKING = ("section", "subsection", "subsubsection", "paragraph",
+                  "subparagraph", "chapter", "part", "text", "mbox", "hbox",
+                  "textrm", "textup", "textsl", "textsf", "texttt", "textbf",
+                  "textit", "textsc", "mathop", "operatorname", "caption")
+
     FONT_SWITCHES = ("bf", "it", "em", "sc", "sl", "tt", "rm", "sf", "cal",
                      "bfseries", "itshape", "upshape", "scshape", "slshape",
                      "rmfamily", "sffamily", "ttfamily", "normalfont",
@@ -1280,43 +1299,149 @@ class Normalizer:
         return set(self.FONT_SWITCHES)
 
     def _font_groups(self, text: str) -> str:
-        """``{\\bf X}`` -> ``X``: drop the braces, keep what they hold.
+        r"""Put the font back where it selects glyphs, drop it where it does not.
 
-        ``_drop_bare`` removes the name and deliberately does not touch a
-        following group (``\noindent{\\bf Step 1.}`` must keep the heading), so
-        the empty-looking ``{ X }`` survived and the braces reached the sentence
-        text.  Only a group that *starts* with a font switch is unwrapped, and
-        only when its braces balance.
+        ``_drop_bare`` removes a switch by name (it must: ``\noindent{\bf
+        Step 1.}`` keeps its heading) and leaves a marker with a one-letter code
+        for which switch it was.  In maths the marker becomes the matching font
+        command, because upright is the only evidence that a run of letters is a
+        name; in prose it becomes nothing.
+
+        One pass over the whole text with a mask of the maths positions: a group
+        can straddle a formula.  In ``{\bf Proposition $(1+a)$.}`` the closing
+        brace sits after the ``$..$``, and a per-segment walk saw the group open
+        and never close.
+
+        The scope of a switch is TeX's: the group it sits in, or the rest of the
+        formula when it has none.  Each run of letters is wrapped on its own,
+        because a font changes the glyphs and not the structure --
+        ``{\bf R^2}`` is ``\mathbf{R}^2``, not ``\mathbf{R^2}``.
         """
-        switch = "|".join(self.FONT_SWITCHES)
-        pattern = re.compile(r"\{\s*(?:%s|\\(?:%s)\b)\s*"
-                             % (re.escape(self.FONT_MARK), switch))
+        if self.FONT_MARK not in text:
+            return text
+        in_math = bytearray(len(text))
+        for span in L.find_math_spans(text):
+            for k in range(span.start, min(span.end, len(text))):
+                in_math[k] = 1
+        mark = re.escape(self.FONT_MARK)
+        group_re = re.compile(r"\{\s*" + mark + r"([a-fz])?\s*")
+        loose_re = re.compile(mark + r"([a-fz])?")
         out: List[str] = []
         i, n = 0, len(text)
-        #: a group that is the argument of a command must keep its braces:
-        #: \subsubsection*{\bf Proof} is dropped whole by the section pass, and
-        #: unwrapping it turned the command name into prose
-        argument = re.compile(r"\\[A-Za-z@]+\*?\s*$")
         while i < n:
             if text[i] == "{":
+                m = group_re.match(text, i)
+                close = L.find_group_end(text, i) if m else None
+                if m and close:
+                    code = m.group(1) or ""
+                    inner = text[m.end():close - 1]
+                    tail = "".join(out[-24:])
+                    prev = re.search(r"\\([A-Za-z@]+)\*?\s*$", tail)
+                    if re.search(r"\\(?:mathop|operatorname)\*?\s*\{?\s*$",
+                                 tail):
+                        # \mathop{\rm deg}: upright already, and wrapping would
+                        # turn the operator key into \mathrm{deg}
+                        out.append("{%s}" % inner.strip())
+                    elif prev and prev.group(1) in self.ARG_TAKING:
+                        # the group is the command's argument: keep the braces
+                        out.append("{%s}" % self._font_groups(inner))
+                    elif in_math[i] and code in self.CODE_TO_COMMAND:
+                        out.append(self._wrap_runs(inner,
+                                                   self.CODE_TO_COMMAND[code]))
+                    else:
+                        # prose, or a switch with no font of its own: the words
+                        # stay and the braces go
+                        inner = inner.strip()
+                        while (inner.startswith("{")
+                               and L.find_group_end(inner, 0) == len(inner)):
+                            inner = inner[1:-1].strip()
+                        out.append(self._font_groups(inner))
+                    i = close
+                    continue
+            if text[i] == self.FONT_MARK:
+                m = loose_re.match(text, i)
+                code = (m.group(1) if m else "") or ""
+                j = m.end() if m else i + 1
+                if not in_math[i] or code not in self.CODE_TO_COMMAND:
+                    while j < n and text[j] == " ":
+                        j += 1
+                    i = j
+                    continue
                 tail = "".join(out[-24:])
-                if not argument.search(tail):
-                    m = pattern.match(text, i)
-                    if m:
-                        end = L.find_group_end(text, i)
-                        if end:
-                            inner = text[m.end():end - 1].strip()
-                            # {\\it{Word}} nests one more group, and that group
-                            # is the whole argument
-                            while (inner.startswith("{")
-                                   and L.find_group_end(inner, 0) == len(inner)):
-                                inner = inner[1:-1].strip()
-                            out.append(self._font_groups(inner))
-                            i = end
-                            continue
+                if re.search(r"\\(?:mathop|operatorname)\*?\s*\{?\s*$", tail):
+                    while j < n and text[j] == " ":
+                        j += 1
+                    i = j
+                    continue
+                k = j
+                depth = 0
+                # the scope ends where the formula ends: an unbraced switch
+                # inside a display used to wrap the prose and the displays that
+                # followed it (1708.05648 lost a whole page that way)
+                while k < n and in_math[k]:
+                    c = text[k]
+                    if c == "\\":
+                        cm = re.match(r"\\([A-Za-z]+)", text[k:])
+                        k += cm.end() if cm else 2
+                        continue
+                    if c == "{":
+                        depth += 1
+                    elif c == "}":
+                        if depth == 0:
+                            break
+                        depth -= 1
+                    k += 1
+                out.append(self._wrap_runs(text[j:k], self.CODE_TO_COMMAND[code]))
+                i = k
+                continue
             out.append(text[i])
             i += 1
-        return "".join(out).replace(self.FONT_MARK, "")
+        return "".join(out)
+
+    #: the argument of these commands is not a run of maths: an environment
+    #: name, prose, a reference key
+    PROTECTED_ARG = ("begin", "end", "text", "mbox", "hbox", "textrm", "textup",
+                     "textsl", "textsf", "texttt", "textbf", "textit", "textsc",
+                     "mathop", "operatorname", "label", "tag", "ref", "eqref",
+                     "cite")
+
+    def _wrap_runs(self, text: str, command: str) -> str:
+        """Wrap every run that holds a letter, leaving the structure alone."""
+        out: List[str] = []
+        i, n = 0, len(text)
+        while i < n:
+            if text[i] == "\\":
+                m = re.match(r"\\(?:[A-Za-z]+|.)", text[i:])
+                name = m.group(0)[1:]
+                if name in self.PROTECTED_ARG:
+                    k = i + m.end()
+                    if k < n and text[k] == "{":
+                        close = L.find_group_end(text, k)
+                        if close:
+                            out.append(text[i:close])
+                            i = close
+                            continue
+                out.append(m.group(0))
+                i += m.end()
+                continue
+            if text[i] == "{":
+                close = L.find_group_end(text, i)
+                if close:
+                    out.append("{")
+                    out.append(self._wrap_runs(text[i + 1:close - 1], command))
+                    out.append("}")
+                    i = close
+                    continue
+            m = re.match(r"[A-Za-z0-9]+", text[i:])
+            if m and any(ch.isalpha() for ch in m.group(0)):
+                prev = "".join(out[-8:]).rstrip()[-1:]
+                if prev not in ("^", "_"):
+                    out.append("\\%s{%s}" % (command, m.group(0)))
+                    i += m.end()
+                    continue
+            out.append(text[i])
+            i += 1
+        return "".join(out)
 
     def _bracket_doubles(self, body: str) -> str:
         """``$$...$$`` is a display -- unless the two dollars are two inline ends.

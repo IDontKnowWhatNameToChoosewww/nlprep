@@ -1138,10 +1138,17 @@ def apply_accents(text: str) -> str:
 FORMAT_CMDS = ("emph", "textit", "textbf", "textsc", "textsl", "textup",
                "texttt", "textnormal", "underline", "mbox", "hbox")
 
+#: the six maths fonts.  ``normalize`` puts them back where a switch used to say
+#: which glyphs a run is set in (``{\rm WEH}`` -> ``\mathrm{WEH}``), and prose
+#: treats them as transparent.  Deliberately *not* in FORMAT_CMDS:
+#: verify_formulas uses that tuple as the whitelist of commands whose
+#: disappearance is not content loss, and a vanished \mathbf is a loss.
+MATH_FONT_CMDS = ("mathrm", "mathbf", "mathit", "mathsf", "mathtt", "mathcal")
+
 
 def unwrap_formatting(text: str) -> str:
     """``\\emph{x}`` -> ``x`` for purely typographic commands."""
-    cmds = FORMAT_CMDS
+    cmds = FORMAT_CMDS + MATH_FONT_CMDS
     changed = True
     while changed:
         changed = False
@@ -1442,7 +1449,8 @@ def find_math_spans(text: str) -> List[Span]:
                 i = em.end()
                 continue
             name_m = re.match(r"\\([A-Za-z]+)", text[i:])
-            if name_m and name_m.group(1) in FORMAT_CMDS:
+            if name_m and (name_m.group(1) in FORMAT_CMDS
+                           or name_m.group(1) in MATH_FONT_CMDS):
                 # skip the name only: \textbf{Property $(i)$} holds a formula
                 i += name_m.end()
                 continue
