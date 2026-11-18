@@ -174,6 +174,48 @@ S9 已重跑，并打了 tag `survey-baseline`（`5df57aa`）保留旧版：
 
 ---
 
+## D11. 机械层判不了的东西，怎么保证一定进模型？（开放）
+
+**现状**：判不了的项都**已经**有出口，但那出口靠人记得走。
+
+| 项 | 谁生成 | 出口 | 有没有闸门 |
+|:--|:--|:--|:--|
+| 构造读法（`D · o` 是名字还是乘积） | `lexicon` 的 `reading is None` | `--export-pending` → `--merge-answers` | ❌ |
+| 文本槽角色（`Iso`） | `latex2nl` 的 `unclassified` | `slot_todo.json` → `--merge-slot-answers` | ❌ |
+| 句界（join/split） | `_record_boundary` | `sentence_todo.json` → `--merge-sentence-answers` | ❌（`ask_boundaries.py` 能问，但合并是可选的） |
+| 名字动作 | `pending_names` | `pending.json` → `--merge` | ❌ |
+
+`selecta.tex` 的实测：**69 个开放构造**（`D · o` 152 次、`S · L_·` 27 次…）、14 条 unresolved、
+2 个槽短语。它们都在 `paper_lexicon.json` 里写着 `reading: None` 和 `default=multiply`——
+**打印出来像结论**，而实际上一条都没问。
+
+**要保证，只能靠不变量，不能靠提醒**：
+
+| 不变量 | 内容 | 现状 |
+|:--|:--|:--|
+| I1 生成 | 每个"未定"项必须拿到一个稳定的 question id（`sig`），由规则层生成，模型不自选题目 | 有（sig 已存在） |
+| I2 完备 | 导出的 question 集合 == 未定项集合，不多不少 | ❌ 没有断言 |
+| I3 消费 | 每个答案必须被某次运行应用（sig 命中），否则算"悬空" | ❌ 没有检查 |
+| I4 闸门 | 未答完 / 答案悬空 / 状态"已定"但读数来自默认值 → 非零退出 | ❌ 没有 |
+
+| 选项 | 做法 | 代价 | 风险 |
+|:--|:--|:--|:--|
+| **A. 严格闸门** | 任何未定项未答 → 整篇 rc≠0 | 每篇都要等模型/人 | 跑 5,614 篇时全红 |
+| **B. 分级闸门**（建议） | 改数学的类（裸多字母名、未定义命令、槽角色）必须答；风格类（句界）可 `defer` 但计数 | 一条 `verify_questions.py` + 一个 `deferred` 字段 | 分类本身要维护 |
+| C. 只报告 | 把 `default=` 改成 `open(unanswered)`，只出数字不开闸 | 最小 | 和今天一样，靠人 |
+
+**我的建议**：B，并先做两件小事——
+
+1. 让"默认"不再长得像结论：`default=multiply` 改成 `open→multiply`（或加一列 `status`），
+   打印时把未答数量放在最前面；
+2. 新增 `verify_questions.py`：读 run 目录 + `data/*.json`，按 I2/I3/I4 检查，退出码
+   0=全答完、2=有 defer、1=有未答/悬空。
+
+**为什么是开放问题**：分级那条线（哪些类必须答、哪些可 defer）不是技术决定，是"这批数据要多干净
+才能进下一步"的决定；它同时决定成本（每篇一次模型调用 vs 全部）。
+
+---
+
 ## 决定之后
 
 已定的八条都按这条流水线做完了（探针 / before-after / 自测 / 单独提交）。

@@ -33,3 +33,7 @@ scripts/check_bad.txt
 # a paper kept at the root for testing, and the output of running it
 /goldbach.tex
 /test-goldbach/
+
+# a paper kept at the root for testing
+/selecta.tex
+/test-selecta/
