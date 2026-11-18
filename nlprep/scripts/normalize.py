@@ -2249,11 +2249,12 @@ class Normalizer:
                 self.stats["name_unwrap:" + name] += 1
         for name in self.names.ignore:
             pat = re.compile(r"\\" + re.escape(name) + r"(?![A-Za-z@])")
-            out, pos = [], 0
+            out, pos, count = [], 0, 0
             while True:
                 m = pat.search(body, pos)
                 if not m:
                     break
+                count += 1
                 out.append(body[pos:m.start()])
                 end = m.end()
                 kind = PRIMITIVE_EAT.get(name)
@@ -2274,9 +2275,10 @@ class Normalizer:
                 pos = end
             out.append(body[pos:])
             body = "".join(out)
-            k = len(out) - 1
-            if k:
-                self.stats["name_ignore:" + name] += k
+            # one count per match: len(out) counts output pieces, which is twice
+            # the matches (17 pieces for 8 matches)
+            if count:
+                self.stats["name_ignore:" + name] += count
         return body
 
     @staticmethod
