@@ -151,7 +151,7 @@ _run: … _drop_bare(720) … _envs(728) → _commands(729，其末尾 2114 行�
 
 收尾条件应是：**下一个 `\step`、`\end{step}`，或外层环境结束**。
 
-### 5.3 A 方案（推荐，当天可做，不动嵌套）
+### 5.3 A 方案（**已实现，2026-11-19**，不动嵌套）
 
 把 `\step` 记成 **proof 内部的分段标记**，不冒充定理类单元：
 
@@ -162,6 +162,30 @@ _run: … _drop_bare(720) … _envs(728) → _commands(729，其末尾 2114 行�
 
 代价：不产生 `statement{step}`，`RULES.md` 的 25 种 `statement_kinds` 不用动。
 这条能立刻回答“这是第几步”，而且不需要先改单元模型。
+
+**实现与实测**：
+
+| 位置 | 做什么 |
+|:--|:--|
+| `normalize._part_markers` | 在 `_commands` 之前（即在名字表之前）把裸 `\X`（`X ∈ theorem_envs`，不含 `*` 与 `proof`/`document`）换成 `\partmarker{X}`；计数 `part_marker:X` |
+| `latex2nl.PART_MARKER_RE` | 把标记换成私有区哨兵 `\ue000X\ue001`，其他 pass 看不到 |
+| `latex2nl._process_unit` | 按哨兵切段，段号从 1 起（每个 unit 各自计数），句子写 `part: {kind, index}` |
+| `Sentence.part` | 序列化时**没有就不写**（不是 `null`），`sentences.txt`/`tok` 不变 |
+
+`danmark` 实测：
+
+```
+normalize-stats.json   stats.part_marker:step = 16
+normalized.tex          \partmarker{step} 16 处
+sentences.jsonl         1,366 句（不变），其中 118 句带 part
+                        其 env 全是 proof，unit 7 个，index 1–3（每个证明各自计数）
+unknown_commands        none（标记不漏进名字层）
+C2 / C14                0 / 0
+```
+
+`tests/probe_part.py` 8 条（序号 1/2、`env` 仍是 `proof`、正文不变、标记与标题词都不进句子、
+计数 16、proof 外的 `\step` 也成立、danmark 的 118 句与 index 3、没有句子提到标记）。
+`run_all` **25/25**。
 
 ### 5.4 B 方案（正确但要先改单元模型）
 

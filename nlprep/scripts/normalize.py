@@ -726,6 +726,9 @@ class Normalizer:
         body = self._stash_labellist(body)
         body = self._stash_xymatrix(body)
         body = self._envs(body, 0)
+        # before the name table: a declared class must not be decided by an
+        # answer (that is how \step became "ignore")
+        body = self._part_markers(body)
         body = self._commands(body)
         body = self._restore_diagrams(body)
         return self._tidy(body)
@@ -2229,6 +2232,24 @@ class Normalizer:
             self.stats["inline_tikz_dropped"] += 1
         out.append(body[pos:])
         return "".join(out)
+
+    def _part_markers(self, body: str) -> str:
+        r"""Turn a bare ``\X`` into a part marker when X is a declared class.
+
+        ``\newtheorem{step}{Step}`` defines ``\step`` as the begin command, so a
+        paper that writes ``\step …`` starts a Step block (COMMAND-AS-ENV.md).
+        The block is *not* made a nested unit -- latex2nl would flatten it -- it
+        is marked as a part of the unit that contains it, so the sentence keeps
+        "this is step 3" without changing env or unit.
+        """
+        for name in sorted(self.theorem_envs):
+            if "*" in name or name in ("proof", "document"):
+                continue
+            pat = re.compile(r"\\" + re.escape(name) + r"(?![A-Za-z@])")
+            body, k = pat.subn(lambda _m, n=name: "\\partmarker{" + n + "}", body)
+            if k:
+                self.stats["part_marker:" + name] += k
+        return body
 
     def _apply_names(self, body: str) -> str:
         """Do to each name what TeX (or an answer) said to do with it."""

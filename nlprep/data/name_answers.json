@@ -2199,11 +2199,6 @@
     "source": "answer",
     "class": "relation",
     "note": "It is a standard mathematical relation symbol used to denote an action or mapping direction."
-   },
-   "step": {
-    "action": "ignore",
-    "source": "answer",
-    "note": "Likely a structural or enumeration command (e.g., step in an algorithm) that does not produce mathematical content."
    }
   },
   "selecta": {

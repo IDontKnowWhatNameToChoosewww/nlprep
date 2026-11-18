@@ -451,6 +451,15 @@ class Span:
     label: Optional[str] = None
 
 
+#: ``\partmarker{step}`` comes from normalize when a paper writes a bare
+#: command TeX defined through ``\newtheorem`` (COMMAND-AS-ENV.md).  It becomes a
+#: sentinel here so no other pass sees it, and the sentence it starts carries the
+#: part number.
+PART_MARKER_RE = re.compile(r"\\partmarker\{([^{}]*)\}")
+PART_SENTINEL_RE = re.compile("(\ue000[^\ue001]*\ue001)")
+PART_PIECE_RE = re.compile("\ue000([^\ue001]*)\ue001")
+
+
 @dataclass
 class Sentence:
     sid: str
@@ -464,9 +473,14 @@ class Sentence:
     tokens: List[str] = field(default_factory=list)
     words: int = 0
     flags: List[str] = field(default_factory=list)
+    #: {"kind": "step", "index": 3} when the sentence starts a declared part
+    part: Optional[dict] = None
 
     def to_dict(self) -> dict:
-        return dict(self.__dict__)
+        d = dict(self.__dict__)
+        if d.get("part") is None:
+            d.pop("part", None)      # absent, not null, when there is no part
+        return d
 
 
 # --------------------------------------------------------------------------
@@ -2827,45 +2841,55 @@ class LatexToNL:
             self._by_id[rec.id] = rec
         self.formulas.extend(records)
         out = re.sub(r"[ \t]*\n[ \t]*", " ", out)
-        for chunk in out.split(HARD_BREAK):
-            for sent in self._join_sentences(split_sentences(chunk), unit):
-                if not sent:
-                    continue
-                # a sentence has to contain a word.  Testing the text as it
-                # stands is not enough: the placeholder itself reads ``MATH1000``,
-                # which is four letters, so a display standing alone in its own
-                # paragraph became a "sentence" of one formula (1912.05938:
-                # 996 sentences raw, 1163 canonical, and the extra ones are
-                # exactly these).
-                if not re.search(r"[A-Za-z]{2,}", PLACEHOLDER_RE.sub(" ", sent)):
-                    _issues.record("drop:empty_sentence", "latex2nl._process_unit",
-                                   where=sent.strip()[:80], size=len(sent))
-                    # the sentence is not prose, so it is dropped -- but its
-                    # formulas stay in the table: mark them, and remember the
-                    # last sentence that was kept, because formulas.json is not
-                    # in document order
-                    prev = self.sentences[-1].sid if self.sentences else None
-                    for fid in [m.group(1) for m in PLACEHOLDER_RE.finditer(sent)]:
-                        rec = self._by_id.get(fid)
-                        if rec is not None:
-                            rec.orphan = True
-                            rec.prev_sentence = prev
-                    continue
-                self._sentence_count += 1
-                ids = [m.group(1) for m in PLACEHOLDER_RE.finditer(sent)]
-                toks = sent.split() if self.tok_mode == "space" else tokenize(sent)
-                if "".join(toks) != re.sub(r"\s+", "", sent):
-                    self._note("s%d" % self._sentence_count,
-                               "tokenisation is not lossless; check this line "
-                               "before feeding the parsers")
-                words = len(toks)
-                flags = ["too_long_for_spring"] if words > self.max_words else []
-                self.sentences.append(Sentence(
-                    sid="s%d" % self._sentence_count, text=sent, unit=unit.uid,
-                    env=unit.env, section=unit.section, title=unit.title,
-                    speech_act=classify_speech_act(sent),
-                    formulas=ids, tokens=toks, words=words, flags=flags,
-                ))
+        part = None
+        counts: dict = {}
+        for piece in PART_SENTINEL_RE.split(out):
+            m = PART_PIECE_RE.fullmatch(piece)
+            if m:
+                kind = m.group(1)
+                counts[kind] = counts.get(kind, 0) + 1
+                part = {"kind": kind, "index": counts[kind]}
+                continue
+            for chunk in piece.split(HARD_BREAK):
+                for sent in self._join_sentences(split_sentences(chunk), unit):
+                    if not sent:
+                        continue
+                    # a sentence has to contain a word.  Testing the text as it
+                    # stands is not enough: the placeholder itself reads ``MATH1000``,
+                    # which is four letters, so a display standing alone in its own
+                    # paragraph became a "sentence" of one formula (1912.05938:
+                    # 996 sentences raw, 1163 canonical, and the extra ones are
+                    # exactly these).
+                    if not re.search(r"[A-Za-z]{2,}", PLACEHOLDER_RE.sub(" ", sent)):
+                        _issues.record("drop:empty_sentence", "latex2nl._process_unit",
+                                       where=sent.strip()[:80], size=len(sent))
+                        # the sentence is not prose, so it is dropped -- but its
+                        # formulas stay in the table: mark them, and remember the
+                        # last sentence that was kept, because formulas.json is not
+                        # in document order
+                        prev = self.sentences[-1].sid if self.sentences else None
+                        for fid in [m.group(1) for m in PLACEHOLDER_RE.finditer(sent)]:
+                            rec = self._by_id.get(fid)
+                            if rec is not None:
+                                rec.orphan = True
+                                rec.prev_sentence = prev
+                        continue
+                    self._sentence_count += 1
+                    ids = [m.group(1) for m in PLACEHOLDER_RE.finditer(sent)]
+                    toks = sent.split() if self.tok_mode == "space" else tokenize(sent)
+                    if "".join(toks) != re.sub(r"\s+", "", sent):
+                        self._note("s%d" % self._sentence_count,
+                                   "tokenisation is not lossless; check this line "
+                                   "before feeding the parsers")
+                    words = len(toks)
+                    flags = ["too_long_for_spring"] if words > self.max_words else []
+                    self.sentences.append(Sentence(
+                        sid="s%d" % self._sentence_count, text=sent, unit=unit.uid,
+                        env=unit.env, section=unit.section, title=unit.title,
+                        speech_act=classify_speech_act(sent),
+                        formulas=ids, tokens=toks, words=words, flags=flags,
+                        part=part,
+                    ))
 
     def _join_sentences(self, parts: Sequence[str], unit: Unit) -> List[str]:
         """Undo wrong sentence breaks, and list the ones that need a person.
@@ -3028,6 +3052,8 @@ class LatexToNL:
 
     # -- stage: formula -> placeholder ----------------------------------
     def _rewrite(self, text: str, unit: Unit) -> Tuple[str, List[FormulaRecord]]:
+        text = PART_MARKER_RE.sub(
+            lambda m: "\ue000" + m.group(1) + "\ue001", text)
         spans = find_math_spans(text)
         records: List[FormulaRecord] = []
         out: List[str] = []
