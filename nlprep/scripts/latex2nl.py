@@ -253,9 +253,14 @@ USE_PACKAGE_RE = re.compile(r"\\(?:usepackage|RequirePackage)\s*"
 
 #: TeX conditionals.  ``\ifdefined\SHOWPROOFS`` is how a paper switches whole
 #: blocks on and off; left in place, each one becomes a "sentence".
-IF_TOKEN_RE = re.compile(
-    r"\\(ifdefined|ifx|ifnum|ifdim|ifcase|iftrue|iffalse|ifodd|ifvmode"
-    r"|ifhmode|ifmmode|else|fi)(?![A-Za-z])")
+#: any ``\if...`` word is an opener: a paper declares its own with ``\newif``,
+#: and the fixed list used to leave ``\iffoo`` in the text as raw markup
+IF_TOKEN_RE = re.compile(r"\\(if[A-Za-z@]*|else|fi)(?![A-Za-z])")
+
+#: ``\newif\ifX`` followed by ``\Xtrue`` or ``\Xfalse`` is a switch the
+#: pipeline can read, instead of taking the first branch (GAPS.md J1)
+NEWIF_RE = re.compile(r"\\newif\s*\\if([A-Za-z@]+)")
+NEWIF_SET_RE = re.compile(r"\\([A-Za-z@]+)(true|false)(?![A-Za-z])")
 IF_OPENERS = {"ifdefined", "ifx", "ifnum", "ifdim", "ifcase", "iftrue",
               "iffalse", "ifodd", "ifvmode", "ifhmode", "ifmmode"}
 IF_NAME_RE = re.compile(r"\s*\\([A-Za-z@]+)")
@@ -289,27 +294,63 @@ def skip_ifnum_test(text: str, i: int) -> int:
     return k if k != j else i
 
 
-def resolve_conditionals(text: str, defined) -> str:
+def read_switches(text: str) -> dict:
+    r"""``\newif\ifX`` and the last ``\Xtrue``/``\Xfalse`` in ``text``.
+
+    A switch the paper declares is decidable from the source; taking the first
+    branch regardless put commented-out branches back (GAPS.md J1).
+    """
+    out = {}
+    for m in NEWIF_RE.finditer(text):
+        out.setdefault("if" + m.group(1), False)   # \newif sets it false
+    for m in NEWIF_SET_RE.finditer(text):
+        key = "if" + m.group(1)
+        if key in out:
+            out[key] = (m.group(2) == "true")
+    return out
+
+
+def resolve_conditionals(text: str, defined, switches=None) -> str:
     """Keep the branch TeX would keep and drop the markers.
 
     Only ``\\ifdefined`` can be decided here; the other tests are left as
     "take the first branch", which is what a reader of the source sees.
     """
-    m = IF_TOKEN_RE.search(text)
-    if not m or m.group(1) not in IF_OPENERS:
+    if switches is None:
+        switches = read_switches(text)
+    m = None
+    for cand in IF_TOKEN_RE.finditer(text):
+        name_c = cand.group(1)
+        if name_c in ("else", "fi"):
+            continue          # a stray close before any open: leave it, look on
+        if name_c not in IF_OPENERS and name_c not in switches:
+            # \ifthenelse, \ifstrequal and friends are macros with brace
+            # arguments, not openers: leave them for the caller
+            continue
+        m = cand
+        break
+    if m is None:
         return text
+    name = m.group(1)
     keep, body_start = True, m.end()
-    if m.group(1) == "ifdefined":
+    if name == "ifdefined":
         nm = IF_NAME_RE.match(text, m.end())
         if nm:
             keep, body_start = defined(nm.group(1)), nm.end()
-    elif m.group(1) == "iffalse":
+    elif name in switches and name not in ("iftrue", "iffalse"):
+        keep = switches[name]
+    elif name not in ("iftrue", "iffalse", "ifnum", "ifdim", "ifcase",
+                      "ifodd", "ifvmode", "ifhmode", "ifmmode"):
+        # a conditional with no readable test: keep the first branch, but say so
+        _issues.record("conditional:unknown", "latex2nl.resolve_conditionals",
+                       where="\\" + name, size=0)
+    elif name == "iffalse":
         # \iffalse Draft ... \fi is how authors comment a draft out; taking the
         # first branch put that draft back into the text (GAPS.md D6)
         keep, body_start = False, m.end()
-    elif m.group(1) == "iftrue":
+    elif name == "iftrue":
         keep, body_start = True, m.end()
-    elif m.group(1) in ("ifnum", "ifdim"):
+    elif name in ("ifnum", "ifdim"):
         body_start = skip_ifnum_test(text, m.end())
     elif m.group(1) == "ifodd":
         body_start = skip_ifnum_test(text, m.end()) if False else m.end()
@@ -334,7 +375,7 @@ def resolve_conditionals(text: str, defined) -> str:
         # branch's text but drop the markers: stable, and nothing disappears.
         # A numeric test is still machinery, so its expression goes too.
         cut = m.end()
-        if m.group(1) in ("ifnum", "ifdim"):
+        if name in ("ifnum", "ifdim"):
             cut = skip_ifnum_test(text, m.end())
         return IF_TOKEN_RE.sub(" ", text[:m.start()] + text[cut:])
     if keep:
@@ -2101,7 +2142,8 @@ def classify_role(body: str, kind: str, before: str, after: str,
         if len(rels) > 1:
             flags.append("relation_chain")
 
-    if "\\begin{cases}" in body:
+    if "\\begin{cases}" in body or "\\begin{grid}{cases}" in body \
+            or "\\begin{grid}{dcases}" in body:
         return "piecewise", flags + ["piecewise"], top
     # the slots have been lifted out by now; what is left is a \text{ whose
     # braces do not balance.  \textstyle is a size switch, not text.
@@ -2366,6 +2408,9 @@ class LatexToNL:
     def convert(self, tex: str) -> Dict[str, object]:
         tex = strip_comments(tex)
         self.macros.parse(tex)
+        # the switches a paper declares live in its preamble, which is stripped
+        # before the body is read (GAPS.md J1)
+        self.switches = read_switches(tex)
         preamble, body = split_document(tex)
         self._load_styles(preamble)
         extra = [e for e in sorted(self.macros.envs) if e not in UNIT_ENVS]
@@ -2383,7 +2428,8 @@ class LatexToNL:
         # macro table turns \SHOWPROOFS into nothing
         self.defined_names = set(self.macros.macros) | set(
             re.findall(r"\\(?:def|gdef|edef|xdef|let)\s*\\([A-Za-z@]+)", tex))
-        body = resolve_conditionals(body, self.defined_names.__contains__)
+        body = resolve_conditionals(body, self.defined_names.__contains__,
+                                    self.switches)
         # expansion next: a wrapper macro (\makebibliography) hides document
         # machinery that _drop_meta has to see
         body = self.macros.expand(body)

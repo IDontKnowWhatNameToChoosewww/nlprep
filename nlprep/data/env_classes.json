@@ -1,6 +1,6 @@
 {
   "_about": "Environment names -> function class. Built from a survey of 17 papers (nlprep/out + articles/, 62 distinct names). 'classes' names a function; 'statement_kinds' subdivides the one class that needs subtypes.",
-  "version": 4,
+  "version": 5,
   "statement_kinds": {
     "theorem": [
       "theorem",
@@ -215,7 +215,6 @@
       "multicols",
       "multicols*",
       "mdframed",
-      "restatable",
       "landscape",
       "centering",
       "samepage",
@@ -290,6 +289,7 @@
     "float and bibliography are dropped wholesale; the count is reported, not silently discarded.",
     "2026-11-18: the package environments that were most often unknown join their class -- tikz scope/overpic/pgfplots axis draw (diagram); multicols/mdframed/restatable/landscape/centering/spacing/keyword and the front/back matter wrappers keep their content (text_block); appendix and frontmatter are wrappers, not units.",
     "2026-11-18: the heads measured from unknown_envs after normalize (not from source counts): IEEEeqnarray/subeqn are displays, the nicematrix family is a grid, forest is a drawing.  math/title/author are not here -- they are handled as commands (\\begin{X} runs \\X).",
-    "2026-11-18: the paralist family (compactitem/compactenum/compactdesc) is a list; it was the largest remaining unknown after the first five rules."
+    "2026-11-18: the paralist family (compactitem/compactenum/compactdesc) is a list; it was the largest remaining unknown after the first five rules.",
+    "2026-11-18: restatable removed from text_block -- normalize has a branch for it that the table entry made unreachable (GAPS.md J6)."
   ]
 }

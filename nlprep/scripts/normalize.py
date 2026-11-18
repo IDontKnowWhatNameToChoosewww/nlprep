@@ -538,6 +538,52 @@ PROOF_WORDS = re.compile(r"Proof\b|\\proof\b")
 PROOF_END = re.compile(r"\\(?:qed|qedhere|square|blacksquare|Box)\b")
 
 
+#: a primitive dropped as "ignore" still owns its operand.  Dropping only the
+#: name left ``\penalty10000`` as ``10000`` and ``\setbox0=\hbox{..}`` as
+#: ``0=`` (GAPS.md M3).
+PRIMITIVE_EAT = {
+    "penalty": "number", "vskip": "dimen", "hskip": "dimen",
+    "kern": "dimen", "vspace": "dimen", "hspace": "dimen",
+    "vrule": "dimen", "hrule": "dimen", "mskip": "dimen",
+    "setbox": "assign", "sbox": "assign", "savebox": "assign",
+}
+PRIMITIVE_UNWRAP = {"uppercase", "lowercase", "mathchoice",
+                    "MakeUppercase", "MakeLowercase"}
+
+
+def skip_operand(body: str, i: int, dimen: bool = False,
+                 assign: bool = False) -> int:
+    """Index past a primitive's operand: a number, an optional unit, a group."""
+    import re as _re
+    n = len(body)
+    j = i
+    while j < n and body[j] in " \t\n":
+        j += 1
+    if assign:
+        m = _re.match(r"\d+\s*=\s*", body[j:])
+        if m:
+            j += m.end()
+        if j < n and body[j] == "\\":
+            mm = _re.match(r"\\[A-Za-z@]+", body[j:])
+            if mm:
+                j += mm.end()
+        while j < n and body[j] in " \t\n":
+            j += 1
+        if j < n and body[j] == "{":
+            close = L.find_group_end(body, j)
+            return close or j
+        return j
+    m = _re.match(r"[-+]?\s*\d+(?:\.\d+)?\s*"
+                  r"(?:pt|em|ex|cm|mm|in|bp|pc|sp|dd|cc)?", body[j:])
+    if m:
+        return j + m.end()
+    if dimen:
+        m = _re.match(r"\\[A-Za-z@]+", body[j:])
+        if m:
+            return j + m.end()
+    return j
+
+
 class Normalizer:
     def __init__(self, names: "NameTable" = None, paper: str = "") -> None:
         self.name_to = build_name_map(_load(ENV_PATH))
@@ -644,7 +690,10 @@ class Normalizer:
         preamble, body = L.split_document(tex)
         defined = set(macros.macros) | set(macros.decl_aliases) | set(
             re.findall(r"\\(?:def|gdef|edef|xdef|let)\s*\\([A-Za-z@]+)", tex))
-        body = L.resolve_conditionals(body, defined.__contains__)
+        # the switches live in the preamble, which ``body`` no longer holds:
+        # read them from the whole source, or every \ifX takes its first branch
+        body = L.resolve_conditionals(body, defined.__contains__,
+                                      L.read_switches(tex))
         # a bibliography written without \begin: one corpus paper writes
         # "\thebibliography{999}" and the whole reference list came out as prose
         body = self._drop_bare_bibliography(body)
@@ -2189,8 +2238,33 @@ class Normalizer:
             if body != before:
                 self.stats["name_unwrap:" + name] += 1
         for name in self.names.ignore:
-            body, k = re.subn(r"\\" + re.escape(name) + r"(?![A-Za-z@])", " ",
-                              body)
+            pat = re.compile(r"\\" + re.escape(name) + r"(?![A-Za-z@])")
+            out, pos = [], 0
+            while True:
+                m = pat.search(body, pos)
+                if not m:
+                    break
+                out.append(body[pos:m.start()])
+                end = m.end()
+                kind = PRIMITIVE_EAT.get(name)
+                if kind in ("number", "dimen"):
+                    end = skip_operand(body, end, dimen=(kind == "dimen"))
+                elif kind == "assign":
+                    end = skip_operand(body, end, assign=True)
+                elif name in PRIMITIVE_UNWRAP:
+                    j = end
+                    while j < len(body) and body[j] in " \t\n":
+                        j += 1
+                    if j < len(body) and body[j] == "{":
+                        close = L.find_group_end(body, j)
+                        if close:
+                            out.append(body[j + 1:close - 1])
+                            end = close
+                out.append(" ")
+                pos = end
+            out.append(body[pos:])
+            body = "".join(out)
+            k = len(out) - 1
             if k:
                 self.stats["name_ignore:" + name] += k
         return body

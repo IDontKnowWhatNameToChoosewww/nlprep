@@ -356,3 +356,19 @@ run_paper.sh           退出码 1（verify_formulas 报了丢内容，正是 D2
 **下一步（第 5 步前的决定）**：`human_todo.json` 里现在有 `footnote_strategy`，
 需要人回答"脚注保留为单独单元还是接受删除"，回答后再改 D1；D2 的 `tabular`/`minipage`
 按 §3.1 的建议移到 `text_block`/`grid`。
+
+### 第 5 步已实现（2026-11-18）
+
+封闭问题，逐条修掉。
+
+| 项 | 改在 | 结果 |
+|:--|:--|:--|
+| **J3** 死分支 | `classify_role` 认 canonical 写法 `\begin{grid}{cases}` / `{dcases}` | 分段函数终于判成 `piecewise`（原来 22 篇 87 条 cases，0 条命中） |
+| **J6** 死分支 | `env_classes.json` 去掉 `restatable`，它自己的分支才可达 | `\begin{restatable}{thm}{key}` → `statement{thm}` |
+| **J1** 条件式 | `read_switches()` 读 `\newif\ifX` 与最后一次 `\Xtrue`/`\Xfalse`；`normalize` 与 `latex2nl` 都从**整个源码**读开关（开关声明在导言区，body 里没有） | `\ifdraft`（无 `\drafttrue`）取 `\else` 支；`\showtrue` 取第一支 |
+| **J2** 首个记号 | 扫描时跳过孤立的 `\fi`/`\else`，继续找真正的开头；`\ifthenelse`/`\ifstrequal` 这类**宏**不算开头（否则会误判它们的参数） | 孤立 `\fi` 不再让整段失效 |
+| **M3** 原语操作数 | `PRIMITIVE_EAT`/`PRIMITIVE_UNWRAP`：`\penalty10000`、`\kern3pt`、`\setbox0=\hbox{..}` 吃掉操作数；`\uppercase{abc}`、`\mathchoice{..}` 保留组内容 | `\penalty10000` 不再留下 `10000`，`\uppercase{abc}` 变 `abc` |
+
+**没做**（同一步里点名、留给下一轮）：**M8**（`\def\7#1{..}` 控制符号宏、`\def\X(#1,#2)` 分隔参数、`\let\x=a`）——它在宏表里，改动面比这几个大，单独一轮。
+
+实测：`probe_j.py` 5 条（cases 判 piecewise、`\ifdraft` 取 else 支、`\showtrue` 取第一支、孤立 `\fi` 不致命、`\fi` 标记消失）；`run_all` **23/23**。
