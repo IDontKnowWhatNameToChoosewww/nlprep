@@ -651,7 +651,7 @@ def build_paper_lexicon(formulas, lex, previous=None):
             {"key": key, "was": was, "why": why, "now": now}
             for key, was, why, now in overridden],
     }
-    return result
+    return _assign_status(result)
 
 
 def _ordered(constructions):
@@ -659,6 +659,34 @@ def _ordered(constructions):
     order = sorted(constructions, key=lambda k: (
         constructions[k]["reading"] is None, -constructions[k]["count"], k))
     return {k: constructions[k] for k in order}
+
+
+def _status_of(entry) -> str:
+    """Where a construction's reading comes from, in the words of the note."""
+    owner = (entry.get("source") or "").split(":")[0]
+    if entry.get("reading"):
+        if owner in ("arrow_decl", "tuple_arg"):
+            return "settled_by_paper"
+        return "settled_by_answer"
+    return "defaulted" if entry.get("default") else "missing"
+
+
+def _assign_status(result) -> dict:
+    """Put ``status`` on every construction, with the four values of the note.
+
+    ``settled_by_table`` is deliberately absent: a site the table decides never
+    becomes a construction, so a construction can only be settled by the paper,
+    by an answer, or be waiting on a default.
+    """
+    for entry in (result.get("constructions") or {}).values():
+        owner = (entry.get("source") or "").split(":")[0]
+        if entry.get("reading"):
+            entry["status"] = ("settled_by_paper"
+                               if owner in ("arrow_decl", "tuple_arg")
+                               else "settled_by_answer")
+        else:
+            entry["status"] = "defaulted" if entry.get("default") else "missing"
+    return result
 
 
 def _resummarise(result):
@@ -777,6 +805,7 @@ def merge_answers(result, answers_path, only_unset=False):
         entry.pop("conflict", None)
         applied += 1
     _resummarise(result)
+    _assign_status(result)
     if unknown_key:
         print("  %d answers name a construction this paper does not have "
               "(first: %r)" % (len(unknown_key), unknown_key[0][0]))
@@ -1009,6 +1038,42 @@ def main(argv=None):
         json.dump(result, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
 
+    result = _assign_status(result)
+
+    todo = os.path.join(os.path.dirname(out) or ".", "construction_todo.json")
+    open_keys = {k for k, e in result["constructions"].items()
+                 if not e["reading"]}
+    unknown_cmds = result.get("unknown_commands") or {}
+    if open_keys or unknown_cmds:
+        payload = export_pending(result, formulas, todo)
+        # the unknown commands are a second kind of question; they carry no
+        # reading and no default, so they go in the same file with a kind
+        for cmd in unknown_cmds:
+            payload["items"].append({
+                "key": "cmd:" + cmd,
+                "kind": "unknown_command",
+                "question": ("The command %s is not in the word table. Is it a "
+                             "math symbol or operator to keep, a wrapper to "
+                             "unwrap, or layout machinery to drop?" % cmd),
+                "default_if_unanswered": None,
+                "count": len(result["unknown_commands"][cmd]),
+                "example": result["unknown_commands"][cmd][0],
+            })
+        with open(todo, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+        with open(todo, encoding="utf-8") as fh:
+            written = {i["key"] for i in json.load(fh)["items"]
+                       if i.get("kind") != "unknown_command"}
+        # D11's I2, against what is on disk: a construction with no reading and
+        # no question is exactly the failure this is meant to prevent
+        assert written == open_keys, (len(written), len(open_keys))
+        print("open constructions    : %d -> %s" % (len(open_keys), todo))
+        if unknown_cmds:
+            print("unknown commands      : %d -> %s"
+                  % (len(unknown_cmds), todo))
+    elif os.path.exists(todo):
+        os.remove(todo)
     if args.export_pending:
         payload = export_pending(result, formulas, args.export_pending)
         print("pending questions     : %d -> %s"
@@ -1021,11 +1086,7 @@ def main(argv=None):
     print("left to paper layer   : %d constructions" % s["constructions"])
     print("  settled by the paper: %d" % s["settled_by_paper"])
     print("  settled by answers  : %d" % (s["settled"] - s["settled_by_paper"]))
-    print("  open                : %d" % s["open"])
-    for key, c in result["constructions"].items():
-        if not c["reading"]:
-            print("    %-22s x%-3d default=%-8s %s"
-                  % (key, c["count"], c["default"], c["example"]))
+    print("  open (unanswered)   : %d" % s["open"])
     if result["known_outside_the_table"]:
         print("classified elsewhere  : %s (TeX or an answer knows them, the word "
               "table does not)" % ", ".join(result["known_outside_the_table"]))
