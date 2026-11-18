@@ -34,6 +34,7 @@ formulas = os.path.join(tmp, "formulas.json")
 json.dump({"formulas": [
     {"id": "MATH1", "expanded": "x y", "kind": "inline", "role": "term"},
     {"id": "MATH2", "expanded": "\\foo(a)", "kind": "inline", "role": "term"},
+    {"id": "MATH3", "expanded": "u v", "kind": "inline", "role": "term"},
 ]}, open(formulas, "w"))
 out = os.path.join(tmp, "lex.json")
 todo = os.path.join(tmp, "construction_todo.json")
@@ -55,9 +56,11 @@ items = json.load(open(todo, encoding="utf-8"))["items"] if os.path.exists(todo)
 written = {i["key"] for i in items if i.get("kind") != "unknown_command"}
 check("5. the file's keys equal the undecided set (I2, on disk)",
       written == open_keys, "%s vs %s" % (sorted(written), sorted(open_keys)))
-check("6. the unknown command is a question too",
-      any(i.get("kind") == "unknown_command" for i in items),
-      str([i.get("key") for i in items]))
+check("6. an unknown command is NOT a construction question",
+      not any(i.get("kind") == "unknown_command" for i in items), str(items)[:120])
+check("6b. it stays listed for the name layer",
+      "\\foo" in json.dumps(doc.get("unknown_commands") or {}),
+      str(doc.get("unknown_commands")))
 check("7. the print says how many are open, not that they are decided",
       "open constructions" in r.stdout and "default=multiply" not in r.stdout,
       r.stdout[-140:])

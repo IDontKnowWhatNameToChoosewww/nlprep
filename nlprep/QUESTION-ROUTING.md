@@ -176,11 +176,13 @@ elif os.path.exists(todo):
   题目格式，而后者已经是稳定格式（`key`/`question`/`count`/`example`），答案能直接
   `--merge-answers` 回来。
 
-**③ 未知命令成题**
+**③ 未知命令不在这里成题**（按 `LLM-SCOPE.md` 的修订）
 
-取 `result["unknown_commands"]`（已经按名字归并、带公式 id），生成
-`kind: "unknown_command"` 的题目，带出现位置与上下文。**不要**取 `latex2nl` 的
-`unresolved`：那里混着槽的行，且是按公式列、没有归并。
+未知命令属于**权威可查**：`\stackengine` 由 `\usepackage` 决定，`\holwd` 是论文自己
+`\def` 的长度。它们该进**名字层**（`pending_names.py` → `name_answers.json`），
+不是构造题——构造答案只允许四种读法，`cmd:` 开头的题在 `--merge-answers` 里永远合并不回去
+（实测 `answers applied: 0 … unknown construction 1`）。`lexicon` 只保留
+`unknown_commands` 列表，并打印一行指向名字层。
 
 **④ 打印改口径**
 
@@ -197,7 +199,7 @@ elif os.path.exists(todo):
 |:--|--:|--:|
 | 构造题目（默认） | 0 | **62** |
 | 构造题目（`--no-judgements`） | 0 | **69** |
-| 未知命令题目 | 0 | **2**（`\holwd`、`\stackengine`；`\llap`、`\rlap` 不算） |
+| 未知命令题目 | 0 | **0**（`\holwd`、`\stackengine` 走名字层，不进构造题） |
 | 槽题目 | 2 短语（10 次用法） | 不变（已内联） |
 | 句界题目 | 0（这篇没有） | 不变（已内联） |
 | 打印 | `default=multiply` ×62 | `open: 62 -> construction_todo.json` |

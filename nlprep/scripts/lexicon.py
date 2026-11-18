@@ -1043,37 +1043,21 @@ def main(argv=None):
     todo = os.path.join(os.path.dirname(out) or ".", "construction_todo.json")
     open_keys = {k for k, e in result["constructions"].items()
                  if not e["reading"]}
-    unknown_cmds = result.get("unknown_commands") or {}
-    if open_keys or unknown_cmds:
-        payload = export_pending(result, formulas, todo)
-        # the unknown commands are a second kind of question; they carry no
-        # reading and no default, so they go in the same file with a kind
-        for cmd in unknown_cmds:
-            payload["items"].append({
-                "key": "cmd:" + cmd,
-                "kind": "unknown_command",
-                "question": ("The command %s is not in the word table. Is it a "
-                             "math symbol or operator to keep, a wrapper to "
-                             "unwrap, or layout machinery to drop?" % cmd),
-                "default_if_unanswered": None,
-                "count": len(result["unknown_commands"][cmd]),
-                "example": result["unknown_commands"][cmd][0],
-            })
-        with open(todo, "w", encoding="utf-8") as fh:
-            json.dump(payload, fh, ensure_ascii=False, indent=2)
-            fh.write("\n")
+    if open_keys:
+        export_pending(result, formulas, todo)
         with open(todo, encoding="utf-8") as fh:
-            written = {i["key"] for i in json.load(fh)["items"]
-                       if i.get("kind") != "unknown_command"}
+            written = {i["key"] for i in json.load(fh)["items"]}
         # D11's I2, against what is on disk: a construction with no reading and
         # no question is exactly the failure this is meant to prevent
         assert written == open_keys, (len(written), len(open_keys))
         print("open constructions    : %d -> %s" % (len(open_keys), todo))
-        if unknown_cmds:
-            print("unknown commands      : %d -> %s"
-                  % (len(unknown_cmds), todo))
     elif os.path.exists(todo):
         os.remove(todo)
+    if result.get("unknown_commands"):
+        # not a question for the model: a command TeX or the paper itself can
+        # answer belongs to the name layer, which is pending_names.py
+        print("unknown commands      : %d -> name layer (pending_names.py)"
+              % len(result["unknown_commands"]))
     if args.export_pending:
         payload = export_pending(result, formulas, args.export_pending)
         print("pending questions     : %d -> %s"
