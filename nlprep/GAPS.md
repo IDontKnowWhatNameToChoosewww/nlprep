@@ -314,3 +314,17 @@ C14    hard     16     outside_vocabulary 的名字出现在句子里
 `verify_output` 的 C1 判据同时收紧：非末句没有句末标点**且下一句以小写开头**才算切断（原来把"display 结尾无标点"也算进去，`danmark` 因此虚高到 320）。
 
 探针：`tests/probe_m1d6.py` 7 条（display 留在句内、孤儿消失、真正分段不被合并、`\iffalse` 消失、`\iftrue` 保留）；`run_all` 20/20。
+
+### 第 3 步已实现（2026-11-18）
+
+| 项 | 改在 | 结果 |
+|:--|:--|:--|
+| **R1** 名字题三源合并 | `run_paper.sh` 组装 `names_todo.json` 时取并集：`paper_lexicon.unknown_commands`（scope `math`）、`normalize-stats.outside_vocabulary`（scope `text`）、`unresolved.log` 的 `commands not understood`（scope `math`），每项带 `scope` | 正文里的未知名（`\step` 那类）第一次进得了队列 |
+| **Q1** 名字题闭环 | 合并后**重跑管线**，只有未知名真的消失才删 `names_todo.json`；模型的 `unknown`/空答案写进 `human_todo.json`（`name_undecided`） | 队列不再被无条件 `rm`；拒答有去处 |
+| **Q2** 角色题闭环 | `ask_roles` 每次给未答项记 `asked += 1`；两次仍未答 → `human_todo.json`（`model_refused`）；`unsure` → `human_todo.json`（`role_unsure`） | 静默拒答可见 |
+| **人工表** | 新增 `scripts/human.py`：`add/merge/write/load` + `--from-names` / `--from-roles`，按 `(reason, detail)` 去重，写 `OUT/human_todo.json` 并计数 | 三类来源（策略/源码错/模型答不了）有了统一出口 |
+| 闸门修正 | 空的 `human_todo.json` 不再算"有待答" | 干净的一篇退出码能回到 0 |
+
+实测：`\step` 之类只出现在正文的名字被问到（`papers.<id>` 作答，`name_ignore` 生效）；空人工表被删除后 `run_paper.sh` 返回 0；`probe_human.py` 6 条、`run_all` **21/21**。
+
+仍留待第 4–6 步：D 组的删除量记账、死分支（J3/J6）、条件式（J1/J2）、宏表（M8）。

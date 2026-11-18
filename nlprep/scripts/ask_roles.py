@@ -137,6 +137,12 @@ def do_answer(a) -> int:
                  sum(1 for ans in answers
                      if isinstance(ans, dict)
                      and str(ans.get("fid") or "").strip() in want)))
+    # a question the model answered nothing for is counted, not forgotten: two
+    # strikes send it to the human table (GAPS.md Q2)
+    for it in todo:
+        if not it.get("answer"):
+            it["asked"] = int(it.get("asked") or 0) + 1
+
     # write beside the file and rename: a Ctrl-C must not truncate the answers
     # that were paid for in this run
     tmp = a.answer + ".tmp"

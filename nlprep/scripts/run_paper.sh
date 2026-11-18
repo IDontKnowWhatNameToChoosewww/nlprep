@@ -87,25 +87,57 @@ fi
 if [ "$ASK" -eq 1 ] && [ "$NAMES" -eq 1 ]; then
   step "names: what neither TeX nor the paper defines"
   if $PY - "$OUT" "$NAME" <<'PY'
-import json, os, sys
+import json, os, re, sys
 out, paper = sys.argv[1], sys.argv[2]
 lex = json.load(open(os.path.join(out, "paper_lexicon.json"), encoding="utf-8"))
-unknown = lex.get("unknown_commands") or {}
-if not unknown:
-    print("  none")
-    sys.exit(1)
 doc = json.load(open(os.path.join(out, "formulas.json"), encoding="utf-8"))
 recs = doc["formulas"] if isinstance(doc, dict) else doc
 by_id = {r["id"]: (r.get("expanded") or "") for r in recs}
+
+# R1: a name can show up in a formula, in the prose, or in the unresolved log;
+# the question used to read only the formulas, so \step (16 uses of prose) was
+# never asked.
+found = {}                      # name -> {"count", "scope", "examples"}
+
+
+def add(name, count, scope, example):
+    key = name.lstrip("\\")
+    slot = found.setdefault(key, {"count": 0, "scope": set(), "examples": []})
+    slot["count"] += count
+    slot["scope"].add(scope)
+    if example and len(slot["examples"]) < 2:
+        slot["examples"].append(example)
+
+
+for name, sites in (lex.get("unknown_commands") or {}).items():
+    add(name, len(sites), "math", by_id.get(sites[0], ""))
+stats_path = os.path.join(out, "normalize-stats.json")
+if os.path.exists(stats_path):
+    stats = json.load(open(stats_path, encoding="utf-8"))
+    for name, count in (stats.get("outside_vocabulary") or {}).items():
+        add(name, count, "text", "")
+unres_path = os.path.join(out, "unresolved.log")
+if os.path.exists(unres_path):
+    for line in open(unres_path, encoding="utf-8"):
+        m = re.search(r"commands not understood: (.+)$", line)
+        if not m:
+            continue
+        for name in m.group(1).split(","):
+            add(name.strip(), 1, "math", line.split(":")[0])
+
+if not found:
+    print("  none")
+    sys.exit(1)
 items = []
-for name, sites in sorted(unknown.items(), key=lambda kv: -len(kv[1])):
+for name, slot in sorted(found.items(), key=lambda kv: -kv[1]["count"]):
     items.append({
-        "name": name.lstrip("\\"),
-        "count": len(sites),
+        "name": name,
+        "count": slot["count"],
+        "scope": ",".join(sorted(slot["scope"])),
         "papers": 1,
         "paper": paper,          # one paper: keep the answer local to it
         "shape": "",
-        "examples": [by_id.get(s, "") for s in sites[:2]],
+        "examples": slot["examples"],
         "action": None, "class": None, "body": None, "note": None,
     })
 payload = {
@@ -123,9 +155,27 @@ PY
   then
     $PY nlprep/scripts/pending_names.py --answer-with-model "$OUT/names_todo.json" || true
     $PY nlprep/scripts/pending_names.py --merge "$OUT/names_todo.json" || true
-    rm -f "$OUT/names_todo.json"
     step "re-run the pipeline so the name answers take effect"
     pipeline || exit 1
+    # Q1: the queue is removed only when the names are really gone, and the
+    # ones the model could not decide go to a person
+    $PY nlprep/scripts/human.py --from-names "$OUT/names_todo.json" \
+        "$OUT/human_todo.json" || true
+    if $PY - "$OUT" <<'PY'
+import json, os, sys
+out = sys.argv[1]
+lex = json.load(open(os.path.join(out, "paper_lexicon.json"), encoding="utf-8"))
+stats = {}
+path = os.path.join(out, "normalize-stats.json")
+if os.path.exists(path):
+    stats = json.load(open(path, encoding="utf-8")).get("outside_vocabulary") or {}
+sys.exit(0 if (lex.get("unknown_commands") or {}) or stats else 1)
+PY
+    then
+      echo "  names still open: keeping names_todo.json"
+    else
+      rm -f "$OUT/names_todo.json"
+    fi
   fi
 fi
 
@@ -146,6 +196,8 @@ PY
   $PY nlprep/scripts/roles.py "$OUT/formulas.json" "$OUT/sentences.jsonl" \
       -o "$OUT/roles.json" --todo "$OUT/role_todo.json" --paper-id "$NAME" \
       --merge-answers "$OUT/role_todo.json" || true
+  $PY nlprep/scripts/human.py --from-roles "$OUT/role_todo.json" \
+      "$OUT/human_todo.json" || true
 fi
 
 step "fidelity gate"
@@ -157,6 +209,12 @@ step "output checks (GAPS.md C1-C14)"
 $PY nlprep/scripts/verify_output.py "$OUT" --strict >"$OUT/output_checks.txt" 2>&1
 VO=$?
 tail -3 "$OUT/output_checks.txt"
+
+# an empty question file is not a pending question
+if [ -f "$OUT/human_todo.json" ]; then
+  H=$($PY -c 'import json,sys; d=json.load(open(sys.argv[1], encoding="utf-8")); print(len(d.get("items") or []))' "$OUT/human_todo.json" 2>/dev/null || echo 0)
+  [ "$H" = "0" ] && rm -f "$OUT/human_todo.json"
+fi
 
 PEND=0
 for f in construction_todo.json slot_todo.json sentence_todo.json \
@@ -196,6 +254,11 @@ print("  answers        : constructions %s, slots %s, boundaries %s"
       % (count("construction_answers.json"), count("slot_answers.json"),
          count("sentence_answers.json")))
 print("  unknown names  :", ", ".join(lex.get("unknown_commands") or {}) or "none")
+human_path = os.path.join(out, "human_todo.json")
+if os.path.exists(human_path):
+    h = json.load(open(human_path, encoding="utf-8"))
+    print("  human table    :", sum((h.get("counts") or {}).values()), "item(s)",
+          h.get("counts") or {})
 unresolved = os.path.join(out, "unresolved.log")
 if os.path.exists(unresolved):
     print("  unresolved     :", sum(1 for _ in open(unresolved, encoding="utf-8")))
