@@ -45,12 +45,12 @@
 | 名字动作 | 命令名、调用形式、论文里的定义处 | `allow`/`font`/`unwrap`/`ignore`/`expand` | `pending.json` | `pending_names.py --answer-with-model` |
 | 公式角色 | 三段锚定窗口（上一句 / 目标句 / 下一句） | `proposition` / `constraint` / `unsure` | `role_todo.json` | `ask_roles.py --export` / `--answer` |
 
-另外两类**只有题目文件，没有 asker**：
+另外两类现在也有 asker（2026-11-18 补）：
 
-| 题 | 题目文件 | 现状 |
-|:--|:--|:--|
-| 构造读法 | `construction_todo.json` | 没有脚本问；`judgements.json` 里的 383 条答案是别处导入的 |
-| 槽角色 | `slot_todo.json` | 没有脚本问；`slot_roles.json` 的 `roles` 有 33 条 |
+| 题 | 题目文件 | asker | 合并 |
+|:--|:--|:--|:--|
+| 构造读法 | `construction_todo.json` | `ask_lexicon.py` | `--merge-answers` |
+| 槽角色 | `slot_todo.json` | `ask_slots.py` | `--merge-slot-answers` |
 
 三类已接模型的共同点：**题目是一个片段 + 一个闭集答案**。答案库现状：公式角色 125 条
 （35 条人答 + 90 条模型答），并置读法 383 条（368 条 `source: llm`），槽角色 33 条。
@@ -88,7 +88,7 @@
 | 检查 | 做什么 | 现状 |
 |:--|:--|:--|
 | I1 题目由规则生成 | 每个未定项有稳定 `sig` | ✅ |
-| I2 题目集 == 未定集 | 写完读回，断言集合相等 | ⚠️ 只覆盖构造项：`lexicon.py:1065-1070` 的断言把 `kind: unknown_command` 排除在外，槽/句界/名字三层没有 I2 |
+| I2 题目集 == 未定集 | 写完读回，断言集合相等 | ✅ 构造、槽、句界三层都有（`lexicon` 与 `latex2nl` 写完读回）；名字层（`pending.json`）仍缺 |
 | I3 答案必须被应用 | 每个答案至少被应用一次 | ⚠️ 一半（只打印，无判定）；口径见下 |
 | 保真门 | 数字/命令/符号丢失 | ✅ `verify_formulas.py` |
 | 计数不漂移 | 20 篇的句数、公式数、花括号句 | ⚠️ 每轮**人工**比对，不是代码检查——按本文的分类它不属于机械检查，不该打勾 |

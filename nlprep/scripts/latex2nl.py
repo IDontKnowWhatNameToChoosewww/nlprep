@@ -3990,12 +3990,23 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     pending = [b for b in result["sentence_boundaries"] if not b.get("answer")]
     if pending:
         write_boundary_todo(result["sentence_boundaries"], todo_path)
+        # I2, against what is on disk: the file must hold every break in memory,
+        # or "no questions" would be indistinguishable from a lost write
+        with open(todo_path, encoding="utf-8") as fh:
+            disk = {i["sig"] for i in json.load(fh)["items"]}
+        assert disk == {b["sig"] for b in result["sentence_boundaries"]}, (
+            len(disk), len(result["sentence_boundaries"]))
+        assert {b["sig"] for b in pending} <= disk
         print("sentence breaks to judge: %d -> %s" % (len(pending), todo_path))
     elif os.path.exists(todo_path):
         os.remove(todo_path)
     slot_path = args.slot_todo or os.path.join(args.out, "slot_todo.json")
     if result["slots_pending"]:
         write_slot_todo(result["slots_pending"], slot_path)
+        with open(slot_path, encoding="utf-8") as fh:
+            disk = {i["sig"] for i in json.load(fh)["items"]}
+        assert disk == {i["sig"] for i in result["slots_pending"]}, (
+            len(disk), len(result["slots_pending"]))
         print("text slots to judge: %d phrases (%d uses) -> %s"
               % (len(result["slots_pending"]),
                  sum(i["count"] for i in result["slots_pending"]), slot_path))
