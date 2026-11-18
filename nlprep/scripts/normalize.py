@@ -524,6 +524,19 @@ class NameTable:
                 or name in self.ignore or name in self.expand)
 
 
+#: environments whose name is also a command: TeX's ``\begin{X}`` runs ``\X``,
+#: so the pipeline can hand the content to the pass that already knows that
+#: command (a section title becomes a heading, a title is dropped).
+ENV_AS_COMMAND = ("section", "subsection", "subsubsection", "paragraph",
+                  "subparagraph", "chapter", "part")
+
+
+#: a begin code that prints "Proof" (with or without a full stop or a colon)
+PROOF_WORDS = re.compile(r"Proof\b|\\proof\b")
+#: an end code that closes a proof
+PROOF_END = re.compile(r"\\(?:qed|qedhere|square|blacksquare|Box)\b")
+
+
 class Normalizer:
     def __init__(self, names: "NameTable" = None, paper: str = "") -> None:
         self.name_to = build_name_map(_load(ENV_PATH))
@@ -958,8 +971,13 @@ class Normalizer:
                         m_name = re.match(r"\\[A-Za-z@]+", body[j:])
                         if m_name:
                             i = j + m_name.end()
+                        # \newenvironment takes {name}, [nargs], {begin},
+                        # {end}: swallowing two left both code halves in the
+                        # text, where "{ Proof of #1.}{ }" became a sentence
+                        most = 4 if cmd in ("newenvironment", "renewenvironment") \
+                            else 3 if cmd.startswith("newtheorem") else 2
                         n = 0
-                        while n < 2:                   # two groups at most
+                        while n < most:                # groups at most
                             j = i
                             while j < len(body) and body[j] in " \t\n":
                                 j += 1
@@ -1163,6 +1181,29 @@ class Normalizer:
                 break
         return body
 
+    def _as_proof(self, body: str, name: str) -> str:
+        """Rewrite a proof-like wrapper into the canonical statement block.
+
+        The begin code is not expanded: it prints a heading ("Proof of #1.") and
+        that heading is not content.  What the reader needs is the title the
+        paper passed in, so the first argument is kept as plain words.
+        """
+        nargs, default, beg, end_code = self.env_decls[name]
+        groups = "".join(r"\s*\{([^{}]*)\}" for _ in range(nargs))
+        begin = re.compile(r"\\begin\s*\{" + re.escape(name) + r"\}" + groups)
+        end = re.compile(r"\\end\s*\{" + re.escape(name) + r"\}")
+
+        def head(m):
+            args = m.groups()
+            out = "\\begin{statement}{proof}"
+            if args and "#1" in beg:
+                out += "  " + (args[0] or "").strip()
+            return out
+
+        body = begin.sub(head, body)
+        body = end.sub(lambda m: "\\end{statement}", body)
+        return body
+
     def _expand_env_uses(self, body: str, name: str, macros) -> str:
         nargs, default, beg, end = self.env_decls[name]
         b = macros.expand(beg, 4)
@@ -1174,6 +1215,13 @@ class Normalizer:
         whole, w_stray = L.env_stack(b + "\x00" + e)
         if b_stray or w_stray or not opened or whole:
             self.stats["declared_env_kept:" + name] += 1
+            # rule 4: the code itself says what the environment is.  A begin
+            # that prints "Proof" and an end that closes with \qed (or a
+            # square) is a proof, whatever the name is.
+            proof = bool(PROOF_WORDS.search(b)) or bool(PROOF_END.search(e))
+            if proof:
+                self.stats["env_statement:proof"] += 1
+                return self._as_proof(body, name)
             return body
         pat = re.compile(r"\\begin\s*\{" + re.escape(name) + r"\}")
         out: List[str] = []
@@ -1581,6 +1629,10 @@ class Normalizer:
         if cls is None and env.lower() != env:
             # papers capitalise: \begin{Lemma}, \begin{Theorem}, \begin{Def}
             cls, kind = self.name_to.get(env.lower(), (None, None))
+        if cls is None and env.endswith("*"):
+            # a starred variant is the same block: \begin{description*} is a
+            # list, and leaving it unknown unwrapped it with its argument
+            cls, kind = self.name_to.get(env[:-1], (None, None))
         if cls is None:
             # an environment the paper defines around a known one: ``equ`` is
             # \newenvironment{equ}{\begin{equation}}{\end{equation}}, and its
@@ -1604,6 +1656,31 @@ class Normalizer:
                 cls = "statement"
         opt, rest = self._opt_arg(inner)
 
+        if cls is None:
+            # rule 2: TeX's own semantics -- \begin{X} runs \X.  When X is a
+            # command the pipeline already knows, rewrite to that command and
+            # let its own pass handle the title (\section) or drop it (\title).
+            if env == "math":
+                self.stats["env_inline_math"] += 1
+                body = self._envs(inner, depth).strip()
+                while body.startswith("{") and L.find_group_end(body, 0) == len(body):
+                    body = body[1:-1].strip()   # egin{math}{x} means x
+                return "\\(" + body + "\\)"
+            if env in ("title", "author", "date"):
+                self.stats["env_dropped:" + env] += 1
+                return "\n"
+            if env in ENV_AS_COMMAND:
+                self.stats["env_as_command:" + env] += 1
+                return "\\" + env + (opt or "") + self._envs(rest, depth)
+            if env == "restatable":
+                # thmtools: \begin{restatable}{thm}{name} ... the kind is the
+                # first argument, the name is a key for \restatable later
+                kind, rest2 = self._brace_arg(rest)
+                _, rest2 = self._brace_arg(rest2)
+                self.stats["env_statement:restatable"] += 1
+                return "\\begin{statement}{%s}%s\\end{statement}" % (
+                    (kind or "theorem").strip(), self._envs(rest2, depth))
+
         if cls == "float" or cls == "bibliography" or cls == "drop":
             self.stats["env_dropped:" + env] += 1
             return "\n"
@@ -1618,6 +1695,8 @@ class Normalizer:
                 kind, opt or "", self._envs(rest, depth))
         if cls == "display":
             self.stats["env_display:" + env] += 1
+            if env.startswith("IEEEeqnarray") or env.startswith("subeqn"):
+                _, rest = self._brace_arg(rest)   # {rCl}: a column spec
             body = self._envs((opt or "") + rest, depth)
             label, tag, body = self._hoist(body)
             return "%s%s\\begin{display}%s\\end{display}" % (label, tag,
@@ -1625,7 +1704,8 @@ class Normalizer:
         if cls == "grid":
             self.stats["env_grid:" + env] += 1
             body = self._envs((opt or "") + rest, depth)
-            if env == "array":
+            if env == "array" or env.endswith("NiceArray") \
+                    or env.endswith("NiceMatrix") or env == "NiceTabular":
                 _, body = self._brace_arg(body)     # column spec carries no content
             return "\\begin{grid}{%s}%s\\end{grid}" % (env, body.strip())
         if cls == "list":

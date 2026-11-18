@@ -2446,13 +2446,24 @@ class LatexToNL:
                 env = m.group(1)
                 if env in known:
                     continue
-                em = find_env_end(body, m.end(), env)
+                # rule 5: remove the markers, add no separator -- an inline
+                # environment (\begin{math}..\end{math}) must not cut its
+                # sentence in three -- and a brace argument keeps its words,
+                # losing only the braces (a title is text, not a deletion).
+                after = m.end()
+                j = after
+                while j < len(body) and body[j] in " \t\n":
+                    j += 1
+                if j < len(body) and body[j] == "{":
+                    close = find_group_end(body, j)
+                    if close:
+                        body = body[:j] + body[j + 1:close - 1] + body[close:]
+                em = find_env_end(body, after, env)
                 if em is None:
-                    body = body[: m.start()] + "\n\n" + body[m.end():]
+                    body = body[: m.start()] + body[after:]
                 else:
-                    body = (body[: m.start()] + "\n\n"
-                            + body[m.end(): em.start()] + "\n\n"
-                            + body[em.end():])
+                    body = body[: m.start()] + body[after: em.start()] \
+                        + body[em.end():]
                 self.unwrapped_envs[env] = self.unwrapped_envs.get(env, 0) + 1
                 break
             else:
