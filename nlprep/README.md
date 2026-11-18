@@ -43,9 +43,24 @@ nlprep/
 
 ## 快速开始
 
-```bash
-cd ~/gted/nlprep
+一条命令跑完一篇：归一化 → 切句 → 词表 → 问模型（构造读法、槽角色、公式角色、未知名）
+→ 合并答案 → 保真门 → 汇总。
 
+```bash
+sh nlprep.sh paper ../selecta.tex              # 全链路（会调用模型）
+sh nlprep.sh paper ../selecta.tex --no-ask     # 只跑管线
+sh nlprep.sh paper ../selecta.tex --clean      # 先删输出再跑
+sh nlprep.sh corpus --limit 20                 # 同一套流程跑语料
+sh nlprep.sh check                             # 全部自检 + 探针
+sh nlprep.sh status                            # 磁盘上有哪些运行、各多少句/公式
+sh nlprep.sh clean all                         # 删掉 test-*/ 下的输出
+```
+
+答案文件按批次落盘、可断点续问：网络断了重跑同一条命令即可，不会丢已有答案。
+
+手工分步（调试时用，`cd ~/gted/nlprep`）：
+
+```bash
 python3 scripts/latex2nl.py --self-test                    # 合成例子自检
 python3 scripts/latex2nl.py ../Norin_Antipodal-2.tex -o out/Norin_Antipodal-2/
 python3 scripts/lexicon.py out/Norin_Antipodal-2/formulas.json
