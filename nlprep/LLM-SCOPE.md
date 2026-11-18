@@ -52,6 +52,10 @@
 | 构造读法 | `construction_todo.json` | `ask_lexicon.py` | `--merge-answers` |
 | 槽角色 | `slot_todo.json` | `ask_slots.py` | `--merge-slot-answers` |
 
+两个 asker 都走 `pending_names._opener()`：**默认忽略 shell 里的 `HTTP(S)_PROXY`**，只在设了
+`NL_PREP_PROXY` 时才走代理。原因见 `HANDOVER.md` 的"环境"一节——代理没开时，urllib 会把请求
+发到死端口，报 `Errno 110 Connection timed out`，看起来像接口挂了，而直连是通的。
+
 两个 asker 都支持**断点续问**：每批结束就把答案写进文件（原子替换），重跑时自动跳过已有答案、
 只问缺的那些；`--restart` 才清空重问。网络抖动只需重跑，不会丢已经拿到的答案。
 

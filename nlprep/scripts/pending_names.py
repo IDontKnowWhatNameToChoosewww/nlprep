@@ -184,6 +184,22 @@ def backend_config(name: str = "") -> dict:
     }
 
 
+def _opener():
+    """An opener that ignores the shell's proxy unless asked to use one.
+
+    ``~/.bashrc`` commonly exports ``HTTP(S)_PROXY=http://127.0.0.1:7897`` for a
+    Windows proxy.  When that proxy is not running, urllib sends every request to
+    a dead socket and the pipeline reports ``Errno 110 Connection timed out`` --
+    which looks like the API being down while a direct connection works.  The
+    endpoint is reachable directly, so the proxy is ignored by default; set
+    ``NL_PREP_PROXY`` to route through one on purpose.
+    """
+    proxy = os.environ.get("NL_PREP_PROXY")
+    handler = (urllib.request.ProxyHandler({"http": proxy, "https": proxy})
+               if proxy else urllib.request.ProxyHandler({}))
+    return urllib.request.build_opener(handler)
+
+
 def _post(url: str, payload: dict, headers: dict, timeout: int) -> dict:
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(url, data=data, method="POST")
@@ -191,7 +207,7 @@ def _post(url: str, payload: dict, headers: dict, timeout: int) -> dict:
     for k, v in headers.items():
         req.add_header(k, v)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with _opener().open(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         # the body says *why* the endpoint refused; without it a 400 is opaque
