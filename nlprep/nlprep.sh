@@ -5,6 +5,7 @@
 #   sh nlprep/nlprep.sh corpus [--limit N] [--step S] [--out DIR]
 #   sh nlprep/nlprep.sh check  [--quick]
 #   sh nlprep/nlprep.sh status
+#   sh nlprep/nlprep.sh verify OUT
 #   sh nlprep/nlprep.sh clean  [OUT ...| all]
 #   sh nlprep/nlprep.sh names  [--report]
 #
@@ -104,6 +105,10 @@ check)
         echo "  20-paper regression needs a corpus run: corpu --limit 20"
     fi
     exit $fail
+    ;;
+verify)
+    OUT="${1:?usage: nlprep.sh verify OUT}"
+    exec $PY "$SCRIPTS/verify_output.py" "$OUT" --strict
     ;;
 status)
     found=0

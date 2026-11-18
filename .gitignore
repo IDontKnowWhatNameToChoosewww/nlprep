@@ -39,3 +39,7 @@ scripts/check_bad.txt
 /test-selecta/
 /danmark.tex
 /test-danmark/
+
+# ledgers written by verify_output.py
+/issues.json
+nlprep/out/*/issues.json

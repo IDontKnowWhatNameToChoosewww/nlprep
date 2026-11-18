@@ -149,10 +149,31 @@ PY
 fi
 
 step "fidelity gate"
-$PY nlprep/scripts/verify_formulas.py "$(dirname "$OUT")"
-echo "gate rc=$?"
+$PY nlprep/scripts/verify_formulas.py "$(dirname "$OUT")" >/dev/null 2>&1
+VF=$?
+echo "  verify_formulas rc=$VF"
+
+step "output checks (GAPS.md C1-C14)"
+$PY nlprep/scripts/verify_output.py "$OUT" --strict >"$OUT/output_checks.txt" 2>&1
+VO=$?
+tail -3 "$OUT/output_checks.txt"
+
+PEND=0
+for f in construction_todo.json slot_todo.json sentence_todo.json \
+         role_todo.json names_todo.json human_todo.json; do
+  [ -f "$OUT/$f" ] && PEND=1
+done
+
+if [ "$VF" -ne 0 ] || [ "$VO" -ne 0 ]; then
+  STATUS="failed"
+elif [ "$PEND" -ne 0 ]; then
+  STATUS="questions pending"
+else
+  STATUS="clean"
+fi
 
 step "summary"
+echo "  status         : $STATUS"
 $PY - "$OUT" <<'PY'
 import json, os, sys
 out = sys.argv[1]
@@ -179,6 +200,12 @@ unresolved = os.path.join(out, "unresolved.log")
 if os.path.exists(unresolved):
     print("  unresolved     :", sum(1 for _ in open(unresolved, encoding="utf-8")))
 for name in ("construction_todo.json", "slot_todo.json", "sentence_todo.json",
-             "role_todo.json", "names_todo.json"):
+             "role_todo.json", "names_todo.json", "human_todo.json"):
     print("  %-22s %s" % (name, "pending" if os.path.exists(os.path.join(out, name)) else "-"))
 PY
+
+case "$STATUS" in
+failed) exit 1 ;;
+questions\ pending) exit 3 ;;
+esac
+exit 0
