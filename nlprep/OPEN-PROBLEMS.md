@@ -123,6 +123,69 @@ P14 与 P17 一起拍板：抽检比例是质量与成本的权衡，但"每批�
 
 ---
 
+## 6.5 2026-11-18 `danmark.tex` 实测：新发现三条
+
+第一条完整跑通 `sh nlprep/nlprep.sh paper danmark.tex`（252 KB 源码）的论文，主干干净，
+但暴露三个问题。
+
+### 跑出来的基线（以后回归对照）
+
+| 指标 | 值 |
+|:--|--:|
+| 句子 / 公式 | 1,492 / 2,860 |
+| 构造 | 102，开放 **0**（29 论文声明 + 73 答案，其中 66 条本次问的） |
+| 答案 | 构造 66、槽 2、句界 12 |
+| 未知名字 | **none**（`\curvearrowright` 问完写进 `papers.danmark`） |
+| 句长 | 中位 12 词，最长 60，>90 词 0 |
+| 言语行为 | assertion 1274 / definition 206 / assumption 12 |
+| 保真门 | rc 0，孤儿 355 全标记、未标记 0 |
+| `unresolved` | 12 —— **不是未答的题**，是 12 条诊断（display 未以标点结尾、句界靠启发式） |
+
+### P21 `\frenchspacing` 漏成一句
+
+```latex
+466: \frenchspacing
+```
+
+第 466 行的排版声明不在 `BARE_DROP` 里，于是成了整篇的**第一句** `\frenchspacing`。
+修法：`frenchspacing`/`nonfrenchspacing` 归入 `BARE_DROP`（间距开关，无内容）。
+
+### P22 正文里的未知名**进不了名字层**
+
+```
+outside_vocabulary: {"step": 16}
+```
+
+`\step` 全文出现 16 次，**论文没有 `\newcommand{\step}`、TeX 也不定义它**——可能是缺失的
+宏包或没读进来的 `\input`。结果 16 句带着 `\step First, …` 这样的前缀。
+
+根因：单篇链的名字层只读 `paper_lexicon.json` 的 `unknown_commands`，那是**公式里**的命令；
+`outside_vocabulary` 是 **normalize 层的正文未知名**，两条路没接上。
+
+修法：`run_paper.sh` 组装 `names_todo.json` 时合并这两个来源，答案仍按篇存
+（`papers.<id>`）。
+
+### P23 有些角色题模型两次都返回空
+
+```
+block danmark|prose#533   1 items, 0 answered   （重试一次仍是 0）
+pending: 2 -> role_todo.json
+```
+
+`ask_roles` 按块问，模型对个别块返回空/无法解析。现在只重试一次，仍空的留在
+`role_todo.json`，不阻塞。要么放宽解析（例如允许按 fid 逐条重问），要么接受它作为"模型拒答"
+并在汇总里单列。
+
+### 顺带确认（不是缺陷）
+
+| 现象 | 判断 |
+|:--|:--|
+| `372 answers name a construction this paper does not have` | `data/judgements.json` 是全局库，本篇没有那些 key，正常 |
+| `conflicting groups` 2 组 | 同一引入语组里拿到 `constraint` 与 `proposition` 两种答案；`roles.py` 报出来，不静默选一个 |
+| 17 句带 LaTeX | 1 条 `\frenchspacing`（P21）+ 16 条 `\step`（P22） |
+
+---
+
 ## 7. 顺序与前置约束
 
 **前置约束（从现在起生效）**：补上 P11 的 `paper` 字段之前，模型答案只留本地副本，不进 `data/`。
@@ -134,7 +197,8 @@ P14 与 P17 一起拍板：抽检比例是质量与成本的权衡，但"每批�
 | 3 | **P7 宏体内 `\def`** | `\holwd` 类尺寸名 | 静态扫描，不依赖 TeX |
 | 4 | **P11 `paper` 字段 → P10 I3 → P13 槽表** | 答案可审计、可判定 | 纯机械 |
 | 5 | **P12 名字层 I2** | 名字题目丢失可见 | 现有断言照抄 |
-| 6 | **P14/P17 闸门与抽检** | —（要人定） | D11 |
+| 6 | **P21 间距开关**、**P22 正文未知名进名字层** | `\frenchspacing` 一句、`\step` 16 处 | 都是一行到几行的改动 |
+| 7 | **P14/P17 闸门与抽检** | —（要人定） | D11 |
 
 P6（探针）只在前五步之后作为补充：依赖装不齐，收益最低。
 
@@ -150,4 +214,5 @@ P6（探针）只在前五步之后作为补充：依赖装不齐，收益最低
 | `LLM-SCOPE.md` | 什么可以给模型（权威/机械/语义/策略）+ 分诊负面 |
 | `OPEN-PROBLEMS-review.md` | 对本文件的审计：形状规则越界、342 条去处、顺序与缺项 |
 | `ENV-HANDLING.md` | 未知环境：全语料规模、为什么不用 TeX/模型、要补的三处 |
+| `run_paper.sh` / `nlprep.sh` | 一条命令跑完整链（四类问答题、断点续问、保真门、汇总） |
 | 本文 | **这一轮实测暴露的问题清单**，按修法分组 |

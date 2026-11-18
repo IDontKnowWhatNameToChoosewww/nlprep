@@ -1,11 +1,9 @@
 #!/bin/sh
 # run_paper.sh PAPER.tex [OUTDIR] [--no-ask] [--no-names]
 #
-# The whole chain for one paper in one command:
-#   normalise -> split -> lexicon -> ask what is open -> merge -> roles -> gate
-# plus the name layer: names that neither TeX nor the paper defines are asked about
-# and stored per paper, then the pipeline runs once more so they take effect.
-# Every asking step writes as it goes, so re-running continues where it stopped.
+# One paper, whole chain: normalise -> split -> lexicon -> ask what is open
+# (constructions, slots, boundaries) -> apply -> names -> roles -> gate.
+# Every asking step resumes from its answer file, so re-running is cheap.
 set -u
 
 PAPER=""
@@ -16,10 +14,10 @@ for arg in "$@"; do
   case "$arg" in
     --no-ask)   ASK=0 ;;
     --no-names) NAMES=0 ;;
-    -*)         echo "unknown option: $arg" >&2; exit 2 ;;
+    -*)         echo "run_paper: unknown option $arg" >&2; exit 2 ;;
     *)          if [ -z "$PAPER" ]; then PAPER="$arg"
                 elif [ -z "$OUT" ]; then OUT="$arg"
-                else echo "too many arguments: $arg" >&2; exit 2; fi ;;
+                else echo "run_paper: too many arguments: $arg" >&2; exit 2; fi ;;
   esac
 done
 [ -n "$PAPER" ] || { echo "usage: run_paper.sh PAPER.tex [OUTDIR] [--no-ask] [--no-names]" >&2; exit 2; }
@@ -41,43 +39,49 @@ pipeline() {
   $PY nlprep/scripts/normalize.py "$PAPER" -o "$OUT/normalized.tex" \
       --stats "$OUT/normalize-stats.json" --paper-id "$NAME" || return 1
 
-  step "latex2nl --canonical"
-  $PY nlprep/scripts/latex2nl.py "$OUT/normalized.tex" -o "$OUT" \
-      --canonical --paper-id "$NAME" || return 1
+  step "latex2nl --canonical (applying the answers already on disk)"
+  set -- --canonical --paper-id "$NAME"
+  if [ -f "$OUT/sentence_answers.json" ]; then
+    set -- "$@" --merge-sentence-answers "$OUT/sentence_answers.json"
+  fi
+  if [ -f "$OUT/slot_answers.json" ]; then
+    [ -f "$OUT/slot_roles.json" ] || cp nlprep/data/slot_roles.json "$OUT/slot_roles.json"
+    set -- "$@" --merge-slot-answers "$OUT/slot_answers.json" \
+                 --slot-table "$OUT/slot_roles.json"
+  fi
+  $PY nlprep/scripts/latex2nl.py "$OUT/normalized.tex" -o "$OUT" "$@" || return 1
 
   step "lexicon"
-  $PY nlprep/scripts/lexicon.py "$OUT/formulas.json" \
-      -o "$OUT/paper_lexicon.json" --paper-id "$NAME" || return 1
-
-  if [ "$ASK" -eq 1 ]; then
-    step "ask: construction readings"
-    if need "$OUT/construction_todo.json"; then
-      $PY nlprep/scripts/ask_lexicon.py "$OUT/construction_todo.json" || true
-    fi
-    step "ask: text-slot roles"
-    if need "$OUT/slot_todo.json"; then
-      $PY nlprep/scripts/ask_slots.py "$OUT/slot_todo.json" || true
-    fi
+  set -- "$OUT/formulas.json" -o "$OUT/paper_lexicon.json" --paper-id "$NAME"
+  if [ -f "$OUT/construction_answers.json" ]; then
+    set -- "$@" --merge-answers "$OUT/construction_answers.json"
   fi
-
-  step "merge text-slot answers (local table)"
-  if need "$OUT/slot_answers.json"; then
-    [ -f "$OUT/slot_roles.json" ] || cp nlprep/data/slot_roles.json "$OUT/slot_roles.json"
-    $PY nlprep/scripts/latex2nl.py "$OUT/normalized.tex" -o "$OUT" --canonical \
-        --paper-id "$NAME" \
-        --merge-slot-answers "$OUT/slot_answers.json" \
-        --slot-table "$OUT/slot_roles.json" || return 1
-  fi
-
-  step "merge construction answers"
-  if need "$OUT/construction_answers.json"; then
-    $PY nlprep/scripts/lexicon.py "$OUT/formulas.json" \
-        -o "$OUT/paper_lexicon.json" --paper-id "$NAME" \
-        --merge-answers "$OUT/construction_answers.json" || return 1
-  fi
+  $PY nlprep/scripts/lexicon.py "$@" || return 1
 }
 
 pipeline || exit 1
+
+if [ "$ASK" -eq 1 ]; then
+  step "ask: construction readings"
+  if need "$OUT/construction_todo.json"; then
+    $PY nlprep/scripts/ask_lexicon.py "$OUT/construction_todo.json" || true
+  fi
+  step "ask: text-slot roles"
+  if need "$OUT/slot_todo.json"; then
+    $PY nlprep/scripts/ask_slots.py "$OUT/slot_todo.json" || true
+  fi
+  step "ask: doubtful sentence boundaries"
+  if need "$OUT/sentence_todo.json"; then
+    $PY nlprep/scripts/ask_boundaries.py "$OUT/sentence_todo.json" \
+        -o "$OUT/sentence_answers.json" || true
+  fi
+  # apply what was just produced before judging anything downstream
+  if [ -f "$OUT/construction_answers.json" ] || [ -f "$OUT/slot_answers.json" ] \
+     || [ -f "$OUT/sentence_answers.json" ]; then
+    step "apply the answers"
+    pipeline || exit 1
+  fi
+fi
 
 # ---- the name layer ------------------------------------------------------
 if [ "$ASK" -eq 1 ] && [ "$NAMES" -eq 1 ]; then
@@ -130,6 +134,15 @@ $PY nlprep/scripts/roles.py "$OUT/formulas.json" "$OUT/sentences.jsonl" \
     -o "$OUT/roles.json" --todo "$OUT/role_todo.json" --paper-id "$NAME" || exit 1
 if [ "$ASK" -eq 1 ] && need "$OUT/role_todo.json"; then
   $PY nlprep/scripts/ask_roles.py --answer "$OUT/role_todo.json" || true
+  # one retry: a block the model skipped often comes back the second time
+  if $PY - "$OUT/role_todo.json" <<'PY'
+import json, sys
+items = (json.load(open(sys.argv[1], encoding="utf-8")).get("items") or [])
+sys.exit(0 if any(not i.get("answer") for i in items) else 1)
+PY
+  then
+    $PY nlprep/scripts/ask_roles.py --answer "$OUT/role_todo.json" || true
+  fi
   $PY nlprep/scripts/roles.py "$OUT/formulas.json" "$OUT/sentences.jsonl" \
       -o "$OUT/roles.json" --todo "$OUT/role_todo.json" --paper-id "$NAME" \
       --merge-answers "$OUT/role_todo.json" || true
@@ -158,13 +171,14 @@ print("  sentences      :", sents)
 print("  formulas       :", len(recs))
 print("  constructions  :", len(cons),
       "| open:", sum(1 for c in cons.values() if not c.get("reading")))
-print("  answers        : constructions %s, slots %s"
-      % (count("construction_answers.json"), count("slot_answers.json")))
+print("  answers        : constructions %s, slots %s, boundaries %s"
+      % (count("construction_answers.json"), count("slot_answers.json"),
+         count("sentence_answers.json")))
 print("  unknown names  :", ", ".join(lex.get("unknown_commands") or {}) or "none")
 unresolved = os.path.join(out, "unresolved.log")
 if os.path.exists(unresolved):
     print("  unresolved     :", sum(1 for _ in open(unresolved, encoding="utf-8")))
-for name in ("construction_todo.json", "slot_todo.json", "role_todo.json",
-             "names_todo.json"):
+for name in ("construction_todo.json", "slot_todo.json", "sentence_todo.json",
+             "role_todo.json", "names_todo.json"):
     print("  %-22s %s" % (name, "pending" if os.path.exists(os.path.join(out, name)) else "-"))
 PY

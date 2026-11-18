@@ -1,0 +1,67 @@
+{
+  "instructions": "For each item, decide what the target formula does in its sentence. The distinction is the one a reader of the paper makes:\n- constraint: the formula RESTRICTS the range of something the sentence has already introduced ('Let n >= 2', 'with f continuous', 'such that det(A) != 0').\n- proposition: the formula NAMES or DEFINES an object, or the sentence asserts something about it. A definition by assignment is a proposition, not a constraint ('and put W = ...', 'and set d = ...', 'define H_i = ...', 'we have MATH4').\n- unsure: the sentence does not settle it.\nIn short: a formula used to *bound* a variable is a constraint, a formula used to *know what a symbol stands for* is a proposition. Give 'introducer' as the words that decided it, then 'answer'.\nA model asked with this wording agreed with the paper's reader on 14 of 15 scored items, against 8 of 15 for the previous wording -- which said a definition should be 'unsure' and was simply wrong.",
+  "allowed_answers": [
+    "constraint",
+    "proposition",
+    "unsure"
+  ],
+  "answer_meaning": {
+    "constraint": "a condition on something the sentence chooses/assumes",
+    "proposition": "an assertion the sentence makes",
+    "unsure": "cannot tell; keep the mechanical role and flag it"
+  },
+  "meta": {
+    "items": 2,
+    "sentences": 2,
+    "blocks": 2,
+    "items_per_block": 1.0
+  },
+  "blocks": {
+    "remark#52": [
+      "MATH122"
+    ],
+    "prose#533": [
+      "MATH1222"
+    ]
+  },
+  "items": [
+    {
+      "group": "let | ⊆ | Let <> be a parabolic for each <>.",
+      "block": "remark#52",
+      "paper": "danmark",
+      "fid": "MATH122",
+      "sid": "s82",
+      "unit": "remark#52",
+      "speech_act": "definition",
+      "sentence": "Let <<MATH122>> be a parabolic for each MATH123.",
+      "window": [
+        "While this is a stronger result (and more natural from the point of view of geometric Langlands), we choose to work with MATH121, which is more convenient when working with rigid local systems.",
+        "Let <<MATH122>> be a parabolic for each MATH123.",
+        "Write MATH124 for the induced parahoric subgroup of MATH125 and MATH126 for the Langlands dual parahoric."
+      ],
+      "formula": "P_x\\subseteq G",
+      "role_now": "constraint",
+      "introducer": null,
+      "answer": null
+    },
+    {
+      "group": "specialize to | = | Let us specialize to <>.",
+      "block": "prose#533",
+      "paper": "danmark",
+      "fid": "MATH1222",
+      "sid": "s716",
+      "unit": "prose#533",
+      "speech_act": "definition",
+      "sentence": "Let us specialize to <<MATH1222>>.",
+      "window": [
+        "and",
+        "Let us specialize to <<MATH1222>>.",
+        "Note that in this case, the fiber of MATH1223 over MATH1224 is given by"
+      ],
+      "formula": "{\\mathscr Z}={\\mathbb B} \\check{G}",
+      "role_now": "proposition",
+      "introducer": null,
+      "answer": null
+    }
+  ]
+}

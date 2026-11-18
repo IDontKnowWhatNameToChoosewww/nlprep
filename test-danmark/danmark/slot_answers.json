@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "sig": "-mod",
+      "answer": "operator",
+      "raw": "-mod",
+      "context": "appa,\\operatorname{Ran}_{X,S}}<TXT>^{(\\overset{\\circ}{\\check{I}_S",
+      "source": "model",
+      "model": "qwen3.7-flash",
+      "asked_at": "2026-11-18T22:21:51"
+    },
+    {
+      "sig": "m",
+      "answer": "text",
+      "raw": "M",
+      "context": "<TXT>_{\\lambda}=\\operatorname{Fun}(",
+      "source": "model",
+      "model": "qwen3.7-flash",
+      "asked_at": "2026-11-18T22:21:51"
+    }
+  ]
+}

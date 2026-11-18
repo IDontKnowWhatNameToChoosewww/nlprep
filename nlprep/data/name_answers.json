@@ -2193,6 +2193,14 @@
     "note": "Custom symbol for a specific function or potential, used as a variable."
    }
   },
+  "danmark": {
+   "curvearrowright": {
+    "action": "allow",
+    "source": "answer",
+    "class": "relation",
+    "note": "It is a standard mathematical relation symbol used to denote an action or mapping direction."
+   }
+  },
   "selecta": {
    "hollowslash": {
     "action": "allow",

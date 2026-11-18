@@ -1,0 +1,1492 @@
+\frenchspacing
+For a reductive group MATH1, we prove that complex irreducible rigid MATH2-local systems with quasi-unipotent monodromies and finite order abelianization on a smooth curve are motivic, generalizing a theorem of Katz for MATH3.
+We do so by showing that the Hecke eigensheaf corresponding to such a local system is itself motivic.
+Unlike other works in the subject, we work entirely over the complex numbers.
+In the setting of de Rham geometric Langlands, we prove the existence of Hecke eigensheaves associated to any irreducible MATH4-local system with regular singularities.
+We also provide a spectral decomposition of a naturally defined automorphic category over the stack of regular singular local systems with prescribed eigenvalues of the local monodromies at infinity.
+Finally, we establish a relationship between rigidity for complex local systems and automorphic rigidity, answering a conjecture of Yun in the tame complex setting.
+Simpson conjectured that irreducible rigid local systems with quasi-unipotent local monodromies and finite order abelianization are motivic.
+In recent years, there has been progress on understanding the properties of rigid local systems (see e.g. REF1, REF2), giving evidence to the conjecture.
+This progress is based on reduction to characteristic MATH5, where Lafforgue's work on the Langlands conjectures is available.
+In this paper, we show that ideas in the geometric Langlands program in characteristic zero can be used in the study of rigid local systems.
+In more detail, given a smooth quasi-projective complex variety MATH6, a natural problem is to identify the local systems of MATH7 that appear in the cohomology of a family of varieties over MATH8.
+We say that an irreducible complex local system MATH9 is motivic if there exists a Zariski-open dense subset MATH10 such that MATH11 is a direct summand of MATH12 for some MATH13, where MATH14 is a smooth projective family, and MATH15 is the constant sheaf on MATH16.
+When MATH17, Katz proved Simpson's conjecture by describing rigid local systems inductively (REF3).
+For higher-dimensional varieties, less is known (see e.g. REF4 and REF5 that concern the rank two and rank three cases, respectively).
+If MATH18 is a connected reductive complex algebraic group, rigidity and motivicity make sense more generally for any MATH19-local system on MATH20.
+Namely, we call a MATH21-local system motivic if for any finite-dimensional representation of MATH22, the corresponding local system on MATH23 is motivic in the above sense.
+As such, one may pose the similar question of whether rigidity implies motivicity in this case.
+Our main theorem asserts that this is true whenever MATH24:
+Let MATH25 be a smooth complex curve.
+Then any irreducible rigid MATH26-local system on MATH27 with quasi-unipotent local monodromies at infinity and finite order abelianization is motivic.
+Our proof makes use of the geometric Langlands correspondence.
+Let us therefore review the relevant background.
+Since the focus of this paper is on G-local systems, we describe spectral categories in terms of MATH28 and geometric categories in terms of the Langlands dual group MATH29.
+While this is in contrast with usual conventions in the literature, we hope it will not cause too much confusion.
+Henceforth, let MATH30 denote a smooth projective complex curve.
+For a finite set of points MATH31, we write MATH32 for its complement.
+Our goal is to understand complex local systems on MATH33.
+By the Riemann-Hilbert correspondence, we may work with de Rham local systems on MATH34 instead; i.e., algebraic vector bundles on MATH35 with a regular singular integrable connection.
+Denote by MATH36 the Langlands dual group of MATH37, MATH38 the dual Borel subgroup, and MATH39 its unipotent radical.
+We write MATH40 for the moduli stack of MATH41-bundles on MATH42, and we write MATH43 for the stack parametrizing MATH44-bundles on MATH45 equipped with a reduction to MATH46 on MATH47.
+The tamely ramified geometric Langlands correspondence predicts that to any regular singular local system MATH48, there is a corresponding Hecke eigensheaf MATH49.
+Explicitly, MATH50 is a D-module on MATH51 such that that for any MATH52, the corresponding Hecke functor
+satisfies
+compatibly with the tensor product structure on MATH55 and composition of Hecke correspondences.
+Here, MATH56 is the local system on MATH57 induced by MATH58.
+The key point is that whenever MATH59 is rigid with quasi-unipotent local monodromies and torsion abelianization, the corresponding Hecke eigensheaf MATH60 ought to be motivic in a suitable sense.
+More precisely, given a D-module MATH61, let us call MATH62 motivic if it comes from a combination of sheaf-theoretic operations applied to the constant sheaf on a point.
+In §5, we show that if MATH63 is an irreducibe local system, this definition of motivicity coincides with the one in §REF6.
+Since motivicity in this sense is easily seen to be preserved by Hecke functors, realizing a local system as the eigenvalue of a motivic Hecke eigensheaf forces the local system itself to be motivic (see Section REF7 for details).
+As such, it suffices to prove the following:
+Let MATH64 be an irreducible rigid local MATH65-local system on MATH66 with quasi-unipotent monodromies at infinity and finite order abelianization.
+Then there exists a motivic Hecke eigensheaf MATH67 with eigenvalue MATH68.
+Arithmetically, over a global field, the Langlands conjectures predict that motives correspond to certain automorphic representations.
+However, once we pass to the complex numbers, the geometric Langlands correspondence seems to have very little to do with motives.
+One conceptual explanation is the categorical nature of geometric Langlands over the complex numbers where the tools employed often are of representation-theoretic flavor.
+To show that Hecke eigensheaves corresponding to irreducible rigid local systems are motivic, we show that they are realized as direct summands of a canonically defined Whittaker sheaf, which is motivic by its nature (see Remark REF8 for a precise statement).
+In particular, these Hecke eigensheaves admit a concrete description.
+We deduce this from the spectral decomposition theorem in §REF9 and the existence of Hecke eigensheaves associated to irreducible local systems.
+The proof of Theorem REF10 relies on spectrally decomposing a suitable automorphic category over the stack of regular singular local systems on MATH69 with fixed quasi-unipotent local monodromies and fixed abelianization, which we describe next.
+The subsequent results hold over an arbitrary algebraically closed field MATH70 of characteristic zero.
+For each MATH71, pick an element MATH72.
+These define character sheaves on MATH73 that we similarly denote by MATH74.
+Since MATH75 canonically acts on the stack MATH76, we may consider the category MATH77 of MATH78-equivariant D-modules on MATH79.
+Let MATH80 be the reduced stack parametrizing regular singular local systems on the punctured disk MATH81 whose monodromy has eigenvalue MATH82 (we refer to §REF11 for details).
+For example if MATH83, then MATH84, where MATH85 denotes the nilpotent cone of MATH86.
+Denote by MATH87 the stack of local systems on MATH88 (see §REF12 for a precise definition).
+We let
+be the moduli stack parametrizing regular singular local systems on MATH90 whose monodromy at MATH91 has eigenvalue MATH92.
+By construction, we have natural maps
+Recall that Bezrukavnikov's geometric realization of the affine Hecke algebra provides an equivalence of monoidal categories
+where the right-hand side denotes the category of renormalized D-modules on MATH96.
+Here, MATH97 is the loop group of MATH98, and MATH99 is its Iwahori subgroup.
+This induces a monoidal functor
+by pull-push along the correspondence
+We need a recent extension of the above result to the case of generalized eigenvalues due to Gurbir Dhillon, Yau Wing Li, Zhiwei Yun and Xinwen Zhu.
+More precisely, consider the stack
+of MATH103-local systems on MATH104 whose induced MATH105-local system coincides with MATH106.
+There is a monoidal equivalence of categories MATH107.
+As above, one gets a monoidal functor
+by pull-push along the correspondence
+Recall that in the unramified setting, Drinfeld-Gaitsgory REF13 construct a spectral decomposition of MATH110 over MATH111:
+We generalize Drinfeld-Gaitsgory's spectral decomposition to the tamely ramified setting.
+The main input needed is a forthcoming result of the author and E. Bogdanova (see Theorem REF14 below).
+We have an action MATH113.
+The action satisfies the following:
+For MATH114, the induced action MATH115 coming from (REF15) coincides with the usual Hecke action via geometric Satake.
+For MATH116, the induced action MATH117 coming from (REF16) coincides with the Hecke action via Theorem REF17.
+Let MATH118.
+It is a formal consequence of Theorem REF18 and Theorem REF19 that we obtain a spectral decomposition of MATH119 over MATH120.
+While this is a stronger result (and more natural from the point of view of geometric Langlands), we choose to work with MATH121, which is more convenient when working with rigid local systems.
+Let MATH122 be a parabolic for each MATH123.
+Write MATH124 for the induced parahoric subgroup of MATH125 and MATH126 for the Langlands dual parahoric.
+Suppose we are given central elements MATH127, where MATH128 denotes the center of the Levi subgroup of MATH129, and let MATH130.
+Combining the results of REF22, REF23, one should obtain a parabolic version of Theorem REF20.
+In this case, the same proof of Theorem REF21 works to give a spectral decomposition MATH131, where the right-hand side denotes the category of MATH132-equivariant D-modules on the moduli of MATH133-bundles on MATH134 equipped with the data of a reduction to MATH135, the unipotent radical of MATH136, at each MATH137.
+The main technical input needed in the proof of Theorem REF24 is a factorizable geometric Satake functor with tame ramification at the marked points, which we presently describe.
+Such a functor will appear in forthcoming work joint with Ekaterina Bogdanova.
+Let MATH138 be the unital factorization category over MATH139, Ran's space with marked points at MATH140, whose fiber at MATH141 is
+Similarly, let MATH143 be the unital factorization category over MATH144 whose fiber at MATH145 is
+We need a factorizable geometric Satake functor in this setting.
+That is:
+There exists a unital factorizable monoidal functor MATH147, where the categories are equipped with their respective external convolution monoidal structures.
+The functor restricts to (REF25) over the ramification points and the usual geometric Satake functor away from the ramification points.
+Both categories are glued from their restrictions to (powers of) MATH148 and MATH149, and the construction of the above functor amounts to checking that the gluing maps are compatible in a precise sense.
+The proof of Theorem REF26 mimics the unramified situation of Drinfeld-Gaitsgory REF27.
+Namely, the idea of REF28 is that one has good control over D-modules on MATH150 obtained via:
+Kac-Moody localization at critical level.
+Geometric Eisenstein series.
+More precisely, with the notation of loc.cit, the action of MATH151 on objects in MATH152 obtained in the above two ways factors through an action of MATH153.
+It turns out that one gets all D-modules on MATH154 in this way, which in turn gives the spectral decomposition.
+Our proof in the tamely ramified setting is similar, except we show that it suffices to consider D-modules obtained by Kac-Moody localization only.
+In particular, we obtain a simplified proof of the spectral decomposition in the unramified setting that avoids Eisenstein series.
+In REF29, Ben-Zvi and Nadler introduced a Betti version of the geometric Langlands conjecture.
+Here, automorphic D-modules are replaced by automorphic sheaves of MATH155-vector spaces with nilpotent singular support.
+Providing a spectral decomposition of the automorphic category in this setting should be easier.
+However, the motivic sheaves one naturally encounters (e.g. the Whittaker sheaf and delta sheaves) tend not to have nilpotent singular support, and so we are forced to work in the de Rham setting for our purposes.
+Recall that our strategy for proving the motivicity of rigid local systems is to show that there exists a Hecke eigensheaf corresponding to such a rigid local system that is motivic in the sense of § 1.2.
+Generalizing the construction in REF30, we prove the existence of a Hecke eigensheaf associated to any irreducible local system on MATH156 with regular singularities.
+Let MATH157 be an irreducible local system on MATH158 with regular singularities.
+There exists a coherent Hecke eigensheaf MATH159 with eigenvalue MATH160.
+Moreover, MATH161 can be chosen to be suitably Whittaker-normalized.
+In the unramified situation, it follows that any Whittaker-normalized Hecke eigensheaf MATH162 corresponding to an irreducible local system MATH163 on MATH164 automatically satisfies:
+MATH165 is regular holonomic (cf. REF31).
+MATH166 is cuspidal (cf. REF32).
+For generic MATH167, MATH168 is irreducible (on each connected component) and perverse (cf. REF33).
+We expect all of the above to hold in the tamely ramified situation as well, although we do not consider any of these problems in this paper.
+We construct the Hecke eigensheaf through Kac-Moody localization at critical level using opers, as developed by Beilinson-Drinfeld and then later advanced by Frenkel-Gaitsgory and Arinkin.
+In particular, the techniques are well-known.
+However, we highlight one step in which the methods differ: in the construction of Beilinson-Drinfeld, they prove their Hecke eigensheaf is non-zero by computing its characteristic cycle.
+We in turn prove our eigensheaf is non-zero by computing its Whittaker coefficient.
+The construction uses the fact that passing from quasi-coherent sheaves on local opers to Kac-Moody modules at critical level via Feigin-Frenkel duality (see §REF34) is compatible with the Hecke action coming from Theorem REF35.
+When the opers have nilpotent residues, this is proven by Frenkel-Gaitsgory in REF37.
+The general case of arbitrary residues is current work in progress by the author and Gurbir Dhillon (see Conjecture REF36).
+Using the existence of Hecke eigensheaves, we outline how rigidity for local systems is related to Yun's notion of rigidity for geometric automorphic data REF38.
+More precisely, let us denote by a tamely ramified geometric automorphic datum a tuple:
+MATH169 a rank 1 character sheaf on MATH170, where the latter denotes the algebraic group stack of MATH171-bundles on MATH172 equipped with a trivialization on MATH173.
+A collection MATH174, where MATH175 is a parabolic subgroup of MATH176.
+A collection MATH177 of rank 1 character sheaves on MATH178.
+Denote by MATH179 the induced parahoric given by the preimage of MATH180 under MATH181.
+We also denote by MATH182 the induced character sheaf on MATH183.
+Note that MATH184 is pulled back from a character sheaf on MATH185, where MATH186 denotes the Levi subgroup of MATH187.
+Let MATH188 denote the pro-stack of MATH189-bundles on MATH190 equipped with a trivialization on the formal completion of MATH191 in MATH192.
+As in REF39, we may consider the category
+of MATH194-equivariant D-modules on MATH195 that are equivariant against MATH196.
+Let us say that a local system MATH197 on MATH198 is afforded by a tamely ramified geometric automorphic datum MATH199 if there exists a Hecke eigensheaf in MATH200 with eigenvalue MATH201.
+For the sake of simplicity, write MATH202 for the moduli stack of regular singular local systems on MATH203 whose local monodromies at infinity and whose abelianization coincide with those of MATH204 (see §REF40 for a precise definition).
+Let MATH205 be the open substack consisting of irreducible local systems.
+We prove the following connection between automorphic and spectral rigidity:
+Suppose MATH206 is an irreducible local system on MATH207 afforded by a tamely ramified geometric automorphic datum MATH208.
+If MATH209 is the only irreducible local system afforded by MATH210, then MATH211 has a single MATH212-point.
+Similarly, if the datum MATH213 only affords finitely many irreducible local systems, then MATH214 is a disjoint union of finitely many connected components, each of which has a single MATH215-point.
+When MATH216 consists of a single point, MATH217 is physically rigid, and when MATH218 consists of finitely many points, MATH219 is cohomologically rigid (in the sense of §1.6 below).
+Thus, the above theorem should be read as saying that physical (resp. cohomological) rigidity for geometric automorphic data implies physical (resp. cohomological) spectral rigidity, at least in the special case of a tamely ramified geometric automorphic datum.
+Given the spectral decomposition and existence of Hecke eigensheaves described above, let us outline the proof that rigid local systems with quasi-unipotent local monodromies and torsion abelianization are motivic.
+Briefly, the idea is that we may spectrally decompose a suitable automorphic category over the moduli stack in which our rigid local system defines an isolated point.
+This allows us to extract direct summands of objects in the automorphic category which are Hecke eigensheaves with eigenvalue the rigid local system.
+Thus, it simply remains to find a motivic automorphic sheaf whose corresponding direct summand is non-zero.
+For simplicity, assume that MATH220 is adjoint.
+Let MATH221 be a rigid local system on MATH222 with regular singularities, quasi-unipotent local monodromies at infinity and torsion abelianization.
+Let MATH223 be the canonical sheaf on MATH224 and consider the MATH225-bundle MATH226.
+For each MATH227, let MATH228 be the eigenvalue of the monodromy of MATH229 at MATH230.
+By definition of rigidity (see §REF41 below), we may find MATH231 for each MATH232 such that MATH233 defines an isolated point in the moduli stack
+Here, MATH235 denotes the automorphism group of MATH236 in MATH237.
+By the spectral decomposition theorem, we have an action
+where the action MATH239 is induced by the point
+Denote by MATH241 the endofunctor
+given by pull-push along MATH244.
+Note that MATH245 is simply given by convolving with an object of MATH246 under Theorem REF42.
+Let MATH247 be the Hecke eigensheaf with eigenvalue MATH248 guaranteed by Theorem REF43, and let MATH249 be a MATH250-point such that the MATH251-fiber of MATH252 at MATH253 does not vanish.
+Denote by MATH254 the MATH255-delta sheaf corresponding to MATH256.
+Write MATH257 for the (partially defined) left adjoint to the forgetful functor
+Concretely, MATH259, where MATH260 is the action map.
+Since MATH261 defines an isolated point in MATH262, it follows that MATH263 admits a direct summand MATH264 that is a Hecke eigensheaf with eigenvalue MATH265.
+Moreover, MATH266 is readily seen to be motivic.
+Thus, if we can show that MATH267 is non-zero, this proves Theorem REF44.
+However, it follows by construction that
+This finishes the proof.
+We highlight that the Hecke eigensheaf MATH269 is very concretely described.
+To reiterate:
+Take a delta sheaf MATH270 for which the MATH271-fiber of MATH272 is non-zero.
+MATH273-convolve with the sheaf MATH274 under the action of MATH275 on MATH276.
+Apply the Hecke functor MATH277 and take the corresponding direct summand.
+One might object that the choice of MATH278 was not canonical.
+We may alternatively argue as follows: since the eigensheaf MATH279 is Whittaker-normalized, we see that the Hecke eigensheaf with eigenvalue MATH280 occuring as a direct summand of the sheaf MATH281 is non-zero.
+Here, MATH282 is the Whitttaker sheaf in MATH283 corepresenting the functor MATH284 considered in §REF45 and is easily seen to be motivic.
+This gives an entirely canonical construction of a motivic Hecke eigensheaf corresponding to MATH285 (and does not depend on MATH286, only the moduli stack MATH287).
+Katz' proof that rigid MATH288-local systems with quasi-unipotent local monodromies are motivic relies on completing the complex local system MATH289 to an MATH290-adic local system and employing tools in the theory of MATH291-adic perverse sheaves on the affine line.
+Relatedly, rigid complex local system can be defined over a number field which opens up the possibility of studying rigid local systems using methods outside complex geometry (see e.g. REF46).
+We emphasize the difference between the (pioneering) methods of Katz in REF47 and those used here.
+Namely, we consider the main contribution of this paper to be the demonstration of the usefulness of geometric Langlands in characteristic zero for the study of motives.
+Let us expand on this point.
+The idea of studying rigid local systems by understanding their corresponding Hecke eigensheaves is far from new.
+In REF48, inspired by a family of rigid automorphic representations, Frenkel and Gross construct by explicit means for each simple complex algebraic group MATH292 a rigid irregular complex connection on MATH293.
+In REF49, Heinloth-Ngô-Yun construct the MATH294-adic counterpart to the connection of Frenkel-Gross as the eigenvalue of a corresponding Hecke eigensheaf (their construction makes sense over the complex numbers as well).
+The connection of REF50 has since been shown to coincide with that of Frenkel-Gross by Zhu in REF51.
+This was again done by showing that the Hecke eigensheaves coincide.
+Building on the above, Yun REF52 introduced the notion of a rigid geometric automorphic datum, which is designed to produce Hecke eigensheaves whose eigenvalues are (conjecturally) rigid.
+The upshot here is that it is often easier to construct a rigid local system with prescribed properties by constructing the corresponding Hecke eigensheaf than it is to construct the local system directly.
+Our paper differs from this story in a couple of ways.
+First, while the focus of the above papers is often on the construction of rigid local systems, we assume the existence of a rigid local system and prove its motivicity.
+Second, we employ techniques in the categorical geometric Langlands program over the complex numbers.
+The main idea of this paper, which is entirely categorical, is that the spectral decomposition realizes Hecke eigensheaves corresponding to rigid local systems as direct summands of motivic D-modules.
+As such, while the categorical geometric Langlands program (as opposed to its non-categorical versions) has long seemed unfit to answer questions about motives, this paper provides an example of its use.
+Finally, we remark that in the literature one may encounter different notions of rigidity for MATH295-local systems on curves.
+For a smooth projective curve MATH296, a finite subset MATH297 and an irreducible local system MATH298 on MATH299, recall that MATH300 is the moduli stack of local systems on MATH301 with prescribed local monodromies at infinity given by those of MATH302 and whose abelianization coincides with that of MATH303 as in §REF53.
+There are a priori three types of rigidity for MATH304:
+Physical rigidity: MATH305 has a single MATH306-point.
+That is, there is only a single local system (MATH307 itself) on MATH308 whose local monodromies and abelianization coincide with those of MATH309.
+Cohomological rigidity: MATH310 is a smooth isolated point in MATH311.
+That is, the tangent complex at MATH312 vanishes.
+Rigidity: MATH313 defines an isolated (potentially non-reduced) point in MATH314.
+In general, one has tautological implications
+In §REF54, we show that cohomological rigidity and rigidity coincide for irreducible local systems on curves.
+That is, if MATH317 is an irreducible local system on MATH318 defining an isolated point in MATH319, then it is automatically smooth.
+As such, we have
+When MATH321, Katz shows that physical rigidity and cohomological rigidity coincide and that these can only occur in genus MATH322.
+For a general reductive group MATH323, it is not true that cohomological rigidity implies physical rigidity.
+In section 2, we review preliminaries on rigid local systems.
+In section 3, we prove the spectral decomposition theorem.
+In Section 4, we prove the existence of Hecke eigensheaves associated to local systems with regular singularities.
+In section 5, we study the category of sheaves of geometric origin on an algebraic stack and prove the main theorem.
+In Section 2,3 and 4, we work over an algebraically closed field MATH324 of characteristic zero.
+In Section 5, we specialize to MATH325.
+We use the language of higher category theory and higher algebra in the sense of REF55, REF56, REF57.
+Throughout, by a (DG) category, we mean a MATH326-linear presentable stable MATH327-category.
+We denote by MATH328 the category of DG-categories in which the morphisms are colimit-preserving functors.
+For a category MATH329 equipped with a t-structure, we denote by MATH330 the heart of the t-structure.
+Our DAG conventions follow those of REF58.
+In particular, we will freely use the language of prestacks in the sense of loc.cit.
+Throughout, all terminology is derived.
+For example, our schemes and stacks are assumed to be derived.
+Moreover, when we talk about the category of quasi-coherent sheaves, D-modules etc.
+on a prestack it will be in the derived sense.
+This paper owes its existence to my graduate advisor, Sam Raskin, who initially suggested a version of the strategy outlined in Section REF59 to prove the motivicity of rigid local systems on curves.
+We moreover thank Sam for many helpful discussions and for carefully reading a draft of this paper.
+We thank David Ben-Zvi, Ekaterina Bogdanova, Gurbir Dhillon, Hélène Esnault, Dennis Gaitsgory, Tom Gannon, Andreas Hayash, Masoud Kamgarpour, Daniel Litt, Tony Pantev, Andrew Salmon, Carlos Simpson and Zhiwei Yun for useful discussions.
+In this paper, all algebraic stacks will be locally almost of finite type and locally QCA in the sense of REF60.
+This ensures good functorial properties of D-modules.
+Henceforth, we will refer to these simply as algebraic stacks.
+Let MATH331 be a prestack locally almost of finite type.
+Following REF61, we denote by MATH332 the DG category of MATH333-modules on MATH334.
+Let MATH335 be a map of prestacks locally almost of finite type.
+We have the MATH336-pullback functor MATH337.
+If its left adjoint is defined, we denote it by MATH338.
+If MATH339 is ind-representable, we have the MATH340-pushforward functor MATH341.
+Whenever its left adjoint is defined, we denote it by MATH342.
+Throughout, we let MATH343 be a connected reductive complex algebraic group.
+We choose a torus and a Borel MATH344, as well as an opposing Borel MATH345 so that MATH346.
+We let MATH347 denote the unipotent radicals of MATH348.
+Denote by MATH349 etc.
+We let MATH350 (resp. MATH351) be the lattice of integral weights and coweights of MATH352 (resp. dominant weights and dominant coweights).
+Similarly, we denote by MATH353 the lattice of characters and cocharacters of MATH354.
+Let MATH355 be the finite Weyl group of MATH356 and MATH357 the extended affine Weyl group for MATH358.
+As in the introduction, we let MATH359 be an irreducible smooth projective complex curve, and we fix a finite set of points MATH360.
+Let MATH361 be an MATH362-tuple of maps to MATH363 from an affine scheme MATH364.
+That is, a map MATH365.
+Let MATH366 be the closed reduced subscheme of MATH367 given by the union of the graphs of MATH368.
+We let
+be the formal completion of MATH370 along MATH371.
+Let MATH372 be its affinization.
+We denote by MATH373 the punctured disk at MATH374.
+Suppose MATH375 is a MATH376-point.
+Choosing a uniformizer at MATH377, we have identifications
+In general, we write MATH379 for the ring of functions on MATH380 and MATH381 for the ring of functions on MATH382.
+As in REF62, we let MATH383 denote the prestack of MATH384-local systems on the formal punctured disk:
+Here, MATH386 denotes the loop group of MATH387 at MATH388.
+The above quotient is taken with respect to the gauge action of MATH389 on MATH390, and then we étale sheafify to obtain MATH391.
+Recall that the gauge action is defined as follows:
+Later, we will need to consider MATH393 as a mapping prestack, see Appendix REF63.
+The term MATH394 does not make sense unless MATH395 is the general linear group.
+Properly, we should replace MATH396 with the pullback of the Cartan form on MATH397 under MATH398, see REF64.
+We want a candidate for the stack of regular singular de Rham local systems on the punctured disk whose monodromy has some fixed eigenvalue.
+When the eigenvalue is MATH399 (i.e., when the local systems are unipotent), we may simply take the stack MATH400, where MATH401 is the nilpotent cone.
+When the eigenvalue is not MATH402, giving an explicit description is more complicated.
+There are various ways to approach this problem (see Remark REF65 below), but it turns out that a very convenient way is via the stack of local systems on the punctured disk with restricted variation.
+This stack was essentially introduced in REF66.
+More precisely, REF67 studies stacks associated to gentle Tannakian categories, the latter being a notion defined in loc.cit.
+In the forthcoming paper REF68 of Bogdanova, it is explained how the stack of local systems with restricted variation on the punctured disk, to be denoted MATH403, fits this framework.
+Below, following REF69, we give the definition of MATH404, referring to loc.cit for its basic properties.
+Denote by MATH405 the abelian category of pairs MATH406, where MATH407 is a finite-dimensional MATH408-vector space, and MATH409 is a MATH410-linear map
+satisfying
+for all MATH413.
+We let MATH414, where MATH415 denotes the bounded derived category of MATH416.
+From the Tannakian description of MATH417, one obtains a map cf. REF70:
+The map is a bijection on MATH419-points.
+Recall that a local systems MATH420 is semi-simple if whenever it admits a reduction to a parabolic MATH421, it further admits a reduction to the Levi subgroup MATH422 for some splitting MATH423.
+Given two local systems MATH424 with MATH425 semi-simple, we say that MATH426 is a semi-simplification of MATH427 if there exists a parabolic MATH428 and reductions MATH429 of MATH430, respectively, such the induced MATH431-local systems of the reductions coincide.
+We have the following description of the connected components of MATH432:
+There is a bijection between the connected components of MATH433 and the set of isomorphism classes of semi-simple MATH434-local systems on MATH435.
+The bijection is uniquely characterized by the fact that two local systems MATH436 lie in the same connected component if and only if they have the same semi-simplification.
+Moreover, the underlying reduced prestack of a connected component is an algbraic stack of finite type.
+For each MATH437, we may consider the element MATH438.
+By abuse of notation, we similarly denote this element by MATH439.
+Observe that the composition
+factors through MATH441.
+For MATH442, let MATH443 be the underlying reduced prestack of the connected component of MATH444 containing the image of MATH445 under (REF71).
+By Proposition REF72, MATH446 is an algebraic stack of finite type.
+Moreover, the proposition shows that the map that associates to a MATH447-point of MATH448 its corresponding connected component of MATH449 is an injection of sets.
+The superscript "RS" stands for "regular singular", "restricted" and "residue".
+For MATH450, consider the prestack
+Note that MATH452 does not depend on MATH453 up to integral translates by MATH454.
+Moreover, MATH455 is irreducible as an algebraic stack of finite type.
+By (the proof of) REF73, the natural map
+is an isomorphism.
+In particular, the map
+factors through MATH458.
+By REF74, the map
+is proper.
+Moreover, by the proof of Proposition 3.7.2 in loc.cit, it follows that MATH460 is given by the image of
+where MATH462 is any lift of MATH463.
+If MATH464, we have MATH465.
+If one insisted on avoiding local systems with restricted variation and only working with MATH466, we could define MATH467 as follows.
+Let MATH468 be an anti-dominant representative of MATH469.
+One can show that the natural map MATH470 is an isomorphism in this case.
+Denote by MATH471 the Harish-Chandra map.
+Then MATH472 coincides with the underlying reduced stack of the connected component of MATH473 containing MATH474.
+The following lemma gives a criterion for logarithmic connections on the punctured disk to factor through MATH475.
+Let MATH476 be an affine scheme, and let MATH477 be a MATH478-bundle on MATH479 equipped with a relative connection along MATH480 with pole of order at most MATH481.
+Taking the residue, we obtain a map MATH482.
+If the map (REF75) factors through MATH483, then the corresponding map MATH484 factors through MATH485.
+Step 1.
+We may assume MATH486 is connected.
+Locally trivializing the MATH487-bundle, we may further assume the bundle is trivial.
+As such, let MATH488 be the corresponding connection given by MATH489, where MATH490.
+By §REF76, it suffices to provide a lift to a map MATH491 for some lift MATH492 of MATH493.
+That is, we need to gauge MATH494 by an element of MATH495 so that all its terms are elements of MATH496 with residue MATH497.
+Conjugating by an element of MATH498, we may assume that MATH499.
+That is, MATH500 defines a map MATH501.
+By assumption, its further projection to MATH502 is constant.
+Since MATH503 is connected and MATH504 is discrete, this forces the map MATH505 to be constant.
+In other words, the element MATH506 defines an element of MATH507.
+Step 2.
+Denote by MATH508 the MATH509'th congruence subgroup.
+We will create the element MATH510 by induction.
+Namely, we will create elements MATH511 such that the first MATH512 terms of the connection MATH513 lie in MATH514.
+Then MATH515.
+We will let MATH516 for some MATH517.
+Note that MATH518 MATH519.
+In particular, the degree zero term of the above expression is given by MATH520.
+By potentially choosing a different MATH521, we may assume that MATH522 is anti-dominant.
+By Lemma REF77 below, we can find MATH523 so that (REF78) lies in MATH524.
+In general, assume that we have found MATH525 with the desired properties.
+We let MATH526 for a suitable MATH527.
+Namely, the term in front of MATH528 in the connection MATH529 is given by MATH530.
+Applying Lemma REF79 again, we may choose MATH531 so that the above expression lies in MATH532.
+We used the following lemma in the proof above.
+Let MATH533 with MATH534 anti-dominant.
+For MATH535, let MATH536.
+Then there exists MATH537 such that MATH538.
+For every positive root MATH539, let MATH540 be the summand of MATH541 corresponding to MATH542.
+We will choose suitable MATH543, and then let MATH544.
+To find MATH545, we induct on the length of MATH546.
+Suppose first that MATH547 is the longest root.
+In this case, the summand of MATH548 corresponding to the root MATH549 is given by MATH550.
+Since MATH551 is anti-dominant, the element MATH552 is a non-zero element of MATH553, in particular a unit of MATH554.
+Thus, we take MATH555.
+For an arbitrary root MATH556, the summand of (REF80) corresponding to MATH557 will be MATH558, where MATH559 depends on MATH560 with MATH561 being a strictly shorter root than MATH562.
+Then we take MATH563.
+We end this subsection with the following lemma:
+The stack MATH564 has finitely many MATH565-points.
+By REF81, restriction along MATH566 induces an equivalence of regular singular connections.
+The stack MATH567 may be defined over a subfield of the complex numbers.
+As such, we may assume that MATH568.
+Applying the Riemann-Hilbert correspondence, we need to show that the fibers of MATH569 have finitely many MATH570-points.
+However, this is clear: there exists some semisimple element MATH571 such that any element in the fiber has the form MATH572 for some unipotent MATH573.
+Let MATH574 be a smooth projective curve, and let MATH575 be a finite set of MATH576-points.
+Let MATH577 be the complement.
+We denote by MATH578 the classifying stack of MATH579-bundles that are étale locally trivial.
+For prestacks MATH580, we write MATH581 for the mapping prestack between MATH582 and MATH583.
+For an affine test scheme MATH584, we have
+Let
+This is the prestack parametrizing MATH587-bundles on MATH588 equipped with an integrable connection.
+This space is too big in general; instead, we want to require that the underlying MATH589-bundles on MATH590 extend to MATH591.
+We explain how to do that next.
+Let MATH592 be the pro-stack whose MATH593-points are given by pairs MATH594, where MATH595 is a MATH596-bundle on MATH597, and MATH598 is a trivialization of MATH599 on the formal completion of MATH600 along MATH601.
+We have a natural action of MATH602 on MATH603 by changing the trivialization on the punctured disk around each MATH604.
+Consider the quotient
+obtained by first taking the prestack quotient, and then étale sheafifying.
+Concretely, the MATH606-points of MATH607 are given by MATH608-bundles MATH609 on MATH610 such that there exists an étale cover MATH611 so that the pullback of MATH612 to MATH613 extends to MATH614.
+Let MATH615 be the MATH616-bundle on MATH617 corresponding to a map MATH618.
+Then there exists an étale cover MATH619 so that the pullback to MATH620 becomes Zariski-locally trivial on MATH621.
+Let MATH622 be an étale cover such that the pullback of MATH623 admits an extension to MATH624.
+By REF82, we may find a further étale cover MATH625 such that the pullback becomes Zariski-locally trivial on MATH626.
+We have a natural map
+which is a monomorphism.
+That is, for every affine scheme MATH628, the induced map of groupoids
+is fully faithful.
+Consider the prestack
+We similarly have a monomorphism
+Let MATH632.
+We explain how to define a restriction map
+The construction uses the "fake" de Rham punctured disk appearing in Appendix REF83.
+The reader is invited to skip this subsection on a first read and take the map (REF84) on faith.
+Consider the prestack MATH634 defined by étale sheafifying the functor that associated to an affine test scheme MATH635 the groupoid
+Here, MATH637 denotes the fake de Rham punctured for the map MATH638.
+The definition is due to Gaitsgory and is recalled in Appendix REF85.
+By Lemma REF86, we may alternatively define MATH639 as the étale sheafification of the functor that associates to an affine test scheme MATH640 the groupoid
+Here, MATH642 denotes the prestack quotient of MATH643 by MATH644 (that is, we do not étale sheafify the quotient).
+By construction, we have a map
+Moreover, the map (REF87) is a monomorphism.
+Indeed, this simply follows from the fact that MATH646 is a monomorphism.
+Since we have a natural map MATH647, we obtain a restriction map
+By Lemma REF88, the composition
+naturally factors as
+This produces the desired map (REF89).
+Choose eigenvalues MATH651 for all MATH652.
+We put
+Let us study the geometric properties of MATH654 in more detail.
+Define MATH655 to be the stack whose MATH656-points are pairs MATH657, where MATH658 is a MATH659-bundle on MATH660, and MATH661 is a connection of MATH662 on MATH663 relative to MATH664 whose polar part is an element of
+This stack is studied in detail in REF90.
+We have a natural residue map
+for each MATH667.
+We let
+In other words, MATH669 parametrizes MATH670-bundles on MATH671 equipped with a regular singular connection on MATH672 whose eigenvalues of the residues at MATH673 are given by MATH674.
+By Lemma REF91, we have a natural surjective map
+The following is the main theorem of REF92:
+MATH676 is an algebraic stack of finite type.
+By REF93, for a MATH677-point MATH678 corresponding to a tuple of regular singular local systems, the algebraic stack MATH679 is of finite type.
+The Theorem now follows from Lemma REF94.
+MATH680 is a quasi-smooth algebraic stack of finite type.
+The fact that MATH681 is quasi-smooth follows from Lemma REF95 below.
+Moreover, it is easy to see that MATH682 is locally of finite type.
+Since the map (REF96) is surjective and MATH683 is of finite type, so is MATH684.
+Before defining the notion of a rigid local system, we need to introduce a variant of MATH685 where we fix the abelianization of the local systems in the moduli description.
+Let MATH686 be the abelianization of MATH687.
+Write MATH688 for the image of MATH689 under the map MATH690.
+Note that we have a map
+For MATH692, we may form the fiber product
+Analytically (i.e., when MATH694 and under Riemann-Hilbert), the above stack parametrizes MATH695-local systems on MATH696 whose monodromies have eigenvalue MATH697 at MATH698 and whose abelianization is MATH699.
+For each MATH700, fix MATH701.
+Let MATH702 be its stabilizer in MATH703.
+Consider the substack
+Analytically, choosing MATH705 amounts to choosing a conjugacy class inside the stack MATH706.
+A MATH707-local system MATH708 on MATH709 is rigid if it defines an isolated point in MATH710 for some MATH711 and some abelianization MATH712.
+That is, the locally closed embedding MATH713 is required to be both an open and a closed embedding.
+If MATH714 is irreducible, this is equivalent to requiring that MATH715 is isolated in MATH716, where the latter denotes the open substack of MATH717 whose local systems are irreducible.
+Indeed, this follows from the fact that if MATH718 is an irreducible local system, the map MATH719 is a closed embedding (see e.g. REF97).
+As noted in §REF98, there is an a priori stronger notion of rigidity called cohomological rigidity.
+By definition, a MATH720-local system MATH721 on MATH722 is cohomologically rigid if it defines a smooth isolated point in MATH723.
+Let us show that the notions of rigidity and cohomological rigidity coincide for local systems on curves.
+That is, if one has an isolated point in MATH724, then it is smooth.
+For MATH725, the tangent complex at MATH726 is given by MATH727.
+Here MATH728 is the open embedding MATH729, and MATH730 is the local system on MATH731 induced by the MATH732-representation MATH733.
+First, we claim that MATH734.
+This is clear if we replace MATH735 with MATH736, see e.g. REF99.
+Thus, it suffices to show that MATH737 is formally étale.
+By definition, it suffices to show that MATH738 is formally étale.
+Concretely, we will show that if MATH739 is a first-order thickening of an affine scheme MATH740, and we have a diagram MATH741 there exists a unique lift MATH742.
+In other words, we need to show that if MATH743 is a MATH744-bundle on MATH745 such that MATH746 admits an extension to MATH747 when restricted to MATH748, then MATH749 admits an extension to MATH750.
+However, this is immediate from formal smoothness of MATH751.
+The lemma now follows from the argument REF100.
+For MATH752 irreducible, the following are equivalent:
+MATH753 defines a smooth isolated point in MATH754.
+The tangent complex MATH755 vanishes.
+Suppose first that MATH757 defines a smooth isolated point in MATH758.
+It follows that the tangent complex MATH759 coincides with that of MATH760, where MATH761 is the automorphism group of MATH762 in MATH763.
+We claim that MATH764 is a finite group.
+As noted in REF101, the automorphism group of MATH765 in MATH766 is some finite extension of the center of MATH767.
+Since the map MATH768 is an isogeny, it follows from the definition of MATH769 that MATH770 is a finite group.
+In particular MATH771.
+Next, let us prove that if MATH772 is irreducible as a local system, then MATH773.
+By Poincaré duality, it suffices to show that MATH774 vanishes.
+Note that for any local system MATH775, one has MATH776, where MATH777 denotes the centralizer of MATH778 in MATH779.
+As noted above, when MATH780 is irreducible, one has MATH781.
+It follows that MATH782.
+We have a triangle MATH783.
+Note that MATH784 is concentrated in perverse degrees MATH785.
+In particular, we have an injection MATH786.
+This shows that MATH787 is equivalent to the vanishing of the tangent complex of MATH788 at MATH789.
+The latter clearly implies that MATH790 defines a smooth isolated point.
+Any isolated point in MATH791 is automatically smooth.
+Let MATH792 be such an isolated point.
+By Lemma REF102, it suffices to show that MATH793.
+We know from the above proof that the automorphism group of MATH794 is finite.
+Note that by Lemma REF103, MATH795 is a quasi-smooth algebraic stack in the sense of REF104.
+As such, it follows (see e.g. REF105) that we have an inequality MATH796, where MATH797 denotes the virtual dimension of MATH798 at the connected component containing MATH799.
+Since the dimension of this component is zero, it follows that MATH800.
+Here we used that MATH801 as noted in the previous lemma.
+In this section, we prove the spectral decomposition described in §REF106.
+We mimic Drinfeld-Gaitsgory's proof in the unramified case REF107.
+A key input is a recent extension of Bezrukavnikov's geometric realization of the affine Hecke category to the situation of non-zero eigenvalues due to Gurbir Dhillon, Yau Wing Li, Zhiwei Yun and Xinwen Zhu, which we review in the following subsection.
+Recall (e.g. REF108) that the Mellin transform provides a symmetric monoidal equivalence
+Here, the monoidal structure on MATH803 is given by convolutation, and the monoidal structure on MATH804 is given by tensor product.
+Let MATH805 corresponding to a map MATH806.
+Pulling back along this map yields a symmetric monoidal functor
+Denote by MATH808 the multiplication map MATH809.
+Then
+endows MATH811 with a comonoidal structure, which is dual to MATH812.
+Thus, the above monoidal functor yields a comonoidal functor
+Such a functor is determined by a multiplicative sheaf in MATH814, which we similarly denote by MATH815.
+Let MATH816 be the Iwahori subgroup of MATH817 given by the preimage of MATH818 under the map MATH819 evaluating at MATH820.
+We have natural maps
+Pulling back MATH822 along this composition, we get a multiplicative sheaf on MATH823 that we also denote by MATH824.
+Consider the twisted affine Hecke category
+of bi-(MATH826-equivariant D-modules on MATH827.
+This category carries a monoidal structure under convolution.
+We need the following theorem in our construction of the spectral decomposition.
+There is a monoidal equivalence:
+MATH828, where both sides are equipped with their respective convolution monoidal structures.
+Here, MATH829 is the renormalized category of MATH830 defined as the ind-completion of the small subcategory of MATH831 consisting of objects that become compact after applying the forgetful functor MATH832.
+In particular, we have a fully faithful embedding MATH833.
+Note that we have a monoidal functor
+where the first functor is given by pullback along MATH836, and the second functor is pushforward via the diagonal map.
+By construction, the image lies in
+under the equivalence of Theorem REF109.
+We remind that the stack MATH838 only depends on MATH839 up to its projection to MATH840, whereas this is not true for the stack MATH841.
+Thus, we get:
+There is an induced monoidal functor MATH842.
+We will use the language of factorization categories and factorization spaces in the sense of REF110.
+We refer to REF111 for a detailed account of factorization and unitality.
+Recall the Ran space of MATH843 as considered in REF112.
+Let MATH844 denote the MATH845-category whose objects are non-empty finite sets and whose morphisms are surjective maps.
+For each surjective map, MATH846, we get an induced diagonal map
+As such, we may form the colimit
+Concretely, the MATH849-points of MATH850 are identified with non-empty finite subsets of maps MATH851.
+Replacing MATH852 by MATH853, we similarly obtain the de-Rham Ran space
+Its MATH855-points are given by non-empty finite subsets of maps MATH856.
+Since the maps MATH857 are proper, it follows that we may write
+where the structure maps are given by MATH859.
+It will be convenient for us to work with a variant of the Ran space in which we account for marked points.
+We recall this space as considered in REF113.
+Let MATH860 be a (possibly empty) finite set.
+We let MATH861 be the (1,1)-category whose objects are finite sets MATH862 equipped with an injective map
+Morphisms in this category are given by surjective maps MATH864 making the diagram
+MATH865 commute.
+We take MATH866 to be a (possibly empty) fixed subset of MATH867 consisting of pairwise different points.
+That is, an ordered tuple MATH868 with MATH869.
+We will sometimes use the notation MATH870 instead of MATH871.
+For each MATH872, consider the fiber product
+Note that for any map MATH874 in MATH875, we get an induced map
+As such, we may form the colimit
+Concretely, the MATH878-points of MATH879 are given by finite subsets of MATH880 that contain the image of MATH881 under the map
+given by precomposing with the projection MATH883.
+Replacing MATH884 by MATH885, we may similarly form the colimit
+Note that
+The natural maps
+induce a commutative semi-group structure on MATH889:
+providing an action of MATH891 on MATH892 in the natural way.
+As a consequence, we get a (non-unital) symmetric monoidal structure on MATH893:
+which we refer to as convolution.
+Note that MATH895 is a module category for the convolution structure on MATH896.
+MATH897 similarly carries a non-unital commutative semi-group structure induced by the maps
+As above, this gives a non-unital symmetric monoidal convolution structure on MATH899.
+MATH900 also carries a module structure for MATH901 equipped with its MATH902-monoidal operation induced by the forgetful map MATH903.
+In general, if MATH904 is a module category for MATH905, we say MATH906 is a category over MATH907.
+Similarly if MATH908 is a category equipped with an action of MATH909, we say MATH910 is a category over MATH911.
+Finally, we say that MATH912 is a factorization category over MATH913 if it is a factorization module category in the sense of REF114 when considered as a category over MATH914.
+Let us recall the notions of unitality for factorization categories.
+We take the liberty of being somewhat informal and referring to REF115 for precise definitions.
+Suppose MATH915 is a category over MATH916.
+For MATH917, write MATH918 for its fiber over MATH919.
+We say that MATH920 is unital if MATH921 is equipped with a compatible module structure for the convolution operation on MATH922.
+In particular, we require the data of MATH923-linear maps
+for all MATH925 such that for any MATH926, the following diagram of MATH927-linear functors commutes:
+These functors should satisfy a natural system of higher homotopy compatibilities (cf. REF116).
+If MATH929, and MATH930 is a unital category over MATH931 in the above sense, we say that MATH932 is unital over MATH933.
+Suppose now that the assignment
+defines a unital sheaf of monoidal categories.
+In this case, we claim that we can equip
+with a monoidal structure over MATH936.
+Namely, we have MATH937-linear maps
+for all MATH939 in a compatible manner.
+The functor (REF117) is defined as the composition
+where:
+The first map is defined as the tensor product of the two maps MATH941, MATH942 given by the unital structure on MATH943.
+The second map comes from the monoidal structure on MATH944.
+We denote the above monoidal operation by
+Note that if MATH946 is supported on MATH947, and MATH948 is supported on MATH949, then MATH950 is supported on MATH951.
+We refer to the monoidal structure MATH952 as external convolution.
+If MATH953 is a unital category over MATH954, we define
+where MATH956 acts on MATH957 via factorization homology
+which is symmetric monoidal for the convolution structure on MATH959.
+If MATH960 is a unital category over MATH961, we similarly define
+The goal of the next two subsections is to construct a unital symmetric monoidal category MATH963 over MATH964 equipped with a continuous fully faithful embedding
+The fiber of MATH966 over some MATH967 will be given by
+The category MATH969 canonically acts on a suitably defined automorphic category (see Section REF118 below), and the above embedding is the first step towards the spectral decomposition theorem.
+In fact, we do something more general.
+Namely, for each MATH970, let MATH971 be a prestack living over the space of MATH972-local systems on MATH973.
+We construct a space
+whose fiber at MATH975 is given by
+By construction, MATH977 is a factorization module space for MATH978 in the sense of REF119.
+The latter is known as the space of horizontal jets of MATH979, see Section REF120 below.
+The construction of MATH980 requires the usage of "fake" de Rham disks discussed in Appendix REF121.
+As such, we simply sketch the construction of MATH981 and leave the details to Appendix REF122.
+Concretely, the subtlety comes from the fact that the functor
+does not produce MATH983.
+If one wants to describe the de-Rham stack of MATH984-local systems on the punctured disk as a mapping stack, one needs to work with a modified version of MATH985; namely Gaitsgory's MATH986 recalled in Appendix REF123.
+For all intents and purposes, one may ignore this subtlety and pretend that (REF124) really does produce MATH987.
+We define the prestack MATH988 as follows.
+For an affine scheme MATH989 and a map MATH990, consider the adic disk MATH991 as in §REF125.
+The datum of a lift to MATH992 is given by an element of the groupoid
+For MATH994, we write
+Let MATH996.
+Note that the fiber of MATH997 over MATH998 is given by
+By construction, each MATH1000 comes equipped with a map
+We define
+Note that the space MATH1004 is naturally co-unital over MATH1005.
+In explicit terms, this means that we have maps
+over MATH1007 for any MATH1008 satisfying a natural system of compatibilities (see REF126).
+Upon applying the functor MATH1009, we get a category MATH1010 over MATH1011.
+The co-unital structure on MATH1012 provides a unital struture on MATH1013 by pulling back via the maps (REF127).
+Section REF128 now provides a symmetric monoidal structure on MATH1014.
+We remark that MATH1015 has a natural structure of a factorization module category for MATH1016 (the latter being defined e.g. in REF129).
+Let us specialize to the case of interest.
+Namely, when MATH1017 with its embedding into MATH1018.
+Let us write MATH1019 for the resulting co-unital space over MATH1020 constructed in MATH1021.
+Thus, we get a symmetric monoidal unital category
+over MATH1023.
+Let us construct a symmetric monoidal functor
+Namely, for each MATH1025 and a map MATH1026, we have a tautological map
+thus providing a map
+Moreover, (REF130) factors through a map
+Pulling back then yields a continuous functor
+Taking the colimit over MATH1031, we obtain a functor
+Moreover, it follows from definitions that (REF131) is symmetric mononidal, where:
+The left-hand is equipped with the symmetric monoidal structure described in § REF132.
+The symmetric monoidal structure on the right-hand side is induced by the usual tensor product on MATH1033 and the convolution structure on MATH1034.
+Denote by MATH1035 the projection map MATH1036.
+Then the functor
+is symmetric monoidal, where the left-hand side is equipped with its convolution monoidal structure.
+Thus, the composition
+is symmetric monoidal and is the sought-for functor (REF133).
+Since MATH1040 is pseudo-ind-proper (cf. REF134), the right adjoint to MATH1041 is given by MATH1042.
+Consider the right adjoint to the above composition.
+Namely:
+i.e., by pull-push along the diagram
+The following proposition is essentially (a special case of) REF135.
+The functor MATH1045 is continuous and fully faithful.
+Consider MATH1046 as in § REF136.
+Note that the functor in question naturally factors as MATH1047.
+Since the second functor above is fully faithful (REF137), it suffices to show that the map MATH1048 is fully faithful.
+In Appendix REF138, we construct a co-unital factorization space MATH1049 over MATH1050 such that MATH1051.
+Write MATH1052 for the base-change of MATH1053 to MATH1054.
+By Lemma REF139, we have MATH1055, where MATH1056 denotes the stack of horizontal sections of MATH1057.
+Moreover, by construction we have MATH1058.
+Here, the left-hand side denotes the space of horizontal jets into MATH1059, as described in §REF140 below.
+Consider MATH1060.
+Recall cf. Corollary REF141 that MATH1061 is an algebraic stack of finite type.
+Moreover, both categories MATH1062 are dualizable.
+Indeed, this is easy to see for MATH1063.
+For MATH1064, this follows from REF142.
+REF143 now says that the naturally defined functor MATH1065 is continuous and fully faithful.
+Pushforward along the natural map MATH1066 induces an equivalence MATH1067.
+This shows that (REF144) is fully faithful.
+The goal of this subsection is to construct a canonical Hecke action on the automorphic category occurring in Theorem REF145.
+Recall the notation of § 3.1.
+Denote by MATH1068 the MATH1069-torsor over MATH1070 parametrizing a MATH1071-bundle on MATH1072 equipped with a trivialization on the formal completion of MATH1073 along MATH1074.
+As usual, the natural action of MATH1075 on MATH1076 upgrades to an action of MATH1077.
+We consider the category
+of MATH1079-equivariant D-modules on MATH1080.
+It will be more convenient for us to work with another description of (REF146).
+Namely, let MATH1081 be the MATH1082-torsor over MATH1083 parametrizing a MATH1084-bundle on MATH1085 equipped with a trivialization on MATH1086.
+Note that MATH1087 is the quotient of MATH1088 by the pro-unipotent group MATH1089.
+Consider the stack MATH1090 parametrizing a MATH1091-bundle on MATH1092 equipped with a reduction to MATH1093 at MATH1094.
+We have a natural identification
+As such, MATH1096 acts on MATH1097 at each MATH1098, and we have an equivalence
+where the latter denotes the category of MATH1100-equivariant D-modules on MATH1101.
+We are going to construct a canonical Hecke action
+where MATH1103 is a natural Hecke category over MATH1104 defined below.
+Let us construct two co-unital spaces MATH1105, MATH1106 over MATH1107 whose fiber at MATH1108 is given by
+respectively.
+Namely, consider the group scheme MATH1111 over MATH1112 whose MATH1113-points are:
+where MATH1115 is defined in § REF147.
+By construction, we have a map
+and we define
+Similarly, we define MATH1118 by
+From the canonical map
+we get a multiplicative sheaf on MATH1121 by pulling back the sheaf MATH1122 on MATH1123.
+We denote this multiplicative sheaf on MATH1124 by MATH1125 as well.
+Note that we have a canonical action
+over MATH1127.
+Thus, we may consider the category
+Note that MATH1129 comes equipped two monoidal structures.
+The first is given by point wise convolution over MATH1130 coming from the convolution structure on
+for all MATH1132.
+Second, there is the external convolution structure described in §REF148.
+We claim that MATH1133 equipped with its external convolution structure canonically acts on MATH1134.
+Indeed, denote by MATH1135 the prestack parametrizing triples MATH1136, where
+MATH1138 is a,MATH1139-bundle on MATH1140.
+MATH1141 is a trivialization of MATH1142 on MATH1143.
+We have a canonical action
+over MATH1145.
+By taking MATH1146-invariance, we get an action
+over MATH1148, where we consider MATH1149 with its pointwise monoidal structure.
+In turn, this provides an action of MATH1150 equipped with its external monoidal structure on MATH1151 via the composition
+where:
+The first arrow is induced by the map MATH1154.
+The second arrow is the action map (REF149).
+The third arrow is induced by the map MATH1155.
+Alternatively, the action of MATH1156 on MATH1157 is given by the map
+with the evident action of MATH1159 on MATH1160.
+We need an upgraded version of Corollary REF150 that allows for factorization away from the ramification points.
+The following theorem will appear in forthcoming work of the author and Ekaterina Bogdanova.
+There is a canonical monoidal functor MATH1161 of unital categories over MATH1162 which restricts to the functor (REF151) at MATH1163 and which restricts to the usual (naïve) geometric Satake functor MATH1164 away from MATH1165.
+There is a canonical Hecke action MATH1166.
+In this subsection, we consider twisted D-modules on MATH1167 obtained from Kac-Moody localization.
+We therefore freely use Kac-Moody notation in the sense of REF152, REF153 in what follows.
+See also the introduction of REF154 for a discussion of the role of Kac-Moody localization in geometric Langlands.
+Fix a level MATH1168 for MATH1169.
+For MATH1170, we let MATH1171 denote the usual (renormalized) category of Kac-Moody modules for MATH1172 at level MATH1173 at MATH1174, defined initially in REF155.
+In REF156 (see also REF157), a unital factorization category is constructed,
+over MATH1176 whose fiber at MATH1177 is given by
+We let
+which is a unital category over MATH1180.
+We have a localization functor
+Moreover, as in REF158, we have a strong action (at level MATH1182):
+Thus, we obtain a functor
+When MATH1186 is the critical level, we fix an identification
+In this case, the above localization functor is MATH1188-linear via the action given by Theorem REF159.
+The following proposition is proved in Section REF160.
+When MATH1189 is critical, the action of MATH1190 on the image of MATH1191 factors through an action of MATH1192.
+In this subsection, we show that the image of Kac-Moody localization is large, suitably understood.
+For a prestack MATH1193 over MATH1194, we may consider the factorization space over MATH1195 given by horizontal jets into MATH1196, which we denote by MATH1197.
+We remind that for a test scheme MATH1198 equipped with a map MATH1199, the data of a lift to MATH1200 is given by an element of the groupoid
+where MATH1202 denotes the union of the graphs defined by MATH1203 inside MATH1204.
+Define
+For a prestack MATH1206 not necessarily living over MATH1207, we simply write
+and
+If MATH1210 is a prestack over MATH1211, we may consider its Weil restriction, MATH1212, which is a prestack over MATH1213.
+By definition, for a test scheme MATH1214, we have
+We write
+and
+For a prestack MATH1218 not necessarily living over MATH1219, we simply write
+and
+Let us specialize to MATH1222.
+Note that in this case, the fiber of MATH1223 over MATH1224 is given by
+where we identify MATH1226 with the stack of MATH1227-bundles on the formal disk at MATH1228.
+Consider the prestack
+where MATH1230 denotes the unipotent radical of MATH1231.
+We may identify MATH1232 with the moduli stack of MATH1233-bundles on the formal disk at MATH1234 equipped with a reduction to MATH1235 at the point MATH1236.
+Note that for any MATH1237, we have a restriction map
+Similarly, for MATH1239, we have a map
+These naturally upgrade to a map
+over MATH1242, giving rise to the correspondence
+For a quasi-compact open substack MATH1244, we may consider the composition
+The target category is somewhat ill-behaved.
+We renormalize to make it more suitable for our purposes.
+We have a natural identification
+Here, the right-hand side is the quotient of MATH1247 by the trivial action of MATH1248.
+The group MATH1249 admits a presentation
+where each group scheme MATH1251 is of finite type over MATH1252.
+Moreover, each transition map in the above limit is smooth and surjective.
+We define
+where the transition functors are given by MATH1254-pullback along the transition maps
+As in REF161, the category
+is compactly generated.
+As a consequence, so is the category
+Moreover, MATH1258 is naturally a factorization category.
+In the language of REF162, we have MATH1259.
+For each MATH1260, we have a correspondence
+The functors
+glue to define a functor
+It admits a continuous right adjoint
+satisfying
+where
+is the tautological functor.
+Similar to Proposition REF163, we have the following:
+The functor MATH1267 is fully faithful.
+This is not true for the functor MATH1268.
+The problem is the failure of MATH1269 to be passable in the sense of REF164.
+\step First, we have a factorization category MATH1270 over MATH1271 such that MATH1272.
+Indeed, let MATH1273 be the group scheme over MATH1274 such that MATH1275.
+Then MATH1276 is similarly the inverse limit of finite type group schemes over MATH1277.
+Let MATH1278.
+\step The functor MATH1279 induces an equivalence MATH1280.
+Moreover, the functor MATH1281 naturally factors as MATH1282.
+Thus, it suffices to show that the functor MATH1283 is fully faithful.
+However, this follows from (the proof of) REF165.
+Indeed, we need to verify the conditions of §C.1.1 in loc.cit:
+The diagonal map MATH1284 is clearly affine.
+The category MATH1285 is rigged to be compactly generated, and such that the unit is compact.
+Since MATH1286 is a quasi-compact algebraic stack, it is passable.
+Recall the notation from § REF166.
+Define the group scheme
+We have a strong action
+and we may form the category
+For a MATH1290-point MATH1291, the fiber of MATH1292 at MATH1293 is given by
+By construction of REF167, we have a forgetful functor
+which over MATH1296 restricts to the usual forgetful functor
+Similarly, we have a natural induction functor
+which is left adjoint to MATH1299.
+Since MATH1300 is conservative, MATH1301 generates the target under colimits.
+Recall the localization functor from §REF168:
+By slight abuse of notation, we also denote by MATH1303 the composition
+The main compatibility between the above functors is captured by the commutative diagram:
+Let MATH1306 be a quasi-compact open substack.
+Then the functor MATH1307 preserves compact objects and generates the target under colimits.
+Since MATH1308 generates the target under colimits and preserves compact objects, the assertion follows from the diagram in §3.7.20 using the fact that MATH1309 preserves compact objects and generates the target under colimits, cf. Proposition REF169.
+We denote by MATH1310 the right adjoint to MATH1311:
+From Corollary REF170, we see that the composition
+is continuous and conservative.
+Like the unramified situation (see REF172), the composition (REF171) should be fully faithful.
+We will not need this, however.
+We are now ready to prove Theorem REF173.
+Let MATH1314 be the critical level of MATH1315.
+Recall from Proposition REF174 that we have a fully faithful continuous embedding
+Consider the full subcategory category
+defined as the cocompletion of the essential images MATH1318, where MATH1319 runs over the poset of MATH1320-stable quasi-compact open substacks MATH1321 of MATH1322.
+The category MATH1323 lies in the image of the fully faithful embedding MATH1324.
+Let MATH1325 be a quasi-compact open substack, and let MATH1326.
+Let MATH1327 be an object in the kernel of the projection MATH1328.
+We need to show that MATH1329.
+By Corollary REF175, it suffices to show that the adjunction map MATH1330 is zero.
+However, we know from Proposition REF176 that the image of MATH1331 lies in the image of (REF177).
+Let us now finish the proof of the spectral decomposition.
+The action of MATH1332 on MATH1333 factors through a unique action of MATH1334.
+We have to prove that the fully faithful continuous embedding MATH1335 is an equivalence.
+Since the above embedding admits a left adjoint, it follows that it commutes with cofiltered limits.
+Next, write MATH1336 as a union of quasi-compact open substacks MATH1337 each of which are MATH1338-stable.
+For any MATH1339, there exists some quasi-compact open MATH1340 such that MATH1341.
+This formally implies that the category MATH1342 is generated under cofiltered limits of sheaves of the form MATH1343 for MATH1344.
+The theorem now follows from Proposition REF178.
+Recall the notation from §REF179.
+Theorem REF180 gives a spectral decomposition of the category MATH1345 over MATH1346.
+We now see how this provides a spectral decomposition of a suitable automorphic category over MATH1347.
+From the map
+and Theorem REF181, we obtain an action
+Denote by MATH1350 the connected component of the unit in the center of MATH1351.
+We denote by
+the moduli stack of MATH1353-bundles on MATH1354 equipped with a trivialization on MATH1355.
+Note that MATH1356 is naturally a commutative group stack.
+In particular, MATH1357 carries a symmetric monoidal structure and is moreover equipped with an action of MATH1358 at each MATH1359.
+We let
+be the category of MATH1361-equivariant objects of MATH1362.
+Note that it is naturally symmetric monoidal.
+We have a natural action
+that descends to an action
+We have a symmetric monoidal Fourier-Mukai equivalence
+Via this equivalence, we also obtain an action
+By construction (see e.g. REF184), the two actions (REF182), (REF183) coincide.
+Now, let MATH1367.
+Under (REF185), the delta sheaf corresponding to MATH1368 goes to a character sheaf MATH1369.
+We then have an equivalence
+where the action MATH1371 is induced by MATH1372, and
+denotes the category of MATH1374-equivariant objects of MATH1375.
+Recall that
+Hence from Theorem REF186, we obtain an action
+In this section, we prove the existence of Hecke eigensheaves associated to irreducible MATH1378-local system with regular singularities.
+The proof follows closely that of REF187 where the unramified situation is considered.
+In particular we will use Arinkin's result REF188 that irreducible MATH1379-local systems on MATH1380 generically admit oper structures and obtain the corresponding Hecke eigensheaf via Kac-Moody localization as pioneered by Beilinson-Drinfeld.
+We will need a generalization of REF190 to the situation of non-unipotent local systems.
+More precisely, loc.cit shows that passing from the category of quasi-coherent sheaves on the affine scheme of regular singular opers on the punctured disk with nilpotent residues to the category of Iwahori-integrable Kac-Moody modules at critical level for the dual group coming from Feigin-Frenkel duality is compatible with Bezrukavnikov's geometric realization of the affine Hecke algebra.
+We need a similar compatibility between opers with residues of some fixed eigenvalues and Theorem REF189.
+This compatibility is current work in progress joint with Gurbir Dhillon.
+We fix a square root MATH1381 of the canonical sheaf on MATH1382.
+We set MATH1383.
+Let MATH1384 be the ind-affine ind-scheme of MATH1385-opers on the punctured disk, cf. REF191 (see also REF192).
+Let MATH1386 be the closed subscheme of opers with regular singularities defined in REF193.
+Explicitly, we have:
+where the quotient is taken with respect to the gauge action.
+Here, MATH1388 is the sum of simple root generators for MATH1389.
+Similarly:
+Note that if MATH1391 is an isogeny, the resulting map MATH1392 is an isomorphism.
+We have an evident forgetful map
+There is a natural residue map (see REF194 and REF195):
+For an oper of the form MATH1395 with MATH1396, the above map attaches the image of the element MATH1397 under MATH1398.
+Let MATH1399 be the projection MATH1400.
+For MATH1401, we denote by MATH1402 the fiber of MATH1403 under MATH1404.
+The following is an immediate consequence of Lemma REF196:
+Let MATH1405.
+Then the map MATH1406 factors through MATH1407.
+Consider the critical level MATH1408 for MATH1409.
+For MATH1410, we have the affine Verma module MATH1411, where MATH1412 is the usual Verma module for MATH1413 with highest weight MATH1414.
+Denote by MATH1415 the image of MATH1416 under the quotient map MATH1417 and note that MATH1418 is MATH1419-equivariant.
+By REF197, we have an isomorphism of algebras
+Write MATH1421 for the above algebra.
+We get a functor
+By REF199, the functor (REF198) is t-exact.
+Let MATH1423 denote the group scheme over MATH1424 of endomorphisms of MATH1425 preserving the identification MATH1426.
+Let
+Write
+For each MATH1429, we choose a uniformizer MATH1430 of MATH1431.
+Note that we have canonical identifications
+We let MATH1433 be the first congruence subgroup of MATH1434.
+That is, the subgroup of MATH1435 consisting of endomorphisms that restrict to the identity on MATH1436.
+Let
+For MATH1438, let MATH1439 be the DG category of smooth modules for MATH1440 as in REF200.
+Let MATH1441 be the group scheme over MATH1442 of endomorphisms of MATH1443.
+Let MATH1444 be the stack of MATH1445-bundles on MATH1446, and let MATH1447 be the moduli stack of MATH1448-bundles on MATH1449 equipped with a reduction to MATH1450 on MATH1451.
+We have canonical identifications
+Let MATH1453.
+We may similarly define the category
+of modules for MATH1455.
+We have an equivalence
+We refer to REF202 for a detailed discussion of equivalences (REF201) arising from geometric twists.
+We consider the minus Drinfeld-Sokolov reduction functor studied in REF203.
+For MATH1457, it is given by
+Here, MATH1459 is the standard character of MATH1460 of conductor 1.
+Implicit in the definition of MATH1461 is the restriction functor
+This uses the identification (REF204), which we henceforth suppress.
+By REF205, the minus Drinfeld-Sokolov reduction functor is t-exact on the category
+For MATH1464, we consider the exact functor
+Denote by MATH1466 the image of MATH1467 under MATH1468.
+The following is folklore.
+The diagram below commutes:
+We need to show that MATH1470.
+Note that MATH1471 naturally enhances to a functor MATH1472, where MATH1473 denotes the affine MATH1474-algebra at critical level associated to MATH1475.
+The key observation, cf. REF206 (see also REF207) is that MATH1476 sends Verma modules to Verma modules.
+That is, MATH1477.
+Here, MATH1478 is the Verma module for MATH1479 with highest weight MATH1480, see REF208.
+Using Feigin-Frenkel duality, we identify MATH1481.
+The algebras in (REF209) carry natural MATH1482-gradings induced by the operator MATH1483 REF210, and the isomorphism is compatible with the grading.
+Consider the module MATH1484, where we identify MATH1485.
+By REF211, we have an isomorphism MATH1486.
+In particular, for any MATH1487, we get MATH1488 MATH1489.
+Here we use the fact (cf. REF212) that the residue map MATH1490 induces an isomorphism MATH1491 such that the composition MATH1492 sends MATH1493 to MATH1494.
+Here, the first isomorphism in the composition comes from Feigin-Frenkel duality.
+As mentioned in the introduction of this section, we need the following result:
+The functor MATH1495 is MATH1496-linear, where MATH1497 acts on MATH1498 via Corollary REF213.
+When MATH1499, this is REF214.
+In general, the conjecture is expected to follow from similar methods as those employed in REF215 and is currently work in progress joint with Gurbir Dhillon.
+Consider the algebraic stack MATH1500 classifying triples MATH1501, where
+MATH1502 is a MATH1503-bundle on MATH1504.
+MATH1505 is an isomorphism MATH1506.
+MATH1507 is an identification of MATH1508 with MATH1509 on MATH1510 that preservers MATH1511.
+As in REF216, we have a canonical Whittaker functional
+Concretely, for every positive simple root, we have a map
+where the latter classifies extensions MATH1514 with a splitting at each MATH1515.
+The natural map
+induced by MATH1517 is an isomorphism.
+Thus, the functional (REF217) is given by summing up over all positive simple roots:
+For any MATH1519, there is a natural map
+By construction, the Whittaker functional is such that the composition
+coincides with the canonical lift of MATH1522 (see §REF218) to MATH1523.
+Consider the category
+of MATH1525-integrable MATH1526.
+The category
+is defined similarly.
+We may identify the stack MATH1528 with the moduli stack of MATH1529-bundles on MATH1530 equipped with a trivialization on MATH1531.
+As such, for MATH1532, we have a localization functor
+In particular, we obtain a functor
+Let
+be the unital category over MATH1536 whose fiber at MATH1537 is
+and whose fiber at MATH1539 is
+We also have a factorizable minus Drinfeld-Sokolov reduction functor
+induced by the usual factorizable Drinfeld-Sokolov reduction functor for MATH1542.
+Explicitly, for MATH1543, the fiber of the first functor at MATH1544 is given by the functor defined in §REF219, and for MATH1545 the fiber of the first functor is given by the usual Drinfeld-Sokolov reduction functor at MATH1546 for MATH1547 using that MATH1548.
+We denote by MATH1549 the functor
+that inserts the vacuum module away from MATH1551 as in REF220 (see also REF221).
+By abuse of notation, we also denote by MATH1552 the similarly defined functor
+Let MATH1554 be the exponential D-module on MATH1555 normalized to be concentrated in perverse degree MATH1556.
+Recall the Whittaker functional MATH1557 (REF222).
+Consider the functor
+The following proposition follows from REF223 (see also REF224):
+The following diagram commutes:
+Recall the group scheme MATH1560 and the stack MATH1561 from §REF225.
+We have a canonical map
+We denote by MATH1563 the map
+Let MATH1565 be the composition
+The conjectural tamely ramified geometric Langlands equivalence MATH1568 is supposed to exchange the functor of taking global sections on the right-hand side with MATH1569 on the left-hand side.
+We emphasize that the choice of MATH1570 is not canonical.
+Instead, we could have chosen our Whittaker character to be defined on MATH1571 and be of conductor 0.
+Then the stack MATH1572 would be replaced with the stack MATH1573 of MATH1574-bundles on MATH1575, which also appears in the unramified story.
+In this case, we would obtain a different geometric Langlands equivalence from the one above.
+The multiple choices for Whittaker-normalization directly reflects the fact that there are multiple realizations of MATH1576 as Whitakker-equivariant sheaves on the (dual) affine flag variety.
+Note that we have a natural factorizable restriction functor
+Combining Proposition REF226 with REF227, we obtain:
+The following diagram commutes:
+Henceforth, we also write MATH1579 for the composition MATH1580.
+Let
+be the ind-scheme of monodromy-free opers on the punctured disk.
+By REF228, we have an equivalence
+This functor is MATH1583-linear by REF229 (or REF230), where MATH1584 acts on the left-hand side via pullback along the map MATH1585 and on the right-hand side via geometric Satake.
+Fix a finite set of points MATH1586 that are disjoint from MATH1587.
+Let MATH1588.
+Let MATH1589 be the ind-scheme of MATH1590-opers on MATH1591, cf. REF231.
+For any MATH1592, we have a restriction map
+For each MATH1594, choose a coweight MATH1595.
+Let
+We have a forgetful map
+where MATH1598 is the projection of MATH1599 to MATH1600.
+We let MATH1601 denote the map
+Consider the composition
+where the first functor is MATH1605, and the second functor is given by localization.
+We have:
+The above functor factors as MATH1606
+Moreover, the resulting functor MATH1607 is MATH1608-linear, where the latter acts on MATH1609 via its symmetric monoidal functor to MATH1610 and the map (REF232).
+This follows from Theorem REF233 below.
+By construction of MATH1611, it follows from Lemma REF234 and Proposition REF235 that we have:
+The following diagram commutes:
+Recall that the Feigin-Frenkel isomorphism provides actions (see REF236):
+Moreover, the action
+factors as
+Let
+Pullback along MATH1617 induces a functor
+We claim that the functors (REF237) generate the target under colimits, where MATH1619 ranges over all coweights lying over MATH1620.
+Indeed, it follows by REF238 that the Verma module MATH1621 is in the image of (REF239)
+To simplify notation, we write
+Thus, we have an action
+Denote by MATH1624 the localization map
+We have the following theorem, which is a particular case of Theorem REF240 below.
+The localization functor MATH1626 MATH1627 factors through a functor MATH1628 MATH1629 MATH1630.
+Moreover, the resulting functor MATH1631 MATH1632 is MATH1633-linear, where the latter acts on the left-hand side by acting on MATH1634.
+We now formulate a moving-point version of the above theorem.
+Consider the MATH1635-scheme MATH1636 parametrizing MATH1637, where:
+MATH1639 is a MATH1640-oper on MATH1641 that lies in MATH1642 when restricted to MATH1643 for each MATH1644, and that lies in MATH1645 when restricted to MATH1646 for each MATH1647.
+We let MATH1648 be the corresponding global space.
+Namely, it parametrizes pairs MATH1649, where now MATH1650 is an oper on MATH1651 that satisfies the same requirements as above when restricted to each punctured disk around MATH1652.
+By construction, we have a natural map
+over MATH1654 by restricting the oper along MATH1655.
+Moreover, from the map
+we obtain an action
+Denote by MATH1658 the relative ind-affine ind-scheme over MATH1659 parametrizing a point MATH1660 and an oper on the punctured disk around MATH1661.
+To reduce notation, we write
+Similar to above, REF241 provides an action
+We let
+Pullback along
+induces a forgetful functor
+The following is a moving-point version of Theorem REF242.
+It is a tamely ramified analogue of REF245.
+Given Conjecture REF243, the same proof goes through mutatis mutandis, as we explain in §REF244 below.
+The localization functor MATH1667 factors through a functor MATH1668 MATH1669.
+Moreover, the resulting functor MATH1670 is MATH1671-linear, where the latter acts on the left-hand side by acting on MATH1672 via (REF246).
+Let us make a few remarks about the construction in REF248 and how it adapts to Theorem REF247.
+The first part of Theorem REF249, the fact that the localization functor factors as stated, is a very general consequence of REF250.
+This is evident from the arguments in REF251.
+In fact, the analogous statement holds true in the presence of wild ramification with the same proof.
+The result REF252 gives MATH1673-linearity away from the ramified points MATH1674.
+Conjecture REF253 gives linearity at the ramified points.
+It then follows from the gluing construction of Theorem REF254 and the action (REF255) that the functor in Theorem REF256 is MATH1675-linear.
+Proof of Proposition REF257
+We need to show that the localization functor
+lands in the full subcategory
+It suffices to show this for the restriction of the localization functor to the categories
+for each MATH1679.
+By §REF258, the functors
+generate the target under colimits.
+Thus, we may further restrict our attention to the category MATH1681.
+The assertion that the localization functor
+lands in the full subcategory
+is now an immediate consequence of Theorem REF259.
+We now prove the existence of a Hecke eigensheaf associated to any irreducible local system on an open subvariety MATH1684 of MATH1685 with regular singularities.
+Assume first that our group MATH1686 is adjoint.
+The case of an arbitrary connected reductive group reduces to the adjoint case as argued in §REF260.
+Fix MATH1687 and eigenvalues MATH1688.
+Let MATH1689 be an irreducible local system.
+By REF261, there exists MATH1690 such that MATH1691 admits a lift to MATH1692 with MATH1693.
+Since MATH1694 has regular singularities, REF262 says that the oper necessarily defines an element of MATH1695 when restricted to each MATH1696.
+Thus, we may find coweights MATH1697 lying over MATH1698 such that MATH1699 admits a lift to MATH1700.
+Denote by MATH1701 the delta sheaf corresponding to some fixed lift of MATH1702.
+Let
+where MATH1704 is the functor given in §REF263.
+Recall that MATH1705 is MATH1706-linear.
+In particular, MATH1707 is a Hecke eigensheaf with eigenvalue MATH1708.
+Moreover, it follows from Proposition REF264 that MATH1709 is Whittaker-normalized in the sense that
+Suppose MATH1711, and let MATH1712 be the moduli of MATH1713-bundles with a reduction to MATH1714 at MATH1715.
+It is not difficult to show that MATH1716 kills anything pulled back via the forgetful map MATH1717.
+Suppose our local system MATH1718 above is unramified; i.e., monodromy-free.
+Then we have just constructed a Whittaker-normalized Hecke eigensheaf with MATH1719 as eigenvalue.
+However, we also know from the unramified story that there is a Hecke eigensheaf corresponding to MATH1720 on MATH1721.
+Since the latter is killed by MATH1722, these two Hecke eigensheaves have to be different (note, however, that we could have chosen a Whitaker functional that does not kill unramified Hecke eigensheaves, see Remark REF265).
+As such, in the tamely ramimified setting, one can have different Hecke eigensheaves associated to the same (irreducible) local system.
+This concludes the proof of Theorem REF266 in the adjoint case.
+We will now deduce the existence of Hecke eigensheaves associated to irreducible regular singular local systems by reduction to the adjoint case above.
+Let MATH1723 be an arbitrary reductive algebraic group, and let MATH1724 be an isogeny.
+This induces an isogeny of dual groups MATH1725.
+To distinguish, we write
+for the subgroups of MATH1727, respectively, defined in §REF267.
+Let MATH1728 be a character sheaf on the torus of MATH1729 for each MATH1730.
+These induce character sheaves on the groups (REF268).
+Let MATH1731 be a unital factorization category over MATH1732 and suppose moreover MATH1733 is equipped with a strong MATH1734-action over MATH1735.
+Then the category
+is also unital, and the independent category
+is equipped with a MATH1738-action with its external convolution structure, cf. §REF269.
+By Theorem REF270, we also obtain a MATH1739-action on MATH1740.
+Consider the category
+with its natural MATH1742-module structure.
+We similarly obtain an action
+We have a natural map
+Pulling back, we obtain an action
+Note that we have a natural MATH1746-linear map
+induced by pushing forward along MATH1748.
+In particular, we obtain a map
+The functor MATH1750 is MATH1751-linear.
+Before the proof, we need a preliminary lemma:
+The maps MATH1752, MATH1753 are linear for the natural actions of MATH1754 and MATH1755, respectively.
+Step 1.
+Let us prove the first assertion.
+Factor the functor in question as MATH1756, where the functors are given by pushforward along the evident maps.
+It suffices to show that the second functor is MATH1757-linear.
+Let MATH1758 be the kernel of MATH1759.
+Then we have an action MATH1760 that commutes with the action of MATH1761.
+In particular, we get an action of MATH1762 on MATH1763.
+Here, MATH1764 acts on MATH1765 by pushforward along the map MATH1766.
+Now observe that the action of MATH1767 on MATH1768 via the map MATH1769 coincides with the action induced by the equivalence (REF271) and the action MATH1770.
+Step 2.
+Next we prove the second assertion of the lemma.
+Suppose first that MATH1771.
+In exactly the same way as above, we see that the map MATH1772 is MATH1773-linear, where the latter acts on the left-hand side via the symmetric monoidal functor MATH1774, and on the right-hand side via MATH1775.
+As such, for each MATH1776, we obtain two nilpotent endomorphisms of the functor MATH1777.
+We need to show that these two nilpotent endomorphisms coincide (naturally in MATH1778).
+By construction of the functor REF272, this follows from the fact that pushforward along the map MATH1779, being a closed embedding, commutes with the nearby cycles construction of Gaitsgory REF273 for MATH1780 and MATH1781, respectively, compatibly with restriction of representations along MATH1782.
+For arbitrary MATH1783, we are reduced to the above case by construction of the functor in Theorem REF274.
+Alternatively, we may argue as in the case MATH1784 using the generalization of Gaitsgory's central sheaves construction to arbitrary eigenvalues appearing in REF275 (see also REF276, especially Proposition 5.28).
+Proof of Proposition REF277
+Note that MATH1785 and MATH1786 carry actions of MATH1787 over MATH1788 equipped with its pointwise monoidal structure.
+By definition, it suffices to show that the map
+is MATH1790-linear with this monoidal structure.
+Moreover, it suffices to consider the universal case where MATH1791.
+Note that in this case we have MATH1792.
+Step 1.
+For MATH1793, let
+We start by showing that the map
+is MATH1796-linear.
+Note that over a point MATH1797, the assertion is equivalent to the statement that the maps
+are linear for the natural actions of MATH1800 and MATH1801, respectively.
+This is the content of Lemma REF278.
+Over the entire space MATH1802, the assertion follows from the combinatorical description:
+where MATH1805 is the twisted arrows category (relative to MATH1806), see REF279.
+Step 2.
+Next, let us show that the map
+is MATH1808-linear.
+It suffices to consider the situation when MATH1809.
+In this case, the assertion becomes that the map
+is MATH1811-linear for any character sheaf MATH1812 on MATH1813 and hence follows from Lemma REF280.
+Step 3.
+Finally, we need to show that the map
+is MATH1815-linear.
+This follows from Step 1 and 2 above using the combinatorical description of MATH1816 appearing in REF281, which glues the category from its restriction to MATH1817 and MATH1818.
+Denote by MATH1819 the torus of MATH1820, respectively.
+Note that the unipotent radicals of the Borels of MATH1821 and MATH1822 coincide.
+Consider the natural map
+We get an induced functor
+Note that MATH1825 naturally acts on the right-hand side via the symmetric monoidal functor
+The functor MATH1827 is MATH1828-linear.
+It suffices to show that MATH1829 is MATH1830-linear, where MATH1831 acts on MATH1832 via the map (REF282).
+Let MATH1833, where MATH1834 is the prestack appearing in §REF283.
+Then MATH1835.
+Note that MATH1836 naturally factors as MATH1837.
+By Proposition REF284, the first map is MATH1838-linear.
+The second map is clearly MATH1839-linear and in particular MATH1840-linear.
+We are now in a position to prove the existence of Hecke eigensheaves for any reductive group.
+Let MATH1841 be a connected reductive algebraic group, and let MATH1842 be an irreducible regular singular MATH1843-local system on MATH1844.
+Then there exists a Whittaker-normalized Hecke eigensheaf with eigenalue MATH1845.
+\step First, we show that if MATH1846 is an isogeny, and the induced MATH1847-local system MATH1848 admits a Whittaker-normalized Hecke eigensheaf, then so does MATH1849.
+Let MATH1850 be the Whittaker-normalized Hecke eigensheaf corresponding to MATH1851.
+By definition, MATH1852 defines an object of the category MATH1853.
+Denote by MATH1854 the finite group given by the kernel of MATH1855.
+Since the restriction of MATH1856 to MATH1857 trivializes, we obtain an action MATH1858.
+We denote by MATH1859 the coinvariant category with respect to this action.
+Note that the functor MATH1860 factors through a fully faithful embedding MATH1861.
+Next, we claim that we have a natural equivalence MATH1862 MATH1863.
+Indeed, we have a monoidal equivalence MATH1864 exchanging convolution on the left-hand side with tensor product on the right-hand side.
+Here MATH1865 denotes the Cartier dual of MATH1866.
+The isogeny MATH1867 induces a map MATH1868.
+In particular, we get a map MATH1869.
+Pulling back, we obtain an action MATH1870.
+By Theorem REF285 below, this action coincides with (REF286) under the equivalence (REF287).
+This proves the equivalence (REF288).
+Denote by MATH1871 (resp. MATH1872) the Whittaker coefficient functor for MATH1873 (resp. MATH1874) defined in §REF289.
+By construction, the composition MATH1875 MATH1876 coincides with MATH1877 MATH1878, where the first functor is given by pushforward along MATH1879.
+It now follows from Corollary REF290 that the image of MATH1880 under the embedding (REF291) is a Whittaker-normalized Hecke eigensheaf with eigenvalue MATH1881.
+\step First, let MATH1882 be a semisimple algebraic group.
+Combining Step 1 and the existence of Hecke eigensheaves for adjoint groups, we deduce the existence of a Hecke eigensheaf for MATH1883 in this case.
+Finally, let MATH1884 be arbitrary and consider the isogeny MATH1885.
+Since we know the existence of Hecke eigensheaves for the group MATH1886, we are done by Step 1.
+In the above proof, we used the following result of Gaitsgory-Raskin:
+The two natural actions MATH1887, the first coming from the geometry of MATH1888, the second from the Hecke action and (REF292), coincide.
+Let MATH1889 be the Hecke eigensheaf constructed in the proof of Theorem REF293.
+It follows from Corollary REF294 that the pullback of MATH1890 to any quasi-compact open substack MATH1891 is compact.
+In this subsection, we establish a relationship between automorphic and spectral rigidity as described in §REF295.
+The main goal is to prove Theorem REF296.
+The proof is an easy consequence of the existence of Hecke eigensheaves associated to regular singular irreducible local systems together with the results of REF297.
+For a parabolic subgroup MATH1892, we denote by MATH1893 the parahoric subgroup defined as the preimage of MATH1894 under the evaluation at MATH1895:
+For a dual parabolic MATH1897, the parahoric MATH1898 is defined similarly.
+Let us denote by a tamely ramified geometric automorphic datum a tuple:
+MATH1899 a rank 1 character sheaf on MATH1900.
+A collection MATH1901, where MATH1902 is a parabolic subgroup.
+A collection MATH1903 of rank 1 character sheaves on MATH1904.
+We also denote by MATH1905 the induced character sheaf on MATH1906.
+Note that MATH1907 is pulled back from a character sheaf on MATH1908, where MATH1909 denotes the Levi subgroup of MATH1910.
+Recall that we say a local system MATH1911 is afforded by the geometric automorphic datum MATH1912 if there exists a non-zero Hecke eigensheaf in the category
+with eigenvalue MATH1914.
+Let MATH1915 be the MATH1916-points of MATH1917 determined by MATH1918, and let MATH1919 be the abelianization of MATH1920.
+Write
+where the right-hand side is defined in §REF298.
+We write MATH1922 for the open substack of MATH1923 whose underlying local systems on MATH1924 are irreducible.
+We will prove:
+Let MATH1925 be an irreducible local system afforded by a tamely ramified geometric automorphic datum MATH1926.
+If MATH1927 is the only irreducible local system afforded by MATH1928, then MATH1929 has a single MATH1930-point.
+Similarly, if the datum MATH1931 only affords finitely many irreducible local systems, then MATH1932 is a disjoint union of finitely many connected components, each of which has a single MATH1933-point.
+We write MATH1934 for the Langlands dual groups of MATH1935.
+Note that MATH1936 corresponds to a MATH1937-point of MATH1938, the center of the MATH1939, which we similarly denote by MATH1940.
+Consider the moduli stack
+of MATH1942-local systems on the punctured disk whose underlying MATH1943-local system coincides with MATH1944.
+Proof of Theorem REF299.
+Step 1.
+Let MATH1945 be a tamely ramified geometric automorphic datum and suppose MATH1946 is the only local system on MATH1947 afforded by the datum.
+We want to show that MATH1948 defines the only MATH1949-point of MATH1950.
+Suppose MATH1951 is another MATH1952-point.
+We claim that MATH1953 and MATH1954 admit lifts to the stack
+When all MATH1956, this follows from the spectral decomposition, Theorem REF300, and REF301, which says that, up to cohomological shift, under Bezrukavnikov's equivalence of monoidal categories
+the constant sheaf MATH1958 goes to the structure sheaf of MATH1959.
+Here, MATH1960 denotes the nilpotent radical of MATH1961.
+In general, we need the statement of REF302 in the case when MATH1962.
+That is, if MATH1963 is a central element of a Levi MATH1964, we need to show that under the equivalence of Dhillon-Li-Yun-Zhu:
+the character sheaf MATH1966 corresponds (up to shifts) to the structure sheaf of
+If MATH1968 is central in MATH1969, the result is immediate from REF303.
+In general, the paper REF304 exhibits the category
+as a direct summand of MATH1971.
+Here, MATH1972 is the group defined as the connected component of the centralizer in MATH1973 of the element MATH1974 in MATH1975 defining MATH1976, and MATH1977 denotes the Iwahori subgroup of MATH1978.
+In particular, MATH1979 is a central element of MATH1980.
+It follows from the construction REF305 that under the inclusion MATH1981, the sheaf MATH1982 goes to MATH1983.
+Since the corresponding assertion on the spectral side is immediate, we are reduced to MATH1984, which we considered above.
+Step 2.
+Let MATH1985 be the Hecke eigensheaf corresponding to MATH1986 guaranteed by Theorem REF306.
+From the spectral decomposition, it follows that MATH1987 lies in the cocompletion of the image of the map
+By the generalization of REF307 to general MATH1989 described in Step 1, it follows that MATH1990 lies in the cocompletion of the image of the action map
+In particular, we may find MATH1993 such that
+is non-zero.
+Then (REF308) is a Hecke eigensheaf with eigenvalue MATH1995.
+By assumption, this forces MATH1996.
+Thus, MATH1997 only has one MATH1998-point.
+Step 3.
+Finally, suppose the datum MATH1999 affords finitely many local systems (with MATH2000 being one of them).
+We want to show that MATH2001 is a disjoint union of finitely many stacky points.
+First, let us show that MATH2002 only has finitely many MATH2003-points.
+This is an immediate consequence of the analysis above.
+Namely, we showed that if MATH2004, then MATH2005 is afforded by the datum MATH2006.
+Finally, as noted in Remark REF309, for any MATH2007, the corresponding embedding
+is closed.
+This implies that the connected components of MATH2009 are in bijection with MATH2010.
+While convenient, it is not necessary to use the spectral decomposition in the above argument.
+Namely, using REF312 (and Conjecture REF310), it follows from the construction of Hecke eigensheaves in §REF311 that for two irreducible local systems with the same local monodromies and abelianization, one is afforded by a given geometric automorphic datum if and only if the other one is.
+In this section, we prove Theorem REF313.
+The main inputs are the spectral decomposition given by Theorem REF314 and the existence of Hecke eigensheaves associated to irreducible regular singular local systems.
+Let MATH2011 be a smooth variety.
+We let MATH2012 be the category of D-modules on MATH2013 whose singular support is contained in the zero section of MATH2014.
+In other words, MATH2015 is the category of D-modules MATH2016 such that each MATH2017 is a filtered colimit of vector bundles with a flat connection.
+The category MATH2018 carries a natural t-structure making the inclusion MATH2019 t-exact.
+We will refer to coherent D-modules MATH2020 as local systems on MATH2021.
+Recall the usual notion of an irreducible local system on a smooth variety being motivic.
+Let MATH2022 be a smooth variety, and let MATH2023 be an irreducible local system.
+We say that MATH2024 is motivic if there exists a smooth Zariski-open dense subscheme MATH2025 and a smooth proper family MATH2026 such that MATH2027 appears as a subquotient of MATH2028 for some MATH2029.
+In other words, an irreducible local system is motivic if on a smooth Zariski-dense open subset MATH2030, the restriction of MATH2031 to MATH2032 appears in the Gauss-Manin connection corresponding to a smooth proper family.
+It follows from a combination of Chow's lemma and the decomposition theorem that we may take the family to be projective instead of proper.
+If we require that the motivic local systems extend to MATH2033; that is, requiring MATH2034 in the above definition, one obtains an a priori stronger notion of being motivic.
+Our main theorem does not show that irreducible rigid local systems on curves with quasi-unipotent monodromies and torsion abelianization are motivic in this stronger sense.
+Next, we need to extend the definition of being to motivic to irreducible holonomic D-modules in general.
+Let MATH2035 be a (possibly singular) variety, and let MATH2036 be an irreducible holonomic D-module.
+Write MATH2037 for some smooth locally closed subvariety MATH2038 and some irreducible local system MATH2039 on MATH2040.
+We say that MATH2041 is motivic if MATH2042 is motivic in the sense of Definition REF315.
+For a variety MATH2043, we let MATH2044 be the category of D-modules MATH2045 such that any irreducible subquotient MATH2046 of MATH2047 is motivic in the above sense.
+Note that MATH2048 is closed under finite colimits, shifts, and taking subobjects.
+For MATH2049, we say that MATH2050 is a subquotient of MATH2051 if MATH2052 is a subquotient of MATH2053 for some MATH2054.
+Henceforth, we assume all algebraic stacks (in the sense of REF316) are locally of finite type.
+For such an algebraic stack MATH2055, we let MATH2056 be the category consisting of MATH2057 such that for any smooth surjective map from a variety MATH2058, MATH2059 lies in MATH2060.
+Since the pullback of a motivic D-module by any map between varieties is motivic (cf. Lemma REF317 below), this definition extends the notion for varieties.
+We refer to MATH2061 as the category of motivic D-modules on MATH2062.
+The category MATH2063 is closed under filtered colimits.
+By definition, we are reduced to the case when MATH2064 is a variety.
+Thus, let MATH2065 be a family of motivic D-modules, and let MATH2066.
+Since the t-structure on MATH2067 is compatible with filtered colimits (see REF318), we may assume that each MATH2068 is in the heart of the t-structure on MATH2069.
+Then the lemma follows from the fact that if we have a triangle MATH2070, where MATH2071 and MATH2072 are motivic, then so is MATH2073.
+Recall (cf. REF319) that a D-module MATH2074 is called coherent if for any smooth map from an affine scheme MATH2075, the sheaf MATH2076 is compact.
+In this case, the Verdier dual MATH2077 is also coherent.
+Let MATH2078 be coherent.
+Then MATH2079 is motivic.
+Let MATH2080 be a smooth surjective map with MATH2081 affine.
+By definition of MATH2082, we need to check that MATH2083 lies in MATH2084.
+By REF320, we have MATH2085.
+Since MATH2086 is smooth, the functors MATH2087 and MATH2088 agree up to a cohomological shift (on each connected component of MATH2089).
+Thus, we are reduced to the case when MATH2090 is a variety.
+The functor MATH2091 is t-exact, and so we may assume that MATH2092 is irreducible.
+Write MATH2093 for some local system MATH2094 on a smooth locally closed subscheme MATH2095 that appears in the cohomology of a smooth proper family MATH2096.
+Then MATH2097.
+Since MATH2098 also appears in the cohomology of the family MATH2099, this finishes the lemma.
+The goal of this subsection is to prove that the categories of motivic D-modules are stable under sheaf-theoretic operations.
+For a schematic and quasi-compact map MATH2100, the categories of motivic D-modules are stable under the six functors MATH2101.
+Let us start by observing the following:
+Let MATH2102 be a schematic and quasi-compact map of algebraic stacks.
+To prove Proposition REF321, we may assume that MATH2103 and MATH2104 are varieties.
+It is clear that the functor MATH2105 preserves motivic objects in general.
+For the functor MATH2106, this is the content of Lemma REF322.
+Thus, we need to prove that the functors MATH2107 preserve motivic objects assuming Proposition REF323 holds for maps between varieties.
+Let MATH2108 be a smooth surjective map with MATH2109 a variety.
+Form the Cartesian diagram MATH2110
+Note that MATH2111 is a variety because MATH2112 is schematic and quasi-compact.
+\step For MATH2113, let us start by proving that MATH2114 is motivic.
+We need to check that MATH2115 lies in MATH2116.
+By base-change, we have MATH2117.
+Since MATH2118 is motivic by definition, we have MATH2119, since MATH2120 and MATH2121 are varieties.
+In exactly the same way, one proves that MATH2122 (whenever defined) preserves motivic objects if this is the case for maps between varieties.
+\step Next, let us prove that MATH2123.
+By assumption, we know that MATH2124.
+By definition, we need to check that for any smooth surjective map MATH2125 with MATH2126 a variety, we have MATH2127.
+Form the Cartesian diagram MATH2128
+Since MATH2129 is smooth and surjective, it suffices to check that MATH2130 is motivic, cf. REF324.
+However, this follows from the fact that MATH2131 is a map of varieties.
+The same argument shows that MATH2132 preserves motivic objects.
+To prove Proposition REF325, we will consider pushforwards and pullbacks independently.
+Let us begin by proving that pushforwards preserve motivicity.
+We divide the proof of Proposition REF326 into three parts.
+Let MATH2133 be a map of varieties.
+Then MATH2134 is motivic.
+We may assume that MATH2135 is dominant.
+Indeed, if not, we replace MATH2136 by MATH2137 and use that pushforward along closed embeddings preserve motivic sheaves.
+We induct on MATH2138, the case MATH2139 being trivial, and assume that MATH2140 is connected.
+\step Assume first that MATH2141 is smooth and that MATH2142 is proper.
+Since MATH2143 is dominant, MATH2144 is irreducible.
+Thus, let MATH2145 be an irreducible subquotient of MATH2146.
+By the decomposition theorem, MATH2147 is a direct summand of MATH2148 (up to shifts).
+Let MATH2149 be a smooth connected locally closed subscheme such that MATH2150 for some irreducible local system MATH2151 on MATH2152.
+If MATH2153 is a proper subscheme of MATH2154, let MATH2155.
+Then MATH2156 is a direct summand of MATH2157.
+Since MATH2158, this forces MATH2159 to be motivic by the induction hypothesis.
+Thus, we may assume that MATH2160 is a smooth Zariski-dense open subscheme.
+Further restricting to the smooth locus of MATH2161, we may assume that MATH2162 itself is smooth and that MATH2163.
+In this case, MATH2164 is a dominant map between smooth varieties, and so there exists some non-empty smooth open MATH2165 (automatically dense by irreducibility of MATH2166) such that MATH2167 is smooth over MATH2168.
+Hence MATH2169 occurs in the cohomology of a smooth and proper family.
+\step Assume in this step that MATH2170 is smooth but MATH2171 is not necessarily proper.
+By Nagata's compactification theorem, we may factor MATH2172 as MATH2173 where MATH2174 is proper and MATH2175 is an open embedding.
+Denote by MATH2176.
+We have a triangle MATH2177.
+Here, we have used that MATH2178 is smooth so that MATH2179.
+Choose a resolution of singularities MATH2180.
+By the decomposition theorem, MATH2181 occurs as a direct summand of MATH2182 up to shifts.
+Denoting by MATH2183, we similarly see that MATH2184 occurs as a direct summand of MATH2185.
+Since MATH2186, it follows that MATH2187 lies in MATH2188 by the induction hypothesis.
+From (REF327), we conclude that MATH2189 is motivic if and only if MATH2190 is motivic.
+However, MATH2191 is proper and MATH2192 is smooth, and so the latter is motivic by Step 1 above.
+\step Finally, consider the arbitrary case.
+Let MATH2193 be the smooth locus and MATH2194 the complement.
+We have a triangle MATH2195.
+The sheaf MATH2196 is motivic, since MATH2197.
+Moreover, since MATH2198 is smooth, the sheaf MATH2199 is motivic by Step 2.
+Thus, MATH2200 is motivic as well.
+Let MATH2201 be a map of varieties.
+Then MATH2202 sends MATH2203 to MATH2204.
+We induct on MATH2205 and assume that MATH2206 is connected.
+\step Let MATH2207 be irreducible and motivic.
+Let MATH2208 be a smooth connected locally closed subscheme such that MATH2209 for some motivic local system MATH2210 on MATH2211.
+Replacing MATH2212 by a smooth open subscheme, we may assume that MATH2213 occurs in the cohomology of a smooth proper family MATH2214.
+Moreover, replacing MATH2215 by MATH2216, we may assume that MATH2217 is Zariski-dense and open.
+Let MATH2218 be the complement.
+We have a triangle MATH2219.
+Note that MATH2220 is motivic.
+Indeed, by the decomposition theorem, MATH2221 is a direct summand of MATH2222 (up to shifts), and the latter is motivic by Lemma REF328.
+Thus, it follows from the above triangle that MATH2223 is motivic.
+By the induction hypothesis, so is MATH2224.
+Similarly, MATH2225 is motivic by Lemma REF329 since it occurs as a direct summand of MATH2226.
+From the triangle MATH2227, we conclude that MATH2228 is motivic as well.
+\step If MATH2229 is bounded from below, we may write MATH2230 as a filtered colimit of its irreducible subquotients.
+By Step 1 and Lemma REF330, MATH2231 is motivic in this case.
+Finally, let MATH2232 be arbitrary.
+Let MATH2233 be an irreducible subquotient of MATH2234 for some MATH2235.
+By REF331, there exists MATH2236 such that MATH2237 is an irreducible subquotient of MATH2238.
+Since MATH2239 is bounded from below, the lemma follows.
+Next, we prove that MATH2240-pullback preserves the property of being motivic.
+Let MATH2241 be a map of varieties.
+Then MATH2242 sends MATH2243 to MATH2244.
+We induct on MATH2245 and assume that MATH2246 is connected.
+Note that for MATH2247, the statement becomes that MATH2248 is motivic.
+This is a particular case of Lemma REF332.
+\step Assume first that MATH2249 is an irreducible D-module.
+Write MATH2250, where MATH2251 is a smooth locally closed subscheme, and MATH2252 is a local system on MATH2253 appearing in the cohomology of a smooth proper family MATH2254.
+Replacing MATH2255 by MATH2256, we may assume that MATH2257 is a Zariski-dense and open in MATH2258.
+We need to show that MATH2259 lies in MATH2260.
+Let MATH2261 be the complement of MATH2262.
+We have a triangle MATH2263.
+By Lemma REF333, we see that MATH2264 is motivic.
+Hence, so are the sheaves MATH2265 and MATH2266.
+Note that MATH2267.
+Applying base-change along the diagram MATH2268 it follows that MATH2269 is motivic by the induction hypothesis.
+From the Decomposition Theorem, the sheaf MATH2270 is a direct summand of MATH2271 and hence motivic by base-change and Lemma REF334.
+Moreover, from the triangle MATH2272, we conclude that MATH2273 is motivic as well.
+\step Next, if MATH2274 is bounded from below, we may write MATH2275 as a filtered colimit of its irreducible subquotients.
+Thus, MATH2276 is motivic by Step 1 and Lemma REF335.
+Finally, let MATH2277 be arbitrary.
+Let MATH2278 be an irreducible subquotient of MATH2279 for some MATH2280.
+As in the proof of REF336, there exists some MATH2281 such that MATH2282 is a subquotient of the sheaf MATH2283.
+Since MATH2284 is bounded from below, the lemma follows.
+Proof of Proposition REF337
+We know that MATH2285-pushforward and MATH2286-pullback of maps between varieties preserve the property of being motivic.
+By Lemma REF338, so does Verdier duality.
+Thus, we see that MATH2287-pushforward and MATH2288-pullback of maps between varieties similarly preserve motivic sheaves.
+Thus, we conclude by Lemma REF339.
+In this subsection, we prove Theorem REF340.
+Let MATH2289 be a smooth projective curve and MATH2290 a finite set of MATH2291-points of MATH2292.
+Let MATH2293 be an irreducible regular singular rigid MATH2294-local system on MATH2295 with quasi-unipotent monodromy around each MATH2296.
+Moreover, assume that the abelianization MATH2297 of MATH2298 (i.e. the image of MATH2299 under MATH2300) is torsion.
+For each MATH2301, let MATH2302 be the eigenvalue of the residue of MATH2303 around MATH2304.
+We similarly write MATH2305 for the corresponding character sheaf on MATH2306.
+The assumption that the monodromies are quasi-unipotent forces MATH2307 to have finite order; that is, MATH2308 is trivial for some MATH2309.
+In particular, the local system MATH2310 is motivic.
+We remind that we let MATH2311 be the restriction of MATH2312 to MATH2313.
+Write
+for the character sheaf corresponding to the abelianization MATH2315 (see §REF341 for details).
+The assumption that MATH2316 is torsion similarly forces MATH2317 to have finite order, and hence to be motivic.
+By definition of rigidity (see Section REF342), there exist MATH2318 such that MATH2319 defines an isolated point in the stack
+We remind that
+Recall the notation of Section REF343.
+By (REF344), we have an action
+This induces an action
+where the action MATH2324 is induced by the point
+Let MATH2326 be the non-zero Hecke eigensheaf with eigenvalue MATH2327 guaranteed by Theorem REF345.
+By definition, we have:
+Let us briefly introduce some notation needed in the proof of Theorem REF346 below.
+For a MATH2329-point MATH2330, we denote by MATH2331 the corresponding!-delta sheaf.
+Write
+where MATH2333 denotes the partially defined left adjoint to the forgetful functor
+We emphasize that MATH2335 is very concretely described.
+For example if each MATH2336, then MATH2337 is given by MATH2338-pushforward of MATH2339 along the map MATH2340 given by acting on MATH2341.
+In general, MATH2342 will be a twisted version of such a pushforward.
+It follows from the above description that MATH2343 is motivic (when considered an object of MATH2344), since MATH2345 and MATH2346 are motivic.
+We will show:
+There exists a motivic Hecke eigensheaf MATH2347 with eigenvalue MATH2348.
+\step Denote by MATH2349 the endofunctor MATH2350 MATH2351 induced by pull-push along MATH2352.
+By Remark REF347, we may find MATH2353 such that the MATH2354-fiber of the Hecke eigensheaf MATH2355 (considered as an object of MATH2356) at MATH2357 is non-zero.
+By adjunction, we have MATH2358.
+\step The key point (and the only time we use the rigidity assumption) is that MATH2359 defines an isolated point in MATH2360, and so it follows from (REF348) that we have a decomposition MATH2361, where MATH2362 is a Hecke eigensheaf with eigenvalue MATH2363.
+We claim that MATH2364 is non-zero.
+Indeed, MATH2365, and the latter is non-zero by (REF349) and (REF350).
+\step Finally, we claim that MATH2366 is motivic.
+Since MATH2367 is motivic, we just need to show that the endofunctor MATH2368 from Step 1 preserves motivic objects.
+The latter is simply given by convolution with an object of the category MATH2369.
+It follows from Proposition REF351 and Lemma REF352 that convolution with an object of the category MATH2370 preserves motivic objects.
+We are now in a position to prove the main theorem of this paper.
+Proof of Theorem REF353.
+Let MATH2371 be as in Theorem REF354, and let MATH2372 be a finite-dimensional MATH2373-representation.
+We need to check that MATH2374 lies in MATH2375, where MATH2376.
+Let
+be the global Hecke functor associated to MATH2378.
+By Proposition REF355, we know that MATH2379 is motivic.
+Since
+it follows that MATH2381.
+Indeed, let MATH2382 be a MATH2383-point where the MATH2384-fiber of MATH2385 does not vanish.
+Pulling back MATH2386 along MATH2387, we see that MATH2388 by Proposition REF356.
+In this section, we recall Gaitsgory's description of the moduli stack of local systems on the punctured disk as a mapping stack, cf. REF357.
+See also REF358.
+Let MATH2389 be the punctured disk at MATH2390, cf. §REF359.
+One would like to say that MATH2391 can be realized as:
+However, since the prestack MATH2393 produces something non-sensical, this is not the right thing to do.
+By non-sensical, we mean that the commutative diagram
+is not Cartesian.
+The same problem occurs for MATH2395.
+Instead, Gaitsgory defines a prestack MATH2396, which we recall below, that does fit into a Cartesian diagram
+Let MATH2398 be a test scheme and consider a map MATH2399.
+Let MATH2400 be the Čech nerve of the map MATH2401.
+That is, the simplicial prestack:
+Here, MATH2403 identifies with the formal completion of MATH2404 along the diagonal.
+Similarly, MATH2405 identifies with the formal completion of MATH2406 along the diagonal etc.
+We denote by MATH2407 the MATH2408'th order neighbourhood of MATH2409 along its diagonal, and by MATH2410 the pullback of MATH2411 to the MATH2412'th order neighbourhoods.
+Form the new simplicial prestack
+We denote by MATH2414 the further pullback of (REF360) to MATH2415.
+Recall the affinization procedure in Section REF361.
+Apply this to MATH2416 to obtain a simplicial affine scheme
+Note that MATH2418.
+In particular,
+identifies with the formal completion of MATH2420 along MATH2421.
+We claim that the canonical map of simplicial prestacks
+factors through a map
+This is immediate if MATH2424 is affine, since then MATH2425 is an affine scheme.
+In general, this still holds on very general grounds by REF362.
+We put
+It follows from the construction (see REF363) that we have
+Let MATH2428 be a finite set, and let MATH2429.
+Let MATH2430 be a map.
+We will consider the corresponding adic disk with punctures along MATH2431:
+When MATH2433, we simply write
+We similarly have
+For MATH2436, we may consider the mapping prestack
+Here, MATH2438 denotes the prestack quotient; that is, we do not apply étale sheafification to the quotient.
+We have the following lemma in REF364:
+There is a canonical map MATH2439 that becomes an isomorphism after étale sheafification of the left-hand side.
+Define the prestack
+over MATH2441 as follows.
+For a test scheme MATH2442, MATH2443 and a map MATH2444, the datum of a lift to MATH2445 is given by an element of the groupoid
+Here, we consider MATH2447 as a prestack quotient as above.
+Hence for MATH2448, the fiber of MATH2449 at MATH2450 is
+We let
+be the étale sheafification of MATH2453.
+Thus, the fiber of MATH2454 at MATH2455 is
+whereas the fiber at MATH2457 is
+We let
+Write
+Let
+denote its stack of horizontal sections.
+Note that we have a natural map
+given by restricting the section to MATH2463.
+The map (REF365) is an isomorphism.
+Let us provide an inverse map to (REF366).
+Let MATH2464 be a map with MATH2465 affine.
+We need to provide a naural map MATH2466 over MATH2467.
+Thus, let MATH2468 be a map with MATH2469 affine.
+Let MATH2470 be the induced map.
+By construction, we have a map MATH2471, where the last map comes from MATH2472.
+For (REF367) to define a map MATH2473, we need to show that the induced MATH2474-bundle on MATH2475 is étale-locally on MATH2476 trivial when restricted to MATH2477 (here, MATH2478).
+However, this follows from Lemma REF368.
+Next, let
+be a monomorphism of prestacks for each MATH2480.
+Define
+to be the prestack whose MATH2482-points parametrize maps MATH2483 such that the induced map
+factors through
+We let
+The following is a formal consequence of Lemma REF369:
+The natural map MATH2487 is an isomorphism of prestacks.
+In particular, taking MATH2488, we write
+for the resulting prestack (REF370).
+Thus, we get:
+The natural map MATH2490 is an isomorphism.

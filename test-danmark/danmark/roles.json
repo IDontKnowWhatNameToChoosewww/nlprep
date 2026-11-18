@@ -1,0 +1,571 @@
+{
+  "summary": {
+    "candidates": 79,
+    "sentences": 66,
+    "answered": 77,
+    "changed": 49,
+    "unsure": 6,
+    "groups_with_conflicting_answers": {
+      "let | = | Let <> be the complement.": [
+        "constraint",
+        "proposition"
+      ],
+      "let | = | Let <>.": [
+        "constraint",
+        "proposition"
+      ]
+    }
+  },
+  "allowed_answers": [
+    "constraint",
+    "proposition",
+    "unsure"
+  ],
+  "roles": {
+    "MATH38": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Denote by MATH36 the Langlands dual group of MATH37, <<MATH38>> the dual Borel subgroup",
+      "formula": "\\check{B}\\subseteq \\check{G}"
+    },
+    "MATH39": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Denote by MATH36 the Langlands dual group of MATH37, MATH38 the dual Borel subgroup, and <<MATH39>> its unipotent radical",
+      "formula": "\\check{N}\\subseteq \\check{B}"
+    },
+    "MATH47": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "We write MATH43 for the stack parametrizing MATH44-bundles on MATH45 equipped with a reduction to MATH46 on <<MATH47>>",
+      "formula": "S\\subseteq X"
+    },
+    "MATH123": {
+      "role_now": "constraint",
+      "final": null,
+      "source": "manual",
+      "introducer": "for each",
+      "formula": "x\\in S",
+      "unsure": true
+    },
+    "MATH126": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "Write ... for",
+      "formula": "I_{\\check{P}_x}\\subseteq \\check{G}(O_x)"
+    },
+    "MATH127": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Suppose we are given",
+      "formula": "\\chi_x\\in Z(M_x)"
+    },
+    "MATH130": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "let",
+      "formula": "\\operatorname{LocSys}_{P_x}(\\overset{\\circ}{D}_x)_{\\chi_x}=\\operatorname{LocSys}_{P_x}(\\overset{\\circ}{D}_x)\\underset{\\operatorname{LocSys}_{M_x}(\\overset{\\circ}{D}_x)}{\\times} \\lbrace \\chi_x\\rbrace/M_x"
+    },
+    "MATH141": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "whose fiber at",
+      "formula": "x'\\sqcup S\\subseteq X(k)"
+    },
+    "MATH205": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "M_{\\sigma}^{\\operatorname{irr}}\\subseteq M_{\\sigma}"
+    },
+    "MATH226": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "consider the",
+      "formula": "\\rho(\\omega_X(S))\\in \\operatorname{Bun}_{\\check{T}}(X)"
+    },
+    "MATH247": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let ... be the Hecke eigensheaf with eigenvalue MATH248 guaranteed by Theorem REF43",
+      "formula": "{\\mathcal F}_{\\sigma}\\in D(\\operatorname{Bun}_{\\check{G},\\check{N}}(X,S))^{\\check{T}_S,\\chi_S}"
+    },
+    "MATH254": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Denote by ... the MATH255-delta sheaf corresponding to MATH256",
+      "formula": "\\delta_{{\\mathscr P}}={\\mathscr P}_!({\\mathbb C})\\in D(\\operatorname{Bun}_{\\check{G},\\check{N}}(X,S))"
+    },
+    "MATH344": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "We choose a torus and a Borel",
+      "formula": "T\\subseteq B"
+    },
+    "MATH346": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "so that",
+      "formula": "B^{-}\\cap B=T"
+    },
+    "MATH349": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "Denote by",
+      "formula": "{\\mathfrak g}=\\operatorname{Lie}(G), {\\mathfrak b}=\\operatorname{Lie}(B), {\\mathfrak t}=\\operatorname{Lie}(T)"
+    },
+    "MATH357": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "\\widetilde{W}^{\\operatorname{aff}}=X_{\\bullet}(T)\\rtimes W"
+    },
+    "MATH375": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Suppose",
+      "formula": "x\\in X(k)"
+    },
+    "MATH414": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "We let",
+      "formula": "\\operatorname{QLisse}(\\overset{\\circ}{D})=\\operatorname{Ind}(\\operatorname{Lisse}(\\overset{\\circ}{D}))"
+    },
+    "MATH468": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "\\lambda\\in {\\mathfrak t}"
+    },
+    "MATH476": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "S=\\operatorname{Spec}(A)"
+    },
+    "MATH479": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "on",
+      "formula": "S\\widehat{\\times} D=\\operatorname{Spf}(A[[t]])"
+    },
+    "MATH508": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Denote by",
+      "formula": "{\\mathcal K}_i(S)=\\operatorname{Ker}(\\operatorname{Hom}(\\operatorname{Spf}(A[[t]]),G)\\rightarrow \\operatorname{Hom}(\\operatorname{Spec}(A[[t]]/(t^i)),G))\\subseteq G(O)(S)"
+    },
+    "MATH526": {
+      "role_now": "constraint",
+      "final": null,
+      "source": "manual",
+      "introducer": "We let",
+      "formula": "g_i=\\operatorname{exp}(t^iB_i)",
+      "unsure": true
+    },
+    "MATH527": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "for a suitable",
+      "formula": "B_i\\in A\\otimes {\\mathfrak g}"
+    },
+    "MATH533": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "\\Gamma_{-1}\\in \\lambda+A\\otimes {\\mathfrak n}"
+    },
+    "MATH534": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "with",
+      "formula": "\\lambda\\in{\\mathfrak t}(k)"
+    },
+    "MATH575": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "let",
+      "formula": "S\\subseteq X(k)"
+    },
+    "MATH577": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "let",
+      "formula": "U=X-S"
+    },
+    "MATH632": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "x\\in S"
+    },
+    "MATH651": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Choose eigenvalues",
+      "formula": "\\chi_x\\in {\\mathfrak t}//\\widetilde{W}^{\\operatorname{aff}}"
+    },
+    "MATH652": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "for all",
+      "formula": "x\\in S"
+    },
+    "MATH686": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "Let <<MATH686>> be the abelianization of MATH687.",
+      "formula": "G^{\\operatorname{ab}}=G/[G,G]"
+    },
+    "MATH805": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "\\chi \\in {\\mathfrak t}/X_{\\bullet}(T)"
+    },
+    "MATH820": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "evaluating at",
+      "formula": "t=0"
+    },
+    "MATH996": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "S\\subseteq \\underline{x}\\subseteq X(k)"
+    },
+    "MATH1306": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "j:V\\subseteq \\operatorname{Bun}_{\\check{G},\\check{N}}(X,S)"
+    },
+    "MATH1314": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "\\kappa=\\operatorname{crit}"
+    },
+    "MATH1325": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "V\\subseteq \\operatorname{Bun}_{\\check{G},\\check{N}}(X,S)"
+    },
+    "MATH1326": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "let",
+      "formula": "{\\mathcal F}\\in D(V)"
+    },
+    "MATH1327": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "{\\mathcal K}\\in\\operatorname{QCoh}((\\operatorname{LocSys}_G(\\overset{\\circ}{D})_{\\chi_S}^{\\operatorname{RS}})_{\\operatorname{Ran},S})"
+    },
+    "MATH1405": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "\\chi\\in{\\mathfrak t}"
+    },
+    "MATH1426": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "preserving the identification",
+      "formula": "(\\rho(\\omega_X(S))\\overset{\\check{T}}{\\times} \\check{B}^{-})/\\check{N}^{-}\\simeq \\rho(\\omega_X(S))"
+    },
+    "MATH1451": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "equipped with a reduction to MATH1450 on",
+      "formula": "S\\subseteq X"
+    },
+    "MATH1453": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "\\check{{\\mathfrak g}}^{\\omega(S)}=\\operatorname{Lie}(\\check{G}^{\\omega(S)})"
+    },
+    "MATH1588": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "U'=X\\setminus (T\\sqcup S)=U\\setminus T"
+    },
+    "MATH1660": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "parametrizing",
+      "formula": "\\underline{x}\\in (X_S^I)_{\\operatorname{dR}}"
+    },
+    "MATH1689": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "\\sigma\\in\\operatorname{LocSys}_G(U,\\chi_S)^{\\operatorname{irr}}(k)"
+    },
+    "MATH1701": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "Denote by",
+      "formula": "\\delta_{\\sigma}\\in \\operatorname{QCoh}(\\operatorname{Op}_{G,\\lambda_S}^{\\operatorname{RS}}(U')^{\\operatorname{mon-free}})"
+    },
+    "MATH1711": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Suppose",
+      "formula": "\\chi_S=0"
+    },
+    "MATH1730": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "for each",
+      "formula": "x\\in S"
+    },
+    "MATH1771": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Suppose first that",
+      "formula": "\\chi=0"
+    },
+    "MATH1833": {
+      "role_now": "proposition",
+      "final": null,
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "{\\mathscr C}=D(\\operatorname{Bun}_{\\check{G},\\operatorname{Ran}_{X,S}}^{\\infty})",
+      "unsure": true
+    },
+    "MATH1842": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "let",
+      "formula": "\\sigma\\in \\operatorname{LocSys}_G(U,\\chi_S)^{\\operatorname{irr}}"
+    },
+    "MATH1844": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "on",
+      "formula": "U=X-S"
+    },
+    "MATH1850": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "{\\mathcal F}_{\\sigma_H}\\in D(\\operatorname{Bun}_{\\check{H},\\check{N}}(X,S))^{\\check{T}_{H,S},\\chi_S}"
+    },
+    "MATH1985": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "{\\mathcal F}_{\\rho}\\in D(\\operatorname{Bun}_{\\check{G}}^{\\infty\\cdot S})^{(\\check{I}_S,\\chi_S),{\\mathscr L}}=D(\\operatorname{Bun}_{\\check{G},\\check{N}}(X,S))^{(\\check{T}_S,\\chi_S),{\\mathscr L}}"
+    },
+    "MATH2023": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "let",
+      "formula": "{\\mathscr L}\\in D_0(X)^{\\heartsuit}"
+    },
+    "MATH2036": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "let",
+      "formula": "{\\mathcal F}\\in D(X)^{\\heartsuit}"
+    },
+    "MATH2037": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "Write",
+      "formula": "{\\mathcal F}=i_{!*}({\\mathscr L})"
+    },
+    "MATH2078": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "{\\mathcal F}\\in D({\\mathscr Y})^{\\operatorname{mot}}"
+    },
+    "MATH2093": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Write ... for some local system",
+      "formula": "{\\mathcal F}=j_{!*}({\\mathscr L})"
+    },
+    "MATH2095": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "on a smooth locally closed subscheme",
+      "formula": "U\\subseteq Y"
+    },
+    "MATH2150": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "such that",
+      "formula": "{\\mathcal F}\\simeq (j')_{!*}({\\mathscr L})"
+    },
+    "MATH2176": {
+      "role_now": "proposition",
+      "final": null,
+      "source": "manual",
+      "introducer": "Denote by",
+      "formula": "i: Z=\\overline{X}\\setminus X\\hookrightarrow \\overline{X}",
+      "unsure": true
+    },
+    "MATH2194": {
+      "role_now": "proposition",
+      "final": null,
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "Z=X\\setminus X^{\\operatorname{sm}}",
+      "unsure": true
+    },
+    "MATH2209": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "such that",
+      "formula": "{\\mathcal F}\\simeq j_{!*}({\\mathscr L})"
+    },
+    "MATH2218": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "i: Z=X\\setminus U\\hookrightarrow X"
+    },
+    "MATH2235": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "for some",
+      "formula": "n\\in{\\mathbb Z}"
+    },
+    "MATH2250": {
+      "role_now": "proposition",
+      "final": "proposition",
+      "source": "manual",
+      "introducer": "Write",
+      "formula": "{\\mathcal F}=j_{!*}({\\mathscr L})"
+    },
+    "MATH2280": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "for some",
+      "formula": "n\\in {\\mathbb Z}"
+    },
+    "MATH2290": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let ... be a finite set of M-points of X(k)",
+      "formula": "S=\\lbrace x_1,...,x_n\\rbrace \\subseteq X(k)"
+    },
+    "MATH2295": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let U = X - S",
+      "formula": "U=X-S"
+    },
+    "MATH2296": {
+      "role_now": "constraint",
+      "final": null,
+      "source": "manual",
+      "introducer": "around each x_i in S",
+      "formula": "x_i\\in S",
+      "unsure": true
+    },
+    "MATH2390": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let MATH2389 be the punctured disk at",
+      "formula": "x\\in X"
+    },
+    "MATH2428": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "Let",
+      "formula": "S\\subseteq X(k)"
+    },
+    "MATH2429": {
+      "role_now": "constraint",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "let",
+      "formula": "U=X-S"
+    },
+    "MATH1108": {
+      "role_now": "proposition",
+      "final": "constraint",
+      "source": "manual",
+      "introducer": "whose fiber at",
+      "formula": "\\underline{x}\\subseteq \\operatorname{Ran}_{X,S}(k)"
+    }
+  }
+}
