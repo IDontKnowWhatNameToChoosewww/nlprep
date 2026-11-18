@@ -213,9 +213,9 @@ $\rm f(x)=0$  →  \mathrm{f}(\mathrm{x})=0     （top_relation 仍是 =）
 
 | | 改前 | 改后 |
 |:--|--:|--:|
-| 20 篇句数 | 12,234 | 12,233（−1，见下） |
+| 20 篇句数 | 12,234 | **12,234**（逐篇相同） |
 | 20 篇公式数 | 33,938 | **33,938** |
-| 20 篇带花括号的句子 | 60 | **59** |
+| 20 篇带花括号的句子 | 60 | **59**（少的那一条是 `1607.08880` 里的 `\mathcal{O}`，散文层现在把它当字体拆掉，是改善） |
 | goldbach 的 `W · E` 构造 | 3 条 | **0** |
 | `{\rm d}` 与变量 `d` | 合并 | 分开（`\mathrm{d}`） |
 | 保真门 | rc 0 | rc 0 |
@@ -232,9 +232,12 @@ $\rm f(x)=0$  →  \mathrm{f}(\mathrm{x})=0     （top_relation 仍是 =）
 | 无括号开关的作用域没停在公式末尾 | 一整页正文被包成 `\mathrm{To} \mathrm{prove} …`，display 全丢 | 扫描以**数学掩码**为界 |
 | 把 `\begin{equation}` 的参数当字母串 | `\begin{\mathrm{equation}}`，20 篇公式 −64 | `begin/end/text/ref…` 的参数原样复制 |
 | 组的括号被拆，命令失去参数 | `\subsubsection*{\bf Proof}` → `\subsubsection*Proof` 漏进句子 | 真带参数的命令（分节族、`\text` 族、`\mathop` 族）保留括号 |
+| 丢标记时吃空格 | `{taller}\bfseries Running` → `{taller}Running`，句点后的空白也丢，两句并成一句 | 只删标记和编码，不动空白 |
 
-**已知残留**：`1512.07573` 少 1 句——`…rooted trees.` 与后面的 `(We return…)` 之间
-原本的空格消失，两句并成一句。只此一处，20 篇其余不变；下次动这条线时先查这里。
+**残留已修（同日）**：`1512.07573` 少的那 1 句，原因是丢字体标记时把后面的空格一起吃了——
+`\begin{statement}{taller}\bfseries Running example…` 变成 `{taller}Running`，
+`…trees.} (We return` 变成 `trees.(We`，句点后没有空白，切分器就不认这个句界。
+标记现在只删自己和编码，空格保留；20 篇句数因此逐篇回到基线。
 
 ---
 

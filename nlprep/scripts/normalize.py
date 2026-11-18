@@ -1363,8 +1363,9 @@ class Normalizer:
                 code = (m.group(1) if m else "") or ""
                 j = m.end() if m else i + 1
                 if not in_math[i] or code not in self.CODE_TO_COMMAND:
-                    while j < n and text[j] == " ":
-                        j += 1
+                    # the marker goes, the space after it stays: a switch at the
+                    # end of an argument ("{taller}\bfseries Title") separates
+                    # two words, and eating the space glued them together
                     i = j
                     continue
                 tail = "".join(out[-24:])
