@@ -117,11 +117,50 @@ def from_roles(role_todo: str, out_path: str) -> int:
     return added
 
 
+
+#: kinds from a ledger that need a person: a strategy is undecided, or the
+#: source itself is broken  (GAPS.md section 6)
+STRATEGY_KINDS = {
+    "drop:footnote": ("footnote_strategy",
+                      "keep footnotes as their own unit, or accept the loss?"),
+}
+ERROR_KINDS = {
+    "human:source_error": ("source_error", ""),
+    "check:C7": ("source_error", "unbalanced braces in an inline formula"),
+}
+
+
+def from_issues(issues_path: str, out_path: str) -> int:
+    try:
+        doc = json.load(open(issues_path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    merge_into(out_path)
+    added = 0
+    for e in doc.get("entries") or []:
+        kind = e.get("kind") or ""
+        spec = STRATEGY_KINDS.get(kind) or ERROR_KINDS.get(kind)
+        if not spec:
+            continue
+        before = len(_ITEMS)
+        add(spec[0], "%s: %s" % (kind, e.get("where") or e.get("site") or ""),
+            source="issues.json", kind=kind)
+        added += len(_ITEMS) - before
+    write(out_path)
+    return added
+
+
+def _cli_from_issues(todo, out):
+    n = from_issues(todo, out)
+    print("human table: %d strategy/source item(s) -> %s" % (n, out))
+    return 0
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--from-names", nargs=2, metavar=("TODO", "OUT"))
     ap.add_argument("--from-roles", nargs=2, metavar=("TODO", "OUT"))
+    ap.add_argument("--from-issues", nargs=2, metavar=("ISSUES", "OUT"))
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
     if a.self_test:
@@ -134,6 +173,8 @@ def main(argv=None) -> int:
         n = from_roles(*a.from_roles)
         print("human table: %d role(s) -> %s" % (n, a.from_roles[1]))
         return 0
+    if a.from_issues:
+        return _cli_from_issues(*a.from_issues)
     ap.print_help()
     return 2
 

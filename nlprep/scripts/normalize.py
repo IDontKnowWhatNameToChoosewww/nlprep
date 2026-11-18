@@ -77,6 +77,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
+import issues as _issues
 import latex2nl as L  # noqa: E402  (same directory, shares the TeX helpers)
 
 DATA = os.path.join(os.path.dirname(HERE), "data")
@@ -780,7 +781,14 @@ class Normalizer:
         for cmd in self.BARE_ONE:
             # the name of the list says "bare one": one group, not three.
             # With three, {\color{red}{Main Theorem}} lost "Main Theorem".
+            before = len(body)
             body = self._drop_arg_cmd(body, cmd, limit=1)
+            gone = before - len(body)
+            if gone and cmd == "footnote":
+                # content leaves the paper here: the amount has to be visible
+                # until a person decides whether to keep it (GAPS.md D1)
+                _issues.record("drop:footnote", "normalize._drop_bare",
+                               where="", size=gone)
         for cmd in self.BARE_DROP:
             if cmd in self.FONT_SWITCH_SET:
                 # the marker carries a one-letter code for which switch it was:
@@ -1683,6 +1691,11 @@ class Normalizer:
 
         if cls == "float" or cls == "bibliography" or cls == "drop":
             self.stats["env_dropped:" + env] += 1
+            if cls == "float":
+                # a whole block goes; tabular and minipage hold content that a
+                # reader would miss (GAPS.md D2)
+                _issues.record("drop:float", "normalize._envs",
+                               where=env, size=len(inner))
             return "\n"
         if cls == "diagram":
             return self._stash_diagram(env, inner)
@@ -2584,6 +2597,8 @@ def main(argv: List[str] = None) -> int:
     ap.add_argument("--no-inputs", action="store_true",
                     help="do not inline \\input / \\include")
     ap.add_argument("--stats", help="write a JSON report here")
+    ap.add_argument("--issues", metavar="PATH", default="",
+                    help="write the ledger of let-throughs here")
     ap.add_argument("--check", action="store_true",
                     help="assert fixed point and closed vocabulary")
     ap.add_argument("--paper-id",
@@ -2623,6 +2638,10 @@ def main(argv: List[str] = None) -> int:
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:
             fh.write(out)
+    if args.issues:
+        _issues.write(args.issues)
+        print("issues written: %s" % args.issues)
+
     if args.stats:
         with open(args.stats, "w", encoding="utf-8") as fh:
             json.dump(report, fh, ensure_ascii=False, indent=2)

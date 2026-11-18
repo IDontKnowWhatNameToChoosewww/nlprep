@@ -37,7 +37,8 @@ mkdir -p "$OUT"
 pipeline() {
   step "normalize"
   $PY nlprep/scripts/normalize.py "$PAPER" -o "$OUT/normalized.tex" \
-      --stats "$OUT/normalize-stats.json" --paper-id "$NAME" || return 1
+      --stats "$OUT/normalize-stats.json" --paper-id "$NAME" \
+      --issues "$OUT/issues_normalize.json" || return 1
 
   step "latex2nl --canonical (applying the answers already on disk)"
   set -- --canonical --paper-id "$NAME"
@@ -49,7 +50,8 @@ pipeline() {
     set -- "$@" --merge-slot-answers "$OUT/slot_answers.json" \
                  --slot-table "$OUT/slot_roles.json"
   fi
-  $PY nlprep/scripts/latex2nl.py "$OUT/normalized.tex" -o "$OUT" "$@" || return 1
+  $PY nlprep/scripts/latex2nl.py "$OUT/normalized.tex" -o "$OUT" \
+      --issues "$OUT/issues_latex2nl.json" "$@" || return 1
 
   step "lexicon"
   set -- "$OUT/formulas.json" -o "$OUT/paper_lexicon.json" --paper-id "$NAME"
@@ -209,6 +211,9 @@ step "output checks (GAPS.md C1-C14)"
 $PY nlprep/scripts/verify_output.py "$OUT" --strict >"$OUT/output_checks.txt" 2>&1
 VO=$?
 tail -3 "$OUT/output_checks.txt"
+
+$PY nlprep/scripts/human.py --from-issues "$OUT/issues.json" \
+    "$OUT/human_todo.json" || true
 
 # an empty question file is not a pending question
 if [ -f "$OUT/human_todo.json" ]; then

@@ -249,6 +249,13 @@ def run(out: str, strict: bool) -> int:
                           where=h.get("where", ""), size=1)
         if gate == "hard":
             hard_hits += len(hits)
+    # the tools write their own ledgers; fold them in before writing
+    for name in sorted(os.listdir(out)):
+        if name.startswith("issues_") and name.endswith(".json"):
+            n = issues.merge_file(os.path.join(out, name))
+            if n:
+                print("merged %d entries from %s" % (n, name))
+
     payload = issues.write(os.path.join(out, "issues.json"),
                            {"checks": {n: len(h) for n, _g, h in checks}})
     print("\nissues written: %s" % os.path.join(out, "issues.json"))

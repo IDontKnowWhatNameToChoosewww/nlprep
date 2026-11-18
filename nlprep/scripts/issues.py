@@ -109,6 +109,32 @@ def write(path: str, extra: Optional[dict] = None) -> dict:
     return payload
 
 
+def merge_file(path: str) -> int:
+    """Fold entries written by another process (normalize, latex2nl) in."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return 0
+    added = 0
+    reg = registry()
+    for e in doc.get("entries") or []:
+        kind = e.get("kind")
+        if kind not in reg:
+            continue                      # never trust an unregistered kind
+        entry = {"kind": kind, "site": e.get("site", ""),
+                 "route": reg[kind].get("route", ""),
+                 "gate": reg[kind].get("gate", "none"),
+                 "where": (e.get("where") or "")[:200],
+                 "size": int(e.get("size") or 0)}
+        for k, v in e.items():
+            if k not in entry and k not in ("route", "gate"):
+                entry[k] = v
+        _ENTRIES.append(entry)
+        added += 1
+    return added
+
+
 def summary_line() -> str:
     c = counts()
     if not c:

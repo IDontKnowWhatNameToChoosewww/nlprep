@@ -51,6 +51,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import issues as _issues
 import json
 import os
 import re
@@ -2785,6 +2786,8 @@ class LatexToNL:
                 # 996 sentences raw, 1163 canonical, and the extra ones are
                 # exactly these).
                 if not re.search(r"[A-Za-z]{2,}", PLACEHOLDER_RE.sub(" ", sent)):
+                    _issues.record("drop:empty_sentence", "latex2nl._process_unit",
+                                   where=sent.strip()[:80], size=len(sent))
                     # the sentence is not prose, so it is dropped -- but its
                     # formulas stay in the table: mark them, and remember the
                     # last sentence that was kept, because formulas.json is not
@@ -4025,6 +4028,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         default=[],
                         help="extra .sty file; the ones loaded by the paper "
                              "from its own directory are read automatically")
+    parser.add_argument("--issues", metavar="PATH", default="",
+                        help="write the ledger of let-throughs here")
     parser.add_argument("--paper-id", metavar="ID", default="",
                         help="load this paper's name answers from data/name_answers.json")
     parser.add_argument("--canonical", action="store_true",
@@ -4072,6 +4077,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     )
     conv.canonical = bool(args.canonical)
     use_paper_id(args.paper_id)
+    if getattr(args, "issues", ""):
+        _issues.write(args.issues)
+        print("issues written: %s" % args.issues)
     result = conv.convert(tex)
     paths = write_outputs(result, args.out, write_tokens=not args.no_tok)
 

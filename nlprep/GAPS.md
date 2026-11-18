@@ -328,3 +328,31 @@ C14    hard     16     outside_vocabulary 的名字出现在句子里
 实测：`\step` 之类只出现在正文的名字被问到（`papers.<id>` 作答，`name_ignore` 生效）；空人工表被删除后 `run_paper.sh` 返回 0；`probe_human.py` 6 条、`run_all` **21/21**。
 
 仍留待第 4–6 步：D 组的删除量记账、死分支（J3/J6）、条件式（J1/J2）、宏表（M8）。
+
+### 第 4 步已实现（2026-11-18）
+
+删内容的每一处现在**先记账**，再交给人决定。
+
+| 项 | 改在 | 记录了什么 |
+|:--|:--|:--|
+| **D1** `\footnote` | `normalize._drop_bare` | `drop:footnote`，`size` = 删掉的字符数；策略问题进 `human_todo.json`（`footnote_strategy`） |
+| **D2** float 环境 | `normalize._envs` | `drop:float`，`where` = 环境名，`size` = 整块长度 |
+| **D7** 空句 | `latex2nl._process_unit` | `drop:empty_sentence`，`where` = 该句前 80 字 |
+| 账本落盘 | `normalize --issues`、`latex2nl --issues` | 各自写 `OUT/issues_normalize.json` / `issues_latex2nl.json`；`verify_output` 在写 `issues.json` 前合并 |
+| 人工表 | `human.py --from-issues` | 策略类（`drop:footnote`）与源文件错误进 `human_todo.json` |
+
+实测（最小输入：一句带脚注 + 一个 table）：
+
+```
+issues_normalize.json  counts {drop:footnote: 1, drop:float: 1}
+                       sizes  {drop:footnote: 39, drop:float: 78}
+issues.json            合并后同上
+human_todo.json        {footnote_strategy: 1}
+run_paper.sh           退出码 1（verify_formulas 报了丢内容，正是 D2 的代价）
+```
+
+`probe_dgroup.py` 7 条：脚注计数与体量、float 计数、账本合并、策略进人工表、运行报待答、无删除时不记。
+
+**下一步（第 5 步前的决定）**：`human_todo.json` 里现在有 `footnote_strategy`，
+需要人回答"脚注保留为单独单元还是接受删除"，回答后再改 D1；D2 的 `tabular`/`minipage`
+按 §3.1 的建议移到 `text_block`/`grid`。
