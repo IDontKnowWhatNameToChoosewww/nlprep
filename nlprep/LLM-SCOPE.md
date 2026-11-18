@@ -55,6 +55,30 @@
 三类已接模型的共同点：**题目是一个片段 + 一个闭集答案**。答案库现状：公式角色 125 条
 （35 条人答 + 90 条模型答），并置读法 383 条（368 条 `source: llm`），槽角色 33 条。
 
+### 首批实测：selecta.tex 的 62 条构造题（2026-11-18）
+
+`ask_lexicon.py` 问了 5 批，62 条全部作答、0 条被拒（都在四种读法内）；合并时报
+`answers applied: 62 (skipped 0, rejected 0, unknown construction 0)`，
+`construction_todo.json` 随之消失。157 条构造现在的状态是 **88 条论文声明 + 69 条答案
+（其中 7 条是 `judgements.json` 里原有的）+ 0 条未定**。
+
+答案分布：`label` 33、`apply` 16、`multiply` 10、`index` 3。抽查与论文语义一致：
+
+| 构造 | 答案 | 论文里的意思 |
+|:--|:--|:--|
+| `D · o`（下标） | `label` | `\mathbb{M}_{Dol}` 里的 Dol |
+| `S · L_·` | `label` | `SL_2` |
+| `L · i` | `label` | `Lie` |
+| `w · t` | `apply` | `wt(...)` 是权重函数（默认 `multiply` 是错的） |
+| `\mathcal H (…` | `apply` | `\mathcal{H}^i(...)` |
+
+**5 条是垃圾题**：`O · r`、`U · l`、`l · F`、`p · t`、`S · Z_·` 各 4 次，全部来自
+`\stackengine` 那处排版泄漏（`{O}{r}{F}{F}{S}` 是它的参数）。模型答得没错，但这些构造
+本不该存在——它们正是第 3 节第一条“代码缺陷”的证据：先修代码，再问模型。
+
+槽角色问了 2 个短语，都答 `operator`（`Iso` 对，`g^{-1}(triv)` 里的 `triv` 存疑，可能
+是 label）。这次写进了本地的 `slot_roles.json` 副本，全局表没有动。
+
 ### 未知命令归类已经移出语义题
 
 上一版把它列进“已经进模型的五类”，实测它两头都不成立：
