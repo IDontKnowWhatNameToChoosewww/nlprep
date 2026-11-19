@@ -250,6 +250,7 @@ doc, score = self.parsing.apply_category_filters(
 | 文档 | 关系 |
 |:--|:--|
 | `DEPCCG.md` | 安装与实测；§5 三处不匹配，§6 适配器规格 |
+| `DEPCCG-ISSUES.md` | 应用层面还差什么（接线、复现、质量、资源），带复验命令 |
 | `roles.py`（代码） | `role` 的判据在这里（`CANDIDATE_ACTS`/`collect_candidates`）；B 只消费它，不新增判据 |
 | `HANDOVER.md` §6.2 | 人/模型答角色时的约定（限制变量范围 → `constraint` 等） |
 | `GAPS.md` §4 | `parse:*` 的记账口径（`parse:failed`、`parse:leaf_mismatch`、`parse:too_short`） |
