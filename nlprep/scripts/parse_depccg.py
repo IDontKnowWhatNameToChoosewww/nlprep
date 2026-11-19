@@ -54,6 +54,9 @@ def _depccg_import():
 
 
 PLACEHOLDER = re.compile(r"(?:MATH|REF)\d+")
+
+#: the CLI's --root-cats default: a tree has to end on one of these
+ROOT_CATS = "S[dcl]|S[wq]|S[q]|S[qem]|NP"
 CLAUSE_TRIGGERS = {"that", "if", "where", "when", "whenever", "suppose", "assume",
                    "since", "because", "whether"}
 
@@ -71,11 +74,36 @@ class Parser:
         ns = SimpleNamespace(disable_category_dictionary=False,
                              disable_seen_rules=False)
         (self.binary_rules, self.unary_rules, self.category_dict,
-         self.root_cats) = read_params(self.config.config, ns)
+         _targets) = read_params(self.config.config, ns)
+        self.target_names = [str(c) for c in _targets]
+        # the fourth value of read_params is the model's whole tag list (425);
+        # using it as the root constraint lets A* end on a function category,
+        # which is how every tree came out headed by S[dcl]/NP.  The CLI passes
+        # its --root-cats default instead.
+        self.root_cats = [self.Category.parse(c)
+                          for c in ROOT_CATS.split("|")]
         self.processes = processes
         self.max_step = max_step
         self.max_length = max_length
         self.categories: Optional[List] = None
+
+    def _mask(self, doc, score, mapping: Dict[str, List[str]]):
+        """Disable every category a word is not allowed to take.
+
+        ``mapping`` holds category names; they are looked up in the tagger's own
+        list because ``apply_category_filters`` indexes by object identity and a
+        freshly parsed category is not the same key.
+        """
+        by_name = {str(cat): cat for cat in (self.categories or [])}
+        mask = {}
+        for word, cats in mapping.items():
+            objs = [by_name[c] for c in cats if c in by_name]
+            if objs:
+                mask[word] = objs
+        if not mask:
+            return doc, score
+        return self.parsing.apply_category_filters(
+            doc, score, self.categories, mask)
 
     def parse_many(self, batch: List[List[str]],
                    forces: Optional[Dict[str, List[str]]] = None):
@@ -85,15 +113,12 @@ class Parser:
         if self.categories is None:
             self.categories = [self.Category.parse(c) for c in cats_str]
         if forces:
-            by_name = {str(cat): cat for cat in self.categories}
-            mask = {}
-            for word, cats in forces.items():
-                objs = [by_name[c] for c in cats if c in by_name]
-                if objs:
-                    mask[word] = objs
-            if mask:
-                doc, score = self.parsing.apply_category_filters(
-                    doc, score, self.categories, mask)
+            doc, score = self._mask(doc, score, forces)
+        if self.category_dict:
+            # known words keep the categories the model's dictionary allows
+            as_names = {w: [str(c) for c in cats]
+                        for w, cats in self.category_dict.items()}
+            doc, score = self._mask(doc, score, as_names)
         results = self.parsing.run(
             doc, score, self.categories, self.root_cats,
             self.binary_rules, self.unary_rules,
@@ -174,6 +199,9 @@ def _to_dict(node) -> dict:
     op = getattr(node, "op_string", None)
     if op:
         out["type"] = op
+    head = getattr(node, "head_is_left", None)
+    if head is not None:
+        out["head"] = "left" if head else "right"
     return out
 
 
@@ -183,6 +211,115 @@ def _leaves_with_cat(tree: dict):
         return
     for ch in tree.get("children") or []:
         yield from _leaves_with_cat(ch)
+
+
+def _span(tree: dict, start: int = 0):
+    """(first leaf index, last index + 1, leaf list, next start) of a subtree."""
+    leaves = []
+    idx = start
+    for leaf in _iter_leaves(tree):
+        leaves.append((idx, leaf))
+        idx += 1
+    return start, idx, leaves
+
+
+def _iter_leaves(tree: dict):
+    if "word" in tree:
+        yield tree
+        return
+    for ch in tree.get("children") or []:
+        yield from _iter_leaves(ch)
+
+
+def _node_span(tree: dict, start: int = 0):
+    """(from, to) leaf indices of one subtree, counting from ``start``."""
+    return start, start + sum(1 for _ in _iter_leaves(tree))
+
+
+def _head_child(tree: dict) -> int:
+    """Which child is the head: the derivation's mark says so."""
+    return 0 if tree.get("head") == "left" else 1
+
+
+def _annotate(tree: dict, start: int = 0) -> int:
+    """Give every node its leaf range (``_from``, ``_to``); return the end."""
+    if "word" in tree:
+        tree["_from"], tree["_to"] = start, start + 1
+        return start + 1
+    idx = start
+    for ch in tree.get("children") or []:
+        idx = _annotate(ch, idx)
+    tree["_from"], tree["_to"] = start, idx
+    return idx
+
+
+def _strip(tree: dict) -> None:
+    for key in ("_from", "_to"):
+        tree.pop(key, None)
+    for ch in tree.get("children") or []:
+        _strip(ch)
+
+
+S_ROOTS = ("S[dcl]", "S[wq]", "S[q]", "S[qem]")
+
+
+def _walk(tree: dict):
+    yield tree
+    for ch in tree.get("children") or []:
+        yield from _walk(ch)
+
+
+def spans(tree: dict) -> dict:
+    """主语 / 谓语 / 宾语 as leaf ranges, read off the CCG derivation.
+
+    The derivations are binary and right-branching (``S[dcl] -> S[dcl] .``,
+    ``S[dcl] -> (S/S) S[dcl]``), so the subject is not at the root: the rule
+    looks for the deepest ``S`` node that has both an ``NP`` child and an
+    ``S\\NP`` child.  That node's NP is the subject, its ``S\\NP`` the predicate;
+    an object is the first ``NP`` that a ``.../NP`` head inside the predicate
+    takes.  Anything not found stays None.
+    """
+    out = {"subject": None, "predicate": None, "object": None, "fragment": False}
+    if "word" in tree:
+        out["fragment"] = True
+        return out
+    _annotate(tree)
+    try:
+        cand = None
+        for node in _walk(tree):
+            if node.get("cat") not in S_ROOTS:
+                continue
+            kids = node.get("children") or []
+            subs = [c for c in kids if c.get("cat", "").startswith("NP")]
+            preds = [c for c in kids if c.get("cat", "").startswith("S")
+                     and "\\NP" in c.get("cat", "")]
+            if subs and preds:
+                cand = (subs[0], preds[0])
+                break
+        if cand is None:
+            out["fragment"] = True
+            out["predicate"] = (tree["_from"], tree["_to"])
+            return out
+        subj, pred = cand
+        out["subject"] = (subj["_from"], subj["_to"])
+        out["predicate"] = (pred["_from"], pred["_to"])
+        # an object is an NP that a .../NP head takes; take the widest one in
+        # the predicate, so an adverb or a modifier on the way does not hide it
+        best = None
+        for node in _walk(pred):
+            kids = node.get("children") or []
+            if len(kids) != 2:
+                continue
+            head_i = 0 if node.get("head") == "left" else 1
+            head, other = kids[head_i], kids[1 - head_i]
+            if head.get("cat", "").endswith("/NP") and other.get("cat", "").startswith("NP"):
+                span = (other["_from"], other["_to"])
+                if best is None or span[1] - span[0] > best[1] - best[0]:
+                    best = span
+        out["object"] = best
+        return out
+    finally:
+        _strip(tree)
 
 
 def read_run(out: str) -> List[dict]:
@@ -273,6 +410,12 @@ def cmd_run(args) -> int:
     t0 = time.time()
     forces, forced_sentences = {}, 0
     if args.force_propositions:
+        wanted = set(args.force_cats.split(","))
+        if not (wanted & set(parser.target_names)):
+            print("error: none of %s is in the model's tag set; "
+                  "--force-propositions would do nothing" % ",".join(sorted(wanted)),
+                  file=sys.stderr)
+            return 2
         for row in pending:
             fm = force_map(row["tokens"], roles, args.force_cats.split(","))
             if fm:
@@ -290,6 +433,7 @@ def cmd_run(args) -> int:
             rec = {"sid": row["sid"], "unit": row.get("unit"),
                    "env": row.get("env"), "part": row.get("part"),
                    "log_prob": log_prob, "tree": tree,
+                   "spans": spans(tree),
                    "forced": bool(forces and args.force_propositions)}
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
     os.replace(target + ".tmp", target)

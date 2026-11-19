@@ -74,6 +74,17 @@ check("4. the leaves are exactly the input tokens", len(same) == len(rows),
 meta = json.load(open(os.path.join(run, "parses.meta.json"), encoding="utf-8"))
 check("5. failures are counted, not swallowed",
       meta.get("failures") == 0 and meta.get("written") == 12, str(meta)[:200])
+ROOTS = {"S[dcl]", "S[wq]", "S[q]", "S[qem]", "NP"}
+check("6a. every root is one of the CLI's five",
+      all(x["tree"]["cat"] in ROOTS for x in rows),
+      str(sorted({x["tree"]["cat"] for x in rows})))
+check("6b. every record carries subject/predicate/object spans",
+      all("spans" in x and set(x["spans"]) ==
+          {"subject", "predicate", "object", "fragment"} for x in rows), "")
+check("6c. at least one subject and one object were found",
+      any(x["spans"]["subject"] for x in rows)
+      and any(x["spans"]["object"] for x in rows), "")
+
 check("6. no fake tree (FAILED / -Infinity)",
       not any(list(leaves(x["tree"])) == ["FAILED"] for x in rows)
       and all(x["log_prob"] == x["log_prob"] for x in rows), "")
