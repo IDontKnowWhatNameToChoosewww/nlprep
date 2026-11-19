@@ -216,7 +216,43 @@ Also, let MATH362, MATH363, denote the fundamental weights for MATH364, and set 
 
 ## 5. 修复后的基线
 
-修好之后，"无句末标点"还剩 324 / 13,300，其中主要是 §4 的两类。建议把这份清单当作后续基线：
+修好之后，"无句末标点"还剩 324 / 13,300。**清单已生成**：
+[`out/split-audit-baseline.md`](out/split-audit-baseline.md)（403 行，21 篇，逐句列出，
+由 [`scripts/split_audit.py`](scripts/split_audit.py) 生成）。分类结果：
+
+| 类 | 句数 | 性质 |
+|:--|--:|:--|
+| 标点在公式里（`\text{otherwise.}\end{grid}` 这类） | 31 | 良性 |
+| 标点在括号内（`(… categories.)`） | 22 | 良性 |
+| 容器边界：列表条目 / 逗号结尾 | 137 | 设计取舍（§4.1） |
+| 标题：`Proof of …`、`Step …` 等 | 9 | 非句子（§4.2） |
+| 句末是 display、正文无标点 | 72 | 待核：抽样看多为原文 display 后本来没有句号 |
+| 句末是 inline 公式、正文无标点 | 12 | 同上 |
+| **裸花括号残留** | **14** | **缺陷，另案**（见下） |
+| 疑似被切断 | **0** | 注释行修复后已清零 |
+| 原文缺句末标点（需复核） | 27 | 人工看 |
+| 其它 / 未分类 | 0 | — |
+
+### 5.1 清单里查出的新缺陷：14 处裸花括号
+
+不是切分问题，但既然在清单里，记下来：
+
+| 例子 | 来源 |
+|:--|:--|
+| `\selectlanguage{english}` | 命令没被丢，参数漏进正文（`normalize` 的 `BARE_ONE` 里没有 `selectlanguage`） |
+| `{.5 } *{Background and motivation}`、`{.3 } {Self-dual elements}` | **beamer** 的 frame/block 标题：环境未识别，`\begin{frame}{标题}` 的名被去掉、标题组留下 |
+| `{ 0.1in MATH2518}` | 某个长度参数（`\vspace` 已覆盖，这个不是它的写法） |
+
+复现（三个都已在最小输入上确认）：
+
+```
+normalize(\selectlanguage{english} The text.)      -> '\selectlanguage{english} The text.'
+normalize(\begin{frame}{Title} Body. \end{frame})  -> '\begin{frame}{Title} Body. \end{frame}'
+```
+
+### 5.2 原来的建议命令
+
+保留原来的逐篇统计命令（现在可以直接用脚本代替）：
 
 ```sh
 # 逐篇列出无句末标点的句子，人工分成"容器边界 / 标点在公式里 / 标题 / 其它"
