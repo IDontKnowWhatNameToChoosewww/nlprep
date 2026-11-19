@@ -96,6 +96,35 @@ rows2 = [json.loads(l) for l in open(parses, encoding="utf-8")]
 check("7. a second run resumes without duplicating",
       len(rows2) == len(rows) and r2.returncode == 0, str(len(rows2)))
 
+# ---- the same sentence must give the same tree alone and in company ---
+alone = os.path.join(tmp, "alone")
+mixed = os.path.join(tmp, "mixed")
+for path, n in ((alone, 6), (mixed, 12)):
+    os.makedirs(path)
+    with open(os.path.join(GTED, "test-danmark", "danmark", "sentences.jsonl"),
+              encoding="utf-8") as fh:
+        lines = [next(fh) for _ in range(n)]
+    with open(os.path.join(path, "sentences.jsonl"), "w", encoding="utf-8") as fh:
+        fh.writelines(lines)
+    subprocess.run([PY, SCRIPT, "--run", path, "--processes", "4"],
+                   capture_output=True, text=True, timeout=1800)
+
+def _trees(path):
+    out = {}
+    for line in open(os.path.join(path, "parses.jsonl"), encoding="utf-8"):
+        rec = json.loads(line)
+        out[rec["sid"]] = rec["tree"]
+    return out
+
+a, m = _trees(alone), _trees(mixed)
+same = sum(1 for sid, tree in a.items() if m.get(sid) == tree)
+check("8. a tree does not depend on its batch (alone vs mixed)",
+      same == len(a), "%d/%d" % (same, len(a)))
+
+check("9. the meta records what decides the tree",
+      all(k in meta for k in ("model", "torch", "device", "tag_batchsize")),
+      str(sorted(meta)))
+
 shutil.rmtree(tmp, ignore_errors=True)
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))

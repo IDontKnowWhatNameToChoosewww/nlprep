@@ -121,6 +121,26 @@
       "route": "human",
       "gate": "soft",
       "about": "a label whose numbering style cannot be rendered (R4)."
+    },
+    "parse:coverage": {
+      "gate": "hard",
+      "route": "check",
+      "note": "a sentence has no parse record"
+    },
+    "parse:failed": {
+      "gate": "hard",
+      "route": "check",
+      "note": "no derivation, FAILED tree, or log_prob is not a number"
+    },
+    "parse:leaf_mismatch": {
+      "gate": "hard",
+      "route": "check",
+      "note": "the tree's leaves are not the sentence's tokens"
+    },
+    "parse:root": {
+      "gate": "soft",
+      "route": "check",
+      "note": "root category is not one of S[dcl]/S[wq]/S[q]/S[qem]/NP"
     }
   }
 }

@@ -106,12 +106,28 @@ class Parser:
             doc, score, self.categories, mask)
 
     def parse_many(self, batch: List[List[str]],
-                   forces: Optional[Dict[str, List[str]]] = None):
-        """Batch version: one predict_doc for the whole list, one parse run."""
+                   forces: Optional[Dict[str, List[str]]] = None,
+                   tag_batchsize: int = 1):
+        """Tag, then parse.
+
+        ``tag_batchsize=1`` is the default: the supertagger sorts a batch by
+        sentence length and pads each group of 32 to its longest sentence, and the
+        backward LSTM runs over those padded positions, so a sentence's tags depend
+        on its neighbours (DEPCCG-ISSUES.md §2.1).  One sentence at a time removes
+        that dependence at the cost of CPU time.
+        """
         doc = self.annotate_XX([list(t) for t in batch], tokenize=False)
-        score, cats_str = self.tagger.predict_doc([[x.word for x in s] for s in doc])
+        scores, cats = [], None
+        for i in range(0, len(doc), tag_batchsize):
+            part = doc[i:i + tag_batchsize]
+            sc, cats_str = self.tagger.predict_doc(
+                [[x.word for x in s] for s in part])
+            scores.extend(sc)
+            if cats is None:
+                cats = cats_str
+        score = scores
         if self.categories is None:
-            self.categories = [self.Category.parse(c) for c in cats_str]
+            self.categories = [self.Category.parse(c) for c in cats]
         if forces:
             doc, score = self._mask(doc, score, forces)
         if self.category_dict:
@@ -441,7 +457,8 @@ def cmd_run(args) -> int:
             if fm:
                 forces.update(fm)
                 forced_sentences += 1
-    results = parser.parse_many([r["tokens"] for r in pending], forces)
+    results = parser.parse_many([r["tokens"] for r in pending], forces,
+                                tag_batchsize=args.tag_batchsize)
     with open(target + ".tmp", "w", encoding="utf-8") as fh:
         for rec in done.values():
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -458,7 +475,17 @@ def cmd_run(args) -> int:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
     os.replace(target + ".tmp", target)
     written = len(done) + sum(1 for r in results if r[0] is not None)
+    try:
+        import torch
+        torch_version = torch.__version__
+    except Exception:
+        torch_version = "?"
     meta = {"sentences": len(rows), "written": written, "failures": len(failures),
+            "model": getattr(parser.config, "name", "?"),
+            "torch": torch_version,
+            "device": "cpu" if args.gpu < 0 else "gpu%d" % args.gpu,
+            "tag_batchsize": args.tag_batchsize,
+            "sorted_by_length": args.tag_batchsize > 1,
             "skipped_no_tokens": len(skipped),
             "forced_sentences": forced_sentences,
             "seconds": round(time.time() - t0, 1),
@@ -540,6 +567,9 @@ def main(argv=None) -> int:
     ap.add_argument("--max-step", type=int, default=1000000)
     ap.add_argument("--max-length", type=int, default=250)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--tag-batchsize", type=int, default=1,
+                    help="sentences per tagging batch; 1 makes a tree depend "
+                         "only on its own sentence")
     ap.add_argument("--force", action="store_true", help="ignore existing parses")
     ap.add_argument("--force-propositions", action="store_true",
                     help="mask proposition placeholders to the clause categories")

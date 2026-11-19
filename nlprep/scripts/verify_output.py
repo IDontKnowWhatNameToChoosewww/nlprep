@@ -51,6 +51,61 @@ def load(out: str) -> Dict[str, object]:
     return doc
 
 
+SENTENCE_ROOTS = {"S[dcl]", "S[wq]", "S[q]", "S[qem]", "NP"}
+
+
+def _parses(out: str):
+    path = os.path.join(out, "parses.jsonl")
+    if not os.path.exists(path):
+        return None
+    rows = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                rows.append(json.loads(line))
+    return rows
+
+
+def _leaves(tree):
+    if "word" in tree:
+        yield tree["word"]
+        return
+    for ch in tree.get("children") or []:
+        yield from _leaves(ch)
+
+
+def check_parses(out: str, sentences) -> List[dict]:
+    """The parse file, when the run has one: coverage, roots, leaf fidelity."""
+    rows = _parses(out)
+    if rows is None:
+        return []
+    hits = []
+    by_sid = {r["sid"]: r for r in rows}
+    missing = [s["sid"] for s in sentences if s["sid"] not in by_sid]
+    for sid in missing[:50]:
+        hits.append(("parse:coverage", "verify_output.check_parses",
+                     "%s has no parse" % sid, 1))
+    for r in rows:
+        tree = r.get("tree")
+        if not tree:
+            hits.append(("parse:failed", "verify_output.check_parses",
+                         "%s has no tree" % r["sid"], 1))
+            continue
+        if tree.get("cat") not in SENTENCE_ROOTS:
+            hits.append(("parse:root", "verify_output.check_parses",
+                         "%s root %s" % (r["sid"], tree.get("cat")), 1))
+        leaves = list(_leaves(tree))
+        if leaves == ["FAILED"]:
+            hits.append(("parse:failed", "verify_output.check_parses",
+                         "%s is a FAILED tree" % r["sid"], 1))
+        sent = next((s for s in sentences if s["sid"] == r["sid"]), None)
+        if sent is not None and leaves != list(sent.get("tokens") or []):
+            hits.append(("parse:leaf_mismatch", "verify_output.check_parses",
+                         "%s leaves %d vs tokens %d"
+                         % (r["sid"], len(leaves), len(sent.get("tokens") or [])), 1))
+    return hits
+
+
 def check_c1(doc) -> List[dict]:
     """A sentence cut in the middle: no terminal punctuation, and the next
     sentence starts in lower case.
@@ -260,6 +315,9 @@ def run(out: str, strict: bool) -> int:
             n = issues.merge_file(os.path.join(out, name))
             if n:
                 print("merged %d entries from %s" % (n, name))
+
+    for kind, site, where, size in check_parses(out, doc["sentences"]):
+        issues.record(kind, site, where, size)
 
     payload = issues.write(os.path.join(out, "issues.json"),
                            {"checks": {n: len(h) for n, _g, h in checks}})

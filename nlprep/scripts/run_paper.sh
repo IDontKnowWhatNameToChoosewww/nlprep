@@ -202,6 +202,19 @@ PY
       "$OUT/human_todo.json" || true
 fi
 
+# DepCCG is optional: the model is not in the repository, and a parse costs
+# about 70 s per paper (DEPCCG-ISSUES.md).  NL_PREP_PARSE=1 turns it on.
+if [ "${NL_PREP_PARSE:-0}" = "1" ]; then
+  step "DepCCG parse"
+  DP=${DEPCCG_PY:-$HOME/venvs/depccg/bin/python}
+  if [ ! -x "$DP" ]; then
+    echo "  depccg python not found: $DP (set DEPCCG_PY)" >&2
+  else
+    "$DP" nlprep/scripts/parse_depccg.py --run "$OUT" \
+        --processes "${DEPCCG_PROCESSES:-12}" || true
+  fi
+fi
+
 step "fidelity gate"
 $PY nlprep/scripts/verify_formulas.py "$(dirname "$OUT")" >/dev/null 2>&1
 VF=$?
