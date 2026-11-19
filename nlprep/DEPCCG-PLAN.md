@@ -119,8 +119,21 @@ doc, score = self.parsing.apply_category_filters(
 |:--|--:|
 | 有谓语 | 1,366（100%） |
 | 有主语 | **1,097（80.3%）** |
-| 有宾语 | **984（72.0%）** |
-| 片段（找不到主谓结构，记 `fragment: true`） | 269 |
+| 有宾语 | **751（55.0%）** |
+| 祈使句（无主语是语法如此，记 `imperative: true`） | 194（14.2%） |
+| 虚主语（`there`/`it`，记 `expletive: true`） | 84 |
+| 片段（真的没有主谓结构） | **75（5.5%）** |
+
+宾语从 984 降到 751 是**修正**，不是退步：原来把 `over the complex numbers`、`on X`、`by Y`
+这类介词宾语也算成了宾语。现在的判据是"头必须是动词性范畴"（`(S…)/NP`）。
+
+**已知的错误类型**（抽样看到，未修）：
+
+| 类型 | 例 | 原因 |
+|:--|:--|:--|
+| 虚主语句 | `there has been progress on …` → 主语 `there`、宾语 `progress …` | 逻辑主语被当宾语 |
+| 系表/被动补语 | `we do so by showing that … is itself motivic` → 宾语 `itself motivic` | 补语落在动词宾语位置 |
+| 从句宾语不记 | `we prove that …` → 宾语空 | `that` 从句不是 `NP`，按设计不猜（可另加 `complement` 字段） |
 
 规则写在 `parse_depccg.py` 的 `spans()` 里：推导是右分支的，主语不在根上，所以找"同时有 `NP`
 子与 `S\NP` 子的最深 `S` 节点"；宾语取谓语里"头的范畴以 `/NP` 结尾、兄弟是 `NP`"的最宽跨度。

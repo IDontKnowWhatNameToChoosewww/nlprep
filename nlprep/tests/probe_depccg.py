@@ -79,8 +79,8 @@ check("6a. every root is one of the CLI's five",
       all(x["tree"]["cat"] in ROOTS for x in rows),
       str(sorted({x["tree"]["cat"] for x in rows})))
 check("6b. every record carries subject/predicate/object spans",
-      all("spans" in x and set(x["spans"]) ==
-          {"subject", "predicate", "object", "fragment"} for x in rows), "")
+      all("spans" in x and {"subject", "predicate", "object", "fragment"} <=
+          set(x["spans"]) for x in rows), "")
 check("6c. at least one subject and one object were found",
       any(x["spans"]["subject"] for x in rows)
       and any(x["spans"]["object"] for x in rows), "")

@@ -262,6 +262,12 @@ def _strip(tree: dict) -> None:
 
 S_ROOTS = ("S[dcl]", "S[wq]", "S[q]", "S[qem]")
 
+#: a sentence that opens with one of these is a command, not a broken parse
+IMPERATIVE_HEADS = {"let", "denote", "consider", "recall", "write", "note",
+                    "assume", "suppose", "choose", "pick", "set", "take",
+                    "fix", "define", "observe", "apply", "use", "put", "give",
+                    "step", "suppose", "say", "see", "compare", "check"}
+
 
 def _walk(tree: dict):
     yield tree
@@ -279,7 +285,8 @@ def spans(tree: dict) -> dict:
     an object is the first ``NP`` that a ``.../NP`` head inside the predicate
     takes.  Anything not found stays None.
     """
-    out = {"subject": None, "predicate": None, "object": None, "fragment": False}
+    out = {"subject": None, "predicate": None, "object": None,
+           "fragment": False, "imperative": False, "expletive": False}
     if "word" in tree:
         out["fragment"] = True
         return out
@@ -297,11 +304,19 @@ def spans(tree: dict) -> dict:
                 cand = (subs[0], preds[0])
                 break
         if cand is None:
-            out["fragment"] = True
             out["predicate"] = (tree["_from"], tree["_to"])
+            first = next(iter(_iter_leaves(tree)), {}).get("word", "")
+            # "Let MATH25 be ..." can come out with an NP root (the formula is
+            # taken as the head), so the opening word decides, not the root
+            if first.lower() in IMPERATIVE_HEADS:
+                out["imperative"] = True    # a command has no subject by design
+            else:
+                out["fragment"] = True
             return out
         subj, pred = cand
         out["subject"] = (subj["_from"], subj["_to"])
+        first_word = next(iter(_iter_leaves(subj)), {}).get("word", "").lower()
+        out["expletive"] = first_word in ("there", "it")
         out["predicate"] = (pred["_from"], pred["_to"])
         # an object is an NP that a .../NP head takes; take the widest one in
         # the predicate, so an adverb or a modifier on the way does not hide it
@@ -312,7 +327,12 @@ def spans(tree: dict) -> dict:
                 continue
             head_i = 0 if node.get("head") == "left" else 1
             head, other = kids[head_i], kids[1 - head_i]
-            if head.get("cat", "").endswith("/NP") and other.get("cat", "").startswith("NP"):
+            hcat = head.get("cat", "")
+            # a verbal head: (S\NP)/NP or (S[dcl]\NP)/NP.  PP/NP and NP/NP also
+            # take an NP on the right, and counting those made "over the complex
+            # numbers" an object
+            verbal = hcat.startswith("(S") and hcat.endswith(")/NP")
+            if verbal and other.get("cat", "").startswith("NP"):
                 span = (other["_from"], other["_to"])
                 if best is None or span[1] - span[0] > best[1] - best[0]:
                     best = span
