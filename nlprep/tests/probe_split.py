@@ -103,6 +103,20 @@ check("9b. a nested prose group leaves no code letter",
       texts and not any(ch.isdigit() for ch in texts[0])
       and "c{" not in texts[0], str(texts[:1]))
 
+# ---- a comment-only line is not a paragraph break -----------------------
+COMMENT_CASES = [
+    ("a comment line joins", "A sentence\n%comment\ncontinues here.", 1),
+    ("an inline comment joins", "A sentence % inline comment\ncontinues here.", 1),
+    ("a blank line still splits", "A sentence\n\nAnother.", 2),
+    ("a comment plus a blank line splits", "A sentence\n%c\n\nAnother.", 2),
+]
+for label, tex, want in COMMENT_CASES:
+    norm = N.Normalizer().normalize("\\begin{document}\n" + tex + "\n\\end{document}\n")
+    conv = L.LatexToNL()
+    conv.canonical = True
+    got = len(conv.convert(norm)["sentences"])
+    check(label, got == want, "%d sentences, want %d" % (got, want))
+
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
 sys.exit(1 if bad else 0)

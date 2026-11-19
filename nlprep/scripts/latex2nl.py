@@ -509,7 +509,14 @@ def strip_comments(tex: str) -> str:
                 continue
             cut = j
             break
-        out.append(line[:cut])
+        kept = line[:cut]
+        if cut < len(line) and not kept.strip():
+            # the line holds nothing but a comment.  In TeX it produces no output
+            # at all -- not even a newline, that is what % is for -- so dropping
+            # the text but keeping the line would turn it into a blank line, and a
+            # blank line is a paragraph break downstream (SPLIT-AUDIT.md §3).
+            continue
+        out.append(kept)
     return "\n".join(out)
 
 
