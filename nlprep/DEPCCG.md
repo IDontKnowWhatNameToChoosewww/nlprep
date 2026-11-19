@@ -1,51 +1,99 @@
 # DepCCG：装在哪、跑成什么样、还差什么
 
 2026-11-19。记录接入 DepCCG 的**现状与实测**，以及适配器的规格。源码是 `DepCCG/`
-（v3.0.0，MIT，纯 PyTorch，不需要 AllenNLP/Chainer）。
+（v3.0.0，commit `bff26a5`，MIT，纯 PyTorch）。venv 里装的 3.0.0 与这份检出的 54 个
+`.py` 文件逐一相同。
+
+> **本次修订**：§2 的三条坑重测后改了两条（代理现在通、CUDA 无收益）；新增 §5 的三处不匹配；
+> §6 的适配器规格按实测重写。
+> **第二次修订（同日）**：§5.2 重写——更正四处查错方向，补四种占位符做法的对照，
+> 定下“命题类换成 `this holds`”；§7 的问题清单随之换过。
 
 ---
 
 ## 1. 装在哪
 
-**全部在 WSL 里**（不是 Windows）。理由：产物与脚本都在 WSL 的 ext4 上；WSL 能用 GPU
-（`/usr/lib/wsl/lib` 提供 `libcuda`）；跨 OS 调用会把 `/mnt/c` 的慢 I/O 引进路径。
+**全部在 WSL 里**（不是 Windows）。理由：产物与脚本都在 WSL 的 ext4 上；跨 OS 调用会把
+`/mnt/c` 的慢 I/O 引进路径。
 
 | 件 | 路径 |
 |:--|:--|
-| venv | `/home/roger/venvs/depccg`（**Python 3.13.12**） |
+| venv | `/home/roger/venvs/depccg`（**Python 3.13.12**，建立在 conda base 之下） |
 | 二进制 | `/home/roger/venvs/depccg/bin/depccg_en`（还有 `depccg_ja`、`depccg`） |
 | 模型缓存 | `/home/roger/.cache/depccg/tri_headfirst`（`tagger_model.pt` 203 MB，目录 209 MB） |
-| 环境变量 | `DEPCCG_HOME=~/.cache/depccg`、`DEPCCG_BIN=~/venvs/depccg/bin/depccg_en` |
+| 体积 | venv **5.6 GB**：`nvidia` 3.0 GB、`torch` 1.2 GB |
 
-**注意**：venv 建在 conda base 之下，用的是 **Python 3.13**，不是系统的 `/usr/bin/python3`（3.12）。
-复现时先 `cd /home/roger && python3 -m venv ~/venvs/depccg`，再 `~/venvs/depccg/bin/pip install depccg`。
+`DEPCCG_HOME` 与 `DEPCCG_BIN` **实际都没有设置**。前者没必要（默认值就是那个路径）；
+后者 depccg 不读，只是适配器自己要用的变量（要用就得在脚本里自己定义）。
 
-## 2. 三条踩过的坑
+venv 用的是 conda 的 3.13，不是系统的 `/usr/bin/python3`（3.12）。普通脚本里 `python3`
+指向 3.12，所以复现时必须写全 conda 的解释器，见 §9。
 
-| 坑 | 现象 | 解法 |
-|:--|:--|:--|
-| **PEP 668** | `pip install --user depccg` 直接 rc=1，`externally-managed-environment` | 用 venv；或 `--break-system-packages`（会与 apt 的 numpy/lxml 抢版本，不推荐） |
-| **死代理** | `~/.bashrc` 里 `HTTP(S)_PROXY=http://127.0.0.1:7897` 在 WSL 里没人监听 | 所有联网命令套 `env -u HTTP_PROXY -u HTTPS_PROXY` |
-| **CUDA 轮子** | `pip install depccg` 会拉 torch 的 CUDA 版，依赖是一串 `nvidia-*`（cuDNN 700 MB、NCCL 300 MB、cuSPARSELt 300 MB、NVSHMEM 150 MB、Triton 200 MB…），合计 3–4 GB；直连 PyPI 时实测**卡在第 1,544 MB、20 秒 0 MB/s** | 要么走镜像、要么先装 CPU 版 torch（约 200 MB）再 `pip install depccg`（torch 已满足，不会再拉 CUDA） |
+---
 
-**模型权重**（189 MB）来自 Google Drive，**WSL 里不可达**（`000`，12 s 超时）。
-做法：Windows 侧下载 `tri_headfirst.tar.gz` → 拷进 `~/.cache/depccg/` → `tar xzf` 解出
-`tri_headfirst/`。`load_model_directory(None)` 查的是 `tagger_model.pt`（或旧版的 `weights.th`）。
+## 2. 三条坑（重测后修正）
 
-**`--model basic` 不是合法变体**：源码里只有 `en`（默认，即 `tri_headfirst`）、`en[elmo]`、
-`en[rebank]`；传 `basic` 会被当成**路径** `./basic`，报 "model is not available"。正确写法是
-**不传 `--model`**，或传模型目录。
+| 坑 | 现象 | 解法 | 复核 |
+|:--|:--|:--|:--|
+| **PEP 668** | `pip install --user depccg` 直接 rc=1，`externally-managed-environment` | 用 venv；`--break-system-packages` 会与 apt 的 numpy/lxml 抢版本，不推荐 | ✅ 成立：`/usr/lib/python3.12/EXTERNALLY-MANAGED` 存在 |
+| **代理** | 上一版说 `.bashrc` 里的代理"在 WSL 里没人监听" | 上一版给的解法是 `env -u HTTP_PROXY -u HTTPS_PROXY` | ❌ **不成立，解法也无效**，见下 |
+| **CUDA 轮子** | `pip install depccg` 拉 CUDA 版 torch，`nvidia-*` 合计 3–4 GB | 上一版建议走镜像或先装 CPU 版 | ⚠️ **现象成立，结论要反过来**：GPU 没有带来加速，见下 |
 
-## 3. 当前实测（2026-11-19）
+### 2.1 代理：现在是通的，而且 `env -u` 去不干净
+
+- 端口 7897 **现在开着**，`/dev/tcp/127.0.0.1/7897` 连得上。
+- PyPI：走代理 200 / 2.5 s，不走代理 200 / 0.58 s —— 两条路都通。
+- 模型下载地址：不走代理 **15 s 超时**（rc=124），走代理 **200 / 3.2 s**。
+
+所以"Google Drive 在 WSL 里不可达"是**去掉代理造成的**：上一版的 Windows 下载再拷入是绕路，
+开着代理直接 `depccg_en download` 应该就行（只验证了下载地址可达，没有真下 189 MB）。
+
+**`env -u HTTP_PROXY -u HTTPS_PROXY` 去不干净**：`~/.bashrc` 的代理段一共导出六个变量
+（`HTTP_PROXY`、`HTTPS_PROXY`、`http_proxy`、`https_proxy`、`ALL_PROXY`、`all_proxy`），
+只去掉前两个，pip 和 curl 仍会读小写那组。真要禁用代理，得六个全去，或者干脆别去。
+
+### 2.2 CUDA：装了也没有收益
+
+| 跑法 | danmark 全量 1,366 句 | 与 `-p 1` 的树是否相同 |
+|:--|--:|:--|
+| GPU，`-p 1` | 370 s（上一版记录；我复测 300 句 57.8 s） | — |
+| GPU，`-p 8` | **66.0 s** | **1366 / 1366 相同** |
+| GPU，`-p 16` | **45.5 s** | **1366 / 1366 相同** |
+| CPU，`-p 16` | **45.8 s** | 1358 / 1366 相同 |
+
+`torch.cuda.is_available()` 是 True（RTX 4060 Laptop，8 GB），但跑满 16 个进程时
+GPU 与 CPU 只差 0.3 s。**结论：CPU 版 torch 应当是默认方案**，省下 3 GB 和一条 CUDA 依赖。
+代价是 CPU 与 GPU 有 8/1366 句的树不同（`log_prob` 差异在 2.3e-5 量级），所以**要固定用一种设备**，
+换设备就等于换了数据。
+
+### 2.3 模型名
+
+命令行只接受 **不传**、`elmo`、`rebank` 三种。`en`、`en[elmo]`、`en[rebank]` 是源码内部的键，
+**传给 `--model` 会和 `basic` 一样报 "model is not available"**（会被当成路径 `./en`）。
+
+---
+
+## 3. 实测（性能与产物）
 
 | 检查 | 结果 |
 |:--|:--|
-| 解释器 | Python 3.13.12 |
-| torch | **2.15.0+cu132**，`torch.cuda.is_available()` = **True** |
-| 冒烟：`printf 'this is a test sentence .' \| depccg_en --silent` | rc=0，**3.5 s**（含载模型），输出完整 `(<T S[dcl] …>)` 树 |
-| danmark 全量 | **1,366 / 1,366 句，370.0 s**，**3.7 句/秒**（`--gpu 0 -p 1`），tqdm 走到 100% |
-| 句长 | danmark 最长 60 词 < 默认 `--max-length 250`，没有"give up parsing" |
-| 输入格式 | `sentences.tok.txt` 已是"每行一句、空格分词"（PTB 风格），正是 `-i` 要的 |
+| 解释器 / torch | Python 3.13.12；torch 2.15.0+cu132，`cuda.is_available()` True，8.0 GB |
+| 冒烟（含载模型） | 3.5–5.0 s，输出完整 `(<T S[dcl] …>)` 树 |
+| danmark 全量 | 1,366 句，**45.5 s**（`--gpu 0 -p 16`），约 **30 句/秒** |
+| 预算 | 按 45 s/篇，20 篇约 15 分钟；按上一版的 370 s 会高估 8 倍 |
+| 句长 | danmark 最长 60 词 < 默认 `--max-length 250`，没有触发上限 |
+| 根范畴 | S[dcl] 1107、**NP 253**、S[q] 5、S[qem] 1 |
+| log_prob（根） | 中位 −2.3，p10 −24.8，最小 −57.6 |
+| 标注 | 21,276 个叶子的 `pos`/`lemma`/`entity` **全是 `XX`**（没开标注器，venv 里也没有 spaCy） |
+
+**`-p` 是什么**：`depccg/parsing.py:148-157` 的进程池只做 A* 搜索，**模型只在主进程加载一次**，
+不是"每进程各载一份"。所以 `-p 16` 不额外吃显存，20 核机器上可以放心开大。
+
+NP 根占 18.5%，首词分布：`Let` 47、`Note` 44、`Denote` 22、`Recall` 18、`Write` 11、
+`Step` 10、`The` 10、`Consider` 9 —— 多是祈使句。这一项要进检查（§6），并抽一批人工看，
+再决定要不要动 `--root-cats`。
+
+---
 
 ## 4. 输出形状（`-f json`）
 
@@ -59,51 +107,239 @@
  "2": [...], … "1366": [...]}
 ```
 
-- 内部节点：`type`（`fa`/`ba`/`rp`/`lx`）、`cat`、`children`、`log_prob`；
+- 内部节点：`type`、`cat`、`children`；**`log_prob` 只在根节点上**；
+- `type` 实测 9 种：`fa`、`ba`、**`lex`**（不是 `lx`）、`rp`、`lp`、`conj`、`bx`、`fc`、`tr`；
 - 叶节点：`word`、`lemma`、`pos`、`entity`、`chunk`、`cat`；
-- danmark 的产物 **23 MB**，pretty-print 后 313 k 行——**不要按行数核对方数**，要按 JSON 对象的键数。
+- danmark 的产物 **23,479,770 字节、313,167 行**（pretty-print）。体积几乎全是缩进：
 
-## 5. 适配器规格（`nlprep/scripts/parse_depccg.py`，待写）
+| 形态 | 字节 |
+|:--|--:|
+| 原样 | 23,479,770 |
+| 同内容、每句一行 | 3,149,318 |
+| 再去掉全为 `XX` 的字段 | 1,567,490 |
+
+**不要按行数核对方数**，要按 JSON 对象的键数。
+
+---
+
+## 5. 三处不匹配（2026-11-19 实测）
+
+### 5.1 身份：正常情况能对上，失败时静默错位
+
+正常时没问题：`sid` 就是行号（`s1`…`s1366`，1,366 个各不相同）；`sentences.tok.txt` 第 i 行
+与 `sentences.jsonl` 第 i 条的 `tokens` **1366/1366 逐一相同**；`part` 字段已经存在，
+118 句带 `{"kind": "step", "index": 1}` 这类值。
+
+危险在三种情形，都不会报错：
+
+| 情形 | 实测 | 后果 |
+|:--|:--|:--|
+| 输入里有空行 | 8 行（含 1 个空行、1 个只有空格的行）→ **6 个键，编号 1–6** | 键是"第几个非空行"，空行之后**全部错位** |
+| 解析失败 | `--max-length 12` 跑 30 句 → 24 句失败 | **不是空列表**，是一棵假树：单叶子 `FAILED`、根 `NP`、`log_prob` = `-Infinity` |
+| 行内有连续两空格或 tab | rc=1，输出文件 **0 字节** | 一个空词元让整篇的结果全丢 |
+
+所以"键数 == 行数、空解析 0、`log_prob` 不缺失"这三项检查**对失败的句子全部通过**。
+另外 `-Infinity` 不是合法 JSON，严格解析器会拒绝。
+
+### 5.2 占位符：数字能复现，结论不成立
+
+2,808 个占位符词元的分类：**N 2,642、N/N 118、其它 48**，与上一版一致。但两句推论要撤回：
+
+- **"同一个公式在不同句子里拿到不同类"不成立**：2,641 个独立占位符的编号互不相同
+  （每个只出现一次），没有"同一个公式"可比；
+- **N/N 多数是对的**：118 个 N/N 里 60 个是嵌在词里的（`MATH2-local`），本来就是形容词性修饰语；
+  `MATH41-bundles` 这类得到 N 也合理。独立占位符 96% 得到 N。
+
+| 占位符 | 数 | N | N/N | 其它 |
+|:--|--:|--:|--:|--:|
+| 独立（`MATH12`、`REF3`） | 2,641 | 2,538 | 58 | 45 |
+| 嵌在词里（`MATH2-local`） | 167 | 104 | 60 | 3 |
+
+**真正的不匹配是公式的角色没有被表达**。416 个命题类公式（`x=0` 这种）有 **93%** 被当成名词，
+于是它周围的词被读错——`that` 后面跟命题公式的 41 处：
+
+| `that` 被读成 | 次数 |
+|:--|--:|
+| 限定词 `NP[nb]/N`（"那个东西"） | 21 |
+| 从句引导词 `S[em]/S[dcl]`（正确） | 7 |
+| 其它（介词类等） | 13 |
+
+例：s301 的 `we may assume that MATH499 .` 被分析成"假设那个东西"。
+
+受影响句子的整体质量也明显更差：
+
+| 句子组 | 句数 | NP 根 | log_prob 中位 |
+|:--|--:|--:|--:|
+| 含命题/约束类公式 | 392 | **23.0%** | **−5.5** |
+| 只含项类公式 | 655 | 17.4% | −2.4 |
+| 不含公式 | 319 | 15.4% | −0.8 |
+
+"统一成一个 token"解决不了这一条，只会让所有公式一律变名词（上一版的 A/B 对照：统一后占位符
+95%→96% 判成 N，44 句的标注变化、8 个根范畴变化，没有标准答案，无法判断哪边更对）。
+
+**为什么认不出角色（2026-11-19 更正三处、新增一处）**
+
+上一版给的五条理由里，有四条是我查错了方向，先更正：
+
+1. **"前缀/后缀特征全部落空"不对**。`prefixes.txt` / `suffixes.txt` 每行是"词 计数"两列，
+   上一版用整行匹配（`grep -x`）所以全都匹配不到。按第一列重查：前缀 `M`、`MA`、`MAT` **都在表里**，
+   后缀 `2`、`12` **也在**，`words.txt` 里还有小写的 `math`。所以模型不是"把它们看成同一个词"，
+   而是拿到了**部分词缀证据**——这也解释了为什么 95% 落到 N：`MAT` 开头、数字结尾的串更像名词。
+2. **"语法里没有规则把裸 `S` 当参数"不对**。425 个范畴里有 **33 个**以裸 `S` 作参数，
+   例如 `(S[dcl]\NP)/S`、`(NP\NP)/S`、`S/(S[dcl]\NP)`。
+3. **那个单句强制实验（s436）无效**。它把整句所有占位符都强制成 `S`，而 `MATH784` 在公式表里是
+   **项类**（作主语），本来就不该当从句，所以 −87.7 的 log_prob 证明不了"强制 S 不可行"。
+4. **`roles.py` 不给关系**。它给的是公式角色（`proposition`/`constraint`/`term`/…），
+   不给"哪个从句属于哪个谓词"。上一版暗示它能给出关系，不对。
+
+真正的原因只有一条：**模型没有任何特征告诉我们"这个占位符是命题还是项"**。它在词表里是生词、
+词缀像名词、类别字典里没有，所以只能按先验给 N。
+
+**四种做法对照（danmark 里含命题类公式的 356 句）**
+
+| 做法 | 失败 | 耗时 | 根是 S[dcl] / NP | 命题前的 `that` 读成从句引导词 | log_prob 中位 |
+|:--|--:|--:|:--|--:|--:|
+| 原样 `MATHn` | 0 | 13.1 s | 270 / 86 | 8 / 41 | −5.7 |
+| **换成 `this holds`** | **0** | 14.1 s | **313 / 40** | **31 / 41** | −9.0 |
+| 给 `S` 加分（与最高分持平） | 0 | 14.2 s | 270 / 86 | 8 / 41 | −5.7 |
+| 强制成 `S` | **125** | **812 s** | 193 / 26 | **0 / 31** | −63.5 |
+
+- **强制成 `S`：放弃。** 三分之一的句子解析失败，慢 60 倍，`that` 一处都没读对（125 句失败后只剩
+  31 个样本）。模型的语法不认"裸 S 放在这个位置"，硬指定只会把 A* 逼进死角。
+- **加分：放弃。** 与"原样"逐项相同——分数持平的时候，S 永远赢不了上下文。
+- **“统一成一个 token”：不够。** 只会让所有公式一律变名词（§5.2 开头的 A/B 对照）。
+- **换成 `this holds`：采用。** 见下。
+
+**采用：命题类公式换成 `this holds`，项类保持原样**
+
+规则只有一条：`formulas.json` 里 `role == "proposition"` 的占位符，送进解析器前换成两个词元
+`this holds`；其余（`term`、`constraint`、`REF`）原样保留。
+
+实测收益：`that` 读成从句引导词 **8/41 → 31/41**，NP 根 86 → 40，失败 0，耗时不变。
+
+代价与配套：
+
+1. **词元数会变**，所以适配器要记下替换位置，解析后把 `this holds` 覆盖的那两个叶子
+   **合并成一个 `MATHn` 节点**，再检查合并后的叶子数与原始词元数相同；
+2. **log_prob 不能与替换前比较**（句子本身变了），只做同版本内部的横比；
+3. 换成 `this holds` 之后，`MATHn` 不再是叶子，依赖关系要从合并后的节点重新读。
+
+**落地前还差三件事**
+
+1. **人工核 50 句**：现在只有 `that` 这一个替代指标，要确认替换后 `MATHn` 挂在了正确的谓词上
+   （作宾语、作补足语，而不是作修饰语）；
+2. **量角色判定的准确率**：替换依据是 latex2nl 的机械角色，判错就会被错换。
+   `data/judgements_roles.json` 里有 125 条答案可以对照；
+3. **约束类另议**：`Let n≥2` 这类换成 `this holds` 读不通（danmark 里 58 个占位符是约束类），
+   本次没有换。
+
+### 5.3 格式：成立，而且可以不走这个大文件
+
+- **可以不经过它**：直接用 venv 的 Python 调库。60 句实测：叶子 == 词元 **60/60**，
+  连加载模型共 **7.1 s**，`sid`/`unit`/`env`/`part` 直接写进每条记录。
+  这样第 5.1、5.3 两处不匹配一起消失，也不用 23 MB 的中间文件。
+- 要走命令行也行，但产物应该是**每句一行**（3.1 MB），不是现在这个缩进对象。
+
+---
+
+## 6. 适配器规格（`nlprep/scripts/parse_depccg.py`，待写）
 
 | 项 | 规格 |
 |:--|:--|
-| 输入 | `OUT/sentences.tok.txt`（每行一句） |
-| 占位符 | 1,197 / 1,366 行含占位符，共 **2,808 个**（`MATH12`、`REF3`）。先统一换成一个 token（如 `MATHPL`）再解析，解析后按顺序还原——否则 2,808 个互不相同的 OOV 词，supertagger 给的类不一致 |
-| 调用 | `$DEPCCG_BIN`（默认 `~/venvs/depccg/bin/depccg_en`）`-i tmp -f json --gpu 0 -p 1 --silent` |
-| 产物 | `OUT/parses.jsonl`，每行 `{sid, tree, log_prob, placeholders}`；**不修改** `sentences.jsonl` 的契约 |
-| 检查 | `--check`：键数 == 行数、空解析 0、占位符还原数 == 2,808、`log_prob` 缺失数 |
-| 速度 | `-p 1` 时 3.7 句/秒；`-p 2/3` 可加速，但**每个进程各载一份模型**（203 MB），8 GB 显存建议 ≤3 |
-| 断点 | 已解析的 sid 跳过，可重跑 |
+| 输入 | **`OUT/sentences.jsonl` 的 `tokens`**（不读 `sentences.tok.txt`，避免空行错位）；先断言每个词元非空、不含空白，**零词元的句子跳过并记账** |
+| 调用 | **进程内调库**（§5.3）：`load_model(None, -1)` → `annotate_XX` → `predict_doc` → `apply_category_filters` → `parsing.run(processes=12)`。要命令行就用 `$BIN -i FILE -f json -p 16 --silent` |
+| 占位符 | **命题类（`role == "proposition"`）换成 `this holds`**，解析后把这两个叶子合并回一个 `MATHn` 节点；项类/约束类/REF 原样保留。替换位置由适配器记录（§5.2） |
+| 对齐 | 序号由适配器自己给：第 i 条记录对第 i 个句子；**逐句断言叶子与词元相同**，不同就 `tree: null` + 记账，不猜 |
+| 产物 | `OUT/parses.jsonl`，每行 `{sid, unit, env, part, log_prob, tree}`；`tree` 用嵌套 JSON（`log_prob` 只存根上的那个） |
+| 检查 | 记录数 == 句子数；失败数；**合并后的叶子一致率**；根范畴分布（NP 根比例）；命题类占位符前面 `that`/`if`/`where` 被读成从句引导词的比例。**去掉"还原数 == 2,808"这一项** |
+| 速度 | 45 s/篇（`-p 16`，GPU 或 CPU 都行）；断点：已解析的 sid 跳过 |
 
-## 6. 待定的两个决定
+---
 
-| 决定 | 选项 | 倾向 |
-|:--|:--|:--|
-| 树的存法 | 嵌套 JSON（信息全：pos/lemma/entity）／S-表达式（人读方便、体积小） | 嵌套 JSON |
-| 占位符 | 统一成一个 token／保留 `MATHn` 原样 | 统一成一个 token |
+## 6.1 已实现（2026-11-19）
 
-## 7. 接进管线还差什么
+`nlprep/scripts/parse_depccg.py`（进程内调库，按 §6 的规格），实测 danmark：
 
-1. 写 `parse_depccg.py`（第 5 节）+ `tests/probe_depccg.py`（键数、还原、空解析）；
-2. `run_paper.sh` 加一步 `parse`（可选开关，默认关：DepCCG 370 s/篇，且模型不在仓库里）；
-3. 预算：一篇 370 s，20 篇约 2 小时（单进程）；`-p 2` 约减半；
-4. 决策记录：占位符与树的形态定下后写进 `RULES.md` 或本文件第 6 节。
+| 项 | 结果 |
+|:--|:--|
+| 记录数 | **1,366 / 1,366**，失败 0，空词元跳过 0 |
+| 叶子一致 | 100%（逐句断言，`tree: null` 不落盘） |
+| 耗时 | **357 s**（`-p 12`，一批跑完）——CLI `-p 16` 是 45 s，差 8 倍，见下 |
+| 元数据 | `sid/unit/env/part` 从 `sentences.jsonl` 直接带入 |
+| 断点 | 已解析的 sid 跳过；无待解析时不加载模型，直接返回 |
+| 产物 | `OUT/parses.jsonl` + `OUT/parses.meta.json`；契约文件未动 |
 
-## 8. 复现命令（从零）
+**速度差待查**：适配器一次 `parsing.run` 喂 1,366 句，CLI 是分批喂（`max_chunk_size` 20），
+进程池利用率不同。不影响正确性，但 357 s 对 20 篇就是 2 小时，下一步要按 CLI 的分块方式改。
+
+`tests/probe_depccg.py` 7 条（记录数、元数据、叶子一致、失败计数、无假树、断点不重复、
+venv 缺失时跳过）；`run_all` 已并入。
+
+---
+
+## 7.1 A 方案（强制范畴）结论：走不通
+
+按 §7.1 做的实验（100 句以内、进程内、可中断），结论是**强制范畴救不了命题公式**，
+原因是模型的**词类标签里没有从句叶子范畴**：
+
+| 观察 | 实测 |
+|:--|:--|
+| 标签集 425 个，其中**原子**标签只有 17 个 | `;`、`S[intj]`、`conj`、`,`、`NP[thr]`、`N[num]`、`PP`、`S[frg]`、**`S`**、`.`、`N`、`:`、`S[wq]`、`LRB`、`RRB`、`NP`、`NP[expl]` |
+| `S[dcl]` / `S[em]` 是否存在 | **原子标签里没有**（它们只作为 `S[em]/S[dcl]` 这类函数出现） |
+| 强制成裸 `S` 会发生什么 | 占位符叶子确实变成 `S`，但整句退化成根 `S`、`that` 变 `S/S`，`log_prob` **−102.16**（原 −9.10） |
+| 三句对照 | `−102.16 / −9.10`、`−46.55 / −10.14`、`−70.64 / −8.37` |
+
+也就是说：强制之后**语法上"通"了，代价是 10 倍的概率**——那是 A* 在无人区找到的凑合树，
+不是从句读法。上一版"14 分钟没跑完"就是这个搜索爆炸的另一种表现。
+
+**推论**：CCG 的从句是**由规则拼出来的**，不是词类标签；一个公式占位符永远当不了从句叶子。
+所以 §7 第 1 问的答案只能是 **B 方案**：解析器给词层结构，命题/约束的角色由我们自己的
+`role` 决定（`roles.json` 已有），`parses.jsonl` 里保留 `env/unit/part/log_prob` 与
+
+## 7. 开放问题
+
+| # | 问题 | 已知 | 要决定什么 |
+|--:|:--|:--|:--|
+| 1 | 约束类公式（`Let n≥2`）怎么放 | `this holds` 对约束读不通，本次只换了命题类；danmark 里 58 个占位符是约束类 | 也换成短语？换成 `a number`？还是不换、接受它被当名词 |
+| 2 | 角色判定的准确率会不会把替换带偏 | 替换依据是 latex2nl 的机械角色；`judgements_roles.json` 里有 125 条答案可对照 | 先量一致率，低于多少就不做替换 |
+| 3 | 树存嵌套 JSON 还是 S-表达式 | 嵌套 JSON 的"信息全"不成立——`pos`/`lemma`/`entity` 全是 `XX` | 体积 1.6 MB 对 3.1 MB，信息量相同 |
+| 4 | 要不要动 `--root-cats` | 253 句 NP 根，多为祈使句 | 先人工看 50 棵再定，不要为了降失败率放宽 |
+
+---
+
+## 8. 接进管线还差什么
+
+1. 写 `parse_depccg.py`（§6）+ `tests/probe_depccg.py`（合并后叶子一致率、失败记账、`this holds` 合并、NP 根比例）；
+2. `run_paper.sh` 加一步 `parse`（可选开关，默认关：45 s/篇，且模型不在仓库里）；
+3. 账本按 `GAPS.md` 的契约记 `parse:too_short`、`parse:failed`、`parse:leaf_mismatch`；
+   **硬闸门**：叶子数不等、占位符丢失 → 失败；
+4. `run_corpus` 汇总加三列：解析率、叶子一致率、根范畴分布；
+5. 决策记录：§7 的四条定下后写回本文件。
+
+---
+
+## 9. 复现命令（从零）
 
 ```sh
-# WSL
+# WSL。注意解释器：conda 的 3.13，不是系统的 3.12
 cd /home/roger
-python3 -m venv ~/venvs/depccg
+/home/roger/miniconda3/bin/python3 -m venv ~/venvs/depccg
 ~/venvs/depccg/bin/pip install -U pip
-env -u HTTP_PROXY -u HTTPS_PROXY ~/venvs/depccg/bin/pip install depccg   # 或先装 CPU 版 torch
-# 权重（Windows 下载后拷入）
-mkdir -p ~/.cache/depccg && cp /mnt/c/Users/asus/Downloads/tri_headfirst.tar.gz ~/.cache/depccg/
-cd ~/.cache/depccg && tar xzf tri_headfirst.tar.gz && rm tri_headfirst.tar.gz
 
-# 冒烟与全量
-cd /home/roger/gted
-printf 'this is a test sentence .\n' | env -u HTTP_PROXY -u HTTPS_PROXY ~/venvs/depccg/bin/depccg_en --silent
-env -u HTTP_PROXY -u HTTPS_PROXY ~/venvs/depccg/bin/depccg_en \
-  -i test-danmark/danmark/sentences.tok.txt -f json --gpu 0 -p 1 --silent > /tmp/parses.json
+# 想省 3 GB 就先装 CPU 版 torch（§2.2 实测 GPU 没有收益）
+~/venvs/depccg/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+~/venvs/depccg/bin/pip install depccg
+
+# 权重：代理开着时应当能直接下（上一版的"Windows 下载再拷入"是绕路）
+~/venvs/depccg/bin/python -m depccg en download
+
+# 冒烟
+printf 'this is a test sentence .\n' | ~/venvs/depccg/bin/depccg_en --silent
+
+# 全量（一篇）
+~/venvs/depccg/bin/depccg_en -i test-danmark/danmark/sentences.tok.txt \
+    -f json -p 16 --silent > /tmp/parses.json
 ```
+
+`-i` 的输入是"每行一句、空格分词"——`sentences.tok.txt` 正是这个形状。**不要加 `--tokenize`**
+（走 spaCy 会把 `MATH95-face` 拆成三个词元），venv 里也没有 spaCy。
