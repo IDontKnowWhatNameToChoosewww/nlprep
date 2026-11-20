@@ -157,6 +157,24 @@ INPUT_RE = re.compile(r"\\(?:input|include|subfile)\s*\{([^}]+)\}")
 MISSING_INPUTS: List[str] = []
 
 
+def _ensuremath_to_math(text: str) -> str:
+    """``\\ensuremath{X}`` -> ``$X$``, group by group."""
+    pat = re.compile(r"\\ensuremath\s*\{")
+    out, pos = [], 0
+    while True:
+        m = pat.search(text, pos)
+        if not m:
+            break
+        end = L.find_group_end(text, m.end() - 1)
+        if end is None:
+            break
+        out.append(text[pos:m.start()])
+        out.append("$" + text[m.end():end - 1] + "$")
+        pos = end
+    out.append(text[pos:])
+    return "".join(out)
+
+
 def read_source(path: str, seen: Optional[set] = None) -> str:
     """Read a root file and inline every ``\\input``/``\\include`` it reaches."""
     seen = seen if seen is not None else set()
@@ -553,6 +571,7 @@ PRIMITIVE_EAT = {
     "kern": "dimen", "vspace": "dimen", "hspace": "dimen",
     "vrule": "dimen", "hrule": "dimen", "mskip": "dimen",
     "setbox": "assign", "sbox": "assign", "savebox": "assign",
+    "unitlength": "number",
 }
 PRIMITIVE_UNWRAP = {"uppercase", "lowercase", "mathchoice",
                     "MakeUppercase", "MakeLowercase"}
@@ -776,8 +795,10 @@ class Normalizer:
         # drawing instructions, and leaving them in the text produced sentences
         # that were nothing but coordinates
         "special",
+        # a language switch prints nothing of its own; its argument is a name
+        "selectlanguage",
         # spacing commands are listed in NO_ARG_DROP, not here: they take no
-        # arguments, and eating the group after them lost content (\!{+})
+        # arguments, and eating the group after them lost content (\!{+},
         # original delimiters are delimiters: the name goes, the mark stays
         "originalleft", "originalright",
         # bibliography machinery: an entry is a reference, not a proposition
@@ -791,7 +812,7 @@ class Normalizer:
                   "AMSclass")
 
     #: one-argument commands whose braces hold the content we want to keep
-    UNWRAP_ONE = ("ensuremath", "enquote", "emph", "textnormal",
+    UNWRAP_ONE = ("enquote", "emph", "textnormal",
                   "reflectbox", "ThisStyle", "ooalign")
 
     #: declarers whose argument is a *name*, not a group: \newlength\bshft,
@@ -893,6 +914,9 @@ class Normalizer:
         # \proof{Of Lemma 2}: the title says what is being proved, so keep the
         # words and drop only the command (GAPS.md D3)
         body = self._unwrap_first_arg(body, "proof")
+        # \ensuremath{x} prints x in math mode; unwrapping it left math commands
+        # as text, and {S_\bullet} then kept its braces in the sentence
+        body = _ensuremath_to_math(body)
         # ellipses are symbols, and they were 400 uses of \dots in prose
         body = re.sub(r"\\[lc]?dots(?![A-Za-z@])", "\u2026", body)
         body = re.sub(r"\\vdots(?![A-Za-z@])", "\u22ee", body)

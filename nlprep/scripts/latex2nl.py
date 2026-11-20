@@ -455,6 +455,13 @@ class Span:
 #: command TeX defined through ``\newtheorem`` (COMMAND-AS-ENV.md).  It becomes a
 #: sentinel here so no other pass sees it, and the sentence it starts carries the
 #: part number.
+#: a brace group whose content is plain text (no command, no nesting).  Such a
+#: group is left over from a format command or a macro expansion -- \z@'s
+#: arguments, {{\ensuremath{..}}}, \noindent{\emph{..}} -- and in the text it
+#: is only noise; math is already a placeholder by the time this is applied
+#: (BRACE-LEAK.md §6 item 4).
+TEXT_GROUP_RE = re.compile(r"(?<!\\)\{([^{}\\]*)\}")
+
 PART_MARKER_RE = re.compile(r"\\partmarker\{([^{}]*)\}")
 PART_SENTINEL_RE = re.compile("(\ue000[^\ue001]*\ue001)")
 PART_PIECE_RE = re.compile("\ue000([^\ue001]*)\ue001")
@@ -856,6 +863,16 @@ def only_draws(body: str) -> bool:
     return not re.search(r"[A-Za-z]", stripped)
 
 
+#: A paper that redefines one of these with \@startsection replaces the command
+#: with a pile of layout arguments, and the title ends up in the prose instead
+#: of the section field (BRACE-LEAK.md §2).  The definition is not read, so the
+#: standard meaning survives.
+STANDARD_SECTION_NAMES = {
+"part", "chapter", "section", "subsection", "subsubsection",
+"paragraph", "subparagraph",
+}
+
+
 class MacroTable:
     """Collects ``\\newcommand`` and the other ways a paper defines a macro."""
 
@@ -886,8 +903,17 @@ class MacroTable:
         self.nested_skipped = 0
         #: macros kept as they are because their body only draws a symbol
         self.drawing_kept: set = set()
+        #: standard section commands whose paper definition was ignored
+        self.skipped_standard: set = set()
 
     # -- parsing --------------------------------------------------------
+    def _store(self, name: str, value) -> None:
+        """Record a definition unless it redefines a standard section command."""
+        if name in STANDARD_SECTION_NAMES:
+            self.skipped_standard.add(name)
+            return
+        self.macros[name] = value
+
     def parse(self, text: str) -> None:
         self._parse_once(text)
         for _ in range(3):
@@ -930,29 +956,29 @@ class MacroTable:
                     continue
                 body = text[m.end(): end - 1]
                 if kind == "op":
-                    self.macros[m.group(1)] = (
-                        0, "\\operatorname{" + body + "}", None)
+                    self._store(m.group(1),
+                                (0, "\\operatorname{" + body + "}", None))
                     continue
                 nargs = int(m.group(2) or 0)
                 default = m.group(3)
-                self.macros[m.group(1)] = (nargs, body, default)
+                self._store(m.group(1), (nargs, body, default))
         for m in XPARS_NEW_RE.finditer(text):
             if nested(m):
                 continue
             end = find_group_end(text, m.end() - 1)
             if end is None:
                 continue
-            self.macros[m.group(1)] = (
-                xparse_nargs(m.group(2)), text[m.end(): end - 1], None)
+            self._store(m.group(1),
+                        (xparse_nargs(m.group(2)), text[m.end(): end - 1], None))
         for m in self.DEF_RE.finditer(text):
             if nested(m):
                 continue
             end = find_group_end(text, m.end() - 1)
             if end is None:
                 continue
-            self.macros[m.group(1)] = (
-                len(re.findall(r"#[1-9]", m.group(2))),
-                text[m.end(): end - 1], None)
+            self._store(m.group(1),
+                        (len(re.findall(r"#[1-9]", m.group(2))),
+                         text[m.end(): end - 1], None))
         for alias, declarer in self.decl_aliases.items():
             self._parse_alias(text, alias, declarer, nested)
         for m in self.LET_RE.finditer(text):
@@ -1000,7 +1026,7 @@ class MacroTable:
             default = m.group(3)
             if default is not None and not nargs:
                 nargs = 1
-            self.macros[m.group(1)] = (nargs, text[m.end(): end - 1], default)
+            self._store(m.group(1), (nargs, text[m.end(): end - 1], default))
     def _find_decl_aliases(self) -> Dict[str, str]:
         found = {}
         for name, spec in list(self.macros.items()):
@@ -2418,6 +2444,8 @@ class LatexToNL:
         self._ref_count = 0
         self._unit_count = 0
         self._sentence_count = 0
+        #: brace groups dropped because they held only text
+        self.brace_unwrapped = 0
 
     # -- ids ------------------------------------------------------------
     def _next_math_id(self) -> str:
@@ -2841,6 +2869,15 @@ class LatexToNL:
         return parts if parts else [content]
 
     # -- stage: one unit -> sentences -----------------------------------
+    def _strip_text_groups(self, text: str) -> str:
+        """Drop brace groups that hold only text; count how many went."""
+        while True:
+            new = TEXT_GROUP_RE.sub(lambda m: m.group(1), text)
+            if new == text:
+                return text
+            self.brace_unwrapped += 1
+            text = new
+
     def _process_unit(self, unit: Unit) -> None:
         out, records = self._rewrite(unit.body, unit)
         for rec in records:
@@ -2848,6 +2885,7 @@ class LatexToNL:
             self._by_id[rec.id] = rec
         self.formulas.extend(records)
         out = re.sub(r"[ \t]*\n[ \t]*", " ", out)
+        out = self._strip_text_groups(out)
         part = None
         counts: dict = {}
         for piece in PART_SENTINEL_RE.split(out):
@@ -2867,6 +2905,13 @@ class LatexToNL:
                     # paragraph became a "sentence" of one formula (1912.05938:
                     # 996 sentences raw, 1163 canonical, and the extra ones are
                     # exactly these).
+                    if "{" in sent or "}" in sent:
+                        # an unmatched half of a group that spanned two units, or a
+                        # group whose content is math still in text form
+                        cleaned = re.sub(r"(?<!\\)[{}]", "", sent)
+                        if cleaned != sent:
+                            self.brace_unwrapped += 1
+                            sent = cleaned
                     if not re.search(r"[A-Za-z]{2,}", PLACEHOLDER_RE.sub(" ", sent)):
                         _issues.record("drop:empty_sentence", "latex2nl._process_unit",
                                        where=sent.strip()[:80], size=len(sent))
