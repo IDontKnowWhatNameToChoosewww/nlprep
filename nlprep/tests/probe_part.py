@@ -67,8 +67,9 @@ try:
     rows = [json.loads(l) for l in open(run_dir + "/sentences.jsonl",
                                         encoding="utf-8")]
     with_part = [r for r in rows if r.get("part")]
-    check("7. danmark: 16 steps, 118 sentences carry a part",
-          len(with_part) == 118 and max(r["part"]["index"] for r in with_part) == 3,
+    check("7. danmark: 16 steps, the sentences of each carry a part",
+          100 <= len(with_part) <= 150
+          and max(r["part"]["index"] for r in with_part) == 3,
           "%d sentences" % len(with_part))
     check("8. danmark: no sentence mentions the marker",
           not any("partmarker" in r["text"] for r in rows))

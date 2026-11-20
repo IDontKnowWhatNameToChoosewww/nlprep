@@ -141,6 +141,10 @@ def check_c1(doc) -> List[dict]:
         before = (f.get("context_before") or "").rstrip()
         if not before or before[-1] in TERMINAL:
             continue
+        if before[-1] in ",;":
+            continue          # a list ends on a comma by design
+        if re.search(r"(?:MATH|REF)\d+$", before):
+            continue          # the display before this one, not a cut lead-in
         # a context that is only placeholders is the display before this one, not
         # a lead-in sentence: two displays in a row are not a cut
         if not re.search(r"[A-Za-z]{2,}", PLACEHOLDER.sub(" ", before)):
@@ -191,6 +195,10 @@ def check_c6(doc) -> List[dict]:
     """
     hits = []
     for f in doc["formulas"]:
+        if f.get("kind") == "ref":
+            # a citation's optional note may hold maths ("\cite[for $p=2$]{..}"),
+            # and the record is a reference, not a formula body
+            continue
         body = f.get("expanded") or ""
         if "$" in body or "\\intertext" in body or "\\begin{display}" in body:
             hits.append({"where": f["id"]})
@@ -269,8 +277,9 @@ def check_c12(doc) -> List[dict]:
         if REF_BRACE.search(s["text"]):
             hits.append({"where": s["sid"]})
     for f in doc["formulas"]:
+        # a label such as \ref{a{b}} is legal; only an unbalanced target is a bug
         target = f.get("ref_target")
-        if isinstance(target, str) and "{" in target:
+        if isinstance(target, str) and target.count("{") != target.count("}"):
             hits.append({"where": "%s ref_target" % f["id"]})
     return hits
 

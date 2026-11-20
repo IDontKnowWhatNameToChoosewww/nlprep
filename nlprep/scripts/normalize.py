@@ -779,6 +779,7 @@ class Normalizer:
         body = self._stash_labellist(body)
         body = self._stash_xymatrix(body)
         body = self._envs(body, 0)
+        body = self._split_intertext(body)
         body = self._drop_unclosed_diagrams(body)
         # before the name table: a declared class must not be decided by an
         # answer (that is how \step became "ignore")
@@ -952,9 +953,17 @@ class Normalizer:
         # \proof{Of Lemma 2}: the title says what is being proved, so keep the
         # words and drop only the command (GAPS.md D3)
         body = self._unwrap_first_arg(body, "proof")
+        # a bare \proof (no group) is the end-of-proof mark
+        body = re.sub(r"\\proof(?![A-Za-z@])\s*(?!\{)", " ", body)
         # \ensuremath{x} prints x in math mode; unwrapping it left math commands
         # as text, and {S_\bullet} then kept its braces in the sentence
         body = _ensuremath_to_math(body)
+        # a bullet left in the text (\Sdot expands to {\ensuremath{S_\bullet}})
+        # is a symbol, not a command name
+        body = re.sub(r"\\bullet(?![A-Za-z@])", "\u2022", body)
+        # \textnumero prints the numero sign; \bqed is a paper's proof end
+        body = re.sub(r"\\textnumero(?![A-Za-z@])", "\u2116", body)
+        body = re.sub(r"\\bqed(?![A-Za-z@])", " ", body)
         # ellipses are symbols, and they were 400 uses of \dots in prose
         body = re.sub(r"\\[lc]?dots(?![A-Za-z@])", "\u2026", body)
         body = re.sub(r"\\vdots(?![A-Za-z@])", "\u22ee", body)
@@ -1684,6 +1693,28 @@ class Normalizer:
             out.append("$")
             i += 1
         return "".join(out)
+
+    def _split_intertext(self, body: str) -> str:
+        """``\\intertext{X}`` interrupts a display: close it, write X, reopen.
+
+        Left in place, the command and its prose stayed inside the formula body,
+        which is what C6 reported and what M7 listed (AUDIT.md / GAPS.md).
+        """
+        pat = re.compile(r"\\intertext\s*\{")
+        pos = 0
+        while True:
+            m = pat.search(body, pos)
+            if not m:
+                break
+            end = L.find_group_end(body, m.end() - 1)
+            if end is None:
+                break
+            prose = body[m.end():end - 1]
+            body = (body[:m.start()] + "\\end{display} " + prose
+                    + " \\begin{display}" + body[end:])
+            self.stats["intertext_split"] += 1
+            pos = m.start()
+        return body
 
     def _drop_unclosed_diagrams(self, body: str) -> str:
         """Drop a drawing whose \\end never comes, up to the paragraph end.
