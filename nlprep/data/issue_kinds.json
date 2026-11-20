@@ -141,6 +141,11 @@
       "gate": "soft",
       "route": "check",
       "note": "root category is not one of S[dcl]/S[wq]/S[q]/S[qem]/NP"
+    },
+    "check:C16": {
+      "gate": "soft",
+      "route": "check",
+      "note": "a display whose body reads like prose (3+ consecutive English words)"
     }
   }
 }

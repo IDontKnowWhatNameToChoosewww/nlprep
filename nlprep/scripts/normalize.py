@@ -158,20 +158,51 @@ MISSING_INPUTS: List[str] = []
 
 
 def _ensuremath_to_math(text: str) -> str:
-    """``\\ensuremath{X}`` -> ``$X$``, group by group."""
-    pat = re.compile(r"\\ensuremath\s*\{")
-    out, pos = [], 0
-    while True:
-        m = pat.search(text, pos)
-        if not m:
-            break
-        end = L.find_group_end(text, m.end() - 1)
-        if end is None:
-            break
-        out.append(text[pos:m.start()])
-        out.append("$" + text[m.end():end - 1] + "$")
-        pos = end
-    out.append(text[pos:])
+    """``\\ensuremath{X}`` in TeX's sense: math if not already inside math.
+
+    The first version wrapped every argument in ``$...$``, so
+    ``$\\ensuremath{\\mathcal W}$`` became ``$$\\mathcal W$$`` -- a display where an
+    inline formula was written -- and every ``$`` after it flipped parity, which is
+    how whole paragraphs ended up inside displays (D10, 1901.04848).
+    """
+    out: List[str] = []
+    i, n, in_math = 0, len(text), False
+    opener = re.compile(r"\\ensuremath\s*\{")
+    while i < n:
+        if text.startswith("\\ensuremath", i) and opener.match(text, i):
+            m = opener.match(text, i)
+            close = L.find_group_end(text, m.end() - 1)
+            if close is not None:
+                inner = text[m.end():close - 1]
+                out.append(inner if in_math else "$" + inner + "$")
+                i = close
+                continue
+        if text.startswith("\\$", i):
+            out.append(text[i:i + 2])
+            i += 2
+            continue
+        if text.startswith("\\(", i):
+            in_math = True
+            out.append("\\(")
+            i += 2
+            continue
+        if text.startswith("\\)", i):
+            in_math = False
+            out.append("\\)")
+            i += 2
+            continue
+        if text.startswith("$$", i):
+            in_math = not in_math
+            out.append("$$")
+            i += 2
+            continue
+        if text[i] == "$":
+            in_math = not in_math
+            out.append("$")
+            i += 1
+            continue
+        out.append(text[i])
+        i += 1
     return "".join(out)
 
 

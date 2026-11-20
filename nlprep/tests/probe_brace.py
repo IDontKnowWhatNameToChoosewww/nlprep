@@ -69,6 +69,20 @@ check("7. \\ensuremath becomes a formula, not stray braces",
       not any("{" in t or "}" in t for t in texts)
       and any("MATH" in t for t in texts), str(texts))
 
+# 6. \ensuremath already inside math must not open a second $
+norm, doc = run(PRE + "We have $\\ensuremath{\\mathcal W}$ here." + POST)
+kinds = [(f["id"], f["kind"]) for f in doc["formulas"]]
+check("8. \\ensuremath inside math stays one inline", kinds == [("MATH1", "inline")],
+      str(kinds))
+
+# 7. a macro that holds \ensuremath, used inside math
+pre2 = ("\\documentclass{article}\n\\def\\WW{\\ensuremath{\\mathcal W}}\n"
+        "\\begin{document}\n")
+norm, doc = run(pre2 + "We have $\\WW\\subset S$ here.\n\\end{document}\n")
+kinds = [(f["id"], f["kind"]) for f in doc["formulas"]]
+check("9. a \\ensuremath macro used inside math stays inline",
+      kinds == [("MATH1", "inline")], str(kinds))
+
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
 sys.exit(1 if bad else 0)

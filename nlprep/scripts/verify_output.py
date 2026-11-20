@@ -5,7 +5,7 @@
 ``verify_formulas.py`` asks "did a formula lose something"; this asks "does the
 output look like a paper".  It reads the artefacts of one run -- sentences.jsonl,
 formulas.json, normalized.tex, normalize-stats.json -- and records every hit in the
-ledger with the kind from GAPS.md section 5 (C1-C14).
+ledger with the kind from GAPS.md section 5 (C1-C16).
 
     python3 verify_output.py OUT            # report + write OUT/issues.json
     python3 verify_output.py OUT --strict   # exit 1 if a hard check hits
@@ -178,9 +178,29 @@ def check_c5(doc) -> List[dict]:
 
 
 def check_c6(doc) -> List[dict]:
-    return [{"where": f["id"]} for f in doc["formulas"]
-            if "$" in (f.get("expanded") or "") or "\\intertext" in
-            (f.get("expanded") or "")]
+    """A formula body that still holds a $ or a display: maths inside maths.
+
+    An unescaped $ there is the signature of the \\ensuremath parity flip
+    (DECISIONS.md D10), so this is a hard signal, not a heuristic.
+    """
+    hits = []
+    for f in doc["formulas"]:
+        body = f.get("expanded") or ""
+        if "$" in body or "\\intertext" in body or "\\begin{display}" in body:
+            hits.append({"where": f["id"]})
+    return hits
+
+
+def check_c16(doc) -> List[dict]:
+    """Soft: a display that reads like prose.  Kept to watch D10's tail."""
+    hits = []
+    for f in doc["formulas"]:
+        if f.get("kind") != "display":
+            continue
+        body = f.get("expanded") or ""
+        if re.search(r"(?:[A-Za-z]{2,}\s+){3,}", body):
+            hits.append({"where": f["id"]})
+    return hits
 
 
 def check_c7(doc) -> List[dict]:
@@ -294,6 +314,7 @@ def run(out: str, strict: bool) -> int:
         ("C12", "hard", check_c12(doc)),
         ("C13", "soft", check_c13(doc, normalized)),
         ("C14", "hard", check_c14(doc)),
+        ("C16", "soft", check_c16(doc)),
     ]
     issues.reset()
     hard_hits = 0
