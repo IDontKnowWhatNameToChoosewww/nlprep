@@ -587,6 +587,15 @@ def _excerpt(text: str, pos: int, width: int = 90) -> str:
     return " ".join(text[lo:hi].split())
 
 
+def _definition_snippet(full: str, name: str) -> str:
+    m = re.search(r"\\(?:[gex]?def|let|(?:re)?newcommand|providecommand|"
+                  r"Declare\w+)\*?\s*\{?\s*\\" + re.escape(name)
+                  + r"(?![A-Za-z@])", full)
+    if not m:
+        return ""
+    return full[max(0, m.start() - 40):m.end() + 80].replace("\n", " ")[:240]
+
+
 def one(job):
     pid, root = job
     corpus = CORPUS
@@ -626,13 +635,24 @@ def one(job):
             if rec[name]["settled"]:
                 continue
             if name in m.macros or name in m._cyclic_names():
-                if name not in kept:
-                    rec.pop(name)
+                # never silent: the question layer has to know the name exists
+                # and why it is still open (OPEN.md 1.1, step 1)
+                rec[name]["reason"] = ("kept_macro" if name in kept
+                                       else "defined_but_unexpanded")
+                rec[name]["definition"] = (
+                    kept.get(name) or (m.macros.get(name) or (0, "", None))[1])[:300]
+                if name in m._cyclic_names():
+                    rec[name]["reason"] = "cyclic_definition"
+                hits = [(mm.start(), mm.end())
+                        for mm in re.finditer(r"\\" + re.escape(name)
+                                              + r"(?![A-Za-z@])", out)][:2]
+                rec[name]["examples"] = [_excerpt(out, h[0]) for h in hits]
                 continue
             if re.search(r"\\(?:[gex]?def|let|(?:re)?newcommand|"
                          r"providecommand|Declare\w+)\*?\s*\{?\s*\\"
                          + re.escape(name) + r"(?![A-Za-z@])", full):
-                rec.pop(name)
+                rec[name]["reason"] = "definition_not_parsed"
+                rec[name]["definition"] = _definition_snippet(full, name)
                 continue
             hits = [(mm.start(), mm.end())
                     for mm in re.finditer(r"\\" + re.escape(name)
@@ -671,10 +691,16 @@ def collect(step: int, corpus: str) -> dict:
             slot = agg.setdefault(name, {"count": 0, "papers": [] ,
                                          "settled": False,
                                          "shapes": collections.Counter(),
+                                         "reasons": collections.Counter(),
+                                         "definition": "",
                                          "examples": []})
             slot["count"] += info["count"]
             slot["papers"].extend(info.get("papers") or [pid])
             slot["settled"] = slot["settled"] or info.get("settled", False)
+            if info.get("reason"):
+                slot["reasons"][info["reason"]] += 1
+            if info.get("definition") and not slot.get("definition"):
+                slot["definition"] = info["definition"]
             if info.get("shape"):
                 slot["shapes"][info["shape"]] += 1
             for ex in info["examples"]:
@@ -682,6 +708,7 @@ def collect(step: int, corpus: str) -> dict:
                     slot["examples"].append(ex)
     for name, slot in agg.items():
         slot["shapes"] = dict(slot["shapes"].most_common(3))
+        slot["reasons"] = dict(slot["reasons"].most_common(3))
     if failed:
         print("  %d papers failed and were not counted: %s"
               % (len(failed), ", ".join(failed[:5])))
@@ -704,6 +731,8 @@ def do_export(a) -> int:
             "shape": (list(slot["shapes"]) or [""])[0],
             "examples": slot["examples"],
             "action": None, "class": None, "body": None, "note": None,
+            "reason": (list(slot.get("reasons") or {}) or [None])[0],
+            "definition": slot.get("definition") or "",
         }
         if len(slot["papers"]) == 1:
             # the name appears in one paper only: answer it for that paper, so
@@ -736,6 +765,13 @@ def do_export(a) -> int:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
     print("open names=%d written to %s (showing %d)"
           % (len(agg), a.export, len(items)))
+    by_reason: collections.Counter = collections.Counter()
+    for _n, slot in agg.items():
+        for reason, n in (slot.get("reasons") or {}).items():
+            by_reason[reason] += n
+    if by_reason:
+        print("  by reason: %s" % ", ".join("%s=%d" % kv
+                                            for kv in by_reason.most_common()))
     for name, slot in order:
         print("  %-16s %5d uses in %3d papers  %s"
               % ("\\" + name, slot["count"], len(set(slot["papers"])),

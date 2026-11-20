@@ -146,6 +146,11 @@
       "gate": "soft",
       "route": "check",
       "note": "a display whose body reads like prose (3+ consecutive English words)"
+    },
+    "name:defined_unexpanded": {
+      "gate": "soft",
+      "route": "todo:names",
+      "note": "a name the paper defines that stayed unexpanded: asked with its definition instead of being dropped"
     }
   }
 }

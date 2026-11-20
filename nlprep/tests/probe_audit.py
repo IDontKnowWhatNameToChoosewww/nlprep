@@ -201,6 +201,24 @@ check("fill_failures marks a network failure retryable",
       _meta_pipe.get("retry") is True and _meta_pipe.get("status", "").startswith("download failed"),
       str(_meta_pipe.get("status")))
 
+# OPEN.md 1.1: a name the paper defines is asked, not dropped
+import tempfile as _tfa
+
+_d = _tfa.mkdtemp(prefix="names.")
+os.makedirs(os.path.join(_d, "p"))
+open(os.path.join(_d, "p", "main.tex"), "w").write(
+    "\\documentclass{article}\n\\DeclareMathSymbol{\\R}{\\mathbin}{AMSb}{\"52}\n"
+    "\\begin{document}\nWe have $\\R^2$ and text.\n\\end{document}\n")
+import pending_names as _PN
+_PN.CORPUS, _PN.STEP = _d, 1
+_pid, _rec = _PN.one(("p", "main.tex"))
+check("a defined-but-unparsed name is a question",
+      "R" in _rec and _rec["R"].get("reason") == "definition_not_parsed",
+      str({k: v.get("reason") for k, v in _rec.items() if isinstance(v, dict)}))
+check("the question carries its definition",
+      "DeclareMathSymbol" in (_rec.get("R", {}).get("definition") or ""),
+      (_rec.get("R", {}).get("definition") or "")[:60])
+
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
 sys.exit(1 if bad else 0)
