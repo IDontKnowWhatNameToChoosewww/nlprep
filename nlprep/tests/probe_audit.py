@@ -266,6 +266,13 @@ try:
 finally:
     open(_ov, "w", encoding="utf-8").write(_before)
 
+# OPEN.md 1.8: a nested macro call must expand once, not twice
+_m = L.MacroTable()
+_m.parse("\\newcommand{\\io}[2]{\\iota(#1,#2)}")
+_exp = _m.expand("$\\io{\\pi}{\\io{\\eta}{y}}$")
+check("a nested macro invocation expands once",
+      _exp == "$\\iota(\\pi,\\iota(\\eta,y))$", repr(_exp))
+
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
 sys.exit(1 if bad else 0)

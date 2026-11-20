@@ -1355,6 +1355,11 @@ class MacroTable:
         out: List[str] = []
         pos = 0
         for m in pat.finditer(text):
+            if m.start() < pos:
+                # this invocation sits inside an argument list the previous
+                # substitution already consumed: expanding it again duplicated
+                # the text and left a stray brace (C7, OPEN.md 1.8)
+                continue
             out.append(text[pos: m.start()])
             i = m.end()
             args: List[str] = []
