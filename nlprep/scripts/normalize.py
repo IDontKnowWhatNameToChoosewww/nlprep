@@ -754,6 +754,9 @@ class Normalizer:
         # a bibliography written without \begin: one corpus paper writes
         # "\thebibliography{999}" and the whole reference list came out as prose
         body = self._drop_bare_bibliography(body)
+        # \let\a=a gives a control sequence a character meaning; the name and the
+        # character are both meta, and leaving them put a bare "a" in the text
+        body = re.sub(r"\\let\s*\\[A-Za-z@]+\s*=\s*[^\\\s]", " ", body)
         # before the definitions are dropped: the names they declare are needed
         # to know that a later \bshft is a length, not a word
         for m in re.finditer(r"\\(?:newlength|newdimen|newskip|newcount|newtoks|"
@@ -776,6 +779,7 @@ class Normalizer:
         body = self._stash_labellist(body)
         body = self._stash_xymatrix(body)
         body = self._envs(body, 0)
+        body = self._drop_unclosed_diagrams(body)
         # before the name table: a declared class must not be decided by an
         # answer (that is how \step became "ignore")
         body = self._part_markers(body)
@@ -1680,6 +1684,30 @@ class Normalizer:
             out.append("$")
             i += 1
         return "".join(out)
+
+    def _drop_unclosed_diagrams(self, body: str) -> str:
+        """Drop a drawing whose \\end never comes, up to the paragraph end.
+
+        Without this the drawing commands leaked into the sentences; dropping to
+        the end of the paper lost the rest of the text.  A blank line is where the
+        author most likely stopped the drawing (AUDIT.md 27).
+        """
+        for env in [name for name, (cls, _kind) in self.name_to.items()
+                    if cls == "diagram"]:
+            pat = re.compile(r"\\begin\{" + re.escape(env) + r"\}.*?(?=\n\s*\n|\Z)",
+                             re.S)
+            pos = 0
+            while True:
+                m = pat.search(body, pos)
+                if not m:
+                    break
+                if ("\\end{" + env + "}") in m.group(0):
+                    pos = m.end()
+                    continue
+                self.stats["env_unclosed:" + env] += 1
+                body = body[:m.start()] + body[m.end():]
+                pos = m.start()
+        return body
 
     def _envs(self, text: str, depth: int) -> str:
         out: List[str] = []

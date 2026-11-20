@@ -152,12 +152,74 @@
 | 33 | `\ldots` 恒不判序列 | 到判角色时 `\ldots` 已变成 `…`；改判字符本身 |
 | 36 | `\tag` 先被丢，标签丢失 | `\tag{X}` 改成 `\taglabel{X}`，由 latex2nl 收进 `label` |
 
-**仍未修**（复现仍红）：
+**同日再修**（`d8f2b71` 之后追加）：
 
-| # | 触发 | 现状 |
+| # | 触发 | 修法 |
 |--:|:--|:--|
-| 27 | 未闭合 `tikzpicture` | 不再吞后文，但**绘图正文漏进句子**：`'[x=1] (0,0) - (1,1); After.'` |
-| 34 | `\ifcase0 A\or B\or C\fi` | 三个分支全留，且测试值 `0` 留在正文 |
+| 27 | 未闭合 `tikzpicture` 的绘图正文漏进句子 | 未闭合的 diagram 环境丢到**段落末尾**，后文（空行之后）保留 |
+| 34 | `\ifcase0 A\or B\or C\fi` 三支全留 | 读整数测试值，按 `\or` 切支，只留第 N 支；`\or` 加入条件 token |
+| 35 | `\ifodd\count0 A\else B\fi` 留 `\count0` | `\ifodd` 跳过单个操作数（`NUM_TOKEN_RE`） |
+| — | `\let\a=a` 留裸 `a` | `\let\name=<字符>` 整条丢弃 |
+| — | `TRAILING_PUNCT_RE` 只认 `[.,;]` | 扩到 `[:!?]`；display 以 `:` 结尾时标点归位 |
+| — | `\paragraph{Run-in.}` 被当标题 | 以句点结尾的 run-in 标题作为**正文开头**，不进 `section` |
+| — | `too_long_for_spring` 把标点算词 | 只数含字母/数字的 token |
+
+`tests/probe_audit.py` 从 9 条扩到 **17 条**，全绿；`run_all` 28/28。
+
+**仍未修**：无（§2 表里的 17 条已全部复现为绿）；剩下的是 §3 的 46（平台相关，本机不可复现）
+与 D9/D10 的全语料测量。
+
+
+## 1.8 剩下的缺陷怎么修（2026-11-20，HEAD `f360436` 上复现）
+
+用 §1.7 与"小项"里的触发输入在 `f360436` 上逐条重跑：A 组 10 条里 **9 条复现**、**#10 已修**
+（但查出一个残留，见 A10）；另有 **2 条不该直接当缺陷修**（A3、A4），要先定依据。
+每条都走：探针跑红 → 改 → 21 篇（`sorted(ids)[::280][:20]` + danmark）前后对比 → 单独提交。
+
+### A. 核心管线
+
+| # | 缺陷（触发 → 现在的输出） | 判断 | 修法 | 位置 |
+|:--|:--|:--|:--|:--|
+| A7 | 裸 `\thebibliography{9} … \endthebibliography \section{Appendix} More text.` → 只剩 `Text.` | **最严重**：附录整段丢失 | 现在只认 `\end{thebibliography}`，找不到就删到文末（`cut = len(body)`）。终点改为依次认 `\endthebibliography`、`\end{thebibliography}`、下一个 `\section`/`\appendix`/`\end{document}`；**任何情况都不删到文末**；删掉的字数记进账本（`drop:bibliography`） | `normalize.py:1057-1065` |
+| A1 | 未闭合 `\begin{tikzpicture}[x=1] \draw (0,0) -- (1,1); After.` → 句子 `[x=1] (0,0) - (1,1); After.` | 源文件错误（TeX 自己也报错） | 找不到 `\end{tikzpicture}` 时删到下一个空行或 `\end{figure}`，记 `human:source_error`；绘图代码不进句子 | normalize 的绘图环境处理 |
+| A2 | `Start \ifcase0 A\or B\or C\fi end.` → `Start 0 A B C end.` | 确认 | 测试值是**字面数字**：确定情形，选第 n 个分支（以顶层 `\or` 分隔，0 起），越界取 `\else`，都没有就为空；测试值是计数器：代码判不了，**先全语料计数**，再决定记账还是进待答题。同时修 #35 `\ifodd` 的死代码 | 与 `_ifthenelse`（`normalize.py:1171`）放一起 |
+| A10 | 1901.04848 的 `\Set` 留 `\{` | **已修**：现在 0 句带 `\{` | **残留**：normalized 里仍有 **88 个** display 内部带 `$`（`\begin{display}$\mathcal A$_{\omega,\beta}…`）——`\ensuremath` 的修复没把 `equation*`/`align` 等 display 环境算作数学模式。`expanded` 后来去掉了 `$`，内容看似正确，所以 C6 查不到。修法：判数学模式时把 display 类环境算进去；**C6 改查 normalized 的 display 内容**，不查 `expanded` | `_ensuremath_to_math`；`verify_output.py` C6 |
+| A6 | `\begin{align} a=b \intertext{and} c=d \end{align}` → 公式体 `a=b \intertext{and} c=d` | 确认（C6 也因此报） | 遇 `\intertext{…}`/`\shortintertext{…}` 把 display 拆两段，中间的文字回正文：`a=b \end{display} and \begin{display} c=d` | normalize 里 align 类 → display 那一步 |
+| A8 | `\begin{equation} a=b \label{a} \\ c=d \label{b} \end{equation}` → `label: b`，`a` 丢失 | 确认 | `_hoist` 用 `re.search` 只取一个；改成全部取出，公式记录加 `labels` 列表，`\ref` 指向任一个都能解析。会同时减少 C13（引用目标找不到） | `normalize.py:1853-1862`；latex2nl 的 `label` 字段 |
+| A9 | `\[ x=1: \]` → 公式体 `x=1:`，`trailing_punct` 为空 | 确认 | `TRAILING_PUNCT_RE` 加 `:`。断句不受影响：`_display_end` 只在 `.!?` 时断句 | `latex2nl.py:1672` |
+| A5 | `\let\a=a The text.` → `a The text.` | 确认 | `\let` 的正则要求右边是控制序列；改成也接受单个字符，整条赋值删掉，并记下"`\a` = 字符 a"。与 C18（M8）第三类同一件事，一起做 | `normalize.py:1140` |
+| A3 | `\paragraph{Run-in.}` → `section: Main > Run-in.` | **不是缺陷**：LaTeX 的 `\paragraph` 就是第 4 级分节，只是排成行内标题，层级是对的 | 最多去掉标题末尾的句号；要不要让它和后面正文合成一句是设计问题，**待拍板** | — |
+| A4 | 88 个词 + 10 个标点 → 98 个词元，触发 `too_long_for_spring` | **先查依据** | 这个标记是为了避开 SPRING 丢弃超长句。若 SPRING 按自己的词元计数（含标点），现在的算法偏保守，反而是对的。**先查 SPRING 的计数单位**，再决定改不改 | `latex2nl.py:2967` |
+
+### B. 检查层
+
+| # | 项 | 做法 |
+|:--|:--|:--|
+| B11 | C6（公式里有 `$`）21 篇合计 11：2206.12386 6、1607.08880 3、1512.07573 1 | A 组修完后重跑；C6 按 A10 改查 normalized 之后数字会变，再逐条分类 |
+| B12 | C16（display 读起来像散文，软检查）1 条 | 人工看一眼 |
+| B13 | 硬检查 > 0 的 14 篇（1901.04848 129、2206.12386 67、1512.07573 24、1607.08880 14、1808.01468 10，其余 1–9；以 C9/C1/C7/C2 为主） | A 组修完后在 21 篇上重跑，**按检查类别分诊**：每类抽 5 条，判断是检查误报（改检查）还是真缺陷（改管线）。1901.04848 的 129 条预计大部分来自 A10 残留，先修残留再看 |
+| B14 | `pending_names` 的 `CORPUS` 只在 fork 下可见（§三 #46） | 把 `CORPUS` 改成显式参数传进子进程，不依赖全局；加一个 `spawn` 启动方式的探针。Linux 上目前不出问题，优先级低 |
+
+### C. 待决策 / 待测
+
+| # | 项 | 做法 |
+|:--|:--|:--|
+| C15 | D9 全语料空 display 分类 | 放在 A 组修完之后；方案见 `DECISIONS.md` D10 节末（a/b/c 机械分类） |
+| C16 | D10 第 3 步：全语料跑一次 | 与 C15 同一次运行（16 进程约 5 分钟，不调用模型），同时得出空 display 分类与公式里带 `$` 的计数 |
+| C17 | DepCCG 相关项 | 与切分分开，见 `DEPCCG-ISSUES.md`，不在本批 |
+| C18 | GAPS M8 宏表三类 | `\let\x=a` 并入 A5；`\def\7#1`（控制符号宏）与 `\def\X(#1,#2)`（分隔参数宏）要改宏展开器，**先全语料计数**再决定做不做 |
+
+### 顺序
+
+| 批次 | 内容 | 理由 |
+|--:|:--|:--|
+| 1 | A7、A1、A2（字面数字）、A10 残留 | 都会**丢内容或塞进垃圾内容** |
+| 2 | A6、A8、A9、A5 | 结构不对，但内容还在 |
+| 3 | 21 篇重跑，分诊 B11、B13 | 前两批会改变这些数字 |
+| 4 | 全语料跑一次，关闭 C15、C16 | 依赖前三批 |
+| 5 | A3、A4 先定依据；C18 先计数；B14 | 不是写代码就能定的 |
+
+本节只是方案，**代码没有改**。
 
 # 二、未修：管线核心
 

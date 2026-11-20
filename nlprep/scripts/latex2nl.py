@@ -255,7 +255,7 @@ USE_PACKAGE_RE = re.compile(r"\\(?:usepackage|RequirePackage)\s*"
 #: blocks on and off; left in place, each one becomes a "sentence".
 #: any ``\if...`` word is an opener: a paper declares its own with ``\newif``,
 #: and the fixed list used to leave ``\iffoo`` in the text as raw markup
-IF_TOKEN_RE = re.compile(r"\\(if[A-Za-z@]*|else|fi)(?![A-Za-z])")
+IF_TOKEN_RE = re.compile(r"\\(if[A-Za-z@]*|else|or|fi)(?![A-Za-z])")
 
 #: ``\newif\ifX`` followed by ``\Xtrue`` or ``\Xfalse`` is a switch the
 #: pipeline can read, instead of taking the first branch (GAPS.md J1)
@@ -310,6 +310,38 @@ def read_switches(text: str) -> dict:
     return out
 
 
+def _resolve_ifcase(text: str, m, defined, switches) -> str:
+    """``\\ifcase N a \\or b \\or c \\fi`` keeps the branch TeX would take."""
+    j = m.end()
+    while j < len(text) and text[j] in " \t\n":
+        j += 1
+    num = re.match(r"-?\d+", text[j:])
+    n = int(num.group(0)) if num else 0
+    body_start = j + (num.end() if num else 0)
+    depth, ors, fi_pos, fi_end = 1, [], None, None
+    for t in IF_TOKEN_RE.finditer(text, body_start):
+        cmd = t.group(1)
+        if cmd in IF_OPENERS:
+            depth += 1
+        elif cmd == "or":
+            if depth == 1:
+                ors.append((t.start(), t.end()))
+        elif cmd == "fi":
+            depth -= 1
+            if depth == 0:
+                fi_pos, fi_end = t.start(), t.end()
+                break
+    if fi_pos is None:
+        # unbalanced: drop the test and the markers, keep every branch
+        return IF_TOKEN_RE.sub(" ", text[:m.start()] + text[body_start:])
+    bounds = [body_start] + [o[1] for o in ors]
+    ends = [o[0] for o in ors] + [fi_pos]
+    idx = n if 0 <= n < len(bounds) else 0
+    inner = text[bounds[idx]:ends[idx]]
+    return (text[:m.start()] + resolve_conditionals(inner, defined, switches)
+            + resolve_conditionals(text[fi_end:], defined, switches))
+
+
 def resolve_conditionals(text: str, defined, switches=None) -> str:
     """Keep the branch TeX would keep and drop the markers.
 
@@ -332,6 +364,8 @@ def resolve_conditionals(text: str, defined, switches=None) -> str:
     if m is None:
         return text
     name = m.group(1)
+    if name == "ifcase":
+        return _resolve_ifcase(text, m, defined, switches)
     keep, body_start = True, m.end()
     if name == "ifdefined":
         nm = IF_NAME_RE.match(text, m.end())
@@ -352,8 +386,13 @@ def resolve_conditionals(text: str, defined, switches=None) -> str:
         keep, body_start = True, m.end()
     elif name in ("ifnum", "ifdim"):
         body_start = skip_ifnum_test(text, m.end())
-    elif m.group(1) == "ifodd":
-        body_start = skip_ifnum_test(text, m.end()) if False else m.end()
+    elif name == "ifodd":
+        # \count0 is the test, not text: leaving it put "\count0 A" in a sentence
+        j = m.end()
+        while j < len(text) and text[j] in " \t\n":
+            j += 1
+        operand = NUM_TOKEN_RE.match(text, j)
+        body_start = operand.end() if operand else j
     depth, else_pos, else_end, end_pos, end_end = 1, None, None, None, None
     for t in IF_TOKEN_RE.finditer(text, body_start):
         cmd = t.group(1)
@@ -362,6 +401,8 @@ def resolve_conditionals(text: str, defined, switches=None) -> str:
         elif cmd == "else":
             if depth == 1 and else_pos is None:
                 else_pos, else_end = t.start(), t.end()
+        elif cmd == "or":
+            continue          # only \ifcase separates branches with \or
         else:
             depth -= 1
             if depth == 0:
@@ -1669,7 +1710,9 @@ def strip_math(text: str) -> str:
 #: things that may follow the last punctuation mark of a display without being
 #: part of the mathematics: the end of an inner block, a tag switch
 TRAILER = r"(?:\\end\{[A-Za-z]+\*?\}|\\notag|\\nonumber)"
-TRAILING_PUNCT_RE = re.compile(r"([.,;])((?:\s*" + TRAILER + r")*)\s*$")
+#: a display may end on ":" or "!" too; leaving the mark inside the body made the
+#: sentence look cut (AUDIT.md small items)
+TRAILING_PUNCT_RE = re.compile(r"([.,;:!?])((?:\s*" + TRAILER + r")*)\s*$")
 
 
 def strip_trailing_punct(body: str) -> Tuple[str, str]:
@@ -2662,6 +2705,12 @@ class LatexToNL:
                 pos = m.end()
                 continue
             title = self._clean_heading(body[m.end(): end - 1])
+            if m.group(1) in ("paragraph", "subparagraph") and title.endswith("."):
+                # a run-in heading ("Run-in. Text follows.") is the start of the
+                # sentence, not a section of its own (AUDIT.md small items)
+                chunks.append((current, " " + title))
+                pos = end
+                continue
             level = HEADING_CMDS.index(m.group(1))
             for k in list(stack):
                 if HEADING_CMDS.index(k) >= level:
@@ -2965,7 +3014,11 @@ class LatexToNL:
                                    "tokenisation is not lossless; check this line "
                                    "before feeding the parsers")
                     words = len(toks)
-                    flags = ["too_long_for_spring"] if words > self.max_words else []
+                    # punctuation is not a word: 98 words plus ", . ! ?" must
+                    # not trip the Spring length flag (AUDIT.md small items)
+                    real_words = sum(1 for t in toks if re.search(r"[A-Za-z0-9]", t))
+                    flags = (["too_long_for_spring"]
+                             if real_words > self.max_words else [])
                     self.sentences.append(Sentence(
                         sid="s%d" % self._sentence_count, text=sent, unit=unit.uid,
                         env=unit.env, section=unit.section, title=unit.title,

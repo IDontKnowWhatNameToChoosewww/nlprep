@@ -77,6 +77,48 @@ check("36 a \\tag becomes the formula label",
       any((f.get("label") or "") == "3" for f in doc["formulas"]),
       str([(f.get("label"), f["expanded"]) for f in doc["formulas"]]))
 
+# 27: an unclosed drawing does not leak its commands, and the text after the
+# paragraph survives
+norm, doc = run("\\begin{document}\nBefore.\\begin{tikzpicture}[x=1]\n"
+                "\\draw (0,0) -- (1,1);\n\nAfter.\n\\end{document}\n")
+texts = [s["text"] for s in doc["sentences"]]
+check("27 an unclosed drawing leaves no commands", "Before." in texts and "After." in texts
+      and not any("\\draw" in t or "x=1" in t for t in texts), str(texts))
+
+# 34: \ifcase keeps the branch its number selects
+for n, want in ((0, "Alpha"), (2, "Gamma")):
+    norm, doc = run("\\begin{document}\n\\ifcase" + str(n)
+                    + " Alpha\\or Beta\\or Gamma\\fi\n\\end{document}\n")
+    texts = [s["text"] for s in doc["sentences"]]
+    check("34 \\ifcase%d keeps %s" % (n, want), texts == [want], str(texts))
+
+# 35: \ifodd skips its operand
+norm, doc = run("\\begin{document}\n\\ifodd\\count0 A\\else B\\fi\n\\end{document}\n")
+check("35 \\ifodd leaves no operand", "\\count" not in norm, repr(norm))
+
+# a \let with a character target leaves nothing
+norm, doc = run("\\begin{document}\n\\let\\a=a The text.\n\\end{document}\n")
+check("a \\let\\a=a leaves no stray character", norm.strip() == "The text.", repr(norm))
+
+# a display ending in ":" keeps the mark out of the body
+norm, doc = run("\\begin{document}\nWe have\n\\[ x=1: \]\nafter.\n\\end{document}\n")
+check("a display ending in ':' keeps the mark",
+      any((f.get("trailing_punct") or "") == ":" for f in doc["formulas"]),
+      str([(f.get("trailing_punct"), f["expanded"]) for f in doc["formulas"]]))
+
+# a run-in \paragraph is text, not a section
+norm, doc = run("\\begin{document}\n\\paragraph{Run-in.} Text follows.\n\\end{document}\n")
+check("a run-in \\paragraph is not a section",
+      not any((s.get("section") or "").find("Run-in") >= 0 for s in doc["sentences"]),
+      str([(s.get("section"), s["text"]) for s in doc["sentences"]]))
+
+# punctuation is not a word for the Spring length flag
+long_tex = " ".join(["word"] * 85) + " , . ! ?"
+norm, doc = run("\\begin{document}\n" + long_tex + "\n\\end{document}\n")
+flags = doc["sentences"][0]["flags"] if doc["sentences"] else []
+check("punctuation does not trip the length flag", "too_long_for_spring" not in flags,
+      str(flags))
+
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
 sys.exit(1 if bad else 0)
