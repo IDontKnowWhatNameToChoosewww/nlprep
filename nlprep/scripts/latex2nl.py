@@ -1589,7 +1589,12 @@ def split_sentences(text: str) -> List[str]:
     t = re.sub(r"\b([A-Z])\.(?=\s+[A-Z]\.)", r"\1" + PROTECTED_DOT, t)
     t = re.sub(r"(?<=\d)\.(?=\d)", PROTECTED_DOT, t)
     parts = re.split(r"(?<=[.!?])\s+", t)
-    return [p.replace(PROTECTED_DOT, ".").strip() for p in parts if p.strip()]
+    # "(In particular ... MATH529.) Then ..." -- the full stop sits before the
+    # closing parenthesis, so the split has to look one character back
+    split_more: List[str] = []
+    for p in parts:
+        split_more.extend(re.split(r"(?<=[.!?]\))\s+", p))
+    return [p.replace(PROTECTED_DOT, ".").strip() for p in split_more if p.strip()]
 
 
 #: separator inside a boundary signature; the two halves are the text on either
@@ -2989,8 +2994,9 @@ class LatexToNL:
     def _join_display_breaks(cls, text: str) -> str:
         def before(m):
             head = m.group(1).rstrip()
-            if not head or head[-1] in ".!?:":
+            if not head or head[-1] in ".!?":
                 return m.group(0)          # a real paragraph end
+            # a colon introduces what follows: the display belongs to it
             return head + " "
 
         def after(m):
@@ -3098,7 +3104,10 @@ class LatexToNL:
         if em is None:
             return [content]
         inner = content[env_m.end(): em.start()]
-        parts = [p for p in re.split(r"\\item(?![A-Za-z])", inner)
+        def _strip_label(part: str) -> str:
+            return re.sub(r"^\s*\[([^\]]*)\]\s*", r"\1 ", part)
+
+        parts = [_strip_label(p) for p in re.split(r"\\item(?![A-Za-z])", inner)
                  if collapse_ws(p)]
         # whatever came before the first \item is prose, not an item: it used
         # to be numbered as item 1 and shift every label.  The text sits both
@@ -3112,7 +3121,8 @@ class LatexToNL:
             if pre:
                 lead_parts.append(pre)
             inner = inner[first.start():]
-            parts = [p for p in re.split(r"\\item(?![A-Za-z])", inner)
+            parts = [_strip_label(p)
+                     for p in re.split(r"\\item(?![A-Za-z])", inner)
                      if collapse_ws(p)]
         lead = "\n".join(lead_parts)
         tail = content[em.end():]
@@ -3163,6 +3173,13 @@ class LatexToNL:
                 part = {"kind": kind, "index": counts[kind]}
                 continue
             for chunk in piece.split(HARD_BREAK):
+                if "/item" in (unit.uid or ""):
+                    # "1. text" / "a. text": the label's full stop is syntax, not
+                    # a sentence end -- otherwise "1." becomes its own sentence
+                    # and is dropped as a fragment
+                    chunk = re.sub(r"^(\s*)(\d+|[A-Za-z]|[ivxIVX]+)\.(?=\s)",
+                                   lambda m: m.group(1) + m.group(2) + PROTECTED_DOT,
+                                   chunk, count=1)
                 for sent in self._join_sentences(split_sentences(chunk), unit):
                     if not sent:
                         continue
@@ -3179,7 +3196,11 @@ class LatexToNL:
                         if cleaned != sent:
                             self.brace_unwrapped += 1
                             sent = cleaned
-                    if not re.search(r"[A-Za-z]{2,}", PLACEHOLDER_RE.sub(" ", sent)):
+                    _only_formula = not re.search(
+                        r"[A-Za-z]{2,}", PLACEHOLDER_RE.sub(" ", sent))
+                    _item_formula = ("/item" in (unit.uid or "")
+                                     and PLACEHOLDER_RE.search(sent))
+                    if _only_formula and not _item_formula:
                         _issues.record("drop:empty_sentence", "latex2nl._process_unit",
                                        where=sent.strip()[:80], size=len(sent))
                         # the sentence is not prose, so it is dropped -- but its
@@ -3314,6 +3335,10 @@ class LatexToNL:
             # registered like the others, so a dropped sentence can still mark
             # it orphan instead of leaving it unanchored
             self._by_id[rid] = rec
+            # "flat\cite{..}" has no space in the source; without one the
+            # placeholder fuses with the word ("flatREF58")
+            if m.start() and text[m.start() - 1].isalnum():
+                return " " + rid
             return rid
 
         # ``\crefrange{a}{b}`` is one reference to a range: both labels stay in
@@ -3363,6 +3388,8 @@ class LatexToNL:
             )
             self.formulas.append(rec)
             self._by_id[rid] = rec
+            if m.start() and text[m.start() - 1].isalnum():
+                return " " + rid
             return rid
 
         # a citation is a cross-reference: dropping it leaves a hole in the
@@ -3402,7 +3429,7 @@ class LatexToNL:
 
             prefix = ""
             tail = "".join(out).rstrip()
-            standalone = (not self.merge_display) or (not tail) or tail[-1] in ".!?:"
+            standalone = (not self.merge_display) or (not tail) or tail[-1] in ".!?"
             if span.kind == "display" and standalone and self.keep_standalone:
                 prefix = HARD_BREAK
 
@@ -3425,6 +3452,14 @@ class LatexToNL:
                                                       recs[-1])
                 if drop:
                     trailing = ""
+            if prefix:
+                lead = "".join(out).rstrip()
+                if lead[-1:].isalnum():
+                    prefix = " " + prefix
+            else:
+                lead = "".join(out).rstrip()
+                if lead[-1:].isalnum():
+                    placeholder = " " + placeholder
             out.append(prefix + placeholder + trailing)
             if break_after:
                 out.append(HARD_BREAK)

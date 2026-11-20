@@ -1955,6 +1955,16 @@ class Normalizer:
                 # reader would miss (GAPS.md D2)
                 _issues.record("drop:float", "normalize._envs",
                                where=env, size=len(inner))
+                # the caption is content: a figure without it leaves the text
+                # pointing at a picture that is no longer there
+                caps = []
+                for cm in re.finditer(r"\\caption\s*(?:\[[^\]]*\])?\s*\{", inner):
+                    cend = L.find_group_end(inner, cm.end() - 1)
+                    if cend is not None:
+                        caps.append(inner[cm.end(): cend - 1].strip())
+                if caps:
+                    self.stats["caption_kept:" + env] += 1
+                    return "\n" + " ".join(c for c in caps if c) + "\n"
             return "\n"
         if cls == "diagram":
             return self._stash_diagram(env, inner)
