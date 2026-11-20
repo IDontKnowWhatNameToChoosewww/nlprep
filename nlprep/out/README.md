@@ -1,3 +1,6 @@
+> 这四篇是 **2026-11-17 的快照**，用来对照当时的数字；当前管线的实测报告在
+> `ledger-baseline.md`、`split-audit-baseline.md`、`corpus-audit/report.md`。
+
 # 已处理的四篇论文
 
 每篇论文一个文件夹，里面的文件可以整个删掉、用下面的命令重建。数字取自当前产物。

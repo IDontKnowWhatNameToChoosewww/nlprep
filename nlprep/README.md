@@ -25,6 +25,10 @@ nlprep/
 ├── README.md     用法
 ├── HANDOVER.md   交接：状态、决策理由、踩坑、下一步
 ├── OPEN.md       还没修的清单：证据、落点、建议顺序
+├── DESIGN.md     为什么这么设计（文档索引在 §七）
+├── SPLITTING.md  切分层：句子/环境/边界
+├── RULES.md      遇到一种构造怎么判
+├── GAPS.md       放过点与检查 C1–C16
 ├── scripts/      可执行脚本，只依赖标准库
 │   ├── latex2nl.py     .tex → 句子流 + 公式表
 │   ├── lexicon.py      两层词表：并置（2n / p(y) / xy）怎么读
