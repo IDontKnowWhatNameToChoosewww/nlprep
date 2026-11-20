@@ -812,6 +812,7 @@ class Normalizer:
         body = self._stash_labellist(body)
         body = self._stash_xymatrix(body)
         body = self._envs(body, 0)
+        body = self._expand_bracket_display(body, tex)
         body = self._split_intertext(body)
         body = self._drop_unclosed_diagrams(body)
         # before the name table: a declared class must not be decided by an
@@ -1770,6 +1771,36 @@ class Normalizer:
             in_inline = True
             out.append("$")
             i += 1
+        return "".join(out)
+
+    def _expand_bracket_display(self, body: str, tex: str) -> str:
+        """A paper may redefine ``\\[`` as ``\\def\\[#1]#2{...}`` and write
+        ``\\[equation]{...}``; without this the use looks like display maths and
+        the whole environment body leaked as prose (OPEN.md 1.2)."""
+        if not re.search(r"\\def\s*\\\[\s*#1\s*\]\s*#2", tex):
+            return body
+        out, pos = [], 0
+        while True:
+            i = body.find("\\[", pos)
+            if i < 0:
+                out.append(body[pos:])
+                break
+            m = re.match(r"\\\[\s*([^\]]*?)\s*\]\s*\{", body[i:])
+            if not m:
+                out.append(body[pos:i + 2])
+                pos = i + 2
+                continue
+            start = i + m.end() - 1
+            end = L.find_group_end(body, start)
+            if end is None:
+                out.append(body[pos:])
+                break
+            env = m.group(1).strip()
+            inner = body[start + 1: end - 1]
+            out.append(body[pos:i])
+            out.append("\\begin{%s}%s\\end{%s}" % (env, inner, env))
+            self.stats["bracket_display:" + env] += 1
+            pos = end
         return "".join(out)
 
     def _split_intertext(self, body: str) -> str:

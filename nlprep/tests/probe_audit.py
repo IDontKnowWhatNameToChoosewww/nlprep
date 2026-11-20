@@ -207,8 +207,8 @@ import tempfile as _tfa
 _d = _tfa.mkdtemp(prefix="names.")
 os.makedirs(os.path.join(_d, "p"))
 open(os.path.join(_d, "p", "main.tex"), "w").write(
-    "\\documentclass{article}\n\\let\\R=a\n"
-    "\\begin{document}\nWe have $\\R^2$ and text.\n\\end{document}\n")
+    "\\documentclass{article}\n\\def\\R#1.#2{a#1b#2}\n"
+    "\\begin{document}\nWe have $\\R x.y$ and text.\n\\end{document}\n")
 import pending_names as _PN
 _PN.CORPUS, _PN.STEP = _d, 1
 _pid, _rec = _PN.one(("p", "main.tex"))
@@ -216,7 +216,7 @@ check("a defined-but-unparsed name is a question",
       "R" in _rec and _rec["R"].get("reason") == "definition_not_parsed",
       str({k: v.get("reason") for k, v in _rec.items() if isinstance(v, dict)}))
 check("the question carries its definition",
-      "let" in (_rec.get("R", {}).get("definition") or ""),
+      "def" in (_rec.get("R", {}).get("definition") or ""),
       (_rec.get("R", {}).get("definition") or "")[:60])
 
 # OPEN.md 1.2: the declaration forms the macro table could not read

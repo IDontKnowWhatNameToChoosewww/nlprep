@@ -101,7 +101,7 @@ $\R^2$               -> 修前：pending_names 输出 0 道题（\R 被 rec.pop�
 
 **落点**：`nlprep/scripts/pending_names.py:620-635`（两处 `rec.pop`）、`normalize.py`（补定义形式）。
 
-### 1.2 宏表缺的三种定义形式（GAPS M8）——**已修（2026-11-20）**
+### 1.2 宏表缺的定义形式（GAPS M8）——**已修（2026-11-20）**
 
 | 形式 | 例子 | 现状 |
 |:--|:--|:--|
@@ -113,7 +113,13 @@ $\R^2$               -> 修前：pending_names 输出 0 道题（\R 被 rec.pop�
 
 **已修**：`\def\7#1`（控制符号名）、`\def\X(#1,#2)`（分隔参数）、`\DeclarePairedDelimiter(X)`（按 mathtools 语义）、`\DeclareMathSymbol`（按字体编码位换字符，AMSb → `\mathbb`）现在都能解析；四条最小输入在 `probe_audit` 里。
 
-**仍未修**：`\let\x=\y` 的别名（只在 normalize 里丢弃，不解析）。
+**已修**：`\let\x=a`（字符目标）现在解析成 0 参宏（`MacroTable._lets_char`）；
+`\def\[#1]#2{…}` 这种**非圆括号定界**的宏，normalize 在 `\def` 存在时把
+`\[equation]{…}` 改写成 `\begin{equation}…\end{equation}`（`_expand_bracket_display`）。
+1803.07553 的"像散文的 display"由 **70 → 9**（原来记的 56 是这一类）。
+
+**仍未修**：`\let\x=\y` 中**目标为另一个控制序列**且两者都在宏表里的情形（`_resolve_lets`
+已有保护逻辑，未覆盖的只是"别名与目标互相定义"的绕圈写法，见 `tangled` 分支）。
 
 **修法出处**：`GAPS.md` M8；`OPEN-PROBLEMS.md` §3。
 

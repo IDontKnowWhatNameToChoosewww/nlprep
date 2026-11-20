@@ -950,6 +950,8 @@ class MacroTable:
                         r"((?:[ \t]*#[1-9])*)\s*\{")
     #: ``\let\x\y`` / ``\let\x=\y``
     LET_RE = re.compile(r"\\let\s*\\([A-Za-z@]+)\s*=?\s*\\([A-Za-z@]+)")
+    #: ``\\let\\x=a``: gives a control sequence a character meaning
+    LET_CHAR_RE = re.compile(r"\\let\s*\\([A-Za-z@]+)\s*=?\s*([^\\\s{}])")
 
     def __init__(self) -> None:
         #: name -> (nargs, replacement body, default for the optional first arg)
@@ -973,6 +975,8 @@ class MacroTable:
         self.kept_unknown: set = set()
         #: name -> (nargs, body, separator) for ``\def\x(#1,#2)``
         self.delimited: Dict[str, Tuple[int, str, str]] = {}
+        #: (name, character) pairs from ``\\let\\x=a``
+        self._lets_char: List[Tuple[str, str]] = []
         #: standard section commands whose paper definition was ignored
         self.skipped_standard: set = set()
 
@@ -1055,6 +1059,10 @@ class MacroTable:
             if nested(m):
                 continue
             self._lets.append((m.group(1), m.group(2)))
+        for m in self.LET_CHAR_RE.finditer(text):
+            if nested(m):
+                continue
+            self._lets_char.append((m.group(1), m.group(2)))
         for m in self.THEOREM_RE.finditer(text):
             self.envs.add(m.group(1))
         self._parse_more_declarations(text, nested)
@@ -1175,6 +1183,8 @@ class MacroTable:
           the other would merge the two -- exactly what must not happen to
           ``\\phi`` and ``\\varphi`` -- so a cycle is dropped whole.
         """
+        for name, char in getattr(self, "_lets_char", ()):
+            self.macros.setdefault(name, (0, char, None))
         aliases = {a for a, _t in self._lets}
         targets = {t for _a, t in self._lets}
         tangled = aliases & targets
