@@ -8,8 +8,14 @@ capitalised abbreviation ("No. 5") was not in the list, so it split a sentence.
 import os
 import sys
 
-GTED = "/home/roger/gted"
-sys.path.insert(0, os.path.join(GTED, "nlprep", "scripts"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+GTED = os.path.dirname(os.path.dirname(HERE))
+# the same file runs inside the repository (nlprep/tests) and inside the
+# standalone splitting package (tests/ + scripts/)
+SCRIPTS = os.path.join(GTED, "nlprep", "scripts")
+if not os.path.isdir(SCRIPTS):
+    SCRIPTS = os.path.join(os.path.dirname(HERE), "scripts")
+sys.path.insert(0, SCRIPTS)
 import latex2nl as L  # noqa: E402
 import normalize as N  # noqa: E402
 

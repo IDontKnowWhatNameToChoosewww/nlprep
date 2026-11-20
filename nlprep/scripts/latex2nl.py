@@ -3372,7 +3372,11 @@ class LatexToNL:
                 )
                 self.formulas.append(rec)
                 self._by_id[rid] = rec
-                out.append(text[pos:m.start()])
+                before = text[pos:m.start()]
+                out.append(before)
+                if before and before[-1].isalnum():
+                    # "flat\ref{lem}" has no space in the source
+                    out.append(" ")
                 out.append(rid)
                 pos = close
             out.append(text[pos:])

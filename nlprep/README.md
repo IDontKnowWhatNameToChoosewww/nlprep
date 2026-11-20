@@ -42,7 +42,7 @@ sh nlprep/nlprep.sh names  [--report]
 |:--|:--|
 | `paper` | 一篇的整条链：归一化 → 句子/公式 → 词表 → 角色 → 四类问答题 → 合并答案 → 保真门 → 汇总 |
 | `corpus` | 同一套流程跑 `newarticle/`（默认输出 `runs/corpus`） |
-| `check` | 各脚本 `--self-test` + `tests/run_all.py`（28 个套件） |
+| `check` | 各脚本 `--self-test` + `tests/run_all.py`（29 个套件） |
 | `status` | 磁盘上 `test-*/` 的运行，各多少句/公式、多少未答 |
 | `verify` | 对一次运行跑 `verify_output.py --strict` |
 | `clean` | 删运行产物 |
@@ -149,7 +149,7 @@ python3 nlprep/scripts/audit_displays.py --jobs 16 -o out/corpus-audit
 ## 8. 测试
 
 ```sh
-python3 nlprep/tests/run_all.py        # 28 个套件：探针 + 单元 + 端到端
+python3 nlprep/tests/run_all.py        # 29 个套件：探针 + 单元 + 端到端
 ```
 
 单个套件直接跑，例如 `python3 nlprep/tests/probe_audit.py`（39 条）。改代码前先跑一遍基线，

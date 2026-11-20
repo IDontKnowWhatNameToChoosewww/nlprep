@@ -2,10 +2,17 @@
 """Probes for SPLITTING.md plan A: a declared class used bare is a part."""
 import json
 import subprocess
+import os
 import sys
 
-HERE = "/home/roger/gted/nlprep/scripts"
-sys.path.insert(0, HERE)
+HERE = os.path.dirname(os.path.abspath(__file__))
+# the same file runs inside the repository (nlprep/tests) and inside the
+# standalone splitting package (tests/ + scripts/)
+SCRIPTS = os.path.join(os.path.dirname(HERE), "scripts")
+if not os.path.isdir(SCRIPTS):
+    SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(HERE)),
+                           "nlprep", "scripts")
+sys.path.insert(0, SCRIPTS)
 import latex2nl as L  # noqa: E402
 import normalize as N  # noqa: E402
 

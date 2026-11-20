@@ -4,9 +4,17 @@
 Each one is the reproduction from that table; the ones still open (27, 34) are not
 asserted here, they stay listed in AUDIT.md.
 """
+import os
 import sys
 
-sys.path.insert(0, "/home/roger/gted/nlprep/scripts")
+HERE = os.path.dirname(os.path.abspath(__file__))
+# the same file runs inside the repository (nlprep/tests) and inside the
+# standalone splitting package (tests/ + scripts/)
+SCRIPTS = os.path.join(os.path.dirname(HERE), "scripts")
+if not os.path.isdir(SCRIPTS):
+    SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(HERE)),
+                           "nlprep", "scripts")
+sys.path.insert(0, SCRIPTS)
 import latex2nl as L  # noqa: E402
 import normalize as N  # noqa: E402
 
