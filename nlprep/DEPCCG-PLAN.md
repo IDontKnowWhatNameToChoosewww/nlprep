@@ -254,7 +254,7 @@ doc, score = self.parsing.apply_category_filters(
 | `roles.py`（代码） | `role` 的判据在这里（`CANDIDATE_ACTS`/`collect_candidates`）；B 只消费它，不新增判据 |
 | `HANDOVER.md` §6.2 | 人/模型答角色时的约定（限制变量范围 → `constraint` 等） |
 | `GAPS.md` §4 | `parse:*` 的记账口径（`parse:failed`、`parse:leaf_mismatch`、`parse:too_short`） |
-| `COMMAND-AS-ENV.md` | `part` 字段（step 序号）与 `parses.jsonl` 的 `part` 同源 |
+| `SPLITTING.md` | `part` 字段（step 序号）与 `parses.jsonl` 的 `part` 同源 |
 
 > 上一版把 role 判据的出处写成 `RULES.md`——**不对**，那份文档里没有角色判据（只有一处
 > 提到 proposition/constraint）。判据在 `roles.py` 与 `HANDOVER.md` §6.2。

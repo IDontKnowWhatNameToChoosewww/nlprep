@@ -123,7 +123,7 @@ def check_c1(doc) -> List[dict]:
         if not text or text[-1] in TERMINAL:
             continue
         # a list item or a display that ends on a comma is split by design
-        # (SPLIT-AUDIT.md section 4.1), not cut in the middle
+        # (SPLITTING.md section 4.1), not cut in the middle
         if text[-1] in ",;" or "/item" in (sent.get("unit") or ""):
             continue
         nxt = (sents[i + 1].get("text") or "").strip()

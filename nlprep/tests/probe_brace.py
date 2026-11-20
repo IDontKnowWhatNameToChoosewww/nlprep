@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Probes for BRACE-LEAK.md: no bare brace groups reach a sentence."""
+"""Probes for SPLITTING.md: no bare brace groups reach a sentence."""
 import sys
 
 HERE = "/home/roger/gted/nlprep/scripts"

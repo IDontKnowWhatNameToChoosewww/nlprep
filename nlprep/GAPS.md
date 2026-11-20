@@ -118,7 +118,7 @@
 |:--|:--|:--|:--|
 | R1 | `normalize-stats.json` 的 `outside_vocabulary`（**正文**里的未知名） | `run_corpus` 只计数；`run_paper.sh` 组名字题只读公式里的 `unknown_commands` | **待办→模型**：名字题取三个来源的并集（`unknown_commands`、`outside_vocabulary`、`unresolved` 的 “commands not understood”），每项记 `scope: math/text`。danmark 的 `\step` 16 次、1808.01468 的 `\bqed` 4 次就落在这里 |
 | R2 | 统计文件名：`run_paper.sh` 写 `normalize-stats.json`，`run_corpus`/`rules_table`/`env_growth` 认 `normalize_stats.json` | 按名读的下游漏掉单篇产物 | **代码**：统一成一个名字 |
-| R3 | `unknown_envs`、`declared_env_kept:X` | 只计数 | **代码**（`ENV-HANDLING.md` 五处）；仍未知的→**账本**，单篇超过阈值→**检查** |
+| R3 | `unknown_envs`、`declared_env_kept:X` | 只计数 | **代码**（`SPLITTING.md` 五处）；仍未知的→**账本**，单篇超过阈值→**检查** |
 | R4 | `labels_unrendered` | **没有任何读者** | **账本**；编号样式判不了→**人工表** |
 | R5 | `unresolved.log` 的十余类行 | `run_paper.sh` 只数行数 | 逐类登记去处：槽→`slot_todo`、小写续句→`sentence_todo`、命令→名字题；tokenisation 不无损、unanchored、unclosed、display 无标点、leftover `\text`→**账本**+**检查** |
 | R6 | `unwrapped_envs`、`answers_unused`、`operator_names`、`overridden_by_paper`、`unknown_key` | 只打到 stdout | **账本**（落盘、汇总） |
@@ -252,7 +252,7 @@
 | `OPEN-PROBLEMS.md` | 本轮实测的问题清单；本文的 R1 即其 P22，M2 即其 P4/P5，Q1–Q2 与 P12、P23 对应 |
 | `QUESTION-ROUTING.md` | “什么时候成题”；本文把它从构造推广到所有放过点（账本 + 登记表） |
 | `LLM-SCOPE.md` | 去处的判据（权威 → 代码；开放 → 模型；策略 → 人） |
-| `ENV-HANDLING.md` | 未知环境的五处修法；本文 R3 引用它 |
+| `SPLITTING.md` | 未知环境的五处修法；本文 R3 引用它 |
 | `DECISIONS.md` D11 | 待答是否拦（第 7 节的退出码 3 由它定） |
 
 ---

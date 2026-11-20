@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The five acceptance probes of ENV-HANDLING.md section 6."""
+"""The five acceptance probes of SPLITTING.md section 6."""
 import sys
 
 HERE = "/home/roger/gted/nlprep/scripts"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Probes for COMMAND-AS-ENV.md plan A: a declared class used bare is a part."""
+"""Probes for SPLITTING.md plan A: a declared class used bare is a part."""
 import json
 import subprocess
 import sys

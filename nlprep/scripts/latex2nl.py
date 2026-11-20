@@ -493,14 +493,14 @@ class Span:
 
 
 #: ``\partmarker{step}`` comes from normalize when a paper writes a bare
-#: command TeX defined through ``\newtheorem`` (COMMAND-AS-ENV.md).  It becomes a
+#: command TeX defined through ``\newtheorem`` (SPLITTING.md).  It becomes a
 #: sentinel here so no other pass sees it, and the sentence it starts carries the
 #: part number.
 #: a brace group whose content is plain text (no command, no nesting).  Such a
 #: group is left over from a format command or a macro expansion -- \z@'s
 #: arguments, {{\ensuremath{..}}}, \noindent{\emph{..}} -- and in the text it
 #: is only noise; math is already a placeholder by the time this is applied
-#: (BRACE-LEAK.md §6 item 4).
+#: (SPLITTING.md §6 item 4).
 TEXT_GROUP_RE = re.compile(r"(?<!\\)\{([^{}\\]*)\}")
 
 PART_MARKER_RE = re.compile(r"\\partmarker\{([^{}]*)\}")
@@ -562,7 +562,7 @@ def strip_comments(tex: str) -> str:
             # the line holds nothing but a comment.  In TeX it produces no output
             # at all -- not even a newline, that is what % is for -- so dropping
             # the text but keeping the line would turn it into a blank line, and a
-            # blank line is a paragraph break downstream (SPLIT-AUDIT.md §3).
+            # blank line is a paragraph break downstream (SPLITTING.md §3).
             continue
         out.append(kept)
     return "\n".join(out)
@@ -908,7 +908,7 @@ def only_draws(body: str) -> bool:
 
 #: A paper that redefines one of these with \@startsection replaces the command
 #: with a pile of layout arguments, and the title ends up in the prose instead
-#: of the section field (BRACE-LEAK.md §2).  The definition is not read, so the
+#: of the section field (SPLITTING.md §2).  The definition is not read, so the
 #: standard meaning survives.
 STANDARD_SECTION_NAMES = {
 "part", "chapter", "section", "subsection", "subsubsection",

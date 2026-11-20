@@ -2361,7 +2361,7 @@ class Normalizer:
         r"""Turn a bare ``\X`` into a part marker when X is a declared class.
 
         ``\newtheorem{step}{Step}`` defines ``\step`` as the begin command, so a
-        paper that writes ``\step …`` starts a Step block (COMMAND-AS-ENV.md).
+        paper that writes ``\step …`` starts a Step block (SPLITTING.md).
         The block is *not* made a nested unit -- latex2nl would flatten it -- it
         is marked as a part of the unit that contains it, so the sentence keeps
         "this is step 3" without changing env or unit.
