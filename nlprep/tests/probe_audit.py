@@ -235,6 +235,22 @@ for label, pre, body, want in (
     check("the macro table reads a %s" % label,
           any(want in e for e in exps), str(exps))
 
+# OPEN.md 1.0: colour and kept macros must not glue words into the sentence
+norm, doc = run("\\begin{document}\n\\textcolor{blue}{Let it be.}\n\\end{document}\n")
+check("textcolor keeps only its content",
+      [x["text"] for x in doc["sentences"]] == ["Let it be."],
+      str([x["text"] for x in doc["sentences"]]))
+norm, doc = run("\\documentclass{article}\n\\newcommand{\\rev}[1]{{\\color{blue}#1}}\n"
+                "\\begin{document}\n\\rev{Let it be.}\n\\end{document}\n")
+check("a macro that only colours expands",
+      [x["text"] for x in doc["sentences"]] == ["Let it be."],
+      str([x["text"] for x in doc["sentences"]]))
+norm, doc = run("\\documentclass{article}\n\\def\\tsadi#1{\\pretsadi{#1}}\n"
+                "\\begin{document}\nWe have \\tsadi{x} here.\\end{document}\n")
+check("a kept macro keeps a space before its argument",
+      "\\tsadix" not in " ".join(x["text"] for x in doc["sentences"]),
+      str([x["text"] for x in doc["sentences"]]))
+
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
 sys.exit(1 if bad else 0)

@@ -914,6 +914,14 @@ class Normalizer:
             return True
         if name in macros.macros or name in self.theorem_envs or name in self.name_to:
             return True
+        # the rule tables on the Normalizer itself: RULE_NAMES was built from
+        # latex2nl's globals and missed BARE_ONE and friends, which is why \color
+        # looked unknown and its whole macro was kept (OPEN.md 1.0)
+        for attr in ("BARE_ONE", "BARE_DROP", "NO_ARG_DROP", "TITLE_CMDS",
+                     "FORMAT_CMDS", "MATH_FONT_CMDS", "HEADING_CMDS",
+                     "ENV_AS_COMMAND"):
+            if name in (getattr(self, attr, ()) or ()):
+                return True
         return name in RULE_NAMES
 
     def _macros_with_unknown_names(self, macros) -> set:
@@ -1018,6 +1026,9 @@ class Normalizer:
         # \ensuremath{x} prints x in math mode; unwrapping it left math commands
         # as text, and {S_\bullet} then kept its braces in the sentence
         body = _ensuremath_to_math(body)
+        # \textcolor{blue}{Let it be.} used to leave "blue" glued to the next
+        # word: the name is dropped but the colour argument stayed (OPEN.md 1.0)
+        body = re.sub(r"\\textcolor\s*\{[^{}]*\}\s*", " ", body)
         # a bullet left in the text (\Sdot expands to {\ensuremath{S_\bullet}})
         # is a symbol, not a command name
         body = re.sub(r"\\bullet(?![A-Za-z@])", "\u2022", body)

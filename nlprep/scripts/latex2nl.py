@@ -3059,9 +3059,19 @@ class LatexToNL:
 
     # -- stage: one unit -> sentences -----------------------------------
     def _strip_text_groups(self, text: str) -> str:
-        """Drop brace groups that hold only text; count how many went."""
+        """Drop brace groups that hold only text; count how many went.
+
+        When the group belongs to a command -- ``\\tsadi{x}`` -- the braces go but
+        a space stays, or the name and the content fuse into ``\\tsadix``
+        (OPEN.md 1.0).
+        """
+        def repl(m) -> str:
+            if re.search(r"\\[A-Za-z@]+\s*$", text[:m.start()]):
+                return " " + m.group(1)
+            return m.group(1)
+
         while True:
-            new = TEXT_GROUP_RE.sub(lambda m: m.group(1), text)
+            new = TEXT_GROUP_RE.sub(repl, text)
             if new == text:
                 return text
             self.brace_unwrapped += 1
