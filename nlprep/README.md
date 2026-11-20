@@ -166,6 +166,7 @@ nlprep/
 ├── OPEN.md       还没修的清单：证据、落点、建议顺序
 ├── DESIGN.md     为什么这么设计（§七 是完整文档索引）
 ├── SPLITTING.md  切分层：句子/环境/边界
+├── SPLITTING-README.md  切分层的独立说明（给外部包用）
 ├── RULES.md      遇到一种构造怎么判
 ├── GAPS.md       放过点与检查 C1–C16
 ├── DECISIONS.md  已定的决定与实测
