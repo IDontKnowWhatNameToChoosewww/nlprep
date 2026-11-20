@@ -157,6 +157,30 @@ INPUT_RE = re.compile(r"\\(?:input|include|subfile)\s*\{([^}]+)\}")
 MISSING_INPUTS: List[str] = []
 
 
+#: command names the rule tables themselves handle; a macro body that only
+#: contains these (plus the name table) is safe to expand
+def _rule_names() -> set:
+    names = set()
+    for attr in ("BARE_ONE", "BARE_DROP", "NO_ARG_DROP", "TITLE_CMDS",
+                 "FORMAT_CMDS", "MATH_FONT_CMDS", "HEADING_CMDS", "ENV_AS_COMMAND"):
+        names.update(getattr(L, attr, ()) or ())
+    return names
+
+
+RULE_NAMES = _rule_names() | frozenset("""
+cal bf it tt sc sl sf rm mit Bbb bold frak
+rule hfill vfill hskip vskip hspace vspace
+linebreak newline pagebreak nopagebreak nolinebreak
+medskip smallskip bigskip noindent indent par relax
+qed qedhere Box square blacksquare diamondsuit
+mathfrak mathscr mathds mathsf mathtt mathrm mathbf mathit mathcal mathnormal
+overbrace underbrace ensuremath mbox hbox text textrm operatorname mathop mathbin
+frac dfrac tfrac sqrt left right big Big bigg Bigg biggg Biggg
+EuScript LaTeXoverbrace LaTeXunderbrace longhookrightarrow hookrightarrow
+longrightarrow longleftarrow longleftrightarrow mapsto to gets bBigg@
+""".split())
+
+
 def _ensuremath_to_math(text: str) -> str:
     """``\\ensuremath{X}`` in TeX's sense: math if not already inside math.
 
@@ -764,6 +788,15 @@ class Normalizer:
                              r"\s*\\?\{?([A-Za-z@]+)\}?", tex):
             self.dimension_names.add(m.group(1))
         body = self._drop_definitions(body)
+        # a paper macro whose fully expanded body introduces names that nothing
+        # knows (no table, no declaration, no rule) is NOT expanded: expanding it
+        # hands private font/graphics commands to the text, and the name itself is
+        # the only thing downstream can ask about (OPEN-PROBLEMS.md 7.1 item 2)
+        macros.kept_unknown = self._macros_with_unknown_names(macros)
+        self.kept_macros = {name: (macros.macros[name][1] or "")[:300]
+                            for name in macros.kept_unknown}
+        for kept in sorted(macros.kept_unknown):
+            self.stats["macro_kept_unknown:" + kept] += 1
         body = macros.expand(body)
         # before the cleanup passes: the code the paper's own environment
         # inserts must go through the same treatment as the rest
@@ -870,6 +903,33 @@ class Normalizer:
     PLUMBING = ("m@th", "m@the", "if@compatibility", "if@tempswa", "tf@size",
                 "sf@size", "ssf@size", "tagform@", "y@ng", "y@@optargI",
                 "to@size", "p@", "ex@", "@tempskipa")
+
+    def _known_name(self, name: str, macros) -> bool:
+        """Known to the word table, the name table, a declaration, or a rule."""
+        if name in self.lexicon or name in self.extra or name in self.dimension_names:
+            return True
+        if (self.names.known(name) or name in self.names.allowed
+                or name in self.names.expand or name in self.names.unwrap
+                or name in self.names.ignore):
+            return True
+        if name in macros.macros or name in self.theorem_envs or name in self.name_to:
+            return True
+        return name in RULE_NAMES
+
+    def _macros_with_unknown_names(self, macros) -> set:
+        """Macros whose expansion would hand an unknown command to the text."""
+        kept: set = set()
+        for name, (nargs, body, _default) in macros.macros.items():
+            if "@" in name or not body:
+                continue
+            try:
+                expanded = macros.expand(body, rounds=3)
+            except Exception:                     # noqa: BLE001 - cyclic bodies
+                continue
+            names = set(re.findall(r"\\([A-Za-z@]+)", expanded))
+            if any(not self._known_name(n, macros) for n in names):
+                kept.add(name)
+        return kept
 
     def _drop_bare(self, body: str) -> str:
         # TeX's own plumbing: these are package internals and never a word of
@@ -2853,6 +2913,7 @@ def main(argv: List[str] = None) -> int:
     vocab = n.vocabulary(out)
 
     report = {
+        "kept_macros": dict(n.kept_macros),
         "input": args.tex,
         "input_chars": len(tex),
         "output_chars": len(out),

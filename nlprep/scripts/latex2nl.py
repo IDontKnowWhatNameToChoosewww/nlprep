@@ -946,6 +946,8 @@ class MacroTable:
         self.nested_skipped = 0
         #: macros kept as they are because their body only draws a symbol
         self.drawing_kept: set = set()
+        #: macros kept because their expansion introduces an unknown name
+        self.kept_unknown: set = set()
         #: standard section commands whose paper definition was ignored
         self.skipped_standard: set = set()
 
@@ -1178,6 +1180,10 @@ class MacroTable:
                     # cyclic: substituting would grow the text on every pass.
                     continue
                 nargs, body, default = spec
+                if name in self.kept_unknown:
+                    # its expansion reaches a name nothing knows: see
+                    # normalize._macros_with_unknown_names
+                    continue
                 if only_draws(body):
                     self.drawing_kept.add(name)
                     continue

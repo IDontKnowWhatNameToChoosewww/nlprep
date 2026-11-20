@@ -118,6 +118,13 @@ if os.path.exists(stats_path):
     stats = json.load(open(stats_path, encoding="utf-8"))
     for name, count in (stats.get("outside_vocabulary") or {}).items():
         add(name, count, "text", "")
+# a macro kept unexpanded because its body reaches an unknown name: the name is
+# the only thing downstream can ask about (OPEN-PROBLEMS.md 7.1 item 3)
+kept = (json.load(open(stats_path, encoding="utf-8")).get("kept_macros") or {}
+        if os.path.exists(stats_path) else {})
+for name, body in kept.items():
+    add("\\" + name, 1, "text", body)
+
 unres_path = os.path.join(out, "unresolved.log")
 if os.path.exists(unres_path):
     for line in open(unres_path, encoding="utf-8"):

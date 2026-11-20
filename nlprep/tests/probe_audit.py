@@ -131,6 +131,29 @@ check("a spaced \\end {equation} closes the display",
 norm, doc = run("\\begin{document}\nText with a trailing backslash \\\n\\end{document}\n")
 check("a lone backslash does not crash", "Text with a trailing" in norm, repr(norm[-40:]))
 
+# OPEN-PROBLEMS 7.1: a macro whose expansion reaches an unknown name is kept
+pre = ("\\documentclass{article}\n\\def\\tsadi#1{\\pretsadi{#1}}\n"
+       "\\newcommand{\\R}{\\mathbb R}\n"
+       "\\renewcommand{\\lesssim}{\\mbox{\\mathfonta\\&}}\n"
+       "\\begin{document}\n")
+norm, doc = run(pre + "We have \\tsadi{x} and \\R and $a\\lesssim b$ here."
+                "\n\\end{document}\n")
+check("a macro with an unknown expansion is kept",
+      "\\tsadi{x}" in norm and "\\mathbb R" in norm and "$a\\lesssim b$" in norm,
+      repr(norm))
+
+import normalize as _N
+_n = _N.Normalizer(paper="p")
+_n.normalize(pre + "We have \\tsadi{x} here.\n\\end{document}\n")
+check("the kept macro is recorded with its body",
+      "tsadi" in _n.kept_macros and "pretsadi" in _n.kept_macros["tsadi"],
+      repr(_n.kept_macros))
+
+_n2 = _N.Normalizer(paper="p")
+_n2.normalize("\\documentclass{article}\n\\newcommand{\\R}{\\mathbb R}\n"
+              "\\begin{document}\nWe have \\R here.\n\\end{document}\n")
+check("a known macro is still expanded", _n2.kept_macros == {}, repr(_n2.kept_macros))
+
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
 sys.exit(1 if bad else 0)

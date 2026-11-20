@@ -600,6 +600,7 @@ def one(job):
         n = _normaliser(pid)
         out = n.normalize(src, styles)
         outside = n.vocabulary(out)
+        kept = set(getattr(n, "kept_macros", {}) or {})
         raw = n.vocabulary(out, count_allowed_names=False)
         if not outside:
             return pid, {}
@@ -625,7 +626,8 @@ def one(job):
             if rec[name]["settled"]:
                 continue
             if name in m.macros or name in m._cyclic_names():
-                rec.pop(name)
+                if name not in kept:
+                    rec.pop(name)
                 continue
             if re.search(r"\\(?:[gex]?def|let|(?:re)?newcommand|"
                          r"providecommand|Declare\w+)\*?\s*\{?\s*\\"
@@ -637,6 +639,11 @@ def one(job):
                                           + r"(?![A-Za-z@])", out)][:3]
             rec[name]["shape"] = _shape(out, *hits[0]) if hits else ""
             rec[name]["examples"] = [_excerpt(out, h[0]) for h in hits]
+            if name in kept:
+                # the definition body is the evidence for a macro that was kept
+                # instead of expanded (OPEN-PROBLEMS.md 7.1 item 3)
+                rec[name]["shape"] = rec[name]["shape"] or "kept macro"
+                rec[name]["examples"] = [kept[name]] + rec[name]["examples"]
         for name, cnt in allowed_hits.items():
             rec[name] = {"count": cnt, "papers": [pid], "settled": True,
                          "shape": "", "examples": []}
