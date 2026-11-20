@@ -31,6 +31,19 @@ GRAPHIC = re.compile(r"tabular|includegraphics|tikz|pspicture|xymatrix|xy\b|"
 
 
 def _root_tex(folder: str) -> Optional[str]:
+    # manifest.tsv names the root (some papers keep it in a subdirectory)
+    man = os.path.join(os.path.dirname(folder), "manifest.tsv")
+    pid = os.path.basename(folder)
+    if os.path.exists(man):
+        with open(man, encoding="utf-8") as fh:
+            next(fh)
+            for line in fh:
+                cols = line.rstrip("\n").split("\t")
+                if len(cols) >= 6 and cols[0] == pid:
+                    cand = os.path.join(folder, cols[5])
+                    if os.path.exists(cand):
+                        return cand
+                    break
     texes = sorted(glob.glob(os.path.join(folder, "*.tex")))
     if not texes:
         return None
