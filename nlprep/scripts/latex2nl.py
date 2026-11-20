@@ -635,8 +635,10 @@ def find_group_end(text: str, open_idx: int) -> Optional[int]:
 
 def find_env_end(text: str, after_begin: int, env: str) -> Optional["re.Match[str]"]:
     """Find the ``\\end{env}`` matching a begin that ended at ``after_begin``."""
-    begin_re = re.compile(r"\\begin\{" + re.escape(env) + r"\}")
-    end_re = re.compile(r"\\end\{" + re.escape(env) + r"\}")
+    # a space before the brace is legal TeX and common in old papers:
+    # "\\end {equation}" was not matched, so the display swallowed the prose after
+    begin_re = re.compile(r"\\begin\s*\{" + re.escape(env) + r"\}")
+    end_re = re.compile(r"\\end\s*\{" + re.escape(env) + r"\}")
     depth = 0
     i = after_begin
     while True:

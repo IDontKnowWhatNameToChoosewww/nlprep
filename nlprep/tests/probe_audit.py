@@ -119,6 +119,18 @@ flags = doc["sentences"][0]["flags"] if doc["sentences"] else []
 check("punctuation does not trip the length flag", "too_long_for_spring" not in flags,
       str(flags))
 
+# a space before the closing brace is legal TeX ("\\end {equation}")
+norm, doc = run("\\begin{document}\n\\begin {equation}x=1\\end {equation} After text."
+                "\n\\end{document}\n")
+check("a spaced \\end {equation} closes the display",
+      norm.count("\\begin{display}") == 1
+      and any("After text" in s["text"] for s in doc["sentences"]),
+      repr(norm))
+
+# a lone backslash at the end of the text used to crash the font pass
+norm, doc = run("\\begin{document}\nText with a trailing backslash \\\n\\end{document}\n")
+check("a lone backslash does not crash", "Text with a trailing" in norm, repr(norm[-40:]))
+
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
 sys.exit(1 if bad else 0)

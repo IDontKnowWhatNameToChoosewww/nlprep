@@ -1063,7 +1063,7 @@ class Normalizer:
         while its entries stayed.
         """
         body, k = re.subn(
-            r"\\begin\{thebibliography\}.*?\\end\{thebibliography\}",
+            r"\\begin\{thebibliography\}.*?\\end\\s*\\{thebibliography\}",
             " ", body, flags=re.S)
         if k:
             self.stats["bibliography_dropped"] += k
@@ -1072,7 +1072,7 @@ class Normalizer:
             return body
         if body[max(0, m.start() - 12): m.start()].rstrip().endswith("\\begin{"):
             return body                      # a real environment, handled below
-        end = re.search(r"\\end\{thebibliography\}", body[m.end():])
+        end = re.search(r"\\end\\s*\\{thebibliography\}", body[m.end():])
         cut = m.end() + end.end() if end else len(body)
         self.stats["bibliography_bare"] += 1
         return body[:m.start()] + " " + body[cut:]
@@ -1610,7 +1610,14 @@ class Normalizer:
         i, n = 0, len(text)
         while i < n:
             if text[i] == "\\":
-                m = re.match(r"\\(?:[A-Za-z]+|.)", text[i:])
+                # a backslash at the very end of the text (or before a newline)
+                # has no control sequence to consume; the regex returned None and
+                # three papers in the corpus crashed here
+                m = re.match(r"\\(?:[A-Za-z]+|[\s\S])", text[i:])
+                if m is None:
+                    out.append(text[i])
+                    i += 1
+                    continue
                 name = m.group(0)[1:]
                 if name in self.PROTECTED_ARG:
                     k = i + m.end()
@@ -2428,7 +2435,7 @@ class Normalizer:
         return body.strip() + "\n"
 
     # -- checks ---------------------------------------------------------
-    DIAGRAM_RE = re.compile(r"\\begin\{diagram\}\{[^{}]*\}.*?\\end\{diagram\}",
+    DIAGRAM_RE = re.compile(r"\\begin\{diagram\}\{[^{}]*\}.*?\\end\\s*\\{diagram\}",
                             re.S)
 
     def vocabulary(self, body: str,

@@ -1,0 +1,32 @@
+{
+ "papers": 5618,
+ "errors": [
+  {
+   "paper": "2202.12876",
+   "error": "no .tex"
+  },
+  {
+   "paper": "format_survey",
+   "error": "no .tex"
+  },
+  {
+   "paper": "manifest.tsv",
+   "error": "no .tex"
+  },
+  {
+   "paper": "prep",
+   "error": "no .tex"
+  }
+ ],
+ "error_count": 4,
+ "sentences": 4421007,
+ "formulas": 11171537,
+ "empty_displays": 0,
+ "empty_classes": {
+  "a_label_only": 0,
+  "b_graphic": 0,
+  "c_other": 0
+ },
+ "displays_with_dollar": 0,
+ "displays_like_prose": 171
+}
