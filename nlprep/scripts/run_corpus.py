@@ -134,6 +134,9 @@ def stage_normalize(pid: str, root: str, outdir: str) -> dict:
     cmd = [sys.executable, os.path.join(HERE, "normalize.py"), tex,
            "-o", os.path.join(outdir, "normalized.tex"),
            "--stats", os.path.join(outdir, "normalize-stats.json"),
+           # the ledger has to survive the subprocess: verify_output merges
+           # these two files into issues.json
+           "--issues", os.path.join(outdir, "issues_normalize.json"),
            "--paper-id", pid]
     for s in stys:
         cmd += ["--style", s]
@@ -202,13 +205,15 @@ def stage_latex2nl(pid: str, root: str, outdir: str, mode: str = "canonical") ->
     if mode == "canonical" and os.path.exists(norm):
         src = norm
         cmd = [sys.executable, os.path.join(HERE, "latex2nl.py"), src,
-               "-o", outdir, "--canonical", "--paper-id", pid]
+               "-o", outdir, "--canonical", "--paper-id", pid,
+               "--issues", os.path.join(outdir, "issues_latex2nl.json")]
     else:
         src = os.path.join(CORPUS, pid, root)
         if mode == "canonical":
             print("  [%s] normalized.tex missing: feeding the raw .tex" % pid)
         cmd = [sys.executable, os.path.join(HERE, "latex2nl.py"), src,
-               "-o", outdir]
+               "-o", outdir,
+               "--issues", os.path.join(outdir, "issues_latex2nl.json")]
         with open(src, encoding="utf-8", errors="replace") as fh:
             head = fh.read(200000)
         for s in local_styles(src, head):

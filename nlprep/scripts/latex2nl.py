@@ -1690,6 +1690,8 @@ def find_math_spans(text: str) -> List[Span]:
                 end = text.find("\\]", i + 2)
                 if end == -1:
                     # unclosed: the rest is still a display, not prose
+                    _issues.record("math:unclosed", "latex2nl.find_math_spans",
+                                   where="$$", size=1)
                     spans.append(Span(i, n, "display", text[i + 2:]))
                     i = n
                     continue
@@ -1729,6 +1731,8 @@ def find_math_spans(text: str) -> List[Span]:
                 after = i + m.end()
                 em = find_env_end(text, after, env)
                 if em is None:
+                    _issues.record("math:unclosed", "latex2nl.find_math_spans",
+                                   where="display-env", size=1)
                     # an unclosed display env is still mathematics; treating it
                     # as prose turned \mathfrak{F}=1 into a sentence (AUDIT.md 22)
                     spans.append(Span(i, n, "display", text[after:], env=env))
@@ -1767,6 +1771,8 @@ def find_math_spans(text: str) -> List[Span]:
                     break
                 j += 1
             if j >= n:
+                _issues.record("math:unclosed", "latex2nl.find_math_spans",
+                               where="$", size=1)
                 # an unclosed $: the rest of the block is still mathematics, and
                 # leaving it as prose put \mathfrak, \mathcal and \mathbb into
                 # 8,000 sentences.  A span to the end keeps the content in the
@@ -2624,6 +2630,8 @@ class LatexToNL:
 
     def _note(self, where: str, what: str) -> None:
         self.unresolved.append("%s: %s" % (where, what))
+        _issues.record("unresolved:line", "latex2nl._note", where=what[:120],
+                       size=1, cls=what.split(":")[0][:40])
 
     # -- entry point ----------------------------------------------------
     def convert(self, tex: str) -> Dict[str, object]:
@@ -3109,6 +3117,9 @@ class LatexToNL:
                             if rec is not None:
                                 rec.orphan = True
                                 rec.prev_sentence = prev
+                                _issues.record(
+                                    "display:orphan", "latex2nl._process_unit",
+                                    where="%s %s" % (rec.id, rec.kind), size=1)
                         continue
                     self._sentence_count += 1
                     ids = [m.group(1) for m in PLACEHOLDER_RE.finditer(sent)]
@@ -4424,11 +4435,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     )
     conv.canonical = bool(args.canonical)
     use_paper_id(args.paper_id)
+    result = conv.convert(tex)
+    paths = write_outputs(result, args.out, write_tokens=not args.no_tok)
+    # after the conversion: writing here used to produce an empty ledger,
+    # because nothing had been recorded yet
     if getattr(args, "issues", ""):
         _issues.write(args.issues)
         print("issues written: %s" % args.issues)
-    result = conv.convert(tex)
-    paths = write_outputs(result, args.out, write_tokens=not args.no_tok)
 
     print("sentences : %d" % len(result["sentences"]))
     print("formulas  : %d" % len(result["formulas"]))

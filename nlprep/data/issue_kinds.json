@@ -151,6 +151,21 @@
       "gate": "soft",
       "route": "todo:names",
       "note": "a name the paper defines that stayed unexpanded: asked with its definition instead of being dropped"
+    },
+    "display:orphan": {
+      "gate": "soft",
+      "route": "ledger",
+      "note": "a display whose anchor sentence was dropped"
+    },
+    "math:unclosed": {
+      "gate": "soft",
+      "route": "ledger",
+      "note": "an unclosed $$, $ or display environment"
+    },
+    "unresolved:line": {
+      "gate": "soft",
+      "route": "ledger",
+      "note": "one line latex2nl wrote to unresolved.log"
     }
   }
 }

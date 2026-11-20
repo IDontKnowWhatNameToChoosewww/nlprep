@@ -1971,6 +1971,7 @@ class Normalizer:
             return self._list(env, opt, rest, depth)
 
         self.stats["env_unknown:" + env] += 1
+        _issues.record("env:unknown", "normalize._envs", where=env, size=1)
         self.unknown_envs[env] += 1
         return "\\begin{%s}%s%s\\end{%s}" % (env, opt or "",
                                              self._envs(rest, depth), env)

@@ -132,13 +132,36 @@ $\R^2$               -> 修前：pending_names 输出 0 道题（\R 被 rec.pop�
 1901.04848 的 `\Set` 宏曾把 `\{…\}` 写在非数学模式。**2026-11-20 复测：0 句**带花括号，
 `a5b7565` 之后已修。本条关闭，保留记录。
 
-### 1.5 账本没接线，22 篇基线没出
+### 1.5 账本没接线，22 篇基线没出——**已做（2026-11-20）**
 
-- 账本（`issues.json`）现在有 3 个生产者：`verify_output`、`normalize`（`drop:float`/`drop:footnote`、
-  `human:source_error`、`conditional:unknown`）、`latex2nl`（2 处）；
-- `GAPS.md` 第 1 步列的 10 个高频点（D1、D2、D7、M1 修复点、M2、M9、J1、R1、R5、Q1）
-  还没有逐点 `record()`；
-- "22 篇样本的账本按 kind 列出"还没跑出来（现在只有 danmark 一篇的数）。
+| # | 改什么 | 落点 |
+|--:|:--|:--|
+| 1 | `normalize.py` 与 `latex2nl.py` 的 CLI 都写 `issues_*.json`；**修掉一个真缺陷**：`latex2nl` 原来在 `convert()` **之前**写账本，写出来永远是空的 | `latex2nl.py` main |
+| 2 | `run_corpus` 给两个阶段都传 `--issues`，`verify_output` 合并成 `issues.json` | `run_corpus.py` |
+| 3 | 新接线四类：`display:orphan`、`math:unclosed`、`unresolved:line`、`env:unknown`；原有的 `drop:footnote`/`drop:float`/`drop:empty_sentence`/`conditional:unknown` 保留 | `latex2nl._note`/`_process_unit`/`find_math_spans`、`normalize._envs` |
+| 4 | `scripts/ledger_baseline.py`：扫 run 目录，按 kind 汇总成 markdown | 新脚本 |
+
+**22 篇基线**：`out/ledger-baseline.md`（22 篇 = 20 篇抽样 + danmark + 2），产物在
+`out/baseline-runs/`。
+
+| kind | papers | total |
+|:--|--:|--:|
+| `check:C13` | 22 | 1,443 |
+| `unresolved:line` | 19 | 671 |
+| `drop:empty_sentence` | 20 | 265 |
+| `display:orphan` | 20 | 179 |
+| `check:C7` | 3 | 57 |
+| `drop:float` | 6 | 43 |
+| `check:C4` | 9 | 25 |
+| `check:C5` | 4 | 16 |
+| `drop:footnote` | 6 | 6 |
+| `human:source_error` | 3 | 3 |
+
+**hard 合计 0**，有 hard 的篇数 0。
+
+**仍未做**：M2（名字分类重判）、R1（`outside_vocabulary` 的 scope 记账）、Q1（名字答案
+unknown/拒答进账本）仍走原有待办与人工表，没有单独 kind；`math:unclosed` 与 `env:unknown`
+在这 22 篇里都是 0，还没有被真实数据触发。
 
 ### 1.6 条件式 J1：`\ifx` 与未知 `\if*`
 
