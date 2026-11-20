@@ -249,6 +249,13 @@
 
 # 三、未修：十二个脚本
 
+> `lexicon.py`、`verify_formulas.py`、`roles.py` 与语料脚本的审查不在本文（本文只覆盖
+> `normalize`/`latex2nl` 与 12 个管线脚本），在 **`REVIEW.md`**（42 条，已逐条复核）。
+> 截至 2026-11-20 那里仍开着三条：`roles.py:55` 的 `_find` 左边界过严（未按决定改）、
+> `minif2f` 多数投票 3 题配错（`GTED/`，不在本仓库）、`fill_failures.py:39` 仍把失败原因写死成
+> "e-print 404"（部分修：跳过与原子写已做）。
+
+
 ## pending_names.py
 
 | # | 严重度 | 缺陷 | 触发 |

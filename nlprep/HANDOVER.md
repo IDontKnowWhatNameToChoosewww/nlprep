@@ -557,7 +557,7 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 
 ## 9. 历史
 
-按时间的详细记录在 `HANDOVER-log.md`（17 节）。要点与对应提交：
+按时间的详细记录看 `git log`（原 `HANDOVER-log.md` 已并入 §12）。要点与对应提交：
 
 | 日期 | 事 | commit |
 |:--|:--|:--|
@@ -697,3 +697,48 @@ retainTokens   = messageBudget * retainRatio(0.16)                             =
 **判据**：写论文处理任务时，会话 prompt 超过 ~30 万就不要往 262k 的路由上切；要切就先在
 1M 窗口的模型上压到 20 万以下。`request/context` 事件里有每次请求的实际窗口值，
 `assistant/message` 的 `usage` 里有实际 token 数，两个数一比就知道能不能切。
+
+## 12. 已合并：`HANDOVER-log.md` 的要点（2026-11-20）
+
+逐次会话日志已删，仍有用处的部分在这里；逐轮的完整记录看 `git log`。
+
+**修掉但值得记的三处（根因，不只是教训）**
+
+- **`\rightarrow` 里含 `\right`。** 用 `"\right" in body` 判大括号，16 条公式被误报"有集合
+  构造式"；改成 `re.search(r"\\(?:left|right)(?![A-Za-z])", body)`。
+- **撇号被替换。** `Lin’s` 用 U+2019，分词拆所有格时写死 ASCII `"'s"`，往返失败 6 句；改为保留原字符。
+- **命令表有两份。** `KNOWN_MATH_COMMANDS`+`GREEK` 与词表并存，实为子集（329 + 35 ⊂ 432）；
+  删除前后输出逐字节相同。
+
+**模型评估（同一批 15 条评分项，样本不重叠）**
+
+| 提示词 | 与人工一致 |
+|:--|--:|
+| bare（一句话） | 7/15 = 47% |
+| taught（写清判据表） | 14/15 = 93% |
+| few-shot（+6 示例） | 14/15 = 93% |
+
+动作一致 10/12 = 83.3%，类一致 8/12 = 66.7%（12 个 TeX 判过的名字上校准）。
+
+**两条机械规则：`We put …` 的正确处理是不问。** 公式体含 `:=`/`\coloneqq`/`\overset{def}{=}`
+→ 在定义；句子是 "put/set/write/define + 一串占位符"（多公式也要识别）→ 都在被定义。
+第二条一开始只认单个公式，11 条里还剩 10 条；改成提取整串 id 后全部消失（0708.2512 候选 76 → 59）。
+
+**"句数变多"的根因**：只有公式的"句子"——占位符 `MATH1000` 是四个字母，`[A-Za-z]{2,}` 放过了
+它；判断前先去占位符再查字母（1912.05938 996 → 1163）。
+
+**环境与仍然不做的**
+
+- `pstricks` 本机没装（`kpsewhich` 空），语料 187 篇用 `\usepackage{pstricks}`、35 篇用
+  `pspicture`；从 CTAN `base.zip` 解 36 个文件到 `~/texmf` 后 `\pnode` 仍 undefined；
+- **LaTeXML 评估**：同一篇论文 2 分半、0 错误、3,513 个公式节点全带原始 LaTeX、正文 0 残留，
+  但脚本只要 2 秒——**结论：只做句子层面的树，脚本够用；要吃结构，在建树阶段整体换前端**，
+  而不是局部替换（代价是重写 `find_math_spans`/`_segment`/`_clean_segment` 那一半）；
+- **不做**：xparse 全可选参数（`\NewDocumentCommand{\VN}{O{} O{}}` 裸调用匹配不上，抽样 8 个
+  名字约 4,000 次）；单 token 参数（`\cat C` 1,478 次，需另写参数读取器）；行内 TikZ 里不带 `;`
+  的 333 个 `\draw`/166 个 `\node`。
+
+**仓库约定补两条**：`.py` 文件名不能撞标准库（`enum.py` 会让 `import re` 失败）；
+脚本在 `C:\Users\asus\AppData\Local\Temp\nlprep_stage\` 里改、`cp` 进 WSL、`cmp` 确认一致。
+**env 表补两行**：`NL_PREP_LOCAL_MODEL`（本地模型名，`qwen3:8b`）、`NL_PREP_LOCAL_KEY`（本地 key，
+通常留空）。
