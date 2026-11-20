@@ -52,7 +52,10 @@ INSTRUCTIONS = (
 
 
 def _find(text, pid):
-    return re.search(r"(?<![\w])%s(?!\d)" % re.escape(pid), text)
+    # placeholders are MATH/REF plus digits, so an id can never be the suffix of
+    # another id; the only neighbour to guard against is a digit, and the old
+    # \w lookbehind missed ``CYMATH1729`` (REVIEW.md 二.6)
+    return re.search(r"(?<![0-9])%s(?!\d)" % re.escape(pid), text)
 
 
 def mark_sentence(text, pid):
@@ -66,7 +69,7 @@ def preceding_words(text, pid, limit=8):
     m = _find(text, pid)
     if not m:
         return []
-    head = re.sub(r"\b(?:MATH|REF)\d+\b", " ", text[:m.start()])
+    head = re.sub(r"(?:MATH|REF)\d+\b", " ", text[:m.start()])
     words = re.findall(r"[A-Za-z][A-Za-z'-]*", head)
     return [w.lower() for w in words[-limit:]]
 

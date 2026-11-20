@@ -37,9 +37,90 @@
 
 | 11 尾巴 | `lexicon`：未知控制符号进"报告"名单、`\not` 否定后一个关系、`!` 是后缀、区间条件不再算公式；`roles`：定义句的列表容忍逗号/and/with、重复 sid 定位、分组键带上下文 | `be669ba` |
 
-**还剩**：批次 4、7–10 属于 `GTED/`、`dsr/`（不是本仓库，不做）；`二.6`
-（`_find` 的左边界 `(?<!\w)` 太严，`AFMATH207` 认不出）在真实语料上不触发——
-只在把两篇的句子拼在一起时出现，改边界的风险大于收益，**只记录不改**。
+**还剩**：批次 4、7–10 属于 `GTED/`、`dsr/`（不是本仓库）；本仓库里还剩 `三.1`（fill_failures 的
+"404"）和 `二.6`（`_find` 左边界）。2026-11-20 复核后三条的修法如下，**按顺序做**。
+
+#### 还剩 1：`三.1` fill_failures 写假"404"——**已修（2026-11-20，`d1a2b3c` 之后）**
+
+`scripts/failures.txt`（11-17 写入）有 5 行，原因都是 `[Errno 32] Broken pipe`（一次性网络错误）：
+`1207.4224`、`1302.3320`、`1310.1136`、`1401.3309`、`1404.6516`。这 5 篇**现在都已下好源码**
+（例：`1207.4224` 的 `meta.json` 是 `has_tex: True`、`tex_files: ['CalegariGeraghty.tex']`）。
+此时跑一次 `fill_failures.py`，会把这 5 篇好论文的 `meta.json` 改写成 `has_tex: false`，
+原因一律写成 `"arxiv source unavailable (e-print 404)"`（`fill_failures.py:39` 写死）。
+
+REVIEW 原说的"永久跳过"**已不成立**：批次 1（`e27f3a4`）后 `download.py:133-135` 按目录里有没有 tex
+决定是否下载，不再看 `meta.json`。剩下的是**写错原因**和**改坏已下好的论文**。而且这些 id 已下好、
+不会再进下载列表，`download.py:227-232` 合并失败记录时只去掉"本轮成功"的 id，永远清不掉它们。
+
+| # | 修法 | 位置 |
+|--:|:--|:--|
+| 1 | 目录里已有 tex（`find_tex`）就不动，计为"过期的失败行"并报告数量 | `fill_failures.py:26-29` |
+| 2 | 原因照实写：`failures.txt` 第二列已记了错误原因。只有 HTTP 404 写"e-print 404"；其余（Broken pipe、超时、`failed after 5 tries`）写 `download failed: <原因>` 并带 `retry: true` | `fill_failures.py:39` |
+| 3 | 合并失败记录时，除了本轮成功的 id，也去掉目录里已有 tex 的 id | `download.py:227-232` |
+
+**探针**（全在 `/tmp`）：假 `works.jsonl` + `failures.txt`，含三种 id——已有 tex 的、真 404 的、
+Broken pipe 的；修后分别是"不动"、"写 404"、"写成可重试"。修好后对现在的 `failures.txt` 跑，
+应报告"跳过 5 条"，5 篇的 `meta.json` 逐字节不变。
+
+#### 还剩 2：`二.6` `_find` 左边界——**已修（2026-11-20）**
+
+数字先更正：`/tmp/d11` 那批产物（14:09，`\ensuremath` 修复 `f360436` 之前）里有 825 处"占位符粘在
+前一个词上"，那是旧缺陷的副作用，不能用。**当前 HEAD 上 21 篇只有 12 处**：1912.05938 有 8 处
+`CYMATH1729`（原文是 `CY$_3$`）、2410.11622 2 处、1607.08880 1 处 `O _ZMATH87`、2206.12386 1 处。
+
+| # | 修法 | 位置 |
+|--:|:--|:--|
+| 1 | `_find` 的 `(?<![\w])` 改成 `(?<![0-9])`；右边界 `(?!\d)` 不变。不会误匹配：占位符一律是 `MATH`/`REF` 加数字，一个 id 不可能是另一个 id 的后缀，唯一要防的是前面紧接数字 | `roles.py:54-55` |
+| 2 | `preceding_words` 里的 `\b(?:MATH\|REF)\d+\b` 去掉左边的 `\b`，否则 `CYMATH1729` 被当成一个词 `cymath` | `roles.py:69` |
+
+**探针**：`_find("AFMATH207AFMATH208", "MATH207")` 能找到；`_find("MATH2071", "MATH207")` 返回 None；
+`preceding_words("in a CYMATH1733 triangulated", "MATH1733")` 以 `["in", "a", "cy"]` 结尾。
+
+原先"改边界风险大于收益、只记录不改"的判断**撤回**：按上面的分析风险很小。
+另：`O _ZMATH87` 说明 1607.08880 有数学内容漏进正文，是另一个缺陷，单独查。
+
+**修完记录（2026-11-20）**
+
+| # | 修法 | 实测 |
+|--:|:--|:--|
+| 1 | `fill_failures.py`：目录里已有 tex（本地 `find_tex`）就不动，计为"过期的失败行"；原因照 `failures.txt` 第二列写——只有 404 写成 `e-print 404`，其余写成 `download failed: <原因>` 并带 `retry: true` | 假语料：有 tex 的**逐字节不变**、404 写成 404、Broken pipe 写成可重试；对真实 `failures.txt`（6 行，全是 Broken pipe）跑：**filled 0 of 6, skipped 6**，6 篇 `meta.json` 哈希不变 |
+| 2 | `download.py` 合并失败记录时，`gone` 也包含"目录里已有 tex"的 id | 同上，失效行不再留下 |
+| 3 | `roles._find`：`(?<![\w])` → `(?<![0-9])`，右边界不变；`preceding_words` 去掉左侧 `\b` | `_find("AFMATH207AFMATH208","MATH207")` 命中、`_find("MATH2071","MATH207")` 为 None、`preceding_words("in a CYMATH1733 triangulated","MATH1733")` 以 `["in","a","cy"]` 结尾 |
+
+`probe_audit.py` 新增 6 条（3 条 `_find` + 3 条 fill_failures），现 **28 条**，全绿。
+
+`fill_failures.py` 的 `find_tex` 改成脚本内的本地实现：`probe_b11` 的沙箱只拷贝这一个
+文件，导入 `download` 会失败。
+
+### 还剩 3：minif2f 多数投票（不在本仓库，未改）
+
+代码在 `C:\Users\asus\Desktop\GTED\src\evaluator.py`；这份副本不是 git 仓库，里面也没有
+`vote_*.json`。**本轮没有改它**：修法要动另一个项目，且其中"平票规则"仍是待拍板项（见下）。
+
+#### 还剩 3：`三.10` minif2f 多数投票（GTED 项目，不在本仓库）
+
+代码在 `C:\Users\asus\Desktop\GTED\src\evaluator.py`；这份副本**不是 git 仓库**，里面也**没有**
+`vote_*.json`。按代码看，问题仍在：
+
+| 位置 | 问题 |
+|:--|:--|
+| `generate_batch`（246-273 行） | 重试成功的结果**追加到列表末尾**，返回顺序 ≠ 数据顺序；重试 20 轮后直接 `break`，没答完的题悄悄丢掉；`generate` 用裸 `except` 吞所有异常，鉴权错误也只变成 `"null"` |
+| `merge_json_files`（74-87 行） | 按下标交错合并，并用最短文件长度（`min_len`）截断 |
+| `majority_voter`（313-332 行） | 每 16 条一组、按位置对应第几题；8 比 8 平票算成 `different` |
+
+修法：
+
+1. 每条投票带上题目下标（或 `(NL, back_translation)` 键），`generate_batch` 按下标回填，不再追加；
+2. 聚合按键统计，不用 `merge_json_files` 交错；缺票要记数，超过阈值报错，不用截断掩盖；
+3. `generate` 只对限流、超时这类可重试错误返回空；鉴权错误直接抛；
+4. `summary` 在 `total == 0` 时报错，不写出全零结果；
+5. **平票规则要明确写出来——待拍板**；
+6. 用现存的 16 个投票文件重算。复核时算出 minif2f 应从 0.683 / 0.397 改为 **0.668 / 0.368**。
+   **要不要更正已发表的数字——待拍板。**
+
+先确认那份代码以哪个副本为准（Desktop 那份不是 git 仓库），再动手。
+
+**顺序**：还剩 1（会改坏数据，一跑就触发）→ 还剩 2（改动小、有探针）→ 还剩 3（另一个项目，先定副本）。
 
 ---
 ---

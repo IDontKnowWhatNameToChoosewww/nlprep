@@ -154,6 +154,53 @@ _n2.normalize("\\documentclass{article}\n\\newcommand{\\R}{\\mathbb R}\n"
               "\\begin{document}\nWe have \\R here.\n\\end{document}\n")
 check("a known macro is still expanded", _n2.kept_macros == {}, repr(_n2.kept_macros))
 
+# REVIEW.md 二.6: _find only guards against a preceding digit
+import roles as _R
+check("_find finds a placeholder glued to letters",
+      _R._find("AFMATH207AFMATH208", "MATH207") is not None)
+check("_find rejects a longer id", _R._find("MATH2071", "MATH207") is None)
+_words = _R.preceding_words("in a CYMATH1733 triangulated", "MATH1733")
+check("preceding_words splits a glued placeholder",
+      _words[-3:] == ["in", "a", "cy"], repr(_words))
+
+# REVIEW.md 三.1: fill_failures must not rewrite a paper that has its sources
+import os
+import json as _json
+import shutil as _shutil
+import subprocess as _sp
+import tempfile as _tf
+
+_base = _tf.mkdtemp(prefix="fillfail.")
+_work = os.path.join(_base, "work")
+_out = os.path.join(_base, "newarticle")
+os.makedirs(_work)
+os.makedirs(os.path.join(_out, "good"))
+open(os.path.join(_out, "good", "paper.tex"), "w").write("x\n")
+open(os.path.join(_out, "good", "meta.json"), "w").write('{"has_tex": true}\n')
+_shutil.copy("/home/roger/gted/scripts/fill_failures.py",
+             os.path.join(_work, "fill_failures.py"))
+_rows = [{"arxiv_id": a, "doi": "", "title": a, "authors": "", "date": "",
+          "journal": "", "volume": "", "issue": "", "first_page": "", "last_page": ""}
+         for a in ("good", "gone404", "pipe")]
+open(os.path.join(_work, "works.jsonl"), "w").write(
+    "".join(_json.dumps(r) + "\n" for r in _rows))
+open(os.path.join(_work, "failures.txt"), "w").write(
+    "good\t[Errno 32] Broken pipe\ngone404\thttp 404\npipe\t[Errno 32] Broken pipe\n")
+_env = dict(os.environ, GTED_NEWARTICLE=_out,
+            PYTHONPATH="/home/roger/gted/scripts")
+_r = _sp.run([sys.executable, os.path.join(_work, "fill_failures.py")],
+             capture_output=True, text=True, env=_env)
+_meta_good = open(os.path.join(_out, "good", "meta.json")).read().strip()
+_meta_404 = _json.load(open(os.path.join(_out, "gone404", "meta.json")))
+_meta_pipe = _json.load(open(os.path.join(_out, "pipe", "meta.json")))
+check("fill_failures leaves a downloaded paper alone",
+      _meta_good == '{"has_tex": true}' and "skipped 1" in _r.stdout, _r.stdout.strip()[:80])
+check("fill_failures writes a real 404 as 404",
+      "404" in _meta_404.get("status", "") and not _meta_404.get("retry"), str(_meta_404.get("status")))
+check("fill_failures marks a network failure retryable",
+      _meta_pipe.get("retry") is True and _meta_pipe.get("status", "").startswith("download failed"),
+      str(_meta_pipe.get("status")))
+
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
 sys.exit(1 if bad else 0)

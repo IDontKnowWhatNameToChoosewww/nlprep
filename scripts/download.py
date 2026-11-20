@@ -228,7 +228,10 @@ def main():
     # an id that failed in an earlier run and downloaded now must leave the
     # file: fill_failures rewrites that paper's meta.json with no tex_files and
     # "404" on the strength of this line
-    gone = set(ok_ids)
+    # an id whose directory holds sources is done, whatever this run's outcome
+    # was: leaving it in the file lets fill_failures rewrite a good meta.json
+    with_tex = {a for a in by_id if find_tex(os.path.join(OUT, safe_dir(a)))}
+    gone = set(ok_ids) | with_tex
     merged = list(fails) + [l for l in old_lines
                             if l.split("\t")[0] not in seen
                             and l.split("\t")[0] not in gone]
