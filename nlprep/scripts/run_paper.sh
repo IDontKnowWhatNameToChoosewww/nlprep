@@ -264,6 +264,13 @@ def count(name):
         return "-"
     d = json.load(open(path, encoding="utf-8"))
     return len(d.get("items") or d.get("formulas") or [])
+open_cons = sum(1 for c in cons.values() if not c.get("reading"))
+open_total = open_cons + sum(
+    len(json.load(open(os.path.join(out, n), encoding="utf-8")).get("items") or [])
+    for n in ("construction_todo.json", "slot_todo.json", "sentence_todo.json",
+              "role_todo.json", "names_todo.json")
+    if os.path.exists(os.path.join(out, n)))
+print("  open questions :", open_total, "(provisional readings below)")
 print("  sentences      :", sents)
 print("  formulas       :", len(recs))
 print("  constructions  :", len(cons),

@@ -752,7 +752,7 @@ def _status_of(entry) -> str:
         if owner in ("arrow_decl", "tuple_arg"):
             return "settled_by_paper"
         return "settled_by_answer"
-    return "defaulted" if entry.get("default") else "missing"
+    return "open" if entry.get("default") else "missing"
 
 
 def _assign_status(result) -> dict:
@@ -769,7 +769,13 @@ def _assign_status(result) -> dict:
                                if owner in ("arrow_decl", "tuple_arg")
                                else "settled_by_answer")
         else:
-            entry["status"] = "defaulted" if entry.get("default") else "missing"
+            # "defaulted" read like a decision; D11 asks for the state to be
+            # visible: still open, and the fallback is named as a fallback
+            if entry.get("default"):
+                entry["status"] = "open"
+                entry["provisional_reading"] = entry["default"]
+            else:
+                entry["status"] = "missing"
     return result
 
 
@@ -857,6 +863,9 @@ def merge_answers(result, answers_path, only_unset=False):
         raise ValueError("%s: expected a list under 'items'" % answers_path)
     allowed = set(result["readings"])
     applied, skipped, rejected = 0, 0, []
+    #: the sigs of the answers this paper actually used; run_corpus looks for
+    #: committed answers that no paper ever applied (D11's I3)
+    applied_keys = result.setdefault("answers_applied", [])
     #: answers whose construction is not in this paper: if construction_key
     #: ever changes, every committed answer lands here, and "skipped" would
     #: look like "already answered"
@@ -884,6 +893,7 @@ def merge_answers(result, answers_path, only_unset=False):
             continue
         entry["reading"] = answer
         entry["source"] = item.get("source") or "manual"
+        applied_keys.append(item.get("key") or key)
         if item.get("note"):
             entry["note"] = item["note"]
         entry.pop("conflict", None)
@@ -1127,6 +1137,7 @@ def main(argv=None):
         fh.write("\n")
 
     result = _assign_status(result)
+    result["answers_applied"] = sorted(set(result.get("answers_applied") or []))
 
     todo = os.path.join(os.path.dirname(out) or ".", "construction_todo.json")
     open_keys = {k for k, e in result["constructions"].items()

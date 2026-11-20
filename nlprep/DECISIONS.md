@@ -282,6 +282,16 @@ B 规定构造、槽、角色"必须答"，而 **21 篇每一篇都有构造题�
 **成本**：按这 21 篇的密度，平均每篇约 110 道构造题、66 道角色题；全语料要全部变成状态 0，
 需要几十万次答题。所以**状态 3 是常态**，不是异常。
 
+### D11 的三件事已落地（2026-11-20）
+
+| # | 事 | 做法 | 实测 |
+|--:|:--|:--|:--|
+| 1 | **I4 措辞**：未答的构造不再像结论 | `lexicon._assign_status` 把 `status` 从 `defaulted` 改成 **`open`**，并把默认读法另存为 `provisional_reading`；`run_paper.sh` 汇总的**第二行**打印 `open questions: N (provisional readings below)` | danmark：`open questions 1`（角色题 1）；`paper_lexicon.json` 里 `settled_by_answer 73 / settled_by_paper 29`，`answers_applied` 66 个 sig |
+| 2 | **I3 语料级** | `lexicon` 把本页真正用到的 sig 写进 `answers_applied`；`run_corpus` 汇总时与 `data/judgements.json` 比对，打印"命中/未命中" | 3 篇样本：`29/383 committed sigs hit a paper in this run`；354 条标为"本次没用到"（只有在全语料运行时才叫悬空） |
+| 3 | **下游消费规则** | 只把 **status 0** 的论文交给下一步；status 3 等答完重跑 | 已在本文 D11 的决定里写明；`run_paper.sh` 的三级退出码照旧 |
+
+`tests/probe_questions.py` 的断言从 `defaulted` 改成 `open`；`run_all` 28/28。
+
 **比 D11 更急的问题**：这 21 篇里 **14 篇退出码是 1**，原因全是硬输出检查不过，与待答题无关：
 
 | 论文 | hard 条数 | 主要类别 |

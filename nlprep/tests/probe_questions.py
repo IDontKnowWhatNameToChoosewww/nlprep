@@ -46,8 +46,8 @@ open_keys = {k for k, c in cons.items() if not c["reading"]}
 
 check("1. every construction carries a status",
       all("status" in c for c in cons.values()), str(list(cons)[:2]))
-check("2. the undecided one is defaulted, never 'settled'",
-      any(c["status"] == "defaulted" for c in cons.values()),
+check("2. the undecided one is open, never 'settled'",
+      any(c["status"] == "open" for c in cons.values()),
       str([c.get("status") for c in cons.values()]))
 check("3. there is no questions array in the lexicon file",
       "questions" not in doc, str(sorted(doc))[:120])

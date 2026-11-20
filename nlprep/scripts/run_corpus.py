@@ -291,6 +291,40 @@ def stage_roles(pid: str, root: str, outdir: str) -> dict:
     return rec
 
 
+def _report_dangling_answers(out_root, picked):
+    """D11's I3 at corpus level: a committed answer no paper ever applied.
+
+    Per paper, "not applied" is normal -- the global answer table holds keys from
+    other papers.  A sig that no paper in the run applied is the suspicious case.
+    """
+    applied = set()
+    for pid, _root in picked:
+        path = os.path.join(out_root, pid, "paper_lexicon.json")
+        try:
+            with open(path, encoding="utf-8") as fh:
+                applied.update(json.load(fh).get("answers_applied") or [])
+        except (OSError, ValueError):
+            continue
+    table = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         os.pardir, "data", "judgements.json")
+    try:
+        with open(table, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return
+    items = doc.get("items") if isinstance(doc, dict) else doc
+    committed = {i.get("key") for i in (items or []) if i.get("key")}
+    dangling = sorted(committed - applied)
+    print("  answers applied     : %d/%d committed sigs hit a paper in this run"
+          % (len(committed) - len(dangling), len(committed)))
+    if dangling:
+        # only a whole-corpus run can call these dangling: a global key from
+        # another paper is expected to miss here
+        print("  not applied here    : %d (dangling only if this run covers the "
+              "whole corpus; first: %s)"
+              % (len(dangling), ", ".join(dangling[:5])))
+
+
 def main(argv=None) -> int:
     global CORPUS
     ap = argparse.ArgumentParser()
@@ -412,6 +446,7 @@ def main(argv=None) -> int:
            if not p["stages"][s].get("ok")]
     for pid, s, log in bad[:6]:
         print("  FAIL %s %s: %s" % (pid, s, log.replace("\n", " ")[:180]))
+    _report_dangling_answers(a.out, picked)
     print("summary: " + os.path.join(a.out, "summary.json"))
     return 0 if ok == len(picked) else 1
 
