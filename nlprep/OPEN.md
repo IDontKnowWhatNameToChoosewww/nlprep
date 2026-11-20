@@ -71,8 +71,8 @@ $\R^2$               -> 修前：pending_names 输出 0 道题（\R 被 rec.pop�
 `cyclic_definition`，附定义体与一个用例；`--export` 打印 `by reason: …`；
 账本新增软类别 `name:defined_unexpanded`。
 
-**未做**：修法第 2 步（补 `\DeclarePairedDelimiter`、`\DeclareMathSymbol` 的解析，431 次）
-与第 3 步（宏表内未展开的 210 次）；201 篇重放的 641 次目前**进了待办**，但还没被展开。
+**已做**：第 2 步（`\DeclarePairedDelimiter`、`\DeclareMathSymbol` 的解析）——见 §1.2。
+**未做**：第 3 步（宏表内未展开的 210 次）；201 篇重放的 641 次现在**进了待办**，其中 431 次这一轮已能展开。
 
 **规模**（201 篇抽样重放）：被丢 **641 次 / 48 个名字**，同批留在待办的只有 346 次。
 
@@ -95,7 +95,7 @@ $\R^2$               -> 修前：pending_names 输出 0 道题（\R 被 rec.pop�
 
 **落点**：`nlprep/scripts/pending_names.py:620-635`（两处 `rec.pop`）、`normalize.py`（补定义形式）。
 
-### 1.2 宏表缺的三种定义形式（GAPS M8）
+### 1.2 宏表缺的三种定义形式（GAPS M8）——**已修（2026-11-20）**
 
 | 形式 | 例子 | 现状 |
 |:--|:--|:--|
@@ -103,7 +103,11 @@ $\R^2$               -> 修前：pending_names 输出 0 道题（\R 被 rec.pop�
 | 分隔参数宏 | `\def\X(#1,#2){…}` | 不解析 |
 | `\let` 别名 | `\let\x=a` | 只把 `\let\a=a` 整条丢弃；别名不解析 |
 
-`\let\a=a` 的"字符留在正文"已修（AUDIT 小项）；**别名解析**未做。
+`\let\a=a` 的"字符留在正文"已修（AUDIT 小项）；`\let\x=\y` 的别名解析仍未做。
+
+**已修**：`\def\7#1`（控制符号名）、`\def\X(#1,#2)`（分隔参数）、`\DeclarePairedDelimiter(X)`（按 mathtools 语义）、`\DeclareMathSymbol`（按字体编码位换字符，AMSb → `\mathbb`）现在都能解析；四条最小输入在 `probe_audit` 里。
+
+**仍未修**：`\let\x=\y` 的别名（只在 normalize 里丢弃，不解析）。
 
 **修法出处**：`GAPS.md` M8；`OPEN-PROBLEMS.md` §3。
 

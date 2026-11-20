@@ -726,6 +726,26 @@ def xparse_nargs(spec: str) -> int:
 #: declaration forms besides ``\newcommand``: ``(regex, kind)``.  ``kind`` says
 #: how to read the arguments: ``"plain"`` = one group, ``"op"`` = a group used
 #: as operator name, ``"xparse"`` = an xparse argument spec instead of a count.
+#: mathtools: ``\\DeclarePairedDelimiter\\norm{\\lVert}{\\rVert}``
+PAIRED_DELIM_RE = re.compile(
+    r"\\DeclarePairedDelimiter\*?\s*\{?\s*\\([A-Za-z@]+)\s*\}?\s*"
+    r"(?:\[(\d)\])?\s*\{")
+#: ``\\DeclarePairedDelimiterX\\norm[2]{\\lVert}{\\rVert}{#1\\mid#2}``
+PAIRED_DELIMX_RE = re.compile(
+    r"\\DeclarePairedDelimiterX\*?\s*\{?\s*\\([A-Za-z@]+)\s*\}?\s*"
+    r"\[(\d+)\]\s*\{")
+#: amssymb: ``\\DeclareMathSymbol{\\R}{\\mathbin}{AMSb}{"52}``
+DECLARE_MATH_SYMBOL_RE = re.compile(
+    r"\\DeclareMathSymbol\s*\{?\s*\\([A-Za-z@]+)\s*\}?\s*"
+    r"\{([^{}]*)\}\s*\{([^{}]*)\}\s*\{([^{}]*)\}")
+#: ``\\def\\pair(#1,#2){...}`` -- parameters delimited, not braced
+DELIMITED_DEF_RE = re.compile(
+    r"\\(?:g|e|x)?def\s*\\([A-Za-z@]+)\s*\(([^()]*#[1-9][^()]*)\)\s*\{")
+
+#: symbol fonts whose declaration states the glyph as a character code
+MATH_SYMBOL_FONTS = {"AMSb": "mathbb", "operators": "operatorname",
+                     "letters": "mathrm", "symbols": "mathrm"}
+
 DECL_FORMS = (
     ("newcommand", "plain", re.compile(
         r"\\(?:re)?newcommand\*?\s*\{?\s*\\([A-Za-z@]+)\s*\}?\s*"
@@ -923,8 +943,11 @@ class MacroTable:
     DECLOP_RE = DECL_FORMS[2][2]
     THEOREM_RE = re.compile(r"\\newtheorem\*?\s*\{\s*([A-Za-z*]+)\s*\}")
     #: ``\def\x#1#2{..}`` -- the parameter text sits between name and body
-    DEF_RE = re.compile(r"\\(?:g|e|x)?def\s*\\([A-Za-z@]+)((?:[ \t]*#[1-9])*)"
-                        r"\s*\{")
+    #: a name is a control word, or one character for a control symbol
+    #: (``\def\7#1{...}``) -- the character form was not read at all
+    DEF_RE = re.compile(r"\\(?:g|e|x)?def\s*"
+                        r"(?:\\([A-Za-z@]+)|\\([^A-Za-z@\s]))"
+                        r"((?:[ \t]*#[1-9])*)\s*\{")
     #: ``\let\x\y`` / ``\let\x=\y``
     LET_RE = re.compile(r"\\let\s*\\([A-Za-z@]+)\s*=?\s*\\([A-Za-z@]+)")
 
@@ -948,6 +971,8 @@ class MacroTable:
         self.drawing_kept: set = set()
         #: macros kept because their expansion introduces an unknown name
         self.kept_unknown: set = set()
+        #: name -> (nargs, body, separator) for ``\def\x(#1,#2)``
+        self.delimited: Dict[str, Tuple[int, str, str]] = {}
         #: standard section commands whose paper definition was ignored
         self.skipped_standard: set = set()
 
@@ -1021,8 +1046,8 @@ class MacroTable:
             end = find_group_end(text, m.end() - 1)
             if end is None:
                 continue
-            self._store(m.group(1),
-                        (len(re.findall(r"#[1-9]", m.group(2))),
+            self._store(m.group(1) or m.group(2),
+                        (len(re.findall(r"#[1-9]", m.group(3))),
                          text[m.end(): end - 1], None))
         for alias, declarer in self.decl_aliases.items():
             self._parse_alias(text, alias, declarer, nested)
@@ -1032,6 +1057,59 @@ class MacroTable:
             self._lets.append((m.group(1), m.group(2)))
         for m in self.THEOREM_RE.finditer(text):
             self.envs.add(m.group(1))
+        self._parse_more_declarations(text, nested)
+
+    def _parse_more_declarations(self, text: str, nested) -> None:
+        """The three declaration forms OPEN.md 1.2 lists."""
+        for m in PAIRED_DELIMX_RE.finditer(text):
+            if nested(m):
+                continue
+            pos = find_group_end(text, m.end() - 1)
+            if pos is None:
+                continue
+            right = text[m.end(): pos - 1]
+            pos2 = find_group_end(text, pos - 1)
+            if pos2 is None:
+                continue
+            body = text[pos: pos2 - 1]
+            self._store(m.group(1), (int(m.group(2)), body, None))
+        for m in PAIRED_DELIM_RE.finditer(text):
+            if nested(m) or m.group(0).startswith("\\DeclarePairedDelimiterX"):
+                continue
+            end = find_group_end(text, m.end() - 1)
+            if end is None:
+                continue
+            right = text[m.end(): end - 1]
+            end2 = find_group_end(text, end - 1)
+            if end2 is None:
+                continue
+            # ``\lVert`` + arg + ``\rVert``
+            self._store(m.group(1), (1, right + "#1" + text[end: end2 - 1], None))
+        for m in DECLARE_MATH_SYMBOL_RE.finditer(text):
+            if nested(m):
+                continue
+            code = m.group(4).strip()
+            hexcode = code[1:] if code.startswith('"') else code
+            try:
+                glyph = chr(int(hexcode, 16))
+            except ValueError:
+                continue
+            font = MATH_SYMBOL_FONTS.get(m.group(3).strip())
+            if font == "operatorname":
+                body = "\\operatorname{%s}" % glyph
+            elif font:
+                body = "\\%s{%s}" % (font, glyph)
+            else:
+                body = glyph
+            self._store(m.group(1), (0, body, None))
+        for m in DELIMITED_DEF_RE.finditer(text):
+            if nested(m):
+                continue
+            end = find_group_end(text, m.end() - 1)
+            if end is None:
+                continue
+            parts = [p.strip() for p in m.group(2).split(",")]
+            self.delimited[m.group(1)] = (len(parts), text[m.end(): end - 1], ",")
 
     def _add_alphabet(self, name: str, family: str) -> None:
         """One declared alphabet: ``\\name{arg}`` is the font applied to ``arg``.
@@ -1173,6 +1251,8 @@ class MacroTable:
         cyclic = self._cyclic_names()
         for _ in range(rounds):
             before = text
+            for name, (nargs, body, sep) in self.delimited.items():
+                text = self._expand_delimited(text, name, nargs, body, sep)
             for name, spec in self.macros.items():
                 if "@" in name or name in cyclic:
                     # ``@``: LaTeX internals (\@ifstar, \tagform@) -- inlining
@@ -1191,6 +1271,22 @@ class MacroTable:
             if text == before:
                 break
         return text
+
+    @staticmethod
+    def _expand_delimited(text: str, name: str, nargs: int, body: str,
+                          sep: str) -> str:
+        pat = re.compile(r"\\" + re.escape(name) + r"\s*\(([^()]*)\)")
+
+        def repl(m) -> str:
+            args = [a.strip() for a in m.group(1).split(sep)]
+            if len(args) != nargs:
+                return m.group(0)
+            out = body
+            for i, a in enumerate(args, 1):
+                out = out.replace("#%d" % i, a)
+            return out
+
+        return pat.sub(repl, text)
 
     @staticmethod
     def _expand_one(text: str, name: str, nargs: int, body: str,

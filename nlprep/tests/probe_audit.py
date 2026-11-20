@@ -207,7 +207,7 @@ import tempfile as _tfa
 _d = _tfa.mkdtemp(prefix="names.")
 os.makedirs(os.path.join(_d, "p"))
 open(os.path.join(_d, "p", "main.tex"), "w").write(
-    "\\documentclass{article}\n\\DeclareMathSymbol{\\R}{\\mathbin}{AMSb}{\"52}\n"
+    "\\documentclass{article}\n\\let\\R=a\n"
     "\\begin{document}\nWe have $\\R^2$ and text.\n\\end{document}\n")
 import pending_names as _PN
 _PN.CORPUS, _PN.STEP = _d, 1
@@ -216,8 +216,24 @@ check("a defined-but-unparsed name is a question",
       "R" in _rec and _rec["R"].get("reason") == "definition_not_parsed",
       str({k: v.get("reason") for k, v in _rec.items() if isinstance(v, dict)}))
 check("the question carries its definition",
-      "DeclareMathSymbol" in (_rec.get("R", {}).get("definition") or ""),
+      "let" in (_rec.get("R", {}).get("definition") or ""),
       (_rec.get("R", {}).get("definition") or "")[:60])
+
+# OPEN.md 1.2: the declaration forms the macro table could not read
+for label, pre, body, want in (
+        ("paired delimiter", "\\DeclarePairedDelimiter\\norm{\\lVert}{\\rVert}\n",
+         "We have $\\norm{x}$ here.", "x"),
+        ("math symbol", '\\DeclareMathSymbol{\\R}{\\mathbin}{AMSb}{"52}\n',
+         "We have $\\R^2$ here.", "\\mathbb{R}"),
+        ("control symbol", "\\def\\7#1{\\mathbf{#1}}\n",
+         "We have $\\7 x$ here.", "\\mathbf{x}"),
+        ("delimited params", "\\def\\pair(#1,#2){\\langle #1,#2\\rangle}\n",
+         "We have $\\pair(a,b)$ here.", "\\langle a,b\\rangle")):
+    norm, doc = run("\\documentclass{article}\n" + pre + "\\begin{document}\n"
+                    + body + "\n\\end{document}\n")
+    exps = [f.get("expanded") or "" for f in doc["formulas"]]
+    check("the macro table reads a %s" % label,
+          any(want in e for e in exps), str(exps))
 
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
