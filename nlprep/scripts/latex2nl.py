@@ -1643,6 +1643,12 @@ def find_math_spans(text: str) -> List[Span]:
             break
         if s.label:
             s.body = re.sub(r"\\(?:label|taglabel)\{[^}]*\}", " ", s.body).strip()
+        if "$" in s.body:
+            # maths nested inside maths ("$\mathcal W$\subset ..." inside a
+            # display): the content belongs to the formula, the delimiters do not,
+            # and a leftover "$" is what C6 counts
+            s.body = re.sub(r"\$", " ", s.body)
+            s.body = collapse_ws(s.body)
         # tag placement, no content: \raisetag{1.2\baselineskip}
         if "\\raisetag" in s.body:
             s.body = re.sub(r"\\raisetag\s*\{[^{}]*\}", " ", s.body).strip()
@@ -2674,6 +2680,9 @@ class LatexToNL:
 
     def _clean_heading(self, title: str) -> str:
         title = drop_command_with_arg(title, ("cite", "label"))
+        # a heading may contain maths ("... of $X$"): the words stay, the delimiters
+        # do not, or the section field trips C8 on every sentence under it
+        title = re.sub(r"\$([^$]*)\$", r" \1 ", title)
         title = re.sub(r"\\(?:eq|auto|page)?ref\{([^}]*)\}", r"\1", title)
         title = unwrap_formatting(title)
         title = apply_accents(title)
