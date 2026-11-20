@@ -909,7 +909,10 @@ class Normalizer:
         body = self._unwrap_last_arg(body, "hyperref", min_groups=1)
         # a marginal note, an edit tag and a proof heading print text that is
         # not part of the proposition; the tag's number is display metadata
-        for cmd, limit in (("marginpar", 3), ("tag", 1)):
+        # a \tag{3} is the equation's number: turn it into a label before the
+        # drop below eats it, so the formula record keeps it (AUDIT.md 36)
+        body = re.sub(r"\\tag\*?\s*\{([^{}]*)\}", r"\\taglabel{\1}", body)
+        for cmd, limit in (("marginpar", 3),):
             body = self._drop_arg_cmd(body, cmd, limit=limit)
         # \proof{Of Lemma 2}: the title says what is being proved, so keep the
         # words and drop only the command (GAPS.md D3)

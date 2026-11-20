@@ -1394,7 +1394,10 @@ def split_sentences(text: str) -> List[str]:
         # "Vol. 3" and "No. 12" are labels; "No. We disagree." is a sentence
         t = re.sub(r"(?<![A-Za-z])" + re.escape(ab) + r"(?=\s*[\d(\[])",
                    ab[:-1] + PROTECTED_DOT, t)
-    t = re.sub(r"\b([A-Z])\.(?=\s+[A-Z])", r"\1" + PROTECTED_DOT, t)
+    # a run of initials ("S.N.", "U.S.") is protected; a single "A." before a
+    # capitalised word is a sentence end (AUDIT.md 26)
+    t = re.sub(r"(?<=\b[A-Z]\.)([A-Z])\.", r"\1" + PROTECTED_DOT, t)
+    t = re.sub(r"\b([A-Z])\.(?=\s+[A-Z]\.)", r"\1" + PROTECTED_DOT, t)
     t = re.sub(r"(?<=\d)\.(?=\d)", PROTECTED_DOT, t)
     parts = re.split(r"(?<=[.!?])\s+", t)
     return [p.replace(PROTECTED_DOT, ".").strip() for p in parts if p.strip()]
@@ -1423,10 +1426,11 @@ def boundary_sig(left: str, right: str, width: int = 32) -> str:
             + collapse_ws(right)[:width])
 
 
-#: a full stop that belongs to the token in front of it: initials ("S.N.") or an
-#: abbreviation the splitter already protects.  Joining must not eat it, or the
-#: acknowledgement "S.N. was supported by ..." loses the dot in the name.
-_KEEP_DOT_RE = re.compile(r"(?:[A-Za-z]\.)+$")
+#: a full stop that belongs to the token in front of it: a run of initials
+#: ("S.N.", "U.S.") or an abbreviation the splitter protects.  A single "A." is a
+#: sentence end -- keeping it turned "by A. This set is open." into one sentence
+#: (AUDIT.md 26).
+_KEEP_DOT_RE = re.compile(r"(?:[A-Za-z]\.){2,}$")
 
 
 _ABBREVIATION_KEYS = {a.lower() for a in
@@ -1580,7 +1584,10 @@ def find_math_spans(text: str) -> List[Span]:
                 after = i + m.end()
                 em = find_env_end(text, after, env)
                 if em is None:
-                    i = after
+                    # an unclosed display env is still mathematics; treating it
+                    # as prose turned \mathfrak{F}=1 into a sentence (AUDIT.md 22)
+                    spans.append(Span(i, n, "display", text[after:], env=env))
+                    i = n
                     continue
                 spans.append(Span(i, em.end(), "display",
                                   text[after: em.start()], env=env))
@@ -1599,7 +1606,10 @@ def find_math_spans(text: str) -> List[Span]:
             if text.startswith("$$", i):
                 end = text.find("$$", i + 2)
                 if end == -1:
-                    break
+                    # unclosed: the rest is still a display (AUDIT.md 21)
+                    spans.append(Span(i, n, "display", text[i + 2:]))
+                    i = n
+                    continue
                 spans.append(Span(i, end + 2, "display", text[i + 2: end]))
                 i = end + 2
                 continue
@@ -1626,11 +1636,13 @@ def find_math_spans(text: str) -> List[Span]:
         i += 1
 
     for s in spans:
-        for lm in re.finditer(r"\\label\{([^}]*)\}", s.body):
+        # \taglabel{X} is a \tag the normalizer turned into a label; it is not a
+        # \label, so the hoisting that moves \label out of the body never sees it
+        for lm in re.finditer(r"\\(?:label|taglabel)\{([^}]*)\}", s.body):
             s.label = lm.group(1)
             break
         if s.label:
-            s.body = re.sub(r"\\label\{[^}]*\}", " ", s.body).strip()
+            s.body = re.sub(r"\\(?:label|taglabel)\{[^}]*\}", " ", s.body).strip()
         # tag placement, no content: \raisetag{1.2\baselineskip}
         if "\\raisetag" in s.body:
             s.body = re.sub(r"\\raisetag\s*\{[^{}]*\}", " ", s.body).strip()
@@ -2222,7 +2234,8 @@ def classify_role(body: str, kind: str, before: str, after: str,
             return "constraint", flags + ["constraint_from_trigger"], top
         return "proposition", flags, top
 
-    if count_top_level(body, "\\ldots") or count_top_level(body, ",") >= 2:
+    if (("\u2026" in body) or count_top_level(body, "\\ldots")
+            or count_top_level(body, "\\cdots") or count_top_level(body, ",") >= 2):
         return "sequence", flags + ["list_syntax"], top
 
     if re.fullmatch(r"[A-Za-z]{2,}", body.strip()):
@@ -2700,8 +2713,14 @@ class LatexToNL:
                     after = end
             em = find_env_end(chunk, after, wrapper)
             if em is None:
-                pos = after
-                continue
+                # the env never closes: what follows the marker is still prose,
+                # and the text before it has already been emitted -- advancing
+                # only pos left cursor behind, so the lead came out twice
+                # (AUDIT.md 20)
+                units.extend(self._prose_units(chunk[after:], section))
+                cursor = len(chunk)
+                pos = len(chunk)
+                break
             content = chunk[after: em.start()]
             self._unit_count += 1
             # a \label inside display maths names the equation, not the unit,
@@ -2880,6 +2899,9 @@ class LatexToNL:
 
     def _process_unit(self, unit: Unit) -> None:
         out, records = self._rewrite(unit.body, unit)
+        # \ref{a}\ref{b} produced REF1REF2: two placeholders in one word, and both
+        # records lose their anchor (AUDIT.md 24)
+        out = re.sub(r"((?:MATH|REF)\d+)(?=(?:MATH|REF)\d+)", r"\1 ", out)
         for rec in records:
             rec.unit = unit.uid
             self._by_id[rec.id] = rec
