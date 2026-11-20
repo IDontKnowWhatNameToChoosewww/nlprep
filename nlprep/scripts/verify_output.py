@@ -122,7 +122,13 @@ def check_c1(doc) -> List[dict]:
         text = (sent.get("text") or "").rstrip()
         if not text or text[-1] in TERMINAL:
             continue
+        # a list item or a display that ends on a comma is split by design
+        # (SPLIT-AUDIT.md section 4.1), not cut in the middle
+        if text[-1] in ",;" or "/item" in (sent.get("unit") or ""):
+            continue
         nxt = (sents[i + 1].get("text") or "").strip()
+        if "/item" in (sents[i + 1].get("unit") or ""):
+            continue
         if not nxt:
             continue
         first = next((ch for ch in nxt if ch.isalpha()), "")
@@ -230,6 +236,10 @@ WORD_RUN = re.compile(r"\b[A-Za-z]{2,}(?:\s+[A-Za-z]{2,}){3,}\b")
 def check_c9(doc) -> List[dict]:
     hits = []
     for f in doc["formulas"]:
+        if f.get("kind") == "ref":
+            # a reference record's body is the label ("eq:two moduli are
+            # birational"); labels are words by design, not prose that leaked in
+            continue
         body = CONTROL.sub(" ", f.get("expanded") or "")
         body = re.sub(r"<TXT\d*>", " ", body)
         if WORD_RUN.search(body):
