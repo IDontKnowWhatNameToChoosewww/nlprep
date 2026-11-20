@@ -141,8 +141,14 @@ $\R^2$               -> 修前：pending_names 输出 0 道题（\R 被 rec.pop�
 | 3 | 新接线四类：`display:orphan`、`math:unclosed`、`unresolved:line`、`env:unknown`；原有的 `drop:footnote`/`drop:float`/`drop:empty_sentence`/`conditional:unknown` 保留 | `latex2nl._note`/`_process_unit`/`find_math_spans`、`normalize._envs` |
 | 4 | `scripts/ledger_baseline.py`：扫 run 目录，按 kind 汇总成 markdown | 新脚本 |
 
-**22 篇基线**：`out/ledger-baseline.md`（22 篇 = 20 篇抽样 + danmark + 2），产物在
-`out/baseline-runs/`。
+**22 篇基线**：`out/ledger-baseline.md`（`--step 280 --limit 22` 抽样 21 篇 + danmark = 22）。
+重跑：
+
+```sh
+python3 nlprep/scripts/run_corpus.py --step 280 --limit 22 --out out/baseline-runs
+sh nlprep/nlprep.sh paper danmark.tex out/baseline-runs/danmark --no-ask
+python3 nlprep/scripts/ledger_baseline.py 'out/baseline-runs/*' --verify -o out/ledger-baseline.md
+```
 
 | kind | papers | total |
 |:--|--:|--:|

@@ -1,5 +1,7 @@
 # 账本基线（22 篇）
 
+重跑：`python3 nlprep/scripts/run_corpus.py --step 280 --limit 22 --out out/baseline-runs`、danmark 单跑、再 `python3 nlprep/scripts/ledger_baseline.py 'out/baseline-runs/*' --verify -o out/ledger-baseline.md`。
+
 由 `scripts/ledger_baseline.py` 生成；每行是一个 kind，`papers` 是出现的篇数，`total` 是次数之和。
 
 | kind | gate | papers | total | 最多的篇 |
