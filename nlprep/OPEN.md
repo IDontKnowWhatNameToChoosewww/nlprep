@@ -123,7 +123,7 @@ $\R^2$               -> 修前：pending_names 输出 0 道题（\R 被 rec.pop�
 
 **修法出处**：`GAPS.md` M8；`OPEN-PROBLEMS.md` §3。
 
-### 1.3 D10 的尾巴：171 条 display 像散文
+### 1.3 D10 的尾巴：171 条 display 像散文——**已修（2026-11-20）**
 
 | 论文 | 条数 | 形状 |
 |:--|--:|:--|
@@ -135,9 +135,8 @@ $\R^2$               -> 修前：pending_names 输出 0 道题（\R 被 rec.pop�
 报告：`out/corpus-audit/report.md`。D10 的**主根因**已修，但 1908.00378 的 37 条说明
 `\ensuremath` 的处理还有残留：
 
-**残留的修法**：normalize 不再自己插 `$`，保留 `\ensuremath{…}` 交给 latex2nl 当行内数学区处理
-——latex2nl 那一层准确知道当前是不是数学模式，不会再翻转奇偶。先在 1908.00378 上验收，
-再跑 21 篇确认不新增。其余 78 条（77 篇，每篇 1–2 条）出清单人工过一遍。
+**已做**：normalize 不再把 `\ensuremath{…}` 改写成 `$…$`（`_ensuremath_to_math` 原样返回），latex2nl 把它当行内数学区起点，公式体里的 `\ensuremath` 外壳被剥掉。
+1908.00378 的散文 display **37 → 0**；1803.07553 **70 → 2**；20 篇抽样 C16 **0**、C6 **0**、hard 0。
 
 ### 1.4 ~~`\{` 残留 2 句~~（已关闭）
 
@@ -177,11 +176,11 @@ python3 nlprep/scripts/ledger_baseline.py 'out/baseline-runs/*' --verify -o out/
 
 **hard 合计 0**，有 hard 的篇数 0。
 
-**仍未做**：M2（名字分类重判）、R1（`outside_vocabulary` 的 scope 记账）、Q1（名字答案
-unknown/拒答进账本）仍走原有待办与人工表，没有单独 kind；`math:unclosed` 与 `env:unknown`
-在这 22 篇里都是 0，还没有被真实数据触发。
+**已做（2026-11-20 补）**：R1 —— 名字题现在带 `scope: text`（`outside_vocabulary` 那条）；
+Q1 —— `--merge` 有 rejected 或未定答案时返回 **1**，并打印未定个数。
+**仍未做**：M2（名字分类重判）；`math:unclosed` 与 `env:unknown` 在 22 篇里是 0，未被真实数据触发。
 
-### 1.6 条件式 J1：`\ifx` 与未知 `\if*`
+### 1.6 条件式 J1：`\ifx` 与未知 `\if*`——**已接线（2026-11-20）**
 
 `\ifcase` 已修（只留选中支）。仍开放：
 
@@ -190,8 +189,9 @@ unknown/拒答进账本）仍走原有待办与人工表，没有单独 kind；`
 | 未知 `\if*` | **132 处 / 26 篇** | 取第一支 |
 | `\ifx` | 16 处 | 取第一支 |
 
-**修法出处**：`GAPS.md` J1（`\newif` + `\Xtrue/\Xfalse` 代码可读；读不出的进
-`conditional_todo`，答案 `branch1`/`branch2`/`both`）。
+**已做**：`read_switches` 读 `\newif` + `\Xtrue/\Xfalse`（原有）；未知条件式现在把**两支文本**
+写进 `conditional_todo.json`（`COND_TODOS`、`_branch_pair`），答案 `branch1`/`branch2`/`both`。
+未答的仍取第一支，但不再静默：账本 `conditional:unknown` + 待办文件。
 
 ### 1.7 死分支与删除量记账
 

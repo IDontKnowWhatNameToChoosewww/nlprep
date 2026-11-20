@@ -342,6 +342,31 @@ def _resolve_ifcase(text: str, m, defined, switches) -> str:
             + resolve_conditionals(text[fi_end:], defined, switches))
 
 
+#: unknown conditionals, kept so the caller can ask which branch applies
+COND_TODOS: List[dict] = []
+
+
+def _branch_pair(text: str, body_start: int) -> tuple:
+    """The two branches of the conditional that starts at body_start."""
+    depth, else_at, else_end, fi_at = 1, None, None, None
+    for t in IF_TOKEN_RE.finditer(text, body_start):
+        cmd = t.group(1)
+        if cmd in IF_OPENERS:
+            depth += 1
+        elif cmd == "else" and depth == 1 and else_at is None:
+            else_at, else_end = t.start(), t.end()
+        elif cmd == "fi":
+            depth -= 1
+            if depth == 0:
+                fi_at = t.start()
+                break
+    if fi_at is None:
+        return "", ""
+    first = text[body_start: else_at if else_at is not None else fi_at]
+    second = text[else_end: fi_at] if else_end is not None else ""
+    return first.strip()[:200], second.strip()[:200]
+
+
 def resolve_conditionals(text: str, defined, switches=None) -> str:
     """Keep the branch TeX would keep and drop the markers.
 
@@ -378,6 +403,10 @@ def resolve_conditionals(text: str, defined, switches=None) -> str:
         # a conditional with no readable test: keep the first branch, but say so
         _issues.record("conditional:unknown", "latex2nl.resolve_conditionals",
                        where="\\" + name, size=0)
+        _first, _second = _branch_pair(text, m.end())
+        COND_TODOS.append({"site": "latex2nl.resolve_conditionals",
+                           "conditional": "\\" + name,
+                           "first": _first, "second": _second})
     elif name == "iffalse":
         # \iffalse Draft ... \fi is how authors comment a draft out; taking the
         # first branch put that draft back into the text (GAPS.md D6)
@@ -1720,6 +1749,16 @@ def find_math_spans(text: str) -> List[Span]:
             if nxt == "$":                       # escaped dollar: literal text
                 i += 2
                 continue
+            em = re.match(r"\\ensuremath\s*\{", text[i:])
+            if em:
+                open_at = i + em.end() - 1
+                end = find_group_end(text, open_at)
+                if end is not None:
+                    spans.append(Span(i, end, "inline", text[open_at + 1: end - 1]))
+                    i = end
+                    continue
+                i += em.end()
+                continue
             m = re.match(r"\\begin\{([A-Za-z]+\*?)\}", text[i:])
             if m and m.group(1) == "diagram":
                 # a drawing that is not inside a display is still an opaque
@@ -1773,11 +1812,19 @@ def find_math_spans(text: str) -> List[Span]:
                 i = end + 2
                 continue
             j = i + 1
+            depth = 0
             while j < n:
                 if text[j] == "\\":
                     j += 2
                     continue
-                if text[j] == "$":
+                if text[j] == "{":
+                    depth += 1
+                elif text[j] == "}" and depth:
+                    depth -= 1
+                elif text[j] == "$" and depth == 0:
+                    # a $ inside a group (\mbox{$x$}) is nested maths, not the
+                    # end of this formula: closing there cut the span in half
+                    # (C7, OPEN.md 1.8)
                     break
                 j += 1
             if j >= n:
@@ -1804,6 +1851,9 @@ def find_math_spans(text: str) -> List[Span]:
             break
         if s.label:
             s.body = re.sub(r"\\(?:label|taglabel)\{[^}]*\}", " ", s.body).strip()
+        if "\\ensuremath" in s.body:
+            # the wrapper means "this is maths", already true inside a formula
+            s.body = re.sub(r"\\ensuremath\s*\{([^{}]*)\}", r"\1", s.body)
         if "$" in s.body:
             # maths nested inside maths ("$\mathcal W$\subset ..." inside a
             # display): the content belongs to the formula, the delimiters do not,
@@ -3693,6 +3743,13 @@ def write_outputs(result: Dict[str, object], out_dir: str,
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
     with open(paths["formulas"], "w", encoding="utf-8") as f:
         json.dump(result["formulas"], f, ensure_ascii=False, indent=2)
+    if COND_TODOS:
+        with open(os.path.join(out_dir, "conditional_todo.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump({"items": COND_TODOS,
+                       "_about": "conditionals the source cannot decide: answer "
+                                 "branch1 / branch2 / both"},
+                      f, ensure_ascii=False, indent=1)
     with open(paths["unresolved"], "w", encoding="utf-8") as f:
         for line in result["unresolved"]:
             f.write(line + "\n")

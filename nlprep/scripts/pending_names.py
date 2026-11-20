@@ -731,6 +731,7 @@ def do_export(a) -> int:
             "shape": (list(slot["shapes"]) or [""])[0],
             "examples": slot["examples"],
             "action": None, "class": None, "body": None, "note": None,
+            "scope": "text",          # vocabulary() reads the prose, not formulas
             "reason": (list(slot.get("reasons") or {}) or [None])[0],
             "definition": slot.get("definition") or "",
         }
@@ -804,10 +805,13 @@ def do_merge(a) -> int:
     current = doc_old.get("names") or {}
     papers = doc_old.get("papers") or {}
     added, changed, rejected = 0, 0, []
+    refused: list = []
     for item in doc.get("items") or []:
         name = (item.get("name") or "").strip().lstrip("\\")
         action = item.get("action")
         if not name or action in (None, "unknown"):
+            if name:
+                refused.append(name)
             continue
         if name in tex.origin:
             rejected.append((name, "TeX already decides it (%s)"
@@ -877,7 +881,11 @@ def do_merge(a) -> int:
              sum(len(v) for v in papers.values())))
     for name, why in rejected[:20]:
         print("  rejected \\%s: %s" % (name, why))
-    return 0
+    if refused:
+        print("  %d answers left undecided (action null/unknown): %s"
+              % (len(refused), ", ".join(refused[:10])))
+    # a refused or undecided answer must not look like a successful merge
+    return 1 if (rejected or refused) else 0
 
 
 def do_report(a) -> int:

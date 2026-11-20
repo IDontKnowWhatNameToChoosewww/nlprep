@@ -182,52 +182,15 @@ longrightarrow longleftarrow longleftrightarrow mapsto to gets bBigg@
 
 
 def _ensuremath_to_math(text: str) -> str:
-    """``\\ensuremath{X}`` in TeX's sense: math if not already inside math.
+    """Keep ``\\ensuremath{...}`` as written.
 
-    The first version wrapped every argument in ``$...$``, so
-    ``$\\ensuremath{\\mathcal W}$`` became ``$$\\mathcal W$$`` -- a display where an
-    inline formula was written -- and every ``$`` after it flipped parity, which is
-    how whole paragraphs ended up inside displays (D10, 1901.04848).
+    normalize used to rewrite it to ``$...$``, which flipped the parity of every
+    following dollar and put whole paragraphs inside displays (D10).  latex2nl
+    knows whether it is already inside maths, so the decision belongs there: it
+    turns the construct into an inline formula in text and leaves it alone inside
+    a formula (OPEN.md 1.3).
     """
-    out: List[str] = []
-    i, n, in_math = 0, len(text), False
-    opener = re.compile(r"\\ensuremath\s*\{")
-    while i < n:
-        if text.startswith("\\ensuremath", i) and opener.match(text, i):
-            m = opener.match(text, i)
-            close = L.find_group_end(text, m.end() - 1)
-            if close is not None:
-                inner = text[m.end():close - 1]
-                out.append(inner if in_math else "$" + inner + "$")
-                i = close
-                continue
-        if text.startswith("\\$", i):
-            out.append(text[i:i + 2])
-            i += 2
-            continue
-        if text.startswith("\\(", i):
-            in_math = True
-            out.append("\\(")
-            i += 2
-            continue
-        if text.startswith("\\)", i):
-            in_math = False
-            out.append("\\)")
-            i += 2
-            continue
-        if text.startswith("$$", i):
-            in_math = not in_math
-            out.append("$$")
-            i += 2
-            continue
-        if text[i] == "$":
-            in_math = not in_math
-            out.append("$")
-            i += 1
-            continue
-        out.append(text[i])
-        i += 1
-    return "".join(out)
+    return text
 
 
 def read_source(path: str, seen: Optional[set] = None) -> str:
