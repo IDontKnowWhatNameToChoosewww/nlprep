@@ -24,6 +24,7 @@
 nlprep/
 ├── README.md     用法
 ├── HANDOVER.md   交接：状态、决策理由、踩坑、下一步
+├── OPEN.md       还没修的清单：证据、落点、建议顺序
 ├── scripts/      可执行脚本，只依赖标准库
 │   ├── latex2nl.py     .tex → 句子流 + 公式表
 │   ├── lexicon.py      两层词表：并置（2n / p(y) / xy）怎么读
