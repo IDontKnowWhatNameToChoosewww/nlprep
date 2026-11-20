@@ -88,6 +88,8 @@ LEXICON_PATH = os.path.join(DATA, "latex_lexicon.json")
 TEX_NAMES_PATH = os.path.join(DATA, "tex_names.json")
 #: what a person or a model decided about names TeX does not know
 ANSWERS_PATH = os.path.join(DATA, "name_answers.json")
+#: manual corrections that win over what TeX reported
+OVERRIDES_PATH = os.path.join(DATA, "name_overrides.json")
 
 CANONICAL = ("statement", "display", "list", "grid", "diagram")
 BEGIN_RE = re.compile(r"\\begin\s*\{([A-Za-z@]+\*?)\}")
@@ -512,6 +514,10 @@ class NameTable:
             p: sorted(recs or {}) for p, recs in (doc.get("papers") or {}).items()}
         for name, rec in (_load_optional(tex_path).get("names") or {}).items():
             self._add(name, rec, "tex")
+        # a manual correction wins over the TeX reading (GAPS M2: --merge
+        # refuses to answer for a name TeX decides, so this is its only fix)
+        for name, rec in (_load_optional(OVERRIDES_PATH).get("names") or {}).items():
+            self._add(name, rec, "override", force=True)
         for name, rec in (doc.get("names") or {}).items():
             self._add(name, rec, "answer")
         # what this paper says about its own notation.  A paper overrides a
@@ -524,8 +530,10 @@ class NameTable:
 
     def _add(self, name: str, rec: dict, origin: str, force: bool = False) -> None:
         prev = self.origin.get(name)
-        if prev is not None and (not force or prev == "tex"):
+        if prev is not None and (not force or (prev == "tex" and origin != "override")):
             return                                  # TeX decides, not an answer
+            # ... unless the decision is in the override table, which exists
+            # precisely because TeX can be read wrong (GAPS M2)
         act = (rec or {}).get("action")
         # Validate first: a per-paper entry that is then refused must not have
         # removed the general decision it was going to replace.

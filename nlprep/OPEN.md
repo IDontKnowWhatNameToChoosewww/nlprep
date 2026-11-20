@@ -178,7 +178,8 @@ python3 nlprep/scripts/ledger_baseline.py 'out/baseline-runs/*' --verify -o out/
 
 **已做（2026-11-20 补）**：R1 —— 名字题现在带 `scope: text`（`outside_vocabulary` 那条）；
 Q1 —— `--merge` 有 rejected 或未定答案时返回 **1**，并打印未定个数。
-**仍未做**：M2（名字分类重判）；`math:unclosed` 与 `env:unknown` 在 22 篇里是 0，未被真实数据触发。
+**已做（2026-11-20 补）**：M2 —— 新增 `data/name_overrides.json`，人工更正可以覆盖 TeX 的判读（`NameTable._add` 的 `origin == "override"` 例外），探针锁住。
+`math:unclosed` 与 `env:unknown` 在 22 篇里是 0，未被真实数据触发。
 
 ### 1.6 条件式 J1：`\ifx` 与未知 `\if*`——**已接线（2026-11-20）**
 
@@ -193,11 +194,13 @@ Q1 —— `--merge` 有 rejected 或未定答案时返回 **1**，并打印未�
 写进 `conditional_todo.json`（`COND_TODOS`、`_branch_pair`），答案 `branch1`/`branch2`/`both`。
 未答的仍取第一支，但不再静默：账本 `conditional:unknown` + 待办文件。
 
-### 1.7 死分支与删除量记账
+### 1.7 死分支与删除量记账——**J3/J6 已确认**
 
-`GAPS.md` 末尾"仍留待第 4–6 步"：J3/J6 的死分支、D 组的删除量记账（现在删了多少只有部分计数）。
+**J6**：`restatable` 早已从 `env_classes.json` 移除（文件里留了日期注记）。
+**J3**：`classify_role` 现在认 canonical 的 `\begin{grid}{cases}` 与 `dcases`，最小输入均判 `piecewise`（2026-11-20 复核）。
+**仍未做**：D 组的删除量记账（删了多少只有部分计数）。
 
-### 1.8 行内公式在花括号处被切断（C7，57 处，**真缺陷**）
+### 1.8 行内公式在花括号处被切断（C7，**57 → 33**，真缺陷）
 
 C7 原来按"软检查"处理，取 20 篇抽样逐条看 raw 后确认是**真缺陷**：行内公式的 span 在
 `{`/`}` 处被切开，公式体以 `{` 开头或以 `}` 结尾。
@@ -211,9 +214,8 @@ C7 原来按"软检查"处理，取 20 篇抽样逐条看 raw 后确认是**真�
 20 篇合计 **57** 处。规律：`\text{…}`、`\mbox{…}`、`\Decbot{…}` 或指数里的组
 （`{…}^{-1}`）让 `find_math_spans` 的括号深度算错，span 从组中间开始/结束。
 
-**落点**：`latex2nl.find_math_spans` 的括号深度处理；**修法**：先补最小复现（`$\mbox{a}b$`、
-`${\iota}^{-1}$`、`$\{\Decbot{(}\}$`），再改判深度的位置；修完后 C7 应从 57 降到 0，
-并考虑把它升为硬检查。
+**已做**：`$` 的扫描现在跳过**组内**的 `$`（`\mbox{$x$}` 这类嵌套不再把 span 切开），57 → **33**；三个最小复现都平衡。
+**剩下的 33 全在 1808.01468**：`\sls` 宏把 `subarray` 环境放进上标，收尾的 `}` 悬在公式外，属源文件结构问题；要修得先处理"上标里套环境"的组结构。
 
 
 ---

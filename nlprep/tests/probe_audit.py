@@ -251,6 +251,21 @@ check("a kept macro keeps a space before its argument",
       "\\tsadix" not in " ".join(x["text"] for x in doc["sentences"]),
       str([x["text"] for x in doc["sentences"]]))
 
+# GAPS M2: a manual override can correct what TeX reported
+import json as _j2
+_ov = "/home/roger/gted/nlprep/data/name_overrides.json"
+_before = open(_ov, encoding="utf-8").read()
+try:
+    _d = _j2.loads(_before)
+    _d["names"]["frenchspacing"] = {"action": "ignore"}
+    open(_ov, "w", encoding="utf-8").write(_j2.dumps(_d, indent=2))
+    _nt = _N.NameTable(paper="")
+    check("the override table beats a TeX decision",
+          "frenchspacing" in _nt.ignore and _nt.origin.get("frenchspacing") == "override",
+          _nt.origin.get("frenchspacing"))
+finally:
+    open(_ov, "w", encoding="utf-8").write(_before)
+
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))
 sys.exit(1 if bad else 0)
