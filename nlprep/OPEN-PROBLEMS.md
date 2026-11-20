@@ -223,6 +223,13 @@ P6（探针）只在前五步之后作为补充：依赖装不齐，收益最低
 | 2108.12785 | `\moins` | 1 | `\mathbin{\fgebackslash}` |
 | 2309.02107 | `\note` | 1 | `\marginpar{\nt …}`（排版） |
 
+**2026-11-20 在 HEAD 上复现：静默丢弃仍然存在。** 最小输入
+`\DeclarePairedDelimiter\norm{\lVert}{\rVert}` + `$\norm{x}$`，`pending_names` 输出
+**0 道题**——`\norm` 被 `pending_names` 的 `Declare\w+` 分支 `rec.pop` 掉，既不问也不记账。
+201 篇重放的 641 次 / 48 个仍然是这个状态；本轮只让"被 normalize 故意保留的宏"进了待办
+（`kept_unknown`），**没有**让"定义没解析出来"的名字进待办，也没有建 `name:defined_unexpanded`
+这一类账本。
+
 **③ 名字层现在接不住这些宏（仍未修）。** `pending_names.py:620-635` 把论文定义过的名字
 （在宏表里，或源码里有 `\def`/`\newcommand`）一律 `rec.pop`，不进待办，**也不留记录**。
 
