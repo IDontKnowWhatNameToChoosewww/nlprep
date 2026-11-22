@@ -1,0 +1,382 @@
+{
+ "A1 Let … be … . Then …": [
+  911,
+  [
+   [
+    "1906.11723",
+    "theorem",
+    "Let $\\Gamma$ be a finitely generated group of exponential growth. ‖ Then the Martin boundary of $\\Gamma$ with respect to any non-degenerate probability measure $\\mu$ on $\\Gamma$ is non-trivial."
+   ],
+   [
+    "1803.02716",
+    "lemma",
+    "Let $U \\subset \\subset M \\setminus \\partial M$ be a neighborhood of $\\Sigma$, and $\\beta \\in (0, 1)$. ‖ Then, for sufficiently large $i$, $\\varepsilon_i |\\nabla u_i| \\geq c > 0$ on $U \\cap \\{ |u_i| \\leq 1-\\beta \\}$."
+   ],
+   [
+    "0708.2512",
+    "proposition",
+    "Let $\\lambda$ be an element of $V_d$. ‖ Then we have the equality $\\#(S_d(\\lambda)) = (d-2)!  - \\sum_{\\math…$. ‖ Here, for $\\mathbb{I} \\in \\mathfrak{I}(\\lambda)$ with $\\#(\\mathbb{I}) = 2$, we assume that $\\prod_{k=d-\\#(\\mathbb{I})+1}^{d-2}k = \\p…$."
+   ]
+  ]
+ ],
+ "A2 Let … be …, then/and … (one sentence)": [
+  7,
+  [
+   [
+    "2509.03217",
+    "lemma",
+    "Let $\\lambda=(\\lambda_{1},…,\\lambda_{n})\\in\\G…$ with $\\lambda_{1}\\geq\\lambda_{2}\\geq…\\geq \\lam…$, then we have $\\frac{\\sigma_{2}}{\\sigma_{1}}\\leq (\\sigm…$, and for any $i\\geq 2$, $(1-\\frac{1}{\\sqrt{2}})\\sigma_{1}\\leq \\si…$."
+   ],
+   [
+    "2103.15360",
+    "lemma",
+    "Let $\\alpha>\\beta>1$ and $\\alpha+\\beta=2^*$, $\\int U_i^\\beta\\inf (U_i^\\alpha,U_j^\\alph…$"
+   ],
+   [
+    "1905.12404",
+    "corollary",
+    "Let $\\alpha$ and $\\alpha'$ be rank $r$ systems of weights such that for every admissible $\\overline{n}$ $M(r,\\alpha,d,\\overline{n})=M(r,\\alpha',d…$ then $\\alpha$ and $\\alpha'$ belong to the same stability chamber."
+   ]
+  ]
+ ],
+ "A3 Suppose/Assume … . Then …": [
+  243,
+  [
+   [
+    "2007.04924",
+    "theorem",
+    "Assume that $\\alpha\\in Y(H)_{\\mathbb C}$ is non-resonant and put $h=\\exp(2\\pi i\\alpha)\\in H$. ‖ Then $\\bar{P}(\\alpha)\\cong \\bar{\\tau}^*S^c(h^{…$ where $\\bar{\\tau}$ is the translation introduced in Theorem [ref:kite:intro]."
+   ],
+   [
+    "2407.13877",
+    "lemma",
+    "Suppose that $\\omega \\in \\mathcal{H}^\\beta$ and that for some multi-index $m$ and $K>0$ we have $| \\langle D^{2m}_{E}\\omega , \\psi \\rangl…$ for every $C^\\infty$ test function $\\psi$. ‖ Then $D^m_{E}\\omega \\in L^2(\\mathbb T^d)$."
+   ],
+   [
+    "2412.01216",
+    "corollary",
+    "Assume that $f: X\\rightarrow X$ is a $q$-straight endomorphism for some $q\\geq 1$. ‖ Then for every $j\\in G(X)$, we have $\\alpha^-_j(f)=\\alpha_j(f)=q^{j/2}$."
+   ]
+  ]
+ ],
+ "A4 If …, then …": [
+  181,
+  [
+   [
+    "2004.00523",
+    "corollary",
+    "If $\\mathbb{L}\\in\\mathscr{S}_{n+1,n}$ is simple, then the pair $( X_0(B,\\mathscr{P},s),\\mathcal{E}_0(\\ma…$ is smoothable."
+   ],
+   [
+    "2505.00943",
+    "proposition",
+    "If $X$ is a complete CAT $(0)$ space and $\\Gamma<<TXT1>(X)$, then the following conditions are equivalent: ‖ $\\Gamma$ has a bounded orbit in $X$; ‖ all $\\Gamma$-orbits in $X$ are bounded; ‖ $\\fix(\\Gamma)$ is non-empty."
+   ],
+   [
+    "2502.03028",
+    "lemma",
+    "If two rewritings steps in ${}^\\circ \\mathsf{S}$ apply to the same cup and cap, then they are ${}^\\circ \\mathsf{E}$-congruent."
+   ]
+  ]
+ ],
+ "A5 For all/every … (quantified)": [
+  247,
+  [
+   [
+    "1904.09434",
+    "lemma",
+    "For any $n>1$, $\\sum_{j} ( {\\mathrm{diam}} \\zeta_{n,j} )…$."
+   ],
+   [
+    "1607.08880",
+    "proposition",
+    "For each $i\\geq 0$ the map $L_i\\colon H_i(V_b)\\rightarrow H_{i+1}(M,…$ is injective."
+   ],
+   [
+    "2101.12186",
+    "proposition",
+    "For any smooth quasipolarized K3 surface $(X,L)$, we have $R^\\mathrm{rc}=\\sum_{G\\in|L|{ \\mathrm{rat…$. ‖ Furthermore, $n_G$ is a non-negative integer for all rational curves $G\\in |L|$."
+   ]
+  ]
+ ],
+ "A6 There exists … (existence)": [
+  168,
+  [
+   [
+    "2103.15360",
+    "proposition",
+    "There exists a small constant $\\delta_0=\\delta_0(n,\\nu)$ and large constant $C(n,\\nu)$ such that if $\\delta<\\delta_0$, then $\\|\\sigma^p-\\sum_{i=1}^\\nu U_i^p \\|_{**}\\…$."
+   ],
+   [
+    "1612.09194",
+    "proposition",
+    "There is a decreasing sequence $\\kappa_m \\geq \\kappa^*:=\\kappa^*(e_0)>0$ such that for any $m>j\\geq 3$ we have $\\rho_{k_j} < \\sigma_m(\\rho_{k_j})-\\rho_{…$. ‖ In particular, $\\rho_{k_j} < \\sigma_\\infty(\\rho_{k_j})-\\…$"
+   ],
+   [
+    "2112.14562",
+    "lemma",
+    "There exists ${{C}_{ {constE}}} \\ll_{X,\\alpha}1$ so that for all $\\ell\\in\\mathbb{N}$ and all $y\\in Y$, we have $\\nu^{(\\ell)}* f_Y(y)\\leq e^{-\\ell} f_Y(y…$."
+   ]
+  ]
+ ],
+ "A7 The following are equivalent / items": [
+  184,
+  [
+   [
+    "2209.02607",
+    "corollary",
+    "Let $\\Gamma \\leq \\operatorname{Sym}(M)$ be a transitive permutation group and let ${\\mathbf M}$ be a full structure for $\\Gamma$. ‖ Let $c \\in M$. ‖ Then the following hold: ‖ 1. $\\operatorname{Sa}(\\Gamma/\\Gamma_c) \\cong…$ as $\\Gamma$-flows;"
+   ],
+   [
+    "2012.12019",
+    "lemma",
+    "The following holds as $t\\rightarrow 0$: $\\nabla_{t, •}=\\nabla_{0, •} +\\mathscr{O}…$."
+   ],
+   [
+    "1309.3267",
+    "lemma",
+    "If $(C_0,C_1,C_2,C_3) \\in \\mathcal{B}^4$ is a proper Descartes quadruple and we write $C_i = (c_i, c_i z_i)$, $v_{ij} = v(C_i,C_j)$, and $a_{ij} = a(C_i,C_j)$, then the following hold."
+   ]
+  ]
+ ],
+ "A8 X is/has … (bare assertion)": [
+  336,
+  [
+   [
+    "1905.12404",
+    "lemma",
+    "The projection $\\pi_2: {\\mathcal{I}} \\rightarrow {\\mathc…$ is a $\\mathbb{C}^*$-equivariant birational map."
+   ],
+   [
+    "2010.02884",
+    "corollary",
+    "The inclusion ${\\mathscr{S}_H} \\rightarrow S_H$ induces an isomorphism in topological $K$-theory, $K_1({\\mathscr{S}_H}) \\cong K_1(S_H)$."
+   ],
+   [
+    "2310.05756",
+    "theorem",
+    "The Smale conjecture for a lens space is equivalent to the statement that the inclusion of $\\mathcal{T}_{min}(M)$ in $\\mathcal{T}(M)$ is a homotopy equivalence. ‖ Equivalently, $\\pi_k(\\mathcal{T},\\mathcal{T}_{min}) = 0$ for each $k\\geq 0$."
+   ]
+  ]
+ ],
+ "A9 formula-only claim": [
+  51,
+  [
+   [
+    "2007.04924",
+    "corollary",
+    "$i^\\ast_e:\\operatorname{Qch}_\\alpha(G,{\\m…$ is also an equivalence of categories."
+   ],
+   [
+    "2011.07716",
+    "theorem",
+    "$\\mathscr L$ is globally generated and its global sections restrict to an immersion of $\\mathcal X$ into $\\mathbb P^{N}$, where $N+1$ is the dimension of the linear subspace of homogeneous degree $|G|$ $G$-invariants in $\\operatorname{Sym} V^\\vee$."
+   ],
+   [
+    "2502.03028",
+    "corollary",
+    "${\\mathsf{E}_{}}^\\top$ is scalar-coherent on reduced foams."
+   ]
+  ]
+ ],
+ "A10 Under the assumptions of / In the setting of …": [
+  23,
+  [
+   [
+    "2202.05496",
+    "proposition",
+    "In the setting of Proposition [ref:prop:piY_surjective], if $W_1$, $W_2$, and $W_3$ are irreducible $\\mathcal{L}(p)$-modules, then $\\dim I_{\\mathcal{L}(p)}\\binom{W_3}{W_1W_…$."
+   ],
+   [
+    "2304.00124",
+    "lemma",
+    "Under Convention [ref:C:Akmn], $\\{ \\beta(\\kappa) , \\beta(\\varkappa) \\} =…$ as functions on $B^s_{ A}$ and $B^s_{ A}\\cap H^\\infty$, respectively."
+   ],
+   [
+    "1711.08665",
+    "theorem",
+    "Under the above assumptions, $\\Lambda$ is automatically mixing (and even Bernoulli)."
+   ]
+  ]
+ ],
+ "A11 … if and only if …": [
+  174,
+  [
+   [
+    "1710.08780",
+    "proposition",
+    "Let $X$ be a group and let $Y\\trianglelefteq X$ be a normal subgroup. ‖ If $\\chi$ and $\\psi$ are virtual characters of $Y$, then $\\chi\\uparrow^X=\\psi\\uparrow^X$ if and only if $\\chi\\uparrow^X|_Y=\\psi\\uparrow^X|_Y$."
+   ],
+   [
+    "2402.19174",
+    "theorem",
+    "For all $k,n \\geq 1$, let $\\tilde\\rho_{n,k}$ be the submodule of $\\rho_{n,k}$ spanned by the non-combs in $\\rho_{n,k}$. ‖ Then ‖ 1. the multiplicity of $S^{k^{n-1}1}$ in $\\rho_{n,k}$ is 1 ‖ 2. $\\rho_{n,k} \\cong S^{k^{n-1}1} \\oplus \\ti…$"
+   ],
+   [
+    "2209.02607",
+    "corollary",
+    "Let $\\Gamma \\leq \\operatorname{Sym}(M)$ be a transitive permutation group and let ${\\mathbf M}$ be a full structure for $\\Gamma$. ‖ Let $c \\in M$. ‖ Then the following hold: ‖ 1. $\\operatorname{Sa}(\\Gamma/\\Gamma_c) \\cong…$ as $\\Gamma$-flows;"
+   ]
+  ]
+ ],
+ "D1 Let … . We say / X is called … if …": [
+  185,
+  [
+   [
+    "2412.01216",
+    "definition",
+    "We call a cohomological correspondence $c\\in {\\mathcal C}(X,X)$ effective if it takes form $c=cl(\\Gamma)$ where $\\Gamma$ is an effective cycle in $X\\times X$ of dimension $d$."
+   ],
+   [
+    "1309.3267",
+    "definition",
+    "We say that two partial odometers $h_1$ and $h_2$ are compatible if $h_2-h_1=c$ on $T(h_1) \\cap T(h_2)$ for some constant $c$, which we call the offset constant for the pair $(h_1,h_2)$, or if $T(h_1)\\cap T(h_2)=\\varnothing$."
+   ],
+   [
+    "2004.00523",
+    "definition",
+    "A regular polyhedral decomposition $\\mathscr{P}$ is called elementary if for any cell $\\sigma\\in\\mathscr{P}$, the dual cell $\\check{\\sigma}$ is an elementary simplex."
+   ]
+  ]
+ ],
+ "D2 A/An <noun> is … (definitional is)": [
+  63,
+  [
+   [
+    "1705.01034",
+    "definition",
+    "An augmentation of a dg-algebra $(\\mathcal{A},\\partial)$ is a morphism dg-algebra map $\\epsilon \\colon (\\mathcal{A},\\partial) \\…$, where $(\\mathbb{F},0)$ is the dg-algebra given by $\\mathbb{F}$ concentrated in degree zero."
+   ],
+   [
+    "2101.12186",
+    "definition",
+    "A K3 surface $X$ is a compact, complex surface with $h^1(X)=0$ and $K_X=\\mathcal{O}_X$."
+   ],
+   [
+    "2009.03492",
+    "definition",
+    "An action of a Rota-Baxter Lie algebra $(\\mathfrak g,[\\cdot,\\cdot]_\\mathfrak g,B…$ on a manifold $M$ is a homomorphism of Lie algebras $\\phi:(\\mathfrak g,[\\cdot,\\cdot]_B)\\right…$, where the Lie bracket $[\\cdot,\\cdot]_{B}$ is defined by [ref:Bbr]."
+   ]
+  ]
+ ],
+ "D3 Let/We define/Define X := …": [
+  257,
+  [
+   [
+    "2010.02884",
+    "definition",
+    "Let $\\iota \\colon {\\mathcal{B}}_q\\rightarrow{…$ be the linear map $a=\\sum_{j=-m}^\\infty a_{2j}\\in {\\mathcal…$ where $a_{2j}=a_{2j}(x,\\xi)$ is homogeneous of degree $-2j$."
+   ],
+   [
+    "2502.03028",
+    "definition",
+    "Let $\\mathtt{S}=(\\mathcal{B};\\mathtt{R},\\math…$ be a linear \\textsf rsm. ‖ We say that an esp-order $\\succ$ is compatible with $\\mathtt{S}$ if $s(r)\\succ b <TXT1> r\\in\\mathtt{R}<TXT2> …$."
+   ],
+   [
+    "2004.00523",
+    "definition",
+    "If $o_{\\mathbb{L}}([s])=1$, with a choice of $\\{k_{\\tau_1'\\tau_2'}\\}_{\\tau_1'\\subset\\t…$ as in Theorem [ref:thm:existence], we define $\\mathcal{E}_0(\\mathbb{L},{\\mathbf{k}}_s)…$."
+   ]
+  ]
+ ],
+ "D4 Given …, … (parametrised)": [
+  29,
+  [
+   [
+    "1708.05648",
+    "definition",
+    "Given a map $u\\in H^1(\\Omega,N )$, and $r,\\epsilon>0$ and $k\\in\\{0,…,n\\}$ we define the $k$-th $(\\epsilon,r)$-stratification $\\mathcal{S}^k_{\\epsilon,r}(u)$ by $\\mathcal{S}^k_{\\epsilon,r}(u) =\\{ x \\in …$"
+   ],
+   [
+    "2404.14628",
+    "definition",
+    "Given a bipartite graph $G=(\\mathcal{V},\\mathcal{W},\\mathcal{E})$, we define the neighbourhood sets by $\\Gamma_G(v):=\\{w\\in\\mathcal{W}:(v,w)\\in\\…$, and $\\Gamma_G(w):=\\{v\\in\\mathcal{V}:(v,w)\\in\\…$."
+   ],
+   [
+    "1805.08538",
+    "definition",
+    "Given a Lawvere theory $\\mathbf{T}$, an $\\mathbf{T}$-algebra is a product preserving functor $F$ from $\\mathbf{T}$ to sets."
+   ]
+  ]
+ ],
+ "D5 item list of conditions": [
+  52,
+  [
+   [
+    "2110.07080",
+    "definition",
+    "(1) $\\check{D}_{val}:=\\{(A,V,Z)|(A,V)\\in \\mat…$ and $Z$ is an $exp(A_{\\mathbb{C}})$-orbit in $\\check{D}$\\} ‖ (2) ${D}_{val}:=\\{(A,V,Z)|(A,V,Z)\\in \\check{D…$ and there exists $\\sigma \\in \\mathcal{F}(A,V)$ such that $Z$ is a $\\sigma$-nilpotent orbit\\}"
+   ],
+   [
+    "1912.05938",
+    "definition",
+    "A marked bordered surface $(\\mathbb{S},\\mathbb{M})$ is amenable if it is not one of the following: ‖ 1. A closed surface with a single puncture. ‖ 2. A sphere with $\\leq5$ punctures. ‖ 3. An unpunctured disk with $\\leq4$ marked points on its boundary."
+   ],
+   [
+    "1803.02716",
+    "definition",
+    "A function $W \\in C^{\\infty}(\\mathbf{R})$ is a double-well potential if: ‖ 1. $W$ is non-negative and vanishes precisely at $\\pm 1$; ‖ 2. $W$ satisfies $W'(0) = 0$, $t W'(t) < 0$ for $|t| \\in (0,1)$, and $W''(0) \\not = 0$; ‖ 3. $W''(\\pm 1) =2$;"
+   ]
+  ]
+ ],
+ "X notation": [
+  38,
+  [
+   [
+    "1811.02461",
+    "notation",
+    "For a natural number $n$, we denote by $t_n\\colon\\ZZ\\rightarrow\\ZZ$ the monotone map given by $i\\mapsto i+1$ and view it as an element of $\\Li(n,n)$."
+   ],
+   [
+    "2007.04924",
+    "notation",
+    "In case of possible confusion we decorate the KS-data associated to the ${\\mathcal H}$-schobers ${\\mathcal S}^c$ and ${\\mathcal S}^f$ by $(-)^c$, $(-)^f$."
+   ],
+   [
+    "2101.12186",
+    "notation",
+    "We henceforth write $I^{\\perp}_{M^\\perp}$ simply as $I^\\perp$ whenever it is clear from context that we are working with $M$-quasipolarized surfaces."
+   ]
+  ]
+ ],
+ "X setup": [
+  11,
+  [
+   [
+    "1708.05648",
+    "assumption",
+    "i. $F$ satisfies the ellipticity condition ([ref:second-derivative1]). ‖ i. The second derivative of $F$ is non-negative $F''(x)\\geq 0 <TXT1>~[0,\\infty)$. ‖ i. $F$ satisfies the following integrability condition $\\int_1^\\infty F''(t)\\ln(t) dt=\\mathfrak{…$."
+   ],
+   [
+    "2004.00523",
+    "assumption",
+    "All polyhedral decompositions in this paper are assumed to be regular; in particular, they are integral and toric."
+   ],
+   [
+    "2007.04924",
+    "assumption",
+    "Except when otherwise specified we assume $\\sum_i b_i=0$. ‖ It is easy to see that the latter condition is equivalent to the assumption that there exists $h\\in N^\\ast$ such that $\\forall i:\\langle h,a_i\\rangle = 1$."
+   ]
+  ]
+ ],
+ "X open": [
+  59,
+  [
+   [
+    "1806.10385",
+    "question",
+    "Is the Menger property preserved by finite products of metrizable spaces under $\\mathfrak u<\\mathfrak g$? ‖ If yes, can $\\mathfrak u<\\mathfrak g$ be weakened to the Filter Dichotomy, NCF, or $\\mathfrak u<\\mathfrak d$?"
+   ],
+   [
+    "1810.03672",
+    "question",
+    "When is the quotient moment map $\\mu_<TXT1>$ equal to a weighted moment map $\\mu_{<TXT1>,w}$?"
+   ],
+   [
+    "2108.12785",
+    "conjecture",
+    "Then, for all $r\\geq 0$, ${\\mathbb H}^r_{\\operatorname{pro\\acute{e…$ has curvature $\\leq 0$."
+   ]
+  ]
+ ]
+}

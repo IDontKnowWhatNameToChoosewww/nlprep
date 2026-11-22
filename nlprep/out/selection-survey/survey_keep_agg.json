@@ -1,0 +1,4219 @@
+{
+ "totals": {
+  "papers": 100,
+  "sentences": 71862
+ },
+ "sentences_by_purpose": [
+  [
+   "prose",
+   32398
+  ],
+  [
+   "proof",
+   25305
+  ],
+  [
+   "assertion",
+   8570
+  ],
+  [
+   "remark",
+   3064
+  ],
+  [
+   "definition",
+   1682
+  ],
+  [
+   "other",
+   563
+  ],
+  [
+   "notation",
+   137
+  ],
+  [
+   "open",
+   110
+  ],
+  [
+   "setup",
+   33
+  ]
+ ],
+ "env_names": {
+  "prose": [
+   [
+    "prose",
+    31177
+   ],
+   [
+    "item",
+    1221
+   ]
+  ],
+  "assertion": [
+   [
+    "lemma",
+    3044
+   ],
+   [
+    "proposition",
+    2341
+   ],
+   [
+    "theorem",
+    2320
+   ],
+   [
+    "corollary",
+    771
+   ],
+   [
+    "fact",
+    53
+   ],
+   [
+    "claim",
+    20
+   ],
+   [
+    "observation",
+    13
+   ],
+   [
+    "property",
+    6
+   ],
+   [
+    "sublemma",
+    1
+   ],
+   [
+    "statement",
+    1
+   ]
+  ],
+  "remark": [
+   [
+    "remark",
+    2198
+   ],
+   [
+    "example",
+    866
+   ]
+  ],
+  "other": [
+   [
+    "taller",
+    491
+   ],
+   [
+    "main",
+    30
+   ],
+   [
+    "step",
+    14
+   ],
+   [
+    "rewriting",
+    12
+   ],
+   [
+    "acknowledgments",
+    6
+   ],
+   [
+    "key",
+    2
+   ],
+   [
+    "logarithmic",
+    2
+   ],
+   [
+    "ques",
+    2
+   ],
+   [
+    "schur",
+    2
+   ],
+   [
+    "acknowledgements",
+    2
+   ]
+  ],
+  "open": [
+   [
+    "conjecture",
+    76
+   ],
+   [
+    "question",
+    20
+   ],
+   [
+    "problem",
+    14
+   ]
+  ],
+  "definition": [
+   [
+    "definition",
+    1638
+   ],
+   [
+    "construction",
+    44
+   ]
+  ],
+  "proof": [
+   [
+    "proof",
+    25305
+   ]
+  ],
+  "notation": [
+   [
+    "notation",
+    124
+   ],
+   [
+    "convention",
+    7
+   ],
+   [
+    "terminology",
+    6
+   ]
+  ],
+  "setup": [
+   [
+    "assumption",
+    29
+   ],
+   [
+    "hypothesis",
+    3
+   ],
+   [
+    "setting",
+    1
+   ]
+  ]
+ },
+ "units": {
+  "total": 3918,
+  "sentences_per_unit": [
+   [
+    1,
+    1166
+   ],
+   [
+    2,
+    1157
+   ],
+   [
+    3,
+    683
+   ],
+   [
+    4,
+    403
+   ],
+   [
+    5,
+    209
+   ],
+   [
+    6,
+    300
+   ]
+  ],
+  "with_items": 574
+ },
+ "units_by_purpose": {
+  "prose": 12135,
+  "assertion": 3233,
+  "remark": 758,
+  "other": 93,
+  "open": 59,
+  "definition": 577,
+  "proof": 2197,
+  "notation": 38,
+  "setup": 11
+ },
+ "opening": {
+  "assertion": [
+   [
+    "Let …",
+    1325
+   ],
+   [
+    "The / A <noun> …",
+    336
+   ],
+   [
+    "For all / any / every / each …",
+    247
+   ],
+   [
+    "Suppose / Assume …",
+    243
+   ],
+   [
+    "If …",
+    181
+   ],
+   [
+    "There exists / There is …",
+    168
+   ],
+   [
+    "For <other> …",
+    133
+   ],
+   [
+    "formula first",
+    72
+   ],
+   [
+    "other: We",
+    55
+   ],
+   [
+    "(i) / (a) item label",
+    49
+   ],
+   [
+    "other: \\th",
+    45
+   ],
+   [
+    "Fix …",
+    41
+   ],
+   [
+    "Under / With / In the setting …",
+    39
+   ],
+   [
+    "Given …",
+    34
+   ],
+   [
+    "other: In",
+    28
+   ],
+   [
+    "other: Every",
+    19
+   ],
+   [
+    "other: Consider",
+    19
+   ],
+   [
+    "other: Any",
+    14
+   ],
+   [
+    "other: Choose",
+    12
+   ],
+   [
+    "It / This / These …",
+    11
+   ],
+   [
+    "other: As",
+    9
+   ],
+   [
+    "other: Set",
+    9
+   ],
+   [
+    "other: Take",
+    8
+   ],
+   [
+    "other: Keep",
+    6
+   ],
+   [
+    "A/An <noun> … is called / is said …",
+    5
+   ],
+   [
+    "other: (Theorem",
+    4
+   ],
+   [
+    "other: Keeping",
+    4
+   ],
+   [
+    "other: Conjecture",
+    4
+   ],
+   [
+    "other: Theorem",
+    3
+   ],
+   [
+    "other: (Joyce-Song,",
+    3
+   ],
+   [
+    "other: When",
+    3
+   ],
+   [
+    "other: Two",
+    3
+   ],
+   [
+    "other: (cf.",
+    3
+   ],
+   [
+    "other: There",
+    3
+   ],
+   [
+    "other: (Fontaine,",
+    3
+   ],
+   [
+    "other: Define",
+    3
+   ],
+   [
+    "other: (of",
+    3
+   ],
+   [
+    "other: Whenever",
+    3
+   ],
+   [
+    "other: Main",
+    2
+   ],
+   [
+    "other: Recall",
+    2
+   ],
+   [
+    "other: (Weak",
+    2
+   ],
+   [
+    "other: All",
+    2
+   ],
+   [
+    "other: By",
+    2
+   ],
+   [
+    "other: One",
+    2
+   ],
+   [
+    "other: (Quantitative",
+    2
+   ],
+   [
+    "other: On",
+    2
+   ],
+   [
+    "other: Unitary",
+    2
+   ],
+   [
+    "other: (REF30,",
+    1
+   ],
+   [
+    "other: (Joyce-Song",
+    1
+   ],
+   [
+    "other: [Reciprocity",
+    1
+   ],
+   [
+    "other: Active",
+    1
+   ],
+   [
+    "other: Waldhausen's",
+    1
+   ],
+   [
+    "other: Schreyer's",
+    1
+   ],
+   [
+    "other: (REF103)",
+    1
+   ],
+   [
+    "other: Using",
+    1
+   ],
+   [
+    "other: (See",
+    1
+   ],
+   [
+    "other: Denote",
+    1
+   ],
+   [
+    "other: (Cone",
+    1
+   ],
+   [
+    "other: Property",
+    1
+   ],
+   [
+    "other: Both",
+    1
+   ],
+   [
+    "other: To",
+    1
+   ],
+   [
+    "other: Use",
+    1
+   ],
+   [
+    "other: Polynomial",
+    1
+   ],
+   [
+    "other: Put",
+    1
+   ],
+   [
+    "other: Applying",
+    1
+   ],
+   [
+    "other: From",
+    1
+   ],
+   [
+    "Then / Moreover / In particular …",
+    1
+   ],
+   [
+    "other: (REF52,",
+    1
+   ],
+   [
+    "other: (REF56)",
+    1
+   ],
+   [
+    "other: (REF57)",
+    1
+   ],
+   [
+    "other: (REF69)",
+    1
+   ],
+   [
+    "other: (REF77)",
+    1
+   ],
+   [
+    "other: (REF84)",
+    1
+   ],
+   [
+    "other: (REF85)",
+    1
+   ],
+   [
+    "other: (REF143)",
+    1
+   ],
+   [
+    "other: (REF161)",
+    1
+   ],
+   [
+    "other: (REF175)",
+    1
+   ],
+   [
+    "other: (pro:adj)",
+    1
+   ],
+   [
+    "other: (lem:RBP)",
+    1
+   ],
+   [
+    "other: (G*)",
+    1
+   ],
+   [
+    "other: (B-)",
+    1
+   ],
+   [
+    "other: (lem:normal)",
+    1
+   ],
+   [
+    "other: (CB)",
+    1
+   ],
+   [
+    "other: (Factorization",
+    1
+   ],
+   [
+    "other: (actioncase)",
+    1
+   ],
+   [
+    "other: (thm:rbpost)",
+    1
+   ],
+   [
+    "other: (thm:algebroid)",
+    1
+   ],
+   [
+    "other: [Boutet",
+    1
+   ],
+   [
+    "other: No",
+    1
+   ],
+   [
+    "other: Notation",
+    1
+   ],
+   [
+    "other: Equation",
+    1
+   ],
+   [
+    "other: (The",
+    1
+   ],
+   [
+    "other: (Fargues-Fontaine)",
+    1
+   ],
+   [
+    "other: (Le",
+    1
+   ],
+   [
+    "other: (REF112)",
+    1
+   ],
+   [
+    "other: (Colmez-Nizio\\l,",
+    1
+   ],
+   [
+    "other: (Simplified",
+    1
+   ],
+   [
+    "other: (Monodromy",
+    1
+   ],
+   [
+    "other: (Theorems",
+    1
+   ],
+   [
+    "other: Tensor",
+    1
+   ],
+   [
+    "other: (REF26)",
+    1
+   ],
+   [
+    "other: (REF34)",
+    1
+   ],
+   [
+    "other: Minimal",
+    1
+   ],
+   [
+    "other: Over",
+    1
+   ],
+   [
+    "other: Working",
+    1
+   ],
+   [
+    "other: Possibly",
+    1
+   ],
+   [
+    "other: (Hoeffding-Azuma",
+    1
+   ],
+   [
+    "other: Up",
+    1
+   ],
+   [
+    "other: Representative",
+    1
+   ],
+   [
+    "We say / We call / We define …",
+    1
+   ],
+   [
+    "other: According",
+    1
+   ],
+   [
+    "other: (=",
+    1
+   ]
+  ],
+  "definition": [
+   [
+    "Let …",
+    172
+   ],
+   [
+    "The / A <noun> …",
+    102
+   ],
+   [
+    "A/An <noun> … is called / is said …",
+    69
+   ],
+   [
+    "We say / We call / We define …",
+    42
+   ],
+   [
+    "Given …",
+    29
+   ],
+   [
+    "For <other> …",
+    26
+   ],
+   [
+    "(i) / (a) item label",
+    19
+   ],
+   [
+    "other: \\th",
+    15
+   ],
+   [
+    "other: Define",
+    14
+   ],
+   [
+    "For all / any / every / each …",
+    12
+   ],
+   [
+    "Suppose / Assume …",
+    9
+   ],
+   [
+    "Fix …",
+    7
+   ],
+   [
+    "other: We",
+    6
+   ],
+   [
+    "formula first",
+    6
+   ],
+   [
+    "other: In",
+    4
+   ],
+   [
+    "If …",
+    3
+   ],
+   [
+    "other: Say",
+    3
+   ],
+   [
+    "other: [Weighted",
+    3
+   ],
+   [
+    "other: Choose",
+    3
+   ],
+   [
+    "other: Recall",
+    2
+   ],
+   [
+    "other: Denote",
+    2
+   ],
+   [
+    "Under / With / In the setting …",
+    2
+   ],
+   [
+    "other: Consider",
+    2
+   ],
+   [
+    "other: (\\mcite",
+    2
+   ],
+   [
+    "other: (Curvature)",
+    2
+   ],
+   [
+    "other: Take",
+    2
+   ],
+   [
+    "other: Any",
+    1
+   ],
+   [
+    "other: Adopting",
+    1
+   ],
+   [
+    "other: Within",
+    1
+   ],
+   [
+    "other: As",
+    1
+   ],
+   [
+    "other: Refer",
+    1
+   ],
+   [
+    "other: Garcia-Puente",
+    1
+   ],
+   [
+    "other: When",
+    1
+   ],
+   [
+    "other: (Garcia-Puente",
+    1
+   ],
+   [
+    "other: Set",
+    1
+   ],
+   [
+    "other: By",
+    1
+   ],
+   [
+    "other: Since",
+    1
+   ],
+   [
+    "other: (defi:postLA)",
+    1
+   ],
+   [
+    "other: Unwinding",
+    1
+   ],
+   [
+    "other: One",
+    1
+   ],
+   [
+    "other: [A",
+    1
+   ],
+   [
+    "other: Throughout",
+    1
+   ],
+   [
+    "other: (Anosov",
+    1
+   ],
+   [
+    "other: [REF129]",
+    1
+   ],
+   [
+    "other: Pick",
+    1
+   ]
+  ],
+  "setup": [
+   [
+    "(i) / (a) item label",
+    2
+   ],
+   [
+    "For all / any / every / each …",
+    2
+   ],
+   [
+    "Let …",
+    1
+   ],
+   [
+    "other: From",
+    1
+   ],
+   [
+    "other: All",
+    1
+   ],
+   [
+    "other: Except",
+    1
+   ],
+   [
+    "other: We",
+    1
+   ],
+   [
+    "other: In",
+    1
+   ],
+   [
+    "Suppose / Assume …",
+    1
+   ]
+  ],
+  "notation": [
+   [
+    "Let …",
+    8
+   ],
+   [
+    "For <other> …",
+    5
+   ],
+   [
+    "other: We",
+    4
+   ],
+   [
+    "Given …",
+    3
+   ],
+   [
+    "other: In",
+    3
+   ],
+   [
+    "We say / We call / We define …",
+    2
+   ],
+   [
+    "other: Following",
+    2
+   ],
+   [
+    "Suppose / Assume …",
+    2
+   ],
+   [
+    "A/An <noun> … is called / is said …",
+    2
+   ],
+   [
+    "For all / any / every / each …",
+    1
+   ],
+   [
+    "other: \\th",
+    1
+   ],
+   [
+    "other: From",
+    1
+   ],
+   [
+    "other: Assuming",
+    1
+   ],
+   [
+    "other: When",
+    1
+   ],
+   [
+    "other: Take",
+    1
+   ],
+   [
+    "other: Two",
+    1
+   ]
+  ],
+  "open": [
+   [
+    "Let …",
+    15
+   ],
+   [
+    "If …",
+    6
+   ],
+   [
+    "other: Does",
+    4
+   ],
+   [
+    "For <other> …",
+    4
+   ],
+   [
+    "other: What",
+    3
+   ],
+   [
+    "other: All",
+    2
+   ],
+   [
+    "Fix …",
+    2
+   ],
+   [
+    "other: In",
+    2
+   ],
+   [
+    "For all / any / every / each …",
+    2
+   ],
+   [
+    "The / A <noun> …",
+    2
+   ],
+   [
+    "(i) / (a) item label",
+    1
+   ],
+   [
+    "other: Give",
+    1
+   ],
+   [
+    "other: We",
+    1
+   ],
+   [
+    "formula first",
+    1
+   ],
+   [
+    "Suppose / Assume …",
+    1
+   ],
+   [
+    "other: Are",
+    1
+   ],
+   [
+    "other: Is",
+    1
+   ],
+   [
+    "other: When",
+    1
+   ],
+   [
+    "other: Can",
+    1
+   ],
+   [
+    "other: (Fontaine)",
+    1
+   ],
+   [
+    "other: (de",
+    1
+   ],
+   [
+    "other: (pro-étale-to-de",
+    1
+   ],
+   [
+    "other: (MATH3013-conjecture)",
+    1
+   ],
+   [
+    "Then / Moreover / In particular …",
+    1
+   ],
+   [
+    "other: As",
+    1
+   ],
+   [
+    "other: Each",
+    1
+   ],
+   [
+    "other: Keep",
+    1
+   ]
+  ]
+ },
+ "opening_examples": {
+  "assertion|Let …": [
+   [
+    "0708.2512",
+    "proposition",
+    "Let $d$ be a natural number with $d \\geq 2$ and suppose that a polynomial map $f \\in \\mathrm{Poly}_d$ has no multiple fixed point. ‖ Then we have $\\sum_{\\zeta \\in \\mathrm{Fix}(f)} \\frac{1…$."
+   ],
+   [
+    "0708.2512",
+    "lemma",
+    "Let $\\lambda = (\\lambda_1,…, \\lambda_d)$ be an element of $V_d$. ‖ Then ‖ 1. we can define the map $\\varpi(\\lambda):Q_d(\\lambda)\\rightarrow …$ by $(\\zeta_1,…,\\zeta_d) \\mapsto f(z):= z + \\…$, where $-\\frac{1}{\\rho} = \\sum_{i=1}^{d}\\frac{1}…$."
+   ],
+   [
+    "0708.2512",
+    "lemma",
+    "Let $\\lambda$ be an element of $V_d$. ‖ Then $S_d(\\lambda)$ is discrete in $\\mathbb{P}^{d-2}$. ‖ Moreover we always have $\\mathrm{mult}_{\\zeta_0}(\\varphi_1,…,\\var…$ for any $\\zeta_0 \\in S_d(\\lambda)$."
+   ]
+  ],
+  "assertion|For <other> …": [
+   [
+    "0708.2512",
+    "proposition",
+    "For $\\lambda = (\\lambda_1,…, \\lambda_d) \\in V…$, we can define the surjection $\\pi(\\lambda) : S_d(\\lambda) \\rightarrow …$ by $(\\zeta_1: … : \\zeta_{d-1}) \\mapsto f(z) …$, where $-\\frac{1}{\\rho} = \\sum_{i=1}^{d-1}\\frac{…$. ‖ The group $\\mathfrak{S}(\\mathcal{K}(\\lambda))$ acts on $S_d(\\lambda)$ by the permutation of the coordinates"
+   ],
+   [
+    "0708.2512",
+    "proposition",
+    "For $\\lambda = (\\lambda_1,…, \\lambda_d) \\in V…$, the map $\\varpi(\\lambda)$ in Lemma [ref:lm.2.5] induces the surjection $\\widetilde{\\varpi}(\\lambda) : \\widetilde…$. ‖ The group $\\mathfrak{S}(\\mathcal{K}(\\lambda))$ acts on $\\widetilde{Q}_d(\\lambda)$, which induces the bijection $\\overline{\\varpi(\\lambda)} : \\widetilde{…$. ‖ Moreo"
+   ],
+   [
+    "0708.2512",
+    "lemma",
+    "For positive integers $n$ and $b$, we have the equalities $A_{n+1,1}^{b+1,1}(\\alpha) = X_n \\cdot A_…$. ‖ Moreover for positive integers $n,b,k$ with $n>k$ and a non-zero complex number $\\alpha$, we have the equality $A_{n,k}^b(\\alpha) \\cdot  \\sum_{h=0}^{b-1…$, where $(\\alpha^{-1}N_b)^0$ denotes the identity matrix of size $(b,b)"
+   ]
+  ],
+  "assertion|The / A <noun> …": [
+   [
+    "0708.2512",
+    "proposition",
+    "The assertion ([ref:en.mt5]) in Main Theorem [ref:mthm.1] holds."
+   ],
+   [
+    "0708.2512",
+    "proposition",
+    "The assertion ([ref:en.mt7]) in Main Theorem [ref:mthm.1] holds."
+   ],
+   [
+    "0708.2512",
+    "proposition",
+    "The assertion ([ref:en.mt1]) in Main Theorem [ref:mthm.1] holds"
+   ]
+  ],
+  "assertion|For all / any / every / each …": [
+   [
+    "0708.2512",
+    "proposition",
+    "For any $\\mathbb{I} = \\{I_1,…,I_l\\} \\in \\mathfrak…$ and for generic $\\alpha \\in E_d(\\mathbb{I})$, we have $\\mathrm{mult}_{E_d(\\mathbb{I})}(\\varphi_…$."
+   ],
+   [
+    "1309.3267",
+    "theorem",
+    "For every circle $C\\in \\mathcal{B}$, there is a tile $T_C \\subseteq \\mathbb{Z}^2$ with $90^\\circ$ rotational symmetry, such that $T_C+L_C$ is a tiling of $\\mathbb{Z}^2$. ‖ Moreover, except when $C$ has radius 1, each tile in $T_C+L_C$ borders exactly 6 other tiles."
+   ],
+   [
+    "1309.3267",
+    "proposition",
+    "For every Ford circle $C_{pq}$, the odometer $g_{pq} : \\mathbb{Z}^2 \\rightarrow \\mathb…$ satisfies $\\Delta g_{pq}(x) \\leq 1 <TXT1> g_{pq}(x …$, for all $x \\in \\mathbb{Z}^2$ and $v \\in L_{pq}$. ‖ Moreover, the only infinite connected subset $X \\subseteq \\mathbb{Z}^2$ such that $\\Delta (g_{pq} + \\mathbf{1}_X) \\leq 1$ is $X = \\math"
+   ]
+  ],
+  "assertion|Suppose / Assume …": [
+   [
+    "0708.2512",
+    "proposition",
+    "Suppose that an element $\\mathbb{I}\\in\\mathfrak{I}(\\lambda)$ is maximal. ‖ Then for any complex numbers $a_{u,k,v,h}$, the origin $0$ is a discrete solution of the equations ([ref:eq.5.linear]) for $1\\leq u \\leq l$ and $1 \\leq k \\leq r_u$ with its intersection multiplicity $r_1!… r_l$!."
+   ],
+   [
+    "0708.2512",
+    "proposition",
+    "Suppose that an element $\\mathbb{I}\\in \\mathfrak{I}(\\lambda)$ is maximal. ‖ Then for any positive real number $R$ and any open neighborhood $U_0$ of $0$ in $\\mathbb{C}^{d-l}$, there exist open neighborhoods $U,W$ of $0$ in $\\mathbb{C}^{d-l}$ with $U \\subseteq U_0$ such that the map $(U \\times D_R ) \\cap F^{-1}( W \\times D_…$ is "
+   ],
+   [
+    "1309.3267",
+    "lemma",
+    "Suppose $\\mathcal{T}$ is an (infinite) collection of tiles and $\\mathcal{E}$ is a set of two-element subsets of $\\mathcal{T}$ satisfying the following four hypotheses. ‖ 1. The graph $G=(\\mathcal{T},\\mathcal{E})$ is a 3-connected planar triangulation. ‖ 2. $\\mathcal{T}$ and $\\mathcal{E}$ are invariant under translation by some f"
+   ]
+  ],
+  "assertion|other: We": [
+   [
+    "0708.2512",
+    "lemma",
+    "We put $r := r_1 + … + r_l = d -l$, and denote by $M$ the $(r,r)$ square matrix defined by $M = ( A_{r+1,1}^{r_1+1,1}(\\alpha_1), …, …$. ‖ Then we have $\\det M = \\frac{r!}{r_1!… r_l!}\\cdot  \\pr…$."
+   ],
+   [
+    "1502.01141",
+    "proposition",
+    "We assume $H^{1}(\\mathcal{M}_{X},\\mathbb{Z}_{2})=0$. ‖ Then relative orientations for restriction morphism $r: \\mathcal{M}_{X}\\rightarrow\\mathcal{M}…$ exist."
+   ],
+   [
+    "1506.07375",
+    "corollary",
+    "We have $\\Omega (\\underline K_n^{MW} M_m)^{tr} = …$."
+   ]
+  ],
+  "assertion|If …": [
+   [
+    "0708.2512",
+    "theorem",
+    "If we put $s_d(\\lambda):= \\#(S_d(\\lambda)) = \\#(\\Si…$ for $\\lambda \\in V_d$, then the third and fourth steps in Main Theorem [ref:mthm.3] hold."
+   ],
+   [
+    "1309.3267",
+    "lemma",
+    "If $A \\in S_2$ satisfies $A \\geq \\mathbf{0}$, then there exists $g : \\mathbb{Z}^2 \\rightarrow \\mathbb{Z}$ such that $\\Delta g(x) \\geq 0 <TXT1> g(x) = \\frac{1…$ for all $x \\in \\mathbb{Z}^2$."
+   ],
+   [
+    "1309.3267",
+    "lemma",
+    "If $(C_0,C_1,C_2,C_3) \\in \\mathcal{B}^4$ is a proper Descartes quadruple and we write $C_i = (c_i, c_i z_i)$, $v_{ij} = v(C_i,C_j)$, and $a_{ij} = a(C_i,C_j)$, then the following hold."
+   ]
+  ],
+  "assertion|other: Main": [
+   [
+    "0708.2512",
+    "proposition",
+    "Main Theorem [ref:mthm.3] and the assertion ([ref:en.mt2]) in Main Theorem [ref:mthm.1] hold."
+   ],
+   [
+    "0708.2512",
+    "proposition",
+    "Main Theorem [ref:mthm.2] and the assertion ([ref:en.mt3]) in Main Theorem [ref:mthm.1] hold."
+   ]
+  ],
+  "assertion|formula first": [
+   [
+    "1309.3267",
+    "theorem",
+    "$A \\in S_2$ is integer superharmonic if and only if either $A \\leq A_C$ for some circle $C \\in \\mathcal{B}$, or $\\operatorname{trace}(A)\\leq 0$."
+   ],
+   [
+    "1309.3267",
+    "lemma",
+    "$\\Lambda_C \\subseteq L_{C}$ for all $C \\in \\mathcal{B}$."
+   ],
+   [
+    "1309.3267",
+    "claim",
+    "$S_4^+=Q_4^-$, and if $(R_1,R_2,R_3)$ is a triple of adjacent labelled tiles in Figure [ref:f.doubledecomp], not all of which are contained in a single $T_1^\\pm$, then the $R_i$ form a touching triple of tiles."
+   ]
+  ],
+  "assertion|There exists / There is …": [
+   [
+    "1309.3267",
+    "proposition",
+    "There is a $C > 0$ such that, if $u : \\mathbb{Z}^2 \\rightarrow \\mathbb{R}$, $u(x) \\geq 0$, and $\\Delta u(x) \\leq 1$, then $u(x) \\leq C (u(0) + |x|^2)$."
+   ],
+   [
+    "1309.3267",
+    "lemma",
+    "There is a prototile $T_0$ for every $C_0\\in \\mathcal{B}$."
+   ],
+   [
+    "1406.6416",
+    "theorem",
+    "There exists a map f_\\text W: \\overlineBDiff(\\text W,\\partial)\\rightarrow S(\\text W,\\partial) $that induces a homology isomorphism$."
+   ]
+  ],
+  "assertion|Given …": [
+   [
+    "1309.3267",
+    "lemma",
+    "Given a proper Descartes quadruple $(C_0,C_1,C_2,C_3) \\in \\mathcal{B}^4$ and any $C\\in\\mathcal{B}$ which is tangent to and smaller than $C_0$, we have that $v(C,C_0)\\in \\Lambda_{C_0}$."
+   ],
+   [
+    "1703.07443",
+    "lemma",
+    "Given a class $[\\omega]\\in H^*(\\mathfrak{g}_{\\mathbb R}…$, the smooth path of classes $D^*_t[\\omega]$ is constant in $H^*(M;\\mathbb R)$ if and only if the derivative classes $\\dot{D}^*_t[\\omega]$ vanishes for all $t$."
+   ],
+   [
+    "1705.01034",
+    "corollary",
+    "Given an element $\\mu \\in \\widetilde{M_G(\\mathbb{F})}$, one has $\\prod_{e} \\nu_e = (-1)^{g+1}\\prod_{(f,v)…$ where the left-hand product is taken over all edges and the right-hand product is taken over all face-vertex adjacencies."
+   ]
+  ],
+  "assertion|other: Every": [
+   [
+    "1309.3267",
+    "proposition",
+    "Every Ford circle $C_0 = (q^2, 1 + 2 pq \\mathbf{i})$ is part of a proper quadruple $(C_0,C_1,C_2,C_3)$, where $C_1 = (q_1^2, 1 + 2 p_1 q_1 \\mathbf{i})$, $C_2 = (q_2^2, 1 + 2 p_2 q_2 \\mathbf{i})$, and $C_3 = (0,-1)$. ‖ Moreover, we have $v(C_1,C_0) & = q + q_1 \\mathbf{i} \\\\ v(C…$ which are exactly the vectors appearing in Lemma ["
+   ],
+   [
+    "1309.3267",
+    "proposition",
+    "Every diamond circle $C_0 = (2 k (k+1), 2 k^2 - 1 + 2 k (k+1) …$ is part of a proper quadruple $(C_0,C_1,C_2,C_3)$, where $C_1 = (1,1+2\\mathbf{i})$, $C_2 = (1,1)$, and $C_3 = (2 (k-1) k, 2 (k-1)^2 - 1 + 2 (k-1…$. ‖ Moreover, we have $v(C_1,C_0) & = k+1+k\\mathbf{i} \\\\ v(C_2,…$ which are exactly the vectors appearing in Lemma [ref"
+   ],
+   [
+    "1309.3267",
+    "lemma",
+    "Every circle $C_0\\in \\mathcal{B}$ has a tile odometer $h_0:T_0\\rightarrow \\mathbb{Z}$."
+   ]
+  ],
+  "assertion|other: Recall": [
+   [
+    "1406.6416",
+    "proposition",
+    "Recall that the point foliation on $<TXT1>_{1,2}$ gives a $\\nu$-structure. ‖ Let $( K|_{[i,i+1]}, l_{K|_{[i,i+1]}})$ be $<TXT1>_{1,2}$ with the chosen $\\nu$-structure. ‖ Then the pair $(K, l_K)$ is a universal $\\nu$-end."
+   ],
+   [
+    "2301.01196",
+    "lemma",
+    "Recall $X = W / / G \\hookrightarrow [W/G]$. ‖ The divisor $D$ induces a logarithmic structure on the quotient stack $[W/G]$ pulled back from the toric logarithmic structure on $[\\mathbb{A}^r/\\mathbb{G}_m^r]$. ‖ Moreover, a logarithmic quasimap to $(X,D)$ from a curve $C$ induces a logarithmic structure on $C$ and a logarithmic m"
+   ]
+  ],
+  "assertion|Under / With / In the setting …": [
+   [
+    "1410.4511",
+    "theorem",
+    "Under the above setting, assume in addition that $A$ is big $/Z$. ‖ Let $\\mathcal{C}\\subseteq \\mathcal{L}_{A}(V)$ be a rational polytope such that $(X,\\Delta)$ is klt for every $\\Delta\\in \\mathcal{C}$. ‖ Then there are finitely many birational maps $\\phi_i\\colon X\\dashrightarrow Y_i/Z$ such that for any $\\Delta\\in \\mathcal{C}$ w"
+   ],
+   [
+    "1506.07375",
+    "corollary",
+    "In the situation of the Theorem, the natural homomorphism $Pic(\\mathbf{SH}(k)) \\rightarrow Pic(\\mat…$ is injective."
+   ],
+   [
+    "1508.02032",
+    "theorem",
+    "In the setting of Definition [ref:rep], suppose that $G_1$ and $G_2$ are both unimodular. ‖ Let $(\\pi_2, \\mathcal H_2)$ be a unitary representation of $G_2$ with a dense subspace $V_2$ such that ‖ 1. $V_2 \\otimes_{G_2} V$ is well-defined."
+   ]
+  ],
+  "assertion|other: Theorem": [
+   [
+    "1410.4511",
+    "proposition",
+    "Theorem [ref:t-finiteness] holds either $(1)$ if $K_X+\\Delta$ is big over $Z$ for every $\\Delta\\in \\mathcal{C}$, or $(2)$ if Theorem [ref:t-bpf] holds."
+   ],
+   [
+    "1410.4511",
+    "proposition",
+    "Theorem [ref:t-term] holds either $(1)$ if $K_X+B$ is big or $(2)$ if Theorems [ref:t-bpf] and [ref:t-contraction] hold."
+   ],
+   [
+    "1410.4511",
+    "proposition",
+    "Theorem [ref:t-term-2] holds if $K_X+B$ is pseudo-effective $/Z$."
+   ]
+  ],
+  "assertion|other: (REF30,": [
+   [
+    "1502.01141",
+    "lemma",
+    "([cite:adams], [cite:lawson]) Let $\\slashed{S}^{\\pm}_{\\mathbb{C}}(X)$ be the complex spinor bundles of an even dimensional spin manifold $X$. ‖ Then (1) if $dimX=8k$, there exists real spinor bundles $\\slashed{S}^{\\pm}(X)$ such that $\\slashed{S}^{\\pm}_{\\mathbb{C}}(X)=\\slash…$; (2) if $dimX=4k+2$, $\\slashed{S}^{+}_{\\mathbb{C}}(X)"
+   ]
+  ],
+  "assertion|other: (Theorem": [
+   [
+    "1502.01141",
+    "theorem",
+    "(Theorem [ref:ori even], Theorem [ref:ori odd]) ${}$ Let $X$ be a compact spin manifold of even dimension, and $(E,h)$ be a Hermitian complex vector bundle. ‖ Then (1) if $dimX=8k$, the structure group of $(\\mathcal{L}_{\\mathbb{C}},Q)$ can be reduced to $SO(1,\\mathbb{C})$, i.e. the corresponding real line bundle $\\mathcal{L}_{\\m"
+   ],
+   [
+    "1502.01141",
+    "theorem",
+    "(Theorem 4.6 [cite:adams]) ${}$ Let $\\Delta_{\\mathbb{C}}^{\\pm}$ be two fundamental complex spinor representations of $Spin(n)$, where $n$ is even. ‖ Then, we have (1) $\\Delta_{\\mathbb{C}}^{\\pm}$ are real if $n=8k$; (2) $\\Delta_{\\mathbb{C}}^{\\pm}$ are symplectic if $n=8k+4$; (3) $\\Delta_{\\mathbb{C}}^{+}\\cong (\\Delta_{\\m…$ if $n=8"
+   ]
+  ],
+  "assertion|other: (Weak": [],
+  "assertion|other: (Joyce-Song,": [
+   [
+    "1502.01141",
+    "theorem",
+    "(Joyce-Song, Lemma 8.2 of [cite:js]) Let $U$ be a finite type $\\mathbb{C}$-scheme and $\\mathcal{F}_{U}$ is a coherent sheaf on $U\\times X$ flat over $U$ i.e. it is a $U$-family of coherent sheaves on $X$. ‖ Then for $n\\gg 0$, $T_{n}(\\mathcal{F}_{U})$ is also a $U$-family of coherent sheaves on $X$."
+   ],
+   [
+    "1502.01141",
+    "theorem",
+    "(Joyce-Song, Lemma 8.4 of [cite:js]) Let $\\mathcal{F}_{U}$, $n\\gg0$ be the same as in Theorem [ref:seidel thomas twist lemm], then for any $u\\in U$, we have $hd(T_{n}(\\mathcal{F}_{u}))=max(hd(\\mathc…$."
+   ],
+   [
+    "1502.01141",
+    "corollary",
+    "(Joyce-Song, Corollary 8.5 of [cite:js]) Let $U$ be a finite type $\\mathbb{C}$-scheme and $\\mathcal{F}_{U}$ is a $U$-family of coherent sheaves on $X$. ‖ Then there exists $n_{1},...n_{m}\\gg0$ such that for $T_{n_{m}}\\circ\\cdot\\cdot\\cdot\\circ T_{n_…$ is a $U$-family of vector bundles on $X$."
+   ]
+  ],
+  "assertion|other: (Joyce-Song": [],
+  "assertion|other: In": [
+   [
+    "1506.07375",
+    "corollary",
+    "In the above situation, if $M^\\heartsuit$ (or $U^\\heartsuit$) is an equivalence of categories, and the $t$-structure on $\\mathcal{C}$ is non-degenerate, then the functor $M$ is conservative for connective objects."
+   ],
+   [
+    "1506.07375",
+    "corollary",
+    "In the above situation, if $E \\in \\mathcal{C}_{\\geq 0}$ is countably compact then so is $\\pi_0^\\mathcal{C} E \\in \\mathcal{C}^\\hea…$."
+   ],
+   [
+    "1509.07711",
+    "proposition",
+    "In local coordinates $z=(z_1,z_2)$ as above, we have for $z_2\\rightarrow 0$ $\\tau(z_1,z_2)= (z_1+ O(|z_2|^2), z_2+ O(…$ and $d\\tau(z_1,z_2)= (dz_1+O^*(|z_2|^2), dz_2…$."
+   ]
+  ],
+  "assertion|other: [Reciprocity": [
+   [
+    "1508.02032",
+    "corollary",
+    "[Reciprocity for $A(0,-k)$] Suppose that $k \\geq 1$. ‖ Let $\\tau_1 \\in A(0, -k)|_{\\tilde U(p,q)}$ and let $\\sigma_1 \\in A(0,-k)|_{\\tilde U(p-1, q)}$. ‖ We have $\\sigma_1 \\in \\tau_1|_{\\tilde U(p-1,q)}$ if and only if $M_{A(0,-k)}(\\tau_1) \\in M_{A(0,-k)}(\\sig…$."
+   ]
+  ],
+  "assertion|other: All": [
+   [
+    "1508.02032",
+    "theorem",
+    "All discrete series representations of $U(p,q)$ can be constructed inductively by invariant tensor products with various $A_{r,s;s, r}(k_1, k_2)$ from an irreducible unitary representation of a compact group $U(|p-q|)$."
+   ]
+  ],
+  "assertion|other: When": [
+   [
+    "1509.07711",
+    "lemma",
+    "When $r\\rightarrow\\infty$, we have $U'=r^\\gamma+O(r^{\\gamma-1}) <TXT1> V'=\\g…$."
+   ],
+   [
+    "1904.09434",
+    "lemma",
+    "When $\\Phi$ is the holomorphic motion on $\\partial \\beta_{S_n+N_2}$, natural outside of $\\mathcal{J}$, then the equation $\\Phi(c,z) = c$ for $z\\in\\partial\\beta_{S_n+N_2}$ has exactly one simple zero on $\\partial V_{S_n+N_2}$."
+   ],
+   [
+    "1907.09403",
+    "proposition",
+    "When $3\\leq n\\leq 9$, there exists a dimensional constant $\\alpha_n>0$ such that the following holds. ‖ Assume that $u: \\mathbb{R}^n_+ \\rightarrow \\mathbb{R}$ belongs to $W^{1,2}_\\mathrm{loc} (\\overline{\\mathbb{…$, $u \\in \\mathcal S(\\mathbb{R}^n_+)$, and $u=0$ on $\\{x_n=0\\}$ in the trace sense. ‖ Suppose in addition that, for so"
+   ]
+  ],
+  "assertion|Fix …": [
+   [
+    "1511.02418",
+    "proposition",
+    "Fix a geometric base point $\\bar{x}\\in \\mathscr{S}_K^b$. ‖ There is a natural map $\\pi_1^{\\mathrm{pro\\acute{e}t}}(\\mathscr{…$, corresponding to a $J_b(\\mathbb Q_p)$-torsor over $\\mathscr{S}_K^b$ which above any geometric point pa\\-ra\\-me\\-tri\\-zes quasi-isogenies between $A[p^\\infty]$ and $\\mathbb X_b$ respecting the extra struc"
+   ],
+   [
+    "1603.06269",
+    "theorem",
+    "Fix an odd integer $n > 3$ and a corresponding signature $(r_1,r_2)$. ‖ Then: ‖ (a) $\\mathrm{Avg}_H({\\mathfrak R}_{H,\\max}^{r…$ and $\\mathrm{Avg}_J({\\mathfrak R}_{J,\\max}^{r…$, and"
+   ],
+   [
+    "1603.06269",
+    "theorem",
+    "Fix an odd integer $n \\geq 3$ and a corresponding signature $(r_1,r_2)$. ‖ Let $S$ be a finite set of primes and for each prime $p \\in S$, fix a degree $n$ étale extension $M_p$ of ${\\mathbb Q}_p$. ‖ (a) There are an infinite number of degree $n$ $S_n$-fields $K$ with signature $(r_1,r_2)$ such that $K \\otimes {\\mathbb Q}_p = M_"
+   ]
+  ],
+  "assertion|(i) / (a) item label": [
+   [
+    "1511.02418",
+    "theorem",
+    "1. For any sufficiently small tame level $K^p\\subset G(\\mathbb{A}_f^p)$, there exists a perfectoid space $\\mathcal{S}_{K^p}$ over $E_{\\mathfrak p}$, such that $\\mathcal{S}_{K^p}\\sim \\varprojlim_{K_p} …$. ‖ 2. There exists a $G(\\mathbb{Q}_p)$-equivariant Hodge-Tate period map $\\pi_{HT}:\\mathcal{S}_{K^p}\\rightarrow \\m…$. ‖ 3. The "
+   ],
+   [
+    "1511.02418",
+    "theorem",
+    "1. The Hodge-Tate period map for $\\mathcal{S}_{K^p}$ factors through $\\mathscr{F} \\ell_{G,\\mu}$ and the resulting map $\\pi_{HT}:\\mathcal{S}_{K^p}\\rightarrow\\ma…$ is independent of the choice of embedding of Shimura data. ‖ 2. Fix some $\\mu$ in the given conjugacy class, defined over a finite extension of $E$. ‖ The tensor functo"
+   ],
+   [
+    "1511.02418",
+    "proposition",
+    "1. The map $b(\\cdot): |\\mathscr{F} \\ell_{G,\\mu}| \\ri…$ is lower semicontinuous. ‖ 2. The image of the map $b(\\cdot): |\\mathscr{F} \\ell_{G,\\mu}|\\rig…$ is contained in the set of $\\mu^{-1}$-admissible elements $B(G,\\mu^{-1})$."
+   ]
+  ],
+  "assertion|other: Active": [
+   [
+    "1512.07573",
+    "lemma",
+    "Active and inert maps in $\\mathbb{\\Delta}$ admit pushouts along each other, and the resulting maps are again active and inert. ‖ In fact, active-inert pushouts are precisely the identity extension squares."
+   ]
+  ],
+  "assertion|A/An <noun> … is called / is said …": [
+   [
+    "2502.03028",
+    "lemma",
+    "A foam is a ${\\mathtt{T}_{}}$-normal form if and only if it is reduced. ‖ In particular, any choice of foam isotopy representatives for $\\mathcal{B}{\\mathrm{NF}}_{{\\mathtt{T}_{}…$ is a reduced family."
+   ]
+  ],
+  "assertion|other: Any": [
+   [
+    "1512.07573",
+    "proposition",
+    "Any Segal space is a decomposition space."
+   ],
+   [
+    "1512.07573",
+    "proposition",
+    "Any ULF map between decomposition spaces is conservative also."
+   ],
+   [
+    "1512.07573",
+    "proposition",
+    "Any reasonable linear functor ${\\mathcal{S}}_{/X_1} \\rightarrow {\\mathc…$ is canonically equivalent to the $n$th comultiplication map $\\Delta_n$."
+   ]
+  ],
+  "assertion|It / This / These …": [
+   [
+    "1512.07573",
+    "proposition",
+    "These equivalences assemble into levelwise simplicial equivalences $\\Decbot{({S_•}\\mathcal A)} \\simeq \\mathb…$ $\\Dectop{({S_•}\\mathcal A)} \\simeq \\mathb…$."
+   ],
+   [
+    "1705.01034",
+    "corollary",
+    "This yields a map of varieties $\\Phi \\colon X_T(\\mathbb{F}) \\rightarrow …$, which is independent of the choices made in the propagation procedure (the starting vertex and the directions of propagation)."
+   ],
+   [
+    "1802.02089",
+    "lemma",
+    "It results that $\\bar{\\bar \\gamma} = \\bar \\gamma$."
+   ]
+  ],
+  "assertion|other: Waldhausen's": [
+   [
+    "1512.07573",
+    "theorem",
+    "Waldhausen's ${S_•}$-construction of a stable $\\infty$-category $\\mathcal A$ is a decomposition space."
+   ]
+  ],
+  "assertion|other: As": [
+   [
+    "1606.01637",
+    "theorem",
+    "As $k\\rightarrow\\infty$, the distribution of $g(\\omega^{2^k})… g(\\omega)$ tends to Haar measure on $SU(2)$."
+   ],
+   [
+    "1705.01034",
+    "proposition",
+    "As varieties, the natural morphism $M_G(\\mathbb{F}) \\rightarrow \\chi_{G^*}(\\…$ is an isomorphism."
+   ],
+   [
+    "1706.03645",
+    "lemma",
+    "As an $S_k \\times S_{\\infty}$-representation, ${\\Delta}^{\\infty}_k = \\bigoplus_{\\lambda…$"
+   ]
+  ],
+  "assertion|other: By": [
+   [
+    "1607.08880",
+    "corollary",
+    "By Poincare duality for $Y$ one has $h^i(Y)=\\{ \\begin{grid}{array}1, & <TXT1>…$"
+   ],
+   [
+    "2409.01182",
+    "lemma",
+    "By taking the constants $c_1$, $c_2$ and $d_0$ small, the function $X_0$ is injective on the set $\\{(s,t)| -5 \\tilde \\rho(s)\\leq t\\leq 5 \\…$."
+   ]
+  ],
+  "assertion|other: One": [
+   [
+    "1607.08880",
+    "proposition",
+    "One has $f^{p,q}(Y,w)=\\{\\begin{grid}{array}1, & (…$."
+   ],
+   [
+    "2007.04924",
+    "corollary",
+    "One has $\\bar{\\tau}_{\\bar{\\zeta}^{-1}}^*S^c(h)\\co…$ on $T^*$."
+   ]
+  ],
+  "assertion|other: Set": [
+   [
+    "1609.02468",
+    "proposition",
+    "Set $A_0 = 10000(B+K)^2 e^{2(B+K)}$. ‖ Let $t_1$ be any time such that $\\Omega(F_1(t_1), t_1)=A_0$. ‖ Then there exists $\\delta t = \\delta t (B,K) \\leq 1$ such that $\\Omega(F_1(t_1+\\delta t), t_1+\\delta t) …$, and $\\Omega(-\\infty,t) \\leq 2A_0 e^{B+K}$ for all $t_1 \\leq t \\leq t_1 +\\delta t$."
+   ],
+   [
+    "1902.05321",
+    "theorem",
+    "Set $G:=\\mathbb{Z} \\ltimes \\mathbb{Z}[<TXT1>]$ and let $K$ be a $G$-homotopy ribbon knot. ‖ If two $G$-homotopy ribbon discs for $K$ induce the same lagrangian, then they are ambiently isotopic rel.boundary."
+   ],
+   [
+    "1902.05321",
+    "theorem",
+    "Set $G:=\\mathbb{Z} \\ltimes \\mathbb{Z}[<TXT1>]$. ‖ Let $K$ be an oriented knot, and let $\\mathcal{L}$ be the set of submodules $P \\subseteq H_1(M_K;\\mathbb{Z}[t^{\\pm 1}…$ of the Alexander module that are isomorphic to one of $\\mathbb{Z}[t^{\\pm 1}]/(t-2)$ or $\\mathbb{Z}[t^{\\pm 1}]/(2t-1)$ and fit into a short exact sequence $0 \\ri"
+   ]
+  ],
+  "assertion|other: Schreyer's": [
+   [
+    "1610.04424",
+    "theorem",
+    "Schreyer's Conjecture holds for a general $k$-gonal curve $C$ of genus $g\\geq 2k-1$: $b_{g-k,1}(C,\\omega_C)=g-k$."
+   ]
+  ],
+  "assertion|other: (REF103)": [
+   [
+    "1610.04424",
+    "theorem",
+    "([cite:hirsch]) Let $C$ be a curve of genus $2k-1$ and gonality $k$ such that the point $W^1_k(C)$ consists of a reduced single point. ‖ Then $b_{k-1,1}(C,\\omega_C)=k-1$."
+   ]
+  ],
+  "assertion|other: Keeping": [],
+  "assertion|other: Using": [
+   [
+    "1612.09194",
+    "lemma",
+    "Using the same notation as in Lemma [ref:lm:corr-decay], assume that $q_0$ is chosen so that $\\sum_{ m> 2q_0} C^*(\\lambda^*+\\delta)^{{…$. ‖ Then, for any $h,k> 2q_0$ we have $| \\sum_{m> 2q_0} (a_{hm}-\\delta_{hm})(a_…$. ‖ In particular, this implies that $|(\\Delta A_{q_0})^2_{h,k}|\\leq \\frac{C^*…$."
+   ]
+  ],
+  "assertion|other: (See": [
+   [
+    "1702.02560",
+    "proposition",
+    "(See [cite:GS87].) ‖ If $R$ is a local complete intersection of dimension $d$, then $\\chi \\circ \\psi^2 = 2^d \\cdot \\chi$."
+   ]
+  ],
+  "assertion|other: Two": [
+   [
+    "2101.12186",
+    "theorem",
+    "Two K3 surfaces $X$, $X'$ are isomorphic if and only if they are Hodge-isometric: there is an isometry $i : H^2(X',\\mathbb{Z})\\rightarrow H^2(X,…$ for which $i(H^{2,0}(X'))=H^{2,0}(X)$. ‖ Furthermore, $i=f^*$ for a unique isomorphism $f:X\\rightarrow X'$ if and only if $i(\\mathcal{K}_{X'})=\\mathcal{K}_X$."
+   ]
+  ],
+  "assertion|other: (cf.": [
+   [
+    "1706.03645",
+    "theorem",
+    "(cf. [cite:Del07]) Let $\\mathcal{C}$ be a pre-Tannakian category and $T\\in \\mathcal{C}$ be a dualisable Frobenius object of dimension $d \\in {\\mathbb Z}_+$. ‖ Let $F_T: \\underline{\\mathrm{Rep}}(S_t) \\righ…$ denote the corresponding tensor functor mapping $\\mathfrak{h}_t$ to $T$. ‖ Then $F_T$ factors through one of the following:"
+   ],
+   [
+    "2008.02221",
+    "proposition",
+    "(cf. [cite:KaKu08]) Let $\\delta_1$ and $\\delta_2$ be suitable locally nilpotent vector fields on a affine algebraic variety $X$ with finitely generated kernels $\\operatorname{{Ker}} \\delta_1$ and $\\operatorname{{Ker}} \\delta_2$. ‖ Suppose that $\\Gamma$ is a finite group acting on $X$ so that each $\\delta_i$ induces a locally nil"
+   ],
+   [
+    "2008.02221",
+    "lemma",
+    "(cf. [cite:Ud]) Let $X, G, C$, $\\delta$ and $\\varrho : X \\rightarrow Q$ be as in Theorem [ref:main.t1] and $\\alpha_1, … , \\alpha_{n-1} \\in G$. ‖ Let $\\delta_\\alpha =\\alpha_* (\\delta)$ and $\\varrho_\\alpha =\\varrho\\circ \\alpha^{-1}…$ for every $\\alpha \\in \\operatorname{{Aut}} (X)$. ‖ Suppose that $C_i:=\\varrho_{\\alpha_i} (C)$ for "
+   ]
+  ],
+  "assertion|other: Consider": [
+   [
+    "1706.03645",
+    "lemma",
+    "Consider the multiplication map $\\mu: A\\otimes V \\cong \\operatorname{Sym}…$. ‖ Then $\\widehat{\\Phi}(\\mu)$ is the morphism $\\bigoplus_{N \\geq 1} \\Delta_1^N = \\bigop…$ given by the $S_N$-maps $\\eta_N: \\mathbb{C}^N \\rightarrow \\mathbb…$, $e_i \\rightarrow 1$ ($i =1,…, N$)."
+   ],
+   [
+    "1706.03645",
+    "corollary",
+    "Consider the composition of functors $\\operatorname{Mod}_A \\xrightarrow{\\wideh…$. ‖ Then for any $n$ and $i$, $q\\circ \\widehat{\\Phi} ( (A \\otimes V)^{\\…$."
+   ],
+   [
+    "1709.09637",
+    "theorem",
+    "Consider the family $Z_5^\\mathscr{I}(\\mathbb{Q},S_5)$ for $\\mathscr{I}$ being the conjugacy class $[(1 2)]$ of transpositions, in which case $|Z_5^\\mathscr{I}(\\mathbb{Q},G;X)| \\sim c…$. ‖ The conclusions of Theorem [ref:thm_cheb_main_quant_pt1] hold for $Z_5^\\mathscr{I}(\\mathbb{Q},G)$ if we assume the strong Artin conjecture hol"
+   ]
+  ],
+  "assertion|other: Conjecture": [
+   [
+    "1707.02643",
+    "corollary",
+    "Conjecture [ref:Conjecture: cross matchi] holds for all $k < n/C$, where $C$ depends only on $t$."
+   ],
+   [
+    "2108.12785",
+    "proposition",
+    "Conjecture [ref:quasi1] holds for $X=Y\\times_CS$ as above."
+   ],
+   [
+    "2108.12785",
+    "theorem",
+    "Conjecture [ref:cst1] holds for smooth dagger varieties over $K$ with de Rham slopes $\\geq 0$."
+   ]
+  ],
+  "assertion|other: Denote": [
+   [
+    "1707.02643",
+    "theorem",
+    "Denote by $\\mathcal{F}_{n,k,t,r}$ the family $\\{A \\in {{[n]}\\choose{k}}: |A \\cap [t+2r…$, as above. ‖ For any $t \\in \\mathbb{N}$ and any $\\epsilon>0$, there exist $C=C(t)$ and $n_0=n_0(t,\\epsilon)$ such that the following holds for all $n>n_0$. ‖ Let $C \\leq k \\leq (\\frac{1}{2}-\\epsilon)n$ and let $\\mathcal{F} \\subseteq {{[n]}\\c"
+   ]
+  ],
+  "assertion|other: (Quantitative": [
+   [
+    "1708.05648",
+    "proposition",
+    "(Quantitative rigidity) Let $u$ satisfies ([ref:condition-u]). ‖ Then for every $\\epsilon>0$, there exist $\\delta_0(n,N,F,\\Lambda,\\epsilon)$ such that if for some $x$ in $B_1(0)$ $\\bar\\Theta_u(x,r)-\\bar\\Theta_u(x,\\frac{r…$, then $B_r(x)$ is $(0,\\epsilon)$-symmetric."
+   ],
+   [
+    "1708.05648",
+    "proposition",
+    "(Quantitative dimension reduction) Let $u$ satisfies ([ref:condition-u]). ‖ For $\\rho,\\epsilon>0$ there exists $\\delta_2(n, N, F,\\Lambda,\\epsilon,\\rho)$ such that the following holds. ‖ Let $H=\\{y\\in B_2(0)~| ~\\bar\\Theta(y,1)-\\bar\\…$."
+   ]
+  ],
+  "assertion|other: (Cone": [
+   [
+    "1708.05648",
+    "proposition",
+    "(Cone splitting) Let $u$ satisfies ([ref:condition-u]). ‖ Then for every $\\epsilon,\\rho>0$, there exist $\\delta_1(n, N, F,\\Lambda,\\epsilon,\\rho)$ such that if for some $\\{x_i\\}_{i=0}^k\\subset B_r(x)$ with $x$ in $B_1(0)$ and $0<r\\leq 1$ we have ‖ a. $\\{x_i\\}_{i=0}^k$ $\\rho$-effectively span a $k$-dimensional subspace $V$,"
+   ]
+  ],
+  "assertion|other: Property": [
+   [
+    "1709.09637",
+    "proposition",
+    "Property $\\mathbf{D}_5(\\varpi)$ holds for $\\varpi = 199/200$."
+   ]
+  ],
+  "assertion|other: There": [
+   [
+    "1802.02089",
+    "proposition",
+    "There holds $W_{\\gamma,t}'(v,x_0,r) & =\\frac{2}{r^{N-…$."
+   ],
+   [
+    "2310.05756",
+    "theorem",
+    "There holds: ‖ 1. For large $i$, the relative cycle $\\Psi_i(\\alpha_i)\\in H_k(\\mathcal{T},\\mat…$ constructed in Theorem [ref:hausdorff] represents the trivial class in $H_k(\\mathcal{T},\\mathcal{T}_{min})$. ‖ 2. For $k=1$, the map $a':[0,1]\\rightarrow\\mathcal{T}$ constructed in Theorem [ref:hair_1] is homotopic rel $\\partial([0,1]"
+   ],
+   [
+    "2310.05756",
+    "theorem",
+    "There holds: ‖ 1. For large $i$, the relative cycle $\\Psi_i(\\alpha_i)\\in H_k(\\mathcal{T},\\mat…$ constructed in Theorem [ref:hausdorff] represents the trivial class in $H_k(\\mathcal{T},\\mathcal{T}_{min})$. ‖ 2. For $k=1$, the map $a':[0,1]\\rightarrow\\mathcal{T}$ constructed in Theorem [ref:hair_1] is homotopic rel $\\partial([0,1]"
+   ]
+  ],
+  "assertion|other: Both": [
+   [
+    "1803.02716",
+    "lemma",
+    "Both $\\Pi_\\varepsilon$ and $\\Pi_\\varepsilon^\\perp$ lift to linear maps $\\Pi_\\varepsilon : C^{0,\\alpha}_\\varepsil…$. ‖ The $C^{0,\\alpha}_\\varepsilon(S \\times \\mathb…$ norm is taken with respect to the product metric $g_{0} + dz^{2}$. ‖ Viewed as linear maps over these Hölder spaces, we have $\\sup_{\\varepsilon > 0} ( \\Vert \\Pi_\\va"
+   ]
+  ],
+  "assertion|other: Keep": [
+   [
+    "1808.01468",
+    "theorem",
+    "Keep the notation and setting above. ‖ Let $y \\in W_{\\mathrm{af}}$. ‖ 1. An element $\\pi \\otimes \\eta \\in \\mathbb{B}^{\\frac{\\…$ is contained in $\\mathbb{S}^{\\frac{\\infty}{2}}_{\\succeq y…$ if and only if $\\kappa(\\eta) \\succeq \\Pi^{J_{\\mu}}(y)$ and $\\kappa(\\pi) \\succeq \\Pi^{J_{\\lambda}}(\\i…$."
+   ],
+   [
+    "1808.01468",
+    "lemma",
+    "Keep the notation and setting above. ‖ We set $w:=\\kappa(\\pi_{\\mathrm{H}}) \\in (W^{J_{\\…$ and $N:=\\varphi_{i}(\\pi_{\\mathrm{H}}) \\in \\ma…$; note that $f_{i}^{N}\\pi_{\\mathrm{H}}=\\pi_{\\mathrm{L…$. ‖ 1. If $N \\geq 1$, then $\\kappa(f_{i}^{k}\\pi_{\\mathrm{H}})=w$ for all $0 \\leq k \\leq N-1$."
+   ],
+   [
+    "1808.01468",
+    "proposition",
+    "Keep the notation and setting above. ‖ In addition, assume that $s_{i}u \\succ u$ and $s_{i}v \\succ v$. ‖ Then we have the following table: ${ \\begin{grid}{array}\\hline & & {2}{c||}…$"
+   ]
+  ],
+  "assertion|other: \\th": [
+   [
+    "1811.02461",
+    "proposition",
+    "\\th Let $n\\geq m\\geq 1$ and set $\\ell=n-m+1$. ‖ There is an isomorphism of $\\KK$-algebras $A_\\ell^{(m+1)}\\cong\\End(\\underline{\\KK \\…$ where $A_\\ell^{(m+1)}$ denotes the $(m+1)$-dimensional Auslander algebra of type $\\AA_\\ell$."
+   ],
+   [
+    "1811.02461",
+    "theorem",
+    "\\th Let $n\\geq m\\geq 1$ and set $\\ell = n-m+1$. ‖ We denote the Grothendieck group of the abelian category $\\mmod A_\\ell^{(m)}$ by $K_0(A_\\ell^{(m)})$. ‖ The following statements hold:"
+   ],
+   [
+    "1811.02461",
+    "theorem",
+    "\\th Let $n\\geq m\\geq 1$ and set $\\ell=n-m+1$. ‖ Define the subcategory $\\M_\\ell^{(m)} := \\varepsilon(\\sigma)\\in\\…$. ‖ The following statements hold:"
+   ]
+  ],
+  "assertion|other: To": [
+   [
+    "1901.04848",
+    "proposition",
+    "To a wall $\\mathcal W$, let $\\mathcal H_{\\mathcal W}\\subset H^*_{\\mat…$ be the set of Mukai vectors $\\mathcal H_\\mathcal W:=\\Set{\\mathbf{w}\\i…$. ‖ Then $\\mathcal H_{\\mathcal W}$ has the following properties: ‖ 1. It is a primitive sublattice of rank two and of signature $(1,-1)$ (with respect to the restriction of the Mukai form"
+   ]
+  ],
+  "assertion|other: Use": [
+   [
+    "1902.05321",
+    "theorem",
+    "Use $\\Gamma$ to denote either $\\mathbb{Z}$ or $\\mathbb{Z} \\ltimes \\mathbb{Z}[<TXT1>]$ and let $K$ be a $\\Gamma$-homotopy ribbon knot. ‖ If $D_1$ and $D_2$ are two compatible $\\Gamma$-homotopy ribbon discs for $K$, then $D_1$ and $D_2$ are ambiently isotopic rel.boundary."
+   ]
+  ],
+  "assertion|other: On": [
+   [
+    "1904.09434",
+    "proposition",
+    "On any component of its domain, the mapping $\\phi_{S_n+N_3}$ extends univalently to range $b_{S_{\\sigma(n)+N_1}}$."
+   ],
+   [
+    "2101.12186",
+    "proposition",
+    "On a unigonal K3 surface $(X,L)$, the rational curve divisor is $R^\\mathrm{rc}:=n_d(s+\\frac{d+1}{24} \\sum…$ where $f_i$ are the $24$ singular fibers in $|f|$, counted with multiplicity."
+   ]
+  ],
+  "assertion|other: Take": [
+   [
+    "1912.05938",
+    "proposition",
+    "Take notation as in the last paragraph. ‖ Then ‖ 1. There is a distinguished basepoint $\\xi\\in\\mathbb{T}_-$ such that $\\xi(\\gamma)=-1$ if $\\gamma\\in\\Gamma_\\phi$ is the class of a non-closed saddle connection and $\\xi(\\gamma)=+1$ if $\\gamma$ is the class of a closed saddle connection."
+   ],
+   [
+    "1912.05938",
+    "theorem",
+    "Take notation as in the previous two paragraphs. ‖ Then ‖ 1. There is an isomorphism of graphs $\\operatorname{\\operatorname{Tri}}_{\\bowt…$."
+   ],
+   [
+    "2111.12660",
+    "theorem",
+    "Take $\\Sigma$ to be a compact subset of $\\mathbb{R}$ with at most countably many components. ‖ We assume that $\\Sigma$ has capacity strictly larger than $1$ (see Definition [ref:defn:capacity]). ‖ Then, for any Borel probability measure $\\mu$ with support contained in $\\Sigma$, the following two conditions are equivalent:"
+   ]
+  ],
+  "assertion|other: Polynomial": [
+   [
+    "2002.12421",
+    "corollary",
+    "Polynomial Sarnak conjecture for minimal systems is false."
+   ]
+  ],
+  "assertion|other: Put": [
+   [
+    "2007.04924",
+    "lemma",
+    "Put ${}^p \\iota^\\ast={}^pH^0(L\\iota^{\\operato…$. ‖ Then one has $\\overline{P}(\\alpha):={}^p\\iota^\\ast P(\\…$. ‖ Moreover, $\\overline{P}(\\alpha)$ satisfies the analogues of Proposition [ref:prop:iPPgeneral] (3)(4)."
+   ]
+  ],
+  "assertion|other: Applying": [
+   [
+    "2007.04924",
+    "fact",
+    "Applying $K^0(-)$ to the data defining an ${\\mathcal H}$-schober yields a functor $K^0(-):\\operatorname{Schob}({\\mathcal H}…$ which we call the \"decategorification\" functor."
+   ]
+  ],
+  "assertion|other: From": [],
+  "assertion|Then / Moreover / In particular …": [
+   [
+    "2007.04924",
+    "lemma",
+    "Then $\\alpha$ is non-resonant if and only if $\\langle m_j,\\alpha\\rangle\\not \\in {\\math…$ for $j=1,…,\\ell$."
+   ]
+  ],
+  "assertion|other: (REF52,": [
+   [
+    "2008.02221",
+    "theorem",
+    "([cite:Ka20], cf. [cite:AFKKZ]) Let $X$ and $P$ be smooth irreducible algebraic varieties and $\\kappa : X \\rightarrow P$ be a smooth morphism. ‖ Let $G$ be a subgroup of the group $\\operatorname{{Aut}}(X/P)$ of automorphisms of $X$ over $P$ such that $G$ is algebraically generated by a system ${\\ensuremath{\\mathcal{G}}}$ of conn"
+   ]
+  ],
+  "assertion|other: (REF56)": [
+   [
+    "2008.02221",
+    "proposition",
+    "([cite:Ka20]) Let the assumption of Theorem [ref:pre.t1] hold. ‖ Then there is a sequence $H_1,…, H_m$ in ${\\ensuremath{\\mathcal{G}}}$ so that for a suitable open dense subset $U\\subseteq H_{m}\\times… \\times H_{1}$, the map $\\Phi : H_m\\times …\\times H_1\\times X \\ri…$ is smooth on $U\\times X$."
+   ]
+  ],
+  "assertion|other: (REF57)": [
+   [
+    "2008.02221",
+    "proposition",
+    "([cite:Ka20]) If a sequence $H_1,…, H_m \\in {\\ensuremath{\\mathcal{G}}…$ satisfies the conclusions of Proposition [ref:pre.p1], then it satisfies also the conclusions of Theorem [ref:pre.t1]. ‖ Furthermore, for any element $H$ of ${\\ensuremath{\\mathcal{G}}}$ the sequence $H_1,…, H_m, H$ (resp. $H, H_1,…, H_m$) satisfies the concl"
+   ]
+  ],
+  "assertion|other: (REF69)": [
+   [
+    "2008.02221",
+    "theorem",
+    "([cite:Ka20]) Let $X$ and $P$ be smooth algebraic varieties and $Q$ be a normal algebraic variety. ‖ Let $\\varrho : X \\rightarrow Q$ and $\\tau: Q\\rightarrow P$ be dominant morphisms such that $\\kappa : X \\rightarrow P$ is smooth for $\\kappa=\\tau \\circ \\varrho$. ‖ Suppose that $Q_0$ is a non-empty open smooth subset of $Q$ so tha"
+   ]
+  ],
+  "assertion|other: (REF77)": [],
+  "assertion|other: (REF84)": [
+   [
+    "2008.02221",
+    "lemma",
+    "([cite:AFKKZ]) Let $\\delta$ be a locally nilpotent vector field on a smooth quasi-affine variety $X$, and let $p\\in X$ be a point. ‖ Assume that $f\\in \\operatorname{{Ker}} \\delta$ and $f(p)=0$. ‖ If $\\Phi=\\exp (f\\delta )$ is the automorphism associated with the replica $f\\delta$, then $\\mathrm{d} _p \\Phi (w)=w+ \\mathrm{d} _p …$ "
+   ]
+  ],
+  "assertion|other: (REF85)": [],
+  "assertion|other: (REF143)": [
+   [
+    "2008.02221",
+    "lemma",
+    "([cite:Ud]) Let Notations [ref:bass.n1] hold, ${\\mathfrak q}=qA, q \\in A$ be a proper principal ideal in $A$ and $D\\in \\mathrm{Mat}_n(A)$ be a matrix which is invertible in $\\mathrm{Mat}(A[\\frac{1}{q}])$. ‖ (i) For some $m >0$ one has $D^{-1} {\\mathop{SL}}_n(A, {\\mathfrak q})…$. ‖ (ii) Let $A$ be a Dedekind ring."
+   ]
+  ],
+  "assertion|other: (REF161)": [
+   [
+    "2008.02221",
+    "theorem",
+    "([cite:Ud]) Let $X$ be a normal $G$-flexible quasi-affine variety of dimension $n\\geq 4$ where $G\\subset \\mathop{SAut} (X)$ is a group generated by a saturated set ${\\ensuremath{\\mathcal{N}}}\\subset \\opera…$. ‖ Let $0\\neq \\delta\\in {\\ensuremath{\\mathcal{N}…$, $\\varrho : X \\rightarrow Q$ be an associated partial quotient morphism"
+   ]
+  ],
+  "assertion|other: (REF175)": [
+   [
+    "2008.02221",
+    "proposition",
+    "([cite:Ud]) Let $\\tau : C \\rightarrow \\bar C$ be a proper birational morphism of affine curves such that its restriction to an open subset $C^*$ of $C$ is an isomorphism. ‖ Then there exists $m>0$ such that every regular function $a\\in {\\ensuremath\\mathrm{b} \\mathrm{k}}[…$ vanishing on $C\\setminus C^*$ with multiplicity at least"
+   ]
+  ],
+  "assertion|other: (pro:adj)": [
+   [
+    "2009.03492",
+    "proposition",
+    "(pro:adj) If $\\mathfrak{B}:G\\rightarrow G$ is a Rota-Baxter operator on a Lie group $G$, then $\\tilde{\\mathfrak{B}}: G\\rightarrow G$ defined by $\\tilde{\\mathfrak{B}}(g)=g^{-1}\\mathfrak{…$ is also a Rota-Baxter operator on $G$."
+   ]
+  ],
+  "assertion|other: (lem:RBP)": [
+   [
+    "2009.03492",
+    "lemma",
+    "(lem:RBP) Let $\\mathfrak g$ be an arbitrary Lie algebra and let $\\mathfrak g_{+}$ and $\\mathfrak g_{-}$ be its Lie subalgebras such that $\\mathfrak g=\\mathfrak g_+\\oplus \\mathfra…$ as vector spaces. ‖ Denote by $P_+$ and $P_-$ the projections from $\\mathfrak g$ to $\\mathfrak g_+$ and $\\mathfrak g_-$ respectively. ‖ Then $-P_+$ a"
+   ]
+  ],
+  "assertion|other: (G*)": [
+   [
+    "2009.03492",
+    "proposition",
+    "(G*) Let $(G,\\mathfrak{B})$ be a Rota-Baxter Lie group. ‖ 1. The pair $(G,*)$, with the multiplication $g_1* g_2:=g_1\\mathrm{Ad}_{\\mathfrak{B}(g…$, is also a Lie group, called the descendent Lie group of the Rota-Baxter Lie group $(G,\\mathfrak{B})$, whose Lie algebra is the descendent Lie algebra $(\\mathfrak g,[\\cdot,\\cdot]_B)$,"
+   ]
+  ],
+  "assertion|other: (B-)": [
+   [
+    "2009.03492",
+    "proposition",
+    "(B-) Let $(G,\\mathfrak{B})$ be a Rota-Baxter Lie group. ‖ Define $\\mathfrak{B}_+:G\\rightarrow G, \\mathfrak…$. ‖ Then $\\mathfrak{B}_{+}$ is a Lie group homomorphism from $G_{\\mathfrak{B}}$ to $G$."
+   ]
+  ],
+  "assertion|other: (lem:normal)": [
+   [
+    "2009.03492",
+    "lemma",
+    "(lem:normal) $K_+\\subset G_+$ and $K_-\\subset G_-$ are normal Lie subgroups."
+   ]
+  ],
+  "assertion|other: (CB)": [
+   [
+    "2009.03492",
+    "proposition",
+    "(CB) The map $\\Theta: G_-/K_-\\rightarrow G_{+}/K_{+}$ is a Lie group isomorphism, and is called the Cayley transform of the Rota-Baxter operator $\\mathfrak{B}$."
+   ]
+  ],
+  "assertion|other: (Factorization": [
+   [
+    "2009.03492",
+    "theorem",
+    "(Factorization theorem of Rota-Baxter Lie groups) Let $(G,\\mathfrak{B})$ be a Rota-Baxter Lie group. ‖ Then every element $g\\in G$ can be uniquely expressed as $g=g_+g_{-}^{-1}$ for $(g_+,g_-)\\in G_\\Theta$. ‖ (thm:factgp)"
+   ]
+  ],
+  "assertion|other: (actioncase)": [],
+  "assertion|other: (thm:rbpost)": [
+   [
+    "2009.03492",
+    "theorem",
+    "(thm:rbpost) Let $(\\mathcal{A},[\\cdot,\\cdot]_\\mathcal{A},a…$ be a Rota-Baxter Lie algebroid. ‖ Let $A=\\ker(a_\\mathcal{A})$. ‖ Then for $\\rhd_A$ defined by $u\\rhd_A v:=[\\mathcal{B}(u),v]_\\mathcal{A…$, $(A,[\\cdot,\\cdot]_\\mathcal{A},\\rhd_A, a_\\…$ is a post-Lie algebroid, called the splitting post-Lie algebroid of the Rota-Baxter Li"
+   ]
+  ],
+  "assertion|other: (thm:algebroid)": [
+   [
+    "2009.03492",
+    "theorem",
+    "(thm:algebroid) Let $(\\mathbb G,\\mathfrak{B})$ be a transitive Rota-Baxter Lie groupoid. ‖ Let $\\mathcal{A}=\\ker (t_*)|_M$ be the Lie algebroid of $\\mathbb G$ and $\\mathcal{B}:=\\mathfrak{B}_{*}:\\ker(a_\\ma…$ the tangent map of $\\mathfrak{B}$ at the identity. ‖ Then $(\\mathcal{A},\\mathcal{B})$ is a Rota-Baxter Lie algebroid."
+   ]
+  ],
+  "assertion|other: [Boutet": [
+   [
+    "2010.02884",
+    "theorem",
+    "[Boutet de Monvel [cite:Bo79]] $\\operatorname{Index} T_f = \\int_M \\opera…$"
+   ]
+  ],
+  "assertion|other: Choose": [
+   [
+    "2010.02884",
+    "corollary",
+    "Choose a complex structure $J$ on $H$ that is compatible with the symplectic structure. ‖ Let $\\nabla$ be a unitary connection on $H$ and let $\\boldsymbol{\\nabla}$ and $\\boldsymbol{\\theta}$ be as in [ref:defcon] and [ref:deftheta]. ‖ Then $\\operatorname{Tr}(\\boldsymbol{\\theta}^is…$"
+   ],
+   [
+    "2111.12660",
+    "lemma",
+    "Choose a compact subset $\\Sigma$ of $\\mathbb{R}$, and choose a Hölder probability measure $\\mu$ on $\\Sigma$. ‖ Choose an infinite sequence $P_1, P_2, …$ of real monic polynomials of increasing degree. ‖ We assume these polynomials have all roots in $\\Sigma$."
+   ],
+   [
+    "2111.12660",
+    "lemma",
+    "Choose a compact finite union of intervals $\\Sigma$ and take $\\mu$ to be a Hölder probability measure with support contained in $\\Sigma$. ‖ Then there is a $C > 0$ depending on $\\Sigma$ and $\\mu$ so the following holds: Choose integers $n \\geq 0$ and $m \\geq 1$, and choose a complex polynomial $P$ of degree $m$. ‖ Take $\\alpha$ "
+   ]
+  ],
+  "assertion|other: No": [
+   [
+    "2101.12186",
+    "corollary",
+    "No Type III stratum of ${\\overline F}_M^R$ contains a complete curve."
+   ]
+  ],
+  "assertion|other: Notation": [
+   [
+    "2105.02998",
+    "proposition",
+    "Notation as above, and consider the matrix $Q' = {X^T}^{-1}QY$. ‖ Note that a priori the entries of $Q'$ are valued only in $k((t^{\\frac{1}{p^{\\infty}}}))$. ‖ 1. Suppose that the entries of $Q'$ are valued in $1+tk[[t]]$."
+   ]
+  ],
+  "assertion|other: Equation": [
+   [
+    "2106.09220",
+    "lemma",
+    "Equation [ref:eq:Q] has a solution."
+   ]
+  ],
+  "assertion|other: (Fontaine,": [
+   [
+    "2108.12785",
+    "theorem",
+    "(Fontaine, [cite:Fo-Cp]) If $[K:\\mathbf{Q}_p]<\\infty$, the forgetful functors $\\operatorname{Rep} _{C}({\\mathcal{G}}_K)…$ are fully faithful."
+   ],
+   [
+    "2108.12785",
+    "proposition",
+    "(Fontaine, [cite:Fo-Cp]) (i) Let $X,Y\\in \\mathrm{Rep}_{\\mathbf{Q}_p}({\\mat…$. ‖ Then we have a canonical isomorphism $\\operatorname{Ext} ^i_{{\\mathcal{G}}_K}(…$. ‖ (ii) Let $X,Y\\in \\mathrm{Rep}_{\\mathbf{B}^+_{\\oper…$."
+   ],
+   [
+    "2108.12785",
+    "theorem",
+    "(Fontaine, [cite:Fo-Cp]) Let $X,Y\\in {\\mathcal{C}}({\\mathcal{G}_K})$. ‖ (i) The $\\mathbf{Q}_p$-vector spaces $\\operatorname{Ext} ^i_{{\\mathcal{C}}({\\m…$ have finite rank and are trivial for $i\\geq 3$. ‖ (ii) $\\sum_{i=0}^2(-1)^i\\dim_{\\mathbf{Q}_p}\\op…$."
+   ]
+  ],
+  "assertion|other: (The": [],
+  "assertion|other: (Fargues-Fontaine)": [
+   [
+    "2108.12785",
+    "theorem",
+    "(Fargues-Fontaine) (i) If $\\lambda=\\frac{d}{h}$ (in lowest terms), there exists, up to isomorphism, a unique stable vector bundle $\\mathcal{O}(\\lambda)$ of slope $\\lambda$; its rank is $h$ and its degree $d$. ‖ (ii) Every vector bundle $\\mathcal{E}$ on $X$ is a direct sum $\\mathcal{E}=\\mathcal{O}(\\lambda_1)\\oplus…$. ‖ In particu"
+   ]
+  ],
+  "assertion|other: (Le": [
+   [
+    "2108.12785",
+    "theorem",
+    "(Le Bras, [cite:lebras]) The functor $\\mathrm{BC}$ realizes an equivalence of categories $\\mathrm{Coh}^-_X\\simeq {\\mathcal{BC}}$."
+   ]
+  ],
+  "assertion|other: (REF112)": [
+   [
+    "2108.12785",
+    "lemma",
+    "([cite:CF]) A sub-BC ${\\mathbb W}$ of ${\\mathbb V}^N$, containing no ${\\mathbb V}^1$, satisfies $\\dim({\\mathbb W})<\\mathrm{ht}({\\mathbb W…$ or, equivalently, has slopes $<-1$."
+   ]
+  ],
+  "assertion|other: (Colmez-Nizio\\l,": [
+   [
+    "2108.12785",
+    "proposition",
+    "(Colmez-Nizio\\l, [cite:CN3], [cite:CN4]) ‖ (1) Analytic varieties: To any smooth dagger or rigid analytic variety $X$ over $C$ there are naturally associated: ‖ (a) A pro-étale cohomology $\\mathrm{R}\\Gamma_{\\operatorname{pro\\acut…$, $r\\in \\mathbf{Z}$."
+   ]
+  ],
+  "assertion|other: (Simplified": [
+   [
+    "2108.12785",
+    "theorem",
+    "(Simplified fundamental diagram) Let $X$ be a smooth dagger Stein variety or a smooth dagger affinoid over $C$. ‖ Let $r\\geq 0$. ‖ There is a natural map of strictly exact sequences in ${\\mathcal{D}}(C_{\\mathbf{Q}_p})$ $\\operatorname{diagram}$"
+   ]
+  ],
+  "assertion|other: (Monodromy": [
+   [
+    "2110.07080",
+    "theorem",
+    "(Monodromy Theorem) All $T_i$ are quasi-unipotent, which means that there exist positive integers $w_i, v_i$ such that $(T_i^{w_i}-I)^{v_i}= 0$ for every $i$. ‖ Moreover, $v_i\\leq n+1$ for each $i$."
+   ]
+  ],
+  "assertion|other: Define": [
+   [
+    "2111.12660",
+    "proposition",
+    "Define $\\lambda_{<TXT1>}$ as in Example [ref:ex:SSS]. ‖ Given any $\\epsilon > 0$, there is $C > 0$ so that, for any square prime power $q$ satisfying $q > C$, there are infinitely many $\\operatorname{\\mathbb{F}}_q$-simple abelian varieties satisfying $\\#A(\\operatorname{\\mathbb{F}}_q) \\geq (q…$ and infinitely many more satisfying"
+   ],
+   [
+    "2401.04000",
+    "lemma",
+    "Define $M_r(\\varepsilon)$ as the set of all $r \\times r$ symmetric matrices whose diagonal entries are $1$, and whose off-diagonal entries have absolute value at most $\\varepsilon \\leq 1/2r$. ‖ Let $A = (a_{jk} )$ be a matrix in $M_r(\\varepsilon)$. ‖ Then $\\det(A)=1+O( \\sum_{1\\leq j \\neq k \\leq r…$."
+   ],
+   [
+    "2410.11622",
+    "lemma",
+    "Define $A: && SU(2)\\rightarrow\\7C^4, \\begin{grid…$. ‖ Then for any continuous function $\\delta:(0,1]\\rightarrow(0,\\infty)$ and polynomial $p: \\7C^4\\rightarrow\\7C$ we have $\\int_0^1\\int_{S^1} pA(\\begin{grid}{pmatr…$."
+   ]
+  ],
+  "assertion|other: (Theorems": [
+   [
+    "2202.05496",
+    "theorem",
+    "(Theorems [ref:thm:rig:O] and [ref:thm:rig:OT]) The tensor categories $\\mathcal{O}_{\\mathcal{M}(p)}$ and $\\mathcal{O}_{\\mathcal{M}(p)}^T$ are rigid and ribbon."
+   ]
+  ],
+  "assertion|other: Tensor": [
+   [
+    "2202.05496",
+    "theorem",
+    "Tensor products of simple modules in $\\mathcal{C}_{\\mathcal{W}(p)^{A_m}}$ are as follows: ‖ 1. For $\\overline{r},\\overline{r'}\\in\\mathbb{Z}/…$ and $1\\leq s,s'\\leq p$, $\\mathcal{W}_{\\overline{r},s}\\boxtimes \\m…$, where sums are taken to be empty if the lower bound exceeds the upper bound, and we use the notation $\\mathcal{R}_{\\ov"
+   ]
+  ],
+  "assertion|other: (REF26)": [
+   [
+    "2205.02495",
+    "theorem",
+    "([cite:Ba2]) Let $(M, \\Phi^t)$ be an $\\mathbb{R}$-covered Anosov flow. ‖ Assume that $(M, \\Phi^t)$ is not orbitally equivalent to the suspension of an Anosov diffeomorphism of the torus. ‖ Then, the map $\\Upsilon: <TXT1> \\rightarrow Q^s \\times …$ sending an orbit $\\tilde{\\theta}$ to the pair $(<TXT1>(\\tilde{\\theta}), <TXT2>(\\til"
+   ]
+  ],
+  "assertion|other: (REF34)": [
+   [
+    "2205.02495",
+    "theorem",
+    "([cite:Ba1]) Let $(M, \\Phi^t)$ and $(N, \\Psi^s)$ be two $C^k$-Anosov flows on closed connected $3$-manifolds ($k \\geq 1)$. ‖ Assume that there exists an isomorphism $\\rho: \\pi_1(M) \\rightarrow \\pi_1(N)$ and an equivariant $C^r$-diffeomorphism $\\bar{f}: <TXT1> \\rightarrow Q^\\Psi$ between the orbit spaces ($1 \\leq r \\leq k$). ‖ Th"
+   ]
+  ],
+  "assertion|other: Unitary": [
+   [
+    "2208.01310",
+    "lemma",
+    "Unitary equivalence classes of one-dimensional quantum permutations of a set $X$ correspond bijectively to permutations of $X$."
+   ],
+   [
+    "2208.01310",
+    "lemma",
+    "Unitary equivalence classes of one-dimensional quantum automorphisms of a graph $X$ correspond bijectively to graph automorphisms of $X$."
+   ]
+  ],
+  "assertion|other: Minimal": [
+   [
+    "2301.01196",
+    "theorem",
+    "Minimal logarithmic maps form a logarithmic algebraic stack $\\mathfrak{M}_{g,\\alpha}^{\\log}([\\mathbb{…$."
+   ]
+  ],
+  "assertion|other: Over": [],
+  "assertion|other: Working": [
+   [
+    "2304.00124",
+    "lemma",
+    "Working on the line, with $q_\\lambda$ defined by [ref:scaling], we have $\\beta(\\lambda \\kappa; q_\\lambda) = \\beta…$ ‖ On the circle, the Galilean symmetry acts as follows: for any $c\\in\\mathbb{R}$, $\\beta(\\kappa; q+c) + {\\int} (q+c)dx = \\f…$."
+   ]
+  ],
+  "assertion|other: Possibly": [
+   [
+    "2305.02246",
+    "lemma",
+    "Possibly by reducing $M$, for each $\\lambda\\in M$ ‖ $W^u_{{\\mathcal P}(\\lambda),loc}\\subset\\m…$, ‖ there exist two words $\\omega,\\omega'\\in\\Sigma$ such that $\\omega'\\neq\\omega$ and $\\lambda\\in X_\\omega\\cap X_{\\omega'}$."
+   ]
+  ],
+  "assertion|other: (Hoeffding-Azuma": [
+   [
+    "2306.04007",
+    "proposition",
+    "(Hoeffding-Azuma Inequality) Let $\\lambda \\geq 0$ and $c_1,c_2,…,c_k > 0$ be reals, and $Z = (Z_0,Z_1,Z_2,…,Z_k)$ be a martingale with $Z_0 = \\mathbb E(Z)$ and $|Z_i - Z_{i - 1}| \\leq c_i$ for all $i \\leq k$. ‖ Then $\\mathbb P(Z - Z_0 \\leq -\\lambda) \\leq \\e…$."
+   ]
+  ],
+  "assertion|other: Up": [
+   [
+    "2310.05756",
+    "proposition",
+    "Up to diffeomorphism type, there holds: ‖ 1. $<TXT1>(\\mathbb{RP}^3) \\cong SO(3)\\times …$ ‖ 2. $<TXT1>(L(p,1)) \\cong S^1\\times SO(3)$ for $p>2$ even"
+   ]
+  ],
+  "assertion|other: Representative": [
+   [
+    "2311.17537",
+    "lemma",
+    "Representative of renormalization is unique up to conjugation. ‖ Two cocycles are conjugate to each other if and only if they have conjugate representatives of renormalization."
+   ]
+  ],
+  "assertion|We say / We call / We define …": [
+   [
+    "2401.04000",
+    "lemma",
+    "We define the large spectrum by $\\mathcal{M}_{\\delta}(\\boldsymbol{\\xi}):=…$. ‖ Then $| \\mathcal{M}_{\\delta}(\\boldsymbol{\\xi})…$. ‖ We define $S_{\\delta}(\\boldsymbol{\\xi}):=\\sum_{0<\\g…$."
+   ]
+  ],
+  "assertion|other: According": [
+   [
+    "2405.18713",
+    "proposition",
+    "According to the $C^{\\infty}$ isomorphism $j^{\\ast} \\oplus g$, $D_E$ can be written as $D_E = [\\begin{grid}{array}D_S & - \\beta^…$, where $\\beta$ is a smooth $(1, 0)$ form valued in $\\ensuremath{\\operatorname{Hom}} (S, Q)$. ‖ $\\beta$ is called the second fundamental form of $S$ in $E$, and $\\beta^{\\ast}$ is the adjoint of $\\beta"
+   ]
+  ],
+  "assertion|other: (of": [
+   [
+    "2407.13877",
+    "corollary",
+    "(of Theorem [ref:mainA] and [cite:DWG]) $\\\\ Let L:\\mathbb T^d\\rightarrow\\mathbb T…$."
+   ],
+   [
+    "2407.13877",
+    "corollary",
+    "(of Theorem [ref:PH] and [cite:GKS20]) $\\\\ Let L:\\mathbb T^d\\rightarrow\\mathbb T…$."
+   ]
+  ],
+  "assertion|other: Whenever": [
+   [
+    "2505.00943",
+    "corollary",
+    "Whenever a finite group acts by isometries on a complete CAT $(0)$ space, it fixes a point."
+   ],
+   [
+    "2505.00943",
+    "corollary",
+    "Whenever $<TXT1>(F_n)$ acts by semisimple isometries on a complete CAT $(0)$ space of dimension less than $n-1$, it has a fixed point."
+   ],
+   [
+    "2505.00943",
+    "lemma",
+    "Whenever $<TXT1>(F_n)$ acts by isometries on a complete CAT $(0)$ space $X$, if $M<<TXT1>(F_n)$ has a fixed point in $X$, then the subgroup generated by the union of the sets ${\\mathrm{Niel}}_i(i=2,…,n)$ has a fixed point in $X$."
+   ]
+  ],
+  "assertion|other: (=": [],
+  "definition|Let …": [
+   [
+    "0708.2512",
+    "definition",
+    "Let $\\lambda=(\\lambda_1,…,\\lambda_d)$ be an element of $V_d$. ‖ Then ‖ we put $\\mathfrak{I}(\\lambda) := \\{ \\{I_1,…,I_l\\…$, where $I_1 \\amalg … \\amalg I_l$ denotes the disjoint union of $I_1,…,I_l$."
+   ],
+   [
+    "0708.2512",
+    "definition",
+    "Let $\\lambda$ be an element of $V_d$. ‖ For each $\\mathbb{I}=\\{I_1,…,I_l\\} \\in \\mathfrak{I…$, we define the subset $E_d(\\mathbb{I})$ of $\\mathbb{P}^{d-2}$ by $E_d(\\mathbb{I}) := \\{ (\\zeta_1:…:\\zeta_{…$."
+   ],
+   [
+    "1406.6416",
+    "definition",
+    "Let $\\mathcal{M}$ be a topological monoid that acts on a space $X$ from the left. ‖ We shall write $\\mathcal{C}(\\mathcal{M}\\backslash \\backs…$ to denote the topological category whose space of objects is $X$ and whose space of morphisms is $\\mathcal{M}\\times X$, where $(m,x)$ corresponds to the morphism $x\\rightarrow mx$."
+   ]
+  ],
+  "definition|For all / any / every / each …": [
+   [
+    "0708.2512",
+    "definition",
+    "For any $\\lambda = (\\lambda_1,…, \\lambda_d)\\in V_…$, we put $T_d(\\lambda) &:= \\{(\\zeta_1: … : \\zeta_{…$."
+   ],
+   [
+    "1511.02418",
+    "definition",
+    "For any $d\\in \\mathbb Z$, let ${\\mathcal O}_{{\\mathcal X}_F}(d)$ be the line bundle corresponding to the isocrystal $(L,p^{-d}\\sigma)$."
+   ],
+   [
+    "1603.06269",
+    "definition",
+    "For each finite prime $p$, let $\\Sigma_p\\subset U({\\mathbb Z}_p) \\setmin…$ be a nonempty open set whose boundary has measure $0$, and let $\\Sigma_\\infty=U({\\mathbb R})^{(r_2)}$ for some such $r_2$. ‖ We say that a collection $\\Sigma=(\\Sigma_p)_p \\cup \\Sigma_\\infty$ is acceptable if, for all large enough primes $p$, the set $\\Sig"
+   ]
+  ],
+  "definition|other: We": [
+   [
+    "0708.2512",
+    "definition",
+    "We put $\\widetilde{Q}_d(\\lambda) := Q_d(\\lambda)…$."
+   ],
+   [
+    "0708.2512",
+    "definition",
+    "We shall define the number $\\mathrm{mult}_C(\\varphi_1, …,\\varphi_m)$ for homogeneous polynomials $\\varphi_1, …, \\varphi_m$ on $\\mathbb{P}^n$ and an irreducible variety $C$ in $\\mathbb{P}^n$ with $\\mathrm{codim} C=m$. ‖ If $C\\notin \\mathcal{C}(\\varphi_1, …,\\varphi…$, then we put $\\mathrm{mult}_C(\\varphi_1,…,\\varphi_m)=0$; if $C \\"
+   ],
+   [
+    "1901.04848",
+    "definition",
+    "We set $R_+:=R_{T_1} \\circ R_{T_0}$ and $R_-:=R_{T_0} \\circ R_{T_1}$."
+   ]
+  ],
+  "definition|We say / We call / We define …": [
+   [
+    "1309.3267",
+    "definition",
+    "We say that two partial odometers $h_1$ and $h_2$ are compatible if $h_2-h_1=c$ on $T(h_1) \\cap T(h_2)$ for some constant $c$, which we call the offset constant for the pair $(h_1,h_2)$, or if $T(h_1)\\cap T(h_2)=\\varnothing$."
+   ],
+   [
+    "1509.07711",
+    "definition",
+    "We call Nevanlinna current associated with $\\phi$ any cluster value of $\\tau_r^\\phi$ when $r\\rightarrow 1$. ‖ The integral $T^\\phi(1):=\\lim_{r\\rightarrow 1} T^\\phi(…$ is called the Nevanlinna area of the parametrized holomorphic disc $\\phi$."
+   ],
+   [
+    "1603.06269",
+    "definition",
+    "We say that $\\Sigma = (\\Sigma_\\nu)_{\\nu}$ and ${\\mathcal U}(\\Sigma)$ are very large if, for all sufficiently large primes $p$, the set $\\Sigma_p$ is precisely $U({\\mathbb Z}_p)\\setminus pU({\\mathbb Z}…$. ‖ We say that a family $\\Sigma_H\\subseteq {\\mathfrak R}_{H}$ is very large if it is defined by a very large family ${\\mathcal "
+   ]
+  ],
+  "definition|For <other> …": [
+   [
+    "0708.2512",
+    "definition",
+    "For $\\lambda=(\\lambda_1,…,\\lambda_d) \\in V_d$ and $I \\in \\mathcal{I}(\\lambda)$, we put $\\lambda_I := (\\lambda_i)_{i \\in I}$."
+   ],
+   [
+    "0708.2512",
+    "definition",
+    "For non-negative integers $n,b,k,h$ with $n>k$ and $b>h$, we denote by $A_{n,k}^{b,h}(\\alpha)$ the $(n-k,b-h)$ matrix whose $(i,j)$-th entry is $\\binom{i+k-1}{j+h-1} \\alpha^{(i+k)-(j+h)…$ for each $i$ and $j$. ‖ Moreover we put $A_{n,k}^b(\\alpha):=A_{n,k}^{b,0}(\\alpha)$ and $A_n^b(\\alpha):=A_{n,0}^{b,0}(\\alpha)$."
+   ],
+   [
+    "1406.6416",
+    "definition",
+    "For a manifold $<TXT1>$ with a nonempty boundary, let $[0,1)\\times \\partial <TXT1>\\hookrightarr…$ be a fixed collar neighborhood of the boundary. ‖ For $\\epsilon <1/2$, let $\\lambda_{\\epsilon}:[0,1]\\rightarrow [0,1…$ be an embedding such that $\\lambda_{\\epsilon}(t)=t/2+\\epsilon$ for $t\\leq 1.9\\epsilon$ and $\\lambda_{\\epsilon}(t)"
+   ]
+  ],
+  "definition|If …": [
+   [
+    "1912.05938",
+    "definition",
+    "If $\\mathcal{G}$ is a $G$-local system on the surface $\\mathbb{S}^*$ then a framing for $\\mathcal{G}$ is a choice of flat section $\\ell(p)$ of the associated bundle $\\mathcal{L}$ over each of the sets $V(p)=U(p)\\cap\\mathbb{S}^*$. ‖ A framed $G$-local system $(\\mathcal{G},\\ell(p))$ on $(\\mathbb{S},\\mathbb{M})$ is a $G$-local syst"
+   ],
+   [
+    "2004.00523",
+    "definition",
+    "If $o_{\\mathbb{L}}([s])=1$, with a choice of $\\{k_{\\tau_1'\\tau_2'}\\}_{\\tau_1'\\subset\\t…$ as in Theorem [ref:thm:existence], we define $\\mathcal{E}_0(\\mathbb{L},{\\mathbf{k}}_s)…$."
+   ]
+  ],
+  "definition|A/An <noun> … is called / is said …": [
+   [
+    "1309.3267",
+    "definition",
+    "A partial odometer $h_0:T_0\\rightarrow \\mathbb{Z}$ is a tile odometer for $C_0\\in \\mathcal{B}$ if $T_0$ is a tile for $C_0$ and either: ‖ $C_0=(0,\\pm 1)$ (so $T_0$ is a singleton), ‖ $C_0=(1,1+2z)$ for some $z\\in \\mathbb{Z}[\\mathbf{i}]$, and $h$ is any translation of the partial odometer $h':\\{0,1,\\mathbf{i},1+\\mathbf{i}\\}\\right"
+   ],
+   [
+    "1509.07711",
+    "definition",
+    "A smooth admissible map is a smooth bijective map $\\tau$ from a neighbourhood of $V$ in $X$ to a neighbourhood of $V$ in $N_{V|X}$ such that ‖ 1. The restriction of $\\tau$ to $V$ is the identity map from $V$ to $V$; in particular, the restriction of the differential $d\\tau$ to $V$ induces three endomorphisms of $\\mathop{\\mathrm{"
+   ],
+   [
+    "1511.02418",
+    "definition",
+    "An isocrystal over $\\bar{\\mathbb{F}}_p$ is a pair $(V,\\phi)$ consisting of a finite-dimensional $L$-vector space and a $\\sigma$-linear automorphism $\\phi$ of $V$. ‖ The height of an isocrystal $(V,\\phi)$ is the dimension of $V$ over $L$. ‖ An isocrystal with $G$-structure is an exact tensor functor $\\mathrm{Rep}_{\\mathbb{Q}_p}G\\"
+   ]
+  ],
+  "definition|other: Recall": [
+   [
+    "1406.6416",
+    "construction",
+    "Recall from [ref:collared] that for the pair $(<TXT1>_{g,1},c)$, we defined $<TXT1>_p(<TXT2>_{g,1})$ to be the set of $p$-tuples of disjoint collared embedded cores. ‖ Let $X_p= (<TXT1>\\mathrm{Diff}^{\\delta}(<TXT2…$"
+   ]
+  ],
+  "definition|The / A <noun> …": [
+   [
+    "1406.6416",
+    "definition",
+    "The moduli space of tangential $\\nu$-structure on $<TXT1>_{g,1}$ is the space $<TXT1>_{\\partial}(T<TXT2>_{g,1},\\nu^*\\ga…$. ‖ For brevity, we shall denote this moduli space by $\\mathrm{BDiff}^{\\nu}(<TXT1>_{g,1},\\parti…$."
+   ],
+   [
+    "1511.02418",
+    "definition",
+    "The subset $B(G,\\mu)\\subset B(G)$ of $\\mu$-admissible elements is the subset of elements $b$ for which $\\nu_b\\preceq \\bar \\mu$ and $\\kappa(b)=\\mu^\\flat$."
+   ],
+   [
+    "1511.02418",
+    "definition",
+    "The adic Fargues-Fontaine curve is given by ${\\mathcal X}_F ={\\mathcal Y}_{(0,\\infty)…$."
+   ]
+  ],
+  "definition|Suppose / Assume …": [
+   [
+    "1410.4511",
+    "definition",
+    "Suppose $f:X\\rightarrow Z$ is a dominant morphism of normal varieties over $k$. ‖ A divisor $L$ on $X$ is exceptional if every component $L_i$ of $L$ is contracted by $f$, that is, $\\dim f(L_i)<\\dim(L_i)$, and $f(L_i)\\neq Z$. ‖ On the other hand, $L$ is very exceptional if it is exceptional and for any prime divisor $P$ on $Z$, "
+   ],
+   [
+    "1607.08880",
+    "definition",
+    "Assume that $(Y,w)$ is a Landau-Ginzburg model of Fano type. ‖ Consider the relative cohomology $H^•(Y,Y_b)$ with the nilpotent operator $N$ and the induced canonical filtration $W$. ‖ The Landau-Ginzburg Hodge numbers $h^{p,q}(Y,w)$ are defined as follows: $h^{p,n-q}(Y,w)=\\dim gr _{2(n-p)}^{W,n-a}…$, $h^{p,n-q}(Y,w)=\\dim gr _{2"
+   ],
+   [
+    "1702.02560",
+    "definition",
+    "Assume $(R, {\\mathfrak m}, k)$ is a complete local ring of dimension $d$ that contains $\\mathbb{Z}/p$ as a subring for some prime $p$ and that $k$ is a perfect field. ‖ For $F_\\cdot \\in \\operatorname{Perf}^{\\mathsf…$, define $\\chi_\\infty(F_\\cdot) = \\lim_{e \\rightarr…$ where $\\varphi^e$ denotes extension of scalars along the $e^{"
+   ]
+  ],
+  "definition|other: In": [
+   [
+    "1508.02032",
+    "definition",
+    "In addition, suppose that $G$ is unimodular. ‖ Then $(v \\otimes_G v_1)(u \\otimes u_1)=(u \\oti…$. ‖ Define $(v \\otimes_G v_1, u \\otimes_G u_1)_G= \\i…$."
+   ],
+   [
+    "1705.01034",
+    "definition",
+    "In the set-up just described, we shall refer to $\\mathrm{Aug}(\\mathcal{A},\\partial;\\mathb…$ as the augmentation variety."
+   ],
+   [
+    "1903.09490",
+    "definition",
+    "In Definition [ref:d.nice], consider the two vector subbundles $T^{\\rho} := \\mathrm{Ker} (\\mathrm{d} \\rh…$. ‖ They satisfy $T^{\\rho} \\cap T^{\\mu} =0$. ‖ Fix a vector space $V$ with two subspaces $V_1, V_2 \\subset V$ such that $\\dim V = \\dim {\\mathcal U}, \\dim V_1 = \\…$."
+   ]
+  ],
+  "definition|Given …": [
+   [
+    "1508.02032",
+    "definition",
+    "Given $(\\chi, z)$ and $(\\eta, t)$, we mark $z$ by a sequence of $+$ and $-$ and mark $t$ by a sequence of $\\oplus$ and $\\ominus$. ‖ We line up (the union of) $\\chi$ and $\\eta$ in a descending ordering. ‖ The corresponding sequence of signs extracted from $z$ and $t$ will be called an (interlacing) sign pattern of $(\\chi, z)$ and"
+   ],
+   [
+    "1708.05648",
+    "definition",
+    "Given a map $h\\in H^1(\\mathbb{R}^n,N)$, we say that ‖ a. $h$ is homogeneous with respect to the point $p$ if $h(p+\\lambda v)=h(p+v)$ for all $\\lambda>0$ and $v\\in \\mathbb{R}^n$. ‖ a. $h$ is $k$-symmetric if it is homogeneous with respect to the origin and it has an invariant $k$-dimensional subspace, i.e., if there exists a line"
+   ],
+   [
+    "1708.05648",
+    "definition",
+    "Given a map $u$ in $H^1(\\Omega,N)$, we say that $B_r(x)\\subset \\Omega$ is $(k,\\epsilon)$-symmetric for $u$ if there exists a $k$-symmetric function $h$ such that $\\fint_{B_1(0)} |u_{x,r}(y)-h(y)|^2dy\\leq…$."
+   ]
+  ],
+  "definition|other: Any": [
+   [
+    "1509.07711",
+    "definition",
+    "Any current $S$ obtained as in Theorem [ref:th_tangent] is called a tangent current to $T$ along the curve $V$."
+   ]
+  ],
+  "definition|(i) / (a) item label": [
+   [
+    "1511.02418",
+    "definition",
+    "1. The relative period sheaf $\\mathbb{B}^+_{\\mathrm{dR},X}$ is the completion of $W(\\hat{{\\mathcal O}}^+_{X^\\flat})[1/p]$ along the kernel of the natural map $\\theta: W(\\hat{{\\mathcal O}}^+_{X^\\flat}…$. ‖ 2. The relative period sheaf $\\mathbb{B}_{\\mathrm{dR},X}$ is $\\mathbb{B}^+_{\\mathrm{dR},X}[\\xi^{-1}]$, where $\\xi$ is any ele"
+   ],
+   [
+    "1511.02418",
+    "definition",
+    "1. The fpqc sheaf $T_p({\\mathcal G})(S)=\\varprojlim_n{\\math…$ on $\\mathrm{Nilp}^{\\mathrm{op}}_R$ is called the (integral) Tate module of ${\\mathcal G}$. ‖ 2. The fpqc sheaf $\\tilde {\\mathcal G}(S)=\\varprojlim_{p:{\\…$ on $\\mathrm{Nilp}^{\\mathrm{op}}_R$ is called the universal cover of ${\\mathcal G}$."
+   ],
+   [
+    "1607.08880",
+    "definition",
+    "1. Assume that the horizontal divisor $D^h\\subset Z$ is empty, i.e. assume that the map $w\\colon Y\\rightarrow {\\mathbb A} ^1$ is proper. ‖ Then the Landau-Ginzburg Hodge numbers $i^{p,q}(Y,w)$ are defined as follows: $i^{p,q}(Y,w)=\\sum _{\\lambda \\in {\\mathbb…$. ‖ 2. In the general case denote by $j\\colon Y\\hookrightarrow Z$ the "
+   ]
+  ],
+  "definition|other: Define": [
+   [
+    "1511.02418",
+    "definition",
+    "Define the sheaf $\\mathrm{Aut}_G(\\widetilde{\\mathbb{X}}_b)$ on $\\mathrm{Nilp}^{\\mathrm{op}}_{W(\\bar{\\mat…$ by $\\mathrm{Aut}_G(\\widetilde{\\mathbb{X}}_b)…$."
+   ],
+   [
+    "1708.05648",
+    "definition",
+    "Define the regularity scale $r_u(x)$ by $r_u(x)=\\max\\{0<r \\leq r_{0,u}(x)~|~ r^\\a…$, where $\\alpha$ is as in Theorem [ref:epsilon-regularityG]."
+   ],
+   [
+    "1710.08780",
+    "definition",
+    "Define $J_0(A) = \\{ (\\alpha_p)_p\\in J(A) | \\math…$ ‖ This is a normal subgroup of $J(A)$."
+   ]
+  ],
+  "definition|other: Adopting": [
+   [
+    "1703.07443",
+    "definition",
+    "Adopting Notation [ref:usualNotation], we define the $G$-representation volume of $M$ to be $\\mathrm{V}(M,G)=\\sup_{\\rho\\in\\mathcal{R}…$, which is valued in $[0,+\\infty]$."
+   ]
+  ],
+  "definition|other: Denote": [
+   [
+    "1706.03645",
+    "definition",
+    "Denote by $\\operatorname{res}^l$ the morphism $\\Delta^t_{k+1} \\rightarrow \\Delta^t_{k}$ given by the diagram $\\operatorname{diagram}$"
+   ],
+   [
+    "1805.08538",
+    "definition",
+    "Denote the left-derived functor of $A \\mapsto (A, \\Omega^1_A)$ by $A \\mapsto (A, \\mathbf{L}\\Omega^1_A)$. ‖ We refer to $\\mathbf{L}\\Omega^1_A$ as the cotangent complex of $A$. ‖ Given a morphism $R \\rightarrow A$ of $\\mathbf{T}$-DGAs, write $\\mathbf{L}\\Omega^1_{A/R}$ for the cone of the natural map $\\mathbf{L}\\Omega^1_R\\otimes_RA"
+   ]
+  ],
+  "definition|other: Within": [
+   [
+    "1709.09637",
+    "definition",
+    "Within a certain family $Z_n^{\\mathscr{I}}(\\mathbb{Q},G)$, we say a subset $E$ has density zero if for some $\\gamma>0$ and some $c_1>0$, for all $X \\geq 1$, $|Z_n^{\\mathscr{I}}(\\mathbb{Q},G;X)|/ |E …$."
+   ]
+  ],
+  "definition|Under / With / In the setting …": [],
+  "definition|other: Say": [
+   [
+    "1805.08538",
+    "definition",
+    "Say that a morphism of $\\mathbf{T}$-algebras is flat if the underlying morphism of commutative rings is so."
+   ]
+  ],
+  "definition|other: As": [
+   [
+    "1805.08538",
+    "definition",
+    "As for instance in [cite:AdamekRosickyVitale], a Lawvere theory is a small category $\\mathbf{T}$ closed under finite products, and generated under products by an object $\\mathbb{A}^1_{\\mathbf{T}} \\in \\mathbf{T}$. ‖ Write $\\mathbb{A}^n_{\\mathbf{T}} \\in \\mathbf{T}$ for the $n$-fold product of $\\mathbb{A}^n$."
+   ]
+  ],
+  "definition|other: Refer": [
+   [
+    "1805.08538",
+    "definition",
+    "Refer to a morphism of $\\mathbf{T}$-algebras as an $\\mathbf{E}$-morphism if it arises as a pushout of a morphism in $\\mathbf{E}$ between finitely presented $\\mathbf{T}$-algebras."
+   ]
+  ],
+  "definition|other: Garcia-Puente": [],
+  "definition|other: When": [
+   [
+    "1810.03672",
+    "definition",
+    "When the above three conditions are satistied, we say that [ref:reducedrepresentation] is a reduced prepresentation of $G_1,…,G_s$, and we call $(a_{ki})$ the exponent matrix of the reduced representation."
+   ]
+  ],
+  "definition|other: (Garcia-Puente": [
+   [
+    "1810.03672",
+    "definition",
+    "(Garcia-Puente and Sottile [cite:SG]) $P \\subseteq {\\mathbb{Z}}^d$ has rational linear precision for positive weights $w = (w_j)_{j=1}^s$ if there are rational functions $\\hat\\beta_1,…,\\hat\\beta_s$ on ${\\mathbb{C}}^d$ satisfying: ‖ 1. $\\sum_{i=1}^s \\hat\\beta_j = 1$ as rational functions on ${\\mathbb{C}}^d$. ‖ 2. $\\hat\\beta_1,…,\\"
+   ]
+  ],
+  "definition|other: \\th": [
+   [
+    "1811.02461",
+    "definition",
+    "\\th Let $d \\geq 1$ be an integer. ‖ We say that a $d$-cube $q\\colon I^d \\rightarrow \\ZZ^d$ is rectilinear if all of its edges are parallel to the standard coordinate vectors in $\\ZZ^d$. ‖ This condition can be expressed in terms of the Hadamard product by saying that, for each $v\\in  I^d$, the equality $q_v=q_{0…0}+v\\circ(q_{1…1"
+   ],
+   [
+    "1811.02461",
+    "definition",
+    "\\th Let $n\\geq m\\geq 1$ be integers. ‖ 1. The Heller automorphism of $\\Li(m,n)$ is the poset automorphism $\\Sigma_m := -\\circ t_m\\colon \\Li(m,n)\\lr…$. ‖ Thus, given $\\sigma\\in\\Lambda(m,n)$ we have $\\Sigma_m(\\sigma)_i=\\sigma_{i+1}$ for each $i\\in\\ZZ$."
+   ],
+   [
+    "1811.02461",
+    "definition",
+    "\\th Let $n\\geq m\\geq 1$ be integers. ‖ Let $S \\subset  \\Li(m,n)$ be a slice, let $\\sigma\\in S$ be a minimal element, and let $S'=\\mu_\\sigma^R(\\sigma)$ be the right mutation of $S$ at $\\sigma$. ‖ We define the poset $S\\diamond S' := S\\cup\\set{\\Phi_m(\\sigma)…$."
+   ]
+  ],
+  "definition|other: Set": [
+   [
+    "1901.04848",
+    "definition",
+    "Set $K(Y)_\\mathbf{v}:=\\Set{x\\in K(Y)|\\langle\\…$. ‖ The Donaldson-Mukai morphism from $K(Y)_\\mathbf{v}$ to $\\mathop{\\mathrm{Pic}}\\nolimits(M_\\sigma(…$ is defined by: $\\begin{grid}{matrix}\\theta_{\\mathbf{v},\\…$. ‖ More generally, for a scheme $S$ and a family $\\mathcal E\\in\\mathrm{D}^{\\mathrm{b}}(S\\t…$ over $S$ of objects in $M_\\s"
+   ]
+  ],
+  "definition|formula first": [
+   [
+    "1901.04848",
+    "definition",
+    "$E \\in \\mathcal B$ is $Z$-semistable if $\\phi(F) \\leq \\phi(E)$ for all subobjects $F$ of $E$ in $\\mathcal B$."
+   ],
+   [
+    "2011.07716",
+    "definition",
+    "$\\mathfrak{M}$ is the functor taking a commutative ring $R$ to the set of isomorphism classes of pairs $(S,x)$, where $S/R$ is a $G$-algebra and $x\\in S$ is a normal element. ‖ We define ${\\mathfrak{N}}$ similarly but with $x$ self-dual."
+   ],
+   [
+    "2011.07716",
+    "definition",
+    "$\\mathcal X$ is the quotient scheme $\\mathcal G/G$, $\\mathcal Y$ is the quotient scheme $\\mathcal H/G$."
+   ]
+  ],
+  "definition|other: Consider": [
+   [
+    "1904.09434",
+    "definition",
+    "Consider a simply connected bounded domain $U\\subset \\mathbb{C}$ and $z_0\\in U$. ‖ We will say that $U$ is $K$-balanced with respect to $z_0$ if for any $z\\in U$, $\\theta\\in\\mathbb{R}$, $z_0 + K^{-1}e^{i\\theta}(z-z_0) \\in U$."
+   ],
+   [
+    "2007.04924",
+    "definition",
+    "Consider the abstract groupoid $\\Pi({\\mathcal H})$ with the following presentation: ‖ 1. An object for every $C\\in {\\mathcal C}^0$. ‖ 2. A morphism $\\ggamma_{C_1C_2}:C_1\\rightarrow C_2$ for every $C_1,C_2\\in {\\mathcal C}^0$ with $C_1\\wedge C_2\\neq \\emptyset$, such that $\\ggamma_{CC}={\\operatorname {id}}$."
+   ]
+  ],
+  "definition|other: By": [
+   [
+    "2005.02821",
+    "definition",
+    "By the $\\lambda$-complexification $G_{\\mathbb C,\\lambda}$ of $G$ we shall mean the set of all non-zero (unbounded) operators $T\\in\\overline{VN(G)}$ such that $\\Gamma(T)=T\\otimes T$."
+   ]
+  ],
+  "definition|Fix …": [
+   [
+    "2006.04872",
+    "definition",
+    "Fix a grading $\\vec{k}$. ‖ A $\\vec{k}$-admissible metric on $\\Sigma$ is a hyperbolic metric where boundary elements are either simple closed geodesics, cusps, or cone points of angle $\\theta \\leq \\frac{\\pi}{k_i}$ for the boundary element $i$. ‖ We denote the space of $\\vec{k}$-admissible metrics on $\\Sigma$ by ${\\mathcal M}^{\\ve"
+   ],
+   [
+    "2101.12186",
+    "construction",
+    "Fix an ordered toric model of $X_0$ and fix copies of the toric surfaces $(\\overline{V}_i,\\overline{D}_i)$. ‖ For a given toric surface $(\\overline{V},\\overline{D})$, construct a family $(\\widetilde{\\mathcal{V}}, \\widetilde{\\ma…$ of anticanonical pairs over $(\\mathbb{C}^*)^Q$ by freely varying the points blown up by $\\tau_k$. ‖ "
+   ],
+   [
+    "2101.12186",
+    "definition",
+    "Fix a reference lattice $L_{(V,D)}$ isomorphic to $H^2(V)$. ‖ Fix classes $(D_j)^0\\in L_{(V,D)}$ and fix a cone $A_\\mathrm{gen}^0\\subset L_{(V,D)}\\otimes…$. ‖ A marking of $(V,D)$ is an isometry $\\sigma:H^2(V)\\rightarrow L_{(V,D)}$ sending $\\sigma(D_j)=(D_j)^0$ and $\\sigma(A_\\mathrm{gen}) = A_\\mathrm{gen}^…$."
+   ]
+  ],
+  "definition|other: Since": [
+   [
+    "2008.02221",
+    "definition",
+    "Since $N_X C_j$ is trivial, the existence of $\\omega$ implies the existence of a volume form on $C_j$. ‖ Fix volume forms $\\omega_j$ on $C_j$ such that $\\tilde \\theta^* \\omega_1=\\omega_2$ where the isomorphism $\\tilde \\theta : C_2\\rightarrow C_1$ is induced by $\\theta$. ‖ Choose a section $\\mathop{pr}_j : TX|_{C_j}\\rightarrow TC"
+   ]
+  ],
+  "definition|other: (\\mcite": [],
+  "definition|other: (defi:postLA)": [],
+  "definition|other: Unwinding": [
+   [
+    "2101.12186",
+    "construction",
+    "Unwinding the maps in the spectral sequence, one can explicitly construct the homomorphism $\\widetilde{\\psi}_{X_0}$. ‖ Let $\\alpha=(\\alpha_i)\\in\\widetilde{\\Lambda}$ be a numerically Cartier divisor. ‖ Then $\\alpha_i$ determines a unique line bundle $L_i\\in\\mathrm{Pic}(V_i)$ for all $i$."
+   ]
+  ],
+  "definition|other: One": [],
+  "definition|other: [A": [],
+  "definition|other: [Weighted": [
+   [
+    "2106.09220",
+    "definition",
+    "[Weighted integral norms for functions on $M$ or $M \\times [t_0,\\infty)$] Let $M_{\\tau} = M \\times [\\tau,\\tau+1]$ for $\\tau \\geq t_0$. ‖ - Local in time weighted $L^2$, $H^1$ and $H^2$ norms: We set $\\|\\psi_0\\|_{\\mathcal{H}^1} = [\\int_M (|\\…$ for a function $\\psi_0$ on $M$, and $\\|\\psi(\\cdot,\\tau)\\|_{L^2(M)} &= [\\int_M…$ for a f"
+   ],
+   [
+    "2106.09220",
+    "definition",
+    "[Weighted Hölder norms for functions on $M \\times [t_0,\\infty)$] Given $\\alpha \\in \\mathbb{R}$ and $\\gamma \\geq 0$, we define $w_{\\alpha,\\gamma}(z,t) = \\mu^{\\alpha}(t)…$ on $M \\times [t_0,\\infty)$. ‖ Here, $\\eta_{\\delta_0}$ is the cut-off function defined after [ref:eq:eta]. ‖ - The weighted $L^{\\infty}$ norms: Given $\\alpha > 0"
+   ],
+   [
+    "2106.09220",
+    "definition",
+    "[Weighted Hölder norms for functions on $\\Omega \\times [t_0,\\infty)$] Let $\\Omega$ be a smooth domain in $\\mathbb{R}^N$, $a \\in (0,N-2)$, $b > 0$, and $s_0 > \\frac{3t_0}{2} \\gg 1$. ‖ - The weighted $L^{\\infty}$ norms: We set $\\|\\mathcal{H}\\|_{\\sharp,a+2,b;t_0,s_0} =…$ and $\\|\\psi\\|_{\\sharp',a,b;t_0,s_0(\\Omega)} =…$. ‖ In the cas"
+   ]
+  ],
+  "definition|other: (Curvature)": [
+   [
+    "2108.12785",
+    "definition",
+    "(Curvature) Let ${\\mathbb W}\\in{\\mathcal{BC}}$. ‖ We say that ${\\mathbb W}$ has: $•$ curvature $>0$, if $\\mathrm{Hom}({\\mathbb W},{\\mathbb V}^1)=…$, $•$ curvature $\\geq 0$, if $\\mathrm{Hom}({\\mathbb W},{\\mathbb B}_{\\m…$. ‖ $•$ curvature $=0$, or is affine, if it is a successive extension of ${\\mathbb V}^1$, $•$ curvature $<0$, i"
+   ],
+   [
+    "2108.12785",
+    "definition",
+    "(Curvature) Let ${\\mathbb W}\\in q{\\mathcal{BC}}$. ‖ We say that ${\\mathbb W}$ has: $•$ curvature $>0$, if ${\\mathbb W}={\\mathbb W}_{>0}$. ‖ $•$ curvature $\\geq 0$, if ${\\mathbb W}={\\mathbb W}_{\\geq 0}$."
+   ]
+  ],
+  "definition|other: Throughout": [
+   [
+    "2111.12660",
+    "definition",
+    "Throughout this paper, the term Borel measure, or just measure, will denote a finite positive measure on the $\\sigma$-algebra of Borel sets of $\\mathbb{C}$. ‖ For any complex number $\\alpha$, take $\\delta_{\\alpha}$ to be the Borel measure defined by $\\delta_{\\alpha}(Y) = \\begin{grid}{cases}…$ ‖ Given a complex polynomial $P(z) ="
+   ]
+  ],
+  "definition|other: Choose": [
+   [
+    "2111.12660",
+    "definition",
+    "Choose a compact subset $\\Sigma$ of $\\mathbb{C}$. ‖ Given a Borel measure $\\mu$ supported on $\\Sigma$, we define the potential function $U^{\\mu}: \\mathbb{C} \\rightarrow \\mathbb{…$ of $\\mu$ by $U^{\\mu}(z) = \\int_{\\Sigma} -\\log|z - w| …$, and we define the energy of $\\mu$ by $I(\\mu) = \\int_{\\Sigma} U^{\\mu}(z)d\\mu(z)…$. ‖ The energ"
+   ],
+   [
+    "2111.12660",
+    "definition",
+    "Choose a compact subset $\\Sigma$ of $\\mathbb{R}$ and a Hölder probability measure $\\mu$ with support contained in $\\Sigma$. ‖ For every nonnegative integer $i \\leq n$, we take $\\alpha_i$ to be the minimal $\\alpha$ in $\\Sigma$ for which $\\mu((-\\infty, \\alpha]) = i/n$. ‖ We then define the approximating polynomial to $\\mu$ of degr"
+   ],
+   [
+    "2111.12660",
+    "definition",
+    "Choose a compact subset $\\Sigma$ of $\\mathbb{R}$ of capacity $\\kappa > 1$, and choose a compact subset $\\Sigma'$ of $\\mathbb{R}$ containing $\\Sigma$. ‖ Choose measures $\\mu$ and $\\nu$ with support contained in $\\Sigma'$. ‖ We assume $\\mu$ is a probability measure."
+   ]
+  ],
+  "definition|other: Take": [
+   [
+    "2111.12660",
+    "definition",
+    "Take $n$ to be a positive integer, and take $P$ to be a real monic squarefree polynomial. ‖ Take $S$ to be the set of roots of $P$. ‖ We assume there is a cardinality $n$ subset $\\widetilde{S}$ of $S \\cap \\Sigma$ so that, for every connected component $I$ of $\\Sigma$ that meets $S$, the intersection $I \\cap \\widetilde{S}$ contai"
+   ],
+   [
+    "2111.12660",
+    "definition",
+    "Take $\\Sigma$, $\\kappa$, $C_1$, and $D$ as above. ‖ Choose a real monic polynomial $P$ of degree $n$ and an integer $r \\geq 2$. ‖ We then define a complementary polynomial to $P$ of degree $Dr$ as follows."
+   ]
+  ],
+  "definition|other: (Anosov": [
+   [
+    "2205.02495",
+    "definition",
+    "(Anosov flow) Let $\\Phi^t$ be a non-singular $C^k$-flow ($k \\geq 1$) on a closed connected 3-manifold $M$, equipped with an auxiliary Riemannian metric. ‖ We say that $\\Phi^t$ is Anosov if the tangent bundle of $M$ admits a continuous $d\\Phi^t$ - invariant splitting: $TM = \\mathbb{R}\\Phi \\oplus E^{ss} \\oplus…$ such that: - $\\mat"
+   ]
+  ],
+  "definition|other: [REF129]": [
+   [
+    "2301.01196",
+    "definition",
+    "[[cite:battistella2021relative]] Let $n \\geq 2$ be the number of marked points, let $\\beta$ be an effective curve class and $\\alpha = (\\alpha_1, …, \\alpha_n)$ such that $\\sum_{i} \\alpha_i \\leq D \\cdot \\beta$. ‖ Define the moduli space of relative quasimaps $\\mathcal{Q}^{\\mathrm{rel}}_{0,\\alpha}(X|…$ to be the locus of absolute q"
+   ]
+  ],
+  "definition|other: Pick": [
+   [
+    "2305.02246",
+    "definition",
+    "Pick an integer $m\\geq1$. ‖ We say that $\\mathcal{Y}$ is $m$-transversely $J_k$-prerepelling (resp. properly $J_k$-prerepelling) at a point $z=(z_1,…,z_{m})\\in \\mathcal{X}^{[m]}$ with $\\lambda_0:=\\pi_{[m]}(z)\\in S^0$ if $z_1,…,z_{m}$ are $J_k(f_{\\lambda_0})$-repelling periodic points of $f_{\\lambda_0}$ and if there exist an inte"
+   ]
+  ],
+  "setup|(i) / (a) item label": [
+   [
+    "1708.05648",
+    "assumption",
+    "i. For some $\\mathcal{B}>1$, $F$ satisfies the ellipticity condition $\\mathcal{B}^{-1} \\leq F_{{\\mathfrak p}{\\…$. ‖ i. $|F_{x_l}(x,z,\\mathfrak{p})|,~|F_{z_k}(x,…$, for some positive constant $\\vartheta$. ‖ i. $F_{{\\mathfrak p}{\\mathfrak p}}(x,z,{\\mat…$."
+   ],
+   [
+    "1708.05648",
+    "assumption",
+    "i. $F$ satisfies the ellipticity condition ([ref:second-derivative1]). ‖ i. The second derivative of $F$ is non-negative $F''(x)\\geq 0 <TXT1>~[0,\\infty)$. ‖ i. $F$ satisfies the following integrability condition $\\int_1^\\infty F''(t)\\ln(t) dt=\\mathfrak{…$."
+   ]
+  ],
+  "setup|For all / any / every / each …": [
+   [
+    "1709.09637",
+    "assumption",
+    "For each $X \\geq 1$ let $S(X)$ be a finite (possibly empty) set of cuspidal automorphic representations $\\rho$ of $\\mathrm{GL}(m)/\\mathbb{Q}$ such that the following properties hold for $(S(X))_{X \\geq 1}$: ‖ (i) Every $\\rho \\in S(X)$ satisfies the Ramanujan-Petersson conjecture at the finite places. ‖ (ii) There exists $A>0$ an"
+   ],
+   [
+    "2004.00523",
+    "assumption",
+    "For each branch point $v \\in S$, there exists a rank $r$ toric vector bundle $\\mathcal{E}(v)$ over $X_v$ whose cone complex satisfies the slope conditions in Definition [ref:def:class_C]"
+   ]
+  ],
+  "setup|Let …": [
+   [
+    "1709.09637",
+    "assumption",
+    "Let $\\mathscr{F}(\\mathbb{Q},G)$ be a set of Galois extensions as specified above. ‖ For each $1 \\leq j \\leq s$ and each $X \\geq 1$, define the set $\\mathscr{L}_j(X)$ of automorphic representations as above, assuming the Strong Artin Conjecture. ‖ Assume that for each $1 \\leq j \\leq s$, the family $(\\mathscr{L}_j(X))_{X \\geq 1}$ "
+   ]
+  ],
+  "setup|other: From": [
+   [
+    "1805.08538",
+    "assumption",
+    "From now on, we assume that $\\mathbf{E}$ is a class of flat morphisms between finitely presented $\\mathbf{T}$-algebras such that ‖ 1. $\\mathbf{E}$ is closed under pushouts along arbitrary maps of finitely presented $\\mathbf{T}$-algebras; ‖ 2. $\\mathbf{E}$ satisfies right cancellation (Definition [ref:cancellative]);"
+   ]
+  ],
+  "setup|other: All": [
+   [
+    "2004.00523",
+    "assumption",
+    "All polyhedral decompositions in this paper are assumed to be regular; in particular, they are integral and toric."
+   ]
+  ],
+  "setup|other: Except": [
+   [
+    "2007.04924",
+    "assumption",
+    "Except when otherwise specified we assume $\\sum_i b_i=0$. ‖ It is easy to see that the latter condition is equivalent to the assumption that there exists $h\\in N^\\ast$ such that $\\forall i:\\langle h,a_i\\rangle = 1$."
+   ]
+  ],
+  "setup|other: We": [],
+  "setup|other: In": [],
+  "setup|Suppose / Assume …": [
+   [
+    "2103.00377",
+    "hypothesis",
+    "Assume that for $(\\mathbf{G},F)$ and a prime $\\ell$ (different from $p$) the following holds: ‖ (a) Assumption [ref:assumption:stabilizer-ex] holds for $(\\mathbf{G},F)$, and ‖ (b) if $(\\mathbf{H},F')\\in \\mathcal H_{\\mathbf{G…$ and $b$ is a strictly quasi-isolated $\\ell$-block of $\\mathbf{H}^{F'}$, then there exists an iBAW-bijec"
+   ]
+  ],
+  "notation|For all / any / every / each …": [
+   [
+    "1703.07443",
+    "notation",
+    "For any connected real Lie group $G$, we speak of volume of representations with a triple $(G,X,\\omega_X)$ implicitly assumed as the following. ‖ The contractible proper homogeneous $G$-space $X$ is taken to be $G/H$ where $H$ is a fixed maximal compact subgroup of $G$. ‖ The $G$-invariant volume form is chosen and fixed."
+   ]
+  ],
+  "notation|other: We": [
+   [
+    "1706.03645",
+    "notation",
+    "We will denote by $\\operatorname{Rep}_0(S_{\\infty})$ the full subcategory whose objects are isomorphic to ${\\mathfrak{h}}_{\\infty}^{\\otimes r}$."
+   ],
+   [
+    "2101.12186",
+    "notation",
+    "We henceforth write $I^{\\perp}_{M^\\perp}$ simply as $I^\\perp$ whenever it is clear from context that we are working with $M$-quasipolarized surfaces."
+   ],
+   [
+    "2502.03028",
+    "notation",
+    "We fix throughout the section an abelian group $G$, a commutative ring $\\Bbbk$ and a $\\mathbb{Z}$\\nobreakdash-bilinear map $\\mu\\colon G\\times G\\rightarrow\\Bbbk^\\tim…$. ‖ The word \"graded\" always refers to $G$\\nobreakdash-graded, and \"linear\" to $\\Bbbk$\\nobreakdash-linear. ‖ Given a homogeneous element $v$, we write $\\deg(v)$ its"
+   ]
+  ],
+  "notation|We say / We call / We define …": [
+   [
+    "1811.02461",
+    "notation",
+    "We denote by $\\J_n$ the subcategory of the overcategory $(\\Delta_{\\leq  n})_{/[n]}$ spanned by the injective monotone maps $[m]\\rightarrow[n]$. ‖ The composite of canonical functors $\\NNN(\\J_{n})\\lra\\NNN(\\Delta_{\\leq n})_{/…$ yields a functor $j\\colon\\NNN(\\J_n)\\rightarrow\\NNN(\\Delta)$. ‖ Note that there is a fully faithful funct"
+   ]
+  ],
+  "notation|For <other> …": [
+   [
+    "1710.08780",
+    "notation",
+    "For $G = G(p,q;d;\\alpha,\\beta)$ we define the following subset of $\\mathbb F_{p^2}\\times\\{0\\} = N_p$ $K_p = \\{(\\alpha + x,0) | x \\in \\mathbb F…$ ‖ Moreover, for any $i\\in \\mathbb Z$, set $r_i(p) = | \\{ 1 \\leq t \\leq \\frac{p^2-1}…$ ‖ Notice that $r_i(p)=r_j(p)$ if $i\\equiv j \\bmod d$."
+   ],
+   [
+    "1811.02461",
+    "notation",
+    "For linearly ordered sets $I=\\set{i_0<i_1<…<i_m} <TXT1> J=\\set{j_0<…$ let $I*J := \\set{i_0<i_1<…<i_m<j_0<j_1<…<j_n}$. ‖ In particular for each $n\\geq0$ there is are (unique) isomorphisms of posets $[0]*[n]\\cong[n+1]$ and $[n]*[0]\\cong[n+1]$. ‖ These identifications allow us to consider the faithful endofunctors $([0]*-)\\colon\\De"
+   ],
+   [
+    "1811.02461",
+    "notation",
+    "For a natural number $n$, we denote by $t_n\\colon\\ZZ\\rightarrow\\ZZ$ the monotone map given by $i\\mapsto i+1$ and view it as an element of $\\Li(n,n)$."
+   ]
+  ],
+  "notation|Let …": [
+   [
+    "1811.02461",
+    "notation",
+    "Let $m$ and $n$ be natural numbers. ‖ Note that there is a poset isomorphism $(-)^*\\colon\\Delta(m,n)\\rightarrow\\Delta(…$ given by sending an $m$-simplex $\\sigma$ to the simplex $\\sigma_i^*=n-\\sigma_{m-i}, i\\in[m]$. ‖ To simplify the exposition, in what follows we work with functors on $\\Delta(m,n)$, rather on $\\Delta(m,n)^{^{\\ma"
+   ],
+   [
+    "1811.02461",
+    "notation",
+    "Let $m\\geq 0$. ‖ Consider the following classes of covers: ‖ The class of almost right horns above dimension $m$ is $\\alrighthorns m := \\horn n {n-1}\\covers …$."
+   ],
+   [
+    "1811.02461",
+    "notation",
+    "Let $\\C$ be a stable $\\infty$-category and $X$ a simplicial object in $\\C$. ‖ Let $\\n\\in\\Delta$. ‖ We introduce the following auxiliary posets."
+   ]
+  ],
+  "notation|other: Following": [
+   [
+    "1811.02461",
+    "notation",
+    "Following Section 1.1.4 in [cite:Lur17], we denote the $\\infty$-category of (small) stable $\\infty$-categories and exact functors between them by $\\Cat_\\infty^{\\Ex}$."
+   ],
+   [
+    "2502.03028",
+    "terminology",
+    "Following on [ref:term:foam_isotopy], we say that two dots in a diagram are isotopic if there exists an isotopic diagram in which the two dots are next to each other. ‖ Similarly, a dot and a strand, or two strands, can be isotopic."
+   ]
+  ],
+  "notation|Given …": [
+   [
+    "1811.02461",
+    "notation",
+    "Given a cover $\\F'\\covers\\n$ and a subset $f\\subset \\n$, we introduce a new cover $\\coveradj{\\F'} f := \\{f\\}\\cup f'\\in\\F'{f…$ by adding the element $f$ and then removing the redundant elements of $\\F'$. ‖ We then have a refinement $\\F'\\refines\\coveradj{\\F'} f$."
+   ],
+   [
+    "2111.12660",
+    "notation",
+    "Given real numbers $b> a> 0$, we define $\\nu_{[a, b]}$ to be the measure supported on $[a, b]$ given by $d\\nu_{[a, b]}(t) = \\frac{dt\\sqrt{ab}}{\\p…$. ‖ This measure is $1/2$-Hölder."
+   ],
+   [
+    "2304.00124",
+    "convention",
+    "Given $A>0$, we choose $\\kappa_0=\\kappa_0(A)$ large enough so that the hypotheses of Propositions [ref:P:Lax], [ref:P:m EU], [ref:P:m Diff], and [ref:P:beta] are all met whenever $\\kappa\\geq\\kappa_0$ and $q\\in (B^s_{ A})_{**}$. ‖ Moreover, for such $q\\in (B^s_{ A})_{**}$, we write $m := m(x;\\kappa,q) <TXT1> n := m(x;\\vark…$ and "
+   ]
+  ],
+  "notation|other: \\th": [
+   [
+    "1811.02461",
+    "notation",
+    "\\th Consider the class $\\leftKcoverings m$ of those non-degenerate covers $\\F\\covers \\n$ satisfying: ‖ 1. $0\\in \\bigcap \\F$ ‖ 2. For every $I\\subset \\n$ with $|I|=m$ there is a $f\\in\\F$ with $I\\subset f$."
+   ]
+  ],
+  "notation|other: In": [
+   [
+    "2007.04924",
+    "notation",
+    "In case of possible confusion we decorate the KS-data associated to the ${\\mathcal H}$-schobers ${\\mathcal S}^c$ and ${\\mathcal S}^f$ by $(-)^c$, $(-)^f$."
+   ],
+   [
+    "2008.02221",
+    "notation",
+    "In this section $C_1$ and $C_2$ are smooth curves in a smooth quasi-affine variety $X$ with defining ideals $I_1$ and $I_2$ in the algebra ${\\ensuremath\\mathrm{b} \\mathrm{k}} [X]$ of regular functions on $X$. ‖ We suppose also that $C_1$ and $C_2$ are closed in an affine variety containing $X$. ‖ Let $X$ possess a volume form $\\"
+   ],
+   [
+    "2101.12186",
+    "notation",
+    "In the book [cite:friedman1983the-biration], M0, M1, M2 modifications are called Type 0, 1, 2 modifications, but we find this to conflict with the already existing usage of the word \"Type.\""
+   ]
+  ],
+  "notation|other: From": [
+   [
+    "2007.04924",
+    "convention",
+    "From now on we will consider $K^0(\\bar{{\\mathcal S}}^\\ast)$ for $\\ast\\in \\{c,f\\}$ as objects in the category $\\operatorname{KS}_{{\\mathbb Z}[H]}(X(T),…$ via Observation [ref:obs:stab] and the decomposition [ref:eq:times]."
+   ]
+  ],
+  "notation|Suppose / Assume …": [
+   [
+    "2008.02221",
+    "notation",
+    "Suppose that $C$ is a smooth curve in a normal quasi-affine variety $X$ such that $C$ is closed in an affine variety containing $X$. ‖ Suppose also that $U\\subset X_\\mathrm{reg}$ is a neighborhood of $C$ in $X$ such that $C$ is a strict complete intersection in $U$ given by $u_1=… =u_{n-1}=0$ where each $u_i$ belongs to the defi"
+   ]
+  ],
+  "notation|other: Assuming": [
+   [
+    "2008.02221",
+    "notation",
+    "Assuming Convention [ref:nor.conv1] let us fix notations for the rest of this section. ‖ Recall that by Proposition [ref:nor.p3] there are general elements $\\alpha_1, …, \\alpha_{n-1}$ of a perfect $G$-family ${\\ensuremath{\\mathcal{A}}}$ of automorphisms of $X$ such that every morphism $\\varrho_{\\alpha_j}|_C : C \\rightarrow Q$ is"
+   ]
+  ],
+  "notation|other: When": [],
+  "notation|other: Take": [
+   [
+    "2111.12660",
+    "notation",
+    "Take $\\Sigma$ to be a closed, possibly unbounded subset of $\\mathbb{R}$ containing at most countably many connected components, and take $F: \\Sigma \\rightarrow \\mathbb{R}$ to be some continuous function. ‖ In the case that $\\Sigma$ is unbounded, we assume that, for any sequence $x_1,x_2, …$ of points in $\\Sigma$ satisfying $\\lim"
+   ]
+  ],
+  "notation|A/An <noun> … is called / is said …": [
+   [
+    "2502.03028",
+    "terminology",
+    "A strand labelled by a colour $i$ is called an $i$-strand and a region shaded with a colour $i$ is called an $i$-shading."
+   ],
+   [
+    "2502.03028",
+    "terminology",
+    "A 3-cell in ${\\mathsf{E}_{}}^\\top$ is called a foam isotopy, or simply an isotopy; accordingly, we shall say that two diagrams are isotopic if they are the source and target of a 3-cell in ${\\mathsf{E}_{}}^\\top$."
+   ]
+  ],
+  "notation|other: Two": [
+   [
+    "2502.03028",
+    "terminology",
+    "Two colours $i$ and $j$ are said to be distant if $\\lverti-j\\lvert>1$. ‖ Given a colour $i$ and a diagram $\\psi$, we say that $i$ is distant from $\\psi$ if for each $j$-strand (resp.$j$-dot) in $\\psi$, we have $\\lverti-j\\lvert>1$ (resp.$j\\neq i,i+1$)."
+   ]
+  ],
+  "open|(i) / (a) item label": [
+   [
+    "0708.2512",
+    "conjecture",
+    "1. The converse of the assertion ([ref:en.mt5]) also holds in the case $d\\geq 8$. ‖ 2. If $\\mathcal{I}(\\lambda) \\subsetneq \\mathcal…$ and $\\mathcal{K}(\\lambda) \\subseteq \\mathcal{…$ hold for $\\lambda, \\lambda' \\in V_d$, then $\\#( \\Phi_d^{-1}(\\bar{\\lambda}) ) >  \\#( …$ holds."
+   ]
+  ],
+  "open|other: Give": [
+   [
+    "0708.2512",
+    "problem",
+    "Give a combinatorial proof of the fact that for any $\\lambda\\in V_d$ and for any $t$, the number $c_t(\\lambda)$ defined above is a non-negative integer. ‖ Note that the proof given in this paper is not combinatorial."
+   ]
+  ],
+  "open|other: We": [],
+  "open|If …": [
+   [
+    "1309.3267",
+    "conjecture",
+    "If $\\mathcal{T}$ is a primitive, regular, hexagonal tiling of $\\mathbb{Z}^2$ by $90^\\circ$ symmetric tiles, then $\\mathcal{T} = T_C + L_C + v$ for some $C \\in \\mathcal{B}$ and some $v \\in \\mathbb{Z}^2$."
+   ],
+   [
+    "1610.04424",
+    "conjecture",
+    "If $r=r(L)$, one has $\\mathrm{dim} K_{r-k,1}(C,L)=r-k$."
+   ],
+   [
+    "2209.02607",
+    "question",
+    "If $G$ is Polish, $\\mathcal{M}(G)$ has a comeager orbit and $V \\leq G$ is an open subgroup, is it true that $\\mathcal{M}(V)$ has a comeager orbit?"
+   ]
+  ],
+  "open|formula first": [
+   [
+    "1508.02032",
+    "conjecture",
+    "$D(\\eta, t)$ appears as a subrepresentation of $D(\\chi, z)|_{U(p-1,q)}$ if and only if $(\\chi, z)$ and $(\\eta, t)$ satisfy the GGP interlacing relation."
+   ]
+  ],
+  "open|other: All": [],
+  "open|Fix …": [
+   [
+    "1603.06269",
+    "conjecture",
+    "Fix an odd integer $n \\geq 3$ and a pair of nonnegative integers $(r_1,r_2)$ such that $r_1 + 2r_2 = n$. ‖ Consider the set of isomorphism classes of degree $n$ $S_n$-number fields with signature $(r_1,r_2)$. ‖ The average number of $2$-torsion elements in the ideal class groups of such fields is $1 + 2^{1-r_1 - r_2}$ when these"
+   ],
+   [
+    "1912.05938",
+    "problem",
+    "Fix a point $\\xi\\in\\mathbb{T}$. ‖ Construct a partially defined map $\\mathcal{X}:\\mathbb{C}^*\\rightarrow\\math…$ such that the composition $\\mathcal{X}_\\gamma=x_\\gamma\\circ\\mathcal…$ is meromorphic in the complement of the active rays for each $\\gamma\\in\\Gamma$ and the following properties are satisfied: ‖ (RH1) As $t\\in\\mathbb{C"
+   ]
+  ],
+  "open|Suppose / Assume …": [
+   [
+    "1607.08880",
+    "conjecture",
+    "Assume that $(Y,w)$ is a Landau-Ginzburg model of Fano type. ‖ Then for every $p,q$ there are equalities $h^{p,q}(Y,w)=f^{p,q}(Y,w)=i^{p,q}(Y,w)$."
+   ]
+  ],
+  "open|other: In": [
+   [
+    "1607.08880",
+    "conjecture",
+    "In the above mirror situation for each $p,q$ we have the equality $f^{p,q}(Y,w)=h^{p,n-q}(X)$, where $h^{p,q}(X)$'s are the usual Hodge numbers for $X$."
+   ]
+  ],
+  "open|Let …": [
+   [
+    "1607.08880",
+    "conjecture",
+    "Let $X$ be a Fano variety of dimension $n$. ‖ Let $f_X$ be its toric Landau-Ginzburg model corresponding to an anticanonical symplectic form on $X$. ‖ Let $k_{f_X}$ be a number of all components of reducible fibers (without multiplicities) of a (fiberwise) Calabi-Yau compactification for $f_X$ minus the number of reducible fiber"
+   ],
+   [
+    "1610.04424",
+    "conjecture",
+    "Let $C$ be a curve of genus $g$ and non-maximal gonality $3\\leq k \\leq \\frac{g+1}{2}$. ‖ Assume $W^1_k(C)=\\{A\\}$ is a reduced single point and $A$ is the unique line bundle of degree at most $g-1$ achieving the Clifford index. ‖ Then $b_{g-k,1}(C,\\omega_C)=g-k$."
+   ],
+   [
+    "1702.02560",
+    "conjecture",
+    "Let $R$ be a commutative Noetherian ring such that $\\operatorname{Spec}(R)$ is connected and let $M$ be a non-zero, finitely generated $R$-module of finite projective dimension. ‖ For any finite projective resolution $0 \\rightarrow P_d \\rightarrow … \\rightar…$ of $M$ we have $\\operatorname{rank}_R(P_i) \\geq {c \\choo…$ where $c ="
+   ]
+  ],
+  "open|other: Are": [
+   [
+    "1703.07443",
+    "question",
+    "Are there simply-connected closed manifolds of any dimension that has Property D?"
+   ]
+  ],
+  "open|other: What": [
+   [
+    "1703.07443",
+    "question",
+    "What is the largest class of connected Lie groups that define nontrivial representation volumes?"
+   ],
+   [
+    "2005.02821",
+    "question",
+    "What happens if we remove the condition $\\ker\\omega=\\ker\\omega^{*}=\\{0\\}$ from the definition of weight inverse?"
+   ],
+   [
+    "2007.04924",
+    "question",
+    "What is the relationship, if any, between the perverse sheaves $\\bar{P}(\\alpha)$, $\\alpha \\in Y(H)_{\\mathbb C}$, and the perverse sheaf $S^c$?"
+   ]
+  ],
+  "open|For all / any / every / each …": [
+   [
+    "1709.09637",
+    "conjecture",
+    "For each $n \\geq 2$, $\\mathbf{D}_n(0)$ holds."
+   ],
+   [
+    "2108.12785",
+    "conjecture",
+    "For all $r$, $\\mathrm{ht}({\\mathbb H}^r_{\\operatorname…$."
+   ]
+  ],
+  "open|other: Does": [
+   [
+    "1709.09637",
+    "question",
+    "Does there exist for each $n \\geq 2$: ‖ 1. a positive constant $B_2=B_2(n)$ such that for every field $K/\\mathbb{Q}$ of degree $n$ there exists an element $\\alpha \\in K$ such that $K=\\mathbb{Q}(\\alpha)$ and $H(\\alpha) \\leq B_2 D_K^{\\frac{1}{2n}}$? ‖ 2. a positive constant $B_3=B_3(n)$ such that for every field $K/\\mathbb{Q}$ of "
+   ],
+   [
+    "2005.02821",
+    "question",
+    "Does $\\operatorname{spec} A(G,\\omega)\\subset G…$ hold for any locally compact group $G$ and any weight inverse $\\omega$?"
+   ],
+   [
+    "2208.01310",
+    "question",
+    "Does $U_d$ for $d > 1$ have quantum symmetry?"
+   ]
+  ],
+  "open|For <other> …": [
+   [
+    "1803.02716",
+    "conjecture",
+    "For generic metrics on $(M^{n},g)$, $3\\leq n\\leq 7$, two-sided unstable components of closed minimal hypersurfaces obtained by min-max methods must have multiplicity one."
+   ],
+   [
+    "1810.03672",
+    "question",
+    "For which polytopes $P$ do there exist weights $(w_m)_{m \\in \\mathcal{A}}$ so that [ref:eq:linear-precision] is satisfied?"
+   ],
+   [
+    "2005.02821",
+    "question",
+    "For which symmetric $2$-cocycles $\\Omega$ is the spectrum of $A(G,\\Omega)$ non-empty?"
+   ]
+  ],
+  "open|other: Is": [
+   [
+    "1806.10385",
+    "question",
+    "Is the Menger property preserved by finite products of metrizable spaces under $\\mathfrak u<\\mathfrak g$? ‖ If yes, can $\\mathfrak u<\\mathfrak g$ be weakened to the Filter Dichotomy, NCF, or $\\mathfrak u<\\mathfrak d$?"
+   ]
+  ],
+  "open|other: When": [
+   [
+    "1810.03672",
+    "question",
+    "When is the quotient moment map $\\mu_<TXT1>$ equal to a weighted moment map $\\mu_{<TXT1>,w}$?"
+   ]
+  ],
+  "open|The / A <noun> …": [
+   [
+    "1810.03672",
+    "conjecture",
+    "The only lattice polytopes with strict linear precision are the Bézier simploids described in Proposition [ref:exampleprop]."
+   ],
+   [
+    "1903.09490",
+    "conjecture",
+    "A globally generated vector bundle on a compact complex manifold satisfies the formal principle."
+   ]
+  ],
+  "open|other: Can": [
+   [
+    "2005.02821",
+    "question",
+    "Can one develop a similar theory for $A(G,\\Omega)$ with general (symmetric) $2$-cocycle $\\Omega$? ‖ What are the conditions on $\\Omega$ that guarantee the existence of a weight inverse $\\omega$ such that $\\Gamma(\\omega)\\Omega=\\omega\\otimes\\omega$?"
+   ]
+  ],
+  "open|other: (Fontaine)": [
+   [
+    "2108.12785",
+    "conjecture",
+    "(Fontaine) Let $X$ be a proper and smooth algebraic variety over $K$ admitting a semistable model over ${\\mathcal O}_K$. ‖ Let $i\\geq 0$. ‖ (i) (Conjecture $C_{\\operatorname{dR} }$) We have a functorial $\\mathcal{G}_K$-equivariant isomorphism preserving filtrations $H^i_{\\operatorname{\\acute{e}t} }(X_C,\\ma…$ (ii) (Conjecture $C_"
+   ]
+  ],
+  "open|other: (de": [
+   [
+    "2108.12785",
+    "conjecture",
+    "(de Rham-to-pro-étale $C_{\\operatorname{dR} }$ + $C_{\\operatorname{st} }$) Let $X$ be a smooth dagger variety over $C$. ‖ Let $i\\leq r$. ‖ We have a functorial bicartesian diagram: $\\operatorname{diagram}$"
+   ]
+  ],
+  "open|other: (pro-étale-to-de": [
+   [
+    "2108.12785",
+    "conjecture",
+    "(pro-étale-to-de Rham) Let $X$ be a smooth dagger variety defined over $K$. ‖ We have functorial isomorphims: $&(C_{\\operatorname{dR} })&&H^i_{\\operato…$."
+   ]
+  ],
+  "open|other: (MATH3013-conjecture)": [
+   [
+    "2108.12785",
+    "conjecture",
+    "($C_{\\operatorname{st} }$-conjecture) Let $X$ be a smooth dagger variety over $C$. ‖ Let $r\\geq i$. ‖ The commutative diagram $\\operatorname{diagram}$ is bicartesian."
+   ]
+  ],
+  "open|Then / Moreover / In particular …": [
+   [
+    "2108.12785",
+    "conjecture",
+    "Then, for all $r\\geq 0$, ${\\mathbb H}^r_{\\operatorname{pro\\acute{e…$ has curvature $\\leq 0$."
+   ]
+  ],
+  "open|other: As": [
+   [
+    "2306.04007",
+    "conjecture",
+    "As $t \\rightarrow \\infty$, $r(4,t) = \\Theta(\\frac{t^3}{\\log^2 t})$."
+   ]
+  ],
+  "open|other: Each": [
+   [
+    "2310.05756",
+    "conjecture",
+    "Each round spherical space-form of Heegaard genus $2$ admits exactly one embedded minimal surface of genus $2$ (up to ambient isometry)."
+   ]
+  ],
+  "open|other: Keep": [
+   [
+    "2410.11622",
+    "conjecture",
+    "Keep notation as above. ‖ If $\\int_{(N,M)} f^n\\delta=0$ for all $n\\in\\mathbb{N}$, then $0$ is not in the convex hull of $\\mathrm{Sp}(f)\\subset\\mathbb{R}^M$."
+   ]
+  ]
+ },
+ "inside": {
+  "assertion": [
+   [
+    "then … (conclusion marker)",
+    1895
+   ],
+   [
+    "if and only if / iff",
+    174
+   ],
+   [
+    "the following are equivalent / hold",
+    89
+   ],
+   [
+    "there exists / there is",
+    992
+   ],
+   [
+    "unique",
+    119
+   ],
+   [
+    "for all / any / every / each",
+    980
+   ],
+   [
+    "such that",
+    910
+   ],
+   [
+    "satisfying / with",
+    299
+   ],
+   [
+    "is called / is said to be / we say",
+    15
+   ],
+   [
+    "cites another result [cite:]",
+    85
+   ],
+   [
+    "refers to a label [ref:]",
+    560
+   ],
+   [
+    "not / no / does not",
+    230
+   ],
+   [
+    "at most / at least / finitely many",
+    147
+   ],
+   [
+    "in particular",
+    168
+   ],
+   [
+    "where … (late definition)",
+    508
+   ],
+   [
+    "respectively",
+    51
+   ]
+  ],
+  "definition": [
+   [
+    "then … (conclusion marker)",
+    68
+   ],
+   [
+    "if and only if / iff",
+    10
+   ],
+   [
+    "the following are equivalent / hold",
+    14
+   ],
+   [
+    "there exists / there is",
+    77
+   ],
+   [
+    "unique",
+    15
+   ],
+   [
+    "for all / any / every / each",
+    165
+   ],
+   [
+    "such that",
+    140
+   ],
+   [
+    "satisfying / with",
+    52
+   ],
+   [
+    "is called / is said to be / we say",
+    185
+   ],
+   [
+    "cites another result [cite:]",
+    30
+   ],
+   [
+    "refers to a label [ref:]",
+    61
+   ],
+   [
+    "not / no / does not",
+    43
+   ],
+   [
+    "at most / at least / finitely many",
+    16
+   ],
+   [
+    "in particular",
+    14
+   ],
+   [
+    "where … (late definition)",
+    114
+   ],
+   [
+    "respectively",
+    16
+   ]
+  ],
+  "setup": [
+   [
+    "then … (conclusion marker)",
+    2
+   ],
+   [
+    "if and only if / iff",
+    0
+   ],
+   [
+    "the following are equivalent / hold",
+    0
+   ],
+   [
+    "there exists / there is",
+    7
+   ],
+   [
+    "unique",
+    0
+   ],
+   [
+    "for all / any / every / each",
+    4
+   ],
+   [
+    "such that",
+    6
+   ],
+   [
+    "satisfying / with",
+    6
+   ],
+   [
+    "is called / is said to be / we say",
+    0
+   ],
+   [
+    "cites another result [cite:]",
+    0
+   ],
+   [
+    "refers to a label [ref:]",
+    6
+   ],
+   [
+    "not / no / does not",
+    2
+   ],
+   [
+    "at most / at least / finitely many",
+    0
+   ],
+   [
+    "in particular",
+    2
+   ],
+   [
+    "where … (late definition)",
+    1
+   ],
+   [
+    "respectively",
+    0
+   ]
+  ],
+  "notation": [
+   [
+    "then … (conclusion marker)",
+    3
+   ],
+   [
+    "if and only if / iff",
+    0
+   ],
+   [
+    "the following are equivalent / hold",
+    0
+   ],
+   [
+    "there exists / there is",
+    8
+   ],
+   [
+    "unique",
+    1
+   ],
+   [
+    "for all / any / every / each",
+    12
+   ],
+   [
+    "such that",
+    6
+   ],
+   [
+    "satisfying / with",
+    3
+   ],
+   [
+    "is called / is said to be / we say",
+    6
+   ],
+   [
+    "cites another result [cite:]",
+    3
+   ],
+   [
+    "refers to a label [ref:]",
+    10
+   ],
+   [
+    "not / no / does not",
+    4
+   ],
+   [
+    "at most / at least / finitely many",
+    4
+   ],
+   [
+    "in particular",
+    6
+   ],
+   [
+    "where … (late definition)",
+    8
+   ],
+   [
+    "respectively",
+    0
+   ]
+  ],
+  "open": [
+   [
+    "then … (conclusion marker)",
+    19
+   ],
+   [
+    "if and only if / iff",
+    2
+   ],
+   [
+    "the following are equivalent / hold",
+    1
+   ],
+   [
+    "there exists / there is",
+    8
+   ],
+   [
+    "unique",
+    1
+   ],
+   [
+    "for all / any / every / each",
+    19
+   ],
+   [
+    "such that",
+    8
+   ],
+   [
+    "satisfying / with",
+    4
+   ],
+   [
+    "is called / is said to be / we say",
+    0
+   ],
+   [
+    "cites another result [cite:]",
+    0
+   ],
+   [
+    "refers to a label [ref:]",
+    3
+   ],
+   [
+    "not / no / does not",
+    3
+   ],
+   [
+    "at most / at least / finitely many",
+    3
+   ],
+   [
+    "in particular",
+    0
+   ],
+   [
+    "where … (late definition)",
+    5
+   ],
+   [
+    "respectively",
+    0
+   ]
+  ]
+ },
+ "inside_examples": {
+  "assertion|then … (conclusion marker)": [
+   [
+    "0708.2512",
+    "Let $d$ be a natural number with $d \\geq 2$ and suppose that a polynomial map $f \\in \\mathrm{Poly}_d$ has no multiple fixed point. ‖ Then we have $\\sum_{\\zeta \\in \\mathrm{Fix}(f)} \\frac{1…$."
+   ],
+   [
+    "0708.2512",
+    "Let $\\lambda$ be an element of $V_d$. ‖ Then $S_d(\\lambda)$ is discrete in $\\mathbb{P}^{d-2}$. ‖ Moreover we always have $\\mathrm{mult}_{\\zeta_0}(\\varphi_1,…,\\var…$ for any $\\zeta_0 \\in S_d(\\lambda)$."
+   ]
+  ],
+  "assertion|not / no / does not": [
+   [
+    "0708.2512",
+    "Let $d$ be a natural number with $d \\geq 2$ and suppose that a polynomial map $f \\in \\mathrm{Poly}_d$ has no multiple fixed point. ‖ Then we have $\\sum_{\\zeta \\in \\mathrm{Fix}(f)} \\frac{1…$."
+   ],
+   [
+    "1309.3267",
+    "If $(S_1,S_2,S_3)$ is a triple of adjacent labelled tiles in Figure [ref:f.righttile], not all of which are contained in $T_0$, then the $S_i$ form a touching triple, unless $|S_1|=|S_2|=|S_3|=1$, in which case the $S_i$'s are pairwise intersecting squares."
+   ]
+  ],
+  "assertion|where … (late definition)": [
+   [
+    "1309.3267",
+    "For each $k \\in \\mathbb{Z}_+$, there is a unique function $g_k : \\mathbb{Z}^2 \\rightarrow \\mathbb{Z…$ such that $& g_k(x + (0,-2k)) = g_k(x) + (-k,k-1) \\…$, and $& g_k(x) = \\frac{1}{2} |x_1| (|x_1| - 1)…$, where $T_k := \\{ x \\in \\mathbb{Z}^2 : \\max \\{ |…$."
+   ],
+   [
+    "1504.04132",
+    "For each $p \\in (1, \\infty)$ there is a constant $C_p > 0$ such that for all $f \\in L^1(\\mathbb{R}^2) \\cap L^p(\\mathbb…$ $\\lVert  \\sup_{n_1, n_2\\in\\mathbb{Z}}  |\\…$ where $R_{n_1, n_2} = A_{n_1} \\times A_{n_2}$."
+   ]
+  ],
+  "assertion|if and only if / iff": [
+   [
+    "1309.3267",
+    "$A \\in S_2$ is integer superharmonic if and only if either $A \\leq A_C$ for some circle $C \\in \\mathcal{B}$, or $\\operatorname{trace}(A)\\leq 0$."
+   ],
+   [
+    "1506.07375",
+    "Let $E, F \\in \\mathbf{SH}(k)$ be compact and suppose that $k$ is of finite 2-étale cohomological dimension and characteristic zero. ‖ Then $E, F$ are isomorphic invertible objects if and only if $ME, MF$ are."
+   ]
+  ],
+  "assertion|for all / any / every / each": [
+   [
+    "0708.2512",
+    "Let $\\lambda$ be an element of $V_d$. ‖ Then $S_d(\\lambda)$ is discrete in $\\mathbb{P}^{d-2}$. ‖ Moreover we always have $\\mathrm{mult}_{\\zeta_0}(\\varphi_1,…,\\var…$ for any $\\zeta_0 \\in S_d(\\lambda)$."
+   ],
+   [
+    "0708.2512",
+    "For any $\\mathbb{I} = \\{I_1,…,I_l\\} \\in \\mathfrak…$ and for generic $\\alpha \\in E_d(\\mathbb{I})$, we have $\\mathrm{mult}_{E_d(\\mathbb{I})}(\\varphi_…$."
+   ]
+  ],
+  "assertion|refers to a label [ref:]": [
+   [
+    "0708.2512",
+    "The assertion ([ref:en.mt5]) in Main Theorem [ref:mthm.1] holds."
+   ],
+   [
+    "0708.2512",
+    "The assertion ([ref:en.mt7]) in Main Theorem [ref:mthm.1] holds."
+   ]
+  ],
+  "assertion|such that": [
+   [
+    "1309.3267",
+    "If $A \\in S_2$ satisfies $A \\geq \\mathbf{0}$, then there exists $g : \\mathbb{Z}^2 \\rightarrow \\mathbb{Z}$ such that $\\Delta g(x) \\geq 0 <TXT1> g(x) = \\frac{1…$ for all $x \\in \\mathbb{Z}^2$."
+   ],
+   [
+    "1309.3267",
+    "There is a $C > 0$ such that, if $u : \\mathbb{Z}^2 \\rightarrow \\mathbb{R}$, $u(x) \\geq 0$, and $\\Delta u(x) \\leq 1$, then $u(x) \\leq C (u(0) + |x|^2)$."
+   ]
+  ],
+  "assertion|there exists / there is": [
+   [
+    "1309.3267",
+    "If $A \\in S_2$ satisfies $A \\geq \\mathbf{0}$, then there exists $g : \\mathbb{Z}^2 \\rightarrow \\mathbb{Z}$ such that $\\Delta g(x) \\geq 0 <TXT1> g(x) = \\frac{1…$ for all $x \\in \\mathbb{Z}^2$."
+   ],
+   [
+    "1309.3267",
+    "There is a $C > 0$ such that, if $u : \\mathbb{Z}^2 \\rightarrow \\mathbb{R}$, $u(x) \\geq 0$, and $\\Delta u(x) \\leq 1$, then $u(x) \\leq C (u(0) + |x|^2)$."
+   ]
+  ],
+  "assertion|unique": [
+   [
+    "1309.3267",
+    "For each $k \\in \\mathbb{Z}_+$, there is a unique function $g_k : \\mathbb{Z}^2 \\rightarrow \\mathbb{Z…$ such that $& g_k(x + (0,-2k)) = g_k(x) + (-k,k-1) \\…$, and $& g_k(x) = \\frac{1}{2} |x_1| (|x_1| - 1)…$, where $T_k := \\{ x \\in \\mathbb{Z}^2 : \\max \\{ |…$."
+   ],
+   [
+    "1602.03438",
+    "For every $\\mu\\in\\operatorname{{Val}}$ there exist unique $\\mu_j$, $j=0,…,n$, with $\\mu_j\\in\\operatorname{{Val}}_j$ for every $j$, such that $\\mu=\\sum_{j=0}^n \\mu_j$. ‖ In other words $\\operatorname{{Val}}=\\bigoplus_{j=0,…,n}…$."
+   ]
+  ],
+  "assertion|satisfying / with": [
+   [
+    "1309.3267",
+    "If $A \\in S_2$ satisfies $A \\geq \\mathbf{0}$, then there exists $g : \\mathbb{Z}^2 \\rightarrow \\mathbb{Z}$ such that $\\Delta g(x) \\geq 0 <TXT1> g(x) = \\frac{1…$ for all $x \\in \\mathbb{Z}^2$."
+   ],
+   [
+    "1309.3267",
+    "For each $k \\in \\mathbb{Z}_+$, the Laplacian $\\Delta g_k$ satisfies $& \\Delta g_k(x + (0,2k)) = \\Delta g_k(x …$."
+   ]
+  ],
+  "assertion|respectively": [
+   [
+    "1810.03672",
+    "We have the toric blending parametrizations $[w \\beta]_{\\mathscr{A}} &: {\\mathbb{C}}^…$ such that $X_{{\\mathscr{A}},w}$ and $Y_{{\\mathscr{A}},w}$ are the Zariski closures of the images in ${\\mathbb{P}}^{s-1}$ and $({\\mathbb{C}}^*)^s$ respectively."
+   ],
+   [
+    "2107.09942",
+    "Consider the real-analytic time parametrization $\\sigma(t)=(\\lambda_h(t),\\Lambda_h(t))$ and the domain $\\Pi_A$ defined in [ref:eq:separatrixParametriza] and [ref:def:PiA] respectively. ‖ Then, $\\Lambda_h(t)$ has only one zero in $\\overline{\\Pi_A}$ at $t=0$."
+   ]
+  ],
+  "assertion|the following are equivalent / hold": [
+   [
+    "1309.3267",
+    "If $(C_0,C_1,C_2,C_3) \\in \\mathcal{B}^4$ is a proper Descartes quadruple and we write $C_i = (c_i, c_i z_i)$, $v_{ij} = v(C_i,C_j)$, and $a_{ij} = a(C_i,C_j)$, then the following hold."
+   ],
+   [
+    "2108.12785",
+    "The following conditions are equivalent: (i) ${\\mathbb W}$ is of curvature $\\leq 0$. ‖ (ii) There is an exact sequence $0\\rightarrow V\\rightarrow {\\mathbb W}\\ri…$, where ${\\mathbb M}$ is of curvature $0$ and $V$ is finite dimensional over $\\mathbf{Q}_p$."
+   ]
+  ],
+  "assertion|at most / at least / finitely many": [
+   [
+    "1406.6416",
+    "The simplicial complex $<TXT1>(<TXT2>_{g,1})$ is weakly Cohen-Macaulay with $wCM(<TXT1>(<TXT2>_{g,1}))\\geq (g-2)/2$. ‖ In particular, $|<TXT1>(<TXT2>_{g,1})|$ is at least $(g-4)/2$-connected."
+   ],
+   [
+    "1707.02643",
+    "For each $B$ of size at most $t-1$, the family $\\mathcal{G}:=\\mathcal{F}_{B}^{B}$ is free of the hypergraph obtained from $\\mathcal{H}$ by removing $|B|$ vertices out of its kernel."
+   ]
+  ],
+  "assertion|cites another result [cite:]": [
+   [
+    "1502.01141",
+    "(Joyce-Song, Lemma 8.4 of [cite:js]) Let $\\mathcal{F}_{U}$, $n\\gg0$ be the same as in Theorem [ref:seidel thomas twist lemm], then for any $u\\in U$, we have $hd(T_{n}(\\mathcal{F}_{u}))=max(hd(\\mathc…$."
+   ],
+   [
+    "1610.04424",
+    "([cite:hirsch]) Let $C$ be a curve of genus $2k-1$ and gonality $k$ such that the point $W^1_k(C)$ consists of a reduced single point. ‖ Then $b_{k-1,1}(C,\\omega_C)=k-1$."
+   ]
+  ],
+  "assertion|in particular": [
+   [
+    "1406.6416",
+    "The simplicial complex $<TXT1>(<TXT2>_{g,1})$ is weakly Cohen-Macaulay with $wCM(<TXT1>(<TXT2>_{g,1}))\\geq (g-2)/2$. ‖ In particular, $|<TXT1>(<TXT2>_{g,1})|$ is at least $(g-4)/2$-connected."
+   ],
+   [
+    "1509.07711",
+    "There is a positive measure $\\nu$ on $V$ such that $S=\\pi^*(\\nu)$. ‖ In particular, $S$ is closed."
+   ]
+  ],
+  "assertion|is called / is said to be / we say": [
+   [
+    "2007.04924",
+    "Applying $K^0(-)$ to the data defining an ${\\mathcal H}$-schober yields a functor $K^0(-):\\operatorname{Schob}({\\mathcal H}…$ which we call the \"decategorification\" functor."
+   ],
+   [
+    "2009.03492",
+    "(CB) The map $\\Theta: G_-/K_-\\rightarrow G_{+}/K_{+}$ is a Lie group isomorphism, and is called the Cayley transform of the Rota-Baxter operator $\\mathfrak{B}$."
+   ]
+  ],
+  "definition|then … (conclusion marker)": [
+   [
+    "1811.02461",
+    "Let $n\\geq m\\geq 1$ and $J\\subset\\Lambda_\\infty(m,n)^\\sharp$. ‖ We enlarge $J$ to the poset $\\underline{J} := \\rho\\in\\Lambda_\\infty(m…$. ‖ Note that, if $S$ is a slice, then $\\underline{S}\\setminus S$ consists only of degenerate paracyclic simplices."
+   ],
+   [
+    "1911.01242",
+    "Let $\\mathbb{X}$ be a ncns. ‖ Then $\\mathcal{P} \\in \\operatorname{\\mathsf{VB…$ is a local right progenerator of $\\mathbb{X}$ if $\\operatorname{\\mathsf{add}}(\\mathcal{P}_…$ for all $x \\in X$."
+   ]
+  ],
+  "definition|if and only if / iff": [],
+  "definition|for all / any / every / each": [
+   [
+    "0708.2512",
+    "For any $\\lambda = (\\lambda_1,…, \\lambda_d)\\in V_…$, we put $T_d(\\lambda) &:= \\{(\\zeta_1: … : \\zeta_{…$."
+   ],
+   [
+    "0708.2512",
+    "Let $\\lambda$ be an element of $V_d$. ‖ For each $\\mathbb{I}=\\{I_1,…,I_l\\} \\in \\mathfrak{I…$, we define the subset $E_d(\\mathbb{I})$ of $\\mathbb{P}^{d-2}$ by $E_d(\\mathbb{I}) := \\{ (\\zeta_1:…:\\zeta_{…$."
+   ]
+  ],
+  "definition|such that": [
+   [
+    "1508.02032",
+    "Let $V$ and $V_1$ be two $G$-representations equipped with nondegenerate $G$-invariant inner product such that the group actions are continuous. ‖ Definitions [ref:itp] and [ref:hf] apply."
+   ],
+   [
+    "1602.03438",
+    "Let $\\Phi:\\mathcal{K}^n\\rightarrow\\mathcal{K}…$ be an operator. ‖ We say that $\\Phi$ satisfies a volume constraint (VC) if there are constants $c_\\Phi,C_\\Phi>0$ such that $c_\\Phi V_n(K)\\leq V_n(\\Phi(K))\\leq C_\\Ph…$."
+   ]
+  ],
+  "definition|refers to a label [ref:]": [
+   [
+    "0708.2512",
+    "We put $Q_d(\\lambda)  := \\{ (\\zeta_1,…,\\zeta_d) …$, and denote by $G$ the projection map $G : \\mathrm{Poly}_d \\rightarrow \\mathrm{…$, where $\\mathrm{Aut}(\\mathbb{C})$ and its action on $\\mathrm{Poly}_d$ are those defined in ([ref:eq.1.1])."
+   ],
+   [
+    "1406.6416",
+    "Recall from [ref:collared] that for the pair $(<TXT1>_{g,1},c)$, we defined $<TXT1>_p(<TXT2>_{g,1})$ to be the set of $p$-tuples of disjoint collared embedded cores. ‖ Let $X_p= (<TXT1>\\mathrm{Diff}^{\\delta}(<TXT2…$"
+   ]
+  ],
+  "definition|where … (late definition)": [
+   [
+    "0708.2512",
+    "We put $Q_d(\\lambda)  := \\{ (\\zeta_1,…,\\zeta_d) …$, and denote by $G$ the projection map $G : \\mathrm{Poly}_d \\rightarrow \\mathrm{…$, where $\\mathrm{Aut}(\\mathbb{C})$ and its action on $\\mathrm{Poly}_d$ are those defined in ([ref:eq.1.1])."
+   ],
+   [
+    "1607.08880",
+    "A Landau-Ginzburg model is a pair $(Y,w)$, where ‖ 1. $Y$ is a smooth complex quasi-projective variety with trivial canonical bundle $K_Y$; ‖ 2. $w\\colon Y\\rightarrow {\\mathbb A} ^1$ is a morphism with a compact critical locus $\\operatorname{crit}(w)\\subset Y$"
+   ]
+  ],
+  "definition|satisfying / with": [
+   [
+    "1602.03438",
+    "Let $\\Phi:\\mathcal{K}^n\\rightarrow\\mathcal{K}…$ be an operator. ‖ We say that $\\Phi$ satisfies a volume constraint (VC) if there are constants $c_\\Phi,C_\\Phi>0$ such that $c_\\Phi V_n(K)\\leq V_n(\\Phi(K))\\leq C_\\Ph…$."
+   ],
+   [
+    "1710.08780",
+    "We say that $A$ satisfies the Eichler condition relative to $R$ if no simple component of $A$ is isomorphic to a totally definite quaternion algebra."
+   ]
+  ],
+  "definition|not / no / does not": [
+   [
+    "1710.08780",
+    "We say that $A$ satisfies the Eichler condition relative to $R$ if no simple component of $A$ is isomorphic to a totally definite quaternion algebra."
+   ],
+   [
+    "1803.02716",
+    "A function $W \\in C^{\\infty}(\\mathbf{R})$ is a double-well potential if: ‖ 1. $W$ is non-negative and vanishes precisely at $\\pm 1$; ‖ 2. $W$ satisfies $W'(0) = 0$, $t W'(t) < 0$ for $|t| \\in (0,1)$, and $W''(0) \\not = 0$; ‖ 3. $W''(\\pm 1) =2$; ‖ 4. $W(t) = W("
+   ]
+  ],
+  "definition|is called / is said to be / we say": [
+   [
+    "1309.3267",
+    "We say that two partial odometers $h_1$ and $h_2$ are compatible if $h_2-h_1=c$ on $T(h_1) \\cap T(h_2)$ for some constant $c$, which we call the offset constant for the pair $(h_1,h_2)$, or if $T(h_1)\\cap T(h_2)=\\varnothing$."
+   ],
+   [
+    "1406.6416",
+    "A simplicial complex $K$ is called ${\\mathit{weakly}}$ ${\\mathit{Cohen}-\\mathit{Macaulay}}$ of dimension $n$ and it is denoted by ${\\mathit{w}}\\mathit{CM}(\\mathit{K})\\geq …$ if it is $(n-1)$-connected and the link of any $p$-simplex is $(n-p-2)$-connected."
+   ]
+  ],
+  "definition|there exists / there is": [
+   [
+    "1602.03438",
+    "Let $\\Phi:\\mathcal{K}^n\\rightarrow\\mathcal{K}…$ be an operator. ‖ We say that $\\Phi$ satisfies a volume constraint (VC) if there are constants $c_\\Phi,C_\\Phi>0$ such that $c_\\Phi V_n(K)\\leq V_n(\\Phi(K))\\leq C_\\Ph…$."
+   ],
+   [
+    "1707.02643",
+    "For $p \\in (0,1)$ and a monotone function $f:\\{0,1\\}^n \\rightarrow \\{0,1\\}$, we say that $f$ is $(s,\\epsilon)$-capturable with respect to $\\mu_p$ if there exists a set $J \\subset [n]$ of size $\\leq s$ such that $\\mu_{p}[f_{J\\rightarrow\\overline{0}}]:= …$."
+   ]
+  ],
+  "definition|respectively": [
+   [
+    "2101.12186",
+    "The $0$- and $1$-cusps of ${\\overline F}_M^\\mathrm{BB}$ are the zero- and one-dimensional boundary components, respectively. ‖ They are, respectively, in bijection with $\\Gamma$-orbits of rank $1$ and $2$ primitive isotropic lattices $I\\subset M^\\perp$."
+   ]
+  ],
+  "definition|the following are equivalent / hold": [],
+  "definition|cites another result [cite:]": [
+   [
+    "1810.03672",
+    "Garcia-Puente and Sottile [cite:SG] define the tautological map $\\tau_{\\mathscr{A}} : \\mathbb{P}^{s -1} \\…$, where ${\\mathbb{P}}({\\mathbb{C}}\\oplus M_{\\math…$ is the projective space of ${\\mathbb{C}}\\oplus M_{\\mathbb{C}} \\simeq…$."
+   ]
+  ],
+  "definition|in particular": [
+   [
+    "1607.08880",
+    "For each $i$ define the endomorphism $T\\colon H_{i}(M,V_b)\\rightarrow H_{i}(M,…$ as $T=\\mathrm{id} +L_{i-1}\\partial _{i}$ and the endomorphism $T\\colon H_i(M)\\rightarrow H_i(M)$ as $T=\\mathrm{id}$. ‖ (In particular $T=\\mathrm{id}$ on $H_0(M,V_b)$.)"
+   ]
+  ],
+  "definition|unique": [
+   [
+    "2101.12186",
+    "Let $L_{K3}:=I I_{3,19}=H^{\\oplus 3}\\oplus E_…$ be a fixed copy of the unique even unimodular lattice of signature $(3,19)$."
+   ],
+   [
+    "2101.12186",
+    "The $\\lambda$-family of a Type III Kulikov surface $X_0$ with ordered toric model is the unique germ $\\mathcal{X}\\rightarrow S_\\lambda$ of the universal smoothing (Prop. [ref:smooth-sing]) of the gluing family $\\mathcal{X}_0\\rightarrow \\Delta_\\lambda$."
+   ]
+  ],
+  "definition|at most / at least / finitely many": [
+   [
+    "2111.12660",
+    "Given a compact subset $\\Sigma$ of $\\mathbb{R}$, we call $\\Sigma$ a compact finite union of intervals if $\\Sigma$ is nonempty, contains finitely many connected components, and has no isolated points."
+   ],
+   [
+    "2505.00943",
+    "A topological space $X$ has dimension at most $d$, written $\\dim(X)\\leq d$, if for every closed subspace $K\\subseteq X$, every continuous map $f:K\\rightarrow\\mathbb S^r$ to a sphere of dimension $r\\geq d$ extends to a continuous map $X\\rightarrow\\mathbb S^r$."
+   ]
+  ],
+  "setup|satisfying / with": [
+   [
+    "1708.05648",
+    "i. $F$ satisfies the ellipticity condition ([ref:second-derivative1]). ‖ i. The second derivative of $F$ is non-negative $F''(x)\\geq 0 <TXT1>~[0,\\infty)$. ‖ i. $F$ satisfies the following integrability condition $\\int_1^\\infty F''(t)\\ln(t) dt=\\mathfrak{…$."
+   ],
+   [
+    "2004.00523",
+    "For each branch point $v \\in S$, there exists a rank $r$ toric vector bundle $\\mathcal{E}(v)$ over $X_v$ whose cone complex satisfies the slope conditions in Definition [ref:def:class_C]"
+   ]
+  ],
+  "setup|refers to a label [ref:]": [
+   [
+    "1708.05648",
+    "i. $F$ satisfies the ellipticity condition ([ref:second-derivative1]). ‖ i. The second derivative of $F$ is non-negative $F''(x)\\geq 0 <TXT1>~[0,\\infty)$. ‖ i. $F$ satisfies the following integrability condition $\\int_1^\\infty F''(t)\\ln(t) dt=\\mathfrak{…$."
+   ],
+   [
+    "2004.00523",
+    "For each branch point $v \\in S$, there exists a rank $r$ toric vector bundle $\\mathcal{E}(v)$ over $X_v$ whose cone complex satisfies the slope conditions in Definition [ref:def:class_C]"
+   ]
+  ],
+  "setup|there exists / there is": [
+   [
+    "2004.00523",
+    "For each branch point $v \\in S$, there exists a rank $r$ toric vector bundle $\\mathcal{E}(v)$ over $X_v$ whose cone complex satisfies the slope conditions in Definition [ref:def:class_C]"
+   ],
+   [
+    "2007.04924",
+    "Except when otherwise specified we assume $\\sum_i b_i=0$. ‖ It is easy to see that the latter condition is equivalent to the assumption that there exists $h\\in N^\\ast$ such that $\\forall i:\\langle h,a_i\\rangle = 1$."
+   ]
+  ],
+  "setup|for all / any / every / each": [
+   [
+    "2004.00523",
+    "For each branch point $v \\in S$, there exists a rank $r$ toric vector bundle $\\mathcal{E}(v)$ over $X_v$ whose cone complex satisfies the slope conditions in Definition [ref:def:class_C]"
+   ]
+  ],
+  "setup|such that": [
+   [
+    "2007.04924",
+    "Except when otherwise specified we assume $\\sum_i b_i=0$. ‖ It is easy to see that the latter condition is equivalent to the assumption that there exists $h\\in N^\\ast$ such that $\\forall i:\\langle h,a_i\\rangle = 1$."
+   ]
+  ],
+  "setup|not / no / does not": [],
+  "setup|in particular": [
+   [
+    "2004.00523",
+    "All polyhedral decompositions in this paper are assumed to be regular; in particular, they are integral and toric."
+   ]
+  ],
+  "setup|then … (conclusion marker)": [],
+  "setup|where … (late definition)": [],
+  "notation|for all / any / every / each": [
+   [
+    "2502.03028",
+    "Two colours $i$ and $j$ are said to be distant if $\\lverti-j\\lvert>1$. ‖ Given a colour $i$ and a diagram $\\psi$, we say that $i$ is distant from $\\psi$ if for each $j$-strand (resp.$j$-dot) in $\\psi$, we have $\\lverti-j\\lvert>1$ (resp.$j\\neq i,i+1$)."
+   ]
+  ],
+  "notation|where … (late definition)": [],
+  "notation|there exists / there is": [
+   [
+    "2502.03028",
+    "Following on [ref:term:foam_isotopy], we say that two dots in a diagram are isotopic if there exists an isotopic diagram in which the two dots are next to each other. ‖ Similarly, a dot and a strand, or two strands, can be isotopic."
+   ]
+  ],
+  "notation|such that": [],
+  "notation|is called / is said to be / we say": [
+   [
+    "2101.12186",
+    "In the book [cite:friedman1983the-biration], M0, M1, M2 modifications are called Type 0, 1, 2 modifications, but we find this to conflict with the already existing usage of the word \"Type.\""
+   ],
+   [
+    "2502.03028",
+    "A strand labelled by a colour $i$ is called an $i$-strand and a region shaded with a colour $i$ is called an $i$-shading."
+   ]
+  ],
+  "notation|not / no / does not": [],
+  "notation|unique": [],
+  "notation|in particular": [],
+  "notation|cites another result [cite:]": [
+   [
+    "1811.02461",
+    "Following Section 1.1.4 in [cite:Lur17], we denote the $\\infty$-category of (small) stable $\\infty$-categories and exact functors between them by $\\Cat_\\infty^{\\Ex}$."
+   ],
+   [
+    "2101.12186",
+    "In the book [cite:friedman1983the-biration], M0, M1, M2 modifications are called Type 0, 1, 2 modifications, but we find this to conflict with the already existing usage of the word \"Type.\""
+   ]
+  ],
+  "notation|then … (conclusion marker)": [
+   [
+    "1811.02461",
+    "Given a cover $\\F'\\covers\\n$ and a subset $f\\subset \\n$, we introduce a new cover $\\coveradj{\\F'} f := \\{f\\}\\cup f'\\in\\F'{f…$ by adding the element $f$ and then removing the redundant elements of $\\F'$. ‖ We then have a refinement $\\F'\\refines\\coveradj{\\F'} f$"
+   ]
+  ],
+  "notation|satisfying / with": [],
+  "notation|refers to a label [ref:]": [
+   [
+    "2007.04924",
+    "From now on we will consider $K^0(\\bar{{\\mathcal S}}^\\ast)$ for $\\ast\\in \\{c,f\\}$ as objects in the category $\\operatorname{KS}_{{\\mathbb Z}[H]}(X(T),…$ via Observation [ref:obs:stab] and the decomposition [ref:eq:times]."
+   ],
+   [
+    "2502.03028",
+    "Following on [ref:term:foam_isotopy], we say that two dots in a diagram are isotopic if there exists an isotopic diagram in which the two dots are next to each other. ‖ Similarly, a dot and a strand, or two strands, can be isotopic."
+   ]
+  ],
+  "notation|at most / at least / finitely many": [],
+  "open|then … (conclusion marker)": [
+   [
+    "1309.3267",
+    "If $\\mathcal{T}$ is a primitive, regular, hexagonal tiling of $\\mathbb{Z}^2$ by $90^\\circ$ symmetric tiles, then $\\mathcal{T} = T_C + L_C + v$ for some $C \\in \\mathcal{B}$ and some $v \\in \\mathbb{Z}^2$."
+   ],
+   [
+    "1607.08880",
+    "Assume that $(Y,w)$ is a Landau-Ginzburg model of Fano type. ‖ Then for every $p,q$ there are equalities $h^{p,q}(Y,w)=f^{p,q}(Y,w)=i^{p,q}(Y,w)$."
+   ]
+  ],
+  "open|refers to a label [ref:]": [
+   [
+    "1810.03672",
+    "For which polytopes $P$ do there exist weights $(w_m)_{m \\in \\mathcal{A}}$ so that [ref:eq:linear-precision] is satisfied?"
+   ],
+   [
+    "1810.03672",
+    "The only lattice polytopes with strict linear precision are the Bézier simploids described in Proposition [ref:exampleprop]."
+   ]
+  ],
+  "open|for all / any / every / each": [
+   [
+    "0708.2512",
+    "Give a combinatorial proof of the fact that for any $\\lambda\\in V_d$ and for any $t$, the number $c_t(\\lambda)$ defined above is a non-negative integer. ‖ Note that the proof given in this paper is not combinatorial."
+   ],
+   [
+    "1607.08880",
+    "Assume that $(Y,w)$ is a Landau-Ginzburg model of Fano type. ‖ Then for every $p,q$ there are equalities $h^{p,q}(Y,w)=f^{p,q}(Y,w)=i^{p,q}(Y,w)$."
+   ]
+  ],
+  "open|not / no / does not": [
+   [
+    "0708.2512",
+    "Give a combinatorial proof of the fact that for any $\\lambda\\in V_d$ and for any $t$, the number $c_t(\\lambda)$ defined above is a non-negative integer. ‖ Note that the proof given in this paper is not combinatorial."
+   ],
+   [
+    "1707.02643",
+    "Let $d<k\\leq\\frac{d}{d+1}n$, and let $\\mathcal{F} \\subseteq {{[n]}\\choose{k}}$ be a family that does not contain a $d$-simplex. ‖ Then $|\\mathcal{F}|\\leq {{n-1}\\choose{k-1}}$, with equality if and only if $\\mathcal{F}$ is a $(1,1)$-star."
+   ]
+  ],
+  "open|if and only if / iff": [
+   [
+    "1508.02032",
+    "$D(\\eta, t)$ appears as a subrepresentation of $D(\\chi, z)|_{U(p-1,q)}$ if and only if $(\\chi, z)$ and $(\\eta, t)$ satisfy the GGP interlacing relation."
+   ],
+   [
+    "1707.02643",
+    "Let $d<k\\leq\\frac{d}{d+1}n$, and let $\\mathcal{F} \\subseteq {{[n]}\\choose{k}}$ be a family that does not contain a $d$-simplex. ‖ Then $|\\mathcal{F}|\\leq {{n-1}\\choose{k-1}}$, with equality if and only if $\\mathcal{F}$ is a $(1,1)$-star."
+   ]
+  ],
+  "open|where … (late definition)": [
+   [
+    "1607.08880",
+    "In the above mirror situation for each $p,q$ we have the equality $f^{p,q}(Y,w)=h^{p,n-q}(X)$, where $h^{p,q}(X)$'s are the usual Hodge numbers for $X$."
+   ],
+   [
+    "2401.04000",
+    "Let $k \\geq 2$. ‖ Then there exists a constant $c_k > k$ such that for any $\\boldsymbol{\\varepsilon} \\in \\{\\pm 1\\}^k$, we have $\\#\\{ \\boldsymbol{\\gamma} \\in [0,T]^k : 0…$ as $T \\rightarrow \\infty$, where $\\langle \\boldsymbol{\\varepsilon}, \\bolds…$."
+   ]
+  ],
+  "open|such that": [
+   [
+    "2005.02821",
+    "Can one develop a similar theory for $A(G,\\Omega)$ with general (symmetric) $2$-cocycle $\\Omega$? ‖ What are the conditions on $\\Omega$ that guarantee the existence of a weight inverse $\\omega$ such that $\\Gamma(\\omega)\\Omega=\\omega\\otimes\\omega$?"
+   ],
+   [
+    "2401.04000",
+    "Let $k \\geq 2$. ‖ Then there exists a constant $c_k > k$ such that for any $\\boldsymbol{\\varepsilon} \\in \\{\\pm 1\\}^k$, we have $\\#\\{ \\boldsymbol{\\gamma} \\in [0,T]^k : 0…$ as $T \\rightarrow \\infty$, where $\\langle \\boldsymbol{\\varepsilon}, \\bolds…$."
+   ]
+  ],
+  "open|there exists / there is": [
+   [
+    "1607.08880",
+    "Assume that $(Y,w)$ is a Landau-Ginzburg model of Fano type. ‖ Then for every $p,q$ there are equalities $h^{p,q}(Y,w)=f^{p,q}(Y,w)=i^{p,q}(Y,w)$."
+   ],
+   [
+    "1810.03672",
+    "For which polytopes $P$ do there exist weights $(w_m)_{m \\in \\mathcal{A}}$ so that [ref:eq:linear-precision] is satisfied?"
+   ]
+  ],
+  "open|unique": [
+   [
+    "1610.04424",
+    "Let $C$ be a curve of genus $g$ and non-maximal gonality $3\\leq k \\leq \\frac{g+1}{2}$. ‖ Assume $W^1_k(C)=\\{A\\}$ is a reduced single point and $A$ is the unique line bundle of degree at most $g-1$ achieving the Clifford index. ‖ Then $b_{g-k,1}(C,\\omega_C)=g-k"
+   ]
+  ],
+  "open|at most / at least / finitely many": [
+   [
+    "1610.04424",
+    "Let $C$ be a curve of genus $g$ and non-maximal gonality $3\\leq k \\leq \\frac{g+1}{2}$. ‖ Assume $W^1_k(C)=\\{A\\}$ is a reduced single point and $A$ is the unique line bundle of degree at most $g-1$ achieving the Clifford index. ‖ Then $b_{g-k,1}(C,\\omega_C)=g-k"
+   ]
+  ],
+  "open|satisfying / with": [
+   [
+    "1903.09490",
+    "A globally generated vector bundle on a compact complex manifold satisfies the formal principle."
+   ]
+  ],
+  "open|the following are equivalent / hold": []
+ },
+ "words": {
+  "n": 10532,
+  "median": 14,
+  "p90": 30,
+  "max": 168
+ },
+ "prose_sentences": 32398,
+ "context": [
+  [
+   "notation intro (Let / Denote / Write …)",
+   2239,
+   98
+  ],
+  [
+   "prose definition (we say / is called …)",
+   1126,
+   94
+  ],
+  [
+   "definition by formula (:=)",
+   862,
+   76
+  ],
+  [
+   "convention",
+   526,
+   97
+  ],
+  [
+   "fix",
+   141,
+   58
+  ]
+ ],
+ "context_examples": {
+  "notation intro (Let / Denote / Write …)": [
+   [
+    "0708.2512",
+    "We denote by $m(f,\\zeta)$ the fixed-point multiplicity of $f$ at $\\zeta\\in\\mathrm{Fix}(f)$."
+   ],
+   [
+    "0708.2512",
+    "Let $C$ be an algebraic variety of dimension $k$ in $\\mathbb{P}^n$."
+   ],
+   [
+    "0708.2512",
+    "Let $C,C'$ be algebraic varieties in $\\mathbb{P}^n$ with $\\dim C =k$ and $\\dim C' = k'$, and $C_1,…, C_r$ the irreducible components of $C\\cap C'$."
+   ],
+   [
+    "0708.2512",
+    "Let $\\lambda$ be an element of $V_d$, which is fixed throughout this section."
+   ]
+  ],
+  "definition by formula (:=)": [
+   [
+    "0708.2512",
+    "Under the above notation, he considered the map $\\overline{\\Psi}^N_d := \\prod_{n=1}^N\\Psi…$."
+   ],
+   [
+    "0708.2512",
+    "For $d \\geq 2$, we put $\\mathrm{Poly}_d := \\{f \\in \\mathbb{C}[z]…$."
+   ],
+   [
+    "0708.2512",
+    "We put $\\mathrm{Fix}(f) := \\{ z \\in \\mathbb{C} |…$ for $f \\in \\mathrm{Poly}_d$, where $\\mathrm{Fix}(f)$ is considered counted with multiplicity."
+   ],
+   [
+    "0708.2512",
+    "We put $\\Lambda_d :=\\{(\\lambda_1,… ,\\lambda_d)\\i…$, $\\widetilde{\\Lambda}_d := \\Lambda_d / \\ma…$ and $\\operatorname{pr}: \\Lambda_d \\rightarrow…$."
+   ]
+  ],
+  "convention": [
+   [
+    "0708.2512",
+    "In this section, we give three examples which illustrate the calculation of $\\#(\\Phi_d^{-1}(\\bar{\\lambda}))$ in Main Theorem [ref:mthm.3]."
+   ],
+   [
+    "0708.2512",
+    "In this section, we describe the detailed program of the proof of the main theorems."
+   ],
+   [
+    "0708.2512",
+    "In this section we start proving the main theorems."
+   ],
+   [
+    "0708.2512",
+    "In this section we give an outline of determining the cardinality of the set $S_d(\\lambda)$ defined in Definition [ref:df.2.2] for each $\\lambda \\in V_d$."
+   ]
+  ],
+  "prose definition (we say / is called …)": [
+   [
+    "1309.3267",
+    "When this holds, we say that the matrix $A$ is integer superharmonic, and we call $g$ an integer superharmonic representative for $A$."
+   ],
+   [
+    "1309.3267",
+    "We call an integer superharmonic representative with this property an odometer for $A_C$."
+   ],
+   [
+    "1309.3267",
+    "If $T$ is a set of squares $s_x$, we call $T$ a tile if the set $I(T)&:=\\bigcup_{s_x\\in T}\\bar s_x\\subset…$ is a topological disk."
+   ],
+   [
+    "1309.3267",
+    "In curvature coordinates, this bijection is given by $(p,q) \\mapsto (q^2, 1, 2 pq)$ and the circles are called the Ford circles."
+   ]
+  ],
+  "fix": [
+   [
+    "0708.2512",
+    "We fix our notation first, which is valid throughout Sections [ref:sec.5] and [ref:sec.6]."
+   ],
+   [
+    "1406.6416",
+    "Let us fix a $\\nu$-structure on $S^{2n-1}$, then one can define the moduli space of highly connected bordism as [cite:galatius2012stable] denoted by $\\mathcal{N}^\\nu(S^{2n-1})$."
+   ],
+   [
+    "1502.01141",
+    "We fix a compact spin manifold $X$ of even dimension and a (Hermitian) complex vector bundle $(E,h)\\rightarrow X$."
+   ],
+   [
+    "1502.01141",
+    "We fix a compact spin manifold $X$ of even dimension and a Hermitian complex vector bundle $(E,h)\\rightarrow X$."
+   ]
+  ]
+ },
+ "refs_in_kept_units": [
+  [
+   "ref, kind unknown from label",
+   480
+  ],
+  [
+   "ref to an equation",
+   286
+  ],
+  [
+   "ref to a statement / definition",
+   220
+  ],
+  [
+   "cite (external result)",
+   148
+  ],
+  [
+   "ref to a section",
+   38
+  ]
+ ],
+ "units_opening_with_link": 13,
+ "units_opening_with_link_examples": [
+  [
+   "1512.07573",
+   "proposition",
+   "These equivalences assemble into levelwise simplicial equivalences $\\Decbot{({S_•}\\mathcal A)} \\simeq \\mathb…$ $\\Dectop{({S_•}\\mathcal A)} \\simeq \\mathb…$."
+  ],
+  [
+   "1705.01034",
+   "corollary",
+   "This yields a map of varieties $\\Phi \\colon X_T(\\mathbb{F}) \\rightarrow …$, which is independent of the choices made in the propagation procedure (the starting vertex and the directions of propagation"
+  ],
+  [
+   "1802.02089",
+   "lemma",
+   "It results that $\\bar{\\bar \\gamma} = \\bar \\gamma$."
+  ],
+  [
+   "1802.02089",
+   "proposition",
+   "It results that $\\liminf_{r \\rightarrow 0^+} \\frac{\\|u\\|_…$."
+  ],
+  [
+   "1802.02089",
+   "lemma",
+   "It results that $\\liminf_{r \\rightarrow 0^+} \\frac{r^{N-1…$."
+  ]
+ ],
+ "titles": [
+  [
+   "other title",
+   334
+  ],
+  [
+   "named result",
+   111
+  ],
+  [
+   "cited source in title",
+   31
+  ]
+ ],
+ "title_examples": [
+  [
+   "0708.2512",
+   "proposition",
+   "Fixed point theorem"
+  ],
+  [
+   "1406.6416",
+   "theorem",
+   "Thurston"
+  ],
+  [
+   "1410.4511",
+   "theorem",
+   "{[B]}"
+  ],
+  [
+   "1410.4511",
+   "theorem",
+   "{[BCE][CTX]}"
+  ],
+  [
+   "1410.4511",
+   "theorem",
+   "{[CTX][B]}"
+  ],
+  [
+   "1506.07375",
+   "theorem",
+   "Motivic Hurewicz Theorem; see Theorem thm:hurewicz"
+  ]
+ ],
+ "footnotes": {
+  "footnotes": 262,
+  "papers with footnotes": 49,
+  "footnotes that define notation": 19
+ },
+ "footnote_examples": [
+  [
+   "1511.02418",
+   "As notation suggests, this does not depend on $R^+$."
+  ],
+  [
+   "1511.02418",
+   "Here, we use that $R^+\\subset R$ is bounded."
+  ],
+  [
+   "1511.02418",
+   "Cf.~\\cite[Corollary 3.6]{oort-zink} in the case where $R$ is the perfection of a noetherian strictly henselian ring $R^\\prime$ and $G$ is defined over $R^\\prime$."
+  ],
+  [
+   "1511.02418",
+   "So far, we were only using the case $L=\\mathbb Q_p$, and did not include this in the notation."
+  ],
+  [
+   "1706.03645",
+   "The notions of dimension of an object is defined in any rigid SM category (see \\cite{EGNO}), and is by definition an element of $\\End(\\triv)$. In our case it is just a complex numb"
+  ]
+ ]
+}
