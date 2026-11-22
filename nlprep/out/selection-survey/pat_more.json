@@ -1,0 +1,101 @@
+{
+ "kept_sentences": 10532,
+ "ctx_sentences": 31177,
+ "unmatched": 1318,
+ "unmatched_heads": {
+  "sentence starts with a verb": 81,
+  "quoted/other": 453,
+  "X is/are": 212,
+  "The/A/Any": 214,
+  "By … / preposition": 210,
+  "formula first": 38,
+  "Write/Denote/Set": 108,
+  "If/Then/Suppose": 2
+ },
+ "top_overlaps": [
+  [
+   "Q2+Q4",
+   307
+  ],
+  [
+   "H1+H8",
+   272
+  ],
+  [
+   "E5+Q2",
+   260
+  ],
+  [
+   "C1+Q2",
+   249
+  ],
+  [
+   "C1+Q4",
+   248
+  ],
+  [
+   "C1+C5",
+   246
+  ],
+  [
+   "C2+C5",
+   239
+  ],
+  [
+   "C4+C5",
+   225
+  ],
+  [
+   "C5+H4",
+   216
+  ],
+  [
+   "C4+E3",
+   193
+  ],
+  [
+   "C6+E5",
+   154
+  ],
+  [
+   "H1+H2",
+   153
+  ]
+ ],
+ "anaphora_openings": {
+  "here": 61,
+  "there": 278,
+  "it": 41,
+  "this": 41,
+  "these": 15,
+  "such": 5
+ },
+ "anaphora_units": 401,
+ "sentences_with_2plus_quantifiers": 756,
+ "quantifier_pairs": [
+  [
+   "Q2+Q4",
+   193
+  ],
+  [
+   "Q1+Q4",
+   63
+  ],
+  [
+   "Q2+Q5",
+   61
+  ],
+  [
+   "Q2+Q9",
+   36
+  ],
+  [
+   "Q4+Q8",
+   34
+  ],
+  [
+   "Q2+Q4+Q8",
+   30
+  ]
+ ]
+}

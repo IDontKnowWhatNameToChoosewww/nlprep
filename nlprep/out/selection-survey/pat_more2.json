@@ -1,0 +1,70 @@
+{
+ "kept_sentences": 10532,
+ "unmatched_sentences": 1318,
+ "units": 3918,
+ "units_first_sentence_unmatched": 561,
+ "units_all_sentences_unmatched": 292,
+ "bare_subject_no_formula": [
+  54,
+  [
+   [
+    "0708.2512",
+    "The degree of the branched covering map (REF394) defined in Proposition REF395 is equal to the right hand side of the eq"
+   ],
+   [
+    "1309.3267",
+    "The Laplacian agrees with its continuum analogue on quadratic polynomials, is linear, and it monotone."
+   ],
+   [
+    "1309.3267",
+    "The set of integer superharmonic matrices is topologically closed."
+   ],
+   [
+    "1406.6416",
+    "The pushing collar map is a group homomorphism MATH139 so that the image of MATH140 lies in the subgroup of MATH141 cons"
+   ]
+  ]
+ ],
+ "adjunct_first": [
+  126,
+  [
+   [
+    "1506.07375",
+    "In the above situation, if MATH280 (or MATH281) is an equivalence of categories, and the MATH282-structure on MATH283 is"
+   ],
+   [
+    "1506.07375",
+    "In fact for MATH451 we have MATH452 and MATH453 detects zero objects."
+   ],
+   [
+    "1506.07375",
+    "In the above situation, if MATH1343 is countably compact then so is MATH1344."
+   ]
+  ]
+ ],
+ "imperative_first": [
+  100,
+  [
+   [
+    "0708.2512",
+    "Note that MATH268 gives the equivalent information as MATH269."
+   ],
+   [
+    "0708.2512",
+    "Note that the equality MATH273 always holds by definition."
+   ],
+   [
+    "0708.2512",
+    "Note that the proof given in this paper is not combinatorial."
+   ]
+  ]
+ ],
+ "anaphora": {
+  "here": 61,
+  "it": 41,
+  "this": 41,
+  "these": 15,
+  "such": 5
+ },
+ "two_quantifier_sentences": 756
+}

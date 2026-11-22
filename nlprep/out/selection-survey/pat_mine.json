@@ -1,0 +1,1510 @@
+{
+ "n_kept": 11023,
+ "n_ctx": 3329,
+ "patterns": [
+  {
+   "code": "H1",
+   "name": "Let X be (a/an) N.",
+   "gloss": "变量引入：X 属于类型 N",
+   "kept": 1553,
+   "ctx": 979,
+   "papers": 97,
+   "examples": [
+    [
+     "1809.03803",
+     "prose",
+     "Let $I$ be the identity matrix of size $|\\Gamma| \\times |\\Gamma|$ and let $A$ be the diagonal $|\\Gamma| \\times |\\Gamma|$ matrix such that $(Av)_{\\gamma} = |\\gamma| v_{\\gamma}$."
+    ],
+    [
+     "1702.02560",
+     "theorem",
+     "Let $(R, {\\mathfrak m}, k)$ be a local ring of dimension $d$ such that $2$ is invertible in $R$."
+    ],
+    [
+     "2012.12019",
+     "prose",
+     "Let $S_{p}$ be a unitary section of $(L_{p}, h_{p})$ which is parallel with respect to $\\nabla^{L_{p}}$ along the curve $[0, 1]\\ni u\\mapsto uZ$ for $|Z|\\leq 4\\varepsilon_{0}$."
+    ]
+   ]
+  },
+  {
+   "code": "H2",
+   "name": "Let X ∈ Y / Let X ⊂ Y / Let X ≥ c.",
+   "gloss": "变量引入：范围写在公式里",
+   "kept": 554,
+   "ctx": 272,
+   "papers": 85,
+   "examples": [
+    [
+     "2412.01216",
+     "prose",
+     "Let $c\\in {\\mathcal C}(X,X)$."
+    ],
+    [
+     "2305.02246",
+     "theorem",
+     "let $(\\mathcal{X},f,\\mathcal{L})$, $S$ and $\\mathcal{Y}$ be all defined over a number field $\\mathbb{K}$."
+    ],
+    [
+     "2112.14562",
+     "lemma",
+     "Let $0<\\varrho,\\eta<1$, $t>0$, and $g\\in G$."
+    ]
+   ]
+  },
+  {
+   "code": "H3",
+   "name": "Let N X be …  (Let a group G …)",
+   "gloss": "名词在前、公式作同位语",
+   "kept": 6,
+   "ctx": 3,
+   "papers": 7,
+   "examples": [
+    [
+     "2008.02221",
+     "proposition",
+     "Let the assumptions of Lemma [ref:bass.l2] hold and $\\mathop{SL}_{n-1}(A)=\\mathop{E}_{n-1} (A…$."
+    ],
+    [
+     "1801.01389",
+     "lemma",
+     "Let A be defined as in [ref:eq:defA] and let $\\Phi_p$ and $=_p$ such that $|\\Phi_p| \\leq C$ and $|=_p| \\leq C |p|^{-2}$."
+    ],
+    [
+     "1709.09637",
+     "theorem",
+     "Let the parameters $\\tau_* < \\beta \\leq d$ be those proved to exist for that family in ([ref:be_d_exist])."
+    ]
+   ]
+  },
+  {
+   "code": "H4",
+   "name": "Suppose (that) …  / Assume (that) …",
+   "gloss": "假设",
+   "kept": 541,
+   "ctx": 0,
+   "papers": 78,
+   "examples": [
+    [
+     "1410.4511",
+     "lemma",
+     "Assume $\\dim Z\\leq 3$ if $k$ has char $p>0$."
+    ],
+    [
+     "1709.09637",
+     "theorem",
+     "Assume that $\\mathscr{F}(\\mathbb{Q},G)$ and the families $(\\mathscr{L}_j(X))_{X \\geq 1}$ for $j=1,…, s$, satisfy Condition [ref:KM_condition_composed]."
+    ],
+    [
+     "2112.14562",
+     "proposition",
+     "Suppose there exist $x_1\\in X_{\\eta}$ and $F\\subset B_\\mathfrak{r}(0,\\eta^2)$, containing $0$, so that $&\\mathcal F:=\\{\\exp(w)x_1: w\\in F\\}\\subs…$, for some $D\\geq 1$."
+    ]
+   ]
+  },
+  {
+   "code": "H5",
+   "name": "Fix X.  / Fix a/an N X.",
+   "gloss": "固定一个对象",
+   "kept": 66,
+   "ctx": 130,
+   "papers": 64,
+   "examples": [
+    [
+     "2112.14562",
+     "prose",
+     "Fix $r\\in J_\\mathrm{cpt}$ as above, and consider the set of $r' \\in J_\\mathrm{cpt}$ so that and $\\gamma_r=\\gamma_{r'}$."
+    ],
+    [
+     "1508.02032",
+     "prose",
+     "Fix a standard positive root system in $\\Delta(\\mathfrak{g}_{\\mathbb C}, i \\math…$, i.e., the positive roots are $\\{ e_i- e_j \\mid i < j \\}$."
+    ],
+    [
+     "1708.05648",
+     "prose",
+     "Fix $\\mathcal{S}\\subset \\mathcal{S}^k_\\epsilo…$."
+    ]
+   ]
+  },
+  {
+   "code": "H6",
+   "name": "Given X, …",
+   "gloss": "带参数的前提",
+   "kept": 111,
+   "ctx": 16,
+   "papers": 34,
+   "examples": [
+    [
+     "1811.02461",
+     "definition",
+     "Given two covers $\\F'$ and $\\F$ of $n$, we say that $\\F'$ is a refinement of $\\F$ if for every $f'\\in\\F'$ there is an $f\\in\\F$ with $f'\\subseteq f$."
+    ],
+    [
+     "2502.03028",
+     "prose",
+     "Given a linear \\textsf rsm $\\mathtt{S}=(\\mathcal{B};\\mathtt{R},\\math…$ and an esp-order $\\succ$, we say \"$\\succ$\\nobreakdash-tameness\" to refer to $\\succ^+$\\nobreakdash-tame\\-ness."
+    ],
+    [
+     "2106.09220",
+     "proposition",
+     "Given numbers $a$, $b$, $\\alpha$, $\\beta$, and $\\sigma_0$ in Proposition [ref:prop:inner1], we further assume that $a \\in [\\sigma_0+\\varepsilon_0,\\min\\{N-4,…$."
+    ]
+   ]
+  },
+  {
+   "code": "H7",
+   "name": "Under the assumptions of [ref] / In the setting of [ref] / With notation as above",
+   "gloss": "引用前文设定",
+   "kept": 42,
+   "ctx": 2,
+   "papers": 31,
+   "examples": [
+    [
+     "2103.00377",
+     "proposition",
+     "Keep the notation of Proposition [ref:prop:iBAW-levi] and assume that Hypothesis [ref:Hypo-quasi-isolated] (b) holds for $(\\mathbf{G},F)$ and $\\ell$."
+    ],
+    [
+     "1711.08665",
+     "theorem",
+     "Under the above assumptions, $\\Lambda$ is automatically mixing (and even Bernoulli)."
+    ],
+    [
+     "2304.00124",
+     "lemma",
+     "Under Convention [ref:C:Akmn], $\\{ \\beta(\\kappa) , \\beta(\\varkappa) \\} =…$ as functions on $B^s_{ A}$ and $B^s_{ A}\\cap H^\\infty$, respectively."
+    ]
+   ]
+  },
+  {
+   "code": "H8",
+   "name": "… and let X be …  (second Let in a sentence)",
+   "gloss": "同句内连续引入",
+   "kept": 470,
+   "ctx": 152,
+   "papers": 74,
+   "examples": [
+    [
+     "1905.12404",
+     "lemma",
+     "Let $n>0$ and let $\\sigma$ be the bijection given in Lemma [ref:lemma:conjCharacterizati]."
+    ],
+    [
+     "2209.02607",
+     "prose",
+     "Let $\\mathcal{L}_0$ be a relational signature, let ${\\mathbf M}$ be an ultrahomogeneous $\\mathcal{L}_0$-structure with universe $M$ and let $\\Gamma = \\operatorname{Aut}({\\mathbf M})$."
+    ],
+    [
+     "2012.12019",
+     "prose",
+     "Let $(X,\\vartheta)$ be a Hermitian manifold and let $(L,h)$ be a Hermitian holomorphic line bundle on $X$."
+    ]
+   ]
+  },
+  {
+   "code": "H9",
+   "name": "…, and set/put X := …",
+   "gloss": "在假设里顺带定义",
+   "kept": 32,
+   "ctx": 35,
+   "papers": 33,
+   "examples": [
+    [
+     "2404.14628",
+     "lemma",
+     "Let $k\\in\\mathbb{N}$ and write $\\tau_k$ for the $k$-th divisor function."
+    ],
+    [
+     "1707.02643",
+     "lemma",
+     "Let $C<k<n/C$, and set $\\epsilon= \\max (e^{-k/C},C\\frac{k}{n} )$."
+    ],
+    [
+     "1808.01468",
+     "lemma",
+     "Let $\\xi \\in Q^{\\vee}$, and set $\\mathbb{B}:=\\{ \\psi \\in \\mathbb{B}^{\\fra…$."
+    ]
+   ]
+  },
+  {
+   "code": "C1",
+   "name": "Then P.",
+   "gloss": "结论",
+   "kept": 1437,
+   "ctx": 17,
+   "papers": 96,
+   "examples": [
+    [
+     "1707.02643",
+     "proposition",
+     "Then $\\mu(\\mathcal{F}_{h})\\leq C\\epsilon^{r}$."
+    ],
+    [
+     "1705.01034",
+     "proposition",
+     "Then there exists a dg-algebra isomorphism $\\varphi:(\\widetilde\\mathcal{A}_G, \\widet…$, which restricts to the identity on $\\Lambda_G \\subseteq \\widetilde\\mathcal{A…$."
+    ],
+    [
+     "2008.02221",
+     "corollary",
+     "Then every ${\\hat A}$-automorphism $\\frac{ \\operatorname{{Hol}} (X)}{{\\hat I…$ with Jacobian 1 extends to a holomorphic automorphism of $X$."
+    ]
+   ]
+  },
+  {
+   "code": "C2",
+   "name": "If P, then Q.",
+   "gloss": "条件句",
+   "kept": 473,
+   "ctx": 29,
+   "papers": 84,
+   "examples": [
+    [
+     "1509.07711",
+     "lemma",
+     "If the constant $N$ is large enough, then we have for every $s\\geq 1$ $\\int_{\\alpha\\in\\mathbb{A}} G_{\\alpha,N}^…$."
+    ],
+    [
+     "2006.04872",
+     "proposition",
+     "If $\\eta \\in {\\mathcal O}_{\\vec{k}}(X)$ is not $\\vec{k}$-prime then there exists a $\\vec{k}$-prime $\\mu$ such that $\\eta <_{\\vec{k}} \\mu$."
+    ],
+    [
+     "2502.03028",
+     "lemma",
+     "If $(f,g)$ is $\\mathsf{S}$\\nobreakdash-confluent, then $\\Gamma[f,g]$ is $\\mathsf{S}$\\nobreakdash-confluent."
+    ]
+   ]
+  },
+  {
+   "code": "C3",
+   "name": "If P, Q.  (no then)",
+   "gloss": "条件句（省略 then）",
+   "kept": 61,
+   "ctx": 13,
+   "papers": 38,
+   "examples": [
+    [
+     "1602.03438",
+     "prose",
+     "If $\\mathcal{A}$ is a topological space, we say that $\\varphi:\\mathcal{K}^n\\rightarrow\\mathcal…$ is continuous, if it is continuous with respect to the Hausdorff topology on $\\mathcal{K}^n$."
+    ],
+    [
+     "2209.02607",
+     "prose",
+     "If $x$ is a branch point, the cardinal $|\\hat{x}|$ is called the order of $x$."
+    ],
+    [
+     "2108.12785",
+     "proposition",
+     "If $W_1,W_2$ are banachs, so is $W$."
+    ]
+   ]
+  },
+  {
+   "code": "C4",
+   "name": "Q if P.  / Q whenever P.",
+   "gloss": "条件后置",
+   "kept": 735,
+   "ctx": 382,
+   "papers": 98,
+   "examples": [
+    [
+     "2505.00943",
+     "lemma",
+     "1. $g_n(2) \\leq g_n(k)$ for $2\\leq k \\leq n-1$ with equality if and only if $(n,k)\\in \\{(6,3), (7,3), (9,4)\\}$."
+    ],
+    [
+     "1512.07573",
+     "taller",
+     "A simplicial map $F: Y \\rightarrow X$ is called a right fibration if it is cartesian on all bottom face maps $d_\\bot$."
+    ],
+    [
+     "2010.02884",
+     "prose",
+     "Let $\\tilde{\\rho}(x,\\xi)>0$ be a strictly positive smooth function on ${\\mathbb{R}}^{2n}$, which is equal to $\\rho(x,\\xi)=(\\|x\\|^2+\\|\\xi\\|^2)^{-1/2}$ if $\\rho\\leq 1$."
+    ]
+   ]
+  },
+  {
+   "code": "C5",
+   "name": "X is N / X is ADJ.",
+   "gloss": "系表断言",
+   "kept": 1460,
+   "ctx": 273,
+   "papers": 98,
+   "examples": [
+    [
+     "1511.02418",
+     "prose",
+     "We say that $\\phi$ is acceptable if it satisfies the conditions of Definition 6.2 of [cite:shin-igusa]."
+    ],
+    [
+     "2302.09603",
+     "theorem",
+     "If $L$ is irreducible in ${\\mathbb Q}(t)[\\theta]$, then for any $p>n$ operator $L$ has a $p$-adic Frobenius structure."
+    ],
+    [
+     "2101.12186",
+     "theorem",
+     "Then maximal cones of $\\mathfrak{F}_R$ and $D$ are the same."
+    ]
+   ]
+  },
+  {
+   "code": "C6",
+   "name": "X has/admits/satisfies P.",
+   "gloss": "动词断言",
+   "kept": 816,
+   "ctx": 67,
+   "papers": 96,
+   "examples": [
+    [
+     "2004.00523",
+     "definition",
+     "A tropical Lagrangian multi-section $\\mathbb{L}\\in\\mathscr{S}_{n+1,n}$ is called simple if $G_0(\\mathbb{L})$ has no minimal cycles."
+    ],
+    [
+     "1706.03645",
+     "proposition",
+     "The indecomposable injective objects $Q_{\\lambda}$ in the category $\\operatorname{Rep}(S_{\\infty})$ satisfy:"
+    ],
+    [
+     "2107.09942",
+     "proposition",
+     "There exists $\\kappa_0>0$ such that for any $\\kappa \\geq \\kappa_0$, the fixed point equation $Z^{\\mathrm{u}}_0 = {\\mathcal{F}}[Z^{\\mat…$ has a solution $Z^{\\mathrm{u}}_0 \\in \\mathcal{X}_{\\times…$."
+    ]
+   ]
+  },
+  {
+   "code": "C7",
+   "name": "We have X.  / One has X.",
+   "gloss": "公式断言",
+   "kept": 65,
+   "ctx": 0,
+   "papers": 25,
+   "examples": [
+    [
+     "2412.01216",
+     "lemma",
+     "Then we have $\\limsup_{n\\rightarrow \\infty}\\langle c^n…$."
+    ],
+    [
+     "2103.15360",
+     "lemma",
+     "We have $|\\int \\sigma^{p-1} \\rho Z_k^{n+1}|=o(Q)+…$."
+    ],
+    [
+     "0708.2512",
+     "proposition",
+     "Then we have $\\sum_{\\zeta \\in \\mathrm{Fix}(f)} \\frac{1…$."
+    ]
+   ]
+  },
+  {
+   "code": "C8",
+   "name": "X.  (bare formula sentence)",
+   "gloss": "整句就是公式",
+   "kept": 19,
+   "ctx": 0,
+   "papers": 5,
+   "examples": [
+    [
+     "1905.12404",
+     "lemma",
+     "$\\Sigma_\\sigma=(\\sigma,1,{\\mathcal{O}}_X,…$"
+    ],
+    [
+     "2211.08409",
+     "proposition",
+     "$\\operatorname{diagram}$"
+    ],
+    [
+     "2305.02246",
+     "lemma",
+     "$s_n(f)=\\beta(f)b(f)\\chi_{p(f)}^{n}+o(\\ch…$."
+    ]
+   ]
+  },
+  {
+   "code": "C9",
+   "name": "In particular, …  / Moreover, … / Furthermore, …",
+   "gloss": "附加结论",
+   "kept": 505,
+   "ctx": 11,
+   "papers": 87,
+   "examples": [
+    [
+     "1907.09403",
+     "proposition",
+     "Furthermore, $f_\\varepsilon$ is real valued and Lipschitz on $(-\\infty,\\sup_{B_{r}}u_\\varepsilon]$ for every $r<1$."
+    ],
+    [
+     "2202.05496",
+     "theorem",
+     "In particular, $\\mathcal{G}_{r,s}$ is a finite-length $\\mathcal{M}(p)$-module in $\\mathcal{C}_{\\mathcal{M}(p)}^0$."
+    ],
+    [
+     "2006.04872",
+     "proposition",
+     "Furthermore, this occurs exactly when $\\mu$ leaves and ends on the same boundary component."
+    ]
+   ]
+  },
+  {
+   "code": "C10",
+   "name": "Consequently / Hence / Therefore / Thus …",
+   "gloss": "推论连接",
+   "kept": 57,
+   "ctx": 0,
+   "papers": 29,
+   "examples": [
+    [
+     "2311.17537",
+     "lemma",
+     "Consequently, we have $w^i(\\alpha,A)=w^i(\\alpha_n,\\tilde A^{(n)…$."
+    ],
+    [
+     "2203.13885",
+     "theorem",
+     "Thus, $\\widehat{{\\mathfrak g}}_{\\operatorname{c…$ admits a unique t-structure making $i_*$ t-exact."
+    ],
+    [
+     "1512.07573",
+     "taller",
+     "Hence a monomorphism is essentially an equivalence from $X$ onto some connected components of $Y$."
+    ]
+   ]
+  },
+  {
+   "code": "C11",
+   "name": "P implies Q.",
+   "gloss": "蕴含",
+   "kept": 22,
+   "ctx": 3,
+   "papers": 16,
+   "examples": [
+    [
+     "2008.02221",
+     "definition",
+     "Since $N_X C_j$ is trivial, the existence of $\\omega$ implies the existence of a volume form on $C_j$."
+    ],
+    [
+     "2112.14562",
+     "prose",
+     "Define $t$ by $T=e^{(D-D_0)t}$, and let $T_1$ be so that $T\\geq T_1$ implies $t\\geq t_0$."
+    ],
+    [
+     "2108.12785",
+     "corollary",
+     "The sign of the curvature determines the sign of the height: (a) curvature $0$ implies height $0$; (b) curvature $<0$ implies height $>0$; (c) curvature $> 0$ implies height $\\leq 0$."
+    ]
+   ]
+  },
+  {
+   "code": "Q1",
+   "name": "For every/each/all/any X, P.",
+   "gloss": "全称量词（句首）",
+   "kept": 400,
+   "ctx": 4,
+   "papers": 73,
+   "examples": [
+    [
+     "1604.07644",
+     "theorem",
+     "For all $d \\geq 30$, $N_d > \\frac{\\sqrt{d}}{2}$."
+    ],
+    [
+     "2302.09603",
+     "lemma",
+     "For any $\\mathbf{u}\\geq0$ we denote $\\ell(\\mathbf{u})=\\#\\{i: u_i>0\\}$, the size of the support of $\\mathbf{u}$."
+    ],
+    [
+     "1904.09434",
+     "theorem",
+     "For any $\\epsilon>0$ and if $M^*$ is sufficiently large $\\lim_{r\\rightarrow 0^+} \\frac{|Z\\cap  <T…$."
+    ]
+   ]
+  },
+  {
+   "code": "Q2",
+   "name": "… for every/each/all/any X.",
+   "gloss": "全称量词（句尾或句中）",
+   "kept": 1171,
+   "ctx": 164,
+   "papers": 96,
+   "examples": [
+    [
+     "2008.02221",
+     "theorem",
+     "Suppose that the restriction of the $G$-action to $\\kappa^{-1} (p)$ is transitive for every $p\\in P$."
+    ],
+    [
+     "1901.04848",
+     "definition",
+     "3. For any $E\\in\\mathcal D$, there exists a collection of real numbers $\\phi_1>\\phi_2>…>\\phi_n$ and a sequence of triangles $\\TFILTB E A n$ with $A_i \\in \\mathcal P(\\phi_i)$."
+    ],
+    [
+     "1504.04132",
+     "theorem",
+     "Then there is a constant $C_p > 0$ such that for all $f \\in L^1(\\mathbb{R}^2) \\cap L^p(\\mathbb…$ $\\lVert  \\mathcal{O}(  \\mathcal{F}^{-1}({…$."
+    ]
+   ]
+  },
+  {
+   "code": "Q3",
+   "name": "For X ∈ Y / For X ≥ c, P.",
+   "gloss": "公式给出范围",
+   "kept": 78,
+   "ctx": 2,
+   "papers": 40,
+   "examples": [
+    [
+     "1809.03803",
+     "lemma",
+     "For $S^{1/u} \\leq N$, we have $\\|\\tilde{m}_{N}\\tilde{\\Xi}_{N}^S\\|_{\\inf…$."
+    ],
+    [
+     "1610.04424",
+     "proposition",
+     "For $1 \\leq i \\leq g-2k+1$, we choose general pairs of points $(x_i,y_i)$ on $C$ and let $[D]\\in \\overline{\\mathcal{M}}_{2g-2k+1}$ be the nodal curve obtained by glueing $x_i$ to $y_i$."
+    ],
+    [
+     "1808.01468",
+     "corollary",
+     "For $x \\in W$, the following equality holds: $& \\mathop{gch}\\nolimits V_{x}^{-}(\\lambd…$."
+    ]
+   ]
+  },
+  {
+   "code": "Q4",
+   "name": "There exists/is (a/an) X such that P.",
+   "gloss": "存在",
+   "kept": 811,
+   "ctx": 51,
+   "papers": 90,
+   "examples": [
+    [
+     "1911.01242",
+     "theorem",
+     "There exists a Morita equivalence $\\operatorname{diagram}$ such that the diagram $\\operatorname{diagram}$ is \"commutative\" (here we follow the notation of Remark [ref:R:Pseudocommutative])."
+    ],
+    [
+     "2305.02246",
+     "proposition",
+     "Assume that there exists $t_1\\in S^0$ such that there is no algebraic curve $Z\\subset S^0$ passing through $t_1$ such that $Z$ is $J_k$-stable."
+    ],
+    [
+     "2103.15360",
+     "lemma",
+     "For the $Z_i^a$ defined in [ref:eq:Z], there exist some constants $\\gamma^a=\\gamma^a(n)>0$ such that $\\int U_i^{p-1}Z_{i}^aZ_{i}^b=\\begin{grid…$"
+    ]
+   ]
+  },
+  {
+   "code": "Q5",
+   "name": "There exists/is (a/an) X …  (no such that)",
+   "gloss": "存在（无 such that）",
+   "kept": 534,
+   "ctx": 22,
+   "papers": 83,
+   "examples": [
+    [
+     "1905.12404",
+     "lemma",
+     "Let $M\\in \\operatorname{GL}_{n^2}(R)$ be a matrix such that there exists $A\\in \\operatorname{GL}_n(K)$ satisfying $M={\\mathcal{M}}^{\\operatorname{par}}_{A,…$."
+    ],
+    [
+     "2103.00377",
+     "proposition",
+     "(ii) There exists a blockwise $\\operatorname{Lin}_{\\ell'}(\\widetilde{L}…$-equivariant bijection $\\tilde f:\\operatorname{IBr}\\nolimits(\\wi…$."
+    ],
+    [
+     "2011.07716",
+     "proposition",
+     "Let $R'$ be an $R$-algebra and suppose there is an $R$-algebra homomorphism $\\varphi{\\colon}S\\rightarrow R'$."
+    ]
+   ]
+  },
+  {
+   "code": "Q6",
+   "name": "… a unique X …  / … exactly one …",
+   "gloss": "唯一性",
+   "kept": 162,
+   "ctx": 28,
+   "papers": 57,
+   "examples": [
+    [
+     "2101.12186",
+     "theorem",
+     "There is a unique semifan $\\mathfrak{F}_R$ for which ${\\overline F}_{2d}^{\\mathfrak{F}_R}$ is the normalization of ${\\overline F}_{2d}^R$."
+    ],
+    [
+     "2111.12660",
+     "definition",
+     "If $\\Sigma$ has positive capacity, the supremum is attained for a unique probability measure of minimal energy known as the unweighted equilibrium measure of $\\Sigma$."
+    ],
+    [
+     "1912.05938",
+     "prose",
+     "Such a map is called a developing map and is essentially unique: Any two developing maps differ by post-composition with an element of $G$."
+    ]
+   ]
+  },
+  {
+   "code": "Q7",
+   "name": "For sufficiently large/small X, …",
+   "gloss": "渐近 / 充分大",
+   "kept": 98,
+   "ctx": 23,
+   "papers": 33,
+   "examples": [
+    [
+     "1612.09194",
+     "lemma",
+     "Then, for $\\varepsilon$ sufficiently small, the family of domains $\\Omega^t_\\varepsilon$ for $0\\leq t\\leq \\varepsilon$ satisfies $\\frac{\\partial \\Delta^t_{q}(\\rho_1,\\vare…$."
+    ],
+    [
+     "1801.01389",
+     "proposition",
+     "Let $\\mathcal{G}_N$ be defined as in ([ref:eq:GN]), with $\\ell \\in (0;1/2)$ small enough."
+    ],
+    [
+     "2012.12019",
+     "corollary",
+     "Hence the kernel of $D^{2}_{p}$ is concentrated in degree $0$ for $p$ large enough, i.e., $\\operatorname{Ker} (D^{2}_{p}) = H^{0}(X…$."
+    ]
+   ]
+  },
+  {
+   "code": "Q8",
+   "name": "There is a constant C (depending on …) such that …",
+   "gloss": "常数估计",
+   "kept": 120,
+   "ctx": 2,
+   "papers": 33,
+   "examples": [
+    [
+     "2006.04872",
+     "lemma",
+     "There exists a constant $c>0$ that only depends on the geometry of $X$ so that for any $\\delta >0$, $\\operatorname{Vol}(\\Gamma_{\\delta}) \\geq…$."
+    ],
+    [
+     "1801.01389",
+     "lemma",
+     "Then for every $j \\in \\mathbb{N}$ there exists a constant $C>0$ such that $e^{-B(\\eta)}\\mathcal{K}(\\mathcal{N}_++1)…$"
+    ],
+    [
+     "2309.02107",
+     "proposition",
+     "For every combinatorial bound $\\bar p$, there is a constant $\\Delta=\\Delta_{\\overline p}>1$ such that the following holds."
+    ]
+   ]
+  },
+  {
+   "code": "Q9",
+   "name": "at most / at least / finitely many / infinitely many",
+   "gloss": "计数量词",
+   "kept": 191,
+   "ctx": 24,
+   "papers": 48,
+   "examples": [
+    [
+     "1905.12404",
+     "lemma",
+     "Let $M$ be a smooth complex scheme and let $U$ be an open subset whose complement has codimension at least $2$."
+    ],
+    [
+     "2111.12660",
+     "proposition",
+     "Choose nonnegative integers $n$ and $m$ and a nonzero integer polynomial $R$, and take $Q_0, Q_1, …, Q_m$ to be linearly independent integer polynomials of degree at most $m$."
+    ],
+    [
+     "2505.00943",
+     "corollary",
+     "If $\\Gamma$ is generated by the union of finitely many subgroups $H_j$ with $\\fd(H_j)\\geq d-1$, then $\\fd(\\Gamma\\wr C_d)\\geq d-1$."
+    ]
+   ]
+  },
+  {
+   "code": "Q10",
+   "name": "for some X",
+   "gloss": "存在量词（后置）",
+   "kept": 196,
+   "ctx": 35,
+   "papers": 66,
+   "examples": [
+    [
+     "1711.08665",
+     "theorem",
+     "Let $\\mu$ be an ergodic expanding absolutely continuous invariant probability measure with $d\\mu/d\\operatorname{Leb}\\in L^p$ for some $p>1$."
+    ],
+    [
+     "1801.01389",
+     "proposition",
+     "Let $\\psi_N \\in L^2_s (\\Lambda^N)$ with $\\| \\psi_N \\| = 1$ belong to the spectral subspace of $H_N$ with energies below $E_N + \\zeta$, for some $\\zeta > 0$, i.e."
+    ],
+    [
+     "1805.08538",
+     "definition",
+     "We say that an EFC $\\mathbb{C}$-algebra is finitely presented if it arises as a quotient of $\\mathscr{O}(\\mathbb{C}^n)$ by a finitely generated ideal, for some finite $n$."
+    ]
+   ]
+  },
+  {
+   "code": "Q11",
+   "name": "No X …  / There is no X …",
+   "gloss": "否定存在",
+   "kept": 2,
+   "ctx": 0,
+   "papers": 2,
+   "examples": [
+    [
+     "2101.12186",
+     "corollary",
+     "No Type III stratum of ${\\overline F}_M^R$ contains a complete curve."
+    ],
+    [
+     "1508.02032",
+     "theorem",
+     "No other discrete series occur in $\\mathcal R(U(p,q)^{\\sqrt{\\det^{r-s}}}, \\…$ or $\\mathcal R(U(r,s)^{\\sqrt{\\det^{p-q}}}, \\…$."
+    ]
+   ]
+  },
+  {
+   "code": "E1",
+   "name": "The following are equivalent: (i) … (ii) …",
+   "gloss": "等价条件清单",
+   "kept": 22,
+   "ctx": 0,
+   "papers": 9,
+   "examples": [
+    [
+     "2209.02607",
+     "theorem",
+     "Then the following are equivalent:"
+    ],
+    [
+     "1810.03672",
+     "theorem",
+     "Then the following are equivalent for positive weights $w = (w_j)_{j=1}^s$:"
+    ],
+    [
+     "2101.12186",
+     "theorem",
+     "The following are equivalent:"
+    ]
+   ]
+  },
+  {
+   "code": "E2",
+   "name": "The following hold / conditions …: (a) … (b) …",
+   "gloss": "并列结论清单",
+   "kept": 242,
+   "ctx": 2,
+   "papers": 58,
+   "examples": [
+    [
+     "1901.04848",
+     "proposition",
+     "Then $\\mathcal H_{\\mathcal W}$ has the following properties:"
+    ],
+    [
+     "2209.02607",
+     "corollary",
+     "Then the following hold:"
+    ],
+    [
+     "1902.05321",
+     "lemma",
+     "The following assertions are equivalent:"
+    ]
+   ]
+  },
+  {
+   "code": "E3",
+   "name": "P if and only if Q.  / P iff Q.",
+   "gloss": "充要条件",
+   "kept": 207,
+   "ctx": 12,
+   "papers": 55,
+   "examples": [
+    [
+     "1512.07573",
+     "taller",
+     "Now the upper right-hand square $\\operatorname{diagram}$, for example, will be a pullback if and only if its composite with the first projection is a pullback: $\\operatorname{diagram}$"
+    ],
+    [
+     "1309.3267",
+     "theorem",
+     "$A \\in S_2$ is integer superharmonic if and only if either $A \\leq A_C$ for some circle $C \\in \\mathcal{B}$, or $\\operatorname{trace}(A)\\leq 0$."
+    ],
+    [
+     "1709.09637",
+     "theorem",
+     "Furthermore, there is a field $F$ with $k \\subseteq F \\subseteq L$ such that $F/k$ is cyclic and for any field $E$ with $k \\subseteq E \\subseteq L$, $\\zeta_E(\\rho)=0$ if and only if $F \\subseteq E$."
+    ]
+   ]
+  },
+  {
+   "code": "E4",
+   "name": "P is equivalent to Q.",
+   "gloss": "等价（动词）",
+   "kept": 21,
+   "ctx": 4,
+   "papers": 14,
+   "examples": [
+    [
+     "2310.05756",
+     "theorem",
+     "The Smale conjecture for a lens space is equivalent to the statement that the inclusion of $\\mathcal{T}_{min}(M)$ in $\\mathcal{T}(M)$ is a homotopy equivalence."
+    ],
+    [
+     "2106.09220",
+     "lemma",
+     "For $n = N+1$, [ref:eq:ortho2] is equivalent to $\\dot{\\lambda}(t) + \\frac{3}{2t} \\lambda(…$ on $[t_0,\\infty)$."
+    ],
+    [
+     "2007.04924",
+     "assumption",
+     "It is easy to see that the latter condition is equivalent to the assumption that there exists $h\\in N^\\ast$ such that $\\forall i:\\langle h,a_i\\rangle = 1$."
+    ]
+   ]
+  },
+  {
+   "code": "E5",
+   "name": "(i) …  (a) …  1. …   (item)",
+   "gloss": "条目",
+   "kept": 1451,
+   "ctx": 0,
+   "papers": 77,
+   "examples": [
+    [
+     "2211.08409",
+     "theorem",
+     "2. Fork sliding."
+    ],
+    [
+     "2310.05756",
+     "theorem",
+     "2. For $k=1$, the map $a':[0,1]\\rightarrow\\mathcal{T}$ constructed in Theorem [ref:hair_1] is homotopic rel $\\partial([0,1])$ to the trivial map in $\\pi_1(\\mathcal{T},\\mathcal{T}_{min})$."
+    ],
+    [
+     "1905.12404",
+     "theorem",
+     "2. $(X,D)$ is isomorphic to $(X',D')$, i.e., there exists an isomorphism $\\sigma:X\\stackrel{\\sim}{\\rightarrow} X'$ sending $D$ to $D'$."
+    ]
+   ]
+  },
+  {
+   "code": "E6",
+   "name": "…, where X is …",
+   "gloss": "后置定义",
+   "kept": 446,
+   "ctx": 138,
+   "papers": 91,
+   "examples": [
+    [
+     "2509.03217",
+     "theorem",
+     "Assume that $u$ satisfies the following dynamic semi-convex condition: $\\lambda_{\\operatorname{min}}(D^2u)\\geq -…$, where $\\lambda_{min}(D^2u)$ denotes the minimum eigenvalue of $D^2u$."
+    ],
+    [
+     "2209.02607",
+     "prose",
+     "Let $\\mathcal{L}^*_{\\mathbf X}$ be the signature $\\mathcal{L}_{\\mathbf X} \\sqcup \\set{\\bol…$, where $\\boldsymbol{\\xi}$ is a constant symbol."
+    ],
+    [
+     "2009.03492",
+     "definition",
+     "A groupoid is a pair $(\\mathbb G,M)$, where $M$ is the set of objects and $\\mathbb G$ is the set of arrows, with the structure maps"
+    ]
+   ]
+  },
+  {
+   "code": "E7",
+   "name": "…, respectively.",
+   "gloss": "分别对应",
+   "kept": 76,
+   "ctx": 63,
+   "papers": 54,
+   "examples": [
+    [
+     "1905.12404",
+     "theorem",
+     "Let $(X,D)$ and $(X',D')$ be two smooth projective curves of genus $g\\geq 6$ and $g'\\geq 6$ respectively with set of marked points $D\\subset X$ and $D'\\subset X'$."
+    ],
+    [
+     "1602.03438",
+     "prose",
+     "Throughout the paper we will refer to these properties simply writing (LVC) and (UVC), respectively."
+    ],
+    [
+     "2405.18713",
+     "prose",
+     "Let $\\underline{\\mathbb{C}}^{k} \\rightarrow D$ and $\\underline{\\mathbb{C}} \\rightarrow D$ denote the trivial vector bundle of rank $k$ over $D$ and the trivial line bundle over $D$ respectively."
+    ]
+   ]
+  },
+  {
+   "code": "E8",
+   "name": "… with equality if and only if …",
+   "gloss": "等号成立条件",
+   "kept": 13,
+   "ctx": 0,
+   "papers": 3,
+   "examples": [
+    [
+     "2505.00943",
+     "lemma",
+     "1. $g_n(2) \\leq g_n(k)$ for $2\\leq k \\leq n-1$ with equality if and only if $(n,k)\\in \\{(6,3), (7,3), (9,4)\\}$."
+    ],
+    [
+     "1612.09194",
+     "lemma",
+     "For $0<x\\leq y <1$ we have $I(x,y):=\\int_{0}^{\\mathrm{arcosh} (1/y)}…$, with equality only for $x=y$."
+    ],
+    [
+     "1707.02643",
+     "theorem",
+     "Then $\\min\\{ |\\mathcal{F}_{1}|,…,|\\mathcal{F}_…$, with equality if and only if all the families $\\mathcal{F}_{1},…,\\mathcal{F}_{s}$ are equal to the same $(1,1)$-star."
+    ]
+   ]
+  },
+  {
+   "code": "E9",
+   "name": "Moreover/In addition, if …, then …",
+   "gloss": "加强结论",
+   "kept": 52,
+   "ctx": 1,
+   "papers": 32,
+   "examples": [
+    [
+     "0708.2512",
+     "lemma",
+     "Moreover if $i\\in K_w$, then the fixing subgroup $\\{\\sigma\\in\\mathfrak{S}(\\mathcal{K}(\\lam…$ of $\\zeta$ is a cyclic group whose order divides $g_w$."
+    ],
+    [
+     "2304.00124",
+     "lemma",
+     "Moreover, if $Q$ is $H^s$-equicontinuous, then so too is $Q_{**}$."
+    ],
+    [
+     "1907.09403",
+     "theorem",
+     "In addition, if $n \\leq 9$ then $\\|u\\| _{C^\\alpha(\\overline{B}_{1/2})}\\le…$, where $\\alpha>0$ and $C$ are dimensional constants."
+    ]
+   ]
+  },
+  {
+   "code": "D1",
+   "name": "We say (that) X is ADJ if P.",
+   "gloss": "定义形容词",
+   "kept": 111,
+   "ctx": 169,
+   "papers": 65,
+   "examples": [
+    [
+     "2309.02107",
+     "prose",
+     "We say that a proper rectangle $R$ in $V\\setminus {\\boldsymbol {\\mathfrak B} }^…$ is almost periodic if most of the width of $R$ overflows its iterative lift; more precisely:"
+    ],
+    [
+     "1603.06269",
+     "prose",
+     "We say that ${\\mathcal V}(\\Lambda)$ is very large or acceptable if $\\Lambda$ is."
+    ],
+    [
+     "2001.07080",
+     "prose",
+     "If $\\alpha \\in \\operatorname{Aut}(G)$ and $H$ is a closed subgroup of $G$, we say that $H$ is invariant under $\\alpha$ if $\\alpha(H) \\subseteq H$."
+    ]
+   ]
+  },
+  {
+   "code": "D2",
+   "name": "X is called (a/an) N if P.  / X is said to be ADJ if P.",
+   "gloss": "被动式定义",
+   "kept": 110,
+   "ctx": 287,
+   "papers": 74,
+   "examples": [
+    [
+     "1509.07711",
+     "definition",
+     "Any current $S$ obtained as in Theorem [ref:th_tangent] is called a tangent current to $T$ along the curve $V$."
+    ],
+    [
+     "1905.12404",
+     "prose",
+     "A $K(D)$-twisted parabolic Hitchin pair is called a parabolic Higgs bundle."
+    ],
+    [
+     "2004.00523",
+     "definition",
+     "A toric polyhedral decomposition $\\mathscr{P}$ is said to be regular if there exists a strictly convex multi-valued piecewise linear function $\\varphi\\in H^0(B,\\mathcal{MPL}_{\\mathscr…$."
+    ]
+   ]
+  },
+  {
+   "code": "D3",
+   "name": "We call X (a/an) N (if P).",
+   "gloss": "主动式定义",
+   "kept": 37,
+   "ctx": 146,
+   "papers": 63,
+   "examples": [
+    [
+     "1603.06269",
+     "prose",
+     "We call $\\vartheta$ the Julia invariant of the binary $n$-ic form $f(x,y)$."
+    ],
+    [
+     "2302.09603",
+     "prose",
+     "We call it the simplicial family referring to the shape of the Newton polytope of $g(\\mathbf{x})$."
+    ],
+    [
+     "2101.12186",
+     "definition",
+     "We call these Type II and III boundary components, respectively."
+    ]
+   ]
+  },
+  {
+   "code": "D4",
+   "name": "A/An N is (a/an) M such that/with P.",
+   "gloss": "属加种差",
+   "kept": 94,
+   "ctx": 1,
+   "papers": 32,
+   "examples": [
+    [
+     "2101.12186",
+     "definition",
+     "A Type II $\\lambda$-family is a family of surfaces which arises from a series of GM0, GM1 modifications of the family $\\mathcal{X}\\rightarrow S_\\lambda$ in Corollary [ref:ii-lambda]."
+    ],
+    [
+     "2502.03028",
+     "lemma",
+     "A foam is a ${\\mathtt{T}_{}}$-normal form if and only if it is reduced."
+    ],
+    [
+     "2004.00523",
+     "definition",
+     "A tropical Lagrangian multi-section of rank $r$ is a quadruple $\\mathbb{L}:=(L,\\pi,\\mathscr{P}_{\\pi},\\va…$, where"
+    ]
+   ]
+  },
+  {
+   "code": "D5",
+   "name": "Define X := … / Let X := … / We define X to be …",
+   "gloss": "公式定义",
+   "kept": 175,
+   "ctx": 215,
+   "papers": 81,
+   "examples": [
+    [
+     "1808.01468",
+     "prose",
+     "Let $\\lambda,\\mu \\in P^{+}$, and define $J_{\\lambda},J_{\\mu} \\subset I$ as in [ref:eq:J]."
+    ],
+    [
+     "2111.12660",
+     "definition",
+     "We define the complementary polynomial to $P$ of degree $Dr$ to be this polynomial $Q$."
+    ],
+    [
+     "1511.02418",
+     "prose",
+     "We let $\\widehat{{\\mathcal X}}^b_\\infty$ be the perfectoid space associated with ${\\mathcal X}^b_\\infty$ as in [cite:scholzeweinstein]."
+    ]
+   ]
+  },
+  {
+   "code": "D6",
+   "name": "X is defined as / to be …",
+   "gloss": "被动定义",
+   "kept": 64,
+   "ctx": 86,
+   "papers": 53,
+   "examples": [
+    [
+     "1904.09434",
+     "prose",
+     "The Julia set $\\mathcal{J}_{c}$ of a unicritical polynomial $f_{c}(z)=z^{d}+c$ is defined as the closure of all repelling periodic points of $f_{c}$, $\\mathcal{J}_c = \\overline{\\{z\\in \\mathbb…$."
+    ],
+    [
+     "1802.02089",
+     "definition",
+     "The vanishing order of $u$ in $x_0$ is defined as the number ${\\mathcal V}(u,x_0) \\in \\mathbb{R}^+$ with the property that $\\limsup_{r \\rightarrow 0^+} \\frac1{r^{N-…$."
+    ],
+    [
+     "1511.02418",
+     "prose",
+     "In particular, the integer $q(G)$ appearing there is defined as $\\frac{1}{2}\\mathrm{dim}(G(\\mathbb{R})/K_…$."
+    ]
+   ]
+  },
+  {
+   "code": "D7",
+   "name": "The N of X is …  (The degree of f is …)",
+   "gloss": "属性定义",
+   "kept": 7,
+   "ctx": 3,
+   "papers": 9,
+   "examples": [
+    [
+     "1511.02418",
+     "proposition",
+     "The dimension of $\\mathscr{F} \\ell_{G,\\mu}^b$ is equal to $\\langle 2\\rho,\\mu\\rangle -\\langle 2\\rho,…$."
+    ],
+    [
+     "2011.07716",
+     "proposition",
+     "The image of $\\operatorname{Pic}(Y/G) \\rightarrow \\ope…$ is the subset of isomorphism classes of $G$-line bundles $\\mathscr L$ over $Y$ satisfying the following condition:"
+    ],
+    [
+     "1602.03438",
+     "prose",
+     "The dimension of $A$ is defined as $\\dim A:=\\dim (\\operatorname{span} A)$."
+    ]
+   ]
+  },
+  {
+   "code": "D8",
+   "name": "… if it satisfies the following …:",
+   "gloss": "条件列表式定义",
+   "kept": 37,
+   "ctx": 1,
+   "papers": 25,
+   "examples": [
+    [
+     "1708.05648",
+     "assumption",
+     "i. $F$ satisfies the following integrability conditions $&\\int_1^\\infty \\sup_{x,z} F_{{\\mathfrak …$."
+    ],
+    [
+     "1511.02418",
+     "theorem",
+     "Moreover, there is the following alternate description of ${\\mathcal M}_{{\\mathcal D}^\\mathrm{int},…$, which depends only on the rational data ${\\mathcal D}$."
+    ],
+    [
+     "2401.04000",
+     "lemma",
+     "The Bessel function $J_0(x)$ satisfies the following properties."
+    ]
+   ]
+  },
+  {
+   "code": "N1",
+   "name": "We denote by X the N.  / Denote by X …",
+   "gloss": "记号（by 在前）",
+   "kept": 22,
+   "ctx": 177,
+   "papers": 55,
+   "examples": [
+    [
+     "2010.02884",
+     "prose",
+     "Denote by ${\\mathcal{S}}(H^*)$ the algebra of smooth functions on $H^*$ that are Schwartz class in each fiber, with the $\\#$ product [ref:sharp product]."
+    ],
+    [
+     "2012.12019",
+     "prose",
+     "Denote by $R^{K_{X}^{\\ast}}$ the curvature of $\\nabla^{K^{\\ast}}$ and by $r^{X}$ the scalar curvature of $(X, g^{TX})$."
+    ],
+    [
+     "2001.07080",
+     "prose",
+     "Denote by $J \\colon G \\times \\widehat{G} \\rightarro…$ the map $J(x,\\omega) = (\\omega,x^{-1})$ and set $\\alpha^{\\circ} = J^{-1}\\widehat{\\alpha}^…$."
+    ]
+   ]
+  },
+  {
+   "code": "N2",
+   "name": "We denote N by X.  / We write X for N.",
+   "gloss": "记号（对象在前）",
+   "kept": 94,
+   "ctx": 341,
+   "papers": 83,
+   "examples": [
+    [
+     "2002.12421",
+     "prose",
+     "Denote the orbit closure of $\\omega$ by $X_\\omega$."
+    ],
+    [
+     "1905.12404",
+     "prose",
+     "We denote by $\\operatorname{SPEnd}(E,E_•)$ the sheaf of strongly parabolic endomorphisms of $(E,E_•)$."
+    ],
+    [
+     "2203.13885",
+     "prose",
+     "We denote the essential image of $a_{x,r}$ by ${\\mathscr C}_{K_{x,r+}\\operatorname{-gen…$."
+    ]
+   ]
+  },
+  {
+   "code": "N3",
+   "name": "Let X denote N.",
+   "gloss": "Let … denote",
+   "kept": 42,
+   "ctx": 128,
+   "papers": 51,
+   "examples": [
+    [
+     "1709.09637",
+     "prose",
+     "Let $x_0$ denote the lower bound for $x$ in ([ref:x_range_k]) for general $k$ and for $x$ in the range ([ref:x_range_Q]) for $k=\\mathbb{Q}$, respectively."
+    ],
+    [
+     "2211.08409",
+     "proposition",
+     "Let $L$ denote the positive Hopf link whose components are labeled by integers $0 \\leq a,b \\leq N$."
+    ],
+    [
+     "1511.02418",
+     "prose",
+     "Let $\\mathrm{Groth}(G(\\mathbb{A}_{f}^p)\\times…$ denote the subgroup of $\\mathrm{Groth}(G(\\mathbb{A}_{f}^p)\\times…$ consisting of those $\\pi$ for which $\\pi=\\pi^{S\\mathrm{ur}}$."
+    ]
+   ]
+  },
+  {
+   "code": "N4",
+   "name": "X stands for / denotes N.",
+   "gloss": "说明式记号",
+   "kept": 60,
+   "ctx": 35,
+   "papers": 48,
+   "examples": [
+    [
+     "1508.02032",
+     "theorem",
+     "Here $\\pi^*$ stands for the contragredient representation of $\\pi$, $\\eta_i$ will all be half integers."
+    ],
+    [
+     "1610.04424",
+     "definition",
+     "We introduce the Brill-Noether divisor of curves possessing an extra pencil $\\overline{\\mathfrak{BN}}:= \\mathrm{pr}_1…$, where $\\mathrm{pr}_1$ denotes the first projection."
+    ],
+    [
+     "1904.09434",
+     "fact",
+     "2. (ii) $\\lim_{r\\rightarrow 0} \\frac{1}{r}d_{H}(Z…$, where $d_H$ stands for the Hausdorff distance,"
+    ]
+   ]
+  },
+  {
+   "code": "N5",
+   "name": "Throughout (this paper/section), …",
+   "gloss": "全局约定",
+   "kept": 1,
+   "ctx": 71,
+   "papers": 42,
+   "examples": [
+    [
+     "1710.08780",
+     "prose",
+     "Throughout this section we adopt the following notational convention: if $p$ is a maximal ideal of $R$, and $M$ is an $R$-module, then $M_p$ denotes the $p$-adic completion of $M$."
+    ],
+    [
+     "1711.08665",
+     "prose",
+     "Throughout, $(M,d)$ is a compact Riemannian manifold and $f:M\\rightarrow M$ is a local $C^{1+}$ diffeomorphism with singularity set ${\\mathcal S}$."
+    ],
+    [
+     "1809.03803",
+     "prose",
+     "Throughout the article, we fix a finite set of multi-indices $\\Gamma \\subset \\mathbb{N}_{0}^{k} \\setmi…$ with lexicographical order."
+    ]
+   ]
+  },
+  {
+   "code": "N6",
+   "name": "Henceforth / From now on, …",
+   "gloss": "向后生效的约定",
+   "kept": 2,
+   "ctx": 46,
+   "papers": 29,
+   "examples": [
+    [
+     "2107.09942",
+     "prose",
+     "From now on, we only consider the separatrix on the right; by symmetry (see [ref:def:involutionScaling]), the results obtained below are analogous for the separatrix on the left."
+    ],
+    [
+     "1805.08538",
+     "assumption",
+     "From now on, we assume that $\\mathbf{E}$ is a class of flat morphisms between finitely presented $\\mathbf{T}$-algebras such that"
+    ],
+    [
+     "2205.02495",
+     "prose",
+     "From now on, $\\Phi^t$ denotes a $C^k$-Anosov flow ($k \\geq 1)$ on a closed $3$-manifold $M$."
+    ]
+   ]
+  },
+  {
+   "code": "N7",
+   "name": "Unless otherwise stated/specified, …",
+   "gloss": "默认约定",
+   "kept": 0,
+   "ctx": 9,
+   "papers": 8,
+   "examples": [
+    [
+     "2005.02821",
+     "prose",
+     "Unless otherwise stated we will write $T_1\\otimes T_2$ for the corresponding closure."
+    ],
+    [
+     "2108.12785",
+     "prose",
+     "Unless otherwise stated all formal schemes are $p$-adic, locally of finite type, and equidimensional."
+    ],
+    [
+     "1504.04132",
+     "prose",
+     "Throughout the whole article, unless otherwise stated, we will write $A \\lesssim B$ ($A \\gtrsim B$) if there is an absolute constant $C>0$ such that $A\\leq CB$ ($A\\geq CB$)."
+    ]
+   ]
+  },
+  {
+   "code": "N8",
+   "name": "For simplicity / For brevity, we write …",
+   "gloss": "简记",
+   "kept": 1,
+   "ctx": 0,
+   "papers": 1,
+   "examples": []
+  },
+  {
+   "code": "N9",
+   "name": "By N we mean M.",
+   "gloss": "释义",
+   "kept": 2,
+   "ctx": 1,
+   "papers": 3,
+   "examples": [
+    [
+     "1810.03672",
+     "proposition",
+     "By \"degree\", we mean the number of points in a generic fiber."
+    ],
+    [
+     "1512.07573",
+     "taller",
+     "By $\\infty$-category we mean quasi-category [cite:Joyal:qCat+Kan]."
+    ]
+   ]
+  },
+  {
+   "code": "R1",
+   "name": "By [ref], …  / By Theorem [ref], …",
+   "gloss": "依据前文结果",
+   "kept": 15,
+   "ctx": 0,
+   "papers": 5,
+   "examples": [
+    [
+     "2401.04000",
+     "lemma",
+     "Applying Lemma [ref:lem:matrix], we have $\\det(\\mathcal{C})=1+O( \\frac{r}{\\log^2 \\…$, and hence $\\frac{1}{\\det(\\mathcal{C})^{1/2}}=1+O( \\…$."
+    ],
+    [
+     "2008.02221",
+     "definition",
+     "By Lemma [ref:main.l2] $C_j$ is a strict complete intersection in some open $U_j\\subset X$ given by $u_{1j}= … = u_{n-1,j}=0$ where $u_{1j}, … , u_{n-1,j}$ are regular functions on $X$."
+    ]
+   ]
+  },
+  {
+   "code": "R2",
+   "name": "… (see [cite]) / due to [cite]",
+   "gloss": "引述出处",
+   "kept": 111,
+   "ctx": 64,
+   "papers": 45,
+   "examples": [
+    [
+     "1810.03672",
+     "prose",
+     "Following [cite:hosten], we call $X_{{\\mathscr{A}},w}$ a scaled projective toric variety."
+    ],
+    [
+     "1512.07573",
+     "taller",
+     "Let $\\mathcal A$ be a stable $\\infty$-category (see Lurie [cite:Lurie:HA])."
+    ],
+    [
+     "2107.09942",
+     "corollary",
+     "(See Figure [ref:fig:dominiBow])."
+    ]
+   ]
+  },
+  {
+   "code": "R3",
+   "name": "As in [ref], … / Similarly to [ref], …",
+   "gloss": "比照前文",
+   "kept": 4,
+   "ctx": 2,
+   "papers": 5,
+   "examples": [
+    [
+     "2008.02221",
+     "definition",
+     "As before, $\\psi$ generates an automorphism $\\psi_k : \\frac{ \\operatorname{{Hol}} (X)…$ which we call holomorphically induced."
+    ],
+    [
+     "1607.08880",
+     "theorem",
+     "As before put $(Y,w)=(Z\\setminus D,f\\vert _{Z\\setminus …$."
+    ]
+   ]
+  },
+  {
+   "code": "O1",
+   "name": "Is it true that …?  / Does … ?",
+   "gloss": "问句",
+   "kept": 19,
+   "ctx": 0,
+   "papers": 9,
+   "examples": [
+    [
+     "2005.02821",
+     "question",
+     "What are the conditions on $\\Omega$ that guarantee the existence of a weight inverse $\\omega$ such that $\\Gamma(\\omega)\\Omega=\\omega\\otimes\\omega$?"
+    ],
+    [
+     "1703.07443",
+     "question",
+     "What is the largest class of connected Lie groups that define nontrivial representation volumes?"
+    ],
+    [
+     "2208.01310",
+     "question",
+     "Does $R$ have quantum symmetry?"
+    ]
+   ]
+  },
+  {
+   "code": "O2",
+   "name": "We conjecture that …",
+   "gloss": "猜想表述",
+   "kept": 1,
+   "ctx": 0,
+   "papers": 1,
+   "examples": [
+    [
+     "0708.2512",
+     "conjecture",
+     "Then it is conjectured that the map $\\widetilde{\\Phi}_d$ is finite and that similar results to the main theorems hold for $\\widetilde{\\Phi}_d$ and for any parameter value without exception."
+    ]
+   ]
+  }
+ ]
+}

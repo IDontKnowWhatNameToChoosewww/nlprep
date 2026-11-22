@@ -1,0 +1,637 @@
+[
+ [
+  "assertion: other",
+  263,
+  [
+   [
+    "2409.01182",
+    "lemma",
+    "By taking the constants $c_1$, $c_2$ and $d_0$ small, the function $X_0$ is injective on the set $\\{(s,t)| -5 \\tilde \\rho(s)\\leq t\\leq 5 \\…$."
+   ],
+   [
+    "2301.01196",
+    "theorem",
+    "Minimal logarithmic maps form a logarithmic algebraic stack $\\mathfrak{M}_{g,\\alpha}^{\\log}([\\mathbb{…$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Let-be → Then",
+  241,
+  [
+   [
+    "1504.04132",
+    "theorem",
+    "Let $p \\in (1, \\infty)$ and $(N_k: k\\in\\mathbb{N})$ be a lacunary sequence. ‖ Then there is a constant $C_p > 0$ such that for all $f \\in L^1(\\mathbb{R}^2) \\cap L^p(\\mathbb…$ $\\lVert  \\mathcal{O}(  \\mathcal{F}^{-1}({…$."
+   ],
+   [
+    "2209.02607",
+    "fact",
+    "Let $\\pi \\colon X \\rightarrow Y$ be a highly proximal factor map between $G$-flows with $Y$ minimal. ‖ Then $X$ is minimal and if $Y$ is proximal (strongly proximal), then so is $X$."
+   ]
+  ]
+ ],
+ [
+  "assertion: X-is",
+  135,
+  [
+   [
+    "1410.4511",
+    "proposition",
+    "Theorem [ref:t-term-2] holds if $K_X+B$ is pseudo-effective $/Z$."
+   ],
+   [
+    "2412.01216",
+    "fact",
+    "[cite:Meng2023b] A surjective endomorphism $f:X\\rightarrow X$ is int-amplified if and only if $\\beta_d(f)>\\beta_{d-1}(f)$."
+   ]
+  ]
+ ],
+ [
+  "assertion: If-then",
+  131,
+  [
+   [
+    "2004.00523",
+    "corollary",
+    "If $\\mathbb{L}\\in\\mathscr{S}_{n+1,n}$ is simple, then the pair $( X_0(B,\\mathscr{P},s),\\mathcal{E}_0(\\ma…$ is smoothable."
+   ],
+   [
+    "2310.05756",
+    "theorem",
+    "If $T$ is an embedded minimal torus in round $L(p,q)$ then $T=\\pi_{p,q}(\\tilde{T})$ for some Clifford torus $\\tilde{T}$ in $\\mathbb{S}^3$."
+   ]
+  ]
+ ],
+ [
+  "assertion: For-all",
+  127,
+  [
+   [
+    "1808.01468",
+    "proposition",
+    "For each $x \\in W_{\\mathrm{af}}$ and $\\xi \\in Q^{\\vee}$, the equality $\\mathop{gch}\\nolimits V_{xt_{\\xi}}^{-}(\\…$ holds."
+   ],
+   [
+    "1904.09434",
+    "lemma",
+    "For any $n>1$, $\\nu(A_n) \\overset{~M^*}{\\sim} ({\\mathrm{…$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Suppose → Then",
+  71,
+  [
+   [
+    "1803.02716",
+    "theorem",
+    "Suppose that a smooth embedded minimal hypersurface $\\Sigma^{n-1}\\subset (M^{n},g)$ is the multiplicity one limit as $\\varepsilon\\searrow 0$ of a sequence of solutions $u$ to the Allen-Cahn equation. ‖ Then for $\\varepsilon>0$ sufficiently small, $\\operatorname{nul}(\\Sigma) + \\operatorna…$."
+   ],
+   [
+    "2412.01216",
+    "corollary",
+    "Assume that $f: X\\rightarrow X$ is a $q$-straight endomorphism for some $q\\geq 1$. ‖ Then for every $j\\in G(X)$, we have $\\alpha^-_j(f)=\\alpha_j(f)=q^{j/2}$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Let-be → If-then",
+  67,
+  [
+   [
+    "2208.01310",
+    "lemma",
+    "Let $X$ be a graph and let $x_1, x_2, y_1, y_2 \\in V_X$ such that $d(x_1, x_2) \\neq d(y_1, y_2)$. ‖ If $(\\mathcal{H}, u)$ is a quantum automorphism of $X$ then $u_{x_1, y_1} u_{x_2 y_2} = 0$."
+   ],
+   [
+    "2402.19174",
+    "proposition",
+    "Let $\\lambda$ be a partition of $k(n-1) +1$. ‖ If $S^\\lambda$ is in $\\rho_{n,k}$ then the number of columns of $\\lambda$, viewed as a Young diagram, is at most $k$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Let-formula → Then",
+  65,
+  [
+   [
+    "1602.03438",
+    "theorem",
+    "Let $1\\leq k\\leq n$, let $\\Phi\\in\\operatorname{\\mathrm{\\mathbf{MVa…$, and let $S_1,…,S_n$ be segments in $\\mathbb{R}^n$. ‖ Then $\\Phi(S_1+…+S_n)=\\sum_{\\sigma\\in C(n,k)}\\…$."
+   ],
+   [
+    "2304.00124",
+    "lemma",
+    "Let $A>0$ and $\\kappa_0(A)$ satisfy Convention [ref:C:Akmn] and suppose $q\\in B^s_{ A}$ satisfies $q \\in H^\\infty(\\mathbb{R})$ and $\\langle x\\rangle q\\in L^2(\\mathbb{R})$. ‖ Then $[X,\\mathcal{P}^\\beta_\\kappa] = - \\kappa …$ as operators on $D(X)$."
+   ]
+  ]
+ ],
+ [
+  "assertion: X-verb",
+  63,
+  [
+   [
+    "1703.07443",
+    "lemma",
+    "The homomorphism $J$ satisfies the following commutative relations: $\\delta\\circ J&=&-J\\circ {\\mathrm{d}}\\\\  …$"
+   ],
+   [
+    "2402.19174",
+    "lemma",
+    "Any bracketed permutation of non-increasing shape $T \\in \\mathbb T_{n,k}$ can be expressed as a sum (in $\\rho_{n,k}$) of bracketed permutations whose shape $S$ satisfies $\\delta(S) <_{lex} \\delta(T)$, where $<_{lex}$ denotes lexicographical order."
+   ]
+  ]
+ ],
+ [
+  "definition: other",
+  58,
+  [
+   [
+    "2502.03028",
+    "definition",
+    "An abstract rewriting system modulo (abstract \\textsf rsm ) is the data ${{\\mathbb{S}}}={({{\\mathbb{R}}},{{\\mathb…$ of two 1\\nobreakdash-poly\\-graphs ${{\\mathbb{R}}} :=(X,{{\\mathbb{R}}})$ and ${{\\mathbb{E}}}=(X,{{\\mathbb{E}}})$."
+   ],
+   [
+    "2502.03028",
+    "definition",
+    "A scalar higher rewriting system modulo (higher \\textsf rsm ) $\\mathsf{S}=(\\mathsf{R},\\mathsf{E})$ is the data of two scalar 3\\nobreakdash-sesqui\\-poly\\-graphs $\\mathsf{R}$ and $\\mathsf{E}$ with the same underlying 2\\nobreakdash-sesqui\\-poly\\-graph $\\mathsf{R}_{2}=\\mathsf{E}_2$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Let-be → Suppose → Then",
+  51,
+  [
+   [
+    "1410.4511",
+    "theorem",
+    "Let $(X,B)$ be a projective klt pair of dimension $3$ over $k$ of char $p>5$ and $X\\rightarrow Z$ a projective contraction. ‖ Assume that $D$ is an $\\mathbb R$-divisor such that $D$ is nef $/Z$ and $D-(K_X+B)$ is nef and big $/Z$. ‖ Then $D$ is semi-ample $/Z$."
+   ],
+   [
+    "1410.4511",
+    "lemma",
+    "Let $\\phi\\colon X\\dashrightarrow Y$ be a birational map between normal projective varieties over $k$. ‖ Assume $\\phi^{-1}$ does not contract divisors. ‖ Then there is an open subset $U\\subseteq X$ such that $\\phi|_U$ is an isomorphism and codimension of $Y\\setminus \\phi(U)$ is at least $2$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Exists",
+  48,
+  [
+   [
+    "2304.00124",
+    "proposition",
+    "There is a constant $C_s\\geq 1$ so that for any $A>0$ and $\\kappa$ satisfying $\\kappa \\geq C_s ( 1 + A )^{\\frac1{2\\vare…$, the mapping $q\\mapsto m$ is a diffeomorphism from $B^s_{ A}$ into $H^{s+1}$."
+   ],
+   [
+    "2112.14562",
+    "lemma",
+    "There exists $r_0\\in[0,1]$ and a subset $\\bar E\\subset \\operatorname{Ad}(u_{r_0})…$ so that $\\#\\bar E\\geq\\#E/4$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Exists-such-that",
+  46,
+  [
+   [
+    "1901.04848",
+    "lemma",
+    "There is an irreducible component $M_0$ of $M_\\omega(\\mathbf{v},K_X)$ such that $M_0$ contains a $\\mu$-stable locally free sheaf and $\\psi(M_0)$ contains $M_\\omega(\\mathbf{v}',K_X) \\times S^2 X$, where $\\mathbf{v}'=\\mathbf{v}(E_0)$."
+   ],
+   [
+    "2505.00943",
+    "proposition",
+    "There exist groups $(\\Gamma_n)_{n\\in\\mathbb N}$ such that $\\Gamma_n$ acts properly and cocompactly by isometries on $\\mathbb E^n$ but cannot act without a fixed point on any complete CAT $(0)$ space of dimension less than $n$."
+   ]
+  ]
+ ],
+ [
+  "assertion: other → Then",
+  42,
+  [
+   [
+    "2008.02221",
+    "lemma",
+    "Let Notation [ref:main.n1] hold. ‖ Then the matrix $T^i=[ \\delta_{\\alpha_k} (\\varrho_{\\alpha…$ is invertible over $C^*$."
+   ],
+   [
+    "1804.07696",
+    "claim",
+    "Let $j_1 + … + j_l = k$ where $j_1,…,j_l \\geq 2$ and $j_i > 2$, for some $i\\in [l]$. ‖ Then $S(j_1,…,j_l) = o(\\sigma_n^k)$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Let-be → Let-be → Then",
+  37,
+  [
+   [
+    "2101.12186",
+    "theorem",
+    "Let $R$ be a recognizable divisor for $F_M$. ‖ Let $D$ be the decomposition of monodromy invariants into loci $\\{\\lambda \\in \\coprod_\\delta C_\\delta^+\\…$. ‖ Then maximal cones of $\\mathfrak{F}_R$ and $D$ are the same."
+   ],
+   [
+    "1610.04424",
+    "proposition",
+    "Let $C$ be a smooth curve of odd genus $2n+1$ and gonality $n+2$. ‖ Let $L \\in \\mathrm{Pic}^{5n+2}(C)$ be such that $K_{2n,1}(C,L) \\neq 0$. ‖ Then $L-K_C \\in W^1_{n+2}(C)$."
+   ]
+  ]
+ ],
+ [
+  "assertion: define:= → Then",
+  28,
+  [
+   [
+    "1803.02716",
+    "corollary",
+    "Let $(M, g)$, $u$, $\\varepsilon$, $\\varepsilon_1$ be as in Theorem [ref:theo:curvature.estimate], and $\\theta \\in (0, 1)$. ‖ Then, $[\\operatorname{\\mathrm{I I}}_{\\{u=t\\}}]_…$, where $c_1' = c_1'(n, E_0, \\beta, \\theta, W)$."
+   ],
+   [
+    "1801.01389",
+    "lemma",
+    "Let $V \\in L^3 (\\mathbb{R}^3)$ be non-negative, compactly supported and spherically symmetric, let $\\mathcal{K}, \\mathcal{V}_N$ be defined as in ([ref:eq:KcVN]). ‖ Then there exists $C > 0$ such that, on $\\mathcal{F}^{\\leq N}_+$, $\\mathcal{V}_N \\leq C \\mathcal{N}_+ \\math…$."
+   ]
+  ]
+ ],
+ [
+  "assertion: other → other → other → other → …",
+  26,
+  [
+   [
+    "1512.07573",
+    "taller",
+    "Monoidal groupoids. ‖ Important examples of the previous situation come from monoidal groupoids $(\\mathcal{M},\\otimes,I)$. ‖ Consider $\\mathcal{M}$ as a one-object bicategory $B\\mathcal{M}$ with composition $\\otimes$. ‖ This is often termed the classifying space of $\\mathcal{M}$."
+   ],
+   [
+    "1512.07573",
+    "taller",
+    "$\\infty$-categories. ‖ By $\\infty$-category we mean quasi-category [cite:Joyal:qCat+Kan]. ‖ These are simplicial sets satisfying the weak Kan condition: inner horns admit a filler. ‖ (An ordinary category is a simplicial set in which every inner horn admits a unique filler.)"
+   ]
+  ]
+ ],
+ [
+  "assertion: For-formula",
+  24,
+  [
+   [
+    "2007.04924",
+    "lemma",
+    "For $\\chi,\\mu \\in {\\mathcal L}_{-C}$, $\\operatorname {Hom}_{W/T}(P_\\chi,\\mathfr…$."
+   ],
+   [
+    "2211.08409",
+    "lemma",
+    "For $\\max(a + b - N,0) \\leq k < \\min(a,b)$, the space of homotopy classes of chain maps from $S^k$ to $h^{-1}S^{k+1}$ is isomorphic to $\\mathbf{Z}$."
+   ]
+  ]
+ ],
+ [
+  "assertion: item",
+  24,
+  [
+   [
+    "1607.08880",
+    "lemma",
+    "(i) If $d=0$, then $h^i(D)=\\{  \\begin{grid}{array}1, & i=0,2…$. ‖ (ii) If $d>0$, then $h^i(D)=\\{  \\begin{grid}{array}1, & i=0,1…$."
+   ],
+   [
+    "1710.08780",
+    "proposition",
+    "1. If $M$ is a $G$-regular $R(G\\times U)$-module, then $M\\cong {_u(RG)_G}$ for some unit $u\\in \\mathcal{U}(RG)$ with $u^n=1$. ‖ 2. If $u,v\\in\\mathcal{U}(RG)$ are two units satisfying $u^n=v^n=1$, then ${_u(RG)_G}\\cong{_v(RG)_G}$ if and only if $u$ and $v$ are conjugate inside $\\mathcal{U}(RG)$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Let-be → Then → Moreover",
+  22,
+  [
+   [
+    "0708.2512",
+    "lemma",
+    "Let $\\lambda$ be an element of $V_d$. ‖ Then $S_d(\\lambda)$ is discrete in $\\mathbb{P}^{d-2}$. ‖ Moreover we always have $\\mathrm{mult}_{\\zeta_0}(\\varphi_1,…,\\var…$ for any $\\zeta_0 \\in S_d(\\lambda)$."
+   ],
+   [
+    "1705.01034",
+    "theorem",
+    "Let $(G,\\Gamma,T)$ be a decorated planar cubic bridgeless graph. ‖ Then the $T$-versal dg-algebra $(\\mathcal{A}_T, \\partial_T)$ is isomorphic to $(\\mathcal{A}_G, \\partial_\\Gamma)$. ‖ In particular, the dg-isomorphism type of $(\\mathcal{A}_T, \\partial_T)$ is independent of the basis $T$."
+   ]
+  ]
+ ],
+ [
+  "assertion: other → other",
+  22,
+  [
+   [
+    "2304.00124",
+    "lemma",
+    "Working on the line, with $q_\\lambda$ defined by [ref:scaling], we have $\\beta(\\lambda \\kappa; q_\\lambda) = \\beta…$ ‖ On the circle, the Galilean symmetry acts as follows: for any $c\\in\\mathbb{R}$, $\\beta(\\kappa; q+c) + {\\int} (q+c)dx = \\f…$."
+   ],
+   [
+    "2202.05496",
+    "theorem",
+    "The tensor category $\\mathcal{C}_{\\mathcal{W}(p)^{A_m}}$ of grading-restricted generalized $\\mathcal{W}(p)^{A_m}$-modules is rigid and thus also ribbon, and its braiding is non-degenerate. ‖ That is, $\\mathcal{C}_{\\mathcal{W}(p)^{A_m}}$ is a non-semisimple modular tensor category."
+   ]
+  ]
+ ],
+ [
+  "definition: we-say",
+  22,
+  [
+   [
+    "2110.07080",
+    "definition",
+    "We say a Hodge structure $\\varphi$ is (Mumford-Tate) generic (resp. CM) if its associated Mumford-Tate group is $Aut(V,Q)$ (resp. a torus in $Aut(V,Q)$), or equivalently, its associated Mumford-Tate domain is the whole period domain $D$ (resp. a single point)."
+   ],
+   [
+    "1901.04848",
+    "definition",
+    "We say that $\\mathcal W$ is isotropic if $\\mathcal H_{\\mathcal W}$ contains an isotropic class and non-isotropic otherwise."
+   ]
+  ]
+ ],
+ [
+  "assertion: other → Moreover",
+  21,
+  [
+   [
+    "2009.03492",
+    "lemma",
+    "With the above notations, $G_\\Theta$ is a Lie subgroup of $(G_+\\times G_-,\\cdot_D)$. ‖ Moreover, the map $\\Phi$ is a Lie group isomorphism from $(G,*)$ to $G_\\Theta$."
+   ],
+   [
+    "1711.08665",
+    "theorem",
+    "The stable bundle $E^s(X)$ and the restricted splitting $T_\\Lambda X''=E^s_\\Lambda(X)\\oplus E^u_\\…$ are $Df$-invariant. ‖ Moreover, for fixed $a>0$, $\\lambda_1\\in(0,1)$, we can arrange that $Df\\cdot {\\mathcal C}^u_x(X,a)\\subset {\\m…$ for all $x\\in X''$, $w\\in{\\mathcal C}^u_x(X,a)$."
+   ]
+  ]
+ ],
+ [
+  "assertion: We-have",
+  21,
+  [
+   [
+    "1603.06269",
+    "theorem",
+    "We have $\\frac{1}{\\sigma(r_2)}\\mathrm{Vol}({\\math…$"
+   ],
+   [
+    "1610.04424",
+    "lemma",
+    "We have $H^i(X,\\bigwedge^p M_H \\otimes H^{\\otimes…$ for $i \\geq 2$ and arbitrary $p, q \\geq 0$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Given",
+  19,
+  [
+   [
+    "2304.00124",
+    "lemma",
+    "Given $A>0$ and an equicontinuous set $Q\\subset B^s_{ A}$, we have $\\lim_{ \\kappa\\rightarrow\\infty}\\sup_{q\\i…$ for all $\\kappa,\\varkappa\\geq \\kappa_0(A)$ as dictated by Convention [ref:C:Akmn]."
+   ],
+   [
+    "1805.08538",
+    "lemma",
+    "Given a surjection $A \\rightarrow C$ of $\\mathbf{T}$-algebras, we have a natural isomorphism $C\\otimes_{A}(A/C)^{\\mathrm{loc}_{\\mathbf…$."
+   ]
+  ]
+ ],
+ [
+  "definition: is-called",
+  19,
+  [
+   [
+    "1705.01034",
+    "definition",
+    "The variety $\\widetilde{X_G(\\mathbb{F})} := \\mathrm{A…$ is given as $\\{(\\lambda_1,…,\\lambda_{3g+3}) \\in (\\mat…$ and is called the augmentation variety of binary sequences of $G$."
+   ],
+   [
+    "2004.00523",
+    "definition",
+    "A section $\\varphi\\in H^0(B,\\mathcal{MPL}_{\\mathscr…$ is said to be (strictly) convex if for any vertex $\\{v\\}\\in\\mathscr{P}$, there is a neighborhood $U\\subset B$ of $v$ such that there is a (strictly) convex representative $\\varphi_i$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Let-be → other",
+  19,
+  [
+   [
+    "2108.12785",
+    "proposition",
+    "Let $W$ be a reasonable $\\mathbf{B}_m$-module. ‖ We have natural isomorphisms $\\mathrm{Hom}_\\mathrm{TVS}({\\mathbb B}_d,…$, where $W[t^i]$ denotes the $t^i$-torsion submodule of $W$."
+   ],
+   [
+    "1709.09637",
+    "proposition",
+    "Let $\\rho$ be a fixed representation of a fixed transitive subgroup $G\\subseteq S_n$. ‖ For $L_1/\\mathbb{Q}$ and $L_2/\\mathbb{Q}$ with $\\mathrm{Gal}(L_1/\\mathbb{Q}) \\simeq \\mat…$, then if $L(s,\\rho,L_1/\\mathbb{Q}) = L(s,\\rho,L_2/…$ it follows that $L_1^{\\mathrm{Ker}(\\rho)} = L_2^{\\mathrm{…$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Let-be → item",
+  18,
+  [
+   [
+    "1902.05321",
+    "theorem",
+    "Let $K$ be an oriented knot. ‖ 1. If $K$ has Alexander polynomial $\\Delta_K(t) \\doteq 1$, then $K$ is $\\mathbb{Z}$-homotopy ribbon. ‖ 2. If there is a surjection $\\pi_1(M_K) \\twoheadrightarrow G$ such that $\\operatorname{Ext}_{\\mathbb{Z}[G]}^1(H_1…$, then $K$ is $G$-homotopy ribbon."
+   ],
+   [
+    "2108.12785",
+    "lemma",
+    "Let $X$ be a quasi-compact dagger variety over $C$ and let $r\\geq\\dim X$. ‖ (i) $H^i([\\mathrm{R}\\Gamma_\\mathrm{cris}(X)]^…$ as BC's. ‖ (ii) $[\\mathrm{R}\\Gamma_\\mathrm{cris}(X)]^{\\va…$ is quasi-isomorphic to the direct sum of its cohomology groups."
+   ]
+  ]
+ ],
+ [
+  "assertion: Let-be → Then → other",
+  17,
+  [
+   [
+    "1809.03803",
+    "lemma",
+    "Let $H$ be a separable Hilbert space and let $(r_n(t): n\\in\\mathbb{N})$ be a system of Rademacher functions on $[0, 1]$. ‖ Then, for every $p\\in(0, \\infty)$ and $(b_{n}: n\\in\\mathbb{N})\\subseteq H$, we have $( \\int_0^1 \\norm[]{\\sum_{n\\in\\mathbb{N}}…$. ‖ The implicit constant does not depend on $H$."
+   ],
+   [
+    "2401.04000",
+    "lemma",
+    "Let $\\alpha_1,…,\\alpha_N$ be linearly independent over $\\mathbb{Q}$. ‖ Then the linear flow $t \\mapsto (e^{2\\pi i t \\alpha_1}, …, e^{…$ for $t \\geq 0$ is uniformly distributed over the torus $\\mathbb{T}^N$. ‖ See [cite:MR0419394]."
+   ]
+  ]
+ ],
+ [
+  "assertion: In-setting-of",
+  17,
+  [
+   [
+    "2405.18713",
+    "lemma",
+    "Under the above setting, one has $\\beta^{\\ast} |_0 = ( \\frac{1}{M^2} d \\ba…$ and $| \\partial^{\\ast} (\\beta^{\\ast}\\wedge d …$."
+   ],
+   [
+    "2410.11622",
+    "corollary",
+    "With notation as above, the Kostant harmonic form $s^{w_0}$ is a $K$-invariant analytic volume form on $K/T$, and we have $\\psi_{w_0}^*j_{w_0}^* \\iota_{w_0}^* (s^{…$ with intrinsic relations $j_{w_0}^*\\iota_{w_0}^* (s^{w_0} )=(a_{w_…$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Let-formula → If-then",
+  17,
+  [
+   [
+    "1804.07696",
+    "theorem",
+    "Let $\\varepsilon > 0$ and, for each $n$, let $X_n \\in \\{0,…,n\\}$ be a random variable with standard deviation $\\sigma_n > n^{\\varepsilon}$. ‖ If all the roots $\\zeta$ of $P_n$ satisfy $|1 - \\zeta| > 1/\\sigma_n^{1-\\varepsilon}$ then the sequence $\\{X_n\\}$ satisfies a central limit theorem."
+   ],
+   [
+    "1804.07696",
+    "theorem",
+    "Let $\\delta >0$ and let $X_n \\in \\{0,…,n\\}$ be a sequence of random variables with $\\sigma_n \\rightarrow \\infty$. ‖ If every zero $\\zeta$ of $P_n$ satisfies $|1 - \\zeta| > \\delta$ and $N_n(\\delta) = o(\\sigma_n^{3})$ then $\\{X_n\\}$ satisfies a central limit theorem."
+   ]
+  ]
+ ],
+ [
+  "assertion: other → item",
+  16,
+  [
+   [
+    "1603.06269",
+    "theorem",
+    "We have ‖ (a) $\\mathrm{Avg}_H({\\mathfrak R}_{H,\\max}^{3…$, ‖ (b) $\\mathrm{Avg}_H({\\mathfrak R}_{H,\\max}^{1…$, and ‖ (c) $\\mathrm{Avg}_H({\\mathfrak R}_{H,\\max}^{3…$."
+   ]
+  ]
+ ],
+ [
+  "assertion: other → Suppose → Then",
+  16,
+  [
+   [
+    "2007.04924",
+    "lemma",
+    "For given $\\alpha$ with $\\operatorname{Re} \\alpha\\in {\\mathbb R}_…$, let $\\sigma\\in Y(T)_{\\mathbb C},\\gamma\\in {\\m…$ with $A\\gamma=\\alpha$. ‖ Assume that $\\sigma,\\gamma$ satisfy [ref:eq:beukers]. ‖ Then the corresponding Mellin-Barnes integral only depends on $\\alpha$."
+   ],
+   [
+    "2111.12660",
+    "proposition",
+    "Choose a Borel probability measure $\\mu$ whose support is contained in a compact subset of $\\mathbb{R}$. ‖ Suppose $\\int \\log|Q| d\\mu$ is nonnegative for every nonzero integer polynomial $Q$. ‖ Then $I(\\mu)\\leq 0$."
+   ]
+  ]
+ ],
+ [
+  "definition: X-is",
+  15,
+  [
+   [
+    "2101.12186",
+    "definition",
+    "The generic ample cone $A_\\mathrm{gen}\\subset H^2(V)$ is the ample cone of a very general topologically trivial deformation of $(V,D)$."
+   ],
+   [
+    "2305.02246",
+    "definition",
+    "We say the tuple $(\\mathcal{X},f,\\mathcal{L},\\mathcal{Y})$ is a dynamical pair parametrized by $S$ and with regular part $S^0_\\mathcal{Y}$."
+   ]
+  ]
+ ],
+ [
+  "assertion: following-hold → item",
+  15,
+  [
+   [
+    "1708.05648",
+    "lemma",
+    "The tangent map $u_*$ satisfies the following properties: ‖ a. $u_*$ is homogeneous, i.e. $(u_* )_{0,\\lambda}=u_*$. ‖ a. $u_*$ is a weakly harmonic map. ‖ a. The measures $\\mu_*$ and $\\nu_*$ are homogeneous measures."
+   ],
+   [
+    "2108.12785",
+    "lemma",
+    "The following conditions are equivalent: (i) ${\\mathbb W}$ is of curvature $\\leq 0$. ‖ (ii) There is an exact sequence $0\\rightarrow V\\rightarrow {\\mathbb W}\\ri…$, where ${\\mathbb M}$ is of curvature $0$ and $V$ is finite dimensional over $\\mathbf{Q}_p$."
+   ]
+  ]
+ ],
+ [
+  "assertion: Suppose → Let-be → Then",
+  15,
+  [
+   [
+    "1905.12404",
+    "corollary",
+    "Suppose that $g\\geq 4$. ‖ Let ${\\mathcal{V}}\\subset {\\mathcal{M}}(r,\\al…$ be an open subset whose complement has codimension at least $3$. ‖ Then the complement of $T^*{\\mathcal{V}}\\cap H^{-1}({\\mathcal{D}…$ inside $H^{-1}({\\mathcal{D}}_U)$ has codimension at least $2$."
+   ],
+   [
+    "1905.12404",
+    "lemma",
+    "Suppose that $g\\geq 4$. ‖ Let $(E,E_•)$ and $(E',E'_•)$ be generic parabolic vector bundles such that $\\Phi(E,E_•)=(E',E'_•)$. ‖ Then $\\Phi$ induces an isomorphism of vector bundles $\\Phi_{\\operatorname{SPEnd}_0}: \\operator…$"
+   ]
+  ]
+ ],
+ [
+  "assertion: For-all → Moreover",
+  14,
+  [
+   [
+    "1506.07375",
+    "corollary",
+    "For any field $k$ of characteristic not two, the sheaf $\\underline{W}[1/2]$ on $Sm(k)$ is a sheaf in the rét-topology. ‖ Moreover the natural map $\\mathbb{Z}[1/2] \\rightarrow \\underline{W…$ induces an isomorphism $a_{r\\acute{e}t} \\mathbb{Z}[1/2] = \\under…$."
+   ],
+   [
+    "1309.3267",
+    "theorem",
+    "For every circle $C\\in \\mathcal{B}$, there is a tile $T_C \\subseteq \\mathbb{Z}^2$ with $90^\\circ$ rotational symmetry, such that $T_C+\\Lambda_C$ is a tiling. ‖ Moreover, except when $C$ has radius 1, each tile in $T_C+\\Lambda_C$ borders exactly 6 other tiles."
+   ]
+  ]
+ ],
+ [
+  "assertion: X-is → Moreover",
+  14,
+  [
+   [
+    "1511.02418",
+    "theorem",
+    "The functor $\\mathfrak{M}_{{\\mathcal D}^{\\mathrm{int}…$ is representable by a formal scheme which locally admits a finitely generated ideal of definition. ‖ Moreover, $\\mathfrak{M}_{{\\mathcal D}^{\\mathrm{int}…$ is formally smooth."
+   ],
+   [
+    "2106.09220",
+    "lemma",
+    "The function $u^{(1)}_{{\\mu,\\xi}}$ is of class $C^{2+\\sigma_0,1+\\sigma_0/2}(M \\times [t_…$. ‖ Moreover, it is positive on $M \\times [t_0,\\infty)$ provided $t_0 > 0$ large enough."
+   ]
+  ]
+ ],
+ [
+  "assertion: Let-be → Then → item",
+  13,
+  [
+   [
+    "0708.2512",
+    "theorem",
+    "Let $\\lambda$ be an element of $V_d$. ‖ Then ‖ 1. we have $\\{C\\in\\mathcal{C}(\\varphi_1,…,\\varphi_{d…$. ‖ 2. For any $2 \\leq l \\leq d-1$ we have $\\{C\\in\\mathcal{C}(\\varphi_1,…,\\varphi_{d…$."
+   ],
+   [
+    "2005.02821",
+    "proposition",
+    "Let $\\omega$ be a weight inverse on the dual of $G$. ‖ Then $\\ker\\Omega^*=\\{0\\}$ holds provided that any of the following is satisfied: ‖ 1. $G$ is compact; ‖ 2. $\\omega=\\iota_H(\\omega_H)$, where $\\omega_H$ is a central weight inverse on the dual of a closed subgroup $H$ of $G$."
+   ]
+  ]
+ ],
+ [
+  "definition: a-N-is",
+  13,
+  [
+   [
+    "2101.12186",
+    "definition",
+    "A divisor $\\lambda$-family $(\\mathcal{X},\\mathcal{R})\\rightarrow S_\\…$ is an $M$-quasipolarized nef $\\lambda$-family and a relatively big and nef divisor $\\mathcal{R}\\in |\\mathcal{L}|$ which contains no stratum of any fiber."
+   ],
+   [
+    "2101.12186",
+    "definition",
+    "A Type II $\\lambda$-family is a family of surfaces which arises from a series of GM0, GM1 modifications of the family $\\mathcal{X}\\rightarrow S_\\lambda$ in Corollary [ref:ii-lambda]."
+   ]
+  ]
+ ]
+]

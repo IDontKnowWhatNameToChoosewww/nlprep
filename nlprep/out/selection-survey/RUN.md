@@ -10,10 +10,14 @@ python3 out/selection-survey/survey_keep.py      # 100 篇 -> /tmp/survey_keep_r
 python3 out/selection-survey/survey_agg.py       # 分布、单元、句型
 python3 out/selection-survey/survey_ex.py        # 例句
 python3 out/selection-survey/survey_more.py      # 依赖、脚注、标题、约定
+python3 out/selection-survey/pat_mine.py         # 句型目录（文档 §2）
+python3 out/selection-survey/pat_seq.py          # 单元结构（文档 §1）
 ```
 
 样本 = `manifest.tsv` 按 id 排序后每 56 篇取 1 篇（`papers.txt`，100 个）。
 本次实跑：`papers 100 | errors 0`。
+
+`pat_mine.py`、`pat_seq.py` 从 `/tmp` 导入 `survey_keep.py` 并读 `/tmp/survey_keep_raw.json`：先跑 `survey_keep.py`，再把它复制到 `/tmp`（`cp out/selection-survey/survey_keep.py out/selection-survey/pat_mine.py /tmp/`）。
 
 ## 与文档一致的数字
 

@@ -1,0 +1,25 @@
+{
+ "papers": 100,
+ "statement_units": 4676,
+ "edges": 21,
+ "refs_to_units": {
+  "0": 4656,
+  "2": 1,
+  "1": 19
+ },
+ "target_purpose": {
+  "assertion": 4,
+  "prose": 16,
+  "proof": 1
+ },
+ "unresolved_refs": 1903,
+ "context_sentences_before": {
+  "2": 257,
+  "0": 3354,
+  "1": 895,
+  "3": 81,
+  "4": 43,
+  "5": 46
+ },
+ "context_sentences_total": 2110
+}

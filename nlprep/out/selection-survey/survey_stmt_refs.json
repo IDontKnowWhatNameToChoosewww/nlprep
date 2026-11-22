@@ -1,0 +1,15 @@
+{
+ "statement_units": 4676,
+ "units_with_refs": 1285,
+ "refs_in_statement_units": 2692,
+ "by_ref_kind": {
+  "ref": 1930,
+  "cite": 761,
+  "crefrange": 1
+ },
+ "target_class": {
+  "local_label": 1931,
+  "external_cite": 761
+ },
+ "papers_with_refs": 99
+}
