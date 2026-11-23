@@ -48,6 +48,16 @@ sh nlprep/nlprep.sh names  [--report]
 | `clean` | 删运行产物 |
 | `names` | 汇总全语料的未知名（`pending_names.py --report`） |
 
+想看每一步在做什么，或者只想先问几道题，用分步版：
+
+```sh
+sh nlprep/scripts/run_paper_llm.sh PAPER.tex OUT [--dry-run] [--limit N] [--no-ask]
+```
+
+它和 `nlprep.sh paper` 走同一条链（含提问，**不跑 DepCCG**），但逐段打印、可以只问前 N 道
+（`--limit`）、可以只看题不发请求（`--dry-run`）、答案文件已在 `OUT` 里就自动续问。
+
+
 **退出码**（一篇运行结束时）：
 
 | 码 | 含义 | 下游 |
