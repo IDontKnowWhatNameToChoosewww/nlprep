@@ -586,6 +586,11 @@ def build_paper_lexicon(formulas, lex, previous=None, paper=""):
     for f in formulas:
         if f.get("kind") == "ref":
             continue
+        if f.get("role") == "opaque":
+            # an unknown command kept the whole formula intact; its inside was
+            # never normalised, so every juxtaposition here would be a guess
+            # about text the splitter could not read (roles.py skips it too)
+            continue
         body = f.get("expanded") or ""
         if not body:
             # a record with no expanded form is scanned as empty and looks

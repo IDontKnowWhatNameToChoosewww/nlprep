@@ -100,6 +100,12 @@ check)
             fail=1
         fi
     done
+    if $PY "$SCRIPTS/check_splitter_sync.py" --quiet >/tmp/nlprep_sync.log 2>&1; then
+        printf '  %-12s splitter copy identical\n' sync
+    else
+        printf '  %-12s splitter copy DIFFERS (see /tmp/nlprep_sync.log)\n' sync
+        fail=1
+    fi
     $PY "$HERE/tests/run_all.py" 2>&1 | tail -2
     if [ "$QUICK" -eq 0 ]; then
         echo "  20-paper regression needs a corpus run: corpu --limit 20"
