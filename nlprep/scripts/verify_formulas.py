@@ -109,6 +109,7 @@ def main(argv=None):
     args = [a for a in argv if not a.startswith("--")]
 
     lost_num = lost_cmd = lost_csym = dangling = 0
+    content_refs = 0
     orphan_marked = orphan_unmarked = dups = records = papers = 0
     examples = []
     for paper, fpath in tables(args):
@@ -127,6 +128,11 @@ def main(argv=None):
             exp = rec.get("expanded") or ""
             if "diagram" in (rec.get("flags") or []) or \
                     exp.strip() == "\\operatorname{diagram}":
+                continue
+            if rec.get("ref_kind") == "content":
+                # a preserved note/float: raw is the original block and the
+                # text lives in content_blocks.json, not in expanded
+                content_refs += 1
                 continue
             kept = kept_text(rec)
             have = collections.Counter(NUM_RE.findall(kept))

@@ -40,25 +40,36 @@ r = run_paper(paper, out)
 led = os.path.join(out, "issues_normalize.json")
 doc = json.load(open(led, encoding="utf-8")) if os.path.exists(led) else {}
 counts = doc.get("counts") or {}
-check("1. the footnote deletion is counted", counts.get("drop:footnote") == 1,
-      str(counts))
-check("2. its size is recorded", (doc.get("sizes") or {}).get("drop:footnote", 0) > 0,
-      str(doc.get("sizes")))
-check("3. the float deletion is counted", counts.get("drop:float", 0) >= 1,
-      str(counts))
+stats = json.load(open(os.path.join(out, "normalize-stats.json"),
+                          encoding="utf-8")).get("stats") or {}
+check("1. the footnote is preserved, not deleted",
+      stats.get("content_preserved:footnote") == 1, str(stats))
+blocks = (json.load(open(os.path.join(out, "content_blocks.json"),
+                         encoding="utf-8"))
+          if os.path.exists(os.path.join(out, "content_blocks.json")) else [])
+by_kind = {b.get("kind"): b for b in blocks}
+check("2. its raw text is kept verbatim",
+      "a remark that leaves the text" in (by_kind.get("footnote", {}).get("raw") or ""),
+      str([(b.get("kind"), (b.get("raw") or "")[:30]) for b in blocks]))
+check("3. the float is preserved as pending",
+      stats.get("content_preserved:table") == 1
+      and (by_kind.get("float", {}).get("status") == "pending"),
+      str([(b.get("kind"), b.get("status")) for b in blocks]))
 
-merged = os.path.join(out, "issues.json")
-mdoc = json.load(open(merged, encoding="utf-8")) if os.path.exists(merged) else {}
-check("4. the tool ledgers are merged into issues.json",
-      (mdoc.get("counts") or {}).get("drop:footnote") == 1,
+forms = json.load(open(os.path.join(out, "formulas.json"), encoding="utf-8"))
+forms = forms["formulas"] if isinstance(forms, dict) else forms
+check("4. a content reference anchors each block",
+      sorted(f.get("ref_kind") for f in forms if f.get("ref_kind") == "content")
+      == ["content", "content"], str([(f["id"], f.get("ref_kind")) for f in forms]))
+
+mdoc = json.load(open(os.path.join(out, "issues.json"), encoding="utf-8")) \
+    if os.path.exists(os.path.join(out, "issues.json")) else {}
+check("5. nothing is recorded as a deletion",
+      "drop:footnote" not in (mdoc.get("counts") or {})
+      and "drop:float" not in (mdoc.get("counts") or {}),
       str(mdoc.get("counts")))
-
-table = os.path.join(out, "human_todo.json")
-h = json.load(open(table, encoding="utf-8")) if os.path.exists(table) else {}
-check("5. keeping or dropping footnotes is a question for a person",
-      "footnote_strategy" in (h.get("counts") or {}), str(h.get("counts")))
-check("6. the run reports it as pending", r.returncode in (1, 3),
-      "rc=%d" % r.returncode)
+check("6. the run reports the kept content as pending",
+      r.returncode in (1, 3), "rc=%d" % r.returncode)
 
 # ---- a paper without deletions writes nothing ---------------------------
 clean = os.path.join(tmp, "c.tex")

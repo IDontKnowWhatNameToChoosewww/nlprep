@@ -51,7 +51,11 @@ pipeline() {
                  --slot-table "$OUT/slot_roles.json"
   fi
   $PY nlprep/scripts/latex2nl.py "$OUT/normalized.tex" -o "$OUT" \
-      --issues "$OUT/issues_latex2nl.json" "$@" || return 1
+      --issues "$OUT/issues_latex2nl.json" "$@" || {
+    _rc=$?
+    # 3 means "content kept, pending"; 1/2 are real failures
+    [ "$_rc" -eq 3 ] || return 1
+  }
 
   step "lexicon"
   set -- "$OUT/formulas.json" -o "$OUT/paper_lexicon.json" --paper-id "$NAME"
@@ -243,11 +247,18 @@ fi
 
 PEND=0
 for f in construction_todo.json slot_todo.json sentence_todo.json \
-         role_todo.json names_todo.json human_todo.json; do
+         role_todo.json names_todo.json human_todo.json \
+         content_todo.json conditional_todo.json; do
   [ -f "$OUT/$f" ] && PEND=1
 done
 
-if [ "$VF" -ne 0 ] || [ "$VO" -ne 0 ]; then
+case "$VO" in
+  0) ;;
+  3) PEND=1 ;;
+  *) VO_BAD=1 ;;
+esac
+VO_BAD=${VO_BAD:-0}
+if [ "$VF" -ne 0 ] || [ "$VO_BAD" -ne 0 ]; then
   STATUS="failed"
 elif [ "$PEND" -ne 0 ]; then
   STATUS="questions pending"

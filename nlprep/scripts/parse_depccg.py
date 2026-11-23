@@ -362,8 +362,14 @@ def read_run(out: str) -> List[dict]:
     rows = []
     with open(os.path.join(out, "sentences.jsonl"), encoding="utf-8") as fh:
         for line in fh:
-            if line.strip():
-                rows.append(json.loads(line))
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            # formula_only / reference_only sentences are not prose: the
+            # parser would be given a placeholder and return a one-leaf tree
+            if rec.get("content_kind") in ("formula_only", "reference_only"):
+                continue
+            rows.append(rec)
     return rows
 
 

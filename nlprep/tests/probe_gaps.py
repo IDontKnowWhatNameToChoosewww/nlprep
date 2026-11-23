@@ -31,7 +31,7 @@ check("1. the ledger refuses an unregistered kind",
 kinds = json.load(open(os.path.join(GTED, "nlprep/data/issue_kinds.json"),
                        encoding="utf-8"))["kinds"]
 bad = [k for k, v in kinds.items()
-       if v.get("route") not in ("code", "human", "check", "ledger")
+       if v.get("route") not in ("code", "human", "check", "ledger", "downstream")
        and not str(v.get("route", "")).startswith("todo:")]
 check("2. every registered kind has a destination", not bad, str(bad))
 check("3. every registered kind declares a gate",
@@ -66,7 +66,7 @@ with open(os.path.join(fake, "sentences.jsonl"), "w", encoding="utf-8") as fh:
     for i, text in enumerate(["We have MATH1", "defined by MATH2."], 1):
         fh.write(json.dumps({"sid": "s%d" % i, "text": text, "tokens": text.split(),
                              "formulas": ["MATH%d" % i], "section": "",
-                             "title": None, "env": "prose", "unit": "prose#%d" % i,
+                             "title": None, "env": "prose", "unit": "prose#1",
                              "speech_act": "assertion", "words": 3, "flags": []}) + "\n")
 json.dump({"formulas": [
     {"id": "MATH1", "kind": "display", "role": "term", "expanded": "x",

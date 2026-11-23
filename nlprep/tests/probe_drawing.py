@@ -61,8 +61,12 @@ check("4. no \\htext fragment becomes a formula",
       not any("\\htext" in f for f in forms), str(forms)[:140])
 check("5. the display yields one formula",
       len(forms) == 1, str(forms))
-check("6. the sentence keeps two halves",
-      len(doc["sentences"]) == 2, str([s["text"] for s in doc["sentences"]])[:140])
+_sents = doc["sentences"]
+check("6. the display is its own formula_only sentence between two prose halves",
+      len(_sents) == 3
+      and _sents[1].get("content_kind") == "formula_only"
+      and _sents[0]["text"] and _sents[2]["text"],
+      str([(s["text"][:30], s.get("content_kind")) for s in _sents])[:160])
 
 # ---- 3. an ordinary macro still expands ---------------------------------
 norm, doc = run(PLAIN)

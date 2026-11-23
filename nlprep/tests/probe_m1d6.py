@@ -42,8 +42,10 @@ tex2 = ("First paragraph ends here.\n\n"
         "\\[ g\\colon A\\to B \\]\n\n"
         "Second paragraph starts here.")
 norm2, doc2 = run(tex2)
+_s2 = doc2["sentences"]
 check("4. a paragraph that starts with a display keeps its break",
-      len(doc2["sentences"]) == 2, str([s["text"][:40] for s in doc2["sentences"]]))
+      len(_s2) == 3 and _s2[1].get("content_kind") == "formula_only",
+      str([(s["text"][:30], s.get("content_kind")) for s in _s2]))
 
 # ---- D6: \iffalse -------------------------------------------------------
 tex3 = "Kept text.\n\\iffalse Draft that was commented out. \\fi\nMore text."

@@ -144,7 +144,11 @@ def collect_candidates(formulas, sentences):
         defined = defined_here(sent.get("text"))
         for fid in sent.get("formulas") or []:
             f = by_id.get(fid)
-            if f is None or f.get("role") not in CANDIDATE_ROLES:
+            if f is None or f.get("role") in ("opaque", None):
+                # the splitter kept an unreadable formula whole: nothing to
+                # ask about, and it must not be counted as a candidate
+                continue
+            if f.get("role") not in CANDIDATE_ROLES:
                 continue
             body = f.get("expanded") or f.get("text") or ""
             if DEFINES_RE.search(body):

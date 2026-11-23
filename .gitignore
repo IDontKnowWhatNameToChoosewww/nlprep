@@ -3,6 +3,7 @@
 /dsr/
 /DepCCG/
 /SPRING/
+/fornlprep/
 
 # corpus: 5614 arXiv source directories (945 MB), rebuilt by scripts/download.py
 # from scripts/works.jsonl (the OpenAlex harvest).  Only the manifest and the
