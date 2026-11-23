@@ -161,7 +161,14 @@ def main(argv=None):
     w("## 概览\n")
     w("| 项 | 值 |")
     w("|:--|:--|")
+    # The splitter now keeps sentences that hold only a formula or only a
+    # reference; they are valid units but they have no words to review, so the
+    # sheet says how many there are instead of letting them look like prose.
+    only = collections.Counter(r.get("content_kind") or "prose" for r in recs)
     w("| 句子 | %d |" % len(recs))
+    if any(k != "prose" for k in only):
+        w("| 其中非散文句 | 公式句 %d、引用句 %d（`content_kind`，无正文可复核） |"
+          % (only.get("formula_only", 0), only.get("reference_only", 0)))
     w("| 词元 | %d |" % total)
     w("| 类型（distinct） | %d |" % types)
     w("| 平均每句词元 | %.1f |" % (total / max(1, len(recs))))

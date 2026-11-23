@@ -120,10 +120,10 @@ def from_roles(role_todo: str, out_path: str) -> int:
 
 #: kinds from a ledger that need a person: a strategy is undecided, or the
 #: source itself is broken  (GAPS.md section 6)
-STRATEGY_KINDS = {
-    "drop:footnote": ("footnote_strategy",
-                      "keep footnotes as their own unit, or accept the loss?"),
-}
+#: Notes are preserved now (normalize packs every \footnote, braced or not,
+#: into a content block), so there is no footnote strategy left to decide.  A
+#: ledger entry that says otherwise is a stale file, not a question.
+STRATEGY_KINDS = {}
 ERROR_KINDS = {
     "human:source_error": ("source_error", ""),
     "check:C7": ("source_error", "unbalanced braces in an inline formula"),
