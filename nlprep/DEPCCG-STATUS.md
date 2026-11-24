@@ -1,0 +1,154 @@
+# DepCCG 现状核对（2026-11-24）
+
+本文是一次**实测核对**的记录：把 `DEPCCG-ISSUES.md`、`DEPCCG-PLAN.md` 里列的待办逐项在当前代码上
+重新跑了一遍，回答"DepCCG 修完了没有"。
+
+**结论：没有修完。**解析本身已经稳定可用（能跑、可复现、接上了闸门），但让 DepCCG 对公式有意义的
+**B 方案（公式角色进入解析结果）没有做**；另有两处是 11-23 清理与上游合并留下的问题，需要先修。
+
+`DEPCCG-ISSUES.md` §1 "没接进管线，4 处全为 0" **已过时**：实际只剩 `run_corpus` 一处没做，见 §1。
+
+---
+
+## 0. 核对用的输入与命令
+
+| 项 | 值 |
+|:--|:--|
+| 切分 | 公开包 `fornlprep/run.sh danmark.tex`（含上游 5 个提交与本分支修复），1,459 句 |
+| 解析 | `gted/nlprep/scripts/parse_depccg.py`，`~/venvs/depccg`，CPU，`--processes 12` |
+| 模型 | `~/.cache/depccg/tri_headfirst`（`tagger_model.pt` 212 MB，完整） |
+
+```sh
+cd /home/roger/gted
+sh fornlprep/run.sh danmark.tex /tmp/dm                       # 切分
+~/venvs/depccg/bin/python nlprep/scripts/parse_depccg.py --run /tmp/dm   # 解析
+```
+
+> 注意：**没有 `run` 子命令**。文件头的说明与 `DEPCCG-PLAN.md` 写的
+> `parse_depccg.py run --run OUT` 照抄会报 `unrecognized arguments: run`（见 §3.3）。
+
+---
+
+## 1. 已完成（实测通过）
+
+| 项 | 实测 | 位置 |
+|:--|:--|:--|
+| 全篇解析 | 1,427 / 1,427 句出树，失败 0；82–87 s | `parse_depccg.py:419` `cmd_run` |
+| 纯公式句跳过 | 1,459 − 32 个 `formula_only` = 1,427，正确 | `parse_depccg.py:361` `read_run`（`:370`） |
+| 根范畴 | `S[dcl]` 1,161 / `NP` 257 / `S[qem]` 5 / `S[q]` 4 | 用 CLI 的 5 个根 |
+| **可复现** | 同一篇跑两次，`parses.jsonl` **逐字节相同**；前 300 句单独跑 vs 全篇 **300 / 300** 相同 | `tag_batchsize=1` 为默认（`:110`、`:576`） |
+| A 方案（强制范畴） | 已否；给定范畴一个都不在标签集里时报错退出（rc 2） | `force_map` `:405` |
+| 账本 | `parse:coverage` / `parse:failed` / `parse:leaf_mismatch` / `parse:root` 已登记 | `data/issue_kinds.json:130–145` |
+| 闸门 | `verify_output` 读 `parses.jsonl` 并检查 | `verify_output.py:75` `_parses`、`:95` `check_parses` |
+| 接线 | `run_paper.sh` 有可选解析步，`NL_PREP_PARSE=1` 打开，默认关 | `run_paper.sh:217–224` |
+| 主谓宾 | 每条记录带 `spans: {subject, predicate, object, fragment}` | `spans()` `:294` |
+
+主谓宾的实际输出（danmark 前三句）：
+
+```
+s1  主语 we   谓语 prove that complex irreducible rigid MATH2-local systems …
+    宾语 a theorem of Katz for MATH3
+s2  主语 We   谓语 do so by showing that the Hecke eigensheaf …
+    宾语 itself motivic                  ← 错（§2.3 系表补语）
+s3  主语 we   谓语 work entirely over the complex numbers
+```
+
+---
+
+## 2. 未完成
+
+### 2.1 B 方案：公式角色没有进入解析结果（核心）
+
+`read_roles()`（`:376`）与 `placeholder_roles()`（`:394`）两个函数都写好了，但
+**`placeholder_roles()` 在代码里没有任何调用点**。
+
+实测：先跑 `roles.py` 生成 `roles.json`，再解析 60 句，每条记录的字段是
+
+```
+['env', 'forced', 'log_prob', 'part', 'sid', 'spans', 'tree', 'unit']
+带角色字段的记录: 0 / 60
+```
+
+后果：树里的 `MATHn` 叶子只是一个名词，**不知道自己是命题、约束还是项**。按 `DEPCCG.md` §7.1
+的结论，CCG 的从句由规则拼出，公式占位符永远当不了从句叶子，所以公式的逻辑地位只能由我们的
+`role` 提供——这一步不接上，解析结果对公式没有信息量。
+
+**要做的**（设计见 `DEPCCG-PLAN.md` §3）：
+
+1. `cmd_run` 读 `roles.json`（没有就退回 `formulas.json` 的机械 `role`），对每句调用
+   `placeholder_roles()`，把结果写进记录，字段名按 PLAN §3.2 **不要叫 `cat_role`**；
+2. 排除粘连占位符（`MATH3th`、`MATH2-local`，PLAN §3.3）；
+3. 探针：有 `roles.json` 时字段非空、与 `roles.json` 一致；没有时退回机械角色。
+
+### 2.2 `run_corpus` 没有解析统计
+
+`run_corpus.py` 里 `parses` 出现 0 次。跨篇看不到解析率、叶子一致率、根范畴分布。
+
+### 2.3 已知的主谓宾错误（未修）
+
+| 类型 | 例 | 原因 |
+|:--|:--|:--|
+| 虚主语 | `there has been progress on …` → 主语 `there`，宾语 `progress …` | 逻辑主语落在宾语位置 |
+| 系表 / 被动补语 | s2 `do so by showing … is itself motivic` → 宾语 `itself motivic` | 补语被当成动词宾语 |
+| `that` 从句 | `we prove that …` → 宾语空 | `that` 从句不是 `NP`，按设计不猜；可另加 `complement` 字段 |
+
+### 2.4 约束类公式怎么处理（需要决定）
+
+`Let $n\ge 2$` 里的公式是约束，替换成 `this holds` 读不通。可选：换成名词短语（`a number`）、
+保持占位符不动并接受被当名词、或者只在角色字段里标注、不改词元。**这是设计选择，等人定。**
+
+---
+
+## 3. 11-23 留下的问题（先修）
+
+### 3.1 `probe_depccg.py` 直接崩溃
+
+夹具是 `test-danmark/danmark/sentences.jsonl`（`probe_depccg.py:46`、`:104`）。11-23 清理 danmark
+产物时这个目录被删除，现在探针 `FileNotFoundError` 而不是跳过——**`gted` 的 `run_all` 因此过不了**
+（之前的 29/29 是删除前跑的）。
+
+修法二选一：重新生成夹具；或缺夹具时跳过并写明原因（与公开包探针的做法一致）。
+
+### 3.2 `gted` 的切分副本与公开包分叉
+
+`check_splitter_sync.py`：12 同、**5 不同**（`verify_output.py`、`conditionals.py`、`preserved.py`
+等）。原因：上游 5 个提交只合进了 `fornlprep`，`gted/nlprep/scripts/` 停在合并之前；公开包新增的
+`tex_execution.py`、`format_names.py` 也不在同步清单里。
+
+后果：DepCCG 吃的切分产物，用 `gted` 自己的副本生成时与公开包不一致。本次核对用公开包切分、
+`gted` 适配器解析，能跑通，但两边已不是同一份代码。
+
+修法：把公开包的切分文件同步进 `gted`，并把两个新文件加进 `check_splitter_sync.py`。
+
+### 3.3 文档里的命令写错
+
+`parse_depccg.py` 文件头与 `DEPCCG-PLAN.md` 写 `parse_depccg.py run --run OUT` 和
+`parse_depccg.py experiment --run OUT`；实际参数是 `--run OUT`（`:570`），实验模式是
+`--experiment` 开关，没有子命令。
+
+---
+
+## 4. 建议顺序
+
+| 步 | 做什么 | 量级 | 依赖 |
+|--:|:--|:--|:--|
+| 1 | §3.1 恢复 `probe_depccg`（缺夹具跳过，或重建夹具） | 小 | — |
+| 2 | §3.2 同步切分副本，补同步清单 | 小 | — |
+| 3 | §3.3 改文档里的命令 | 很小 | — |
+| 4 | §2.1 B 方案：角色写进 `parses.jsonl` + 探针 | 中 | 1、2 |
+| 5 | §2.2 `run_corpus` 加三列 | 中 | 4 |
+| 6 | §2.4 约束类公式的处理 | — | **需要人决定** |
+| 7 | §2.3 主谓宾规则：先人工看 50 棵树再改 | 中 | 4 |
+
+DepCCG 的全部工作都在 `gted` 里，**不进公开仓库**：模型 212 MB 不能入库，公开化只能写成
+"自己安装、自己下载权重"的可选步骤，另议。
+
+---
+
+## 5. 与其它文档的关系
+
+| 文档 | 关系 |
+|:--|:--|
+| `DEPCCG.md` | 安装、实测、A 方案为何不行（§7.1）、适配器规格（§6） |
+| `DEPCCG-PLAN.md` | B 方案设计（§3）、顺序（§5）；§4 的 `--force-propositions` 描述已过时（现已报错退出） |
+| `DEPCCG-ISSUES.md` | §1 接线一节**已过时**，以本文 §1 为准；§2 可复现性的修法已落地并通过（本文 §1） |
