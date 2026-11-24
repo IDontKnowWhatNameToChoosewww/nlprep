@@ -6,7 +6,7 @@
 **结论：没有修完。**解析本身已经稳定可用（能跑、可复现、接上了闸门），但让 DepCCG 对公式有意义的
 **B 方案（公式角色进入解析结果）没有做**；另有两处是 11-23 清理与上游合并留下的问题，需要先修。
 
-`DEPCCG-ISSUES.md` §1 "没接进管线，4 处全为 0" **已过时**：实际只剩 `run_corpus` 一处没做，见 §1。
+`DEPCCG-ISSUES.md` §1 "没接进管线，4 处全为 0" **已过时**：§4 第 1–5 步已做（§3.5），只剩 §2.3 主谓宾规则与 §2.4 约束类公式的处理需要人或人工看树。
 
 ---
 
@@ -57,7 +57,7 @@ s3  主语 we   谓语 work entirely over the complex numbers
 
 ## 2. 未完成
 
-### 2.1 B 方案：公式角色没有进入解析结果（核心）
+### 2.1 B 方案：公式角色没有进入解析结果（核心）——**已接，见 §3.5**
 
 `read_roles()`（`:376`）与 `placeholder_roles()`（`:394`）两个函数都写好了，但
 **`placeholder_roles()` 在代码里没有任何调用点**。
@@ -80,7 +80,7 @@ s3  主语 we   谓语 work entirely over the complex numbers
 2. 排除粘连占位符（`MATH3th`、`MATH2-local`，PLAN §3.3）；
 3. 探针：有 `roles.json` 时字段非空、与 `roles.json` 一致；没有时退回机械角色。
 
-### 2.2 `run_corpus` 没有解析统计
+### 2.2 `run_corpus` 没有解析统计——**已加，见 §3.5**
 
 `run_corpus.py` 里 `parses` 出现 0 次。跨篇看不到解析率、叶子一致率、根范畴分布。
 
