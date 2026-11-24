@@ -66,6 +66,8 @@ Only the Python standard library is used.
 from __future__ import annotations
 
 import preserved
+import conditionals
+import format_names
 import argparse
 import json
 import os
@@ -156,10 +158,6 @@ def build_lexicon() -> set:
 INPUT_RE = re.compile(r"\\(?:input|include|subfile)\s*\{([^}]+)\}")
 
 
-#: \input files that were not found; the CLI records them for a person
-MISSING_INPUTS: List[str] = []
-
-
 #: command names the rule tables themselves handle; a macro body that only
 #: contains these (plus the name table) is safe to expand
 def _rule_names() -> set:
@@ -196,25 +194,28 @@ def _ensuremath_to_math(text: str) -> str:
     return text
 
 
-def read_source(path: str, seen: Optional[set] = None) -> str:
+def read_source(path: str, seen: Optional[set] = None, sources=None) -> str:
     """Read a root file and inline every ``\\input``/``\\include`` it reaches."""
     seen = seen if seen is not None else set()
     ap = os.path.abspath(path)
     if ap in seen or not os.path.isfile(ap):
         return ""
-    seen.add(ap)
+    seen = seen | {ap}
     with open(ap, encoding="utf-8", errors="replace") as fh:
         raw = fh.read()
+    if sources is not None:
+        sources[ap] = raw
+    raw = L.strip_comments(raw)
 
     def repl(m):
         name = m.group(1).strip()
         cand = os.path.join(os.path.dirname(ap), name)
         if not cand.endswith(".tex"):
             cand += ".tex"
-        if not os.path.isfile(cand) and cand not in MISSING_INPUTS:
-            # the paper is incomplete: the text that lives there is lost
-            MISSING_INPUTS.append(cand)
-        return read_source(cand, seen)
+        if not os.path.isfile(cand) or os.path.abspath(cand) in seen:
+            # The ordered reader reports this call only if its branch executes.
+            return m[0]
+        return read_source(cand, seen, sources)
 
     return INPUT_RE.sub(repl, raw)
 
@@ -608,7 +609,7 @@ PRIMITIVE_EAT = {
     "setbox": "assign", "sbox": "assign", "savebox": "assign",
     "unitlength": "number",
 }
-PRIMITIVE_UNWRAP = {"uppercase", "lowercase", "mathchoice",
+PRIMITIVE_UNWRAP = {"uppercase", "lowercase",
                     "MakeUppercase", "MakeLowercase"}
 
 
@@ -646,7 +647,7 @@ def skip_operand(body: str, i: int, dimen: bool = False,
 
 
 class Normalizer:
-    def __init__(self, names: "NameTable" = None, paper: str = "") -> None:
+    def __init__(self, names: "NameTable" = None, paper: str = "", switches=None) -> None:
         self.name_to = build_name_map(_load(ENV_PATH))
         # a picture-label list is a drawing, whatever env_classes.json says
         self.name_to.setdefault("labellist", ("diagram", None))
@@ -674,6 +675,12 @@ class Normalizer:
         self.unknown_cmds: Counter = Counter()
         self.unrendered: Counter = Counter()
         self._diagrams: List[str] = []
+        self.theorem_envs = {}
+        self.structural_names = (set(self.DEF_CMDS) | set(L.META_CMDS) | set(L.NOT_AN_ARGUMENT) | set(L.LAYOUT_WRAPPERS)
+                                 | L.STANDARD_SECTION_NAMES | {'partmarker', 'taglabel', 'nlprepcontent'})
+        self.sources = {}
+        self.switch_defaults = switches or {}
+        self.kept_macros = {}
         self.env_decls: Dict[str, EnvDecl] = {}
         self._def_cmds: Tuple[str, ...] = self.DEF_CMDS
         self._skip_aliases: set = set()
@@ -697,7 +704,7 @@ class Normalizer:
         for _ in range(4):
             # the same name table: re-reading the data files per round would let
             # a round disagree with the one before it about the same command
-            nxt = Normalizer(self.names)._run(out, style_paths)
+            nxt = Normalizer(self.names)._run(out)
             if nxt == out:
                 break
             out = nxt
@@ -706,9 +713,9 @@ class Normalizer:
             # The cap is a safety net, not an answer.  Text that is still
             # changing after it is wrong somewhere, and the caller must be able
             # to see that without running the whole thing a second time.
-            if Normalizer(self.names)._run(out, style_paths) != out:
+            if Normalizer(self.names)._run(out) != out:
                 self.stats["not_converged"] = 1
-        return out
+        return preserved.locate(out, self.sources)
 
     def _run(self, tex: str, style_paths: List[str] = ()) -> str:
         tex, capsules = preserved.mask(tex)
@@ -723,12 +730,8 @@ class Normalizer:
         # unknown container.  These are the largest class of unknown
         # environment in the corpus (rmk alone: 89 papers, 850 uses).
         self.theorem_envs = read_theorem_decls(tex)
-        for path in style_paths:
-            try:
-                with open(path, encoding="utf-8", errors="replace") as fh:
-                    sty = fh.read()
-            except OSError:
-                continue
+        styles = self.read_styles(style_paths)
+        for sty in styles.values():
             macros.parse(sty)
             augment_macros(macros, sty)
             macros.parse(sty)
@@ -753,11 +756,7 @@ class Normalizer:
         self._skip_aliases = {old for old, new in self.aliases.items()
                               if new in macros.macros}
         preamble, body = L.split_document(tex)
-        defined = set(macros.macros) | set(macros.decl_aliases) | set(
-            re.findall(r"\\(?:def|gdef|edef|xdef|let)\s*\\([A-Za-z@]+)", tex))
-        # Start with executed preamble state; body assignments are read in order.
-        body = L.resolve_conditionals(body, defined.__contains__,
-                                      L.read_switches(preamble))
+        body = self.execute_document(preamble, body, macros, styles, tex)
         # a bibliography written without \begin: one corpus paper writes
         # "\thebibliography{999}" and the whole reference list came out as prose
         body = self._drop_bare_bibliography(body)
@@ -771,30 +770,23 @@ class Normalizer:
                              r"\s*\\?\{?([A-Za-z@]+)\}?", tex):
             self.dimension_names.add(m.group(1))
         body = self._drop_definitions(body)
-        # a paper macro whose fully expanded body introduces names that nothing
-        # knows (no table, no declaration, no rule) is NOT expanded: expanding it
-        # hands private font/graphics commands to the text, and the name itself is
-        # the only thing downstream can ask about (OPEN-PROBLEMS.md 7.1 item 2)
-        macros.kept_unknown = self._macros_with_unknown_names(macros)
-        self.kept_macros = {name: (macros.macros[name][1] or "")[:300]
-                            for name in macros.kept_unknown}
-        for kept in sorted(macros.kept_unknown):
-            self.stats["macro_kept_unknown:" + kept] += 1
         body = macros.expand(body)
-        body = L.resolve_conditionals(body, defined.__contains__)
         body = self._ifthenelse(body)
         # before the cleanup passes: the code the paper's own environment
         # inserts must go through the same treatment as the rest
         body = self._expand_declared_envs(body, macros)
+        body = conditionals.preserve_late_conditions(body)
         # Preserve semantic side content before any layout/name cleanup. Shield
         # newly created capsules in this pass as well as ones from prior passes.
         body = self._preserve_floats(body)
         body = self._preserve_graphics(body)
         body = self._preserve_notes(body)
+        body = preserved.restore_calls(body, self.held_calls)
+        body = self.preserve_prose_calls(body, macros)
         body, new_capsules = preserved.mask(body, 'NEW')
         body, opaque_math = self._protect_opaque_math(
             body, known=lambda name: self._known_name(name, macros))
-        body = L.drop_command_all_args(body, L.META_CMDS)
+        body = L.drop_metadata(body)
         body = L.drop_command_all_args(body, self.TITLE_CMDS)
         body = self._drop_bare(body)
         # _drop_bare leaves a marker where a font switch was; this unwraps the
@@ -834,7 +826,7 @@ class Normalizer:
             unknown = L.unknown_commands(span.body)
             if known:
                 unknown = [cmd for cmd in unknown if not known(cmd[1:])]
-            if not unknown:
+            if not unknown and not L.CONTEXTUAL_MATH.search(span.body):
                 continue
             # Known drawings have their own lossless transport and previews.
             if re.search(r'\\(?:xymatrix\b|begin\{(?:diagram|tikzcd|tikzpicture|xy)\})', span.body):
@@ -951,20 +943,133 @@ class Normalizer:
                 return True
         return name in RULE_NAMES
 
-    def _macros_with_unknown_names(self, macros) -> set:
-        """Macros whose expansion would hand an unknown command to the text."""
-        kept: set = set()
-        for name, (nargs, body, _default) in macros.macros.items():
-            if "@" in name or not body:
+    def read_styles(self, paths):
+        styles = {}
+        queue = [(os.path.splitext(os.path.basename(path))[0], path) for path in paths]
+        seen = set()
+        while queue:
+            name, path = queue.pop(0)
+            if name in styles or not os.path.isfile(path):
                 continue
-            try:
-                expanded = macros.expand(body, rounds=3)
-            except Exception:                     # noqa: BLE001 - cyclic bodies
+            sty = read_source(path, sources=self.sources)
+            styles[name] = sty
+            path = os.path.abspath(path)
+            if path in seen:
                 continue
-            names = set(re.findall(r"\\([A-Za-z@]+)", expanded))
-            if any(not self._known_name(n, macros) for n in names):
-                kept.add(name)
-        return kept
+            seen.add(path)
+            for package in L.USE_PACKAGE_RE.finditer(sty):
+                for dep in package[1].split(','):
+                    dep = dep.strip()
+                    queue.append((dep, os.path.join(os.path.dirname(path), dep + '.sty')))
+        return styles
+
+    def execute_document(self, preamble, body, macros, styles, source):
+        """Execute ordinary definitions at their call sites; leave specialist
+        declarations (fonts, delimited defs, declarer aliases) to MacroTable."""
+        self.kept_macros = {}
+        skip = set(macros.decl_aliases) | L.STANDARD_SECTION_NAMES
+        declarations = '\n'.join([preamble, body, *styles.values()])
+        ordinary = {m[1] or m[2] for m in conditionals.SIMPLE_CMD.finditer(declarations)}
+        ordinary.update(m[1] for m in conditionals.SIMPLE_DEF.finditer(declarations))
+        ordinary.update(m[1] for m in L.MacroTable.DECLOP_RE.finditer(declarations))
+        ordinary.update(m[1] for pat in (L.MacroTable.LET_RE, L.MacroTable.LET_CHAR_RE)
+                        for m in pat.finditer(declarations) if m[1] not in skip)
+        legacy = set(macros.macros) - ordinary
+        queried = set(re.findall(r'\\ifdefined\s*\\([A-Za-z@]+)', declarations))
+        has_defined_test = r'\ifdefined' in declarations
+        if has_defined_test:
+            queried.update(m[2] for m in L.MacroTable.LET_RE.finditer(declarations))
+            queried.update((m[1] or m[2]) for m in conditionals.SIMPLE_CMD.finditer(declarations)
+                           if m[0].startswith(r'\providecommand'))
+        queried = tuple(sorted(queried))
+        def format_defined(profile, key):
+            if key in legacy:
+                return None  # A declaration the ordered reader did not execute.
+            if isinstance(profile, str) and any(os.path.isfile(os.path.join(os.path.dirname(p), profile + '.cls'))
+                                                for p in self.sources):
+                return None
+            return format_names.lookup(profile, queried, key)
+        # A name from the paper's future definitions cannot answer \ifdefined.
+        intrinsic = {'def', 'gdef', 'let', 'relax', 'iftrue', 'iffalse', 'ifx', 'ifodd', 'ifcase', 'ifdim',
+                     'ifnum', 'ifdefined', 'else', 'fi', 'newcommand', 'ensuremath',
+                     'begin', 'end', 'section', 'subsection', 'textbf', 'emph', 'label', 'ref'}
+        def defined(name):
+            if name in intrinsic:
+                return True
+            if name in ordinary:
+                return False
+            if name in legacy or name in self.lexicon or self.names.origin.get(name) == "tex":
+                return None  # A vocabulary entry does not establish definition in this build.
+            return False
+        def keep(name, spec, execution):
+            if '@' in name or L.only_draws(spec.body):
+                return True
+            # Look through a declared wrapper which establishes math mode even
+            # when its interior contains commands outside the vocabulary.
+            unknown = [n for n in L.control_words(L.strip_math(spec.body))
+                       if n not in execution.values and n not in conditionals.DEFS
+                       and not conditionals.opener(n) and n not in ('else', 'fi', 'unless', 'global', 'csname', 'endcsname')
+                       and not self._known_name(n, macros)]
+            if unknown:
+                self.kept_macros[name] = spec.body
+            return bool(unknown)
+        def defer(name):
+            return (name not in self.structural_names and name not in macros.macros
+                    and not self._known_name(name, macros))
+
+        named = {n.strip() for m in L.USE_PACKAGE_RE.finditer(declarations)
+                 for n in m[1].split(',')}
+        packages = dict(styles)
+        for name in named - styles.keys():
+            if '/' in name:
+                suffix = os.sep + os.path.normpath(name + '.sty')
+                matches = [path for path in self.sources if path.endswith(suffix)]
+                if len(matches) == 1:
+                    packages[name] = read_source(matches[0], sources=self.sources)
+        execution = conditionals.Execution(defined, skip, keep, packages, defer,
+                                           self.switch_defaults, self._decide_test,
+                                           format_defined if has_defined_test else None)
+        self.held_calls = execution.held
+        listed = {os.path.basename(n) for n in named}
+        initial_packages = [name for name in styles if name not in named and name not in listed]
+        body = execution.begin_document(preamble, body, initial_packages, source)
+        # Earlier literal closers may have been discarded with a branch;
+        # conversely an executed macro can have emitted the first real closer.
+        if re.search(r'\\end\s*\{document\}', body):
+            end = next((m for m in L.document_markers(body) if m[1] == 'end'), None)
+            if end:
+                body = body[:end.start()]
+        # Only the interpreter may expand a managed name, even if its
+        # declaration was skipped, or the call preceded its declaration.
+        for key in (execution.managed | ordinary) - skip:
+            macros.macros.pop(key, None)
+        return body
+
+    def preserve_prose_calls(self, body, macros):
+        """Keep an uninterpreted invocation before the prose cleanup removes braces."""
+        from bisect import bisect_right
+        spans = L.find_math_spans(body, clean=False, inspect_arguments=True, report_unclosed=False)
+        starts = [s.start for s in spans]
+        parts, cursor = [], 0
+        for match in conditionals.TOKEN.finditer(body):
+            name = match[0][1:]
+            if match.start() < cursor or not name or not name[0].isalpha():
+                continue
+            i = bisect_right(starts, match.start()) - 1
+            if i >= 0 and match.start() < spans[i].end:
+                continue
+            if name in self.structural_names or self._known_name(name, macros):
+                continue
+            stop = preserved.call_end(body, match.end())
+            raw = body[match.start():stop]
+            fields = dict(command=match[0], reason='missing_definition',
+                          source_stage='expanded_body', offset=match.start())
+            if name in self.kept_macros:
+                fields.update(reason='unsupported_definition', definition=self.kept_macros[name])
+            parts.extend((body[cursor:match.start()], preserved.pack(
+                'prose_macro', raw, status='pending', **fields)))
+            cursor = stop
+        return ''.join(parts) + body[cursor:]
 
     def _preserve_floats(self, body: str) -> str:
         out, pos = [], 0
@@ -1149,10 +1254,6 @@ class Normalizer:
             body = self._wrap_arg(body, name, left, right)
         # a delimiter drawn at a chosen size is the delimiter
         body = self._drop_size_name(body)
-        # \ifnum\mathgroup=\symbold: a test of which maths font is current.
-        # The whole conditional goes, keeping the first branch -- replacing only
-        # the test left ``\else B\fi`` behind, which is worse than not firing.
-        body = self._resolve_mathgroup_tests(body)
         # the typeset branch of \texorpdfstring is the content
         body = self._keep_first_of_two(body, "texorpdfstring")
         # \hyperref[label]{text}: the text is the content, the label is the link
@@ -1189,11 +1290,7 @@ class Normalizer:
         # \theequation, \thesection: a counter's value, which the reference
         # table already carries.  The counter names are listed, because \the is
         # a prefix of \theorem and \thebibliography.
-        body = re.sub(r"\\the(?:equation|eqnarray|section|subsection|"
-                      r"subsubsection|figure|table|chapter|part|page|"
-                      r"appendix|footnote|enumi|enumii|enumiii|enumiv|"
-                      r"theorem|lemma|definition|proposition|corollary|"
-                      r"remark|example)(?![A-Za-z@])", " ", body)
+        body = re.sub(L.COUNTER_TOKEN, " ", body)
         # text ligatures that arrive as commands
         body = re.sub(r"\\ae(?![A-Za-z@])", "\u00e6", body)
         body = re.sub(r"\\oe(?![A-Za-z@])", "\u0153", body)
@@ -1390,11 +1487,14 @@ class Normalizer:
         """1 or 2 when the test can be evaluated here, else None."""
         t = test.strip()
         m = self.EQUAL_RE.match(t)
-        if m:
-            return 1 if m.group(1).strip() == m.group(2).strip() else 2
+        if m and not any(re.search(r'[\\~#$^]|\n\s*\n', arg) for arg in m.groups()):
+            # Ordinary whitespace tokenizes to one space, including next to
+            # an argument brace. A leading/trailing space affects equality.
+            left, right = (re.sub(r'[ \t\r\n]+', ' ', arg) for arg in m.groups())
+            return 1 if left == right else 2
         m = self.ISEMPTY_RE.match(t)
-        if m:
-            return 1 if not m.group(1).strip() else 2
+        if m and not re.search(r'[\\{}~#$^]', m[1]):
+            return 1 if not m[1].strip(' \t\r\n') else 2
         return None
 
     def _ifthenelse(self, body: str) -> str:
@@ -2340,41 +2440,6 @@ class Normalizer:
             inner = body[m.end(): end - 1]
             body = body[:m.start()] + left + inner + right + body[end:]
 
-    @staticmethod
-    def _resolve_mathgroup_tests(body: str) -> str:
-        r"""Drop ``\ifnum\mathgroup=<name> ... \else ... \fi`` whole.
-
-        Keeping the first branch is what a reader of the source sees, and the
-        two branches differ only in which font the maths is drawn in.
-        """
-        pat = re.compile(r"\\ifnum\s*\\mathgroup\s*=\s*\\[A-Za-z@]+")
-        out, pos = [], 0
-        while True:
-            m = pat.search(body, pos)
-            if not m:
-                out.append(body[pos:])
-                return "".join(out)
-            out.append(body[pos: m.start()])
-            depth, else_at, end_at, end_end = 1, None, None, None
-            for t in L.IF_TOKEN_RE.finditer(body, m.end()):
-                cmd = t.group(1)
-                if cmd in L.IF_OPENERS:
-                    depth += 1
-                elif cmd == "else":
-                    if depth == 1 and else_at is None:
-                        else_at = t.start()
-                else:                                   # \fi
-                    depth -= 1
-                    if depth == 0:
-                        end_at, end_end = t.start(), t.end()
-                        break
-            if end_at is None:
-                # unbalanced: keep the rest untouched rather than cutting it
-                out.append(body[m.end():])
-                return "".join(out)
-            out.append(body[m.end(): else_at if else_at is not None else end_at])
-            pos = end_end
-
     def _drop_size_name(self, body: str) -> str:
         """``\\big(``, ``\\Bigl[``, ``\\Biggr|``: the delimiter is the content.
 
@@ -3116,6 +3181,9 @@ def main(argv: List[str] = None) -> int:
                     help="local .sty to read macros from (repeatable)")
     ap.add_argument("--no-inputs", action="store_true",
                     help="do not inline \\input / \\include")
+    import tex_execution
+    ap.add_argument("--tex-engine", choices=tex_execution.ENGINES,
+                    help="observe a clean build of the source project before normalization")
     ap.add_argument("--stats", help="write a JSON report here")
     ap.add_argument("--issues", metavar="PATH", default="",
                     help="write the ledger of let-throughs here")
@@ -3124,6 +3192,8 @@ def main(argv: List[str] = None) -> int:
     ap.add_argument("--paper-id",
                     help="select the per-paper answers in data/name_answers.json"
                          " (a paper may give its own meaning to a name)")
+    ap.add_argument("--switch", type=conditionals.switch_option, action="append", default=[],
+                    metavar="ifNAME=true|false", help="initial value of a document switch")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
 
@@ -3131,10 +3201,21 @@ def main(argv: List[str] = None) -> int:
         return self_test()
     if not args.tex:
         ap.error("give a .tex file or --self-test")
-    n = Normalizer(paper=args.paper_id or "")
+    n = Normalizer(paper=args.paper_id or "", switches=dict(args.switch))
 
-    with open(args.tex, encoding="utf-8", errors="replace") as fh:
-        tex = fh.read() if args.no_inputs else read_source(args.tex)
+    if args.out and not args.tex_engine:
+        tex_execution.clear_report(os.path.dirname(args.out))
+    if args.tex_engine:
+        if not args.out or args.no_inputs or args.style or args.switch:
+            ap.error("--tex-engine requires -o and uses the project's own inputs, styles and switches")
+        report_path = os.path.join(os.path.dirname(args.out), 'execution.json')
+        tex = tex_execution.observe(args.tex, args.tex_engine, report_path, n.sources)
+    elif args.no_inputs:
+        with open(args.tex, encoding="utf-8", errors="replace") as fh:
+            tex = fh.read()
+        n.sources[os.path.abspath(args.tex)] = tex
+    else:
+        tex = read_source(args.tex, sources=n.sources)
     styles = list(args.style)
     if not args.no_inputs:
         styles += local_styles(args.tex, tex)
@@ -3166,12 +3247,12 @@ def main(argv: List[str] = None) -> int:
     if args.check:
         again = Normalizer(n.names).normalize(out)
         report["idempotent"] = again == out
+    for path in (args.out, args.stats, args.issues):
+        if path:
+            os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:
             fh.write(out)
-    for missing in MISSING_INPUTS:
-        _issues.record("human:source_error", "normalize.read_source",
-                       where=os.path.basename(missing), size=0)
     if args.issues:
         _issues.write(args.issues)
         print("issues written: %s" % args.issues)

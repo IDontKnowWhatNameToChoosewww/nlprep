@@ -128,6 +128,20 @@ s3  主语 we   谓语 work entirely over the complex numbers
 
 ---
 
+## 3.5 修复记录（2026-11-25）
+
+§4 的第 1–5 步已做，第 6、7 步仍需人或人工看树：
+
+| 步 | 内容 | 结果 |
+|--:|:--|:--|
+| 1 | `probe_depccg` 缺夹具时跳过（写明原因） | 探针恢复；角色层 7 条检查不再依赖模型 |
+| 2 | 切分副本同步：5 个差异文件 + 新增 `tex_execution.py`、`format_names.py` 进同步清单 | `check_splitter_sync.py`：**19 同、0 不同、0 缺** |
+| 3 | 文档命令改为 `--run OUT`、`--run OUT --experiment` | `parse_depccg.py` 头与 `DEPCCG-PLAN.md` 已改 |
+| 4 | **B 方案接线**：`load_roles()` + `semantic_types()`；`sem: {token: "clause"}` 写进 `parses.jsonl`，无答案写 `role_unsure`；粘连占位符（`MATH2-local`）不加 `sem`；角色来源写进 `parses.meta.json` 的 `roles_source` | danmark 前 40 句：**9 条带 `sem`**，0 条 `role_unsure`，`roles_source=formulas.json`（无答案时的机械角色） |
+| 5 | `run_corpus.parse_column()`：解析率、叶子一致率、根范畴分布，进 `summary.json` 的 `parse` 列并打印汇总 | 同一份 danmark：40/1427 句、叶子 **40/40**、根 `S[dcl] 37 / NP 3` |
+
+**仍然是未决项**：§2.4 约束类公式怎么处理（设计选择）；§2.3 主谓宾规则（要先人工看 50 棵树）。
+
 ## 4. 建议顺序
 
 | 步 | 做什么 | 量级 | 依赖 |

@@ -22,9 +22,11 @@ that stage is supposed to produce, so a failure is visible instead of silent.
 from __future__ import annotations
 
 import argparse
+import collections
 import concurrent.futures
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -330,6 +332,59 @@ def _report_dangling_answers(out_root, picked):
               % (len(dangling), ", ".join(dangling[:5])))
 
 
+PLACEHOLDER = re.compile(r"(?:MATH|REF)\d+")
+
+
+def _leaves(tree) -> List[str]:
+    if "word" in tree:
+        yield tree["word"]
+        return
+    for ch in tree.get("children") or []:
+        yield from _leaves(ch)
+
+
+def parse_column(outdir: str) -> dict:
+    """Parse rate, leaf agreement and root distribution for one run.
+
+    Empty when the run has no parses.jsonl: parsing is an optional step, and a
+    corpus without it must still produce a summary.
+    """
+    path = os.path.join(outdir, "parses.jsonl")
+    if not os.path.exists(path):
+        return {}
+    sents, tokens = {}, {}
+    spath = os.path.join(outdir, "sentences.jsonl")
+    if os.path.exists(spath):
+        for line in open(spath, encoding="utf-8"):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if r.get("content_kind") in ("formula_only", "reference_only"):
+                continue
+            sents[r.get("sid")] = r
+            tokens[r.get("sid")] = r.get("tokens") or []
+    parsed = leaves_ok = 0
+    roots = collections.Counter()
+    for line in open(path, encoding="utf-8"):
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        parsed += 1
+        words = [w for w in _leaves(rec.get("tree") or {})
+                 if not PLACEHOLDER.fullmatch(w)]
+        if words == [w for w in tokens.get(rec.get("sid"), [])
+                     if not PLACEHOLDER.fullmatch(w)]:
+            leaves_ok += 1
+        root = (rec.get("tree") or {}).get("cat") or "?"
+        roots[root] += 1
+    total = len(sents) or parsed
+    return {"sentences": total, "parsed": parsed,
+            "parse_rate": round(parsed / total, 3) if total else 0.0,
+            "leaf_match": leaves_ok,
+            "leaf_match_rate": round(leaves_ok / parsed, 3) if parsed else 0.0,
+            "roots": dict(roots.most_common(8))}
+
+
 def main(argv=None) -> int:
     global CORPUS
     ap = argparse.ArgumentParser()
@@ -404,6 +459,7 @@ def main(argv=None) -> int:
                     print("[%4d/%4d] %-12s %-10s %s"
                           % (done[0] + 1, len(picked), pid, stage, brief),
                           flush=True)
+        rec["parse"] = parse_column(outdir)
         rec["ok"] = all(s.get("ok") for s in rec["stages"].values())
         # a paper that did not converge is not "finished every stage"
         rec["unconverged"] = bool(
@@ -446,6 +502,18 @@ def main(argv=None) -> int:
         print("  %-10s ok=%-3d median=%.1fs max=%.1fs"
               % (stage, done, sorted(secs)[len(secs) // 2] if secs else 0,
                  max(secs) if secs else 0))
+    parsed = [p for p in summary["papers"] if p.get("parse")]
+    if parsed:
+        tot = sum(p["parse"]["sentences"] for p in parsed)
+        got = sum(p["parse"]["parsed"] for p in parsed)
+        okk = sum(p["parse"]["leaf_match"] for p in parsed)
+        roots = collections.Counter()
+        for p in parsed:
+            roots.update(p["parse"].get("roots") or {})
+        print("  %-10s papers=%-3d rate=%d/%d=%.1f%% leaf=%.1f%% roots=%s"
+              % ("parse", len(parsed), got, tot,
+                 100.0 * got / max(1, tot), 100.0 * okk / max(1, got),
+                 ", ".join("%s %d" % kv for kv in roots.most_common(5))))
     bad = [(p["id"], s, p["stages"][s].get("log", "")[:200])
            for p in summary["papers"] for s in p["stages"]
            if not p["stages"][s].get("ok")]

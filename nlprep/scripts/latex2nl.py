@@ -246,7 +246,7 @@ META_CMDS = (
     "newtheorem", "usepackage", "documentclass", "setlength", "addtolength",
     "newcommand*", "renewcommand*", "pagestyle", "thispagestyle",
     "bibliographystyle", "bibliography", "include", "input", "includeonly",
-    "setcounter", "addtocounter",
+    "setcounter", "addtocounter", "stepcounter", "refstepcounter",
     "addcontentsline", "addtocontents",
 )
 
@@ -299,7 +299,7 @@ def skip_ifnum_test(text: str, i: int) -> int:
 
 # Keep these public names for callers; conditional content travels in the
 # normalized source, not mutable process-global branch fragments.
-from conditionals import resolve as resolve_conditionals, read_switches
+from conditionals import resolve as resolve_conditionals, read_switches, switch_option
 COND_TODOS: List[dict] = []  # compatibility only; no longer used for transport
 
 
@@ -419,10 +419,10 @@ class Sentence:
 # --------------------------------------------------------------------------
 
 
-def strip_comments(tex: str) -> str:
+def strip_comments(tex: str, line_origins=None) -> str:
     """Drop ``%`` comments, keeping escaped ``\\%``."""
     out = []
-    for line in tex.splitlines():
+    for line_number, line in enumerate(tex.splitlines(), 1):
         i = 0
         cut = len(line)
         while True:
@@ -448,18 +448,47 @@ def strip_comments(tex: str) -> str:
             # blank line is a paragraph break downstream (SPLITTING.md §3).
             continue
         out.append(kept)
+        if line_origins is not None:
+            line_origins.append(line_number)
     return "\n".join(out)
 
 
+_LITERALS = re.compile(
+    r'\\begin\{(verbatim\*?|Verbatim|lstlisting|minted|comment)\}.*?\\end\{\1\}'
+    r'|\\verb\*?(?![A-Za-z@])([^\s]).*?\2|%[^\n]*|\\.', re.S)
+_DOCUMENT_ENV = re.compile(r'\\(begin|end)\s*\{document\}|\\.')
+
+
+def lexical_view(raw: str) -> str:
+    """Mask comments and verbatim material without changing source offsets."""
+    def mask(m):
+        if len(m[0]) == 2 and m[0][0] == '\\':
+            return m[0]  # Escaped character, including percent.
+        return re.sub(r'[^\n]', ' ', m[0])
+    return _LITERALS.sub(mask, raw)
+
+
+def document_markers(tex):
+    view = lexical_view(tex)
+    definitions = definition_spans(view)
+    for m in _DOCUMENT_ENV.finditer(view):
+        if m[1] and not inside_definition(definitions, m.start()):
+            yield m
+
+
 def split_document(tex: str) -> Tuple[str, str]:
-    """Return ``(preamble, body)``."""
-    m = re.search(r"\\begin\{document\}", tex)
-    if not m:
+    """Keep earlier candidate closers for the source-order conditional/macro pass."""
+    if r'\begin' not in tex:
         return "", tex
-    preamble = tex[: m.start()]
-    end = re.search(r"\\end\{document\}", tex[m.end():])
-    body = tex[m.end(): m.end() + end.start()] if end else tex[m.end():]
-    return preamble, body
+    markers = document_markers(tex)
+    begin = next((m for m in markers if m[1] == 'begin'), None)
+    if not begin:
+        return "", tex
+    stop = len(tex)
+    for m in markers:
+        if m[1] == 'end':
+            stop = m.start()
+    return tex[:begin.start()], tex[begin.end():stop]
 
 
 def use_canonical_names() -> Tuple[str, ...]:
@@ -817,6 +846,50 @@ STANDARD_SECTION_NAMES = {
 "part", "chapter", "section", "subsection", "subsubsection",
 "paragraph", "subparagraph",
 }
+
+
+def macro_arguments(text, i, nargs, default):
+    """Read one invocation without consuming a following structural token."""
+    args: List[str] = []
+    ok = True
+    if default is not None:
+        j = i
+        while j < len(text) and text[j] in " \t\n":
+            j += 1
+        if j < len(text) and text[j] == "[":
+            end = find_group_end(text, j)
+            if end is None:
+                ok = False
+            else:
+                args.append(text[j + 1: end - 1])
+                i = end
+        if ok and not args:
+            args.append(default)      # the optional argument is absent
+    need = nargs - len(args) if default is not None else nargs
+    for _ in range(max(0, need)):
+        while i < len(text) and text[i] in " \t\n":
+            i += 1
+        if i < len(text) and text[i] == "{":
+            end = find_group_end(text, i)
+            if end is None:
+                ok = False
+                break
+            args.append(text[i + 1: end - 1])
+            i = end
+        else:
+            # TeX takes one token when the braces are missing:
+            # ``\def\B#1{\mathbf{#1}}`` is called as ``\B C``,
+            # ``\mathbbe n``, ``\Set{x \mid ...}``.  Only accepting
+            # ``{..}`` left those calls unexpanded, and the name then
+            # looked like an unknown command of the paper (\B 125 uses,
+            # \mathbbe 91, \Set 42 in the 20-paper sample).
+            end = _single_token_end(text, i)
+            if end is None:
+                ok = False
+                break
+            args.append(text[i:end])
+            i = end
+    return (args, i) if ok else None
 
 
 class MacroTable:
@@ -1215,53 +1288,13 @@ class MacroTable:
                 # the text and left a stray brace (C7, OPEN.md 1.8)
                 continue
             out.append(text[pos: m.start()])
-            i = m.end()
-            args: List[str] = []
-            ok = True
-            if default is not None:
-                j = i
-                while j < len(text) and text[j] in " \t\n":
-                    j += 1
-                if j < len(text) and text[j] == "[":
-                    end = find_group_end(text, j)
-                    if end is None:
-                        ok = False
-                    else:
-                        args.append(text[j + 1: end - 1])
-                        i = end
-                if ok and not args:
-                    args.append(default)      # the optional argument is absent
-            need = nargs - len(args) if default is not None else nargs
-            for _ in range(max(0, need)):
-                while i < len(text) and text[i] in " \t\n":
-                    i += 1
-                if i < len(text) and text[i] == "{":
-                    end = find_group_end(text, i)
-                    if end is None:
-                        ok = False
-                        break
-                    args.append(text[i + 1: end - 1])
-                    i = end
-                else:
-                    # TeX takes one token when the braces are missing:
-                    # ``\def\B#1{\mathbf{#1}}`` is called as ``\B C``,
-                    # ``\mathbbe n``, ``\Set{x \mid ...}``.  Only accepting
-                    # ``{..}`` left those calls unexpanded, and the name then
-                    # looked like an unknown command of the paper (\B 125 uses,
-                    # \mathbbe 91, \Set 42 in the 20-paper sample).
-                    end = _single_token_end(text, i)
-                    if end is None:
-                        ok = False
-                        break
-                    args.append(text[i:end])
-                    i = end
-            if not ok:
+            parsed = macro_arguments(text, m.end(), nargs, default)
+            if parsed is None:
                 out.append(m.group(0))
                 pos = m.end()
                 continue
-            repl = body
-            for k, a in enumerate(args, start=1):
-                repl = repl.replace("#%d" % k, a)
+            args, i = parsed
+            repl = re.sub(r"#([1-9])", lambda h: args[int(h[1])-1] if int(h[1]) <= len(args) else h[0], body)
             out.append(guard(repl, m.start(), i))
             pos = i
         out.append(text[pos:])
@@ -1432,6 +1465,25 @@ def drop_command_all_args(text: str, cmds: Sequence[str]) -> str:
     return text
 
 
+def drop_metadata(text: str) -> str:
+    """A group after the last metadata argument belongs to the paper."""
+    arities = {'setcounter': 2, 'addtocounter': 2, 'stepcounter': 1, 'refstepcounter': 1,
+               'setlength': 2, 'addtolength': 2, 'pagestyle': 1, 'thispagestyle': 1,
+               'bibliographystyle': 1, 'bibliography': 1, 'includeonly': 1,
+               'addcontentsline': 3, 'addtocontents': 2}
+    pattern = re.compile(r'\\(' + '|'.join(arities) + r')(?![A-Za-z@])')
+    out, pos = [], 0
+    for m in pattern.finditer(text):
+        if m.start() < pos:
+            continue
+        args = macro_arguments(text, m.end(), arities[m[1]], None)
+        if args is not None:
+            out.extend((text[pos:m.start()], ' '))
+            pos = args[1]
+    out.append(text[pos:])
+    return drop_command_all_args(''.join(out), [cmd for cmd in META_CMDS if cmd not in arities])
+
+
 def normalize_dashes_quotes(text: str) -> str:
     text = text.replace("---", "-").replace("--", "-")
     text = text.replace("``", '"').replace("''", '"')
@@ -1600,7 +1652,8 @@ def tokenize(sentence: str) -> List[str]:
 # --------------------------------------------------------------------------
 
 
-def find_math_spans(text: str, clean: bool = True) -> List[Span]:
+def find_math_spans(text: str, clean: bool = True, inspect_arguments=False,
+                    report_unclosed=True) -> List[Span]:
     """Locate ``$..$``, ``$$..$$``, ``\\(..\\)``, ``\\[..\\]`` and display envs."""
     spans: List[Span] = []
     i, n = 0, len(text)
@@ -1613,7 +1666,8 @@ def find_math_spans(text: str, clean: bool = True) -> List[Span]:
                 end = text.find("\\]", i + 2)
                 if end == -1:
                     # unclosed: the rest is still a display, not prose
-                    _issues.record("math:unclosed", "latex2nl.find_math_spans",
+                    if report_unclosed:
+                        _issues.record("math:unclosed", "latex2nl.find_math_spans",
                                    where="$$", size=1)
                     spans.append(Span(i, n, "display", text[i + 2:]))
                     i = n
@@ -1624,7 +1678,8 @@ def find_math_spans(text: str, clean: bool = True) -> List[Span]:
             if nxt == "(":
                 end = text.find("\\)", i + 2)
                 if end == -1:
-                    _issues.record('math:unclosed', 'latex2nl.find_math_spans', where=r'\(', size=1)
+                    if report_unclosed:
+                        _issues.record('math:unclosed', 'latex2nl.find_math_spans', where=r'\(', size=1)
                     spans.append(Span(i, n, "inline", text[i + 2:]))
                     i = n
                     continue
@@ -1644,7 +1699,7 @@ def find_math_spans(text: str, clean: bool = True) -> List[Span]:
                     continue
                 i += em.end()
                 continue
-            m = re.match(r"\\begin\{([A-Za-z]+\*?)\}", text[i:])
+            m = re.match(r"\\begin\s*\{([A-Za-z]+\*?)\}", text[i:])
             if m and m.group(1) == "diagram":
                 # a drawing that is not inside a display is still an opaque
                 # object, not prose: left in the text, a texdraw body became 108
@@ -1660,19 +1715,21 @@ def find_math_spans(text: str, clean: bool = True) -> List[Span]:
                                   text[i: em.end()], env="diagram"))
                 i = em.end()
                 continue
-            if m and (m.group(1) in MATH_ENVS or m.group(1) == 'display'):
+            if m and (m.group(1) in MATH_ENVS or m.group(1) in ('display', 'math')):
                 env = m.group(1)
+                kind = 'inline' if env == 'math' else 'display'
                 after = i + m.end()
                 em = find_env_end(text, after, env)
                 if em is None:
-                    _issues.record("math:unclosed", "latex2nl.find_math_spans",
+                    if report_unclosed:
+                        _issues.record("math:unclosed", "latex2nl.find_math_spans",
                                    where="display-env", size=1)
                     # an unclosed display env is still mathematics; treating it
                     # as prose turned \mathfrak{F}=1 into a sentence (AUDIT.md 22)
-                    spans.append(Span(i, n, "display", text[after:], env=env))
+                    spans.append(Span(i, n, kind, text[after:], env=env))
                     i = n
                     continue
-                spans.append(Span(i, em.end(), "display",
+                spans.append(Span(i, em.end(), kind,
                                   text[after: em.start()], env=env))
                 i = em.end()
                 continue
@@ -1682,6 +1739,9 @@ def find_math_spans(text: str, clean: bool = True) -> List[Span]:
                 # skip the name only: \textbf{Property $(i)$} holds a formula
                 i += name_m.end()
                 continue
+            if inspect_arguments and name_m:
+                i += name_m.end()
+                continue
             i = skip_control_sequence(text, i)
             continue
 
@@ -1689,7 +1749,8 @@ def find_math_spans(text: str, clean: bool = True) -> List[Span]:
             if text.startswith("$$", i):
                 end = text.find("$$", i + 2)
                 if end == -1:
-                    _issues.record('math:unclosed', 'latex2nl.find_math_spans', where='$$', size=1)
+                    if report_unclosed:
+                        _issues.record('math:unclosed', 'latex2nl.find_math_spans', where='$$', size=1)
                     # unclosed: the rest is still a display (AUDIT.md 21)
                     spans.append(Span(i, n, "display", text[i + 2:]))
                     i = n
@@ -1714,7 +1775,8 @@ def find_math_spans(text: str, clean: bool = True) -> List[Span]:
                     break
                 j += 1
             if j >= n:
-                _issues.record("math:unclosed", "latex2nl.find_math_spans",
+                if report_unclosed:
+                    _issues.record("math:unclosed", "latex2nl.find_math_spans",
                                where="$", size=1)
                 # an unclosed $: the rest of the block is still mathematics, and
                 # leaving it as prose put \mathfrak, \mathcal and \mathbb into
@@ -1770,9 +1832,13 @@ def strip_math(text: str) -> str:
 #: things that may follow the last punctuation mark of a display without being
 #: part of the mathematics: the end of an inner block, a tag switch
 TRAILER = r"(?:\\end\{[A-Za-z]+\*?\}|\\notag|\\nonumber)"
-#: a display may end on ":" or "!" too; leaving the mark inside the body made the
-#: sentence look cut (AUDIT.md small items)
-TRAILING_PUNCT_RE = re.compile(r"([.,;:!?])((?:\s*" + TRAILER + r")*)\s*$")
+# Inside the math delimiters "!" may be a postfix operator (n!, n!!).
+TRAILING_PUNCT_RE = re.compile(r"([.,;:?])((?:\s*" + TRAILER + r")*)\s*$")
+
+# These substitutions depend on the active math style or a document counter.
+# Keeping their source protects operands even when the name table knows them.
+COUNTER_TOKEN = r'\\the(?:equation|eqnarray|section|subsection|subsubsection|figure|table|chapter|part|page|appendix|footnote|enumi|enumii|enumiii|enumiv|theorem|lemma|definition|proposition|corollary|remark|example)(?![A-Za-z@])'
+CONTEXTUAL_MATH = re.compile(r'\\mathchoice(?![A-Za-z@])|' + COUNTER_TOKEN)
 
 
 def strip_trailing_punct(body: str) -> Tuple[str, str]:
@@ -1784,7 +1850,13 @@ def strip_trailing_punct(body: str) -> Tuple[str, str]:
     body = body.rstrip()
     m = TRAILING_PUNCT_RE.search(body)
     if m:
-        return body[: m.start()].rstrip() + m.group(2), m.group(1)
+        prefix = body[:m.start()]
+        # The punctuation token in \, or \right. belongs to the formula.
+        if (len(prefix) - len(prefix.rstrip('\\'))) % 2:
+            return body, ""
+        if m[1] == '.' and re.search(r'\\(?:left|right|middle|[bB]igg?[lrm]?)\s*$', prefix):
+            return body, ""
+        return prefix.rstrip() + m.group(2), m.group(1)
     return body, ""
 
 
@@ -2520,7 +2592,7 @@ class LatexToNL:
                  sentence_answers: Optional[Dict[str, str]] = None,
                  style_paths: Optional[Sequence[str]] = None,
                  base_dir: str = ".",
-                 slot_roles: Optional[Dict[str, str]] = None) -> None:
+                 slot_roles: Optional[Dict[str, str]] = None, switches=None) -> None:
         self.proposition_form = proposition_form
         self.max_words = max_words
         self.merge_display = merge_display
@@ -2530,6 +2602,8 @@ class LatexToNL:
 
         self.macros = MacroTable()
         self.style_paths = list(style_paths or ())
+        self.sources = {}
+        self.switch_defaults = switches or {}
         self.base_dir = base_dir
         #: style files that were actually read
         self.styles: List[str] = []
@@ -2601,8 +2675,17 @@ class LatexToNL:
         # the switches a paper declares live in its preamble, which is stripped
         # before the body is read (GAPS.md J1)
         preamble, body = split_document(tex)
-        self.switches = read_switches(preamble)
-        self._load_styles(preamble)
+        import normalize
+        keeper = normalize.Normalizer(switches=self.switch_defaults)
+        keeper.sources = self.sources
+        self.styles = list(dict.fromkeys([*self.style_paths, *normalize.local_styles(
+            os.path.join(self.base_dir, 'main.tex'), preamble)]))
+        styles = keeper.read_styles(self.styles)
+        self.styles = [p for p in self.styles if os.path.isfile(p)]
+        for sty in styles.values():
+            self.macros.parse(sty)
+            normalize.augment_macros(self.macros, sty)
+        normalize.augment_macros(self.macros, tex)
         extra = [e for e in sorted(self.macros.envs) if e not in UNIT_ENVS]
         if extra:
             self.unit_envs = tuple(UNIT_ENVS) + tuple(extra)
@@ -2614,22 +2697,15 @@ class LatexToNL:
             # adds them to MATH_ENVS / MATH_INNER_ENVS / LIST_ENVS instead.
             if "statement" not in self.unit_envs:
                 self.unit_envs = tuple(self.unit_envs) + ("statement",)
-        # conditionals first: \ifdefined\SHOWPROOFS must be decided before the
-        # macro table turns \SHOWPROOFS into nothing
-        self.defined_names = set(self.macros.macros) | set(
-            re.findall(r"\\(?:def|gdef|edef|xdef|let)\s*\\([A-Za-z@]+)", tex))
-        body = resolve_conditionals(body, self.defined_names.__contains__,
-                                    self.switches)
-        # expansion next: a wrapper macro (\makebibliography) hides document
-        # machinery that _drop_meta has to see
+        body = keeper.execute_document(preamble, body, self.macros, styles, tex)
         body = self.macros.expand(body)
-        # The raw entry point must preserve the same side content as the
-        # canonical route. Do not invoke the entire normalizer here.
-        import normalize
-        keeper = normalize.Normalizer()
         body = keeper._ifthenelse(body)
+        body = normalize.conditionals.preserve_late_conditions(body)
         body = keeper._preserve_floats(body)
         body = keeper._preserve_notes(body)
+        body = preserved.restore_calls(body, keeper.held_calls)
+        body = keeper.preserve_prose_calls(body, self.macros)
+        body = preserved.locate(body, self.sources)
         self._by_id = {}
         body = self._extract_preserved(body)
         body = self._shield_opaque_math(body)
@@ -2695,7 +2771,8 @@ class LatexToNL:
             if preserved.MARKER.search(fragment):
                 raw = preserved.MARKER.sub(lambda m: preserved.unpack(m)['raw'], fragment)
                 replacement = preserved.pack('conditional_formula', raw,
-                    status='pending', reason='preserved_content_inside_formula')
+                    status='pending', reason='preserved_content_inside_formula',
+                    components=[preserved.unpack(m) for m in preserved.MARKER.finditer(fragment)])
                 body = body[:span.start] + replacement + body[span.end:]
         def sub(m):
             block = preserved.unpack(m)
@@ -2749,32 +2826,6 @@ class LatexToNL:
         return masked
 
     # -- stage: let the paper define its own vocabulary -----------------
-    def _load_styles(self, preamble: str) -> None:
-        """Read the local ``.sty`` files the paper loads.
-
-        A paper's theorem environments and operator macros usually live in a
-        package file, not in the ``.tex``: without this, ``\\begin{notation}``
-        reaches the sentence stream as text and ``\\Ext`` is an unknown
-        command.  Only files that sit next to the document (or were named on
-        the command line) are read; the standard packages stay untouched.
-        """
-        names = []
-        for m in USE_PACKAGE_RE.finditer(preamble):
-            names.extend(n.strip() for n in m.group(1).split(",") if n.strip())
-        paths = [os.path.join(self.base_dir, n + ".sty") for n in names]
-        paths.extend(self.style_paths)
-        seen = set()
-        for path in paths:
-            if not path or path in seen or not os.path.exists(path):
-                continue
-            seen.add(path)
-            try:
-                with open(path, encoding="utf-8", errors="replace") as fh:
-                    self.macros.parse(fh.read())
-                self.styles.append(path)
-            except OSError:
-                continue
-
     def _unwrap_unknown_envs(self, body: str) -> str:
         """Keep the content of an environment this script does not know.
 
@@ -2784,7 +2835,7 @@ class LatexToNL:
         environment is a container, so its markers go and its content stays as
         its own paragraph.
         """
-        known = (set(MATH_ENVS) | set(MATH_INNER_ENVS) | set(self.unit_envs)
+        known = ({'math'} | set(MATH_ENVS) | set(MATH_INNER_ENVS) | set(self.unit_envs)
                  | set(LIST_ENVS) | set(DROP_ENVS))
         begin_re = re.compile(r"\\begin\{([A-Za-z]+\*?)\}")
         while True:
@@ -2818,14 +2869,14 @@ class LatexToNL:
     # -- stage: drop document-level material ----------------------------
     def _drop_meta(self, body: str) -> str:
         body = drop_command_with_arg(body, ("thanks", "footnote"))
-        body = drop_command_all_args(body, META_CMDS)
+        body = drop_metadata(body)
         body = unwrap_layout(body)
         for cmd in ("maketitle", "tableofcontents", "newpage", "clearpage",
                     "noindent", "centering", "small", "large", "normalsize",
                     "bfseries", "itshape", "par", "hfill", "vfill",
                     "bigskip", "medskip", "smallskip", "leavevmode",
                     "allowbreak", "appendix", "frontmatter", "mainmatter"):
-            body = re.sub(r"\\" + cmd + r"(?![A-Za-z])(\s*\{[^{}]*\})?", " ", body)
+            body = re.sub(r"\\" + cmd + r"(?![A-Za-z@])", " ", body)
         for env in DROP_ENVS:
             while True:
                 m = re.search(r"\\begin\{" + re.escape(env) + r"\}", body)
@@ -3544,7 +3595,7 @@ class LatexToNL:
         """Turn one math span into one or several table records."""
         unknown = unknown_commands(body)
         drawing = bool(re.search(r'\\(?:xymatrix\b|begin\{(?:diagram|tikzcd|tikzpicture|xy)\})', body))
-        if unknown and not drawing:
+        if (unknown or CONTEXTUAL_MATH.search(body)) and not drawing:
             # No whitelist completion required. One formula, intact arguments,
             # no qquad/side-condition/slot rewriting or inferred mathematical role.
             core, punct = strip_trailing_punct(body)
@@ -3554,8 +3605,9 @@ class LatexToNL:
                                 env=span.env, label=span.label, trailing_punct=punct,
                                 flags=['opaque_formula'], context_before=before[-120:],
                                 context_after=after[:80])
-            self._formula_diagnostic(pid, 'unrecognized_commands',
-                'Formula preserved without interpreting internal commands', commands=unknown)
+            if unknown:
+                self._formula_diagnostic(pid, 'unrecognized_commands',
+                    'Formula preserved without interpreting internal commands', commands=unknown)
             return [rec]
         parts: List[str] = [body]
         side: List[str] = []
@@ -4160,12 +4212,21 @@ def _self_test() -> int:
             "A second claim.\n\\ifdefined\\SHOWDETAIL\nHidden detail.\n\\fi\n"
             "\\end{document}\n")
     texts = [s["text"] for s in r["sentences"]]
+    import format_names
+    hidden_defined = format_names.lookup('article', ('SHOWDETAIL', 'SHOWPROOFS'), 'SHOWDETAIL')
+    expected = ['A first claim.', 'Proof of it.', 'A second claim.']
+    if hidden_defined is None:
+        expected.append('REF1')
+    elif hidden_defined:
+        expected.append('Hidden detail.')
     check("defined block kept, undefined dropped",
-          texts == ["A first claim.", "Proof of it.", "A second claim."],
+          texts == expected,
           str(texts))
     r = run("\\ifdefined\\A\none\n\\else\ntwo\n\\fi\n")
+    bound = format_names.lookup('kernel', ('A',), 'A')
     check("the else branch wins when the name is undefined",
-          [s["text"] for s in r["sentences"]] == ["two"],
+          [s["text"] for s in r["sentences"]] == [
+              'REF1' if bound is None else 'one' if bound else 'two'],
           str([s["text"] for s in r["sentences"]]))
     r = run("We have\n\\[\\begin{tikzcd} A \\arrow[r] & B \\end{tikzcd}\\]\n"
             "and that is all.")
@@ -4556,6 +4617,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         help="the input is normalize.py output: a statement is "
                              "\\begin{statement}{kind}, and display/grid/list "
                              "are canonical too")
+    parser.add_argument("--switch", type=switch_option, action="append", default=[],
+                        metavar="ifNAME=true|false", help="initial value of a document switch")
+    import tex_execution
+    parser.add_argument("--tex-engine", choices=tex_execution.ENGINES,
+                        help="observe a clean build of the original TeX project before splitting")
     parser.add_argument("--self-test", action="store_true",
                         help="run built-in checks on synthetic snippets")
     args = parser.parse_args(argv)
@@ -4578,8 +4644,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.canonical:
         use_canonical_names()
 
-    with open(args.tex, "r", encoding="utf-8") as f:
-        tex = f.read()
+    import normalize
+    sources = {}
+    if args.tex_engine:
+        if args.canonical or args.style or args.switch:
+            parser.error("--tex-engine requires original source and the project's own styles and switches")
+        tex = tex_execution.observe(args.tex, args.tex_engine,
+                                    os.path.join(args.out, 'execution.json'), sources)
+    else:
+        if not args.canonical or os.path.dirname(os.path.abspath(args.tex)) != os.path.abspath(args.out):
+            tex_execution.clear_report(args.out)
+        tex = normalize.read_source(args.tex, sources=sources)
 
     answers = {}
     if args.merge_sentence_answers:
@@ -4592,9 +4667,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         tok_mode=args.tok_mode,
         sentence_answers=answers,
         style_paths=args.style,
+        switches=dict(args.switch),
         base_dir=os.path.dirname(os.path.abspath(args.tex)),
         slot_roles=load_slot_roles(args.slot_table),
     )
+    conv.sources = sources
     conv.canonical = bool(args.canonical)
     use_paper_id(args.paper_id)
     result = conv.convert(tex)

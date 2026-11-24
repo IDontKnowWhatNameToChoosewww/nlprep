@@ -10,8 +10,8 @@ adapter assert, per sentence, that the tree's leaves are exactly the input token
 
 Two subcommands:
 
-    parse_depccg.py run --run OUT [--limit N] [--force-propositions]
-    parse_depccg.py experiment --run OUT [--limit N]   # baseline vs forced S
+    parse_depccg.py --run OUT [--limit N] [--force-propositions]
+    parse_depccg.py --run OUT --experiment [--limit N]   # baseline vs forced S
 
 ``run`` writes ``OUT/parses.jsonl`` and ``OUT/parses.meta.json``; the artifact
 contract (``sentences.txt``, ``sentences.jsonl``, ``formulas.json``) is untouched.
@@ -402,6 +402,55 @@ def placeholder_roles(tokens: List[str], roles: Dict[str, str]) -> Dict[str, str
     return out
 
 
+FULL_PLACEHOLDER = re.compile(r"(?:MATH|REF)\d+$")
+
+
+def load_roles(out: str) -> Tuple[Dict[str, str], str]:
+    """Formula id -> role: roles.json first, else the mechanical role.
+
+    ``roles.json`` carries the decided role; without it the splitter's own
+    mechanical role is the only thing there is.  The second value says which
+    one was used, for parses.meta.json.
+    """
+    roles = read_roles(out)
+    if roles:
+        return roles, "roles.json"
+    path = os.path.join(out, "formulas.json")
+    if not os.path.exists(path):
+        return {}, "none"
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+    except ValueError:
+        return {}, "none"
+    forms = doc["formulas"] if isinstance(doc, dict) else doc
+    return {str(f.get("id")): (f.get("role") or "") for f in forms
+            if f.get("id")}, "formulas.json"
+
+
+def semantic_types(tokens: List[str],
+                   roles: Dict[str, str]) -> Tuple[Dict[str, str], bool]:
+    """Token -> semantic type, and whether some placeholder has no role.
+
+    A proposition or a constraint leaf is a clause; a term is left alone (its
+    category already is a noun phrase).  A token with an affix
+    (``MATH2-local``) is a modifier, not a clause, so it is skipped.  The tree
+    is never rewritten: only this separate field is added (DEPCCG-PLAN 3.2).
+    """
+    sem: Dict[str, str] = {}
+    unsure = False
+    for tok in tokens:
+        for m in PLACEHOLDER.finditer(tok):
+            rid = m.group(0)
+            if not FULL_PLACEHOLDER.match(tok):
+                continue
+            role = roles.get(rid, "")
+            if role in ("proposition", "constraint"):
+                sem[tok] = "clause"
+            elif role in ("unsure", ""):
+                unsure = True
+    return sem, unsure
+
+
 def force_map(tokens: List[str], roles: Dict[str, str],
               cats: List[str]) -> Dict[str, List[str]]:
     """The category mask: proposition/constraint placeholders become clauses."""
@@ -419,7 +468,7 @@ def force_map(tokens: List[str], roles: Dict[str, str],
 def cmd_run(args) -> int:
     out = args.run
     rows = read_run(out)
-    roles = read_roles(out)
+    roles, roles_source = load_roles(out)
     done = {}
     target = os.path.join(out, "parses.jsonl")
     if os.path.exists(target) and not args.force:
@@ -473,11 +522,16 @@ def cmd_run(args) -> int:
                 failures.append({"sid": row["sid"],
                                  "why": info if isinstance(info, str) else "?"})
                 continue
+            sem, unsure = semantic_types(row.get("tokens") or [], roles)
             rec = {"sid": row["sid"], "unit": row.get("unit"),
                    "env": row.get("env"), "part": row.get("part"),
                    "log_prob": log_prob, "tree": tree,
                    "spans": spans(tree),
                    "forced": bool(forces and args.force_propositions)}
+            if sem:
+                rec["sem"] = sem
+            if unsure:
+                rec["role_unsure"] = True
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
     os.replace(target + ".tmp", target)
     written = len(done) + sum(1 for r in results if r[0] is not None)
@@ -487,6 +541,7 @@ def cmd_run(args) -> int:
     except Exception:
         torch_version = "?"
     meta = {"sentences": len(rows), "written": written, "failures": len(failures),
+            "roles_source": roles_source,
             "model": getattr(parser.config, "name", "?"),
             "torch": torch_version,
             "device": "cpu" if args.gpu < 0 else "gpu%d" % args.gpu,

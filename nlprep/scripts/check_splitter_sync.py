@@ -19,6 +19,7 @@ FILES = (
     "scripts/normalize.py", "scripts/latex2nl.py", "scripts/verify_output.py",
     "scripts/issues.py", "scripts/split_audit.py", "scripts/sentences_md.py",
     "scripts/conditionals.py", "scripts/preserved.py",
+    "scripts/tex_execution.py", "scripts/format_names.py",
     "data/issue_kinds.json", "data/env_classes.json", "data/format_aliases.json",
     "data/latex_lexicon.json", "data/name_answers.json", "data/name_overrides.json",
     "data/slot_roles.json", "data/tex_names.json", "data/abbreviations.json",

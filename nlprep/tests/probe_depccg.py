@@ -31,6 +31,37 @@ def leaves(tree):
         yield from leaves(ch)
 
 
+# ---- the role layer, no model needed (DEPCCG-PLAN 3.2) -----------------
+sys.path.insert(0, os.path.dirname(SCRIPT))
+import parse_depccg as P  # noqa: E402
+
+sem, unsure = P.semantic_types(["We", "have", "MATH1"], {"MATH1": "proposition"})
+check("a proposition leaf gets sem=clause", sem == {"MATH1": "clause"} and not unsure,
+      str(sem))
+sem, unsure = P.semantic_types(["the", "MATH7"], {"MATH7": "constraint"})
+check("a constraint leaf gets sem=clause", sem == {"MATH7": "clause"}, str(sem))
+sem, unsure = P.semantic_types(["a", "MATH3"], {"MATH3": "term"})
+check("a term leaf is left alone", not sem, str(sem))
+sem, unsure = P.semantic_types(["MATH2-local"], {"MATH2": "constraint"})
+check("an affixed placeholder is not a clause", not sem, str(sem))
+sem, unsure = P.semantic_types(["MATH9"], {"MATH9": "unsure"})
+check("an unsure role is flagged, not guessed", not sem and unsure, str(sem))
+
+_tmp = "/tmp/probe_depccg_roles"
+shutil.rmtree(_tmp, ignore_errors=True)
+os.makedirs(_tmp)
+json.dump({"roles": {"MATH1": {"final": "constraint"}}},
+          open(os.path.join(_tmp, "roles.json"), "w"))
+roles, source = P.load_roles(_tmp)
+check("roles.json is preferred", roles.get("MATH1") == "constraint" and source == "roles.json",
+      source)
+os.remove(os.path.join(_tmp, "roles.json"))
+json.dump([{"id": "MATH2", "role": "proposition"}],
+          open(os.path.join(_tmp, "formulas.json"), "w"))
+roles, source = P.load_roles(_tmp)
+check("the mechanical role is the fallback",
+      roles.get("MATH2") == "proposition" and source == "formulas.json", source)
+
 if not os.path.exists(PY) or not os.path.exists(SCRIPT):
     print("depccg venv not installed; skipping the adapter probes")
     sys.exit(0)
@@ -44,6 +75,9 @@ run = os.path.join(tmp, "run")
 # a copy of the run with sentences.jsonl cut down to twelve lines
 os.makedirs(run)
 src = os.path.join(GTED, "test-danmark", "danmark")
+if not os.path.exists(os.path.join(src, "sentences.jsonl")):
+    print("danmark run is not shipped (3 checks); skipping the adapter probes")
+    sys.exit(0)
 with open(os.path.join(src, "sentences.jsonl"), encoding="utf-8") as fh:
     lines = [next(fh) for _ in range(12)]
 with open(os.path.join(run, "sentences.jsonl"), "w", encoding="utf-8") as fh:

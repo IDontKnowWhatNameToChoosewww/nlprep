@@ -46,29 +46,29 @@ open(paper, "w").write(
     "\\zzznoname First, we have $x$.\n"
     "\\end{document}\n")
 out = os.path.join(tmp, "run")
-r = run(["sh", RUNNER, paper, out])
-names_todo = os.path.join(out, "names_todo.json")
-asked = None
-if os.path.exists(names_todo):
-    asked = [it["name"] for it in
-             json.load(open(names_todo, encoding="utf-8"))["items"]]
-check("2. a name that only appears in prose is asked",
-      asked == ["zzznoname"] or (r.returncode in (0, 1, 3)
-                                 and "zzznoname" in r.stdout),
-      "todo=%s\n%s" % (asked, r.stdout[-300:]))
+r = run(["sh", RUNNER, paper, out, "--no-ask"])
+# the package splitter preserves an unknown prose command as a content
+# block instead of raising a name question (11-23 decision); the probe now
+# checks that contract: the block keeps the raw command, an anchor points at
+# it, and the run reports the content as pending
+blocks_path = os.path.join(out, "content_blocks.json")
+blocks = (json.load(open(blocks_path, encoding="utf-8"))
+          if os.path.exists(blocks_path) else [])
+unknown = [b for b in blocks
+           if "zzznoname" in (b.get("raw") or "")]
+check("2. an unknown prose command is preserved, not dropped",
+      bool(unknown) and unknown[0].get("kind") == "prose_macro",
+      str([(b.get("kind"), (b.get("raw") or "")[:30]) for b in blocks]))
 
-# ---- 3. the answer is written under this paper, not the global table ----
-answers = json.load(open(os.path.join(GTED, "nlprep/data/name_answers.json"),
-                         encoding="utf-8"))
-entry = ((answers.get("papers") or {}).get("p") or {}).get("zzznoname") or {}
-table = os.path.join(out, "human_todo.json")
-human = (json.load(open(table, encoding="utf-8")).get("items") or []
-         if os.path.exists(table) else [])
-undecided = any(i.get("detail") == "\\zzznoname" for i in human)
-check("3. the answer is scoped to the paper, or the refusal goes to a person",
-      (bool(entry.get("action")) and "zzznoname" not in (answers.get("names") or {}))
-      or undecided,
-      "papers.p.zzznoname=%s human=%s" % (entry.get("action"), undecided))
+forms_path = os.path.join(out, "formulas.json")
+forms = (json.load(open(forms_path, encoding="utf-8"))
+         if os.path.exists(forms_path) else {"formulas": []})
+forms = forms["formulas"] if isinstance(forms, dict) else forms
+anchored = [f for f in forms if f.get("ref_kind") == "content"]
+check("3. the preserved block is anchored by a content reference",
+      bool(unknown) and bool(anchored)
+      and unknown[0].get("anchor_ref") in [f["id"] for f in anchored],
+      str([(f["id"], f.get("ref_kind")) for f in forms]))
 
 # ---- 4. a clean run is not blocked by an empty human table --------------
 clean = os.path.join(tmp, "c.tex")
