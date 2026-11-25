@@ -5,21 +5,24 @@
  ],
  "roles": {
   "total": 348,
-  "match": 273,
-  "accuracy": 0.784,
+  "match": 204,
+  "assigned": 213,
+  "assigned_match": 204,
+  "precision_assigned": 0.958,
+  "coverage": 0.612,
+  "accuracy": 0.586,
   "changes": {
-   "other->conclusion": 12,
-   "conclusion->continuation": 10,
-   "conclusion->definition": 10,
-   "premise->conclusion": 7,
-   "premise->definition": 6,
-   "other->continuation": 6,
-   "conclusion->premise": 5,
-   "other->definition": 5,
-   "other->leadin": 5,
-   "other->premise": 3,
+   "None->conclusion": 70,
+   "None->definition": 25,
+   "None->premise": 17,
+   "None->continuation": 15,
+   "premise->definition": 5,
+   "None->leadin": 5,
    "leadin->conclusion": 3,
-   "conclusion->formula": 1
+   "None->item": 1,
+   "None->other": 1,
+   "None->formula": 1,
+   "premise->continuation": 1
   }
  },
  "keep": {

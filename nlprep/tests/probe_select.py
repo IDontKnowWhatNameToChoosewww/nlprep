@@ -171,10 +171,11 @@ for text, want in (("It follows that MATH1 holds.", "conclusion"),
                    ("More generally, MATH1 holds.", "continuation"),
                    ("Using the same notation as in REF1, we assume MATH1.",
                     "premise"),
-                   ("For example, MATH1 holds.", "other")):
-    got = _S.role_of({"text": text, "content_kind": "prose"}, "assertion",
-                     False, False)
-    check("role of %-22r is %s" % (text.split(",")[0], want), got == want, got)
+                   ("For example, MATH1 holds.", None)):
+    got = _S.certain_role({"text": text, "content_kind": "prose"}, "assertion",
+                          False)
+    check("role of %-22r is %s" % (text.split(",")[0], want), got == want,
+          repr(got))
 
 check("13. the context sentence is carried",
       {"sid": "s1", "why": "notation-introduction"}
@@ -212,16 +213,18 @@ write_run(run4, given, [formula("MATH1", "display"), formula("MATH2", "display")
                         formula("MATH3", "display")], [], status)
 r4, rows4, meta4 = run(run4)
 by4 = {p["id"]: p for p in rows4}
-check("18. Given any X, there is Y is the claim",
-      by4.get("thm:given", {}).get("sentences", [{}])[0].get("role") == "conclusion",
-      str(by4.get("thm:given", {}).get("sentences")))
+_given = by4.get("thm:given", {}).get("sentences", [{}])[0]
+check("18. Given any X, there is Y is left for the model",
+      _given.get("role") is None and _given.get("role_pending") is True,
+      str(_given))
 check("19. Let X be ... stays a premise",
       by4.get("thm:let", {}).get("sentences", [{}])[0].get("role") == "premise",
       str(by4.get("thm:let", {}).get("sentences")))
 
-check("17. a proposition with no premise still has a claim",
-      bool(solo_rec) and solo_rec["sentences"][0]["role"] == "conclusion",
-      str(solo_rec["sentences"] if solo_rec else None))
+_solo = (solo_rec or {}).get("sentences", [{}])[0]
+check("17. a claim without a marker is left for the model",
+      bool(solo_rec) and _solo.get("role") is None
+      and _solo.get("role_pending") is True, str(_solo))
 
 # ---- a whole paper that must be skipped ----------------------------------
 run2 = os.path.join(tmp, "pending")

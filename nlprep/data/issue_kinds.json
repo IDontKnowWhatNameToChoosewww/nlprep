@@ -202,11 +202,6 @@
       "route": "ledger",
       "about": "a unit whose environment name the purpose table cannot place; selection_todo.json"
     },
-    "select:no-role": {
-      "gate": "none",
-      "route": "ledger",
-      "about": "a selected sentence matched no role trigger; role left as other"
-    },
     "select:ref-unresolved": {
       "gate": "none",
       "route": "ledger",
@@ -221,6 +216,11 @@
       "gate": "none",
       "route": "ledger",
       "about": "a sentence's enclosing chain names its own unit; the duplicate is skipped"
+    },
+    "select:role-pending": {
+      "gate": "none",
+      "route": "ledger",
+      "about": "a selected sentence whose wording does not settle its role; selection_role_todo.json asks a model or a person"
     }
   }
 }

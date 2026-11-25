@@ -58,11 +58,12 @@ CONT_RE = re.compile(r"^(Moreover|Furthermore|In addition|In particular|Also|"
                      r"Additionally|The converse)\b", re.I)
 DEFIN_RE = re.compile(r"\b(we say|is called|is said to be|denote)\b", re.I)
 PLACEHOLDER = re.compile(r"(?:MATH|REF)\d+")
-DECL_RE = re.compile(r"^(let|assume|suppose|fix|define|choose|take|"
-                     r"we (fix|assume|suppose|define|choose|take))\b", re.I)
+DECL_RE = re.compile(r"^(let|assume|suppose|fix|define|choose|take|using)\b|"
+                     r"\bwe (fix|assume|suppose|define|choose|take)\b", re.I)
 
-LEDGER_KINDS = ("select:no-purpose", "select:no-role", "select:ref-unresolved",
-                "select:paper-pending", "select:self-enclosed")
+LEDGER_KINDS = ("select:no-purpose", "select:role-pending",
+                "select:ref-unresolved", "select:paper-pending",
+                "select:self-enclosed")
 
 
 def purpose(env):
@@ -88,31 +89,29 @@ def strip_label(text):
     return LABEL_RE.sub("", text or "", 1)
 
 
-def role_of(sent, purpose_name, nxt_is_item, after_premise):
-    """Rule 4: one role per sentence, no guessing."""
+def certain_role(sent, purpose_name, nxt_is_item):
+    """Rule 4, conservative: a role only when the wording settles it.
+
+    Everything else returns None and goes to selection_role_todo.json for a
+    model (or a person) to decide.  Words that can start either a premise or a
+    claim -- "Given", "For" -- are exactly why this function has no default.
+    """
     kind = sent.get("content_kind")
     if kind in ("formula_only", "reference_only"):
         return "formula" if kind == "formula_only" else "reference"
     text = strip_label(sent.get("text") or "")
     low = text.lower()
-    if purpose_name == "definition" and DEFIN_RE.search(low):
-        return "definition"
-    if PREMISE_RE.search(low):
-        return "premise"
     if re.match(r"^then\b", low) and nxt_is_item:
-        # a bare "Then" is a leadin only when the items it announces follow it;
-        # otherwise it is an ordinary conclusion (the 11-25 gold set changed
-        # exactly this in sixteen places)
-        return "leadin"
+        return "leadin"                 # "Then" directly before its items
     if CONCL_RE.search(low):
-        return "conclusion"
+        return "conclusion"             # Then/Hence/It follows/This shows/...
     if CONT_RE.search(low):
-        return "continuation"
-    if after_premise:
-        return "conclusion"
+        return "continuation"           # Moreover/Further/In particular/...
+    if DECL_RE.search(low):
+        return "premise"                # Let/Assume/Fix/Define/Choose/Take
     if purpose_name == "definition" and DEFIN_RE.search(low):
-        return "definition"
-    return "other"
+        return "definition"             # we say / is called / denote
+    return None
 
 
 def load_run(out):
@@ -187,13 +186,14 @@ def select(out, paper):
     meta = {"paper": paper, "sentences": len(sents), "formulas": len(forms),
             "propositions": 0, "purposes": {}, "items": 0, "roles": {},
             "carried": {}, "unresolved_refs": 0, "cites": 0,
-            "footnotes": 0, "pending_blocks": 0, "skipped": None}
+            "footnotes": 0, "pending_blocks": 0, "roles_pending": 0,
+            "skipped": None}
 
     if len(sents) < 10:
         meta["skipped"] = "paper-pending"
         issues["select:paper-pending"].append({"paper": paper,
                                                "sentences": len(sents)})
-        return [], issues, meta
+        return [], issues, meta, []
 
     order = {s["sid"]: i for i, s in enumerate(sents)}
     by_sid = {s["sid"]: s for s in sents}
@@ -274,9 +274,9 @@ def select(out, paper):
         meta["purposes"][p["purpose"]] = meta["purposes"].get(p["purpose"], 0) + 1
     meta["propositions"] = len(props)
 
-    # ---- rule 4: roles -------------------------------------------------
+    # ---- rule 4: roles, only when the wording settles it ----------------
+    role_todo = []
     for p in props.values():
-        first_premise_seen = False
         for i, rec in enumerate(p["sentences"]):
             text = by_sid[rec["sid"]].get("text") or ""
             if rec.get("role") == "item" and LABEL_RE.match(text):
@@ -284,31 +284,21 @@ def select(out, paper):
             else:
                 nxt = p["sentences"][i + 1] if i + 1 < len(p["sentences"]) else None
                 nxt_item = bool(nxt and nxt.get("role") == "item")
-                rec["role"] = role_of(by_sid[rec["sid"]], p["purpose"],
-                                      nxt_item, first_premise_seen)
-            if rec.get("role") == "premise" and i == len(p["sentences"]) - 1 \
-                    and p["purpose"] != "definition" \
-                    and not DECL_RE.match(strip_label(
-                        by_sid[rec["sid"]].get("text") or "")):
-                # "Given any X, there is Y" states the claim; "Let/Assume/Fix X"
-                # only introduces a premise.  The declaration verb is the line.
-                rec["role"] = "conclusion"
-            if rec.get("role") == "other" and p["purpose"] == "definition" \
-                    and i == len(p["sentences"]) - 1:
-                # the defining sentence of a definition unit, even without a
-                # "we say"/"is called" marker
-                rec["role"] = "definition"
-            elif rec.get("role") == "other" and not first_premise_seen \
-                    and i == len(p["sentences"]) - 1:
-                # a proposition with no premise still has a claim: the sentence
-                # at the end of it is that claim, even without "Then"
-                rec["role"] = "conclusion"
-            if rec.get("role") == "premise":
-                first_premise_seen = True
-            meta["roles"][rec["role"]] = meta["roles"].get(rec["role"], 0) + 1
-            if rec.get("role") == "other":
-                issues["select:no-role"].append({"paper": paper, "sid": rec["sid"],
-                                                 "unit": p["id"]})
+                got = certain_role(by_sid[rec["sid"]], p["purpose"], nxt_item)
+                rec["role"] = got
+                if got is None:
+                    rec["role_pending"] = True
+                    role_todo.append({"paper": paper, "unit": p["id"],
+                                      "sid": rec["sid"],
+                                      "purpose": p["purpose"], "text": text,
+                                      "nxt_item": nxt_item})
+            if rec.get("role"):
+                meta["roles"][rec["role"]] = meta["roles"].get(rec["role"], 0) + 1
+            else:
+                meta["roles_pending"] = meta.get("roles_pending", 0) + 1
+                issues["select:role-pending"].append({"paper": paper,
+                                                      "sid": rec["sid"],
+                                                      "unit": p["id"]})
 
     # item units keep only the sentences that really are items
     for p in props.values():
@@ -450,7 +440,7 @@ def select(out, paper):
         if score >= 0.8:
             a["flags"]["restated_by"] = best
 
-    return [_clean(p) for p in props.values()], issues, meta
+    return [_clean(p) for p in props.values()], issues, meta, role_todo
 
 
 def main(argv=None):
@@ -460,13 +450,16 @@ def main(argv=None):
     a = ap.parse_args(argv)
     out = a.run
     paper = a.paper or os.path.basename(os.path.normpath(out))
-    lines, issues, meta = select(out, paper)
+    lines, issues, meta, role_todo = select(out, paper)
     with open(os.path.join(out, "selection.jsonl"), "w", encoding="utf-8") as fh:
         for rec in lines:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
     with open(os.path.join(out, "selection_todo.json"), "w", encoding="utf-8") as fh:
         json.dump({"items": issues["select:no-purpose"]}, fh,
                   ensure_ascii=False, indent=1)
+    with open(os.path.join(out, "selection_role_todo.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump({"items": role_todo}, fh, ensure_ascii=False, indent=1)
     meta["ledger"] = {k: len(v) for k, v in issues.items()}
     with open(os.path.join(out, "selection.meta.json"), "w", encoding="utf-8") as fh:
         json.dump(meta, fh, ensure_ascii=False, indent=1)

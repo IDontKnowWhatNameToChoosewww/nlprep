@@ -6,6 +6,7 @@
  "unresolved_refs": 114,
  "cites": 137,
  "skipped": 5,
+ "roles_pending": 3716,
  "purposes": {
   "assertion": 3052,
   "open": 56,
@@ -14,13 +15,12 @@
   "setup": 11
  },
  "roles": {
-  "premise": 3113,
-  "leadin": 497,
+  "premise": 2744,
+  "conclusion": 1179,
   "item": 1244,
-  "conclusion": 2215,
-  "other": 2127,
-  "definition": 116,
-  "continuation": 493,
+  "leadin": 188,
+  "definition": 217,
+  "continuation": 517,
   "formula": 71,
   "reference": 4
  },
@@ -30,7 +30,7 @@
  },
  "ledger": {
   "select:no-purpose": 38,
-  "select:no-role": 2127,
+  "select:role-pending": 3716,
   "select:ref-unresolved": 114,
   "select:paper-pending": 5,
   "select:self-enclosed": 53

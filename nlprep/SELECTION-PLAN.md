@@ -113,23 +113,37 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 
 实测：assertion 3,053、definition 554、open 56、notation 38、setup 11。
 
-### 规则 4：命题内给每句标角色
+### 规则 4：命题内给每句标角色（只在措辞明确时机械判定）
 
-**操作**：按句首触发词逐句打标签（不区分大小写，去掉开头的条目标签如 `(a)`、`1.` 后再匹配）：
+机械判定只做"写法本身没有第二种解释"的六种；其余一律不判，写进
+`OUT/selection_role_todo.json` 交模型（或人）。这样机械部分的精确率高，猜的部分不混进来。
 
-| 角色 | 触发 |
+| 角色 | 机械判定的条件（不满足就交出去） |
 |:--|:--|
-| `premise` | `Let`、`Suppose`、`Assume`、`Fix`、`Given`、`Consider`、`Take`、`Choose`、`For every/each/all/any …,` |
-| `leadin` | 整句只有 `Then` / `Then:` / `Then the following hold(s)` 之类、后面紧跟条目 |
-| `conclusion` | `Then …`、`Hence`、`Consequently`、`Therefore`；`premise` 之后的第一句非前提句 |
-| `continuation` | `Moreover`、`Furthermore`、`In addition`、`In particular`、`Also` |
-| `item` | 来自 `/itemN` 单元的句子（同时记它的条目标签） |
-| `definition` | `definition` 类命题里含 `we say`、`is called`、`is said to be`、`denote` 的句子 |
-| `other` | 以上都不中；**不猜**，记账 `select:no-role` |
+| `item` | 句子来自 `\item` 单元，且句首有 `(a)`、`1.` 这类条目编号 |
+| `formula` / `reference` | `content_kind` 是 `formula_only` / `reference_only` |
+| `leadin` | 整句只有 `Then`（或 `Then:`），且**后面紧跟条目** |
+| `conclusion` | 句首是 `Then`、`Hence`、`Therefore`、`Thus`、`Consequently`、`It follows`、`This shows`、`We conclude`、`As a consequence` |
+| `continuation` | 句首是 `Moreover`、`Furthermore`、`In addition`、`In particular`、`Also`、`Further`、`More generally`、`Similarly`、`The converse` |
+| `premise` | 句首是 `Let`、`Assume`、`Suppose`、`Fix`、`Define`、`Choose`、`Take`、`Using`，或句中有 `we fix/assume/suppose/define/choose/take` |
+| `definition` | 定义类命题里含 `we say`、`is called`、`is said to be`、`denote` |
 
-`content_kind` 为 `formula_only` / `reference_only` 的句子角色记为 `formula` / `reference`，跟着前一句的角色走，不单独计为前提或结论。
+**其余一律 `role: null` + `role_pending: true`**，交出去。尤其是这些两可写法：
 
-例：`1208.1590` 的 `thm:G_ad` —— `s122 Let MATH263 be as in REF139.` → `premise`；`s123 Then` → `leadin`；`s124`–`s128` → `item`。
+- `Given any X, there is Y`、`For every X, …`：可以是前提，也可以是整条命题的断言；
+- `For MATH635 …`：同上；
+- 没有触发词的断言（`The set … is open and dense`）；
+- 定义句没有 `we say`/`is called`（`The numbers … are the … coefficients`）。
+
+`ask_select_roles.py` 负责提问、写回：
+
+```sh
+python3 nlprep/scripts/ask_select_roles.py --run OUT            # 看有多少没判
+python3 nlprep/scripts/ask_select_roles.py --run OUT --answer   # 问模型
+python3 nlprep/scripts/ask_select_roles.py --run OUT --merge    # 写回 selection.jsonl
+```
+
+写回的句子带 `role_by: "model"`；没有写回的保持 `role_pending`。
 
 ### 规则 5：带上正文里的上下文
 
@@ -268,7 +282,8 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 | ② 加推论/接续/前提触发词（`It follows`、`This shows`、`We conclude`、`Further`、`More generally`、`Define`、`Using`、`We fix`、`From now on`…） | 231/348 = 66.4% |
 | ③ 无前提的命题，最后一句是结论（claim fallback） | 252/348 = 72.4% |
 | ④ 定义类命题的末句、以及含 `we say`/`is called` 的句子优先判 `definition` | 266/348 = 76.4% |
-| ⑤ 命题末句以 `Given/For …` 开头、但**没有** `Let/Assume/Fix/Define/Choose/Take` 这类声明动词时，它是结论而不是前提（`Let X be …` 仍是前提） | **273/348 = 78.4%** |
+| ⑤ 命题末句以 `Given/For …` 开头、但**没有** `Let/Assume/Fix/Define/Choose/Take` 这类声明动词时，它是结论而不是前提（`Let X be …` 仍是前提） | 273/348 = 78.4% |
+| ⑥ **只保留"措辞明确"的六类机械判定**，其余交模型 | **机械判定 204/213 = 95.8% 精确率，覆盖 61.2%**；剩余 135 句进 `selection_role_todo.json` |
 
 剩下最多的不一致（改不动、要人定）：
 
@@ -348,7 +363,11 @@ precision 50.6% / recall 21.6%——上下文定义的是**对象**，命题用�
 | 脚注 | 35（只算命题里锚定的；未解析的块在 meta 里另计） |
 | 账本 | `no-purpose` 38、`no-role` 2,127、`ref-unresolved` 114、`paper-pending` 5、`self-enclosed` 53 |
 
-**`other` 占 2,127 句（约 21%）**，是目前最大的一块；§4 的标准集应优先标这一批。
+**规则 4 在 11-25 晚改为"只判明确情形"之后**（见 §1 规则 4 与 §4.1 ⑥）：100 篇上机械判定
+**6,164 / 9,880 句（62.4%）**，其余 **3,716 句** 进 `selection_role_todo.json` 交模型；上表的角色
+分布只统计机械判定的部分。机械判定对复核标准集的精确率 **95.8%**。
+
+#**`other` 占 2,127 句（约 21%）**，是目前最大的一块；§4 的标准集应优先标这一批。
 `no-purpose` 的 38 个单元里 `main` 23、`step` 6、`rewriting` 5，其余 4 个——`caption`
 不再进待办（浮动体的说明文字由内容块带，不作为命题）。
 

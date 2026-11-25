@@ -15,7 +15,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GTED = os.path.dirname(os.path.dirname(HERE))
+GTED = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 SCRIPT = os.path.join(GTED, "nlprep", "scripts", "select.py")
 PAPERS = os.path.join(HERE, "papers.txt")
 
@@ -31,7 +31,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     ids = open(PAPERS, encoding="utf-8").read().split()
     total = {"papers": 0, "propositions": 0, "items": 0, "footnotes": 0,
-             "unresolved_refs": 0, "cites": 0, "skipped": 0,
+             "unresolved_refs": 0, "cites": 0, "skipped": 0, "roles_pending": 0,
              "purposes": {}, "roles": {}, "carried": {}, "ledger": {}}
     same = 0
     for pid in ids:
@@ -39,13 +39,17 @@ def main(argv=None):
         if not os.path.isdir(run):
             print("missing run:", pid)
             continue
-        subprocess.run([sys.executable, SCRIPT, "--run", run, "--paper", pid],
-                       capture_output=True, text=True)
-        meta = json.load(open(os.path.join(run, "selection.meta.json"),
-                              encoding="utf-8"))
+        r = subprocess.run([sys.executable, SCRIPT, "--run", run, "--paper", pid],
+                           capture_output=True, text=True)
+        mpath = os.path.join(run, "selection.meta.json")
+        if r.returncode != 0 or not os.path.exists(mpath):
+            print("select failed for %s rc=%d: %s"
+                  % (pid, r.returncode, (r.stderr or "")[-240:]))
+            continue
+        meta = json.load(open(mpath, encoding="utf-8"))
         total["papers"] += 1
         for k in ("propositions", "items", "footnotes", "unresolved_refs",
-                  "cites"):
+                  "cites", "roles_pending"):
             total[k] += meta.get(k) or 0
         if meta.get("skipped"):
             total["skipped"] += 1
