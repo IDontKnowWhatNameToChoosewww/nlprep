@@ -52,7 +52,7 @@ def main(argv=None):
     gold_by = {(r["paper"], r["id"]): r for r in gold}
     common = set(pre_by) & set(gold_by)
 
-    roles_total = roles_ok = 0
+    roles_total = roles_ok = roles_assigned = roles_assigned_ok = 0
     confusion = Counter()
     sent_keep = sent_total = 0
     ctx_keep = ctx_total = 0
@@ -66,10 +66,15 @@ def main(argv=None):
             roles_total += 1
             sent_total += 1
             sent_keep += bool(s.get("keep"))
-            if pr.get(s["sid"]) == s.get("role"):
+            got = pr.get(s["sid"])
+            same = got == s.get("role")
+            if same:
                 roles_ok += 1
             else:
-                confusion[(pr.get(s["sid"]), s.get("role"))] += 1
+                confusion[(got, s.get("role"))] += 1
+            if got:
+                roles_assigned += 1
+                roles_assigned_ok += same
         for c in g["context"]:
             ctx_total += 1
             ctx_keep += bool(c.get("keep"))
@@ -88,6 +93,12 @@ def main(argv=None):
         "propositions": len(common),
         "by": sorted({r.get("by") for r in gold}),
         "roles": {"total": roles_total, "match": roles_ok,
+                  "assigned": roles_assigned,
+                  "assigned_match": roles_assigned_ok,
+                  "precision_assigned": round(roles_assigned_ok / roles_assigned, 3)
+                  if roles_assigned else 0,
+                  "coverage": round(roles_assigned / roles_total, 3)
+                  if roles_total else 0,
                   "accuracy": round(roles_ok / roles_total, 3) if roles_total else 0,
                   "changes": dict(("%s->%s" % k, v)
                                   for k, v in confusion.most_common(12))},
@@ -105,8 +116,14 @@ def main(argv=None):
              "复核文件 `by=\"AI\"`：下面是**一致性**，不是人工准确率。", "",
              "| 项 | 值 |", "|:--|:--|",
              "| 命题 | %d |" % res["propositions"],
-             "| 角色一致 | %d/%d = %.1f%% |" % (roles_ok, roles_total,
-                                                100.0 * roles_ok / roles_total),
+             "| 角色一致（全部句子） | %d/%d = %.1f%% |" % (
+                 roles_ok, roles_total, 100.0 * roles_ok / roles_total),
+             "| **机械判定的精确率** | **%d/%d = %.1f%%** |" % (
+                 roles_assigned_ok, roles_assigned,
+                 100.0 * roles_assigned_ok / max(1, roles_assigned)),
+             "| 覆盖（机械判定占全部） | %d/%d = %.1f%% |" % (
+                 roles_assigned, roles_total,
+                 100.0 * roles_assigned / max(1, roles_total)),
              "| 句子保留 | %d/%d |" % (sent_keep, sent_total),
              "| 上下文保留 | %d/%d = %.1f%% |" % (ctx_keep, ctx_total,
                                                   100.0 * ctx_keep / ctx_total),
