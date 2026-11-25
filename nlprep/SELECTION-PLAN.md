@@ -214,6 +214,10 @@ python3 nlprep/scripts/ask_select_roles.py --run OUT --merge    # 写回 selecti
  "flags": {"in_introduction": false, "restated_by": null, "quoted": null}}
 ```
 
+句子记录现在有两种状态：`role` 是六个明确角色之一，或者 `role` 为 `null` 且
+`role_pending` 为 `true`（措辞判不了，等模型或人；见 §1 规则 4）。第三个文件是
+`OUT/selection_role_todo.json`，列出这些句子。
+
 另外两个文件：
 
 | 文件 | 内容 |
@@ -305,7 +309,7 @@ python3 nlprep/scripts/ask_select_roles.py --run OUT --merge    # 写回 selecti
 precision 50.6% / recall 21.6%——上下文定义的是**对象**，命题用的是**变量**，两张表对不上。
 所以规则 5 保持"同节或上级节的触发句全带"，**判断哪些真需要**留给复核（这就是标准集要标的）。
 
-## 5. 三项核实的结果## 5. 三项核实的结果## 5. 三项核实的结果（2026-11-25 已完成）
+## 5. 三项核实的结果（2026-11-25 已完成）
 
 | # | 问题 | 结论 | 依据 |
 |--:|:--|:--|:--|
@@ -337,7 +341,37 @@ precision 50.6% / recall 21.6%——上下文定义的是**对象**，命题用�
 
 ---
 
-## 6.5 执行状态（2026-11-25）
+## 6.5 执行状态（2026-11-25 夜）
+
+**已经能跑的东西**：
+
+| 产物 | 内容 |
+|:--|:--|
+| `nlprep/scripts/select.py` | 规则 1–10；输出 `selection.jsonl`、`selection_todo.json`、`selection_role_todo.json`、`selection.meta.json` |
+| `nlprep/scripts/ask_select_roles.py` | 角色待办的模型问答：`--answer` 提问、`--merge` 写回（`role_by: model`） |
+| `nlprep/tests/probe_select.py` | 26 条，进 `run_all`，**30/30** |
+| `out/selection-survey/sel_batch.py` | 100 篇批量，`--twice` 比两次运行的字节 |
+| `nlprep/data/selection_gold.jsonl` | 150 条标准集，`by: AI` 复核过（**不是人**） |
+| `out/selection-survey/gold_score.py` | 预填/当前规则与标准集的比对 |
+| `out/selection-survey/gold_review.md` | 150 条带原文的可读版（§4 的标注界面） |
+
+**100 篇的数字**（`out/selection-survey/select_100.json`）：3,711 命题、2,141 条目并回、
+5 篇整篇跳过；角色机械判定 **6,164 / 9,880 句（62.4%）**，**3,716 句**待模型；两次运行
+**100/100 逐字节相同**。
+
+**对 150 条标准集**：机械判定 **204 / 213 = 95.8%** 精确率，覆盖 61.2%；上下文 185 / 329
+（56%）被保留，规则 5 的 144 句差是**故意的召回宽度**，不是错。
+
+**下一步（按顺序）**：
+
+1. 用 `ask_select_roles.py --answer` 把 3,716 句待办问掉，`--merge` 写回；量模型与 150 条
+   标准集的一致率（现在只有机械部分的精确率，模型的还没量）；
+2. 人工抽检 40–50 条标准集（每类 10 条），把 `by: AI` 的结论变成可报的准确率；
+3. 规则 5：要么接受 56%，要么改成“命题里用到的符号在上下文里定义过”的精确匹配（需要按
+   公式 `raw` 对齐；已试过编号和字符串两种，都不行，要另想办法）；
+4. 之后才是 `TREE-PLAN.md`（建树），它的输入就是 `selection.jsonl`。
+
+## 6.6 历史执行状态（2026-11-25 白天）
 
 §3 的第 2–6 步已做，第 7 步（选句标准集）还没做——它需要人标注，脚本只能预填。
 
