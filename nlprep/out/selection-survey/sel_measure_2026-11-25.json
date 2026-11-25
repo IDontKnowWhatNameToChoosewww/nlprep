@@ -1,0 +1,266 @@
+{
+ "totals": {
+  "papers_ok": 100,
+  "sentences": 66704,
+  "content_kind:prose": 66103,
+  "content_kind:formula_only": 363,
+  "content_kind:reference_only": 238,
+  "has_section_scope": 66199,
+  "has_enclosing_units": 651,
+  "stmt_item_units": 2141,
+  "propositions": 3712,
+  "prop:assertion": 3053,
+  "prop_sentences": 9880,
+  "prop_in_intro": 377,
+  "prop:open": 56,
+  "prop_with_items": 522,
+  "prop:definition": 554,
+  "prose_context": 2417,
+  "prose_convention": 107,
+  "formula_labels": 4121,
+  "refs_other:content": 1556,
+  "ref_targets": 18057,
+  "ref:unit": 6482,
+  "refs_other:cite": 6939,
+  "ref:unit_item": 1791,
+  "ref:unresolved": 2664,
+  "ref:formula": 7120,
+  "blocks": 1556,
+  "block:counter/pending": 2,
+  "block:float/pending": 215,
+  "block:prose_macro/pending": 205,
+  "block:conditional_formula/pending": 885,
+  "block:footnote/parsed": 223,
+  "block:list/pending": 5,
+  "block:tex_execution/pending": 5,
+  "prop:notation": 38,
+  "prop:setup": 11,
+  "block:conditional/pending": 3,
+  "block:graphic/pending": 7,
+  "refs_other:crefrange": 2,
+  "block:footnotetext/parsed": 3,
+  "block:symbolfootnote/parsed": 3
+ },
+ "whole_pending": [
+  [
+   "1512.07573",
+   "1 sentences; unread_setup_include"
+  ],
+  [
+   "1603.06269",
+   "1 sentences; unread_setup_include"
+  ],
+  [
+   "1911.01242",
+   "1 sentences; unread_setup_include"
+  ],
+  [
+   "2205.02495",
+   "1 sentences; unread_setup_include"
+  ],
+  [
+   "2208.01310",
+   "1 sentences; unread_setup_include"
+  ]
+ ],
+ "other_envs": [
+  [
+   "main",
+   23
+  ],
+  [
+   "step",
+   6
+  ],
+  [
+   "rewriting",
+   5
+  ],
+  [
+   "acknowledgments",
+   2
+  ],
+  [
+   "key",
+   1
+  ],
+  [
+   "logarithmic",
+   1
+  ],
+  [
+   "ques",
+   1
+  ],
+  [
+   "schur",
+   1
+  ],
+  [
+   "acknowledgements",
+   1
+  ]
+ ],
+ "unresolved_prefix": [
+  [
+   "sec",
+   611
+  ],
+  [
+   "(no prefix)",
+   539
+  ],
+  [
+   "fig",
+   196
+  ],
+  [
+   "subsec",
+   172
+  ],
+  [
+   "enum",
+   165
+  ],
+  [
+   "section",
+   77
+  ],
+  [
+   "sss",
+   73
+  ],
+  [
+   "s",
+   66
+  ],
+  [
+   "subsubsec",
+   62
+  ],
+  [
+   "en",
+   57
+  ],
+  [
+   "i",
+   53
+  ],
+  [
+   "f",
+   44
+  ],
+  [
+   "e",
+   42
+  ],
+  [
+   "lem",
+   42
+  ],
+  [
+   "mf",
+   32
+  ],
+  [
+   "sect",
+   31
+  ],
+  [
+   "prop",
+   29
+  ],
+  [
+   "subsection",
+   27
+  ],
+  [
+   "eq",
+   26
+  ],
+  [
+   "ss",
+   24
+  ],
+  [
+   "it",
+   24
+  ],
+  [
+   "app",
+   22
+  ],
+  [
+   "c",
+   21
+  ],
+  [
+   "ssec",
+   19
+  ],
+  [
+   "item",
+   18
+  ],
+  [
+   "p",
+   17
+  ],
+  [
+   "equ",
+   13
+  ],
+  [
+   "fg",
+   13
+  ],
+  [
+   "table",
+   11
+  ],
+  [
+   "case",
+   11
+  ],
+  [
+   "inthm",
+   10
+  ],
+  [
+   "subsubsection",
+   10
+  ],
+  [
+   "itm",
+   8
+  ],
+  [
+   "thm",
+   7
+  ],
+  [
+   "rup",
+   7
+  ],
+  [
+   "inproof",
+   6
+  ],
+  [
+   "tab",
+   6
+  ],
+  [
+   "b",
+   4
+  ],
+  [
+   "special",
+   4
+  ],
+  [
+   "epsilon",
+   4
+  ]
+ ]
+}
