@@ -5,7 +5,8 @@
   "position": "initial",
   "regex": "^let\\b",
   "meaning": "引入对象/假设",
-  "example": "Let $\\varepsilon>0$."
+  "example": "Let $\\varepsilon>0$.",
+  "certainty": "certain"
  },
  {
   "id": "premise-assume",
@@ -13,7 +14,8 @@
   "position": "initial",
   "regex": "^assume\\b",
   "meaning": "假设",
-  "example": "Assume that $f$ is continuous."
+  "example": "Assume that $f$ is continuous.",
+  "certainty": "certain"
  },
  {
   "id": "premise-suppose",
@@ -21,7 +23,8 @@
   "position": "initial",
   "regex": "^suppose\\b",
   "meaning": "假设",
-  "example": "Suppose that $x\\in X$."
+  "example": "Suppose that $x\\in X$.",
+  "certainty": "certain"
  },
  {
   "id": "premise-fix",
@@ -29,7 +32,8 @@
   "position": "initial",
   "regex": "^fix\\b",
   "meaning": "固定一个对象",
-  "example": "Fix a basis of $V$."
+  "example": "Fix a basis of $V$.",
+  "certainty": "certain"
  },
  {
   "id": "premise-choose",
@@ -37,7 +41,8 @@
   "position": "initial",
   "regex": "^choose\\b",
   "meaning": "选取",
-  "example": "Choose $\\delta>0$ as above."
+  "example": "Choose $\\delta>0$ as above.",
+  "certainty": "certain"
  },
  {
   "id": "premise-take",
@@ -45,7 +50,8 @@
   "position": "initial",
   "regex": "^take\\b",
   "meaning": "取一个对象",
-  "example": "Take $n$ large enough."
+  "example": "Take $n$ large enough.",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-then",
@@ -53,7 +59,8 @@
   "position": "initial",
   "regex": "^then\\b",
   "meaning": "结论（或引导，视后文条目）",
-  "example": "Then $f$ is continuous."
+  "example": "Then $f$ is continuous.",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-hence",
@@ -61,7 +68,8 @@
   "position": "initial",
   "regex": "^hence\\b",
   "meaning": "推论",
-  "example": "Hence the claim follows."
+  "example": "Hence the claim follows.",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-therefore",
@@ -69,7 +77,8 @@
   "position": "initial",
   "regex": "^therefore\\b",
   "meaning": "推论",
-  "example": "Therefore $x=y$."
+  "example": "Therefore $x=y$.",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-thus",
@@ -77,7 +86,8 @@
   "position": "initial",
   "regex": "^thus\\b",
   "meaning": "推论",
-  "example": "Thus the set is open."
+  "example": "Thus the set is open.",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-consequently",
@@ -85,7 +95,8 @@
   "position": "initial",
   "regex": "^consequently\\b",
   "meaning": "推论",
-  "example": "Consequently $a_n\\to 0$."
+  "example": "Consequently $a_n\\to 0$.",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-it-follows",
@@ -93,7 +104,8 @@
   "position": "initial",
   "regex": "^it follows\\b",
   "meaning": "由前文推出",
-  "example": "It follows that $x\\in X$."
+  "example": "It follows that $x\\in X$.",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-we-conclude",
@@ -101,7 +113,8 @@
   "position": "initial",
   "regex": "^we conclude\\b",
   "meaning": "结论",
-  "example": "We conclude that $f$ is bounded."
+  "example": "We conclude that $f$ is bounded.",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-as-a-consequence",
@@ -109,7 +122,8 @@
   "position": "initial",
   "regex": "^as a consequence\\b",
   "meaning": "推论",
-  "example": "As a consequence, $K$ is compact."
+  "example": "As a consequence, $K$ is compact.",
+  "certainty": "certain"
  },
  {
   "id": "continuation-moreover",
@@ -117,7 +131,8 @@
   "position": "initial",
   "regex": "^moreover\\b",
   "meaning": "附加结论",
-  "example": "Moreover $f$ is injective."
+  "example": "Moreover $f$ is injective.",
+  "certainty": "certain"
  },
  {
   "id": "continuation-further",
@@ -125,7 +140,8 @@
   "position": "initial",
   "regex": "^further\\b",
   "meaning": "附加结论",
-  "example": "Further, the map is surjective."
+  "example": "Further, the map is surjective.",
+  "certainty": "certain"
  },
  {
   "id": "continuation-furthermore",
@@ -133,7 +149,8 @@
   "position": "initial",
   "regex": "^furthermore\\b",
   "meaning": "附加结论",
-  "example": "Furthermore, $X$ is dense."
+  "example": "Furthermore, $X$ is dense.",
+  "certainty": "certain"
  },
  {
   "id": "continuation-in-addition",
@@ -141,7 +158,8 @@
   "position": "initial",
   "regex": "^in addition\\b",
   "meaning": "附加结论",
-  "example": "In addition, $f$ is smooth."
+  "example": "In addition, $f$ is smooth.",
+  "certainty": "certain"
  },
  {
   "id": "continuation-in-particular",
@@ -149,7 +167,8 @@
   "position": "initial",
   "regex": "^in particular\\b",
   "meaning": "特例",
-  "example": "In particular, $x=0$ works."
+  "example": "In particular, $x=0$ works.",
+  "certainty": "certain"
  },
  {
   "id": "continuation-also",
@@ -157,7 +176,8 @@
   "position": "initial",
   "regex": "^also\\b",
   "meaning": "附加结论",
-  "example": "Also, $g$ is continuous."
+  "example": "Also, $g$ is continuous.",
+  "certainty": "certain"
  },
  {
   "id": "continuation-more-generally",
@@ -165,7 +185,8 @@
   "position": "initial",
   "regex": "^more generally\\b",
   "meaning": "推广",
-  "example": "More generally, $X$ is a manifold."
+  "example": "More generally, $X$ is a manifold.",
+  "certainty": "certain"
  },
  {
   "id": "continuation-similarly",
@@ -173,7 +194,8 @@
   "position": "initial",
   "regex": "^similarly\\b",
   "meaning": "同理",
-  "example": "Similarly, $Y$ is compact."
+  "example": "Similarly, $Y$ is compact.",
+  "certainty": "certain"
  },
  {
   "id": "leadin-then",
@@ -181,7 +203,8 @@
   "position": "whole",
   "regex": "^then[:.]?$",
   "meaning": "引导后面的条目",
-  "example": "Then"
+  "example": "Then",
+  "certainty": "certain"
  },
  {
   "id": "leadin-then-following",
@@ -189,7 +212,8 @@
   "position": "whole",
   "regex": "^then (one of )?the following\\b.*:$",
   "meaning": "引导后面的条目",
-  "example": "Then one of the following holds:"
+  "example": "Then one of the following holds:",
+  "certainty": "certain"
  },
  {
   "id": "definition-we-say",
@@ -197,7 +221,8 @@
   "position": "any",
   "regex": "\\bwe say\\b",
   "meaning": "定义标记（定义类命题里）",
-  "example": "We say $X$ is compact if ..."
+  "example": "We say $X$ is compact if ...",
+  "certainty": "certain"
  },
  {
   "id": "definition-is-called",
@@ -205,7 +230,8 @@
   "position": "any",
   "regex": "\\bis called\\b",
   "meaning": "命名",
-  "example": "... is called the spectrum of $f$."
+  "example": "... is called the spectrum of $f$.",
+  "certainty": "certain"
  },
  {
   "id": "definition-is-said-to-be",
@@ -213,7 +239,8 @@
   "position": "any",
   "regex": "\\bis said to be\\b",
   "meaning": "定义标记",
-  "example": "... is said to be reduced if ..."
+  "example": "... is said to be reduced if ...",
+  "certainty": "certain"
  },
  {
   "id": "convention-throughout",
@@ -221,7 +248,8 @@
   "position": "initial",
   "regex": "^throughout\\b",
   "meaning": "约定",
-  "example": "Throughout, $k$ is algebraically closed."
+  "example": "Throughout, $k$ is algebraically closed.",
+  "certainty": "certain"
  },
  {
   "id": "convention-henceforth",
@@ -229,7 +257,8 @@
   "position": "initial",
   "regex": "^henceforth\\b",
   "meaning": "约定",
-  "example": "Henceforth $X$ is a scheme."
+  "example": "Henceforth $X$ is a scheme.",
+  "certainty": "certain"
  },
  {
   "id": "convention-from-now-on",
@@ -237,7 +266,8 @@
   "position": "initial",
   "regex": "^from now on\\b",
   "meaning": "约定",
-  "example": "From now on, all rings are commutative."
+  "example": "From now on, all rings are commutative.",
+  "certainty": "certain"
  },
  {
   "id": "convention-unless-otherwise",
@@ -245,7 +275,8 @@
   "position": "initial",
   "regex": "^unless otherwise\\b",
   "meaning": "约定",
-  "example": "Unless otherwise stated, $n\\ge 2$."
+  "example": "Unless otherwise stated, $n\\ge 2$.",
+  "certainty": "certain"
  },
  {
   "id": "context-let",
@@ -253,7 +284,8 @@
   "position": "initial",
   "regex": "^let\\b",
   "meaning": "上下文候选：引入符号",
-  "example": "Let $G$ be a group."
+  "example": "Let $G$ be a group.",
+  "certainty": "certain"
  },
  {
   "id": "context-we-denote",
@@ -261,7 +293,8 @@
   "position": "initial",
   "regex": "^we denote\\b",
   "meaning": "上下文候选：记号",
-  "example": "We denote by $X'$ the dual."
+  "example": "We denote by $X'$ the dual.",
+  "certainty": "certain"
  },
  {
   "id": "context-we-write",
@@ -269,7 +302,8 @@
   "position": "initial",
   "regex": "^we write\\b",
   "meaning": "上下文候选：记号",
-  "example": "We write $f\\sim g$ if ..."
+  "example": "We write $f\\sim g$ if ...",
+  "certainty": "certain"
  },
  {
   "id": "context-we-define",
@@ -277,7 +311,8 @@
   "position": "initial",
   "regex": "^we define\\b",
   "meaning": "上下文候选：定义",
-  "example": "We define $H^1$ as ..."
+  "example": "We define $H^1$ as ...",
+  "certainty": "certain"
  },
  {
   "id": "context-fix",
@@ -285,7 +320,8 @@
   "position": "initial",
   "regex": "^fix\\b",
   "meaning": "上下文候选：固定对象",
-  "example": "Fix a Haar measure."
+  "example": "Fix a Haar measure.",
+  "certainty": "certain"
  },
  {
   "id": "context-we-say",
@@ -293,7 +329,8 @@
   "position": "any",
   "regex": "\\bwe say\\b",
   "meaning": "上下文候选：定义",
-  "example": "We say a set is open if ..."
+  "example": "We say a set is open if ...",
+  "certainty": "certain"
  },
  {
   "id": "premise-for-any",
@@ -302,7 +339,8 @@
   "regex": "^for (any|each|all)\\b",
   "meaning": "全称假设",
   "example": "For any x in X, ...",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "premise-for-every",
@@ -311,7 +349,8 @@
   "regex": "^for every\\b",
   "meaning": "全称假设",
   "example": "For every n, ...",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "premise-consider",
@@ -320,7 +359,8 @@
   "regex": "^consider\\b",
   "meaning": "引入对象",
   "example": "Consider the map f.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-we-have",
@@ -329,7 +369,8 @@
   "regex": "^we have\\b",
   "meaning": "结论（常有公式）",
   "example": "We have f(x)=0.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-we-obtain",
@@ -338,7 +379,8 @@
   "regex": "^we (obtain|get)\\b",
   "meaning": "结论",
   "example": "We obtain the bound.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-by-lemma",
@@ -347,7 +389,8 @@
   "regex": "^by (lemma|theorem|proposition|corollary)\\b",
   "meaning": "由前文结果推出",
   "example": "By Lemma 2.1, X is closed.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-there-is",
@@ -356,7 +399,8 @@
   "regex": "^there (is|are|exists?)\\b",
   "meaning": "存在性结论（也可能是前提，存疑）",
   "example": "There is a unique solution.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "conclusion-this-shows",
@@ -365,7 +409,8 @@
   "regex": "^this (shows|proves|implies|gives)\\b",
   "meaning": "由前文推出",
   "example": "This shows that X is open.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "continuation-note-that",
@@ -374,7 +419,8 @@
   "regex": "^note that\\b",
   "meaning": "补充说明",
   "example": "Note that f is bounded.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "continuation-on-the-other-hand",
@@ -383,7 +429,8 @@
   "regex": "^on the other hand\\b",
   "meaning": "并列/对比",
   "example": "On the other hand, Y fails.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "continuation-in-other-words",
@@ -392,7 +439,8 @@
   "regex": "^in other words\\b",
   "meaning": "重述",
   "example": "In other words, X is a group.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "continuation-as-a-result",
@@ -401,7 +449,8 @@
   "regex": "^as a result\\b",
   "meaning": "结果",
   "example": "As a result, the sequence converges.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "context-let-us-denote",
@@ -410,7 +459,8 @@
   "regex": "^let us (denote|write)\\b",
   "meaning": "上下文候选：记号",
   "example": "Let us denote by X' the dual.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "context-throughout-the-paper",
@@ -419,7 +469,8 @@
   "regex": "^throughout (this|the) (paper|article|note)\\b",
   "meaning": "上下文候选：整篇约定",
   "example": "Throughout this paper, k is closed.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "context-in-this-paper",
@@ -428,7 +479,8 @@
   "regex": "^in this (paper|article|note)\\b",
   "meaning": "上下文候选：整篇约定",
   "example": "In this paper, all rings are commutative.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
  },
  {
   "id": "context-we-put",
@@ -437,6 +489,127 @@
   "regex": "^we (put|set)\\b",
   "meaning": "上下文候选：记号",
   "example": "We put h = f - g.",
-  "source": "200 篇调研（2026-11-25）"
+  "source": "200 篇调研（2026-11-25）",
+  "certainty": "certain"
+ },
+ {
+  "id": "leadin-the-following",
+  "kind": "leadin",
+  "position": "initial",
+  "regex": "^the following\\b",
+  "meaning": "引导后面的条目/列表",
+  "example": "The following are equivalent:",
+  "certainty": "candidate",
+  "source": "500 篇调研（2026-11-25）"
+ },
+ {
+  "id": "conclusion-if-then",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^if\\b.*\\bthen\\b",
+  "meaning": "条件句整体是断言（证明里可能是步骤）",
+  "example": "If x>0 then f(x)>0.",
+  "certainty": "candidate",
+  "source": "500 篇调研（2026-11-25）"
+ },
+ {
+  "id": "premise-if",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^if\\b(?!.*\\bthen\\b)",
+  "meaning": "条件前提（断言里也可能整句是结论）",
+  "example": "If x is odd, ...",
+  "certainty": "candidate",
+  "source": "500 篇调研（2026-11-25）"
+ },
+ {
+  "id": "conclusion-by",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^by\\b",
+  "meaning": "由前文/方法推出（也常是方法状语）",
+  "example": "By Lemma 2.1, X is closed.",
+  "certainty": "candidate",
+  "source": "500 篇调研（2026-11-25）"
+ },
+ {
+  "id": "conclusion-since",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^since\\b",
+  "meaning": "原因从句 + 结论（整句是断言）",
+  "example": "Since f is continuous, X is open.",
+  "certainty": "candidate",
+  "source": "500 篇调研（2026-11-25）"
+ },
+ {
+  "id": "continuation-it-is",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^it is\\b",
+  "meaning": "显然/易见的补充（也可能只是断言）",
+  "example": "It is clear that X is bounded.",
+  "certainty": "candidate",
+  "source": "500 篇调研（2026-11-25）"
+ },
+ {
+  "id": "conclusion-this-is",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^this is\\b",
+  "meaning": "对前文的断言（也可能是指代）",
+  "example": "This is the desired map.",
+  "certainty": "candidate",
+  "source": "500 篇调研（2026-11-25）"
+ },
+ {
+  "id": "continuation-as-above",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^as (above|before)\\b",
+  "meaning": "同上/如前",
+  "example": "As above, the map is injective.",
+  "certainty": "candidate",
+  "source": "500 篇调研（2026-11-25）"
+ },
+ {
+  "id": "continuation-recall",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^recall that\\b",
+  "meaning": "回顾（补充）",
+  "example": "Recall that X is compact.",
+  "certainty": "candidate",
+  "source": "500 篇调研（2026-11-25）"
+ },
+ {
+  "id": "continuation-observe",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^observe that\\b",
+  "meaning": "观察（补充）",
+  "example": "Observe that f is smooth.",
+  "certainty": "candidate",
+  "source": "500 篇调研（2026-11-25）"
+ },
+ {
+  "id": "conclusion-we-claim",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^we claim\\b",
+  "meaning": "断言",
+  "example": "We claim that X is nonempty.",
+  "certainty": "candidate",
+  "source": "500 篇调研（2026-11-25）"
+ },
+ {
+  "id": "conclusion-we-show",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^we (show|prove)\\b",
+  "meaning": "断言/引导",
+  "example": "We prove that X is closed.",
+  "certainty": "candidate",
+  "source": "500 篇调研（2026-11-25）"
  }
 ]

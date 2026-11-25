@@ -406,6 +406,10 @@ class Execution:
 
     def leave_group(self):
         delayed = self.values.get('tex:aftergroup', ())
+        if not self.groups:
+            # a package closed a group it never opened (realwronski.tex does
+            # this through a macro): nothing to leave, and popping would crash
+            return ''
         self.values = self.groups.pop()
         if delayed is UNKNOWN:
             return preserved.pack('conditional', r'\aftergroup', status='pending',

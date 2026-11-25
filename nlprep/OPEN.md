@@ -343,6 +343,17 @@ for m in pat.finditer(text):
 
 ---
 
+## 1.10b `\endgroup` 不平衡让整篇归一化崩溃——**已修（2026-11-25）**
+
+**现象**：`1907.11924`（realwronski.tex）在 `normalize` 阶段抛
+`IndexError: pop from empty list`，整篇没有产物；300 篇抽样里就这一篇失败。
+
+**原因**：`conditionals.py` 的 `leave_group()` 无条件 `self.groups.pop()`；该论文通过宏在
+包内多关了一个组，栈已空。
+
+**修法**：栈空时直接返回空字符串，不 pop；`gted/nlprep/scripts/conditionals.py` 与
+`fornlprep/scripts/conditionals.py` 同步。修后该篇正常切分（`run_all` 仍 30/30）。
+
 ## 1.10 选句侧（2026-11-25，不是切分缺陷）
 
 | 项 | 现状 | 下一步 |
