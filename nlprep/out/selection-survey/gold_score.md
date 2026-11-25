@@ -5,7 +5,7 @@
 | 项 | 值 |
 |:--|:--|
 | 命题 | 150 |
-| 角色一致 | 218/348 = 62.6% |
+| 角色一致 | 266/348 = 76.4% |
 | 句子保留 | 347/348 |
 | 上下文保留 | 185/329 = 56.2% |
 | 约定保留 | 27/27 |
@@ -16,13 +16,13 @@
 
 | 预填 → 复核 | 句数 |
 |:--|--:|
-| other → conclusion | 39 |
-| other → definition | 18 |
-| other → premise | 13 |
-| conclusion → definition | 13 |
-| other → continuation | 12 |
-| premise → conclusion | 10 |
-| conclusion → continuation | 6 |
+| premise → conclusion | 16 |
+| other → conclusion | 12 |
+| conclusion → definition | 10 |
+| conclusion → continuation | 9 |
+| premise → definition | 6 |
+| other → continuation | 6 |
+| other → definition | 5 |
 | other → leadin | 5 |
-| premise → definition | 4 |
-| conclusion → premise | 4 |
+| other → premise | 3 |
+| conclusion → premise | 3 |

@@ -41,10 +41,21 @@ CONTEXT_RE = re.compile(r"^(Let|Denote|Write|Define|Fix|Throughout|Henceforth|"
                         r"We define|We say)\b|\b(we say|is called)\b", re.I)
 CONVENTION_RE = re.compile(r"^(Throughout|Henceforth|From now on|"
                            r"Unless otherwise stated)\b", re.I)
-PREMISE_RE = re.compile(r"^(Let|Suppose|Assume|Fix|Given|Consider|Take|Choose)\b|"
-                        r"^For (every|each|all|any)\b", re.I)
-CONCL_RE = re.compile(r"^(Then|Hence|Consequently|Therefore|Thus)\b", re.I)
-CONT_RE = re.compile(r"^(Moreover|Furthermore|In addition|In particular|Also)\b", re.I)
+PREMISE_RE = re.compile(r"^(Let|Suppose|Assume|Fix|Given|Consider|Take|Choose|"
+                        r"Define|Using|We (fix|assume|suppose|require)|"
+                        r"From now on|Henceforth)\b|"
+                        r"^For (?!example|instance)\b|"
+                        r"^All\b.{0,60}\bassumed\b", re.I)
+# "It follows", "this shows", "we conclude" are inference markers: they state
+# the conclusion, the same as "Hence".  The review moved thirty-nine sentences
+# here, and these were the missing words.
+CONCL_RE = re.compile(r"^(Then|Hence|Consequently|Therefore|Thus|It follows|"
+                      r"This (shows|implies|gives|proves|means|proves that)|"
+                      r"We (conclude|deduce|obtain|get)|"
+                      r"As a (consequence|result))\b", re.I)
+CONT_RE = re.compile(r"^(Moreover|Furthermore|In addition|In particular|Also|"
+                     r"Further|More generally|Similarly|In a similar way|"
+                     r"Additionally|The converse)\b", re.I)
 DEFIN_RE = re.compile(r"\b(we say|is called|is said to be|denote)\b", re.I)
 PLACEHOLDER = re.compile(r"(?:MATH|REF)\d+")
 
@@ -82,6 +93,8 @@ def role_of(sent, purpose_name, nxt_is_item, after_premise):
         return "formula" if kind == "formula_only" else "reference"
     text = strip_label(sent.get("text") or "")
     low = text.lower()
+    if purpose_name == "definition" and DEFIN_RE.search(low):
+        return "definition"
     if PREMISE_RE.search(low):
         return "premise"
     if re.match(r"^then\b", low) and nxt_is_item:
@@ -271,6 +284,16 @@ def select(out, paper):
                 nxt_item = bool(nxt and nxt.get("role") == "item")
                 rec["role"] = role_of(by_sid[rec["sid"]], p["purpose"],
                                       nxt_item, first_premise_seen)
+            if rec.get("role") == "other" and p["purpose"] == "definition" \
+                    and i == len(p["sentences"]) - 1:
+                # the defining sentence of a definition unit, even without a
+                # "we say"/"is called" marker
+                rec["role"] = "definition"
+            elif rec.get("role") == "other" and not first_premise_seen \
+                    and i == len(p["sentences"]) - 1:
+                # a proposition with no premise still has a claim: the sentence
+                # at the end of it is that claim, even without "Then"
+                rec["role"] = "conclusion"
             if rec.get("role") == "premise":
                 first_premise_seen = True
             meta["roles"][rec["role"]] = meta["roles"].get(rec["role"], 0) + 1
@@ -306,8 +329,15 @@ def select(out, paper):
             sscope = s.get("section_scope") or []
             low = s.get("text") or ""
             if CONTEXT_RE.search(low) and prefix(sscope, scope):
-                why = ("convention" if CONVENTION_RE.search(low)
-                       else "notation-introduction")
+                if CONVENTION_RE.search(low):
+                    why = "convention"
+                elif re.search(r"\b(is called|we say|is said to be|is defined)\b",
+                               low, re.I):
+                    why = "definition"
+                elif re.match(r"^fix\b", low, re.I):
+                    why = "fix"
+                else:
+                    why = "notation-introduction"
                 p["context"].append({"sid": s["sid"], "why": why})
             if CONVENTION_RE.search(low):
                 conv_scope = [] if re.search(r"(in|throughout) this paper", low, re.I) \
