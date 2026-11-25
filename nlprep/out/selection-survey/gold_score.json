@@ -1,55 +1,27 @@
 {
  "propositions": 150,
- "by": [
-  "AI"
- ],
- "roles": {
-  "total": 348,
-  "match": 205,
-  "assigned": 213,
-  "assigned_match": 205,
-  "precision_assigned": 0.962,
-  "coverage": 0.612,
-  "accuracy": 0.589,
-  "changes": {
-   "None->conclusion": 70,
-   "None->definition": 25,
-   "None->premise": 17,
-   "None->continuation": 15,
-   "premise->definition": 5,
-   "None->leadin": 5,
-   "conclusion->leadin": 2,
-   "None->other": 1,
-   "None->item": 1,
-   "premise->continuation": 1,
-   "None->formula": 1
-  }
+ "sentences": 348,
+ "rule": {
+  "decided": 155,
+  "match": 155,
+  "precision": 1.0
  },
- "keep": {
-  "sentences": [
-   347,
-   348
-  ],
-  "context": [
-   185,
-   329
-  ],
-  "context_rate": 0.562,
-  "conventions": [
-   27,
-   27
-  ],
-  "items": [
-   82,
-   82
-  ]
+ "model": {
+  "decided": 0,
+  "match": 0,
+  "agreement": null
  },
- "carried": {
-  "total": 30,
-  "same_target": 30
+ "abstain_or_pending": 193,
+ "abstain_rate": 0.555,
+ "coverage": 0.445,
+ "context": {
+  "gold_kept": 185,
+  "in_candidates": 134,
+  "candidate_recall": 0.724,
+  "candidates": 246
  },
  "grouping": {
-  "propositions": 150,
+  "present": 150,
   "total": 150
  },
  "closure": {
@@ -57,8 +29,9 @@
   "with_sentences": 33
  },
  "hundred": {
-  "propositions": 3711,
-  "roles_pending": 3716,
+  "propositions": 3697,
+  "llm_pending": 9690,
+  "roles_pending": 3243,
   "identical_twice": 100,
   "skipped": 5
  }

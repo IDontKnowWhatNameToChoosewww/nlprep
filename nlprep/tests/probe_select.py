@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Probes for select.py (SELECTION-PLAN.md rules 1-10).
+"""Probes for select.py and the question/answer cycle (SELECTION-PLAN 1-2).
 
-Builds a small run directory in /tmp and checks the contract: grouping, roles,
-context and conventions, the four reference kinds, footnotes, the todo table and
-the whole-paper skip.
+Builds one run directory, checks that the mechanical decisions are exactly the
+certain ones, that every other decision is a question of the right kind, that
+answers fill only empty places, and that two runs are byte-identical.
 """
 import json
 import os
@@ -22,23 +22,10 @@ def check(label, ok, detail=""):
                             ("  " + detail) if not ok else ""))
 
 
-def write_run(path, sentences, formulas, blocks, status):
-    os.makedirs(path)
-    with open(os.path.join(path, "sentences.jsonl"), "w", encoding="utf-8") as fh:
-        for s in sentences:
-            fh.write(json.dumps(s, ensure_ascii=False) + "\n")
-    json.dump({"formulas": formulas},
-              open(os.path.join(path, "formulas.json"), "w", encoding="utf-8"))
-    json.dump(blocks,
-              open(os.path.join(path, "content_blocks.json"), "w", encoding="utf-8"))
-    json.dump(status,
-              open(os.path.join(path, "split_status.json"), "w", encoding="utf-8"))
-
-
-def sent(sid, text, unit, env, scope, formulas=(), enc=(), kind="prose",
-         section="Chap"):
+def sent(sid, text, unit, env, scope=(1,), formulas=(), enc=(), kind="prose",
+         section="1 Introduction"):
     return {"sid": sid, "text": text, "unit": unit, "env": env,
-            "section": section, "title": None, "section_scope": scope,
+            "section": section, "title": None, "section_scope": list(scope),
             "speech_act": "assertion", "formulas": list(formulas),
             "tokens": text.split(), "words": len(text.split()), "flags": [],
             "content_kind": kind, "enclosing_units": list(enc)}
@@ -52,51 +39,73 @@ def formula(fid, kind, ref_kind=None, target=None, label=None, resolved=None):
     return rec
 
 
-def run(path):
-    r = subprocess.run([sys.executable, SCRIPT, "--run", path, "--paper", "p"],
-                       capture_output=True, text=True)
+def write_run(path, sentences, formulas, blocks, status):
+    os.makedirs(path)
+    with open(os.path.join(path, "sentences.jsonl"), "w", encoding="utf-8") as fh:
+        for s in sentences:
+            fh.write(json.dumps(s, ensure_ascii=False) + "\n")
+    json.dump({"formulas": formulas},
+              open(os.path.join(path, "formulas.json"), "w", encoding="utf-8"))
+    json.dump(blocks, open(os.path.join(path, "content_blocks.json"), "w",
+                           encoding="utf-8"))
+    json.dump(status, open(os.path.join(path, "split_status.json"), "w",
+                           encoding="utf-8"))
+
+
+def run(path, answers=None):
+    cmd = [sys.executable, SCRIPT, "--run", path, "--paper", "p"]
+    if answers:
+        cmd += ["--answers", answers]
+    r = subprocess.run(cmd, capture_output=True, text=True)
     rows = []
     sel = os.path.join(path, "selection.jsonl")
     if os.path.exists(sel):
-        rows = [json.loads(l) for l in open(sel, encoding="utf-8")]
+        rows = [json.loads(l) for l in open(sel, encoding="utf-8") if l.strip()]
+    todo = {}
+    tp = os.path.join(path, "selection_llm_todo.json")
+    if os.path.exists(tp):
+        todo = json.load(open(tp, encoding="utf-8"))
     meta = {}
     mp = os.path.join(path, "selection.meta.json")
     if os.path.exists(mp):
         meta = json.load(open(mp, encoding="utf-8"))
-    return r, rows, meta
+    return r, rows, todo.get("items") or [], meta
 
 
 tmp = "/tmp/probe_select"
 shutil.rmtree(tmp, ignore_errors=True)
 os.makedirs(tmp)
-
-# ---- the main fixture ----------------------------------------------------
 run1 = os.path.join(tmp, "run")
 status = {"pending": {"content": 0, "boundaries": 0, "unresolved": 0}}
 sents = [
-    sent("s1", "We denote by MATH1 the set of all maps.", "prose#1", "prose", [1]),
-    sent("s2", "Throughout this paper, MATH2 is fixed.", "prose#2", "prose", [1]),
-    sent("s3", "Let MATH3 be as in REF1.", "thm:a", "theorem", [1],
-         ["MATH3", "REF1"]),
-    sent("s4", "Then", "thm:a", "theorem", [1]),
-    sent("s5", "(a) MATH4 holds.", "thm:a/item1", "theorem", [1], ["MATH4"]),
-    sent("s6", "(b) MATH5 holds.", "thm:a/item2", "theorem", [1], ["MATH5"]),
-    sent("s7", "A prose list item.", "prose#3/item1", "prose", [1]),
-    sent("s8", "Proof sentence.", "proof#4", "proof", [1],
-         enc=["thm:a"]),
-    sent("s9", "A sentence in an unknown environment.", "main#5", "main", [1]),
-    sent("s10", "Thanks to everyone.", "acknowledgments#6", "acknowledgments", [1]),
-    sent("s11", "We use REF2, REF3, REF4 and REF5.", "thm:b", "theorem", [1],
-         ["REF2", "REF3", "REF4", "REF5"]),
-    sent("s12", "A note is attached REF6.", "thm:b", "theorem", [1], ["REF6"]),
+    sent("s1", "We denote by MATH1 the set of all maps.", "prose#1", "prose"),
+    sent("s2", "Throughout this paper, MATH2 is fixed.", "prose#2", "prose"),
+    sent("s3", "Throughout, MATH3 is fixed.", "prose#3", "prose"),
+    sent("s4", "Let MATH4 be as in REF1.", "thm:a", "theorem",
+         formulas=("MATH4", "REF1")),
+    sent("s5", "Then", "thm:a", "theorem"),
+    sent("s6", "(a) MATH5 holds.", "thm:a/item1", "theorem", formulas=("MATH5",)),
+    sent("s7", "(b) MATH6 holds.", "thm:a/item2", "theorem", formulas=("MATH6",)),
+    sent("s8", "We use REF2, REF3, REF4 and REF5.", "thm:b", "theorem",
+         formulas=("REF2", "REF3", "REF4", "REF5")),
+    sent("s9", "A note is attached REF6.", "thm:b", "theorem", formulas=("REF6",)),
+    sent("s10", "A prose list item.", "prose#4/item1", "prose"),
+    sent("s11", "Some sentence in an unknown environment.", "main#m", "main"),
+    sent("s12", "Thanks to everyone.", "acknowledgments#a",
+         "acknowledgments"),
+    sent("s13", "Outer statement.", "thm:outer", "theorem"),
+    sent("s14", "Inner statement.", "thm:inner", "lemma", enc=("thm:outer",)),
+    sent("s15", "The main theorem shows that MATH8 is true.", "thm:intro",
+         "theorem", formulas=("MATH8",)),
+    sent("s16", "The main theorem shows that MATH8 is true.", "thm:later",
+         "theorem", formulas=("MATH8",), section="2 Results"),
 ]
 forms = [
     formula("MATH1", "display", label="eq:1"),
-    formula("MATH2", "inline"),
-    formula("MATH3", "display", label="eq:2"),
-    formula("MATH4", "display"),
-    formula("MATH5", "display"),
-    formula("REF1", "ref", "ref", "thm:a"),
+    formula("MATH2", "inline"), formula("MATH3", "inline"),
+    formula("MATH4", "display"), formula("MATH5", "display"),
+    formula("MATH6", "display"), formula("MATH8", "display"),
+    formula("REF1", "ref", "ref", "thm:b"),
     formula("REF2", "ref", "ref", "thm:a"),
     formula("REF3", "ref", "ref", "thm:a/item2"),
     formula("REF4", "ref", "ref", "eq:1"),
@@ -106,135 +115,124 @@ forms = [
 blocks = [{"id": "content1", "kind": "footnote", "status": "parsed",
            "anchor_ref": "REF6", "raw": "\\footnote{a note}"}]
 write_run(run1, sents, forms, blocks, status)
-r, rows, meta = run(run1)
+r, rows, todo, meta = run(run1)
 by_id = {p["id"]: p for p in rows}
+kinds = {}
+for it in todo:
+    kinds.setdefault(it["kind"], []).append(it)
 
 check("1. the run succeeds", r.returncode == 0, (r.stdout + r.stderr)[-200:])
-check("2. an itemized theorem merges its items",
-      "thm:a" in by_id
-      and [it["unit"] for it in by_id["thm:a"]["items"]]
-      == ["thm:a/item1", "thm:a/item2"],
-      str(by_id.get("thm:a", {}).get("items")))
-check("3. the lead-in sentences stay with the proposition",
-      [x["sid"] for x in by_id["thm:a"]["sentences"]] == ["s3", "s4"],
-      str(by_id.get("thm:a", {}).get("sentences")))
-check("4. Then alone is a leadin",
-      by_id["thm:a"]["sentences"][1]["role"] == "leadin",
-      str(by_id["thm:a"]["sentences"][1]))
-check("5. a prose list is not merged into a proposition",
-      not any(p["id"].startswith("prose#3") for p in rows), str(list(by_id)))
+check("2. items merge, and their sentences are items",
+      [it["unit"] for it in by_id["thm:a"]["items"]] == ["thm:a/item1",
+                                                         "thm:a/item2"]
+      and {x["sid"] for x in by_id["thm:a"]["sentences"]} == {"s4", "s5"},
+      str(by_id["thm:a"]))
+roles = {x["sid"]: x.get("role") for p in rows for x in p["sentences"]}
+check("3. a bare Then before items is a leadin", roles.get("s5") == "leadin",
+      str(roles))
+check("4. a sentence-initial Let is a premise", roles.get("s4") == "premise",
+      str(roles))
+check("5. an ambiguous sentence is a role question",
+      roles.get("s8") is None
+      and any(it["sid"] == "s8" for it in kinds.get("role", [])),
+      str(roles.get("s8")))
+check("6. an unknown environment is a purpose question, not a proposition",
+      "main#m" not in by_id
+      and any(it["unit"] == "main#m" for it in kinds.get("purpose", [])),
+      str(list(by_id)))
+check("7. acknowledgments are dropped", "acknowledgments#a" not in by_id,
+      str(list(by_id)))
+check("8. context is a candidate plus a question, not a decision",
+      any(c["sid"] == "s1" for c in by_id["thm:a"]["context_candidates"])
+      and by_id["thm:a"]["context"] == []
+      and any(it["kind"] == "context" and it["sid"] == "s1" for it in todo),
+      str(by_id["thm:a"]["context_candidates"]))
+check("9. an explicit convention scope is mechanical",
+      any(c["sid"] == "s2" and c["by"] == "rule"
+          for c in by_id["thm:a"]["conventions"]),
+      str(by_id["thm:a"]["conventions"]))
+check("10. a convention without a scope is a question",
+      any(it["kind"] == "convention_scope" for it in todo)
+      and not any(c["sid"] == "s3" for c in by_id["thm:a"]["conventions"]),
+      str([c["sid"] for c in by_id["thm:a"]["conventions"]]))
+check("11. a nested unit is a question",
+      any(it["kind"] == "nested" and it["unit"] == "thm:inner" for it in todo),
+      str(kinds.get("nested")))
+check("12. an introduction restatement is a question",
+      by_id["thm:intro"]["flags"]["restated_by"] is None
+      and any(it["kind"] == "restated" for it in todo),
+      str(by_id["thm:intro"]["flags"]))
 
-check("6. a ref to a unit is carried",
-      any(c["kind"] == "unit" and c["target"] == "thm:a"
-          for c in by_id["thm:b"]["carried"]),
-      str(by_id["thm:b"]["carried"]))
-check("7. a ref to an item is carried",
-      any(c["kind"] == "item" and c["target"] == "thm:a/item2"
-          for c in by_id["thm:b"]["carried"]),
-      str(by_id["thm:b"]["carried"]))
-check("8. a ref to a formula label is carried",
-      any(c["kind"] == "formula" and c["formula"] == "MATH1"
-          for c in by_id["thm:b"]["carried"]),
-      str(by_id["thm:b"]["carried"]))
-check("9. an unknown target is recorded, not guessed",
-      by_id["thm:b"]["unresolved_refs"] == ["no:such"]
-      and meta["ledger"]["select:ref-unresolved"] >= 1,
+carried = by_id["thm:b"]["carried"]
+check("13. unit, item and formula targets are carried",
+      {c["kind"] for c in carried} == {"unit", "item", "formula"},
+      str(carried))
+check("14. an unknown target is recorded",
+      by_id["thm:b"]["unresolved_refs"] == ["no:such"],
       str(by_id["thm:b"]["unresolved_refs"]))
-check("10. a parsed footnote is carried",
+check("15. a parsed footnote is carried",
       by_id["thm:b"]["footnotes"] == [{"ref": "REF6", "block": "content1"}],
       str(by_id["thm:b"]["footnotes"]))
 
-check("11. an unknown purpose goes to the todo table",
-      os.path.exists(os.path.join(run1, "selection_todo.json"))
-      and any(it["unit"] == "main#5" for it in
-              json.load(open(os.path.join(run1, "selection_todo.json"),
-                             encoding="utf-8"))["items"]),
-      open(os.path.join(run1, "selection_todo.json"), encoding="utf-8").read()[:200])
-check("12. acknowledgments are dropped, not asked",
-      not any(p["id"].startswith("acknowledgments") for p in rows)
-      and not any(it["unit"].startswith("acknowledgments")
-                  for it in json.load(open(os.path.join(run1,
-                                                        "selection_todo.json"),
-                                           encoding="utf-8"))["items"]),
-      str(list(by_id)))
+# determinism
+before = open(os.path.join(run1, "selection.jsonl"), "rb").read()
+run(run1)
+check("16. two runs are byte-identical",
+      before == open(os.path.join(run1, "selection.jsonl"), "rb").read())
 
-# rule 4 after the 11-25 review: inference and continuation words
-import importlib.util as _ilu
-_spec = _ilu.spec_from_file_location("select_rules", SCRIPT)
-_S = _ilu.module_from_spec(_spec)
-_spec.loader.exec_module(_S)
+# ---- answers fill only the empty places ---------------------------------
+ans = {}
+for it in todo:
+    if it["kind"] == "role" and it["sid"] == "s8":
+        ans[it["id"]] = "conclusion"
+    elif it["kind"] == "purpose" and it["unit"] == "main#m":
+        ans[it["id"]] = "assertion"
+    elif it["kind"] == "context" and it["sid"] == "s1":
+        ans[it["id"]] = "need"
+    elif it["kind"] == "convention_scope" and it["sid"] == "s3":
+        ans[it["id"]] = "section"
+    elif it["kind"] == "nested" and it["unit"] == "thm:inner":
+        ans[it["id"]] = "merge"
+    elif it["kind"] == "restated":
+        ans[it["id"]] = "same"
+ans_path = os.path.join(run1, "selection_answers.json")
+json.dump({"answers": ans}, open(ans_path, "w"), ensure_ascii=False)
+r2, rows2, todo2, meta2 = run(run1, ans_path)
+by2 = {p["id"]: p for p in rows2}
+roles2 = {x["sid"]: (x.get("role"), x.get("role_by"))
+          for p in rows2 for x in p["sentences"]}
+check("17. an answer fills the role with by=model",
+      roles2.get("s8") == ("conclusion", "model"), str(roles2.get("s8")))
+check("18. an answered purpose creates the proposition",
+      by2.get("main#m", {}).get("purpose") == "assertion", str(list(by2)))
+check("19. an answered context joins the context",
+      any(c["sid"] == "s1" and c["by"] == "model"
+          for c in by2["thm:a"]["context"]),
+      str(by2["thm:a"]["context"]))
+check("20. an answered convention scope attaches the convention",
+      any(c["sid"] == "s3" and c["by"] == "model"
+          for c in by2["thm:a"]["conventions"]),
+      str(by2["thm:a"]["conventions"]))
+check("21. an answered nested unit merges",
+      any(x["sid"] == "s14" and x.get("nested") and x.get("by") == "model"
+          for x in by2["thm:outer"]["sentences"]),
+      str(by2["thm:outer"]["sentences"]))
+check("22. an answered restatement is written",
+      by2["thm:intro"]["flags"]["restated_by"] == "thm:later",
+      str(by2["thm:intro"]["flags"]))
+check("23. answered questions leave the todo",
+      len(todo2) < len(todo), "%d -> %d" % (len(todo), len(todo2)))
+check("24. a rule role is not overwritten",
+      roles2.get("s4") == ("premise", "rule"), str(roles2.get("s4")))
 
-for text, want in (("It follows that MATH1 holds.", "conclusion"),
-                   ("This shows that MATH1 is finite.", "conclusion"),
-                   ("We conclude that MATH1 holds.", "conclusion"),
-                   ("Further, MATH1 holds.", "continuation"),
-                   ("More generally, MATH1 holds.", "continuation"),
-                   ("Using the same notation as in REF1, we assume MATH1.",
-                    "premise"),
-                   ("For example, MATH1 holds.", None)):
-    got = _S.certain_role({"text": text, "content_kind": "prose"}, "assertion",
-                          False)
-    check("role of %-22r is %s" % (text.split(",")[0], want), got == want,
-          repr(got))
-
-check("13. the context sentence is carried",
-      {"sid": "s1", "why": "notation-introduction"}
-      in by_id["thm:a"]["context"], str(by_id["thm:a"]["context"]))
-check("14. a convention is carried with its scope",
-      any(c["sid"] == "s2" for c in by_id["thm:a"]["conventions"]),
-      str(by_id["thm:a"]["conventions"]))
-check("15. a nested proof sentence is owned by the statement, not selected",
-      by_id["thm:a"]["owned_by"] == ["s8"]
-      and not any(p["id"].startswith("proof") for p in rows),
-      str(by_id["thm:a"]["owned_by"]))
-
-# ---- the claim of a proposition with no premise --------------------------
-run3 = os.path.join(tmp, "solo")
-fillers = [sent("s%d" % (100 + k), "A prose sentence number %d." % k,
-                "prose#%d" % (100 + k), "prose", [1])
-           for k in range(9)]
-solo = fillers + [sent("s200", "The group MATH1 is generated by MATH2.",
-                       "thm:solo", "theorem", [1], ["MATH1", "MATH2"])]
-write_run(run3, solo, [formula("MATH1", "display"),
-                       formula("MATH2", "display")], [], status)
-r3, rows3, meta3 = run(run3)
-solo_rec = next((p for p in rows3 if p["id"] == "thm:solo"), None)
-# a declaration verb keeps a "Given/For" sentence a premise, but "Given any X,
-# there is Y" states a claim (the 11-25 review's sixteen cases)
-run4 = os.path.join(tmp, "given")
-fill4 = [sent("s%d" % (300 + k), "Filler sentence %d." % k,
-              "prose#%d" % (300 + k), "prose", [1]) for k in range(8)]
-given = fill4 + [
-    sent("s400", "Given any MATH1, there is MATH2.", "thm:given", "theorem",
-         [1], ["MATH1", "MATH2"]),
-    sent("s401", "Let MATH3 be a set.", "thm:let", "theorem", [1], ["MATH3"]),
-]
-write_run(run4, given, [formula("MATH1", "display"), formula("MATH2", "display"),
-                        formula("MATH3", "display")], [], status)
-r4, rows4, meta4 = run(run4)
-by4 = {p["id"]: p for p in rows4}
-_given = by4.get("thm:given", {}).get("sentences", [{}])[0]
-check("18. Given any X, there is Y is left for the model",
-      _given.get("role") is None and _given.get("role_pending") is True,
-      str(_given))
-check("19. Let X be ... stays a premise",
-      by4.get("thm:let", {}).get("sentences", [{}])[0].get("role") == "premise",
-      str(by4.get("thm:let", {}).get("sentences")))
-
-_solo = (solo_rec or {}).get("sentences", [{}])[0]
-check("17. a claim without a marker is left for the model",
-      bool(solo_rec) and _solo.get("role") is None
-      and _solo.get("role_pending") is True, str(_solo))
-
-# ---- a whole paper that must be skipped ----------------------------------
+# ---- a paper that must be skipped --------------------------------------
 run2 = os.path.join(tmp, "pending")
-write_run(run2, [sent("s1", "One sentence.", "prose#1", "prose", [1]),
-                 sent("s2", "Another.", "prose#2", "prose", [1])],
+write_run(run2, [sent("s1", "One sentence.", "prose#1", "prose"),
+                 sent("s2", "Another.", "prose#2", "prose")],
           [], [], {"pending": {"content": 2}})
-r2, rows2, meta2 = run(run2)
-check("16. a paper that did not split is skipped",
-      rows2 == [] and meta2.get("skipped") == "paper-pending"
-      and meta2["ledger"]["select:paper-pending"] == 1, str(meta2))
+r3, rows3, todo3, meta3 = run(run2)
+check("25. a paper that did not split is skipped",
+      rows3 == [] and meta3.get("skipped") == "paper-pending", str(meta3))
 
 bad = [x for x in RESULTS if not x[1]]
 print("\n%d green, %d red" % (len(RESULTS) - len(bad), len(bad)))

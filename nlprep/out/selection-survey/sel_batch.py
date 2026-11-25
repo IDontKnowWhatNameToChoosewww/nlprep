@@ -32,7 +32,9 @@ def main(argv=None):
     ids = open(PAPERS, encoding="utf-8").read().split()
     total = {"papers": 0, "propositions": 0, "items": 0, "footnotes": 0,
              "unresolved_refs": 0, "cites": 0, "skipped": 0, "roles_pending": 0,
-             "purposes": {}, "roles": {}, "carried": {}, "ledger": {}}
+             "llm_pending": 0,
+             "purposes": {}, "roles": {}, "carried": {}, "ledger": {},
+             "questions": {}}
     same = 0
     for pid in ids:
         run = os.path.join(a.runs, pid)
@@ -49,11 +51,12 @@ def main(argv=None):
         meta = json.load(open(mpath, encoding="utf-8"))
         total["papers"] += 1
         for k in ("propositions", "items", "footnotes", "unresolved_refs",
-                  "cites", "roles_pending"):
+                  "cites", "roles_pending", "llm_pending"):
             total[k] += meta.get(k) or 0
         if meta.get("skipped"):
             total["skipped"] += 1
-        for field in ("purposes", "roles", "carried", "ledger"):
+        for field in ("purposes", "roles", "carried", "ledger",
+                      "questions"):
             for k, v in (meta.get(field) or {}).items():
                 total[field][k] = total[field].get(k, 0) + v
         if a.twice:

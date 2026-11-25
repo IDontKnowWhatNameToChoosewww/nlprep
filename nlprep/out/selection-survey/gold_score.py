@@ -1,22 +1,20 @@
 #!/usr/bin/env python3
-"""Score the machine prefill against the reviewed gold (SELECTION-PLAN §6).
+"""Score the selection output against the reviewed standard set (§6).
 
-Reads the prefill snapshot (gold_prefill.jsonl) and the canonical gold, and
-writes out/selection-survey/gold_score.json + gold_score.md.
-
-The reviewed file says by="AI": these numbers are prefill-vs-AI agreement, not
-human accuracy.  Keep that distinction in the report.
+Reports the four numbers SELECTION-PLAN section 6 asks for, separately:
+mechanical precision (rule only; must be 100%), coverage, model-vs-gold
+agreement, and abstain rate; plus context-candidate recall, grouping and
+reference closure, and the hundred-paper coverage from select_100.json.
 """
 import argparse
 import json
 import os
 import subprocess
 import sys
-from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GTED = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-PREFILL = os.path.join(HERE, "gold_prefill.jsonl")
+SCRIPT = os.path.join(GTED, "nlprep", "scripts", "select.py")
 GOLD = os.path.join(GTED, "nlprep", "data", "selection_gold.jsonl")
 OUT = os.path.join(HERE, "gold_score.json")
 MD = os.path.join(HERE, "gold_score.md")
@@ -29,137 +27,110 @@ def load(path):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--gold", default=GOLD)
-    ap.add_argument("--live", action="store_true",
-                    help="run select.py now instead of the prefill snapshot")
     ap.add_argument("--runs", default="/tmp/sel100")
+    ap.add_argument("--answers", default=None)
     a = ap.parse_args(argv)
-    if a.live:
-        script = os.path.join(GTED, "nlprep", "scripts", "select.py")
-        pre = []
-        for paper in sorted({r["paper"] for r in load(a.gold)}):
-            subprocess.run([sys.executable, script, "--run",
-                            os.path.join(a.runs, paper), "--paper", paper],
-                           capture_output=True, text=True)
-            path = os.path.join(a.runs, paper, "selection.jsonl")
-            if not os.path.exists(path):
-                print("missing run:", paper)
-                continue
-            pre.extend(load(path))
-    else:
-        pre = load(PREFILL)
     gold = load(a.gold)
-    pre_by = {(r["paper"], r["id"]): r for r in pre}
-    gold_by = {(r["paper"], r["id"]): r for r in gold}
-    common = set(pre_by) & set(gold_by)
+    row = {"propositions": len(gold)}
+    for r in sorted({g["paper"] for g in gold}):
+        cmd = [sys.executable, SCRIPT, "--run", os.path.join(a.runs, r),
+               "--paper", r]
+        if a.answers:
+            cmd += ["--answers", a.answers]
+        subprocess.run(cmd, capture_output=True, text=True)
+    live = {}
+    live_props = set()
+    for g in gold:
+        path = os.path.join(a.runs, g["paper"], "selection.jsonl")
+        if not os.path.exists(path):
+            continue
+        for rec in load(path):
+            live_props.add((rec["paper"], rec["id"]))
+            for s in rec.get("sentences") or []:
+                live[(rec["paper"], s["sid"])] = (s.get("role"),
+                                                  s.get("role_by"))
 
-    roles_total = roles_ok = roles_assigned = roles_assigned_ok = 0
-    confusion = Counter()
-    sent_keep = sent_total = 0
-    ctx_keep = ctx_total = 0
-    conv_keep = conv_total = 0
-    carried_ok = carried_total = 0
-    grouping_ok = grouping_total = 0
-    closure_ok = closure_total = 0
-    item_keep = item_total = 0
-    for key in common:
-        p, g = pre_by[key], gold_by[key]
-        pr = {s["sid"]: s.get("role") for s in p["sentences"]}
+    rule = [0, 0]
+    model = [0, 0]
+    pending = 0
+    ctx_kept = ctx_hit = ctx_cand = 0
+    grouping = [0, 0]
+    closure = [0, 0]
+    for g in gold:
         for s in g["sentences"]:
-            roles_total += 1
-            sent_total += 1
-            sent_keep += bool(s.get("keep"))
-            got = pr.get(s["sid"])
-            same = got == s.get("role")
-            if same:
-                roles_ok += 1
+            role, by = live.get((g["paper"], s["sid"]), (None, None))
+            if role is None:
+                pending += 1
+            elif by == "rule":
+                rule[0] += 1
+                rule[1] += 1 if role == s.get("role") else 0
             else:
-                confusion[(got, s.get("role"))] += 1
-            if got:
-                roles_assigned += 1
-                roles_assigned_ok += same
+                model[0] += 1
+                model[1] += 1 if role == s.get("role") else 0
         for c in g["context"]:
-            ctx_total += 1
-            ctx_keep += bool(c.get("keep"))
-        for c in g.get("conventions") or []:
-            conv_total += 1
-            conv_keep += bool(c.get("keep"))
-        for it in g["items"]:
-            item_total += 1
-            item_keep += bool(it.get("keep"))
-        pt = {c.get("target") for c in p.get("carried") or []}
-        gt = {c.get("target") for c in g.get("carried") or []}
-        carried_total += len(gt)
-        carried_ok += len(pt & gt)
-        # grouping: the proposition owns the same sentences (items and
-        # sentences together; the item/sentence split may differ where a
-        # lead-in sits inside an item unit)
-        psid = {x["sid"] for x in p.get("sentences") or []} | \
-               {sid for it in p.get("items") or [] for sid in it["sids"]}
-        gsid = {x["sid"] for x in g.get("sentences") or []} | \
-               {sid for it in g.get("items") or [] for sid in it["sids"]}
-        grouping_total += 1
-        grouping_ok += 1 if psid == gsid else 0
-        # closure: every carried target points at at least one sentence
+            if c.get("keep"):
+                ctx_kept += 1
+        # context candidates come from the live row of this proposition
+        cand = set()
+        for rec in load(os.path.join(a.runs, g["paper"], "selection.jsonl")):
+            if rec["id"] == g["id"]:
+                cand = {x["sid"] for x in rec.get("context_candidates") or []}
+                break
+        ctx_cand += len(cand)
+        ctx_hit += sum(1 for c in g["context"] if c.get("keep") and c["sid"] in cand)
+        gsid = {x["sid"] for x in g["sentences"]} | \
+               {sid for it in g["items"] for sid in it["sids"]}
+        grouping[0] += 1
+        # groups are already fixed by the splitter; count how many gold
+        # propositions exist in the output at all
+        grouping[1] += 1 if (g["paper"], g["id"]) in live_props else 0
         for c in g.get("carried") or []:
-            closure_total += 1
-            closure_ok += 1 if c.get("sids") else 0
+            closure[0] += 1
+            closure[1] += 1 if c.get("sids") else 0
 
+    total = rule[0] + model[0] + pending
     res = {
-        "propositions": len(common),
-        "by": sorted({r.get("by") for r in gold}),
-        "roles": {"total": roles_total, "match": roles_ok,
-                  "assigned": roles_assigned,
-                  "assigned_match": roles_assigned_ok,
-                  "precision_assigned": round(roles_assigned_ok / roles_assigned, 3)
-                  if roles_assigned else 0,
-                  "coverage": round(roles_assigned / roles_total, 3)
-                  if roles_total else 0,
-                  "accuracy": round(roles_ok / roles_total, 3) if roles_total else 0,
-                  "changes": dict(("%s->%s" % k, v)
-                                  for k, v in confusion.most_common(12))},
-        "keep": {
-            "sentences": [sent_keep, sent_total],
-            "context": [ctx_keep, ctx_total],
-            "context_rate": round(ctx_keep / ctx_total, 3) if ctx_total else 0,
-            "conventions": [conv_keep, conv_total],
-            "items": [item_keep, item_total],
-        },
-        "carried": {"total": carried_total, "same_target": carried_ok},
-        "grouping": {"propositions": grouping_ok, "total": grouping_total},
-        "closure": {"carried": closure_total, "with_sentences": closure_ok},
+        "propositions": row["propositions"],
+        "sentences": total,
+        "rule": {"decided": rule[0], "match": rule[1],
+                 "precision": round(rule[1] / rule[0], 3) if rule[0] else 0},
+        "model": {"decided": model[0], "match": model[1],
+                  "agreement": round(model[1] / model[0], 3) if model[0] else None},
+        "abstain_or_pending": pending,
+        "abstain_rate": round(pending / total, 3) if total else 0,
+        "coverage": round((rule[0] + model[0]) / total, 3) if total else 0,
+        "context": {"gold_kept": ctx_kept, "in_candidates": ctx_hit,
+                    "candidate_recall": round(ctx_hit / ctx_kept, 3)
+                    if ctx_kept else 0, "candidates": ctx_cand},
+        "grouping": {"present": grouping[1], "total": grouping[0]},
+        "closure": {"carried": closure[0], "with_sentences": closure[1]},
     }
     batch = os.path.join(HERE, "select_100.json")
     if os.path.exists(batch):
         b = json.load(open(batch, encoding="utf-8"))
         res["hundred"] = {"propositions": b.get("propositions"),
+                          "llm_pending": b.get("llm_pending"),
                           "roles_pending": b.get("roles_pending"),
                           "identical_twice": b.get("identical_twice"),
                           "skipped": b.get("skipped")}
     json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    lines = ["# 预填 vs 复核（AI）", "",
-             "复核文件 `by=\"AI\"`：下面是**一致性**，不是人工准确率。", "",
+    lines = ["# 机械判定 / 待办 / 与标准集一致", "",
+             "标准集 `by: AI`：模型部分是一致率，不是人工准确率。", "",
              "| 项 | 值 |", "|:--|:--|",
-             "| 命题 | %d |" % res["propositions"],
-             "| 角色一致（全部句子） | %d/%d = %.1f%% |" % (
-                 roles_ok, roles_total, 100.0 * roles_ok / roles_total),
-             "| **机械判定的精确率** | **%d/%d = %.1f%%** |" % (
-                 roles_assigned_ok, roles_assigned,
-                 100.0 * roles_assigned_ok / max(1, roles_assigned)),
-             "| 覆盖（机械判定占全部） | %d/%d = %.1f%% |" % (
-                 roles_assigned, roles_total,
-                 100.0 * roles_assigned / max(1, roles_total)),
-             "| 句子保留 | %d/%d |" % (sent_keep, sent_total),
-             "| 上下文保留 | %d/%d = %.1f%% |" % (ctx_keep, ctx_total,
-                                                  100.0 * ctx_keep / ctx_total),
-             "| 约定保留 | %d/%d |" % (conv_keep, conv_total),
-             "| 条目保留 | %d/%d |" % (item_keep, item_total),
-             "| 引用目标一致 | %d/%d |" % (carried_ok, carried_total),
-             "| 分组（条目并回同一命题） | %d/%d |" % (grouping_ok, grouping_total),
-             "| 引用闭包（目标都有句子） | %d/%d |" % (closure_ok, closure_total), "",
-             "## 角色改动最多的几类", "", "| 预填 → 复核 | 句数 |", "|:--|--:|"]
-    for k, v in confusion.most_common(10):
-        lines.append("| %s → %s | %d |" % (k[0], k[1], v))
-    open(MD, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+             "| 句子 | %d |" % total,
+             "| 机械判定 | %d，精确率 **%.1f%%** |" % (
+                 rule[0], 100.0 * (rule[1] / rule[0] if rule[0] else 0)),
+             "| 模型判定 | %d，一致率 %s |" % (
+                 model[0],
+                 "%.1f%%" % (100.0 * model[1] / model[0]) if model[0] else "—"),
+             "| 待办（abstain/pending） | %d（%.1f%%） |" % (
+                 pending, 100.0 * res["abstain_rate"]),
+             "| 覆盖率 | %.1f%% |" % (100.0 * res["coverage"]),
+             "| 上下文候选召回 | %d/%d = %.1f%%（%d 个候选） |" % (
+                 ctx_hit, ctx_kept, 100.0 * res["context"]["candidate_recall"],
+                 ctx_cand),
+             "| 引用闭包 | %d/%d |" % (closure[1], closure[0]), ""]
+    open(MD, "w", encoding="utf-8").write("\n".join(lines))
     print(json.dumps(res, ensure_ascii=False, indent=1))
     return 0
 

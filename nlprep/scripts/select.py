@@ -1,87 +1,69 @@
 #!/usr/bin/env python3
-"""Select what a paper keeps: statements, their context, and what they cite.
+"""Select what a paper keeps: statements, their candidates, and the questions.
 
-One run directory in, three files out (SELECTION-PLAN.md):
+Implements SELECTION-PLAN.md sections 1 and 2: rule 1-10, with the 2026-11-25
+evening principle (1.0): only structural facts and sentence-initial triggers are
+decided here; everything else becomes a question in selection_llm_todo.json.
 
-    selection.jsonl        one line per proposition (statement), sentence ids only
-    selection_todo.json    units whose purpose the env table cannot name
-    selection.meta.json    counts, for the batch and for the ledger
+    python3 select.py --run OUT
+    python3 select.py --run OUT --answers OUT/selection_answers.json
 
-No model, no downstream import, standard library only.  The plan's rules are
-numbered in the comments; the run is deterministic (input order, no sets in
-output).
+Standard library only; no model call, no downstream import.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
 import sys
 from collections import OrderedDict
 
-KEEP = ("assertion", "definition", "setup", "notation", "open")
-PURPOSE = [
-    ("assertion", r"theorem|lemma|proposition|corollary|claim|fact|observation|"
-                  r"property|statement|principle|sublemma|addendum|scholium|"
-                  r"criterion|formula"),
-    ("definition", r"definition|construction|defn"),
-    ("setup", r"assumption|hypothes|setup|set-up|setting|situation|standing|condition"),
-    ("notation", r"notation|convention|terminolog"),
-    ("open", r"conjecture|question|problem|exercise|open"),
-    ("remark", r"remark|example|note|warning|caution|digression|comment|exercise"),
-    ("proof", r"^proof"),
-]
-DROP_PURPOSE = ("acknowledgments", "acknowledgements")
-FOOTNOTE_KINDS = ("footnote", "footnotetext", "symbolfootnote")
+KEEP = ("assertion", "definition", "notation", "setup", "open")
+DROP = ("remark", "example", "note", "proof", "prose", "item", "caption",
+        "footnote", "acknowledgments", "acknowledgements")
+EXACT = {
+    "theorem": "assertion", "lemma": "assertion", "proposition": "assertion",
+    "corollary": "assertion", "claim": "assertion", "sublemma": "assertion",
+    "fact": "assertion", "observation": "assertion",
+    "definition": "definition",
+    "notation": "notation", "convention": "notation", "terminology": "notation",
+    "assumption": "setup", "hypothesis": "setup", "setting": "setup",
+    "setup": "setup",
+    "conjecture": "open", "question": "open",
+}
 ITEM_RE = re.compile(r"^(.*?)/item\d+$")
 LABEL_RE = re.compile(r"^\s*(?:\((?:\w{1,4})\)|[A-Za-z0-9]{1,4}\.)\s+")
-CONTEXT_RE = re.compile(r"^(Let|Denote|Write|Define|Fix|Throughout|Henceforth|"
-                        r"From now on|Unless otherwise|We denote|We write|"
-                        r"We define|We say)\b|\b(we say|is called)\b", re.I)
-CONVENTION_RE = re.compile(r"^(Throughout|Henceforth|From now on|"
-                           r"Unless otherwise stated)\b", re.I)
-PREMISE_RE = re.compile(r"^(Let|Suppose|Assume|Fix|Given|Consider|Take|Choose|"
-                        r"Define|Using|We (fix|assume|suppose|require)|"
-                        r"From now on|Henceforth)\b|"
-                        r"^For (?!example|instance)\b|"
-                        r"^All\b.{0,60}\bassumed\b", re.I)
-# "It follows", "this shows", "we conclude" are inference markers: they state
-# the conclusion, the same as "Hence".  The review moved thirty-nine sentences
-# here, and these were the missing words.
-CONCL_RE = re.compile(r"^(Then|Hence|Consequently|Therefore|Thus|It follows|"
-                      r"This (shows|implies|gives|proves|means|proves that)|"
-                      r"We (conclude|deduce|obtain|get)|"
-                      r"As a (consequence|result))\b", re.I)
-CONT_RE = re.compile(r"^(Moreover|Furthermore|In addition|In particular|Also|"
-                     r"Further|More generally|Similarly|In a similar way|"
-                     r"Additionally|The converse)\b", re.I)
-DEFIN_RE = re.compile(r"\b(we say|is called|is said to be|denote)\b", re.I)
-PLACEHOLDER = re.compile(r"(?:MATH|REF)\d+")
-DECL_RE = re.compile(r"^(let|assume|suppose|fix|define|choose|take|using)\b|"
-                     r"\bwe (fix|assume|suppose|define|choose|take)\b", re.I)
-
+CONV_RE = re.compile(r"^(Throughout|Henceforth|From now on|"
+                     r"Unless otherwise stated)\b", re.I)
+CTX_RE = re.compile(r"^(Let|Denote|Write|Define|Fix|Throughout|Henceforth|"
+                    r"From now on|Unless otherwise|We denote|We write|"
+                    r"We define|We say)\b|\b(we say|is called)\b", re.I)
+DEF_RE = re.compile(r"\b(we say|is called|is said to be)\b", re.I)
+ROLE_OPTIONS = ["premise", "conclusion", "continuation", "definition",
+                "leadin", "abstain"]
+PURPOSE_OPTIONS = ["assertion", "definition", "notation", "setup", "open",
+                   "drop", "abstain"]
+NESTED_OPTIONS = ["merge", "separate", "abstain"]
+CONTEXT_OPTIONS = ["need", "not-needed", "abstain"]
+SCOPE_OPTIONS = ["paper", "section", "from-here", "abstain"]
+RESTATED_OPTIONS = ["same", "different", "abstain"]
 LEDGER_KINDS = ("select:no-purpose", "select:role-pending",
                 "select:ref-unresolved", "select:paper-pending",
-                "select:self-enclosed")
+                "select:self-enclosed", "select:llm-pending")
 
 
-def purpose(env):
-    e = (env or "").lower()
-    if e in ("prose", "item", ""):
-        return e or "prose"
-    if e.startswith("acknowledg"):
-        return "acknowledgments"
-    if e == "caption":
-        return "caption"
-    for name, pat in PURPOSE:
-        if re.search(pat, e):
-            return name
-    return "other"
+def purpose_of(env):
+    e = (env or "").strip().lower().rstrip("*")
+    if e in EXACT:
+        return EXACT[e]
+    if e in DROP:
+        return e
+    return None
 
 
 def prefix(a, b):
-    """Section scopes are ancestor paths: a is a prefix of b."""
     return list(a or []) == list(b or [])[:len(a or [])]
 
 
@@ -89,29 +71,39 @@ def strip_label(text):
     return LABEL_RE.sub("", text or "", 1)
 
 
-def certain_role(sent, purpose_name, nxt_is_item):
-    """Rule 4, conservative: a role only when the wording settles it.
+def qid(kind, paper, unit, sid, question):
+    raw = "|".join([kind, paper, unit or "", sid or "", question])
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
-    Everything else returns None and goes to selection_role_todo.json for a
-    model (or a person) to decide.  Words that can start either a premise or a
-    claim -- "Given", "For" -- are exactly why this function has no default.
-    """
+
+def certain_role(sent, purpose_name, nxt_is_item, is_first):
+    """Rule 4, strict table: only what the wording cannot make ambiguous."""
     kind = sent.get("content_kind")
-    if kind in ("formula_only", "reference_only"):
-        return "formula" if kind == "formula_only" else "reference"
+    if kind == "formula_only":
+        return "formula", None
+    if kind == "reference_only":
+        return "reference", None
     text = strip_label(sent.get("text") or "")
     low = text.lower()
-    if re.fullmatch(r"then[:.]?", low) and nxt_is_item:
-        return "leadin"                 # a bare "Then" before its items
-    if CONCL_RE.search(low):
-        return "conclusion"             # Then/Hence/It follows/This shows/...
-    if CONT_RE.search(low):
-        return "continuation"           # Moreover/Further/In particular/...
-    if DECL_RE.search(low):
-        return "premise"                # Let/Assume/Fix/Define/Choose/Take
-    if purpose_name == "definition" and DEFIN_RE.search(low):
-        return "definition"             # we say / is called / denote
-    return None
+    if nxt_is_item and (re.fullmatch(r"then[:.]?", low)
+                        or (low.startswith("then") and "the following" in low
+                            and low.rstrip().endswith(":"))):
+        return "leadin", None
+    if purpose_name == "definition":
+        if DEF_RE.search(low):
+            return "definition", None
+        return None, "definition unit, no we say/is called marker"
+    if re.match(r"^(then|hence|therefore|thus|consequently|it follows|"
+                r"we conclude|as a consequence)\b", low):
+        return "conclusion", None
+    if not is_first and re.match(
+            r"^(moreover|further|furthermore|in addition|in particular|also|"
+            r"more generally|similarly)\b", low):
+        return "continuation", None
+    if re.match(r"^(let|assume|suppose|fix|choose|take)\b", low) \
+            and not re.search(r"\b(if|then|unless|whenever)\b", low):
+        return "premise", None
+    return None, "no unambiguous trigger"
 
 
 def load_run(out):
@@ -133,67 +125,43 @@ def load_run(out):
     return sents, forms, read("content_blocks.json", []), read("split_status.json", {})
 
 
-def _new_prop(paper, unit, sent, pu):
-    return {"paper": paper, "id": unit, "env": sent.get("env"), "purpose": pu,
-            "asserted": True, "title": sent.get("title"),
-            "section": sent.get("section"),
-            "section_scope": sent.get("section_scope") or [],
-            "sentences": [], "items": [], "item_order": [],
-            "context": [], "conventions": [],
-            "carried": [], "unresolved_refs": [], "cites": [],
-            "footnotes": [], "owned_by": [], "flags": {}}
+def load_answers(path):
+    if not path or not os.path.exists(path):
+        return {}
+    doc = json.load(open(path, encoding="utf-8"))
+    ans = doc.get("answers") or {}
+    return {k: v for k, v in ans.items() if v and v != "abstain"}
 
 
-def _carry(target, props, item_map, label_fid, resolved, sent_formulas):
-    if target in props:
-        p = props[target]
-        return {"target": target, "kind": "unit",
-                "sids": [x["sid"] for x in p["sentences"]]}
-    if target in item_map:
-        return {"target": target, "kind": "item", "unit": target,
-                "sids": list(item_map[target])}
-    for unit in props:
-        for it in props[unit]["items"]:
-            if it["unit"].startswith(target + "/"):
-                return {"target": target, "kind": "item", "unit": it["unit"],
-                        "sids": list(it["sids"])}
-    if target in label_fid:
-        f = label_fid[target]
-        return {"target": target, "kind": "formula", "formula": f.get("id"),
-                "sids": sent_formulas.get(f.get("id"), [])}
-    if target in resolved:
-        fid = resolved[target]
-        return {"target": target, "kind": "formula", "formula": fid,
-                "sids": sent_formulas.get(fid, [])}
-    return None
+def _question(kind, paper, unit, sid, question, options, evidence, answers,
+              questions):
+    ident = qid(kind, paper, unit, sid, question)
+    answer = answers.get(ident)
+    if answer in options:
+        return answer, None
+    questions.append({"id": ident, "kind": kind, "paper": paper, "unit": unit,
+                      "sid": sid, "question": question, "options": options,
+                      "evidence": evidence, "answer": None})
+    return None, ident
 
 
-def _clean(p):
-    return {"paper": p["paper"], "id": p["id"], "env": p["env"],
-            "purpose": p["purpose"], "asserted": p["asserted"],
-            "title": p["title"], "section": p["section"],
-            "section_scope": p["section_scope"],
-            "sentences": p["sentences"], "items": p["items"],
-            "context": p["context"], "conventions": p["conventions"],
-            "carried": p["carried"], "unresolved_refs": p["unresolved_refs"],
-            "cites": p["cites"], "footnotes": p["footnotes"],
-            "owned_by": p["owned_by"], "flags": p["flags"]}
-
-
-def select(out, paper):
+def select(out, paper, answers=None):
+    answers = answers or {}
     sents, forms, blocks, status = load_run(out)
-    issues = {k: [] for k in LEDGER_KINDS}
+    questions, issues = [], {k: [] for k in LEDGER_KINDS}
     meta = {"paper": paper, "sentences": len(sents), "formulas": len(forms),
             "propositions": 0, "purposes": {}, "items": 0, "roles": {},
-            "carried": {}, "unresolved_refs": 0, "cites": 0,
-            "footnotes": 0, "pending_blocks": 0, "roles_pending": 0,
-            "skipped": None}
+            "roles_pending": 0, "context_candidates": 0, "context_needed": 0,
+            "conventions": 0, "convention_scope_pending": 0,
+            "nested": 0, "restated_candidates": 0, "carried": {},
+            "unresolved_refs": 0, "cites": 0, "footnotes": 0,
+            "pending_blocks": 0, "questions": {}, "skipped": None}
 
     if len(sents) < 10:
         meta["skipped"] = "paper-pending"
         issues["select:paper-pending"].append({"paper": paper,
                                                "sentences": len(sents)})
-        return [], issues, meta, []
+        return [], issues, meta, questions
 
     order = {s["sid"]: i for i, s in enumerate(sents)}
     by_sid = {s["sid"]: s for s in sents}
@@ -201,41 +169,64 @@ def select(out, paper):
     for s in sents:
         by_unit.setdefault(s.get("unit") or "", []).append(s)
 
-    # ---- rule 1: propositions, items merged back ------------------------
+    # ---- rule 2: purpose, exact names only ----------------------------
+    unit_purpose = OrderedDict()
+    dropped_units = set()
+    for unit, ss in by_unit.items():
+        env = ss[0].get("env")
+        pu = purpose_of(env)
+        if pu is None:
+            ans, ident = _question(
+                "purpose", paper, unit, None,
+                "What is this environment? (%s)" % (unit,), PURPOSE_OPTIONS,
+                {"env": env, "unit": unit,
+                 "first_sentences": [x["sid"] for x in ss[:3]]}, answers,
+                questions)
+            if ans in (None, "drop", "abstain"):
+                if ans is None:
+                    issues["select:no-purpose"].append(
+                        {"paper": paper, "unit": unit, "env": env,
+                         "sids": [x["sid"] for x in ss]})
+                dropped_units.add(unit)
+            else:
+                pu = ans
+        if pu in DROP:
+            dropped_units.add(unit)
+        unit_purpose[unit] = pu
+
+    # ---- rule 1: propositions, items merged ---------------------------
     props = OrderedDict()
     for unit, ss in by_unit.items():
-        pu = purpose(ss[0].get("env"))
+        pu = unit_purpose.get(unit)
         m = ITEM_RE.match(unit)
         if m and pu in KEEP:
             base = m.group(1)
             prop = props.get(base)
             if prop is None:
                 prop = props[base] = _new_prop(paper, base, ss[0], pu)
-            prop["item_order"].append(unit)
-            for s in ss:
-                prop["sentences"].append({"sid": s["sid"], "role": "item",
-                                          "_unit": unit})
+                prop["_order"] = order[ss[0]["sid"]]
+            prop["items"].append({"unit": unit,
+                                  "sids": [x["sid"] for x in ss]})
+            for x in ss:
+                prop["sentences"].append({"sid": x["sid"], "role": "item"})
             meta["items"] += 1
             continue
         if pu in KEEP:
             prop = props.get(unit)
             if prop is None:
                 prop = props[unit] = _new_prop(paper, unit, ss[0], pu)
-            else:
-                prop["env"] = ss[0].get("env") or prop["env"]
-                prop["title"] = ss[0].get("title") or prop["title"]
-                prop["section"] = ss[0].get("section") or prop["section"]
+                prop["_order"] = order[ss[0]["sid"]]
             for s in ss:
                 prop["sentences"].append({"sid": s["sid"]})
             continue
-        if pu in DROP_PURPOSE:
-            continue
-        if pu == "other":
-            issues["select:no-purpose"].append(
-                {"paper": paper, "unit": unit, "env": ss[0].get("env"),
-                 "sids": [s["sid"] for s in ss]})
 
-    # ---- rule 1.4: nested units --------------------------------------
+    props = OrderedDict(sorted(props.items(), key=lambda kv: kv[1]["_order"]))
+    for p in props.values():
+        p["asserted"] = p["purpose"] != "open"
+        meta["purposes"][p["purpose"]] = meta["purposes"].get(p["purpose"], 0) + 1
+    meta["propositions"] = len(props)
+
+    # ---- rule 1.4: nested units are questions, not merges -------------
     for s in sents:
         enc = list(s.get("enclosing_units") or [])
         if not enc:
@@ -249,103 +240,136 @@ def select(out, paper):
         if outer is None:
             continue
         if own in props:
-            inner = props[own]
-            rec = next((x for x in inner["sentences"] if x["sid"] == s["sid"]),
-                       None)
-            if rec is not None:
-                inner["sentences"].remove(rec)
-                rec = dict(rec)
-                rec.pop("_unit", None)
-                rec["nested"] = True
-                props[outer]["sentences"].append(rec)
-        else:
-            got = props[outer]["owned_by"]
-            if s["sid"] not in got:
-                got.append(s["sid"])
+            ans, _ = _question(
+                "nested", paper, own, s["sid"],
+                "Is this inner unit part of the outer statement?",
+                NESTED_OPTIONS, {"inner": own, "outer": outer}, answers,
+                questions)
+            meta["nested"] += 1
+            if ans == "merge":
+                props[outer]["sentences"].append({"sid": s["sid"],
+                                                  "nested": True,
+                                                  "by": "model"})
+            continue
+        if s["sid"] not in props[outer]["owned_by"]:
+            props[outer]["owned_by"].append(s["sid"])
 
-    props = OrderedDict((u, p) for u, p in props.items() if p["sentences"])
-    order_sid = lambda sid: order.get(sid, 10 ** 9)
+    # ---- rule 4: roles, questions where the wording is not enough -----
     for p in props.values():
-        p["sentences"].sort(key=lambda x: order_sid(x["sid"]))
-
-    # ---- rule 3: purposes ---------------------------------------------
-    for p in props.values():
-        p["asserted"] = p["purpose"] != "open"
-        meta["purposes"][p["purpose"]] = meta["purposes"].get(p["purpose"], 0) + 1
-    meta["propositions"] = len(props)
-
-    # ---- rule 4: roles, only when the wording settles it ----------------
-    role_todo = []
-    for p in props.values():
+        first = None
         for i, rec in enumerate(p["sentences"]):
+            if first is None:
+                first = rec["sid"]
             text = by_sid[rec["sid"]].get("text") or ""
-            if rec.get("role") == "item" and LABEL_RE.match(text):
-                pass                      # a real "(a)" item keeps its label role
-            else:
-                nxt = p["sentences"][i + 1] if i + 1 < len(p["sentences"]) else None
-                nxt_item = bool(nxt and nxt.get("role") == "item")
-                got = certain_role(by_sid[rec["sid"]], p["purpose"], nxt_item)
+            if rec.get("role") == "item":
+                meta["roles"]["item"] = meta["roles"].get("item", 0) + 1
+                continue
+            nxt = p["sentences"][i + 1] if i + 1 < len(p["sentences"]) else None
+            nxt_item = bool(nxt and nxt.get("role") == "item")
+            got, why = certain_role(by_sid[rec["sid"]], p["purpose"],
+                                    nxt_item, i == 0)
+            if got:
                 rec["role"] = got
-                if got is None:
-                    rec["role_pending"] = True
-                    role_todo.append({"paper": paper, "unit": p["id"],
-                                      "sid": rec["sid"],
-                                      "purpose": p["purpose"], "text": text,
-                                      "nxt_item": nxt_item})
-            if rec.get("role"):
-                meta["roles"][rec["role"]] = meta["roles"].get(rec["role"], 0) + 1
-            else:
-                meta["roles_pending"] = meta.get("roles_pending", 0) + 1
-                issues["select:role-pending"].append({"paper": paper,
-                                                      "sid": rec["sid"],
-                                                      "unit": p["id"]})
+                rec["role_by"] = "rule"
+                meta["roles"][got] = meta["roles"].get(got, 0) + 1
+                continue
+            ans, _ = _question(
+                "role", paper, p["id"], rec["sid"],
+                "What part does this sentence play in the statement?",
+                ROLE_OPTIONS,
+                {"proposition": [x["sid"] for x in p["sentences"]],
+                 "purpose": p["purpose"], "why": why}, answers, questions)
+            meta["roles_pending"] += 1
+            issues["select:role-pending"].append({"paper": paper,
+                                                  "sid": rec["sid"],
+                                                  "unit": p["id"]})
+            if ans:
+                rec["role"] = ans
+                rec["role_by"] = "model"
+                meta["roles"][ans] = meta["roles"].get(ans, 0) + 1
+                meta["roles_pending"] -= 1
 
     # item units keep only the sentences that really are items
     for p in props.values():
-        collected = []
-        keep = []
-        for rec in p["sentences"]:
-            unit = rec.pop("_unit", None)
-            if rec.get("role") == "item" and unit:
-                collected.append((unit, rec["sid"]))
-            else:
-                keep.append(rec)
+        keep = [rec for rec in p["sentences"] if rec.get("role") != "item"]
         p["sentences"] = keep
-        p["items"] = [{"unit": u, "sids": [sid for uu, sid in collected if uu == u]}
-                      for u in p["item_order"]
-                      if any(uu == u for uu, _ in collected)]
         p["items"] = [it for it in p["items"] if it["sids"]]
-        p.pop("item_order", None)
 
-    # ---- rule 5 and 6: context and conventions -------------------------
-    prose = [s for s in sents if purpose(s.get("env")) == "prose"]
+    # ---- rule 5: context candidates, every one a question -------------
+    prose = [s for s in sents if purpose_of(s.get("env")) == "prose"]
     for p in props.values():
-        first = order_sid(p["sentences"][0]["sid"]) if p["sentences"] else 0
+        first = order[p["sentences"][0]["sid"]] if p["sentences"] else 0
         scope = p.get("section_scope") or []
         for s in prose:
             if order[s["sid"]] >= first:
                 continue
-            sscope = s.get("section_scope") or []
+            if not prefix(s.get("section_scope") or [], scope):
+                continue
             low = s.get("text") or ""
-            if CONTEXT_RE.search(low) and prefix(sscope, scope):
-                if CONVENTION_RE.search(low):
-                    why = "convention"
-                elif re.search(r"\b(is called|we say|is said to be|is defined)\b",
-                               low, re.I):
-                    why = "definition"
-                elif re.match(r"^fix\b", low, re.I):
-                    why = "fix"
-                else:
-                    why = "notation-introduction"
-                p["context"].append({"sid": s["sid"], "why": why})
-            if CONVENTION_RE.search(low):
-                conv_scope = [] if re.search(r"(in|throughout) this paper", low, re.I) \
-                    else sscope
-                if prefix(conv_scope, scope):
-                    p["conventions"].append({"sid": s["sid"],
-                                             "scope": conv_scope})
+            if not CTX_RE.search(low):
+                continue
+            why = ("convention" if CONV_RE.search(low)
+                   else "definition" if DEF_RE.search(low)
+                   else "fix" if re.match(r"^fix\b", low, re.I)
+                   else "notation-introduction")
+            p["context_candidates"].append({"sid": s["sid"], "why": why})
+            meta["context_candidates"] += 1
+            ans, _ = _question(
+                "context", paper, p["id"], s["sid"],
+                "Does understanding this statement need that sentence?",
+                CONTEXT_OPTIONS,
+                {"proposition": [x["sid"] for x in p["sentences"]],
+                 "candidate": s["sid"]}, answers, questions)
+            if ans == "need":
+                p["context"].append({"sid": s["sid"], "why": why,
+                                     "by": "model"})
+                meta["context_needed"] += 1
 
-    # ---- rule 7 and 10: references, footnotes --------------------------
+    # ---- rule 6: conventions, scope only when stated ------------------
+    convs = []
+    for s in prose:
+        low = s.get("text") or ""
+        if not CONV_RE.search(low):
+            continue
+        meta["conventions"] += 1
+        scope, by = None, None
+        if re.search(r"(in|throughout) this (the )?(paper|article|note)", low, re.I):
+            scope, by = [], "rule"
+        elif re.search(r"(in|throughout) this (the )?(section|subsection|chapter)",
+                       low, re.I):
+            scope, by = s.get("section_scope") or [], "rule"
+        else:
+            ans, _ = _question(
+                "convention_scope", paper, s.get("unit") or "", s["sid"],
+                "How far does this convention apply?", SCOPE_OPTIONS,
+                {"sentence": s["sid"]}, answers, questions)
+            meta["convention_scope_pending"] += 1
+            if ans == "paper":
+                scope, by = [], "model"
+            elif ans == "section":
+                scope, by = s.get("section_scope") or [], "model"
+            elif ans == "from-here":
+                scope, by = s.get("section_scope") or [], "model"
+        convs.append({"sid": s["sid"], "scope": scope, "by": by,
+                      "from_here": by == "model" and
+                      (answers.get(qid("convention_scope", paper,
+                                       s.get("unit") or "", s["sid"],
+                                       "How far does this convention apply?"))
+                       == "from-here")})
+    for p in props.values():
+        scope = p.get("section_scope") or []
+        first = order[p["sentences"][0]["sid"]] if p["sentences"] else 0
+        for c in convs:
+            if c["scope"] is None:
+                continue
+            if not prefix(c["scope"], scope):
+                continue
+            if c["from_here"] and first <= order[c["sid"]]:
+                continue
+            p["conventions"].append({"sid": c["sid"], "scope": c["scope"],
+                                     "by": c["by"]})
+
+    # ---- rule 7 and 10: references, footnotes -------------------------
     fid_form = {f.get("id"): f for f in forms}
     label_fid, resolved = {}, {}
     for f in forms:
@@ -363,17 +387,17 @@ def select(out, paper):
             sent_formulas.setdefault(fid, []).append(s["sid"])
 
     for p in props.values():
-        for rec in p["sentences"] + [{"sid": sid} for it in p["items"]
-                                     for sid in it["sids"]]:
-            s = by_sid[rec["sid"]]
-            for fid in s.get("formulas") or []:
+        for sid in [x["sid"] for x in p["sentences"]] + \
+                [sid for it in p["items"] for sid in it["sids"]]:
+            for fid in by_sid[sid].get("formulas") or []:
                 f = fid_form.get(fid)
                 if not f:
                     continue
                 kind = f.get("ref_kind")
                 if kind == "content":
                     b = block_by_ref.get(fid)
-                    if b and b.get("kind") in FOOTNOTE_KINDS \
+                    if b and b.get("kind") in ("footnote", "footnotetext",
+                                               "symbolfootnote") \
                             and b.get("status") == "parsed":
                         p["footnotes"].append({"ref": fid, "block": b.get("id")})
                         meta["footnotes"] += 1
@@ -403,69 +427,124 @@ def select(out, paper):
                         meta["carried"][got["kind"]] = \
                             meta["carried"].get(got["kind"], 0) + 1
 
-    # ---- rule 8: postfix definitions -----------------------------------
+    # ---- rule 8: postfix definitions ----------------------------------
     for p in props.values():
         for rec in p["sentences"]:
             text = by_sid[rec["sid"]].get("text") or ""
             if re.search(r",\s*where\b", text):
                 tail = text.split(", where", 1)[1]
-                if PLACEHOLDER.search(tail):
+                if re.search(r"(?:MATH|REF)\d+", tail):
                     rec["has_where"] = True
 
-    # ---- rule 9: introduction and restatement --------------------------
+    # ---- rule 9: introduction, restatement candidates -----------------
     def words_of(p):
         text = " ".join((by_sid[r["sid"]].get("text") or "")
                         for r in p["sentences"])
-        return set(w.lower() for w in re.findall(r"[A-Za-z]+",
-                                                 PLACEHOLDER.sub(" ", text)))
+        return set(w.lower() for w in re.findall(
+            r"[A-Za-z]+", re.sub(r"(?:MATH|REF)\d+", " ", text)))
 
     intro = [p for p in props.values()
              if "introduction" in (p.get("section") or "").lower()]
     later = [p for p in props.values() if p not in intro]
     for p in props.values():
-        p["flags"] = {"in_introduction": p in intro,
-                      "restated_by": None, "quoted": None}
+        p["flags"] = {"in_introduction": p in intro, "restated_by": None,
+                      "quoted": None}
     for a in intro:
         wa = words_of(a)
-        if not wa:
-            continue
-        best, score = None, 0.0
         for b in later:
             wb = words_of(b)
-            if not wb:
+            if not wa or not wb:
                 continue
             j = len(wa & wb) / float(len(wa | wb))
-            if j > score:
-                best, score = b["id"], j
-        if score >= 0.8:
-            a["flags"]["restated_by"] = best
+            if j < 0.5:
+                continue
+            meta["restated_candidates"] += 1
+            ans, _ = _question(
+                "restated", paper, a["id"], None,
+                "Are these two statements the same one?", RESTATED_OPTIONS,
+                {"statement": a["id"], "later": b["id"], "overlap": round(j, 2)},
+                answers, questions)
+            if ans == "same":
+                a["flags"]["restated_by"] = b["id"]
+                a["flags"]["restated_by_by"] = "model"
 
-    return [_clean(p) for p in props.values()], issues, meta, role_todo
+    meta["questions"] = {}
+    for q in questions:
+        meta["questions"][q["kind"]] = meta["questions"].get(q["kind"], 0) + 1
+    if questions:
+        issues["select:llm-pending"].append({"paper": paper,
+                                             "questions": len(questions)})
+    return [_clean(p) for p in props.values()], issues, meta, questions
+
+
+def _new_prop(paper, unit, sent, pu):
+    return {"paper": paper, "id": unit, "env": sent.get("env"), "purpose": pu,
+            "asserted": True, "title": sent.get("title"),
+            "section": sent.get("section"),
+            "section_scope": sent.get("section_scope") or [],
+            "sentences": [], "items": [], "context_candidates": [],
+            "context": [], "conventions": [], "carried": [],
+            "unresolved_refs": [], "cites": [], "footnotes": [],
+            "owned_by": [], "flags": {}}
+
+
+def _carry(target, props, item_map, label_fid, resolved, sent_formulas):
+    if target in props:
+        return {"target": target, "kind": "unit",
+                "sids": [x["sid"] for x in props[target]["sentences"]]}
+    if target in item_map:
+        return {"target": target, "kind": "item", "unit": target,
+                "sids": list(item_map[target])}
+    for p in props.values():
+        for it in p["items"]:
+            if it["unit"].startswith(target + "/"):
+                return {"target": target, "kind": "item", "unit": it["unit"],
+                        "sids": list(it["sids"])}
+    if target in label_fid:
+        f = label_fid[target]
+        return {"target": target, "kind": "formula", "formula": f.get("id"),
+                "sids": sent_formulas.get(f.get("id"), [])}
+    if target in resolved:
+        fid = resolved[target]
+        return {"target": target, "kind": "formula", "formula": fid,
+                "sids": sent_formulas.get(fid, [])}
+    return None
+
+
+def _clean(p):
+    out = {k: p[k] for k in ("paper", "id", "env", "purpose", "asserted",
+                             "title", "section", "section_scope", "sentences",
+                             "items", "context_candidates", "context",
+                             "conventions", "carried", "unresolved_refs",
+                             "cites", "footnotes", "owned_by", "flags")}
+    return out
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--run", required=True, help="a split run directory")
+    ap.add_argument("--run", required=True)
     ap.add_argument("--paper", default=None)
+    ap.add_argument("--answers", default=None)
     a = ap.parse_args(argv)
     out = a.run
     paper = a.paper or os.path.basename(os.path.normpath(out))
-    lines, issues, meta, role_todo = select(out, paper)
+    lines, issues, meta, questions = select(out, paper, load_answers(a.answers))
     with open(os.path.join(out, "selection.jsonl"), "w", encoding="utf-8") as fh:
         for rec in lines:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
     with open(os.path.join(out, "selection_todo.json"), "w", encoding="utf-8") as fh:
         json.dump({"items": issues["select:no-purpose"]}, fh,
                   ensure_ascii=False, indent=1)
-    with open(os.path.join(out, "selection_role_todo.json"), "w",
+    with open(os.path.join(out, "selection_llm_todo.json"), "w",
               encoding="utf-8") as fh:
-        json.dump({"items": role_todo}, fh, ensure_ascii=False, indent=1)
+        json.dump({"items": questions}, fh, ensure_ascii=False, indent=1)
     meta["ledger"] = {k: len(v) for k, v in issues.items()}
+    meta["llm_pending"] = len(questions)
     with open(os.path.join(out, "selection.meta.json"), "w", encoding="utf-8") as fh:
         json.dump(meta, fh, ensure_ascii=False, indent=1)
-    print(json.dumps({k: meta[k] for k in ("paper", "sentences", "propositions",
-                                           "items", "unresolved_refs",
-                                           "footnotes", "skipped")},
+    print(json.dumps({k: meta.get(k) for k in
+                      ("paper", "sentences", "propositions", "items",
+                       "roles_pending", "llm_pending", "skipped")},
                      ensure_ascii=False))
     return 0
 
