@@ -44,3 +44,5 @@ scripts/check_bad.txt
 # ledgers written by verify_output.py
 /issues.json
 nlprep/out/*/issues.json
+/nlprep/out/run-store/
+/nlprep/out/selection-survey/markers_all_state.json
