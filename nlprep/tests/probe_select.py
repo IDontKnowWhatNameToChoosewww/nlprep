@@ -198,6 +198,27 @@ write_run(run3, solo, [formula("MATH1", "display"),
                        formula("MATH2", "display")], [], status)
 r3, rows3, meta3 = run(run3)
 solo_rec = next((p for p in rows3 if p["id"] == "thm:solo"), None)
+# a declaration verb keeps a "Given/For" sentence a premise, but "Given any X,
+# there is Y" states a claim (the 11-25 review's sixteen cases)
+run4 = os.path.join(tmp, "given")
+fill4 = [sent("s%d" % (300 + k), "Filler sentence %d." % k,
+              "prose#%d" % (300 + k), "prose", [1]) for k in range(8)]
+given = fill4 + [
+    sent("s400", "Given any MATH1, there is MATH2.", "thm:given", "theorem",
+         [1], ["MATH1", "MATH2"]),
+    sent("s401", "Let MATH3 be a set.", "thm:let", "theorem", [1], ["MATH3"]),
+]
+write_run(run4, given, [formula("MATH1", "display"), formula("MATH2", "display"),
+                        formula("MATH3", "display")], [], status)
+r4, rows4, meta4 = run(run4)
+by4 = {p["id"]: p for p in rows4}
+check("18. Given any X, there is Y is the claim",
+      by4.get("thm:given", {}).get("sentences", [{}])[0].get("role") == "conclusion",
+      str(by4.get("thm:given", {}).get("sentences")))
+check("19. Let X be ... stays a premise",
+      by4.get("thm:let", {}).get("sentences", [{}])[0].get("role") == "premise",
+      str(by4.get("thm:let", {}).get("sentences")))
+
 check("17. a proposition with no premise still has a claim",
       bool(solo_rec) and solo_rec["sentences"][0]["role"] == "conclusion",
       str(solo_rec["sentences"] if solo_rec else None))

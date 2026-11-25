@@ -5,21 +5,21 @@
  ],
  "roles": {
   "total": 348,
-  "match": 266,
-  "accuracy": 0.764,
+  "match": 273,
+  "accuracy": 0.784,
   "changes": {
-   "premise->conclusion": 16,
    "other->conclusion": 12,
+   "conclusion->continuation": 10,
    "conclusion->definition": 10,
-   "conclusion->continuation": 9,
+   "premise->conclusion": 7,
    "premise->definition": 6,
    "other->continuation": 6,
+   "conclusion->premise": 5,
    "other->definition": 5,
    "other->leadin": 5,
    "other->premise": 3,
-   "conclusion->premise": 3,
    "leadin->conclusion": 3,
-   "premise->continuation": 1
+   "conclusion->formula": 1
   }
  },
  "keep": {

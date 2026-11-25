@@ -267,17 +267,23 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 | ① `leadin` 只在后面真跟条目时 | 218/348 = 62.6% |
 | ② 加推论/接续/前提触发词（`It follows`、`This shows`、`We conclude`、`Further`、`More generally`、`Define`、`Using`、`We fix`、`From now on`…） | 231/348 = 66.4% |
 | ③ 无前提的命题，最后一句是结论（claim fallback） | 252/348 = 72.4% |
-| ④ 定义类命题的末句、以及含 `we say`/`is called` 的句子优先判 `definition` | **266/348 = 76.4%** |
+| ④ 定义类命题的末句、以及含 `we say`/`is called` 的句子优先判 `definition` | 266/348 = 76.4% |
+| ⑤ 命题末句以 `Given/For …` 开头、但**没有** `Let/Assume/Fix/Define/Choose/Take` 这类声明动词时，它是结论而不是前提（`Let X be …` 仍是前提） | **273/348 = 78.4%** |
 
 剩下最多的不一致（改不动、要人定）：
 
 | 预填 → 复核 | 句数 | 说明 |
 |:--|--:|:--|
-| `premise → conclusion` | 16 | `Given any X, there is Y …`：触发词是前提，但整句就是命题的断言 |
-| `other → conclusion` | 12 | `The set of … is open and dense` 这类无标记断言 |
+| `other → conclusion` | 12 | `The set of … is open and dense` 这类无标记断言（末句规则只覆盖"末句本来就是 `other`"的情形，这些句子被判成了别的角色或不是末句） |
+| `conclusion → continuation` | 10 | `There is also …`、`Further …` 这类并列句 |
 | `conclusion → definition` | 10 | 定义单元里含 `is` 的句子，复核按"定义句"算 |
-| `conclusion → continuation` | 9 | `There is also …`、`Further …` 这类并列句 |
-| 其余 | 18 | 各 1–6 句 |
+| `premise → conclusion` | 7 | `For MATH1047 we have …` 这类句型；声明动词规则不覆盖 |
+| 其余 | 20 | 各 1–6 句 |
+
+**`Given …` 两可的判法**：声明动词（`Let/Assume/Fix/Define/Choose/Take`，或"取定/固定"）
+是分界线——有它，句子在引入对象，是前提；没有它，句子在陈述命题，是结论。证明里的
+"取定 ε>0；存在 δ>0 使得 …"两步都带声明动词或在 `proof` 单元里，**proof 的句子根本不选**，
+所以不会被当成命题的结论。
 
 **没有改的**：规则 5 的上下文。329 句里复核只留 185（56%）。试过按符号自动收紧：
 占位符编号在上下文与命题里不同（`MATH2` vs `MATH2074`），按公式 `raw` 文本求交集也只有

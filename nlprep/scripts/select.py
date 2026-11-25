@@ -58,6 +58,8 @@ CONT_RE = re.compile(r"^(Moreover|Furthermore|In addition|In particular|Also|"
                      r"Additionally|The converse)\b", re.I)
 DEFIN_RE = re.compile(r"\b(we say|is called|is said to be|denote)\b", re.I)
 PLACEHOLDER = re.compile(r"(?:MATH|REF)\d+")
+DECL_RE = re.compile(r"^(let|assume|suppose|fix|define|choose|take|"
+                     r"we (fix|assume|suppose|define|choose|take))\b", re.I)
 
 LEDGER_KINDS = ("select:no-purpose", "select:no-role", "select:ref-unresolved",
                 "select:paper-pending", "select:self-enclosed")
@@ -284,6 +286,13 @@ def select(out, paper):
                 nxt_item = bool(nxt and nxt.get("role") == "item")
                 rec["role"] = role_of(by_sid[rec["sid"]], p["purpose"],
                                       nxt_item, first_premise_seen)
+            if rec.get("role") == "premise" and i == len(p["sentences"]) - 1 \
+                    and p["purpose"] != "definition" \
+                    and not DECL_RE.match(strip_label(
+                        by_sid[rec["sid"]].get("text") or "")):
+                # "Given any X, there is Y" states the claim; "Let/Assume/Fix X"
+                # only introduces a premise.  The declaration verb is the line.
+                rec["role"] = "conclusion"
             if rec.get("role") == "other" and p["purpose"] == "definition" \
                     and i == len(p["sentences"]) - 1:
                 # the defining sentence of a definition unit, even without a
