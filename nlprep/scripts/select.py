@@ -490,8 +490,14 @@ def _new_prop(paper, unit, sent, pu):
 
 def _carry(target, props, item_map, label_fid, resolved, sent_formulas):
     if target in props:
-        return {"target": target, "kind": "unit",
-                "sids": [x["sid"] for x in props[target]["sentences"]]}
+        prop = props[target]
+        sids = [x["sid"] for x in prop["sentences"]]
+        if not sids and prop.get("items"):
+            # the statement was split into items only; the reference points at
+            # those items, and a unit with no sentences would break the closure
+            return {"target": target, "kind": "item", "unit": target,
+                    "sids": [sid for it in prop["items"] for sid in it["sids"]]}
+        return {"target": target, "kind": "unit", "sids": sids}
     if target in item_map:
         return {"target": target, "kind": "item", "unit": target,
                 "sids": list(item_map[target])}

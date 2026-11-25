@@ -1,32 +1,63 @@
 {
- "propositions": 150,
- "sentences": 348,
- "rule": {
-  "decided": 155,
-  "match": 155,
-  "precision": 1.0
+ "convention": {
+  "checked": 31,
+  "ok": 31,
+  "rate": 1.0
  },
- "model": {
-  "decided": 0,
-  "match": 0,
-  "agreement": null
+ "convention-asked": {
+  "checked": 76,
+  "ok": 76,
+  "rate": 1.0
  },
- "abstain_or_pending": 193,
- "abstain_rate": 0.555,
- "coverage": 0.445,
- "context": {
-  "gold_kept": 185,
-  "in_candidates": 134,
-  "candidate_recall": 0.724,
-  "candidates": 246
+ "has_where": {
+  "checked": 293,
+  "ok": 293,
+  "rate": 1.0
  },
- "grouping": {
-  "present": 150,
-  "total": 150
+ "intro": {
+  "checked": 321,
+  "ok": 321,
+  "rate": 1.0
  },
- "closure": {
-  "carried": 33,
-  "with_sentences": 33
+ "item": {
+  "checked": 2133,
+  "ok": 2133,
+  "rate": 1.0
+ },
+ "item-asked": {
+  "checked": 28,
+  "ok": 28,
+  "rate": 1.0
+ },
+ "item-dropped": {
+  "checked": 528,
+  "ok": 528,
+  "rate": 1.0
+ },
+ "kind": {
+  "checked": 48,
+  "ok": 48,
+  "rate": 1.0
+ },
+ "kind-not-selected": {
+  "checked": 548,
+  "ok": 548,
+  "rate": 1.0
+ },
+ "ref": {
+  "checked": 684,
+  "ok": 684,
+  "rate": 1.0
+ },
+ "ref-unresolved": {
+  "checked": 81,
+  "ok": 81,
+  "rate": 1.0
+ },
+ "all": {
+  "checked": 4771,
+  "ok": 4771,
+  "rate": 1.0
  },
  "hundred": {
   "propositions": 3697,

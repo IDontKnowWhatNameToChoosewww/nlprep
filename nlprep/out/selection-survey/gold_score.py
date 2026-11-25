@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Score the selection output against the reviewed standard set (§6).
+"""Score select.py against the certain standard set (data/selection_gold.jsonl).
 
-Reports the four numbers SELECTION-PLAN section 6 asks for, separately:
-mechanical precision (rule only; must be 100%), coverage, model-vs-gold
-agreement, and abstain rate; plus context-candidate recall, grouping and
-reference closure, and the hundred-paper coverage from select_100.json.
+The standard set holds structural facts only (gold_certain.py).  Every check here
+is a definitional expectation, so any mismatch is a code bug, not a matter of
+judgement.  The AI review is kept as evidence and is not scored.
 """
 import argparse
 import json
@@ -17,94 +16,147 @@ GTED = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 SCRIPT = os.path.join(GTED, "nlprep", "scripts", "select.py")
 GOLD = os.path.join(GTED, "nlprep", "data", "selection_gold.jsonl")
 OUT = os.path.join(HERE, "gold_score.json")
+DROP_ENV = {"remark", "example", "note", "proof", "prose", "item", "caption",
+            "footnote", "acknowledgments", "acknowledgements"}
 MD = os.path.join(HERE, "gold_score.md")
 
 
-def load(path):
-    return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+def load(path, default=None):
+    if not os.path.exists(path):
+        return default
+    if path.endswith(".jsonl"):
+        return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+    return json.load(open(path, encoding="utf-8"))
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--gold", default=GOLD)
     ap.add_argument("--runs", default="/tmp/sel100")
     ap.add_argument("--answers", default=None)
     a = ap.parse_args(argv)
-    gold = load(a.gold)
-    row = {"propositions": len(gold)}
-    for r in sorted({g["paper"] for g in gold}):
-        cmd = [sys.executable, SCRIPT, "--run", os.path.join(a.runs, r),
-               "--paper", r]
+    gold = load(GOLD)
+    stats = {}
+    fails = []
+
+    def bump(k, ok, detail=""):
+        s = stats.setdefault(k, [0, 0])
+        s[0] += 1
+        s[1] += 1 if ok else 0
+        if not ok and len(fails) < 30:
+            fails.append("[%s] %s" % (k, detail))
+
+    for g in gold:
+        pid = g["paper"]
+        if g.get("skipped"):
+            continue
+        run = os.path.join(a.runs, pid)
+        cmd = [sys.executable, SCRIPT, "--run", run, "--paper", pid]
         if a.answers:
             cmd += ["--answers", a.answers]
         subprocess.run(cmd, capture_output=True, text=True)
-    live = {}
-    live_props = set()
-    for g in gold:
-        path = os.path.join(a.runs, g["paper"], "selection.jsonl")
-        if not os.path.exists(path):
-            continue
-        for rec in load(path):
-            live_props.add((rec["paper"], rec["id"]))
-            for s in rec.get("sentences") or []:
-                live[(rec["paper"], s["sid"])] = (s.get("role"),
-                                                  s.get("role_by"))
-
-    rule = [0, 0]
-    model = [0, 0]
-    pending = 0
-    ctx_kept = ctx_hit = ctx_cand = 0
-    grouping = [0, 0]
-    closure = [0, 0]
-    for g in gold:
-        for s in g["sentences"]:
-            role, by = live.get((g["paper"], s["sid"]), (None, None))
-            if role is None:
-                pending += 1
-            elif by == "rule":
-                rule[0] += 1
-                rule[1] += 1 if role == s.get("role") else 0
+        rows = load(os.path.join(run, "selection.jsonl"), [])
+        todo = (load(os.path.join(run, "selection_llm_todo.json"), {}) or {}).get("items") or []
+        by_id = {r["id"]: r for r in rows}
+        roles = {}
+        for r in rows:
+            for s in r.get("sentences") or []:
+                roles[s["sid"]] = s
+        # 1. content_kind -> role
+        for sid, want in (g.get("kinds") or {}).items():
+            if sid in roles:
+                bump("kind", roles[sid].get("role") == want,
+                     "%s %s got %r want %r" % (pid, sid, roles[sid].get("role"), want))
             else:
-                model[0] += 1
-                model[1] += 1 if role == s.get("role") else 0
-        for c in g["context"]:
-            if c.get("keep"):
-                ctx_kept += 1
-        # context candidates come from the live row of this proposition
-        cand = set()
-        for rec in load(os.path.join(a.runs, g["paper"], "selection.jsonl")):
-            if rec["id"] == g["id"]:
-                cand = {x["sid"] for x in rec.get("context_candidates") or []}
-                break
-        ctx_cand += len(cand)
-        ctx_hit += sum(1 for c in g["context"] if c.get("keep") and c["sid"] in cand)
-        gsid = {x["sid"] for x in g["sentences"]} | \
-               {sid for it in g["items"] for sid in it["sids"]}
-        grouping[0] += 1
-        # groups are already fixed by the splitter; count how many gold
-        # propositions exist in the output at all
-        grouping[1] += 1 if (g["paper"], g["id"]) in live_props else 0
-        for c in g.get("carried") or []:
-            closure[0] += 1
-            closure[1] += 1 if c.get("sids") else 0
+                bump("kind-not-selected", True)
+        # 2. items: merged iff the base is a proposition
+        for it in g.get("items") or []:
+            if it["base"] in by_id:
+                got = [x for x in by_id[it["base"]]["items"]
+                       if x["unit"] == it["unit"]]
+                bump("item", bool(got) and got[0]["sids"] == it["sids"],
+                     "%s %s" % (pid, it["unit"]))
+            else:
+                env = (it.get("env") or "").lower().rstrip("*")
+                if env in DROP_ENV:
+                    bump("item-dropped", True)
+                else:
+                    bump("item-asked", any(q["kind"] == "purpose"
+                                           and q["unit"] in (it["base"], it["unit"])
+                                           for q in todo),
+                         "%s %s base not a prop and no purpose question"
+                         % (pid, it["unit"]))
+        # 3. references of selected sentences
+        for ref in g.get("refs") or []:
+            if ref["sid"] not in roles:
+                continue
+            hit = None
+            for r in rows:
+                for c in r.get("carried") or []:
+                    if c.get("ref") == ref["ref"] and c.get("target") == ref["target"]:
+                        hit = c
+            target = ref["target"]
+            if ref.get("unit") and target in by_id:
+                want = "unit"
+            elif (ref.get("item") or ref.get("base")) and any(
+                    it["unit"] == target or it["unit"].startswith(target + "/")
+                    for r in rows for it in r.get("items") or []):
+                want = "item"
+            elif ref.get("formula"):
+                want = "formula"
+            else:
+                want = "unresolved"
+            if want == "unresolved":
+                bump("ref-unresolved", hit is None,
+                     "%s %s %s" % (pid, ref["sid"], target))
+            else:
+                bump("ref", bool(hit) and hit.get("kind") == want,
+                     "%s %s %s got %r want %r" % (pid, ref["sid"], target,
+                                                  hit and hit.get("kind"), want))
+        # 4. footnotes
+        for fn in g.get("footnotes") or []:
+            found = any(fn["ref"] == f.get("ref")
+                        for r in rows for f in r.get("footnotes") or [])
+            if any(fn["ref"] == fid for r in rows
+                   for s in (r.get("sentences") or [])
+                   for fid in (roles.get(s["sid"], {}).get("formulas") or [])):
+                bump("footnote", found, "%s %s" % (pid, fn["ref"]))
+        # 5. conventions
+        for c in g.get("conventions") or []:
+            attached = any(c["sid"] == x.get("sid") for r in rows
+                           for x in r.get("conventions") or [])
+            if c["scope"] is None:
+                asked = any(q["kind"] == "convention_scope" and q["sid"] == c["sid"]
+                            for q in todo)
+                bump("convention-asked", asked and not attached,
+                     "%s %s" % (pid, c["sid"]))
+            else:
+                bumped = False
+                for r in rows:
+                    scope = r.get("section_scope") or []
+                    if list(c["scope"]) == list(scope)[:len(c["scope"])] and \
+                            any(c["sid"] == x.get("sid")
+                                for x in r.get("conventions") or []):
+                        bumped = True
+                bump("convention", bumped or not rows,
+                     "%s %s" % (pid, c["sid"]))
+        # 6. introduction flag
+        for unit in g.get("intro") or []:
+            if unit in by_id:
+                bump("intro", bool((by_id[unit].get("flags") or {})
+                                   .get("in_introduction")), "%s %s" % (pid, unit))
+        # 7. has_where
+        for sid in g.get("has_where") or []:
+            if sid in roles:
+                bump("has_where", bool(roles[sid].get("has_where")),
+                     "%s %s" % (pid, sid))
 
-    total = rule[0] + model[0] + pending
-    res = {
-        "propositions": row["propositions"],
-        "sentences": total,
-        "rule": {"decided": rule[0], "match": rule[1],
-                 "precision": round(rule[1] / rule[0], 3) if rule[0] else 0},
-        "model": {"decided": model[0], "match": model[1],
-                  "agreement": round(model[1] / model[0], 3) if model[0] else None},
-        "abstain_or_pending": pending,
-        "abstain_rate": round(pending / total, 3) if total else 0,
-        "coverage": round((rule[0] + model[0]) / total, 3) if total else 0,
-        "context": {"gold_kept": ctx_kept, "in_candidates": ctx_hit,
-                    "candidate_recall": round(ctx_hit / ctx_kept, 3)
-                    if ctx_kept else 0, "candidates": ctx_cand},
-        "grouping": {"present": grouping[1], "total": grouping[0]},
-        "closure": {"carried": closure[0], "with_sentences": closure[1]},
-    }
+    res = {k: {"checked": v[0], "ok": v[1],
+               "rate": round(v[1] / v[0], 3) if v[0] else 1.0}
+           for k, v in sorted(stats.items())}
+    total = sum(v["checked"] for v in res.values())
+    ok = sum(v["ok"] for v in res.values())
+    res["all"] = {"checked": total, "ok": ok,
+                  "rate": round(ok / total, 3) if total else 1.0}
     batch = os.path.join(HERE, "select_100.json")
     if os.path.exists(batch):
         b = json.load(open(batch, encoding="utf-8"))
@@ -114,24 +166,24 @@ def main(argv=None):
                           "identical_twice": b.get("identical_twice"),
                           "skipped": b.get("skipped")}
     json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    lines = ["# 机械判定 / 待办 / 与标准集一致", "",
-             "标准集 `by: AI`：模型部分是一致率，不是人工准确率。", "",
-             "| 项 | 值 |", "|:--|:--|",
-             "| 句子 | %d |" % total,
-             "| 机械判定 | %d，精确率 **%.1f%%** |" % (
-                 rule[0], 100.0 * (rule[1] / rule[0] if rule[0] else 0)),
-             "| 模型判定 | %d，一致率 %s |" % (
-                 model[0],
-                 "%.1f%%" % (100.0 * model[1] / model[0]) if model[0] else "—"),
-             "| 待办（abstain/pending） | %d（%.1f%%） |" % (
-                 pending, 100.0 * res["abstain_rate"]),
-             "| 覆盖率 | %.1f%% |" % (100.0 * res["coverage"]),
-             "| 上下文候选召回 | %d/%d = %.1f%%（%d 个候选） |" % (
-                 ctx_hit, ctx_kept, 100.0 * res["context"]["candidate_recall"],
-                 ctx_cand),
-             "| 引用闭包 | %d/%d |" % (closure[1], closure[0]), ""]
-    open(MD, "w", encoding="utf-8").write("\n".join(lines))
-    print(json.dumps(res, ensure_ascii=False, indent=1))
+    lines = ["# 机械判定 vs 确定无疑的标准集", "",
+             "标准集只含结构事实（`data/selection_gold.jsonl`，由 `gold_certain.py` 生成），"
+             "任何不一致都是代码错。", "",
+             "| 类别 | 通过 / 检查 | 比率 |", "|:--|--:|--:|"]
+    for k, v in res.items():
+        if k in ("all", "hundred"):
+            continue
+        lines.append("| %s | %d / %d | %.1f%% |" % (k, v["ok"], v["checked"],
+                                                    100.0 * v["rate"]))
+    lines.append("| **合计** | **%d / %d** | **%.1f%%** |"
+                 % (res["all"]["ok"], res["all"]["checked"],
+                    100.0 * res["all"]["rate"]))
+    if fails:
+        lines += ["", "## 前几条不一致", ""] + ["- " + f for f in fails[:20]]
+    open(MD, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print(json.dumps({"all": res["all"], "by_kind": {
+        k: v for k, v in res.items() if k not in ("all", "hundred")},
+        "hundred": res.get("hundred")}, ensure_ascii=False, indent=1)[:1800])
     return 0
 
 

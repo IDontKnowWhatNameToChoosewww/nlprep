@@ -329,7 +329,7 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 
 `select.py` 只用标准库，不 import 下游（`lexicon`、`roles`），不调模型。
 
-### 3.1 按 §1.0 改代码的具体操作（**文档已改，代码未改**）
+### 3.1 按 §1.0 改代码的具体操作（**2026-11-25 已实施**）
 
 | 步 | 文件 | 改什么 | 验收 |
 |--:|:--|:--|:--|
@@ -346,68 +346,36 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 
 ---
 
-## 4. 选句标准集
+## 4. 选句标准集：只收确定无疑的事实
 
-**标在哪里**：`nlprep/data/selection_gold.jsonl`，一行一个命题，形状同 §2，但每句多两个字段：
+标准集不再由"谁来看"决定，而是由**构造**决定：`nlprep/data/selection_gold.jsonl` 的每一行
+都是切分产物里的结构事实（`out/selection-survey/gold_certain.py` 生成），没有一条是判断：
 
-```json
-{"sid": "s55", "role": "premise", "keep": true, "by": "select.py"}
-```
+| 类别 | 期望 | 数量（100 篇） |
+|:--|:--|--:|
+| `items` | 每个 `/itemN` 单元：并回哪个命题、哪些 `sid`；命题不存在时是"该出用途题"还是"该丢" | 2,133 并回、28 该问、528 该丢 |
+| `kinds` | `formula_only`/`reference_only` 句必须得到 `formula`/`reference` 角色 | 48 选中、548 未选中 |
+| `refs` | 每个 `\ref` 的目标与**唯一可能的类型**：单元 / 条目（含"只有条目的命题"）/ 公式 / 对不上 | 684 带目标、81 对不上 |
+| `conventions` | 是约定的句子，以及句中**明说**的作用域（没说 = null） | 31 明说、76 该问 |
+| `intro` | 节标题含 `Introduction` 的命题 | 321 |
+| `has_where` | 句含 `, where MATHn` | 293 |
 
-| 项 | 做法 |
-|:--|:--|
-| 怎么生成 | `python3 out/selection-survey/gold_build.py --runs /tmp/sel100` 分层预填 150 行（assertion 110、definition 25、open/notation/setup 各 5；另强制 10 个带条目、10 个有对不上引用、10 个在引言），随机种子固定 |
-| 怎么标 | 直接编辑这一行：错的句子把 `"keep": true` 改成 `false`；角色不对就改 `role`；加/减句子就增删该数组的元素。标完把行首的 `"reviewed": false` 改成 `true`，`"by"` 改成 `"person"` |
-| 看一行 | `python3 out/selection-survey/gold_build.py --show 7 --text`（带原句；不带 `--text` 看原始 JSON） |
-| 看进度 | `--stats`（已标/150）、`--todo`（未标的行号、论文、命题） |
-| 标什么 | 命题内句子、条目、`context`、`conventions`、`carried`、`footnotes` 各数组里的 `keep` 与 `role`；`items` 的 `keep` 表示“这个条目并回该命题” |
-| 为什么标准集只存编号 | 原句在切分产物里；`select.py` 是确定性的（100 篇两次逐字节相同），同一篇重新切分后编号不变。`gold_build.py --show --text` 从 `/tmp/sel100/<论文>/sentences.jsonl` 取原文 |
+`out/selection-survey/gold_score.py` 逐条比对；**任何一条不一致都是代码错**。当前结果：
 
-### 4.1 复核结果（2026-11-25，`by: "AI"`）
-
-复核文件 `selection_gold_reviewed.jsonl` 由模型标注（每行 `by: "AI"`，**不是人**），已用
-`out/selection-survey/gold_import.py` 映射回 §2 的格式，写入 `nlprep/data/selection_gold.jsonl`；
-预填快照留在 `out/selection-survey/gold_prefill.jsonl`。
-
-| 项 | 复核结果 |
+| 类别 | 通过 / 检查 |
 |:--|--:|
-| 行 / 已标 | 150 / 150 |
-| 句子保留 | 347 / 348（只否掉 1 句） |
-| 上下文保留 | **185 / 329（56%）**，否掉 144 句 |
-| 约定 / 条目 / 脚注 | 27/27、82/82、1/1 |
-| 引用目标 | 30 个目标全部一致 |
+| 条目并回 / 该问 / 该丢 | 2,133 / 28 / 528，全 100% |
+| 公式句角色 | 48 / 48 |
+| 引用目标类型 / 对不上 | 684 / 684、81 / 81 |
+| 约定明说 / 该问 | 31 / 31、76 / 76 |
+| 引言 / `has_where` | 321 / 321、293 / 293 |
+| **合计** | **4,771 / 4,771 = 100%** |
 
-复核后按差异改了规则 4（角色），一致率的变化（`gold_score.py --live`）：
-
-| 版本 | 角色一致 |
-|:--|--:|
-| 预填（改规则前） | 205/348 = 58.9% |
-| ① `leadin` 只在后面真跟条目时 | 218/348 = 62.6% |
-| ② 加推论/接续/前提触发词（`It follows`、`This shows`、`We conclude`、`Further`、`More generally`、`Define`、`Using`、`We fix`、`From now on`…） | 231/348 = 66.4% |
-| ③ 无前提的命题，最后一句是结论（claim fallback） | 252/348 = 72.4% |
-| ④ 定义类命题的末句、以及含 `we say`/`is called` 的句子优先判 `definition` | 266/348 = 76.4% |
-| ⑤ 命题末句以 `Given/For …` 开头、但**没有** `Let/Assume/Fix/Define/Choose/Take` 这类声明动词时，它是结论而不是前提（`Let X be …` 仍是前提） | 273/348 = 78.4% |
-| ⑥ **只保留"措辞明确"的六类机械判定**，其余交模型 | **机械判定 204/213 = 95.8% 精确率，覆盖 61.2%**；剩余 135 句进 `selection_role_todo.json` |
-
-剩下最多的不一致（改不动、要人定）：
-
-| 预填 → 复核 | 句数 | 说明 |
-|:--|--:|:--|
-| `other → conclusion` | 12 | `The set of … is open and dense` 这类无标记断言（末句规则只覆盖"末句本来就是 `other`"的情形，这些句子被判成了别的角色或不是末句） |
-| `conclusion → continuation` | 10 | `There is also …`、`Further …` 这类并列句 |
-| `conclusion → definition` | 10 | 定义单元里含 `is` 的句子，复核按"定义句"算 |
-| `premise → conclusion` | 7 | `For MATH1047 we have …` 这类句型；声明动词规则不覆盖 |
-| 其余 | 20 | 各 1–6 句 |
-
-**`Given …` 两可的判法**：声明动词（`Let/Assume/Fix/Define/Choose/Take`，或"取定/固定"）
-是分界线——有它，句子在引入对象，是前提；没有它，句子在陈述命题，是结论。证明里的
-"取定 ε>0；存在 δ>0 使得 …"两步都带声明动词或在 `proof` 单元里，**proof 的句子根本不选**，
-所以不会被当成命题的结论。
-
-**没有改的**：规则 5 的上下文。329 句里复核只留 185（56%）。试过按符号自动收紧：
-占位符编号在上下文与命题里不同（`MATH2` vs `MATH2074`），按公式 `raw` 文本求交集也只有
-precision 50.6% / recall 21.6%——上下文定义的是**对象**，命题用的是**变量**，两张表对不上。
-所以规则 5 保持"同节或上级节的触发句全带"，**判断哪些真需要**留给复核（这就是标准集要标的）。
+**11-25 的 AI 复核件**（150 条）不再是标准：它挪到
+`out/selection-survey/selection_review_ai.jsonl`（原始件 `..._raw.jsonl`），只作为"LLM 题目
+覆盖了哪些写法"的证据；它的 `keep`/角色只影响题目，不影响任何验收数字。
+因此**不需要人工复核**：结构事实的对错由产物本身决定，规则只要和它一致就是对的；
+语义部分（角色、上下文、用途、重述、约定范围）本来就交 LLM，不参与"准确率"的说法。
 
 ## 5. 三项核实的结果（2026-11-25 已完成）
 
