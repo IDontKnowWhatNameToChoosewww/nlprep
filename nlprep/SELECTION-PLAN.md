@@ -230,17 +230,22 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 
 ## 4. 选句标准集
 
+**标在哪里**：`nlprep/data/selection_gold.jsonl`，一行一个命题，形状同 §2，但每句多两个字段：
+
+```json
+{"sid": "s55", "role": "premise", "keep": true, "by": "select.py"}
+```
+
 | 项 | 做法 |
 |:--|:--|
-| 来源 | 100 篇样本中切出来的 95 篇 |
-| 规模 | 150 个命题：按 §0 的比例分层（assertion 约 110、definition 约 25、open/notation/setup 各几条），另固定加 10 个带条目的、10 个含对不上引用的、10 个在引言里的 |
-| 标什么 | 这个命题**该保留哪些句子**（命题内 + 上下文 + 带上的目标），每句的角色（§1 规则 4 的表） |
-| 怎么标 | `select.py` 先预填，人在预填上改；预填记 `by: "select.py"`，人的修改记 `by: "person"`，两者分开统计 |
-| 存放 | `nlprep/data/selection_gold.jsonl`，一行一个命题，形状同 §2 |
+| 怎么生成 | `python3 out/selection-survey/gold_build.py --runs /tmp/sel100` 分层预填 150 行（assertion 110、definition 25、open/notation/setup 各 5；另强制 10 个带条目、10 个有对不上引用、10 个在引言），随机种子固定 |
+| 怎么标 | 直接编辑这一行：错的句子把 `"keep": true` 改成 `false`；角色不对就改 `role`；加/减句子就增删该数组的元素。标完把行首的 `"reviewed": false` 改成 `true`，`"by"` 改成 `"person"` |
+| 看一行 | `python3 out/selection-survey/gold_build.py --show 7 --text`（带原句；不带 `--text` 看原始 JSON） |
+| 看进度 | `--stats`（已标/150）、`--todo`（未标的行号、论文、命题） |
+| 标什么 | 命题内句子、条目、`context`、`conventions`、`carried`、`footnotes` 各数组里的 `keep` 与 `role`；`items` 的 `keep` 表示“这个条目并回该命题” |
+| 为什么标准集只存编号 | 原句在切分产物里；`select.py` 是确定性的（100 篇两次逐字节相同），同一篇重新切分后编号不变。`gold_build.py --show --text` 从 `/tmp/sel100/<论文>/sentences.jsonl` 取原文 |
 
----
-
-## 5. 三项核实的结果（2026-11-25 已完成）
+## 5. 三项核实的结果## 5. 三项核实的结果（2026-11-25 已完成）
 
 | # | 问题 | 结论 | 依据 |
 |--:|:--|:--|:--|
