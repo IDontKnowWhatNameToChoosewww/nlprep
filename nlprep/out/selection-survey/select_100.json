@@ -1,0 +1,39 @@
+{
+ "papers": 100,
+ "propositions": 3711,
+ "items": 2141,
+ "footnotes": 35,
+ "unresolved_refs": 114,
+ "cites": 137,
+ "skipped": 5,
+ "purposes": {
+  "assertion": 3052,
+  "open": 56,
+  "definition": 554,
+  "notation": 38,
+  "setup": 11
+ },
+ "roles": {
+  "premise": 3113,
+  "leadin": 497,
+  "item": 1244,
+  "conclusion": 2215,
+  "other": 2127,
+  "definition": 116,
+  "continuation": 493,
+  "formula": 71,
+  "reference": 4
+ },
+ "carried": {
+  "formula": 438,
+  "unit": 390
+ },
+ "ledger": {
+  "select:no-purpose": 38,
+  "select:no-role": 2127,
+  "select:ref-unresolved": 114,
+  "select:paper-pending": 5,
+  "select:self-enclosed": 53
+ },
+ "identical_twice": 100
+}

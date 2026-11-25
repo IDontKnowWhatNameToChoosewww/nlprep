@@ -272,6 +272,36 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 
 ---
 
+## 6.5 执行状态（2026-11-25）
+
+§3 的第 2–6 步已做，第 7 步（选句标准集）还没做——它需要人标注，脚本只能预填。
+
+| 步 | 结果 |
+|--:|:--|
+| 2 | `nlprep/scripts/select.py`：规则 1–10，输出 `selection.jsonl`、`selection_todo.json`、`selection.meta.json`；`1208.1590` 的 `thm:G_ad` 与 §2 示例一致（s122 `premise`、s123 `leadin`、条目从 `item2` 起） |
+| 3 | 引用四种目标都能带：`unit` 390、`formula` 438（100 篇合计），对不上的进 `unresolved_refs`；`carried` 的目标 100% 在本篇产物里找得到（找不到就不写） |
+| 4 | 规则 5、6、8、9 已实现；约定按 `section_scope` 前缀生效，`Through out this paper` 视为整篇 |
+| 5 | `nlprep/tests/probe_select.py` **16 条**，覆盖条目并回、正文列表不并回、`Then` 单独成句是 `leadin`、四种引用、脚注、`acknowledgments` 与 `main` 的分流、整篇跳过；已进 `run_all`，**30/30** |
+| 6 | `out/selection-survey/sel_batch.py` 在 100 篇上跑两遍：**100/100 逐字节相同**；汇总在 `out/selection-survey/select_100.json` |
+
+100 篇的汇总（与 §0 的 11-25 切分一致）：
+
+| 项 | 值 |
+|:--|--:|
+| 论文 / 跳过 | 100 / **5**（整篇 pending） |
+| 命题 | **3,711** |
+| 条目并回 | **2,141** |
+| 用途 | assertion 3,052、definition 554、open 56、notation 38、setup 11 |
+| 角色 | premise 3,113、conclusion 2,215、item 1,244、leadin 497、continuation 493、definition 116、formula 71、reference 4、**other 2,127** |
+| 带上的目标 | formula 438、unit 390 |
+| 对不上的引用 | 114 |
+| 脚注 | 35（只算命题里锚定的；未解析的块在 meta 里另计） |
+| 账本 | `no-purpose` 38、`no-role` 2,127、`ref-unresolved` 114、`paper-pending` 5、`self-enclosed` 53 |
+
+**`other` 占 2,127 句（约 21%）**，是目前最大的一块；§4 的标准集应优先标这一批。
+`no-purpose` 的 38 个单元里 `main` 23、`step` 6、`rewriting` 5，其余 4 个——`caption`
+不再进待办（浮动体的说明文字由内容块带，不作为命题）。
+
 ## 7. 与其它文档的关系
 
 | 文档 | 关系 |

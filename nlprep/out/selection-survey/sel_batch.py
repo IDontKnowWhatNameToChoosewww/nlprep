@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Run select.py over the hundred-paper sample and aggregate its meta files.
+
+    python3 out/selection-survey/sel_batch.py                # /tmp/sel100
+    python3 out/selection-survey/sel_batch.py --runs DIR --twice
+
+Writes out/selection-survey/select_100.json.  With --twice the selection files
+are compared byte for byte, which is the plan's determinism gate.
+"""
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+GTED = os.path.dirname(os.path.dirname(HERE))
+SCRIPT = os.path.join(GTED, "nlprep", "scripts", "select.py")
+PAPERS = os.path.join(HERE, "papers.txt")
+
+
+def digest(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()[:16]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--runs", default="/tmp/sel100")
+    ap.add_argument("--twice", action="store_true")
+    a = ap.parse_args(argv)
+    ids = open(PAPERS, encoding="utf-8").read().split()
+    total = {"papers": 0, "propositions": 0, "items": 0, "footnotes": 0,
+             "unresolved_refs": 0, "cites": 0, "skipped": 0,
+             "purposes": {}, "roles": {}, "carried": {}, "ledger": {}}
+    same = 0
+    for pid in ids:
+        run = os.path.join(a.runs, pid)
+        if not os.path.isdir(run):
+            print("missing run:", pid)
+            continue
+        subprocess.run([sys.executable, SCRIPT, "--run", run, "--paper", pid],
+                       capture_output=True, text=True)
+        meta = json.load(open(os.path.join(run, "selection.meta.json"),
+                              encoding="utf-8"))
+        total["papers"] += 1
+        for k in ("propositions", "items", "footnotes", "unresolved_refs",
+                  "cites"):
+            total[k] += meta.get(k) or 0
+        if meta.get("skipped"):
+            total["skipped"] += 1
+        for field in ("purposes", "roles", "carried", "ledger"):
+            for k, v in (meta.get(field) or {}).items():
+                total[field][k] = total[field].get(k, 0) + v
+        if a.twice:
+            before = digest(os.path.join(run, "selection.jsonl"))
+            subprocess.run([sys.executable, SCRIPT, "--run", run, "--paper", pid],
+                           capture_output=True, text=True)
+            if digest(os.path.join(run, "selection.jsonl")) == before:
+                same += 1
+    total["identical_twice"] = same if a.twice else None
+    out = os.path.join(HERE, "select_100.json")
+    json.dump(total, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    open(out, "a", encoding="utf-8").write("\n")
+    print(json.dumps(total, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

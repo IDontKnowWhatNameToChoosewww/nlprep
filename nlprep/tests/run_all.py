@@ -14,7 +14,7 @@ SUITES = ["probe_split", "probe_boundaries", "probe_questions",
           "probe_b1",
           "probe_b2", "probe_b3",
           "probe_b5", "probe_b6", "probe_b8", "probe_b11", "probe_b12",
-          "probe_tail_lex", "probe_tail_roles"]
+          "probe_tail_lex", "probe_tail_roles", "probe_select"]
 
 
 def main() -> int:

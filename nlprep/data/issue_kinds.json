@@ -196,6 +196,31 @@
       "gate": "soft",
       "route": "ledger",
       "note": "one half of a brace pair left in a sentence was stripped"
+    },
+    "select:no-purpose": {
+      "gate": "none",
+      "route": "ledger",
+      "about": "a unit whose environment name the purpose table cannot place; selection_todo.json"
+    },
+    "select:no-role": {
+      "gate": "none",
+      "route": "ledger",
+      "about": "a selected sentence matched no role trigger; role left as other"
+    },
+    "select:ref-unresolved": {
+      "gate": "none",
+      "route": "ledger",
+      "about": "a \\ref target is not a unit, an item, or a formula label"
+    },
+    "select:paper-pending": {
+      "gate": "none",
+      "route": "ledger",
+      "about": "the whole paper is pending or has fewer than ten sentences; selection skipped"
+    },
+    "select:self-enclosed": {
+      "gate": "none",
+      "route": "ledger",
+      "about": "a sentence's enclosing chain names its own unit; the duplicate is skipped"
     }
   }
 }
