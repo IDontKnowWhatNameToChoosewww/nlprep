@@ -399,12 +399,38 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 | 第二批 | 200 | `/tmp/sel200` | `markers_report_200.md` |
 | 第三批 | 300 | `/tmp/sel300` | `markers_report_300.md`（certain）/ `_all.md` |
 
-**第三批 300 篇的数字**：
+**第三批 300 篇的数字**（审计之后）：
 
 | 表 | 陈述句覆盖 | 正文覆盖 |
 |:--|--:|--:|
-| 只算 certain（53 条） | 43,423 / 119,080 = **36.5%** | 7,122 / 93,829 = **7.6%** |
+| 只算 certain（49 条） | 41,247 / 119,080 = **34.6%** | 7,122 / 93,829 = **7.6%** |
 | 加上 candidate（65 条） | 58,197 / 119,080 = **48.9%** | 同 7.6% |
+
+### 4.2.1 审计：certain 词的反例（2026-11-25）
+
+"certain" 现在的定义是**产物里没有结构反例**，不是"语义上绝对正确"。审计脚本
+`markers_audit.py` 对每个匹配检查该词自己的前置条件（定义单元里的 `Let`、后面跟条目的
+`Then`、首句的 `Moreover`、定义词出现在非定义单元等），300 篇的结果在
+`markers_audit_300.md`：
+
+| 词 | 匹配 | 违反 | 反例形态 |
+|:--|--:|--:|:--|
+| `note that` | 1,435 | 195（13.6%） | 出现在单元首句，"接续"没有可接续的句子 |
+| `on the other hand` | 523 | 1 | 同上 |
+| `in other words` | 174 | 1 | 同上 |
+| `as a result` | 47 | 1 | 同上 |
+| `if … then`（candidate） | 3,299 | 188 | 定义单元里 139、条目形态 49 |
+| `by`（candidate） | 4,850 | 116 | 定义单元 47、条目形态 69 |
+| `since`（candidate） | 4,164 | 58 | 条目形态 39、定义单元 19 |
+| `it is`（candidate） | 903 | 173 | 首句 173 |
+
+据此把前四条从 certain 降为 candidate（`certainty: candidate` + `audit` 字段），
+certain 从 53 条减到 **49 条**，覆盖从 36.5% 降到 **34.6%**。其余 certain 词在这 300 篇里
+**0 反例**。
+
+**但审计只查结构条件，不查语义**：`we have`（"We have the following theorem" 其实是引导）、
+`there is`（存在句可能是前提）这类问题，结构审计看不出来。要量每个词的语义精确率，只能
+按词抽样、逐句判角色（模型或人）。
 
 也就是说：12 条两可模式（`if … then`、`if`、`by`、`since`、`it is`、`this is`、`the following`、
 `as above/before`、`recall that`、`observe that`、`we claim`、`we show/prove`）能多覆盖 **12.4

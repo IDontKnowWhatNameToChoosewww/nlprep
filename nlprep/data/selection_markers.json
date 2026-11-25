@@ -420,7 +420,8 @@
   "meaning": "补充说明",
   "example": "Note that f is bounded.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain"
+  "certainty": "candidate",
+  "audit": "195/1435 matched as the first sentence of a unit"
  },
  {
   "id": "continuation-on-the-other-hand",
@@ -430,7 +431,8 @@
   "meaning": "并列/对比",
   "example": "On the other hand, Y fails.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain"
+  "certainty": "candidate",
+  "audit": "1/523 first sentence"
  },
  {
   "id": "continuation-in-other-words",
@@ -440,7 +442,8 @@
   "meaning": "重述",
   "example": "In other words, X is a group.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain"
+  "certainty": "candidate",
+  "audit": "1/174 first sentence"
  },
  {
   "id": "continuation-as-a-result",
@@ -450,7 +453,8 @@
   "meaning": "结果",
   "example": "As a result, the sequence converges.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain"
+  "certainty": "candidate",
+  "audit": "1/47 first sentence"
  },
  {
   "id": "context-let-us-denote",

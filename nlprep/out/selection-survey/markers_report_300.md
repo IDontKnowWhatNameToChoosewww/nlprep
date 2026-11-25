@@ -1,6 +1,6 @@
 # 关键词表：300 篇抽样
 
-表：`nlprep/data/selection_markers.json`（53 条，只算 certain）。
+表：`nlprep/data/selection_markers.json`（49 条，只算 certain）。
 
 ## 已有词表
 
@@ -51,10 +51,6 @@
 | `^by (lemma|theorem|proposition|corollary)\b` | conclusion | 1410 | By Proposition REF349 the gauge changes MATH1427 needed to pass from MATH1428 to MATH1429 are controlled in MA / By Theorem REF358 we have a sequence of connections MATH1504 such that for some MATH1505-representatives MATH1 |
 | `^there (is|are|exists?)\b` | conclusion | 1055 | There exists a surjective geometric realization map MATH288, such that if MATH289 then for representatives MAT / There exist constants MATH451 with the following properties. |
 | `^this (shows|proves|implies|gives)\b` | conclusion | 739 | This gives the well-known instanton MATH252 over MATH253 with Chern number MATH254. / This gives the MATH378-regularity Theorem REF64 and the optimal partial regularity of Corollary REF65 for weak |
-| `^note that\b` | continuation | 1435 | Note that the coefficients of MATH257 are singular but controlled: they blow up like the inverse of the distan / Note that MATH761 since MATH762 is constant. |
-| `^on the other hand\b` | continuation | 523 | On the other hand we saw in Section REF371 that the hypotheses of Proposition REF372 are verified for our MATH / On the other hand, since MATH1677 and MATH1678 we obtain that MATH1679 near MATH1680. |
-| `^in other words\b` | continuation | 174 | In other words the estimates hold once we choose MATH1002 and MATH1003. / In other words there holds MATH1398. |
-| `^as a result\b` | continuation | 47 | As a result, we encounter a Nichols algebra with a braiding, which is the product of the monodromy braiding MA / As a result, there exist constants MATH1845 such that MATH1846, so it follows from Theorem REF158 that MATH184 |
 | `^let us (denote|write)\b` | context | 55 | Let us denote by MATH368 its standard generating system (in which we include the inverses of all the generator / Let us denote by MATH642 the generator of the stabilizer of MATH643 that is topologically contracting towards  |
 | `^throughout (this|the) (paper|article|note)\b` | context | 71 | Throughout the paper, MATH317 will denote a fixed number field, i.e. a finite extension of the field MATH318 o / Throughout this paper, MATH58 and MATH59 will be separated, quasi-compact schemes, essentially of finite type  |
 | `^in this (paper|article|note)\b` | context | 278 | In this paper we prove that such dimension is at most MATH3. / In this paper, we overcome these difficulties by developing a bridge between the refined local endoscopy intro |
@@ -64,7 +60,7 @@
 
 | 面 | 覆盖 | 总句 | 覆盖率 |
 |:--|--:|--:|--:|
-| 陈述句 | 43423 | 119080 | 36.5% |
+| 陈述句 | 41247 | 119080 | 34.6% |
 | 正文 | 7122 | 93829 | 7.6% |
 
 ## 陈述句未覆盖的两/三词开头
@@ -74,6 +70,7 @@
 | `if math` | 4029 | If MATH433 is the radial coordinate MATH434 on MATH435 then for fixed MATH436 there exists a solution MATH437  / If MATH684 is a curvature form of a connection MATH685 with MATH686 then there exists a rectifiable integral M |
 | `since math` | 2980 | Since MATH736, using the previous identity we obtain MATH737. / Since MATH780 and MATH781 are MATH782 we obtain via integration by parts that both terms of the so-obtained di |
 | `if math is` | 1632 | If MATH433 is the radial coordinate MATH434 on MATH435 then for fixed MATH436 there exists a solution MATH437  / If MATH684 is a curvature form of a connection MATH685 with MATH686 then there exists a rectifiable integral M |
+| `note that` | 1476 | Note that the coefficients of MATH257 are singular but controlled: they blow up like the inverse of the distan / Note that MATH761 since MATH762 is constant. |
 | `for math` | 1255 | For MATH306 there exists MATH307 satisfying MATH308 and a Sobolev connection MATH309 such that REF44 occurs bu / For MATH968 such that MATH969 we apply the above argument to MATH970 and obtain MATH971 with probability MATH9 |
 | `since math is` | 1245 | Since MATH1636 is also bounded in MATH1637 we obtain by Rellich's theorem and by interpolation that up to extr / Since MATH2225 is contractible also MATH2226 has a trivialization MATH2227 over MATH2228 and we may identify M |
 | `math is` | 1137 | 1. MATH2024 is path-connected. / (c) MATH862 is smooth and it restricts to a smooth Hermitian metric on the holomorphic vector bundle MATH863. |
@@ -83,9 +80,12 @@
 | `by ref` | 796 | By REF138, if MATH1873 is proper, then MATH1874 is a coherent MATH1875-module for all analytic coherent sheaf  / By REF262 we have MATH2328. |
 | `in the` | 713 | 1. In the gauge MATH835 the form MATH836 has MATH837 bounds: MATH838 and for MATH839 such that the trace MATH8 / In the case of a good ball MATH1765 the extension of MATH1766 to the interior of MATH1767 and the construction |
 | `this is` | 651 | This is analogous to the achievement obtained by Federer and Fleming REF69 for the classical Plateau problem v / This is based on the following inequality: MATH914. |
+| `on the` | 633 | On the other hand we saw in Section REF371 that the hypotheses of Proposition REF372 are verified for our MATH / On the other hand, since MATH1677 and MATH1678 we obtain that MATH1679 near MATH1680. |
+| `note that math` | 628 | Note that MATH761 since MATH762 is constant. / Note that MATH777. |
 | `we will` | 601 | We will assume MATH1484 for simplicity. / We will define MATH2195 to be rotationally equivariant with respect to those orientation preserving rotations  |
 | `for the` | 581 | For the above gauge MATH1994 and if MATH1995 is a constant MATH1996-form with MATH1997then we further have the / For the first part (c.f. Proposition REF69), it seems that at least the statement itself can be translated int |
 | `since the` | 573 | Since the annuli MATH951 can be divided into MATH952 families having no overlaps we obtain MATH953, therefore  / Since the number of balls is finite, with positive probability for each MATH1011 we have REF253, REF254 and MA |
+| `on the other` | 523 | On the other hand we saw in Section REF371 that the hypotheses of Proposition REF372 are verified for our MATH / On the other hand, since MATH1677 and MATH1678 we obtain that MATH1679 near MATH1680. |
 | `as math` | 476 | As MATH255 is the identity and MATH256, for MATH257 we have MATH258 and MATH259, hence the claim holds. / As MATH365 can be chosen arbitrarily small, the MATH366 local closure of the group contains arbitrarily small  |
 | `in this` | 419 | In this case we will denote MATH1029 the set of good balls and MATH1030 the set of the remaining (so-called "b / In this case we see directly from the classical results that MATH1668 locally outside the defects MATH1669 of  |
 | `math and` | 399 | MATH460, and MATH461. / 1. MATH718 and MATH719 outside MATH720, while the distribution MATH721 is represented by an MATH722-form and c |
@@ -107,10 +107,6 @@
 | `define math` | 291 | Define MATH1543 by Condition (3) of Proposition REF124. / Define MATH1912, MATH1913, …, MATH1914 by the property that MATH1915 and MATH1916. |
 | `the map` | 287 | The map MATH132, which to a Hitchin character MATH133 associates the pair MATH134 formed by its triangle invar / The map MATH1029 therefore extends to a linear map MATH1030. |
 | `since math and` | 275 | Since MATH780 and MATH781 are MATH782 we obtain via integration by parts that both terms of the so-obtained di / Since MATH943 and MATH944 starts with MATH945, we have that MATH946 does not have MATH947 as a prefix. |
-| `the first` | 274 | The first property follows from Proposition REF141, 2) and 3) are immediate consequences of the definition, an / The first possibility is that MATH887 coincides with one of the MATH888's. |
-| `in this case` | 272 | In this case we will denote MATH1029 the set of good balls and MATH1030 the set of the remaining (so-called "b / In this case we see directly from the classical results that MATH1668 locally outside the defects MATH1669 of  |
-| `here math` | 264 | Here MATH1812 is the homothety of factor MATH1813 and center MATH1814. / here MATH2232 are combinatorial objects and MATH2233 gives the corresponding supports in MATH2234. |
-| `observe that` | 260 | Observe that MATH747. / Observe that MATH751 and MATH752 therefore MATH753. |
 
 ## 正文未覆盖的开头
 
