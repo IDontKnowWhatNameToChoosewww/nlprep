@@ -133,8 +133,33 @@ def main(argv=None):
     with open(sel, "w", encoding="utf-8") as fh:
         for rec in rows:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    # keep the todo and the meta in step with what is still open
+    todo_path = os.path.join(a.run, "selection_role_todo.json")
+    if os.path.exists(todo_path):
+        doc = load(todo_path)
+        open_now = [it for it in doc.get("items") or []
+                    if it["sid"] in answers or not _has_role(rows, it["sid"])]
+        doc["items"] = open_now
+        json.dump(doc, open(todo_path, "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+    mpath = os.path.join(a.run, "selection.meta.json")
+    if os.path.exists(mpath):
+        meta = load(mpath)
+        meta["roles_pending"] = left
+        if "ledger" in meta:
+            meta["ledger"]["select:role-pending"] = left
+        json.dump(meta, open(mpath, "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
     print("merged %d roles, %d still open" % (filled, left))
     return 0
+
+
+def _has_role(rows, sid):
+    for rec in rows:
+        for s in rec.get("sentences") or []:
+            if s["sid"] == sid and s.get("role"):
+                return True
+    return False
 
 
 if __name__ == "__main__":

@@ -301,12 +301,13 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 - 答案只填空位，**不覆盖** `role_by: rule` 的结论；`abstain` 保持 `pending`；
 - 证据只给句子编号与原句，不给机械的猜测（避免锚定）。
 
-另外两个文件：
+另外三个文件：
 
 | 文件 | 内容 |
 |:--|:--|
 | `OUT/selection_todo.json` | 用途归不了类的单元（规则 2），`{"items": [{paper, unit, env, sids}]}` |
-| `OUT/selection.meta.json` | 计数：命题数、各用途数、条目数、各角色数、带上的目标数（按 kind）、对不上的引用数、跳过原因 |
+| `OUT/selection_role_todo.json` | 角色判不了的句子（规则 4），`{"items": [{paper, unit, sid, purpose, text, nxt_item}]}` |
+| `OUT/selection.meta.json` | 计数：命题数、各用途数、条目数、各角色数、待判角色数、带上的目标数（按 kind）、对不上的引用数、跳过原因 |
 
 账本 kind（登记在 `data/issue_kinds.json`，`gate: none`，不影响切分的退出码）：
 `select:no-purpose`、`select:role-pending`、`select:ref-unresolved`、`select:paper-pending`、`select:self-enclosed`，

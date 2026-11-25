@@ -101,8 +101,8 @@ def certain_role(sent, purpose_name, nxt_is_item):
         return "formula" if kind == "formula_only" else "reference"
     text = strip_label(sent.get("text") or "")
     low = text.lower()
-    if re.match(r"^then\b", low) and nxt_is_item:
-        return "leadin"                 # "Then" directly before its items
+    if re.fullmatch(r"then[:.]?", low) and nxt_is_item:
+        return "leadin"                 # a bare "Then" before its items
     if CONCL_RE.search(low):
         return "conclusion"             # Then/Hence/It follows/This shows/...
     if CONT_RE.search(low):

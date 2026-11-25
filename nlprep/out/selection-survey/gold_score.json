@@ -5,12 +5,12 @@
  ],
  "roles": {
   "total": 348,
-  "match": 204,
+  "match": 205,
   "assigned": 213,
-  "assigned_match": 204,
-  "precision_assigned": 0.958,
+  "assigned_match": 205,
+  "precision_assigned": 0.962,
   "coverage": 0.612,
-  "accuracy": 0.586,
+  "accuracy": 0.589,
   "changes": {
    "None->conclusion": 70,
    "None->definition": 25,
@@ -18,11 +18,11 @@
    "None->continuation": 15,
    "premise->definition": 5,
    "None->leadin": 5,
-   "leadin->conclusion": 3,
-   "None->item": 1,
+   "conclusion->leadin": 2,
    "None->other": 1,
-   "None->formula": 1,
-   "premise->continuation": 1
+   "None->item": 1,
+   "premise->continuation": 1,
+   "None->formula": 1
   }
  },
  "keep": {
@@ -47,5 +47,19 @@
  "carried": {
   "total": 30,
   "same_target": 30
+ },
+ "grouping": {
+  "propositions": 150,
+  "total": 150
+ },
+ "closure": {
+  "carried": 33,
+  "with_sentences": 33
+ },
+ "hundred": {
+  "propositions": 3711,
+  "roles_pending": 3716,
+  "identical_twice": 100,
+  "skipped": 5
  }
 }
