@@ -1,0 +1,48 @@
+{
+ "propositions": 150,
+ "by": [
+  "AI"
+ ],
+ "roles": {
+  "total": 348,
+  "match": 218,
+  "accuracy": 0.626,
+  "changes": {
+   "other->conclusion": 39,
+   "other->definition": 18,
+   "other->premise": 13,
+   "conclusion->definition": 13,
+   "other->continuation": 12,
+   "premise->conclusion": 10,
+   "conclusion->continuation": 6,
+   "other->leadin": 5,
+   "premise->definition": 4,
+   "conclusion->premise": 4,
+   "leadin->conclusion": 3,
+   "premise->continuation": 1
+  }
+ },
+ "keep": {
+  "sentences": [
+   347,
+   348
+  ],
+  "context": [
+   185,
+   329
+  ],
+  "context_rate": 0.562,
+  "conventions": [
+   27,
+   27
+  ],
+  "items": [
+   82,
+   82
+  ]
+ },
+ "carried": {
+  "total": 30,
+  "same_target": 30
+ }
+}

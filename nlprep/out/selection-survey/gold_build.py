@@ -59,6 +59,8 @@ def main(argv=None):
     ap.add_argument("--runs", default="/tmp/sel100")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--show", type=int, default=None, help="print one gold line")
+    ap.add_argument("--force", action="store_true",
+                    help="overwrite even when the gold set is already reviewed")
     ap.add_argument("--text", action="store_true",
                     help="with --show: print the sentence texts from the run")
     ap.add_argument("--stats", action="store_true", help="review progress")
@@ -105,6 +107,13 @@ def main(argv=None):
         print("  reviewed=%s by=%s" % (rec.get("reviewed"), rec.get("by")))
         return 0
 
+    if os.path.exists(GOLD) and not a.force:
+        rows = [json.loads(l) for l in open(GOLD, encoding="utf-8") if l.strip()]
+        if any(r.get("reviewed") for r in rows):
+            print("gold is already reviewed (%d lines): use --force to rebuild "
+                  "the prefill, or gold_import.py to bring a review back"
+                  % len(rows))
+            return 1
     ids = open(PAPERS, encoding="utf-8").read().split()
     pool = []
     for pid in ids:

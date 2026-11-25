@@ -84,8 +84,10 @@ def role_of(sent, purpose_name, nxt_is_item, after_premise):
     low = text.lower()
     if PREMISE_RE.search(low):
         return "premise"
-    words = text.split()
-    if re.match(r"^then\b", low) and (len(words) <= 6 or nxt_is_item):
+    if re.match(r"^then\b", low) and nxt_is_item:
+        # a bare "Then" is a leadin only when the items it announces follow it;
+        # otherwise it is an ordinary conclusion (the 11-25 gold set changed
+        # exactly this in sixteen places)
         return "leadin"
     if CONCL_RE.search(low):
         return "conclusion"

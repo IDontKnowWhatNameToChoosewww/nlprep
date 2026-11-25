@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Score the machine prefill against the reviewed gold (SELECTION-PLAN §6).
+
+Reads the prefill snapshot (gold_prefill.jsonl) and the canonical gold, and
+writes out/selection-survey/gold_score.json + gold_score.md.
+
+The reviewed file says by="AI": these numbers are prefill-vs-AI agreement, not
+human accuracy.  Keep that distinction in the report.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+from collections import Counter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+GTED = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+PREFILL = os.path.join(HERE, "gold_prefill.jsonl")
+GOLD = os.path.join(GTED, "nlprep", "data", "selection_gold.jsonl")
+OUT = os.path.join(HERE, "gold_score.json")
+MD = os.path.join(HERE, "gold_score.md")
+
+
+def load(path):
+    return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--gold", default=GOLD)
+    ap.add_argument("--live", action="store_true",
+                    help="run select.py now instead of the prefill snapshot")
+    ap.add_argument("--runs", default="/tmp/sel100")
+    a = ap.parse_args(argv)
+    if a.live:
+        script = os.path.join(GTED, "nlprep", "scripts", "select.py")
+        pre = []
+        for paper in sorted({r["paper"] for r in load(a.gold)}):
+            subprocess.run([sys.executable, script, "--run",
+                            os.path.join(a.runs, paper), "--paper", paper],
+                           capture_output=True, text=True)
+            path = os.path.join(a.runs, paper, "selection.jsonl")
+            if not os.path.exists(path):
+                print("missing run:", paper)
+                continue
+            pre.extend(load(path))
+    else:
+        pre = load(PREFILL)
+    gold = load(a.gold)
+    pre_by = {(r["paper"], r["id"]): r for r in pre}
+    gold_by = {(r["paper"], r["id"]): r for r in gold}
+    common = set(pre_by) & set(gold_by)
+
+    roles_total = roles_ok = 0
+    confusion = Counter()
+    sent_keep = sent_total = 0
+    ctx_keep = ctx_total = 0
+    conv_keep = conv_total = 0
+    carried_ok = carried_total = 0
+    item_keep = item_total = 0
+    for key in common:
+        p, g = pre_by[key], gold_by[key]
+        pr = {s["sid"]: s.get("role") for s in p["sentences"]}
+        for s in g["sentences"]:
+            roles_total += 1
+            sent_total += 1
+            sent_keep += bool(s.get("keep"))
+            if pr.get(s["sid"]) == s.get("role"):
+                roles_ok += 1
+            else:
+                confusion[(pr.get(s["sid"]), s.get("role"))] += 1
+        for c in g["context"]:
+            ctx_total += 1
+            ctx_keep += bool(c.get("keep"))
+        for c in g.get("conventions") or []:
+            conv_total += 1
+            conv_keep += bool(c.get("keep"))
+        for it in g["items"]:
+            item_total += 1
+            item_keep += bool(it.get("keep"))
+        pt = {c.get("target") for c in p.get("carried") or []}
+        gt = {c.get("target") for c in g.get("carried") or []}
+        carried_total += len(gt)
+        carried_ok += len(pt & gt)
+
+    res = {
+        "propositions": len(common),
+        "by": sorted({r.get("by") for r in gold}),
+        "roles": {"total": roles_total, "match": roles_ok,
+                  "accuracy": round(roles_ok / roles_total, 3) if roles_total else 0,
+                  "changes": dict(("%s->%s" % k, v)
+                                  for k, v in confusion.most_common(12))},
+        "keep": {
+            "sentences": [sent_keep, sent_total],
+            "context": [ctx_keep, ctx_total],
+            "context_rate": round(ctx_keep / ctx_total, 3) if ctx_total else 0,
+            "conventions": [conv_keep, conv_total],
+            "items": [item_keep, item_total],
+        },
+        "carried": {"total": carried_total, "same_target": carried_ok},
+    }
+    json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    lines = ["# 预填 vs 复核（AI）", "",
+             "复核文件 `by=\"AI\"`：下面是**一致性**，不是人工准确率。", "",
+             "| 项 | 值 |", "|:--|:--|",
+             "| 命题 | %d |" % res["propositions"],
+             "| 角色一致 | %d/%d = %.1f%% |" % (roles_ok, roles_total,
+                                                100.0 * roles_ok / roles_total),
+             "| 句子保留 | %d/%d |" % (sent_keep, sent_total),
+             "| 上下文保留 | %d/%d = %.1f%% |" % (ctx_keep, ctx_total,
+                                                  100.0 * ctx_keep / ctx_total),
+             "| 约定保留 | %d/%d |" % (conv_keep, conv_total),
+             "| 条目保留 | %d/%d |" % (item_keep, item_total),
+             "| 引用目标一致 | %d/%d |" % (carried_ok, carried_total), "",
+             "## 角色改动最多的几类", "", "| 预填 → 复核 | 句数 |", "|:--|--:|"]
+    for k, v in confusion.most_common(10):
+        lines.append("| %s → %s | %d |" % (k[0], k[1], v))
+    open(MD, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print(json.dumps(res, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

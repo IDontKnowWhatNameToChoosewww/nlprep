@@ -245,6 +245,43 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 | 标什么 | 命题内句子、条目、`context`、`conventions`、`carried`、`footnotes` 各数组里的 `keep` 与 `role`；`items` 的 `keep` 表示“这个条目并回该命题” |
 | 为什么标准集只存编号 | 原句在切分产物里；`select.py` 是确定性的（100 篇两次逐字节相同），同一篇重新切分后编号不变。`gold_build.py --show --text` 从 `/tmp/sel100/<论文>/sentences.jsonl` 取原文 |
 
+### 4.1 复核结果（2026-11-25，`by: "AI"`）
+
+复核文件 `selection_gold_reviewed.jsonl` 由模型标注（每行 `by: "AI"`，**不是人**），已用
+`out/selection-survey/gold_import.py` 映射回 §2 的格式，写入 `nlprep/data/selection_gold.jsonl`；
+预填快照留在 `out/selection-survey/gold_prefill.jsonl`。
+
+| 项 | 复核结果 |
+|:--|--:|
+| 行 / 已标 | 150 / 150 |
+| 句子保留 | 347 / 348（只否掉 1 句） |
+| 上下文保留 | **185 / 329（56%）**，否掉 144 句 |
+| 约定 / 条目 / 脚注 | 27/27、82/82、1/1 |
+| 引用目标 | 30 个目标全部一致 |
+
+预填与复核（`gold_score.py`，`--live` 用当前规则）：
+
+| 项 | 预填（旧规则） | 当前规则 |
+|:--|--:|--:|
+| 角色一致 | 205/348 = **58.9%** | 218/348 = **62.6%** |
+| 上下文保留 | 329/329（全留） | 329/329（规则 5 未改） |
+
+角色改动最多的是 `other → conclusion` 39、`other → definition` 18、`other → premise` 13、
+`conclusion → definition` 13、`other → continuation` 12、`premise → conclusion` 10。
+据此改了一处：**`leadin` 只在后面真的跟条目时才算**（原来"短的 Then"也算，16 处被复核改成
+`conclusion`），当前规则的一致率因此从 58.9% 升到 62.6%。
+
+**两处没有改，等人工判断**：
+
+- **上下文偏宽**：规则 5 保留 329 句，复核只留 185（56%）。按符号交集过滤不可行——上下文与
+  命题里的同一个符号在产物里是**不同的 MATH 编号**（`MATH2` vs `MATH2074`），要按公式的
+  `raw` 文本比对才有意义；这一步没做。
+- **`other` 仍然占 39 句**（复核把它们判成 conclusion），多是 `This shows …`、`It follows …`
+  这类没有触发词的结论句；加触发词会改变规则 4 的口径，需要人定。
+
+**注意**：`by: "AI"` 的标注只能量"预填与模型的一致率"，不能当人工准确率报（§4）。要报准确率，
+需要人在这 150 行里抽检（比如每类 10 条，共 40–50 条）。
+
 ## 5. 三项核实的结果## 5. 三项核实的结果（2026-11-25 已完成）
 
 | # | 问题 | 结论 | 依据 |
