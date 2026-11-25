@@ -43,7 +43,7 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 | `sentences.jsonl` | `unit` | 有；带标签的单元 id 就是 `\label`，条目是 `<单元>/itemN` | 规则 1：按命题分组 |
 | | `env`、`title` | 有 | 规则 2、3：按用途归类；规则 9 |
 | | `section`、**`section_scope`** | `section_scope` 66,199 / 66,704 句非空，是整数列表（如 `[6, 7, 9]`） | 规则 5、6：上下文和约定的生效范围 |
-| | **`enclosing_units`** | 651 句非空 | 规则 1：嵌套单元归属（**含义待核实**，§5） |
+| | **`enclosing_units`** | 651 句非空（proof 471、item 57、claim 52、lemma 49…） | 规则 1：嵌套单元的归属（结论见 §5） |
 | | **`content_kind`** | `prose` 66,103 / `formula_only` 363 / `reference_only` 238 | 纯公式句、纯引用句不单独作为前提或结论 |
 | | `formulas` | 有 | 规则 7：找到被引公式所在的句子 |
 | `formulas.json` | `ref_kind`、`ref_target` | `ref` 18,057 个目标；`cite` 6,939；`content` 1,556（脚注锚点）；`crefrange` 2 | 规则 7、10 |
@@ -68,6 +68,19 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 
 ---
 
+## 0.4 数据口径：用切分产物，源 tex 只作核对
+
+| 场景 | 用什么 |
+|:--|:--|
+| 统计、选句、量比例 | **切分产物**（`sentences.jsonl`、`formulas.json`、`content_blocks.json`） |
+| 核实一个判断、解释缺失、引用例子 | **源 tex**，并写明文件与行号 |
+| 产物与源 tex 冲突 | **以源 tex 为准**，同时记成切分缺陷（进 `OPEN.md`），不在选句里绕过 |
+
+11-22 的调研与本次实测都是这个口径：`out/selection-survey/survey_keep.py` 在进程内调 `normalize` + `latex2nl`，
+`sel_run100.py` 调两个脚本再读产物；源 tex 只在数 `\footnote`、查 `\label` 挂在哪、确认 `\input` 文件缺失时读。
+
+---
+
 ## 1. 十条规则与具体操作
 
 用途分类沿用调研脚本 `out/selection-survey/survey_keep.py` 的 `PURPOSE` 正则表（`sel_measure.py` 里有同一份）：
@@ -80,7 +93,10 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 1. 逐句读 `sentences.jsonl`，按 `unit` 分组，保持 `sid` 顺序；
 2. 若 `purpose(env)` 属于保留的五类，且 `unit` 以 `/itemN` 结尾，取 `base = re.sub(r"/item\d+$", "", unit)`，并入命题 `base`，在命题的 `items` 里记一条 `{unit, sids}`；
 3. 不属于保留五类的单元**不合并**（实测正文里没有 `/item` 单元，这一条只是保险）；
-4. `enclosing_units` 非空的句子：若其中某个单元是保留命题，把句子挂到最内层那个命题上。**这一步等 §5 核实后再开**，先只统计。
+4. `enclosing_units` 非空的句子按 §5 第 2 条的实测收紧：
+   - 被包围的内层单元**用途也属于保留五类**时，才并入外层命题（记 `nested: true`）；
+   - 内层是 `proof`、`remark`、`prose` 等**不并入**，只在 `owned_by` 里记外层命题 id——实测 651 句里 471 句是 proof，直接并进去会把证明选成命题的句子；
+   - 内层 uid 与外层相同（"自己包含自己"，外层 `\label` 被内层重复识别）时跳过，记账 `select:self-enclosed`。
 
 实测：3,712 个命题，其中 522 个带条目，并回了 2,141 个条目单元。
 
@@ -155,7 +171,7 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 
 **操作**：
 
-- **引述**：单元标题里有出处的标 `quoted: true`。**目前做不到**，见 §5 第 3 条（切分可能把标题里的 `\cite` 删了）；先统一写 `quoted: null`；
+- **引述**：统一写 `quoted: null`，**不做判定**。切分把标题里的 `\cite` 删掉了（§5 第 3 条的夹具实测），拿不到出处；改用"单元内有 cite 引用"会误判"命题里顺便引了一篇文章"，不值得为这个提示字段引入假信号。等切分保住标题里的 cite 再回填；
 - **引言重述**：命题所在节的 `section` 含 `Introduction`（实测 377 个命题）时，标 `in_introduction: true`。若同篇后文有一个命题，其句子去掉公式编号后的词集合与它的重合度 ≥ 0.8，就在引言那条上标 `restated_by: <后文命题 id>`。两条都保留，下游自己决定用哪条。
 
 ### 规则 10：脚注作为独立单元保留
@@ -224,18 +240,22 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 
 ---
 
-## 5. 动手前要先核实的三件事
+## 5. 三项核实的结果（2026-11-25 已完成）
 
-| # | 问题 | 为什么要紧 | 核实操作 |
+| # | 问题 | 结论 | 依据 |
 |--:|:--|:--|:--|
-| 1 | `section_scope` 的整数是什么的编号 | 规则 5、6 用"前缀"判断同节/上级节；如果数字是全局标题序号而不是层级路径，前缀判断就不成立 | 在 `latex2nl.py` 里查 `section_scope` 的赋值（`grep -n section_scope nlprep/scripts/latex2nl.py`），并在 `1208.1590` 上把 `[6,7,9]` 与 `section` 字段逐层对照 |
-| 2 | `enclosing_units` 的含义（651 句非空） | 规则 1 的第 4 步依赖它 | 从 `/tmp/sel100/*/sentences.jsonl` 取 `enclosing_units` 非空的句子，看它们的 `env` 和所在源码位置 |
-| 3 | 单元标题里的 `\cite` 是否被切分删掉 | 规则 9 的"引述"靠标题里的出处 | `grep -n 'drop_command_with_arg(title' nlprep/scripts/latex2nl.py`；再用 `\begin{theorem}[{\cite{X}}]` 的夹具看 `title` 字段 |
+| 1 | `section_scope` 里的整数是什么 | **祖先标题的全局序号**，按层级顺序排列。所以"前缀"比较就是"同节或上级节"，规则 5、6 的判法成立 | `latex2nl.py:3086` 用 `enumerate(heading_re.finditer(...), 1)` 编号；`:3111-3117` 遇到更浅的标题就清掉更深的层级，元组始终是祖先路径 |
+| 2 | `enclosing_units` 是什么 | **嵌套单元的归属链**：外层单元里出现 `\begin{...}` 时，内层单元的 `enclosing_units` 前缀加上外层 uid | `latex2nl.py:3198`。实测 651 句：proof 471、item 57、claim 52、lemma 49、remark 9、step 6、proposition 4、definition 3；另有"自己包含自己"的现象（外层 `\label` 被内层重复识别成同一 uid） |
+| 3 | 单元标题里的 `\cite` 会不会留下 | **不会，完全丢失**：夹具 `\begin{theorem}[{\cite{ABC}} Main result]` 得到 `title='{ } Main result'`，而且没有 cite 记录 | 标题清理只在 `_clean_heading`（`:3131`）删 `cite`/`label`，`theorem` 的可选标题走的是另一条路径，`\cite` 被整体替换成空花括号 |
+
+三项对计划的影响都已落在规则里：规则 1 第 4 步按第 2 条收紧，规则 9 按第 3 条改为不判定 `quoted`，规则 5、6 按第 1 条照原样用前缀。
 
 另外两个已知的、选句自己解决不了的问题，只记录：
 
 - **5 篇整篇没切出来**（导言区 `\input` 缺文件）：选句只能跳过；
 - **节标题、图表、列表条目的标签不在产物里**：对不上的 2,664 个引用里大约 1,575 个属于这三类，选句只记 `unresolved_refs`，不猜。
+
+---
 
 ---
 
