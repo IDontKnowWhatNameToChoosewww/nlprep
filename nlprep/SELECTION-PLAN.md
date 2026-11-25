@@ -377,6 +377,40 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 因此**不需要人工复核**：结构事实的对错由产物本身决定，规则只要和它一致就是对的；
 语义部分（角色、上下文、用途、重述、约定范围）本来就交 LLM，不参与"准确率"的说法。
 
+## 4.2 关键词表与 200 篇调研（2026-11-25）
+
+**表在哪**：`nlprep/data/selection_markers.json`，一条是"词 → 它标记什么"：
+
+```json
+{"id": "premise-let", "kind": "premise", "position": "initial",
+ "regex": "^let\\b", "meaning": "引入对象/假设", "example": "Let ε>0."}
+```
+
+字段：`kind` 是 `premise`/`conclusion`/`continuation`/`leadin`/`definition`/`convention`/
+`context`；`position` 是 `initial`（句首）、`any`（句中）或 `whole`（整句）。53 条：原有 37 条，
+200 篇调研新增 16 条（`for any/each/all`、`consider`、`we have`、`we obtain/get`、
+`by lemma/theorem`、`there is/exists`、`this shows/proves`、`note that`、
+`on the other hand`、`in other words`、`as a result`、`let us denote`、
+`throughout this paper`、`in this paper`、`we put/set`）。
+
+**200 篇抽样**：`out/selection-survey/papers200.txt`（与第一批 100 篇不相交，确定性抽取），
+切分用 `out/selection-survey/sel_run.py --list papers200.txt --out /tmp/sel200`；
+统计 `markers_survey200.py`，报告 `markers_report_200.md`，候选 `markers_candidates.json`。
+
+| 面 | 被现有词覆盖 | 总句 | 覆盖率 |
+|:--|--:|--:|--:|
+| 陈述句（角色词） | 26,966 | 77,183 | **34.9%** |
+| 正文（上下文词） | 4,998 | 60,538 | **8.3%** |
+
+加这 16 条之前是 27.3% / 7.8%。剩下没覆盖的开头最多的是 `the`（6,846）、`we`（4,360）、
+`if`（3,022）、`since`（2,726）、`by`（2,431）、`for`（2,373）、`this`（1,851）、`in`（1,661）；
+两词开头里 `note that`（903）、`for any`（680）、`we have`（572）、`by lemma`（398）、
+`there is`（388）、`on the other hand`（351）已被吸收。
+
+**还没做的**：这张表目前是文档与统计源，`select.py` 里的正则仍是手写；要让表成为唯一数据源，
+需要给表加 `condition` 字段（仅定义类、后面跟条目、非首句等）并让代码读表。另外每个词的
+**精确率**（出现 1,000 次里几次真是该角色）还要按词抽样量。
+
 ## 5. 三项核实的结果（2026-11-25 已完成）
 
 | # | 问题 | 结论 | 依据 |

@@ -1,0 +1,442 @@
+[
+ {
+  "id": "premise-let",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^let\\b",
+  "meaning": "引入对象/假设",
+  "example": "Let $\\varepsilon>0$."
+ },
+ {
+  "id": "premise-assume",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^assume\\b",
+  "meaning": "假设",
+  "example": "Assume that $f$ is continuous."
+ },
+ {
+  "id": "premise-suppose",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^suppose\\b",
+  "meaning": "假设",
+  "example": "Suppose that $x\\in X$."
+ },
+ {
+  "id": "premise-fix",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^fix\\b",
+  "meaning": "固定一个对象",
+  "example": "Fix a basis of $V$."
+ },
+ {
+  "id": "premise-choose",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^choose\\b",
+  "meaning": "选取",
+  "example": "Choose $\\delta>0$ as above."
+ },
+ {
+  "id": "premise-take",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^take\\b",
+  "meaning": "取一个对象",
+  "example": "Take $n$ large enough."
+ },
+ {
+  "id": "conclusion-then",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^then\\b",
+  "meaning": "结论（或引导，视后文条目）",
+  "example": "Then $f$ is continuous."
+ },
+ {
+  "id": "conclusion-hence",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^hence\\b",
+  "meaning": "推论",
+  "example": "Hence the claim follows."
+ },
+ {
+  "id": "conclusion-therefore",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^therefore\\b",
+  "meaning": "推论",
+  "example": "Therefore $x=y$."
+ },
+ {
+  "id": "conclusion-thus",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^thus\\b",
+  "meaning": "推论",
+  "example": "Thus the set is open."
+ },
+ {
+  "id": "conclusion-consequently",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^consequently\\b",
+  "meaning": "推论",
+  "example": "Consequently $a_n\\to 0$."
+ },
+ {
+  "id": "conclusion-it-follows",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^it follows\\b",
+  "meaning": "由前文推出",
+  "example": "It follows that $x\\in X$."
+ },
+ {
+  "id": "conclusion-we-conclude",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^we conclude\\b",
+  "meaning": "结论",
+  "example": "We conclude that $f$ is bounded."
+ },
+ {
+  "id": "conclusion-as-a-consequence",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^as a consequence\\b",
+  "meaning": "推论",
+  "example": "As a consequence, $K$ is compact."
+ },
+ {
+  "id": "continuation-moreover",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^moreover\\b",
+  "meaning": "附加结论",
+  "example": "Moreover $f$ is injective."
+ },
+ {
+  "id": "continuation-further",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^further\\b",
+  "meaning": "附加结论",
+  "example": "Further, the map is surjective."
+ },
+ {
+  "id": "continuation-furthermore",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^furthermore\\b",
+  "meaning": "附加结论",
+  "example": "Furthermore, $X$ is dense."
+ },
+ {
+  "id": "continuation-in-addition",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^in addition\\b",
+  "meaning": "附加结论",
+  "example": "In addition, $f$ is smooth."
+ },
+ {
+  "id": "continuation-in-particular",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^in particular\\b",
+  "meaning": "特例",
+  "example": "In particular, $x=0$ works."
+ },
+ {
+  "id": "continuation-also",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^also\\b",
+  "meaning": "附加结论",
+  "example": "Also, $g$ is continuous."
+ },
+ {
+  "id": "continuation-more-generally",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^more generally\\b",
+  "meaning": "推广",
+  "example": "More generally, $X$ is a manifold."
+ },
+ {
+  "id": "continuation-similarly",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^similarly\\b",
+  "meaning": "同理",
+  "example": "Similarly, $Y$ is compact."
+ },
+ {
+  "id": "leadin-then",
+  "kind": "leadin",
+  "position": "whole",
+  "regex": "^then[:.]?$",
+  "meaning": "引导后面的条目",
+  "example": "Then"
+ },
+ {
+  "id": "leadin-then-following",
+  "kind": "leadin",
+  "position": "whole",
+  "regex": "^then (one of )?the following\\b.*:$",
+  "meaning": "引导后面的条目",
+  "example": "Then one of the following holds:"
+ },
+ {
+  "id": "definition-we-say",
+  "kind": "definition",
+  "position": "any",
+  "regex": "\\bwe say\\b",
+  "meaning": "定义标记（定义类命题里）",
+  "example": "We say $X$ is compact if ..."
+ },
+ {
+  "id": "definition-is-called",
+  "kind": "definition",
+  "position": "any",
+  "regex": "\\bis called\\b",
+  "meaning": "命名",
+  "example": "... is called the spectrum of $f$."
+ },
+ {
+  "id": "definition-is-said-to-be",
+  "kind": "definition",
+  "position": "any",
+  "regex": "\\bis said to be\\b",
+  "meaning": "定义标记",
+  "example": "... is said to be reduced if ..."
+ },
+ {
+  "id": "convention-throughout",
+  "kind": "convention",
+  "position": "initial",
+  "regex": "^throughout\\b",
+  "meaning": "约定",
+  "example": "Throughout, $k$ is algebraically closed."
+ },
+ {
+  "id": "convention-henceforth",
+  "kind": "convention",
+  "position": "initial",
+  "regex": "^henceforth\\b",
+  "meaning": "约定",
+  "example": "Henceforth $X$ is a scheme."
+ },
+ {
+  "id": "convention-from-now-on",
+  "kind": "convention",
+  "position": "initial",
+  "regex": "^from now on\\b",
+  "meaning": "约定",
+  "example": "From now on, all rings are commutative."
+ },
+ {
+  "id": "convention-unless-otherwise",
+  "kind": "convention",
+  "position": "initial",
+  "regex": "^unless otherwise\\b",
+  "meaning": "约定",
+  "example": "Unless otherwise stated, $n\\ge 2$."
+ },
+ {
+  "id": "context-let",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^let\\b",
+  "meaning": "上下文候选：引入符号",
+  "example": "Let $G$ be a group."
+ },
+ {
+  "id": "context-we-denote",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^we denote\\b",
+  "meaning": "上下文候选：记号",
+  "example": "We denote by $X'$ the dual."
+ },
+ {
+  "id": "context-we-write",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^we write\\b",
+  "meaning": "上下文候选：记号",
+  "example": "We write $f\\sim g$ if ..."
+ },
+ {
+  "id": "context-we-define",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^we define\\b",
+  "meaning": "上下文候选：定义",
+  "example": "We define $H^1$ as ..."
+ },
+ {
+  "id": "context-fix",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^fix\\b",
+  "meaning": "上下文候选：固定对象",
+  "example": "Fix a Haar measure."
+ },
+ {
+  "id": "context-we-say",
+  "kind": "context",
+  "position": "any",
+  "regex": "\\bwe say\\b",
+  "meaning": "上下文候选：定义",
+  "example": "We say a set is open if ..."
+ },
+ {
+  "id": "premise-for-any",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^for (any|each|all)\\b",
+  "meaning": "全称假设",
+  "example": "For any x in X, ...",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "premise-for-every",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^for every\\b",
+  "meaning": "全称假设",
+  "example": "For every n, ...",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "premise-consider",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^consider\\b",
+  "meaning": "引入对象",
+  "example": "Consider the map f.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "conclusion-we-have",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^we have\\b",
+  "meaning": "结论（常有公式）",
+  "example": "We have f(x)=0.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "conclusion-we-obtain",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^we (obtain|get)\\b",
+  "meaning": "结论",
+  "example": "We obtain the bound.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "conclusion-by-lemma",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^by (lemma|theorem|proposition|corollary)\\b",
+  "meaning": "由前文结果推出",
+  "example": "By Lemma 2.1, X is closed.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "conclusion-there-is",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^there (is|are|exists?)\\b",
+  "meaning": "存在性结论（也可能是前提，存疑）",
+  "example": "There is a unique solution.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "conclusion-this-shows",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^this (shows|proves|implies|gives)\\b",
+  "meaning": "由前文推出",
+  "example": "This shows that X is open.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "continuation-note-that",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^note that\\b",
+  "meaning": "补充说明",
+  "example": "Note that f is bounded.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "continuation-on-the-other-hand",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^on the other hand\\b",
+  "meaning": "并列/对比",
+  "example": "On the other hand, Y fails.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "continuation-in-other-words",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^in other words\\b",
+  "meaning": "重述",
+  "example": "In other words, X is a group.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "continuation-as-a-result",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^as a result\\b",
+  "meaning": "结果",
+  "example": "As a result, the sequence converges.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "context-let-us-denote",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^let us (denote|write)\\b",
+  "meaning": "上下文候选：记号",
+  "example": "Let us denote by X' the dual.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "context-throughout-the-paper",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^throughout (this|the) (paper|article|note)\\b",
+  "meaning": "上下文候选：整篇约定",
+  "example": "Throughout this paper, k is closed.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "context-in-this-paper",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^in this (paper|article|note)\\b",
+  "meaning": "上下文候选：整篇约定",
+  "example": "In this paper, all rings are commutative.",
+  "source": "200 篇调研（2026-11-25）"
+ },
+ {
+  "id": "context-we-put",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^we (put|set)\\b",
+  "meaning": "上下文候选：记号",
+  "example": "We put h = f - g.",
+  "source": "200 篇调研（2026-11-25）"
+ }
+]
