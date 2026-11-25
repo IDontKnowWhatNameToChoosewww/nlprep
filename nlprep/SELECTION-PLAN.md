@@ -83,6 +83,36 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 
 ## 1. 十条规则与具体操作
 
+### 1.0 总原则（2026-11-25 晚定）：只有确定无疑才机械判定，其余一律交 LLM
+
+选句依赖语义。规则只在**写法本身没有第二种读法**时直接给结论；只要存在第二种读法，
+规则就**不下结论**，只负责把问题和证据整理好交给 LLM。判据是：
+
+1. **结构事实**（来自切分产物、与措辞无关）可以机械判：单元归属、`/itemN` 编号、`content_kind`、
+   精确的标签匹配、脚注锚点、`section_scope` 前缀；
+2. **措辞判断**只在触发词出现在句首、且句子里没有能改变读法的成分（`if`、`then`、`unless`、
+   `whenever`、否定、疑问）时机械判；
+3. **相似度、阈值、启发式**一律不直接下结论，只用来**生成候选**，由 LLM 回答；
+4. LLM 的答案只填机械留下的空位，**不覆盖机械结论**；LLM 答 `abstain` 的保持待办；
+5. 机械结论的精确率在标准集上必须是 **100%**；出现一条错，就把那条触发收回给 LLM，不加补丁。
+
+逐项划分：
+
+| 决定 | 机械判定（全部满足才判） | 否则交 LLM 的问题 | 规模（100 篇） |
+|:--|:--|:--|--:|
+| 命题分组（规则 1） | `/itemN` 并回父命题（结构） | — | 2,141 个条目 |
+| 嵌套单元（规则 1.4） | 只记 `owned_by`，不并入 | "内层这条是外层命题的一部分，还是独立命题？" | 嵌套 101 句 |
+| 用途（规则 2） | 环境名在精确名单里（见规则 2） | "这个环境是断言/定义/记号/设定/未断言/不保留？" | 3,696 精确 / 15 非精确 + 38 归不了类 |
+| 是否断言（规则 3） | 由用途直接得出（`conjecture`、`question` → `false`） | 随用途一起问 | — |
+| 句子角色（规则 4） | 见规则 4 的严格表 | "这句在命题里是前提/结论/接续/定义/引导？" | 机械约 4,289 / 8,636 句（49.7%），其余交 LLM |
+| 上下文（规则 5） | 只生成候选（触发句 + 同节或上级节） | "理解这条命题需要这句吗？" | 7,171 对（命题 × 句） |
+| 约定（规则 6） | 是约定：句首 `Throughout`/`Henceforth`/`From now on`/`Unless otherwise stated`；范围：句中**明说** `this paper`/`this section` | 没明说范围的："这条约定管到哪里？" | 85 句，45 句没说范围 |
+| 引用目标（规则 7） | 精确匹配单元 id、条目前缀、公式 `label`/`resolved_references` | 对不上的不问（产物里没有目标，LLM 也找不到），只记录 | — |
+| 后置定义（规则 8） | `has_where` 只记表面事实（句含 `, where` 且后有 `MATHn`） | 解释留给建树 | — |
+| 引言重述（规则 9） | `in_introduction` 只看节标题含 `Introduction` | 候选对（词重合 ≥ 0.5）："这两条是同一条命题吗？" | 377 个引言命题 |
+| 脚注（规则 10） | `anchor_ref` 精确匹配、`status == parsed` | — | — |
+| 整篇跳过 | `tex_execution` 整篇待办或句子 < 10 | — | 5 篇 |
+
 用途分类沿用调研脚本 `out/selection-survey/survey_keep.py` 的 `PURPOSE` 正则表（`sel_measure.py` 里有同一份）：
 `assertion`、`definition`、`setup`、`notation`、`open` 五类**保留**；`remark`、`proof`、`prose`、`caption`、`footnote` 不作为命题，但可以作为上下文或被带上。
 
@@ -93,57 +123,71 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 1. 逐句读 `sentences.jsonl`，按 `unit` 分组，保持 `sid` 顺序；
 2. 若 `purpose(env)` 属于保留的五类，且 `unit` 以 `/itemN` 结尾，取 `base = re.sub(r"/item\d+$", "", unit)`，并入命题 `base`，在命题的 `items` 里记一条 `{unit, sids}`；
 3. 不属于保留五类的单元**不合并**（实测正文里没有 `/item` 单元，这一条只是保险）；
-4. `enclosing_units` 非空的句子按 §5 第 2 条的实测收紧：
-   - 被包围的内层单元**用途也属于保留五类**时，才并入外层命题（记 `nested: true`）；
-   - 内层是 `proof`、`remark`、`prose` 等**不并入**，只在 `owned_by` 里记外层命题 id——实测 651 句里 471 句是 proof，直接并进去会把证明选成命题的句子；
-   - 内层 uid 与外层相同（"自己包含自己"，外层 `\label` 被内层重复识别）时跳过，记账 `select:self-enclosed`。
+4. `enclosing_units` 非空的句子：**机械只记归属，不并入**（按 §1.0，"内层是不是外层的一部分"是语义判断）：
+   - 一律在外层命题的 `owned_by` 里记 `{sid, unit}`；
+   - 内层单元用途也属于保留五类时，另出一道 `kind: nested` 的 LLM 题：`merge`（并入外层）/ `separate`（独立命题）/ `abstain`；
+   - 内层是 `proof`、`remark`、`prose` 等，不出题、不并入（实测 651 句里 471 句是 proof）；
+   - 内层 uid 与外层相同（"自己包含自己"）时跳过，记账 `select:self-enclosed`。
 
 实测：3,712 个命题，其中 522 个带条目，并回了 2,141 个条目单元。
 
 ### 规则 2：按用途归类，归不了的进待办
 
-**操作**：`purpose(env)` 为 `other` 的单元不选，写进 `selection_todo.json`：`{paper, unit, env, sids}`，并记账 `select:no-purpose`。
+**操作**：用**精确名单**，不再用子串正则（子串会把 `construction`、`property`、`problem`、`statement`
+这类名字静默归进某一类）。环境名先去掉结尾的 `*`、转小写：
 
-实测 41 个：`main` 23、`step` 6、`rewriting` 5、`acknowledgments`/`acknowledgements` 3、其它各 1。
-`acknowledgments` 是致谢，归 `drop`；`main`、`step` 需要看 `\newtheorem` 的定义，先进待办。
+| 用途 | 精确名单 |
+|:--|:--|
+| `assertion` | `theorem`、`lemma`、`proposition`、`corollary`、`claim`、`sublemma`、`fact`、`observation` |
+| `definition` | `definition` |
+| `notation` | `notation`、`convention`、`terminology` |
+| `setup` | `assumption`、`hypothesis`、`setting`、`setup` |
+| `open` | `conjecture`、`question` |
+| 不保留 | `remark`、`example`、`note`、`proof`、`prose`、`item`、`caption`、`footnote`、`acknowledgments`、`acknowledgements` |
+
+名单外的一律出 `kind: purpose` 的 LLM 题，选项 `assertion`/`definition`/`notation`/`setup`/`open`/`drop`/`abstain`，
+证据是环境名、`\newtheorem` 的显示名（若产物里有）和单元前三句；答案回来之前该单元不进 `selection.jsonl`，
+记账 `select:no-purpose`。
+
+实测：精确名覆盖 3,696 个命题；名单外的 15 个（`construction` 6、`problem` 4、`property` 4、`statement` 1）
+加上原来就归不了类的 38 个（`main` 23、`step` 6、`rewriting` 5 等）交 LLM。
 
 ### 规则 3：保留五类，未断言另标
 
-**操作**：命题记录写 `purpose`；`open`（conjecture/question/problem）另写 `asserted: false`，其余 `true`。
+**操作**：命题记录写 `purpose`；`asserted` 由用途直接得出：`open` 为 `false`，其余为 `true`。
+`problem` 不在精确名单里（可能是习题，也可能是待解决的问题），随规则 2 交 LLM。
 
 实测：assertion 3,053、definition 554、open 56、notation 38、setup 11。
 
-### 规则 4：命题内给每句标角色（只在措辞明确时机械判定）
+### 规则 4：命题内给每句标角色（严格：只判没有第二种读法的）
 
-机械判定只做"写法本身没有第二种解释"的六种；其余一律不判，写进
-`OUT/selection_role_todo.json` 交模型（或人）。这样机械部分的精确率高，猜的部分不混进来。
+条目编号先去掉（`(a)`、`1.`），再按下表**自上而下**判，第一条满足就停；一条都不满足的
+`role: null` + `role_pending: true`，出 `kind: role` 的 LLM 题。
 
-| 角色 | 机械判定的条件（不满足就交出去） |
+| 角色 | 机械判定的条件（全部满足） | 为什么确定 |
+|:--|:--|:--|
+| `formula` / `reference` | `content_kind` 是 `formula_only` / `reference_only` | 结构事实 |
+| `item` | 句子来自 `/itemN` 单元，且句首有条目编号 | 结构事实 |
+| `leadin` | 句子是光秃秃的 `Then` / `Then:`，或以 `Then` 开头、含 `the following`、以 `:` 结尾；**且**下一句属于条目单元 | 句子本身没有断言内容 |
+| `definition` | 命题用途是 `definition`，且句中有 `we say`、`is called`、`is said to be` | 定义标记词只有一种读法 |
+| `conclusion` | 命题用途**不是** `definition`；句首是 `Then`、`Hence`、`Therefore`、`Thus`、`Consequently`、`It follows`、`We conclude`、`As a consequence`；且不是上面的 `leadin` | 句首推论词 |
+| `continuation` | 用途不是 `definition`；**不是命题第一句**；句首是 `Moreover`、`Furthermore`、`In addition`、`In particular`、`Also`、`Further`、`More generally`、`Similarly` | 句首接续词，且前面有可接续的句子 |
+| `premise` | 用途不是 `definition`；句首是 `Let`、`Assume`、`Suppose`、`Fix`、`Choose`、`Take`；**且句子其余部分不含** `if`、`then`、`unless`、`whenever` | 声明动词开头、没有夹带条件或结论 |
+
+**相对 11-25 白天版收回的触发**（都交 LLM）：
+
+| 收回 | 原因（标准集里的反例） |
 |:--|:--|
-| `item` | 句子来自 `\item` 单元，且句首有 `(a)`、`1.` 这类条目编号 |
-| `formula` / `reference` | `content_kind` 是 `formula_only` / `reference_only` |
-| `leadin` | 整句只有 `Then`（或 `Then:`），且**后面紧跟条目** |
-| `conclusion` | 句首是 `Then`、`Hence`、`Therefore`、`Thus`、`Consequently`、`It follows`、`This shows`、`We conclude`、`As a consequence` |
-| `continuation` | 句首是 `Moreover`、`Furthermore`、`In addition`、`In particular`、`Also`、`Further`、`More generally`、`Similarly`、`The converse` |
-| `premise` | 句首是 `Let`、`Assume`、`Suppose`、`Fix`、`Define`、`Choose`、`Take`、`Using`，或句中有 `we fix/assume/suppose/define/choose/take` |
-| `definition` | 定义类命题里含 `we say`、`is called`、`is said to be`、`denote` |
+| 定义类命题里的 `Let`/`Define` 当 `premise` | `Let MATH1398 be the subfunctor sending …` 是定义本身（1511.02418，2 句）；`Define MATH2229 and …`（2101.12186） |
+| 句中 `we assume/fix/suppose/define/choose/take` | `If we assume in addition that …, then there exist …`（2310.05756）是带条件的结论 |
+| 句首 `Using`、`Define`（非定义类命题） | `Using X, we get Y` 是结论；`Define` 在断言里既可引入记号也可是定义 |
+| `denote` 当 `definition` | 可以是记号约定，也可以是前提里的命名 |
+| 以 `Then` 开头、后面跟条目的**整句**当 `leadin` | `Then MATH271 is a lattice in MATH272.` 是结论（2001.07080，2 句；1607.08880，1 句） |
+| "末句兜底当结论"、"`Given …` 没有声明动词就当结论" | 是启发式，不是措辞确定 |
 
-**其余一律 `role: null` + `role_pending: true`**，交出去。尤其是这些两可写法：
-
-- `Given any X, there is Y`、`For every X, …`：可以是前提，也可以是整条命题的断言；
-- `For MATH635 …`：同上；
-- 没有触发词的断言（`The set … is open and dense`）；
-- 定义句没有 `we say`/`is called`（`The numbers … are the … coefficients`）。
-
-`ask_select_roles.py` 负责提问、写回：
-
-```sh
-python3 nlprep/scripts/ask_select_roles.py --run OUT            # 看有多少没判
-python3 nlprep/scripts/ask_select_roles.py --run OUT --answer   # 问模型
-python3 nlprep/scripts/ask_select_roles.py --run OUT --merge    # 写回 selection.jsonl
-```
-
-写回的句子带 `role_by: "model"`；没有写回的保持 `role_pending`。
+**效果（模拟，同一份 150 条 AI 复核集）**：机械判定 **184 / 184 一致（100%）**，覆盖 **53.0%**
+（之前 204/213 = 95.8%，覆盖 61.2%）。100 篇上非条目句约 **4,289 / 8,636（49.7%）** 机械判定，
+其余约 4,347 句交 LLM（模拟没计入 `leadin`，因为它要看下一句是否条目）。
 
 ### 规则 5：带上正文里的上下文
 
@@ -152,14 +196,25 @@ python3 nlprep/scripts/ask_select_roles.py --run OUT --merge    # 写回 selecti
 - 句子匹配 `^(Let|Denote|Write|Define|Fix|Throughout|Henceforth|From now on|Unless otherwise)\b`，或含 `we say`、`is called`；
 - 且候选句的 `section_scope` 是命题 `section_scope` 的**前缀**（同一节或上级节）。
 
-命中的记进命题的 `context`：`{sid, why}`，`why` 取触发词（`notation-introduction`、`definition`、`fix`、`convention`）。
-实测正文里这样的候选句共 2,417 句。
+命中的只是**候选**，记进命题的 `context_candidates`：`{sid, why}`，`why` 取触发词
+（`notation-introduction`、`definition`、`fix`、`convention`）。**机械不决定带不带**——AI 复核只留了
+185 / 329（56%），按符号自动收紧也试过（precision 0.51 / recall 0.22），说明"需不需要"是语义判断。
+每个候选出一道 `kind: context` 的 LLM 题："理解这条命题需要这句吗？" 选项 `need` / `not-needed` / `abstain`，
+证据是命题全文和候选句。答 `need` 的才移进 `context`。
+
+实测正文里这样的候选句共 2,417 句，按命题展开后是 **7,171 对**。注意：候选网之外的句子不会被问到，
+所以这里的召回上限由触发词决定，标准集要单独报"候选网漏掉的必要上下文"。
 
 ### 规则 6：约定按作用域生效
 
-**操作**：正文句匹配 `^(Throughout|Henceforth|From now on|Unless otherwise stated)\b` 的，记为约定，作用域是它的 `section_scope`（含所有下级节）；**不认 `In this section`**。
-之后凡是 `section_scope` 以该作用域为前缀的命题，都在 `conventions` 里带上这句。若句中有 `throughout this paper` / `in this paper`，作用域为整篇（空前缀）。
-实测 107 句。
+**操作**：
+
+- **是不是约定**：句首是 `Throughout`、`Henceforth`、`From now on`、`Unless otherwise stated` 的正文句（**不认 `In this section`**）——机械判定，AI 复核 27 / 27 全保留；
+- **管到哪里**：只有句中**明说**范围时机械判：`throughout this/the paper|article|note`、`in this paper` → 整篇（空前缀）；`throughout this/the section|subsection|chapter` → 该句的 `section_scope`；
+- 没明说范围的（`Throughout, MATH5 is a field.`、`Henceforth …`、`From now on …`）出 `kind: convention_scope` 的 LLM 题，选项 `paper` / `section` / `from-here` / `abstain`；答案回来之前不挂到任何命题上。
+
+之后凡是 `section_scope` 落在作用域内的命题，都在 `conventions` 里带上这句（`from-here` 还要求命题的 `sid` 在约定句之后）。
+实测 100 篇里不同的约定句 85 句：明说整篇 19、明说本节 21、**没说范围 45**。
 
 ### 规则 7：沿引用带上目标
 
@@ -186,7 +241,10 @@ python3 nlprep/scripts/ask_select_roles.py --run OUT --merge    # 写回 selecti
 **操作**：
 
 - **引述**：统一写 `quoted: null`，**不做判定**。切分把标题里的 `\cite` 删掉了（§5 第 3 条的夹具实测），拿不到出处；改用"单元内有 cite 引用"会误判"命题里顺便引了一篇文章"，不值得为这个提示字段引入假信号。等切分保住标题里的 cite 再回填；
-- **引言重述**：命题所在节的 `section` 含 `Introduction`（实测 377 个命题）时，标 `in_introduction: true`。若同篇后文有一个命题，其句子去掉公式编号后的词集合与它的重合度 ≥ 0.8，就在引言那条上标 `restated_by: <后文命题 id>`。两条都保留，下游自己决定用哪条。
+- **引言重述**：命题所在节的 `section` 含 `Introduction`（实测 377 个命题）时，标 `in_introduction: true`（结构事实）。
+  词重合度只用来**找候选**：同篇后文命题与它的词集合（去掉公式编号）重合度 ≥ 0.5 的，出一道 `kind: restated` 的
+  LLM 题："这两条说的是同一条命题吗？" 选项 `same` / `different` / `abstain`。答 `same` 才写 `restated_by`；
+  机械**不再**按 0.8 阈值直接写（白天版这样写出了 38 条）。两条命题都保留，下游决定用哪条。
 
 ### 规则 10：脚注作为独立单元保留
 
@@ -214,9 +272,34 @@ python3 nlprep/scripts/ask_select_roles.py --run OUT --merge    # 写回 selecti
  "flags": {"in_introduction": false, "restated_by": null, "quoted": null}}
 ```
 
-句子记录现在有两种状态：`role` 是六个明确角色之一，或者 `role` 为 `null` 且
-`role_pending` 为 `true`（措辞判不了，等模型或人；见 §1 规则 4）。第三个文件是
-`OUT/selection_role_todo.json`，列出这些句子。
+每个由规则或 LLM 填上的值都带来源：句子记录多一个 `role_by`（`rule` / `model` / `person`）；
+`context`、`conventions`、`restated_by`、嵌套并入同理带 `by`。没有答案的保持空值并标 `pending: true`。
+
+**交给 LLM 的题统一写进 `OUT/selection_llm_todo.json`**（取代白天版只装角色的 `selection_role_todo.json`）：
+
+```json
+{"kind": "role", "paper": "2310.05756", "unit": "minmax", "sid": "s205",
+ "question": "What part does this sentence play in the statement?",
+ "options": ["premise", "conclusion", "continuation", "definition", "leadin", "abstain"],
+ "evidence": {"proposition": ["s204", "s205", "s206"], "purpose": "assertion"},
+ "answer": null}
+```
+
+| `kind` | 问什么 | 选项 |
+|:--|:--|:--|
+| `role` | 这句在命题里的角色 | `premise`、`conclusion`、`continuation`、`definition`、`leadin`、`abstain` |
+| `purpose` | 名单外环境的用途 | `assertion`、`definition`、`notation`、`setup`、`open`、`drop`、`abstain` |
+| `nested` | 内层命题是否并入外层 | `merge`、`separate`、`abstain` |
+| `context` | 理解命题是否需要这句上下文 | `need`、`not-needed`、`abstain` |
+| `convention_scope` | 约定管到哪里 | `paper`、`section`、`from-here`、`abstain` |
+| `restated` | 引言里的命题与后文的是否同一条 | `same`、`different`、`abstain` |
+
+LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
+
+- 答案只能取 `options` 里的值，否则丢弃并保持待办；
+- 固定提示词、温度 0，答案按"题目内容的哈希"缓存——第二次运行走缓存，`selection.jsonl` 逐字节相同；
+- 答案只填空位，**不覆盖** `role_by: rule` 的结论；`abstain` 保持 `pending`；
+- 证据只给句子编号与原句，不给机械的猜测（避免锚定）。
 
 另外两个文件：
 
@@ -225,8 +308,9 @@ python3 nlprep/scripts/ask_select_roles.py --run OUT --merge    # 写回 selecti
 | `OUT/selection_todo.json` | 用途归不了类的单元（规则 2），`{"items": [{paper, unit, env, sids}]}` |
 | `OUT/selection.meta.json` | 计数：命题数、各用途数、条目数、各角色数、带上的目标数（按 kind）、对不上的引用数、跳过原因 |
 
-账本新增四个 kind（登记在 `data/issue_kinds.json`，`gate: none`，不影响切分的退出码）：
-`select:no-purpose`、`select:no-role`、`select:ref-unresolved`、`select:paper-pending`。
+账本 kind（登记在 `data/issue_kinds.json`，`gate: none`，不影响切分的退出码）：
+`select:no-purpose`、`select:role-pending`、`select:ref-unresolved`、`select:paper-pending`、`select:self-enclosed`，
+以及本次新增、需要登记的 `select:llm-pending`（任一 LLM 题未答）。
 
 ---
 
@@ -243,6 +327,21 @@ python3 nlprep/scripts/ask_select_roles.py --run OUT --merge    # 写回 selecti
 | 7 | 建选句标准集（§4），量 §6 的指标 | `data/selection_gold.jsonl` | — |
 
 `select.py` 只用标准库，不 import 下游（`lexicon`、`roles`），不调模型。
+
+### 3.1 按 §1.0 改代码的具体操作（**文档已改，代码未改**）
+
+| 步 | 文件 | 改什么 | 验收 |
+|--:|:--|:--|:--|
+| 1 | `scripts/select.py` | `purpose()` 换成规则 2 的精确名单；名单外出 `purpose` 题 | 100 篇：精确名 3,696，题 53 道（15 + 38） |
+| 2 | 同上 | `certain_role()` 换成规则 4 的严格表；删掉末句兜底、`Given` 规则、句中 `we assume` 触发、定义类里的 `Let/Define` | 150 条标准集上机械判定一致率 100% |
+| 3 | 同上 | 规则 1.4 只记 `owned_by`，保留五类的内层出 `nested` 题 | `nested: true` 只在答案回来后出现 |
+| 4 | 同上 | 规则 5 写 `context_candidates` + `context` 题；`context` 初始为空 | `context` 里每条都带 `by` |
+| 5 | 同上 | 规则 6 分"是约定"（机械）和"范围"（明说才机械，否则出题） | 85 句里 45 句出题 |
+| 6 | 同上 | 规则 9 不再写 `restated_by`，按 ≥ 0.5 出 `restated` 题 | 机械输出里 `restated_by` 全为 `null` |
+| 7 | `scripts/ask_select_roles.py` → 改名 `ask_select.py` | 读 `selection_llm_todo.json`，按 `kind` 出题（每类一段固定提示词）、`--answer` 问、`--merge` 写回、哈希缓存 | 同一篇 `--merge` 两次，`selection.jsonl` 逐字节相同 |
+| 8 | `tests/probe_select.py` | 改断言：上面每类各一条"机械不判、出题"的夹具；收回的五种触发各一条反例 | `run_all` 全绿 |
+| 9 | `out/selection-survey/gold_score.py` | 分开报：机械精确率（必须 100%）、机械覆盖率、LLM 与标准集一致率、`abstain` 率 | — |
+| 10 | `data/issue_kinds.json` | 登记 `select:llm-pending` | — |
 
 ---
 
@@ -342,6 +441,9 @@ precision 50.6% / recall 21.6%——上下文定义的是**对象**，命题用�
 ---
 
 ## 6.5 执行状态（2026-11-25 夜）
+
+> **11-25 深夜按 §1.0 改了规则（文档）**：本节下面的数字是改规则**之前**的代码跑出来的；代码按 §3.1 改完后要重跑
+> `sel_batch.py --twice` 和 `gold_score.py`，再更新这里。
 
 **已经能跑的东西**：
 
