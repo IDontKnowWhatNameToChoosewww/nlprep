@@ -2,21 +2,43 @@
 
 这份文件是 `nlprep/data/selection_gold.jsonl` 的可读版：同样的 150 个命题，每个句子都带原文。**要改的是 JSONL**；这里只用来读和判断。
 
-## 怎么标
+## 规则（先读这十条）
 
-1. 读下面某个命题，决定每组句子留不留：
+选句只回答一件事：**这个命题要成立、要读懂，必须留下哪些句子**。规则来自 `SELECTION-PLAN.md` §1，这里按“留什么、丢什么”重写一遍。
 
-| 文件里的字段 | 怎么写 |
-|:--|:--|
-| `keep` | 这句保留写 `true`，不保留写 `false` |
-| `role` | 角色不对就改：`premise` 前提、`leadin` 引导、`conclusion` 结论、`continuation` 接续、`item` 条目、`definition` 定义、`formula` 公式句、`reference` 引用句 |
-| `reviewed` | 这一条标完写 `true` |
-| `by` | 这一条标完写 `"person"` |
+| # | 规则 | 留 | 丢 |
+|--:|:--|:--|:--|
+| 1 | 按命题选，条目并回 | 命题自己的句子；`\begin{enumerate}` 里的条目并回命题 | 不并回正文里的列表（`prose` 的条目） |
+| 2 | 按用途归类 | `assertion`、`definition`、`setup`、`notation`、`open` 五类 | `remark`、`proof`、`prose`、`caption`、`acknowledgments` 不作为命题；`main` 这类认不出的进待办 |
+| 3 | 未断言另标 | `open`（猜想/问题）保留，但写 `asserted: false` | — |
+| 4 | 命题内给每句标角色 | 前提、引导、结论、接续、条目、定义 | 都判不了就写 `other`，**不猜** |
+| 5 | 带上正文里的上下文 | 命题之前、同一节或上级节里，`Let/Denote/We denote/Fix/Throughout…` 的句子 | 别节、别处、只是顺带提到的句子 |
+| 6 | 约定按作用域生效 | `Throughout/From now on/Unless otherwise` 的句子，作用域是它的节及下级节 | `In this section` 不算全局约定 |
+| 7 | 沿引用带上目标 | `\ref` 指向的命题/条目/公式所在句子 | 只是 `\cite` 的外部文献；对不上的标签只记 `unresolved_refs`，**不猜** |
+| 8 | 后置定义留在句内 | 句子里有 `, where MATHn` 就标 `has_where`，不另找上下文 | — |
+| 9 | 引述与引言重述 | 引言里的命题标 `in_introduction`；后文重合度 ≥0.8 标 `restated_by`，**两条都留** | 标题里的 `\cite` 已丢，`quoted` 一律 `null`，不判定 |
+| 10 | 脚注独立保留 | 命题里锚定的、切分已解析的脚注块 | `pending` 的块（浮动体、条件公式）只计数，不带 |
 
-2. 定位：**目录编号就是 JSONL 的行号（从 0 起）**，在 md 里读到哪一条，就到 `nlprep/data/selection_gold.jsonl` 的第同一行去改；`gold_build.py --todo` 列出未标的行号，`--show 7 --text` 看第 7 条。
-3. 这份 md 不需要回写；JSONL 是唯一的数据源，`gold_md.py` 随时可以按 JSONL 重新生成。
+**每一句怎么判 `keep`**：
 
-图例：✅ = 预填为保留，❌ = 预填为不保留；`·` 表示它和上一句同属一个命题。角色后面括号里是中文名。
+| 句子 | keep | 理由 |
+|:--|:--|:--|
+| 命题里的前提、结论、条目 | ✅ | 缺了命题就不完整 |
+| 纯公式句、纯引用句 | ✅（跟着前一句） | 公式本身是内容；`role` 记为 `formula`/`reference` |
+| 记号、约定、`Fix`、`Let …` 的正文句 | ✅ | 命题里用的符号在这里定义 |
+| 与被引目标相关的句子 | ✅ | 规则 7 带上的目标 |
+| 致谢、章节导览、图表说明、重复的引言重述 | ❌ | 对形式化没有信息 |
+| 与命题无关的旧记号、别节上下文 | ❌ | 带进来只会增加噪声 |
+
+**怎么改**（数据在 `nlprep/data/selection_gold.jsonl`，本文件只读）：
+
+- 每句/每个条目/每条目标都有 `keep`：留 `true`，不留 `false`；
+- `role` 不对就改：`premise` 前提、`leadin` 引导（`Then` 单独成句）、`conclusion` 结论、`continuation` 接续（`Moreover` 等）、`item` 条目、`definition` 定义、`formula` 公式句、`reference` 引用句、`other` 判不了；
+- 这一条标完：`reviewed` → `true`，`by` → `"person"`。
+
+**怎么定位**：目录编号就是 JSONL 的行号（从 0 起）；`gold_build.py --todo` 列未标行号，`--show 7 --text` 看第 7 条。
+
+图例：✅ = 预填为保留，❌ = 预填为不保留。下面每条前面都是同一套字段。
 
 ## 分布
 
@@ -188,6 +210,13 @@
 
 **位置**：Recognizable divisors　**节路径**：[29]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 2 句 | `s886` |  | The conditions in Theorem REF218 are roughly in increasing order of strength. |
+| 之前第 1 句 | `s887` |  | As such, we use condition (5) in the proof of Theorem REF219, but use condition (1) in the proof of Theorem REF220. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s888` | premise (前提) | ✅ | Let MATH2074 be a stable degeneration of K3 pairs. |
@@ -208,6 +237,18 @@
 **位置**：Introduction > Accelerations　**节路径**：[1, 2]　**断言**：True
 
 **在引言里**；`restated_by`: —
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s50` |  | Hence the monotonicity on singular values therefore Lyapunov exponents provides that MATH112. |
+| 之前第 4 句 | `s51` |  | In particular, for any MATH113-cocycle, as determinant is identically MATH114, we have MATH115. |
+| 之前第 3 句 | `s52` |  | As singular values MATH116 come in pairs, we deduce that nonzero accelerations are in pairs MATH117. |
+| 之前第 2 句 | `s53` |  | Hence the acceleration vector must be in the form MATH118, i.e., essentially has one variable. |
+| 之前第 1 句 | `s54` |  | We find that, contrary to the MATH119 case, the acceleration determines the dynamics of analytic one-frequency MATH120 cocycles. |
+| 之后第 1 句 | `s58` |  | We say MATH133 satisfies a Diophantine condition DC(MATH134) if MATH135 and MATH136, where MATH137, where MATH138 represents the distance to the nearest integer for a real number. |
+| 之后第 2 句 | `s59` |  | Furthermore, we say that MATH139 is recurrent Diophantine if there exist some MATH140 such that MATH141 for infinitely many MATH142, where MATH143 is the Gauss map defined by MATH144 and MATH145 denotes the fractional part of MATH146. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -290,6 +331,18 @@
 
 **位置**：Isomorphisms between moduli spaces of parabolic vector bundles　**节路径**：[7]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s1381` |  | Therefore, it is an isomorphism of MATH3712 torsors that preserves the nilpotent cone. |
+| 之前第 4 句 | `s1382` | 是 | Let MATH3713 denote the subset of nilpotent matrices. |
+| 之前第 3 句 | `s1383` |  | Then, let us denote by MATH3714 the subgroup of invertible linear transformations of MATH3715 which preserve the nilpotent matrices. |
+| 之前第 2 句 | `s1384` |  | As MATH3716 preserves the nilpotent cone, it is an isomorphism of MATH3717-torsors. |
+| 之前第 1 句 | `s1385` |  | Now, we can use the following theorem from Botta, Pierce and Watkins REF173, |
+| 之后第 1 句 | `s1390` |  | Using the computation in REF174, we know that MATH3724 is generated by inner automorphisms and the map MATH3725. |
+| 之后第 2 句 | `s1391` |  | Therefore, we conclude that MATH3726. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s1386` | other (未定) | ✅ | The group MATH3718 is generated by |
@@ -325,6 +378,15 @@
 
 **位置**：Decomposition results > Another decomposition result　**节路径**：[5, 8]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 4 句 | `s263` |  | These are the bracketed permutations that can't be obtained from an MATH682-comb (REF99) by just using the antisymmetry relations and not the generalized Jacobi relations. |
+| 之前第 3 句 | `s264` |  | For MATH683, let MATH684 be the submodule of MATH685 spanned by the non-combs in MATH686. |
+| 之前第 2 句 | `s265` |  | The next result shows that in order to obtain the decomposition of MATH687 into irreducibles, we need only focus on the submodule spanned by non-combs. |
+| 之前第 1 句 | `s266` |  | This will play a crucial role in the proof of Theorem REF100 given in Section REF101. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s267` | premise (前提) | ✅ | For all MATH688, let MATH689 be the submodule of MATH690 spanned by the non-combs in MATH691. |
@@ -355,6 +417,15 @@
 ### 7. 2209.02607 · `p:SG-comeager` · assertion
 
 **位置**：Preliminaries on topological dynamics　**节路径**：[3]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 4 句 | `s195` | 是 | A flow MATH348 such that MATH349 is called maximally highly proximal, or MHP. |
+| 之前第 3 句 | `s196` |  | Maximally highly proximal flows were extensively studied by Zucker REF83. |
+| 之前第 2 句 | `s197` |  | If MATH350 is a closed subgroup of MATH351, then the flow MATH352 is always MHP (see REF84*Subsection 3.2.1). |
+| 之前第 1 句 | `s198` |  | There is an important connection between Samuel compactifications of homogeneous spaces and universal highly proximal extensions of flows with a comeager orbit. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -397,6 +468,16 @@
 
 **位置**：The Abstract Hurewicz Theorem　**节路径**：[3]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s187` |  | Thus MATH207 is MATH208-exact (it is in fact the Eilenberg-MacLane spectrum functor). |
+| 之前第 4 句 | `s188` |  | From Lemma REF660 and Theorem REF661 we conclude now that for REF110 we have MATH209 (recall that REF111 is an isomorphism). |
+| 之前第 3 句 | `s189` |  | Constructing t -structures. |
+| 之前第 2 句 | `s190` |  | In Section REF662 we will have the need of transferring MATH210-structures to localisations. |
+| 之前第 1 句 | `s191` |  | The following Lemma applies in many situations where the homotopy objects are computed as homotopy sheaves, as will always be the case for us. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s192` | premise (前提) | ✅ | Let MATH211 be a compactly generated triangulated MATH212-category with coproducts, MATH213 a set of compact generators. |
@@ -436,6 +517,16 @@
 ### 9. 2001.07080 · `lem:lattice-constructions` · assertion
 
 **位置**：Locally compact abelian groups and their automorphisms　**节路径**：[4]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s134` | 是 | Denote by MATH249 the Pontryagin dual of MATH250. |
+| 之前第 4 句 | `s135` |  | If MATH251 is a closed subgroup of MATH252, the set MATH253 is a closed subgroup of MATH254 called the annihilator of MATH255. |
+| 之前第 3 句 | `s136` |  | If MATH256 is a lattice in MATH257, then MATH258 is a lattice in MATH259 REF66. |
+| 之前第 2 句 | `s137` |  | A proof of the following formula is found in REF67: MATH260. |
+| 之前第 1 句 | `s138` |  | We will need the following lemma later, which contains elementary observations on lattices in LCA groups. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -477,6 +568,13 @@
 ### 10. 2103.00377 · `prop:iBAW-levi` · assertion
 
 **位置**：Reduction to quasi-isolated blocks > Going to Levi subgroups　**节路径**：[20, 21]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s621` |  | We abbreviate MATH1789, MATH1790, MATH1791, MATH1792 to MATH1793, MATH1794, MATH1795, MATH1796 respectively. |
+| 之前第 1 句 | `s625` | 是 | We denote by MATH1803 the union of the MATH1804, where MATH1805 runs through the blocks of MATH1806 in MATH1807. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -554,6 +652,14 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 2 句 | `s68` |  | The singular locus of the GKZ system on MATH134 is defined by the so-called principal MATH135-discriminant MATH136 REF52. |
+| 之前第 1 句 | `s69` |  | This paper started with following beautiful observation in REF53. |
+| 之后第 1 句 | `s71` |  | This immediately suggests the question: |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s70` | other (未定) | ✅ | The image of MATH137 (see §REF54) in MATH138 is, up to a translation MATH139 (see §REF55), equal to MATH140, the vanishing locus of MATH141. |
@@ -564,6 +670,13 @@
 ### 14. 2111.12660 · `prop:Kade` · assertion
 
 **位置**：Limits of measures and Serre's example > The limit of Smyth's method　**节路径**：[9, 10]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 2 句 | `s722` |  | In the case that MATH1911 is a large square, the optimization problem of Proposition REF318 approximately reduces to the trace problem. |
+| 之前第 1 句 | `s723` |  | Specifically, we have the following result, whose argument follows the proof of REF319. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -576,6 +689,16 @@
 ### 15. 1309.3267 · `c.outtouch` · assertion
 
 **位置**：Tiles　**节路径**：[20]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s543` |  | In particular, we also have that MATH1325 and MATH1326 are both proper Descartes quadruples for some MATH1327 where MATH1328 is the Soddy twin of MATH1329, and by induction, we may assume Lemma REF195 holds for both of these quadruples. |
+| 之前第 4 句 | `s544` |  | For the sake of clarity and brevity, Claims REF196 and REF197 below are stated with the aid of Figure REF198 and Figure REF199, respectively. |
+| 之前第 3 句 | `s545` |  | For the purposes of the statements of the claims, tiles MATH1330 (from among the MATH1331 and MATH1332, or MATH1333, MATH1334 and MATH1335 labeled in the figure) are considered to be drawn adjacently if their corresponding regions in the figure overlap or share some portion of their boundaries as drawn. |
+| 之前第 2 句 | `s546` |  | (MATH1336 and MATH1337 in Figure REF200 are the only tiles drawn with overlap.) |
+| 之前第 1 句 | `s547` |  | In the course of our proof of Lemma REF201, we will be verifying that the basic tile layout in the figure is correct. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -603,6 +726,13 @@
 
 **位置**：The period map > Markings of Kulikov surfaces　**节路径**：[12, 14]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 2 句 | `s291` |  | The notion of a marking naturally extends to equisingular families MATH571 of Kulikov surfaces using local systems. |
+| 之前第 1 句 | `s292` |  | We can now define the period map: |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s293` | premise (前提) | ✅ | Let MATH572 be a family of marked MATH573-semistable Kulikov surfaces. |
@@ -621,6 +751,12 @@
 
 **位置**：Constructions > Nesting of Yoccoz pieces.　**节路径**：[10, 18]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之后第 2 句 | `s277` |  | Lyapunov exponent. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s275` | other (未定) | ✅ | If a component of the domain of MATH620 is contained in MATH621, the domain of univalent extension onto MATH622 mentioned in Proposition REF119 is disjoint from the external ray which lands at MATH623. |
@@ -631,6 +767,12 @@
 ### 18. 2305.02246 · `le-homoclinic` · assertion
 
 **位置**：Existence of a suitable open subset in End_d^k > Higher dimensions and degrees　**节路径**：[26, 29]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 1 句 | `s1287` |  | As a consequence, generically MATH3777 has plenty of homoclinic points. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -652,6 +794,18 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s48` |  | We establish this result using a particular description of the Feichtinger algebra, see REF25, and a similar continuity result for MATH81 already proved in REF27, see REF26. |
+| 之前第 4 句 | `s49` |  | To give examples of applications of REF28 to groups other than MATH82, we introduce a class of groups which we call higher dimensional MATH83-adeles. |
+| 之前第 3 句 | `s50` |  | These groups are built from a global field MATH84, a set MATH85 of finite places on MATH86 and a natural number MATH87. |
+| 之前第 2 句 | `s51` |  | If MATH88 is the set of all finite places on MATH89 and MATH90, one recovers the usual adele ring of MATH91, and if MATH92 and MATH93, one recovers MATH94. |
+| 之前第 1 句 | `s52` |  | We apply REF29 to all of these groups when MATH95, and the following is the statement for the higher dimensional full adele ring over the rationals: |
+| 之后第 1 句 | `s56` |  | Our second main goal is to link the deformation result in REF31 to The Balian-Low theorem for locally compact abelian groups. |
+| 之后第 2 句 | `s57` |  | In the Euclidean setting, the Balian-Low theorem is a cornerstone of time-frequency analysis, and concerns the nonexistence of well-localized Gabor frames at the critical density. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s53` | premise (前提) | ✅ | Let MATH96 denote the rational adele ring, and identify MATH97 with its diagonal copy inside MATH98 (see REF30). |
@@ -664,6 +818,16 @@
 ### 20. 2211.08409 · `prop:foamRelations` · assertion
 
 **位置**：Generalities on colored \mathfrak{sl}(N) homology > Foam evaluation and MOY calculus　**节路径**：[9, 12]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 3 句 | `s272` |  | We record some local relations for foams. |
+| 之前第 2 句 | `s273` |  | These are relations on morphisms in MATH684 where the web-boundary MATH685 depends on the given relation. |
+| 之前第 1 句 | `s274` |  | Most of these relations are drawn from REF77, though some are drawn from REF78 and require checking that they hold equivariantly, which is done in REF79. |
+| 之后第 1 句 | `s290` |  | Let MATH717 be integers satisfying MATH718 and MATH719, and consider the web MATH720 and the foam MATH721 given in Figure REF81. |
+| 之后第 2 句 | `s291` |  | Note that MATH722 is independent of MATH723. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -710,6 +874,18 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s39` |  | In the general context of a locally compact abelian group MATH60, there is a natural topology on the automorphism group MATH61, called the Braconnier topology. |
+| 之前第 4 句 | `s40` |  | First introduced by Braconnier in REF19, it is a topology defined in such a way that the operations of composition and taking inverses of automorphisms are continuous. |
+| 之前第 3 句 | `s41` |  | Thus, MATH62 itself becomes a topological group. |
+| 之前第 2 句 | `s42` |  | In specific situations, the Braconnier topology coincides with the topology one would expect-in particular, MATH63 as topological groups. |
+| 之前第 1 句 | `s43` |  | Our first result is a generalization of the result of Feichtinger and Kaiblinger (REF20), and states that in the setting of a locally compact abelian group MATH64, we can replace MATH65 with the group MATH66, equipped with the Braconnier topology: |
+| 之后第 1 句 | `s46` |  | Our main tools are the duality theory for uniform Gabor frames on LCA groups REF21, continuity of various maps between the Feichtinger algebra of different groups REF22, and the existence of dual windows in the Feichtinger algebra REF23. |
+| 之后第 2 句 | `s47` |  | At the heart of our approach is the continuity of dilation on MATH79 by automorphisms from MATH80, see REF24. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s44` | premise (前提) | ✅ | Let MATH67 be a locally compact abelian group, let MATH68 be a lattice in MATH69 and let MATH70. |
@@ -723,6 +899,18 @@
 **位置**：Introduction > Statement of the main results　**节路径**：[1, 2]　**断言**：True
 
 **在引言里**；`restated_by`: —
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s74` |  | We consider weak solutions MATH89 of the the second order equation REF48, and we describe the structure of the zero level set MATH90. |
+| 之前第 4 句 | `s75` |  | By standard elliptic regularity, any weak solution is of class MATH91 for every MATH92. |
+| 之前第 3 句 | `s76` |  | If MATH93, then weak solutions are in fact classical MATH94 solutions, but since we shall address simultaneously also the case MATH95 we will never use this fact. |
+| 之前第 2 句 | `s77` | 是 | From now on, we simply write "solution" insted of "weak solution", for the sake of brevity. |
+| 之前第 1 句 | `s78` | 是 | We define the regular part MATH96 and the singular part MATH97 by MATH98; MATH99 is in fact locally a MATH100 MATH101-dimensional hypersurface by the implicit function theorem. |
+| 之后第 1 句 | `s82` |  | Here and in what follows, for MATH110 and MATH111, we let MATH112, where MATH113 is the ball of center MATH114 and radius MATH115. |
+| 之后第 2 句 | `s83` |  | In the frequent case MATH116, we simply write MATH117 and MATH118 for the sake of brevity. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -758,6 +946,18 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s8` |  | An initial observation is that one can connect sum a given slice disc with any 2-knot, to obtain infinitely many mutually non-isotopic slice discs for every slice knot, as can be seen by considering the fundamental group of the exterior. |
+| 之前第 4 句 | `s9` |  | We therefore restrict to slice discs MATH14 for which MATH15 is a fixed group. |
+| 之前第 3 句 | `s10` |  | We also add a technical homotopy ribbon condition on our discs by requiring that the inclusion map MATH16 induces a surjection MATH17. |
+| 之前第 2 句 | `s11` |  | A knot is homotopy ribbon if it admits such a homotopy ribbon disc. |
+| 之前第 1 句 | `s12` |  | The (open) topological ribbon-slice conjecture asserts that every slice knot is homotopy ribbon. |
+| 之后第 1 句 | `s15` |  | We consider two cases: the infinite cyclic group MATH24 and the Baumslag-Solitar group MATH25, where the generator MATH26 of MATH27 acts on MATH28 via multiplication by MATH29. |
+| 之后第 2 句 | `s16` |  | Since both of these groups are solvable, and hence good in the sense of Freedman, topological surgery in dimension MATH30 and the 5-dimensional MATH31-cobordism theorem can be applied to classify MATH32-homotopy ribbon discs. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s13` | premise (前提) | ✅ | Given a group MATH18, a homotopy ribbon disc MATH19 is MATH20-homotopy ribbon if MATH21. |
@@ -779,6 +979,16 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s93` |  | Under general conditions on MATH232 that are satisfied if MATH233 is a product of unitary groups, Gugenheim and May REF39 prove that this spectral sequence degenerates and MATH234 as graded abelian groups. |
+| 之前第 4 句 | `s94` |  | The bigrading on MATH235 is collapsed to a single grading by declaring that the summand in bidegree MATH236 lies in total degree MATH237. |
+| 之前第 3 句 | `s95` |  | If MATH238 is a bigraded abelian group whose direct summand in MATH239-bidegree MATH240 is MATH241, then define MATH242 by MATH243. |
+| 之后第 1 句 | `s101` |  | The partial flag manifold MATH261 is the homogeneous space MATH262 where MATH263 is the subgroup MATH264 consisting of block diagonal matrices. |
+| 之后第 2 句 | `s102` |  | Because MATH265 and MATH266 have the same rank, a theorem of Borel REF40 implies that MATH267 is concentrated in MATH268-grading zero, so Propositions REF41 and REF42 are directly analogous. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s98` | premise (前提) | ✅ | Let MATH251 be the positive Hopf link with components labeled MATH252. |
@@ -793,6 +1003,18 @@
 **位置**：Introduction　**节路径**：[1]　**断言**：True
 
 **在引言里**；`restated_by`: —
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s81` |  | The association MATH158 defines the (holomorphic) Borel embedding MATH159. |
+| 之前第 4 句 | `s82` |  | There is also an antiholomorphic embedding MATH160 defined using MATH161. |
+| 之前第 3 句 | `s83` | 是 | Fix any prime MATH162, and MATH163 a place of the reflex field MATH164. |
+| 之前第 2 句 | `s84` | 是 | Denote by MATH165 the rigid-analytic variety, or rather the adic space, corresponding to MATH166, and similarly for MATH167. |
+| 之前第 1 句 | `s85` |  | Our first main result refines the theory behind the Hodge-Tate period map from REF55, which can be regarded as a MATH168-adic version of the (antiholomorphic) Borel embedding. |
+| 之后第 1 句 | `s89` |  | Moreover, we prove a result saying that all semisimple automorphic vector bundles come via pullback along MATH174. |
+| 之后第 2 句 | `s90` |  | The idea here is to chase Hodge tensors through all constructions, which is possible by using Deligne's results that they are absolute Hodge, REF57, (and also satisfy a compatibility under the MATH175-adic comparison isomorphism, REF58), and the results on relative MATH176-adic Hodge theory of REF60. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -824,6 +1046,16 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s66` |  | The proof goes by induction on the height of such trees, and uses a group-theoretic argument about permutational wreath products for the induction step (see REF42). |
+| 之前第 4 句 | `s67` |  | REF43 translates to the following statement about root-kaleidoscopic groups. |
+| 之前第 1 句 | `s70` |  | Using this theorem, together with the techniques from REF46 and REF47, we obtain the following, from which Theorem REF45 can be deduced as a consequence. |
+| 之后第 1 句 | `s74` |  | In order to obtain a more concrete description of the Samuel compactification, we develop model-theoretic framework to represent it as an appropriate type space. |
+| 之后第 2 句 | `s75` |  | It encompasses the relational expansions, which are used in REF48 to describe metrizable UMFs of automorphism groups. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s71` | premise (前提) | ✅ | Let MATH126 be a transitive permutation group and let MATH127. |
@@ -848,6 +1080,18 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s5` |  | The classical division problem is to find holomorphic functions MATH10 such that MATH11. |
+| 之前第 4 句 | `s6` |  | To determine the condition under which a solution exists for the division problem is an important question in several complex variables. |
+| 之前第 3 句 | `s7` |  | It is obtained by Oka REF1 that for any holomorphic function MATH12 which is locally in the ideal generated by MATH13 MATH14, the classical division problem is always solvable on pseudoconvex domains. |
+| 之前第 2 句 | `s8` |  | It is natural to consider the division problem with MATH15 estimates. |
+| 之前第 1 句 | `s9` |  | Skoda REF2 established the following well-known result, now referred to as the Skoda MATH16 division theorem, which can be regarded as the MATH17 version of Oka's division theorem. |
+| 之后第 1 句 | `s12` |  | The Skoda MATH33 division theorem is important in several complex variables, complex analytic and algebraic geometry. |
+| 之后第 2 句 | `s13` |  | It is the main ingredient of the Briançon-Skoda theorem REF3. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s10` | premise (前提) | ✅ | Let MATH18 be a pseudoconvex domain. |
@@ -866,6 +1110,14 @@
 **位置**：Introduction > Analytic varieties > The "étale-to-de Rham" C_{\operatorname{dR} } and C_{\operatorname{st} } conjectures for dagger varieties　**节路径**：[1, 3, 5]　**断言**：False
 
 **在引言里**；`restated_by`: —
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 3 句 | `s67` |  | The previous conjecture uses Galois action to recover de Rham and Hyodo-Kato cohomologies from pro-étale cohomology. |
+| 之前第 2 句 | `s68` |  | If MATH167 is defined over MATH168, there is no Galois action anymore but one can use the VS structure alluded to above to recover part of the structure. |
+| 之前第 1 句 | `s69` |  | This leads to the following conjecture: |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -892,6 +1144,18 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s74` |  | We conjecture that this term can be replaced by MATH149 for any constant MATH150, assuming MATH151. |
+| 之前第 4 句 | `s75` |  | See Proposition REF38 for a step in this direction. |
+| 之前第 3 句 | `s76` |  | Using our general structure theorem, we solve the Turán problems for expansion for several families of forbidden hypergraphs. |
+| 之前第 2 句 | `s77` |  | Here, instead of considering each problem (i.e., each forbidden hypergraph) separately as was done in previous works, we focus on the structure of the extremal solutions, and obtain a characterization of all forbidden hypergraphs MATH152 for which the extremal example is a specific family, in terms of intrinsic properties of the hypergraph MATH153. |
+| 之前第 1 句 | `s78` |  | The extremal examples we chose to consider are those which appear in many of the extensively studied Turán problems for expansion - in particular, the problems mentioned above. |
+| 之后第 1 句 | `s81` |  | Our first exact result is a complete characterization of the forbidden hypergraphs MATH163 for which the extremal family is a MATH164-star. |
+| 之后第 2 句 | `s82` |  | It is clear that in order for the MATH165-star to be extremal, it is necessary that the MATH166-star is free of MATH167 and that any family that properly contains a MATH168-star contains a copy of MATH169. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s79` | other (未定) | ✅ | For MATH154 such that MATH155, the MATH156-star is the family MATH157, for some specific MATH158. |
@@ -906,6 +1170,15 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s21` |  | In higher dimensions, we can also prove a Hessian estimate for solutions with an additional dynamic semi-convexity condition. |
+| 之前第 1 句 | `s25` |  | One application of the above a priori interior Hessian estimates is the interior regularity for viscosity solutions to MATH54 in dimension 4. |
+| 之后第 1 句 | `s29` |  | Let us briefly review the ideas for establishing Hessian estimates for the MATH63-Hessian equations so far. |
+| 之后第 2 句 | `s30` |  | In two dimensional case, Heinz REF14 derived the Hessian estimate for MATH64 via isothermal coordinates. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s26` | premise (前提) | ✅ | Let MATH55 be a continuous viscosity solution to MATH56 on MATH57 with MATH58 in the viscosity sense. |
@@ -918,6 +1191,16 @@
 ### 31. 2310.05756 · `k=1case` · assertion
 
 **位置**：Lusternik-Schnirelman argument > The case k=1　**节路径**：[8, 9]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 3 句 | `s356` |  | If MATH757, Theorem REF144 furnishes a continuous path MATH758 in MATH759 from the midpoint of the left side of the parameter space MATH760 to the midpoint of the right side MATH761. |
+| 之前第 2 句 | `s357` |  | Such a path is homotopic to the horizontal path MATH762 given by MATH763 for MATH764. |
+| 之前第 1 句 | `s358` |  | Thus we obtain a stronger conclusion: |
+| 之后第 1 句 | `s360` |  | In this section, inspired by ideas of Hatcher-Ivanov (REF145, REF146) we deform a family of embeddings that is close in the varifold topology to MATH771 to a family that is close to MATH772 in the Hausdorff topology. |
+| 之后第 2 句 | `s361` |  | This is accomplished by parametrically retracting filigree REF13 or "hair" that protrudes outside of the small tubular neighborhood of a minimal surface. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -945,6 +1228,14 @@
 ### 32. 1905.12404 · `lemma:recoverParEndalgebra` · assertion
 
 **位置**：Isomorphisms between moduli spaces of parabolic vector bundles　**节路径**：[7]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 3 句 | `s1390` |  | Using the computation in REF174, we know that MATH3724 is generated by inner automorphisms and the map MATH3725. |
+| 之前第 2 句 | `s1391` |  | Therefore, we conclude that MATH3726. |
+| 之前第 1 句 | `s1392` |  | Thus, up to product by a morphism MATH3727, MATH3728 is an isomorphism of MATH3729-torsors, i.e., it is an automorphism of Lie algebra bundles. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -981,6 +1272,18 @@
 
 **位置**：Toeplitz operators > Boutet de Monvel's theorem　**节路径**：[35, 36]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s644` |  | Thus, MATH1498 is a contact form on MATH1499. |
+| 之前第 4 句 | `s645` |  | The Hardy space MATH1500 is the space of MATH1501-functions on MATH1502 that extend to a holomorphic function on MATH1503. |
+| 之前第 3 句 | `s646` |  | The Szegö projection MATH1504 is the orthogonal projection MATH1505 |
+| 之前第 2 句 | `s647` |  | For a continuous map MATH1506, let MATH1507 be the corresponding multiplication operator on MATH1508. |
+| 之前第 1 句 | `s648` |  | The Toeplitz operator MATH1509 is the composition of MATH1510 with MATH1511, MATH1512 MATH1513 is a bounded Fredholm operator. |
+| 之后第 1 句 | `s650` |  | Here MATH1515 is oriented as the boundary of MATH1516 by the `outward normal first' convention: a frame of tangent vectors MATH1517 on MATH1518 is positively oriented if MATH1519 is positively oriented on MATH1520, where MATH1521 is an outward pointing normal vector, MATH1522. |
+| 之后第 2 句 | `s651` |  | Equivalently, the volume form MATH1523 on MATH1524 is positively oriented. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s649` | other (未定) | ✅ | [Boutet de Monvel REF124] MATH1514 |
@@ -1007,6 +1310,16 @@
 ### 34. 2005.02821 · `factorisation` · assertion
 
 **位置**：Complexification of G > \lambda -Complexification of a Locally Compact Group　**节路径**：[3, 5]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s237` | 是 | We write MATH739 for the set of MATH740-vectors for MATH741. |
+| 之前第 4 句 | `s238` |  | For MATH742 we define the operator MATH743 with domain MATH744 by MATH745 |
+| 之前第 3 句 | `s239` |  | It is known that MATH746 is essentially self-adjoint. |
+| 之前第 2 句 | `s240` | 是 | We denote its self-adjoint closure by MATH747 which is the infinitesimal generator of the strongly continuous one-parameter unitary group MATH748, i.e. |
+| 之前第 1 句 | `s241` |  | MATH749. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1072,6 +1385,16 @@
 
 **位置**：Basic transformations for quasi-parabolic vector bundles　**节路径**：[5]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s691` |  | By construction, for every MATH1796 and every MATH1797 MATH1798 |
+| 之前第 4 句 | `s692` |  | In particular, for MATH1799, one gets MATH1800 |
+| 之前第 3 句 | `s693` |  | Therefore MATH1801 is the underlying vector bundle of MATH1802. |
+| 之前第 2 句 | `s694` |  | A similar computation shows that, in fact MATH1803 as quasi-parabolic vector bundles. |
+| 之前第 1 句 | `s695` | 是 | Let us prove that for each admissible choice of MATH1804, the right hand side is a stable parabolic vector bundle. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s696` | premise (前提) | ✅ | Let MATH1805 be a (semi)-stable parabolic vector bundle with system of weights MATH1806, and let MATH1807 be a parabolic line bundle with system of weights MATH1808. |
@@ -1107,6 +1430,13 @@
 
 **位置**：Technical lemmata　**节路径**：[13]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 1 句 | `s719` |  | We conclude this section with a general abstract lemma due to Simon REF395 (see also REF396): |
+| 之后第 1 句 | `s724` |  | In this section we recall a classical and simple a priori estimate on the MATH1892 norm of solutions when MATH1893 grows at infinity faster than a linear function with slope given by the first eigenvalue of the Laplacian. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s720` | premise (前提) | ✅ | Let MATH1877 and MATH1878. |
@@ -1120,6 +1450,13 @@
 ### 39. 2010.02884 · `corollary#261` · assertion
 
 **位置**：Appendix. Holomorphic closure of the Fréchet algebra \Symb　**节路径**：[43]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之后第 1 句 | `s883` |  | For the Frechet algebra MATH2059, the topological MATH2060-theory is defined as MATH2061 where MATH2062 is the topological group obtained as the direct limit MATH2063. |
+| 之后第 2 句 | `s884` |  | We have (see REF175*III. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1144,6 +1481,16 @@
 
 **位置**：Linear Gray rewriting modulo > Coherence modulo from convergence modulo　**节路径**：[34, 35]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s435` |  | Morphisms in MATH591 are depicted with unoriented wiggly lines MATH592 (or MATH593). |
+| 之前第 4 句 | `s436` |  | Unspecified morphisms MATH594 (resp.MATH595) indicate the mere existence of a morphism in MATH596 (resp.in MATH597) between MATH598 and MATH599. |
+| 之前第 3 句 | `s437` |  | Note the use of subscripts to specify the category, used extensively in what follows. |
+| 之后第 1 句 | `s442` |  | An MATH616\nobreakdash-branching is a pair MATH617 with MATH618 and MATH619. |
+| 之后第 2 句 | `s443` |  | An MATH620\nobreakdash-confluence is a pair MATH621 with MATH622 and MATH623. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s440` | premise (前提) | ✅ | Let MATH607 be a groupoid and MATH608 wide subgroupoids of MATH609. |
@@ -1155,6 +1502,14 @@
 ### 41. 1707.02643 · `prop: unbalanced matching lemma` · assertion
 
 **位置**：Families that are cross free of a matching > The bootstrapping lemma　**节路径**：[21, 27]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 3 句 | `s655` |  | We now turn to Step 3 of the proof. |
+| 之前第 2 句 | `s656` |  | In this subsection we present Step 3(a) - the bootstrapping lemma which asserts that if some families MATH1364 are cross free of a matching and MATH1365 are `very large', then MATH1366 must be `very small'. |
+| 之前第 1 句 | `s657` |  | Our proof relies on a coupling argument which is similar to the argument we used in the proof of Claim REF232. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1191,6 +1546,12 @@
 ### 43. 1703.07443 · `comparison_of_volume` · assertion
 
 **位置**：Comparison of volumes　**节路径**：[4]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之后第 2 句 | `s204` |  | None of the above inequalities are equalities in general. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1263,6 +1624,14 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s78` |  | Theorem REF33 allows us to improve these results by removing the homogeneity hypothesis and obtain the following. |
+| 之后第 1 句 | `s86` |  | To prove our results we rely upon recent developments from the theory of real-valued valuations, which will be recalled in Section REF34 for the reader's convenience. |
+| 之后第 2 句 | `s87` |  | In addition, we need to develop new techniques, since our assumption of satisfying (VC) is of a different nature than typical covariance or contravariance with respect to some subgroup of MATH122. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s83` | premise (前提) | ✅ | Let MATH111. |
@@ -1290,6 +1659,12 @@
 
 **位置**：Auxiliary anatomical lemmas　**节路径**：[7]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 2 句 | `s140` |  | For non-generic pairs of integers, we use the following estimate. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s142` | premise (前提) | ✅ | Let MATH299 and write MATH300 for the MATH301-th divisor function. |
@@ -1301,6 +1676,18 @@
 ### 46. 2004.00523 · `prop:monodromy_free` · assertion
 
 **位置**：Construction of E_0(\mathbb{L},k_s) for \mathbb{L} \in \mathscr{S}　**节路径**：[14]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s323` |  | To correct the gluing, we introduce three automorphisms. |
+| 之前第 4 句 | `s324` |  | For MATH798, we consider MATH799, while for MATH800, we consider MATH801. |
+| 之前第 3 句 | `s325` |  | The factors MATH802 are written in terms of the frame of MATH803 on MATH804. |
+| 之前第 2 句 | `s326` | 是 | Let MATH805. |
+| 之前第 1 句 | `s327` |  | Then a straightforward computation gives the following |
+| 之后第 1 句 | `s330` |  | Hence we obtain a rank 2 toric vector bundle MATH808 on MATH809 (for MATH810). |
+| 之后第 2 句 | `s331` |  | The mysterious constants MATH811's are indeed irrelevant to the holomorphic structure. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1336,6 +1723,18 @@
 ### 47. 2310.05756 · `minmax` · assertion
 
 **位置**：Min-max theorem　**节路径**：[6]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s197` | 是 | We define the min-max width as MATH351. |
+| 之前第 4 句 | `s198` |  | A minimizing sequence is a sequence of sweepouts MATH352 with MATH353. |
+| 之前第 3 句 | `s199` |  | Given a minimizing sequence, a min-max sequence is a sequence MATH354 (for some MATH355) with the property that MATH356. |
+| 之前第 2 句 | `s200` |  | The main point of the min-max theory is that if the homotopy class MATH357 is non-trivial, then some min-max sequence converges in a weak sense to a minimal surface. |
+| 之前第 1 句 | `s201` |  | In particular we have the following: |
+| 之后第 1 句 | `s208` |  | The existence result is due to Simon-Smith REF96 (see REF97 for an exposition when MATH384, and the appendix of REF99 for the extension to several parameters). |
+| 之后第 2 句 | `s209` |  | The latter two statements under the assumption that the sweepouts are separating were proved recently by Wang-Zhou (Theorem 7.2 in REF100). |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1389,6 +1788,16 @@
 
 **位置**：Rigidity > Generic Fock modules and differential equations　**节路径**：[17, 20]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s872` |  | Thus MATH3057 descends to a well-defined linear map on MATH3058, which then restricts to a map MATH3059. |
+| 之前第 4 句 | `s873` |  | If we apply this map to the relation REF426, multiply by MATH3060 for some function MATH3061, use the MATH3062-derivative property for intertwining operators and the product rule, and then divide by MATH3063, we get: |
+| 之前第 2 句 | `s875` |  | Since all the coefficient rational functions MATH3078 in this theorem are analytic at MATH3079, the differential equation has a regular singular point at MATH3080. |
+| 之前第 1 句 | `s876` |  | We will apply the theorem to MATH3081 and MATH3082 to prove Theorem REF427; we will also use the following result from the theory of ordinary differential equations (see for example REF428 for a proof): |
+| 之后第 1 句 | `s880` |  | We can now complete the proof of Theorem REF429: |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s877` | premise (前提) | ✅ | Consider a regular-singular-point differential equation with parameter MATH3083, MATH3084, where the coefficient functions MATH3085 are analytic on MATH3086 for MATH3087 a non-empty open set of MATH3088 and MATH3089 the open ball of radius MATH3090 centered at MATH3091. |
@@ -1408,6 +1817,16 @@
 ### 49. 2202.05496 · `prop:Verma_structure` · assertion
 
 **位置**：Preliminaries > The Virasoro algebra at central charge c_{p,1}　**节路径**：[6, 8]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s207` |  | Non-zero (necessarily injective) homomorphisms between reducible Verma modules MATH618 are completely described by the following embedding diagrams (see for example REF129): |
+| 之前第 2 句 | `s210` |  | For each MATH625 and MATH626, every non-zero submodule of MATH627 is generated by its singular vectors, that is, its MATH628-eigenvectors which are annihilated by MATH629 for MATH630 (see REF130). |
+| 之前第 1 句 | `s211` |  | Since a singular vector of conformal weight MATH631 in MATH632 induces a non-zero MATH633-module homomorphism MATH634, we can thus make the following observations based on the above embedding diagrams: |
+| 之后第 1 句 | `s215` |  | Taking MATH642, the maximal proper submodule of MATH643 is generated by the singular vector MATH644, and the irreducible quotient MATH645 is a vertex operator algebra with vacuum MATH646 and conformal vector MATH647 REF131. |
+| 之后第 2 句 | `s216` |  | We use MATH648 to denote MATH649 considered as a vertex operator algebra. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1432,6 +1851,16 @@
 
 **位置**：Primality of orthogeodesics > Model surfaces, the general case　**节路径**：[9, 13]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s337` |  | The proof of both propositions will use model surfaces. |
+| 之前第 4 句 | `s338` |  | Why there is a difference between the two propositions is straightforward however: an oriented orthogeodesic and its opposite define the same immersed pair of pants which in turn define the partial order. |
+| 之前第 3 句 | `s339` |  | Hence, the only way to differentiate between them is if they have a different boundary element they leave from. |
+| 之前第 2 句 | `s340` |  | Given a topological surface MATH524, homeomorphic to MATH525 and of negative Euler characteristic, we define a MATH526-model surface MATH527 to be a hyperbolic surface with all ordered boundary elements realized as cone points of angles MATH528 provided such a surface exists. |
+| 之前第 1 句 | `s341` |  | Note that if MATH529, then the corresponding boundary element of MATH530 is a cusp. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s342` | premise (前提) | ✅ | Let MATH531 and MATH532 be a choices of model surface MATH533 and let MATH534 be a homotopy class of path with end points on boundary elements. |
@@ -1443,6 +1872,12 @@
 ### 51. 2005.02821 · `spectrum` · assertion
 
 **位置**：{The spectrum of Beurling-Fourier algebra and complexification} > Point-spectrum Correspondence　**节路径**：[6, 7]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 1 句 | `s358` |  | We remark that the above corollary is also clear from the discussion after the proof of Proposition REF101. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1470,6 +1905,18 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s76` |  | Hauswirth, Hélein, and Pacard called MATH124 an exceptional domain if there is MATH125 satisfying REF65 and MATH126. |
+| 之前第 4 句 | `s77` |  | A classification of exceptional domains in the plane whose boundary has a finite number of components was obtained by Traizet REF66. |
+| 之前第 3 句 | `s78` |  | Using this classification, Jerison and Kamburov REF67 analyzed the structure of one-phase free boundaries in the plane. |
+| 之前第 2 句 | `s79` |  | Their result, though probably requiring non-trivial adaptations, could potentially justify the previous formal limit as MATH127, provided the solution is known to exist. |
+| 之前第 1 句 | `s80` |  | Our main result is the following. |
+| 之后第 1 句 | `s85` |  | The method developed in this paper is constructive and does not rely on conformal maps, although complex variables do play an important role in the analysis of some building blocks. |
+| 之后第 2 句 | `s86` |  | There are a variety of directions in which Theorem REF69 might be generalized. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s81` | premise (前提) | ✅ | Assume that MATH128 and MATH129. |
@@ -1495,6 +1942,17 @@
 ### 53. 2110.07080 · `lem5.2` · assertion
 
 **位置**：A toric complete intersection family　**节路径**：[5]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s324` | 是 | Let MATH596 be a smooth point near the boundary point MATH597, and denote by MATH598 the monodromy operators on MATH599 given by small loops (based at MATH600) about MATH601 and MATH602. |
+| 之前第 4 句 | `s325` |  | According to REF82, there is an ordered integral (symplectic) basis MATH603 in terms of which the (dual) intersection matrix is given by MATH604, and the monodromy operators become MATH605. |
+| 之前第 3 句 | `s326` |  | The discriminant locus MATH606 touches each coordinate line at a fifth-order tangent point, which provides an MATH607 singularity. |
+| 之前第 2 句 | `s327` |  | Resolving any one of these singularities by blowing up MATH608 times, we obtain a sequence of exceptional divisors MATH609, MATH610. |
+| 之前第 1 句 | `s328` |  | By REF83, the monodromy matrix corresponding to MATH611 is given by: MATH612 |
+| 之后第 2 句 | `s331` |  | By the above lemma, it is enough to consider MATH615 for the purpose of computing monodromy logarithms of all MATH616. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1526,6 +1984,16 @@
 ### 55. 2103.00377 · `lem:cover-weight` · assertion
 
 **位置**：Modular character triples and the inductive BAW condition > Covering of weights　**节路径**：[7, 10]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s289` |  | Note that MATH768 and denote by MATH769 the associated character in MATH770 which lifts to MATH771. |
+| 之前第 4 句 | `s290` |  | Also note that MATH772 is normal in MATH773. |
+| 之前第 3 句 | `s291` |  | Following Brough-Späth REF88, a weight MATH774 of MATH775 with MATH776 is said to cover MATH777. |
+| 之前第 2 句 | `s292` |  | In addition, there are some Clifford-like properties for weights between MATH778 and MATH779; see REF89. |
+| 之前第 1 句 | `s293` |  | For later use, we prove the following lemma. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1561,6 +2029,17 @@
 
 **位置**：Background for the proof of the Theorem mainG > {Generalized Reifenberg theorem}　**节路径**：[29, 31]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s462` |  | See Theorem 3.3 in REF245 for the proof. |
+| 之前第 3 句 | `s464` |  | We also need the following discrete version of Reifenberg's theorem. |
+| 之前第 2 句 | `s465` |  | Here we assume the set MATH971 to be a discrete subset of MATH972 such that the balls MATH973 are pairwise disjoint balls where MATH974. |
+| 之前第 1 句 | `s466` | 是 | Define MATH975. |
+| 之后第 1 句 | `s468` |  | See Theorem 3.4 in REF246 for the proof. |
+| 之后第 2 句 | `s469` |  | In this subsection we state the MATH982-approximation theorem which together with a covering argument, are the main ingredients of the proof of Theorem REF247. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s467` | other (未定) | ✅ | There exist dimensional constant MATH976 and MATH977 such that if MATH978 satisfies MATH979 for all MATH980, then we have MATH981. |
@@ -1586,6 +2065,16 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s50` |  | Hence, as a consequence of Lemma REF47(i), in this situation the notion of stability is independent of the particular representative chosen for MATH85. |
+| 之前第 4 句 | `s51` |  | Our first main result provides a universal interior a priori bound on the MATH86 norm of solutions when MATH87. |
+| 之前第 3 句 | `s52` |  | Actually, in every dimension we can prove also a higher integrability result for the gradient (with respect to the natural energy space MATH88). |
+| 之前第 2 句 | `s53` |  | Since the result is local, we state it in the unit ball. |
+| 之前第 1 句 | `s54` |  | Also, because stable solutions MATH89 can be approximated by smooth ones (at least when MATH90 and MATH91 is convex; see REF48), we shall state the result as an a priori bound assuming that MATH92 is smooth. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s55` | premise (前提) | ✅ | Let MATH93 denote the unit ball of MATH94. |
@@ -1599,6 +2088,17 @@
 ### 58. 2009.03492 · `pro:actionRB` · assertion
 
 **位置**：Rota-Baxter Lie algebroids and Rota-Baxter Lie groupoids > Rota-Baxter Lie algebroids　**节路径**：[11, 12]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s323` | 是 | Let MATH522 be an action of the Rota-Baxter Lie algebra MATH523 on a manifold MATH524. |
+| 之前第 4 句 | `s324` |  | Consider the direct sum bundle MATH525. |
+| 之前第 3 句 | `s325` |  | Then MATH526. |
+| 之前第 2 句 | `s326` |  | There is naturally a Lie algebroid structure on MATH527 whose anchor MATH528 is the projection to MATH529 and whose bracket is determined by MATH530, for all MATH531. |
+| 之前第 1 句 | `s327` |  | Consider the bundle map MATH532 defined by MATH533. |
+| 之后第 1 句 | `s329` |  | The Rota-Baxter algebroid MATH536 will be called the action Rota-Baxter algebroid in the sequel. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1662,6 +2162,16 @@
 
 **位置**：One-parameter degenerations > Kulikov models　**节路径**：[8, 9]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s144` | 是 | Let MATH251 denote the analytic germ of a smooth curve at a point MATH252 and let MATH253. |
+| 之前第 4 句 | `s145` | 是 | Let MATH254 be a family of smooth analytic K3 surfaces. |
+| 之前第 1 句 | `s148` |  | A key result is the theorem of Kulikov REF72 and Persson-Pinkham REF73: |
+| 之后第 1 句 | `s151` |  | Assume for notational convenience that the strata of MATH268 are globally normal crossings. |
+| 之后第 2 句 | `s152` |  | Let MATH269 denote the irreducible components, MATH270 and MATH271 the double curves and triple points, respectively. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s149` | premise (前提) | ✅ | Let MATH262 be a family of analytic K3 surfaces admitting an extension MATH263 for which every component of MATH264 is Kähler. |
@@ -1680,6 +2190,16 @@
 ### 62. 2404.14628 · `thm:variance` · assertion
 
 **位置**：Proof outline　**节路径**：[3]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s46` |  | The fact that the above union is disjoint follows readily from our assumption that MATH109. |
+| 之前第 4 句 | `s47` |  | For the same reason, we restricted the union to MATH110, because otherwise the interval MATH111 does not intersect MATH112. |
+| 之前第 3 句 | `s48` |  | We thus have MATH113, as well as MATH114. |
+| 之前第 2 句 | `s49` |  | As a consequence, MATH115. |
+| 之前第 1 句 | `s50` |  | We shall deduce Theorem REF40 from the following bound on the variance of the random variable MATH116. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1702,6 +2222,13 @@
 ### 63. 1801.01389 · `lm:commT0A` · assertion
 
 **位置**：Analysis of the excitation Hamiltonian J_N > Analysis of e^{-A} H_N e^{A} .　**节路径**：[13, 16]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 4 句 | `s899` |  | In this section, we analyse the action of the cubic exponential on MATH1909. |
+| 之前第 1 句 | `s902` |  | To show the proposition we use the following lemma. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1733,6 +2260,13 @@
 ### 64. 1809.03803 · `thm:4` · assertion
 
 **位置**：Jump estimates for discrete operators of Radon type: general theory　**节路径**：[17]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之后第 1 句 | `s345` |  | Inequality REF229 implies inequalities REF230 and REF231 by appealing to REF232 and the Marcinkiewicz interpolation theorem. |
+| 之后第 2 句 | `s346` |  | From now on, for every MATH812, we shall abbreviate MATH813, MATH814, and MATH815. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1767,6 +2301,12 @@
 
 **位置**：Proof of Proposition newpropindep　**节路径**：[34]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之后第 2 句 | `s622` |  | Finally, we can conclude the proof of Proposition REF264. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s620` | other (未定) | ✅ | Any non-trivial linear combination of the functions MATH1273 is non-zero, i.e., they are linearly independent. |
@@ -1791,6 +2331,18 @@
 
 **位置**：Counting families of fields > Dihedral groups D_p　**节路径**：[9, 11]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s156` |  | Klüners REF83 obtained the lower bound MATH407 predicted by Malle's conjecture REF84. |
+| 之前第 4 句 | `s157` |  | Klüners also showed that Malle's conjectured upper bound MATH408 follows from a special case of the Cohen-Lenstra heuristics REF85, as well as proving REF86 an unconditional upper bound MATH409. |
+| 之前第 3 句 | `s158` |  | This has recently been improved by Cohen and Thorne REF87, based on nontrivial bounds of REF88 for averages of MATH410-torsion over quadratic fields, to MATH411. |
+| 之前第 2 句 | `s159` |  | We require a lower bound that includes a ramification restriction. |
+| 之前第 1 句 | `s160` |  | We let Property MATH412 be the analog of Property MATH413 in which we only count MATH414-fields and with the ramification restriction MATH415 for all tamely ramified primes. |
+| 之后第 1 句 | `s165` |  | Note: here we use the notation MATH431 to denote the MATH432-torsion subgroup of the class group MATH433 of the field MATH434; see e.g. (REF89) for the definition. |
+| 之后第 2 句 | `s166` |  | Next we count degree MATH435 MATH436-fields with a fixed discriminant. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s161` | other (未定) | ✅ | For MATH416 an odd prime, let MATH417 act on the MATH418 vertices of the regular MATH419-gon in the usual way, and let MATH420 count those fields MATH421 with the following ramification restriction MATH422: every rational prime that ramifies tamely in MATH423 has inertia group generated by an element in the conjugacy class MATH424 of reflections. |
@@ -1804,6 +2356,17 @@
 ### 67. 1904.09434 · `theo:30xa,1` · assertion
 
 **位置**：Metric estimates > Estimates on the ray.　**节路径**：[20, 30]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s377` |  | By picking MATH853 as well as MATH854 in estimate (REF156) suitably small for the desired MATH855 and making MATH856 small enough to produce MATH857 correspondingly large to absorb the constants, we get the claim of Step II. |
+| 之前第 4 句 | `s378` |  | Theorem REF157 follows directly from Step II. |
+| 之前第 3 句 | `s379` | 是 | Let MATH858 denote the external ray of MATH859 which lands at MATH860. |
+| 之前第 2 句 | `s380` |  | Use notations MATH861 and MATH862 from the previous section and let MATH863, etc, by the indicator functions. |
+| 之前第 1 句 | `s381` |  | MATH864 is the MATH865-dimensional Lebesgue measure of the plane. |
+| 之后第 1 句 | `s383` |  | Let us start with a lemma. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1820,6 +2383,16 @@
 ### 68. 1902.05321 · `lem:BG` · assertion
 
 **位置**：The surgery programme for slice disc exteriors. > The homotopy type　**节路径**：[9, 10]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s124` |  | Recall that two MATH254-homotopy ribbon discs MATH255 and MATH256 for a knot MATH257 are called compatible if there is an isomorphism MATH258 that satisfies MATH259, where MATH260 denotes the inclusion induced map and MATH261 for MATH262. |
+| 之前第 4 句 | `s125` |  | Such an isomorphism MATH263 will be called a compatible isomorphism. |
+| 之前第 3 句 | `s126` | 是 | Let MATH264 and MATH265 be two MATH266-homotopy ribbon discs for a knot MATH267. |
+| 之前第 2 句 | `s127` |  | The first step in the surgery programme consists of showing that MATH268 and MATH269 have the same homotopy type. |
+| 之前第 1 句 | `s128` |  | To achieve this, we describe the homotopy type of arbitrary MATH270-homotopy ribbon disc exteriors: they are Eilenberg-Maclane spaces MATH271. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1859,6 +2432,17 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s2` |  | For MATH2, the conjecture was first proved in 2019 by Bamler-Kleiner using Ricci flow. |
+| 之前第 4 句 | `s3` |  | In 1959, S. |
+| 之前第 3 句 | `s4` |  | Smale proved that for the round MATH3-sphere MATH4, the inclusion of the isometry group MATH5 into the diffeomorphism group MATH6 is a homotopy equivalence and he conjectured that the analogous result holds for MATH7, that is that MATH8 is a homotopy equivalence. |
+| 之前第 2 句 | `s5` |  | In 1982, A. |
+| 之前第 1 句 | `s6` |  | Hatcher REF16 proved the "Smale conjecture": |
+| 之后第 1 句 | `s8` |  | More generally, the (generalized) Smale conjecture asks |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s7` | other (未定) | ✅ | The inclusion MATH9 is a homotopy equivalence. |
@@ -1869,6 +2453,13 @@
 ### 70. 1502.01141 · `ori on even CY` · assertion
 
 **位置**：Orientability for even dimensional Calabi-Yau　**节路径**：[2]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 2 句 | `s99` |  | We fix a Calabi-Yau MATH206-fold MATH207, and denote the determinant line bundle of a coarse moduli space MATH208 of simple sheaves by MATH209 with MATH210. |
+| 之前第 1 句 | `s100` |  | The Serre duality pairing defines a non-degenerate quadratic form MATH211 on MATH212 and gives a trivialization MATH213. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1890,6 +2481,16 @@
 
 **位置**：An interpolation lemma　**节路径**：[33]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s1281` |  | Observe that for MATH2646, MATH2647 on MATH2648. |
+| 之前第 4 句 | `s1282` |  | Thus, we can write (because MATH2649 by REF1000): MATH2650. |
+| 之前第 3 句 | `s1283` |  | In the last two equalities we used Lemma REF1001. |
+| 之前第 2 句 | `s1284` |  | Together with REF1002, Lemma REF1003, we get REF1004. |
+| 之前第 1 句 | `s1285` |  | We record a proof of the following interpolation inequality: |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s1286` | other (未定) | ✅ | For MATH2651 and MATH2652, we have MATH2653, with MATH2654. |
@@ -1900,6 +2501,16 @@
 ### 72. 1809.03803 · `prop:major-arc-singular` · assertion
 
 **位置**：Applications to operators of Radon type on \mathbb{Z}^d > Condition MF:C and MF:D　**节路径**：[30, 33]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s515` |  | For the multipliers associated with the averaging Radon operators we apply Weyl's inequality REF394 with MATH1154, MATH1155 for MATH1156, and obtain MATH1157, provided that MATH1158. |
+| 之前第 4 句 | `s516` |  | Choosing MATH1159, we obtain MATH1160 with the implicit constant independent of MATH1161. |
+| 之前第 3 句 | `s517` |  | For the multipliers associated with the truncated singular Radon operators, we apply Weyl's inequality REF395 with MATH1162, MATH1163 for MATH1164 and obtain, taking into account REF396 and REF397, that MATH1165, provided that MATH1166. |
+| 之前第 2 句 | `s518` |  | As before, choosing MATH1167, we obtain MATH1168 with the implicit constant independent of MATH1169. |
+| 之前第 1 句 | `s519` |  | In order to prove inequality REF398 from condition REF399 or inequality REF400 from condition REF401, we will appeal to the following proposition. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1921,6 +2532,17 @@
 
 **位置**：Counting families of fields > The alternating groups A_n and proof of Theorem thm_count_G_fields　**节路径**：[9, 18]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s267` |  | The method of proof, in imprecise terms, is as follows. |
+| 之前第 4 句 | `s268` |  | Suppose that MATH783 has Galois group MATH784 over MATH785, resulting in, say, MATH786 different fields with Galois group MATH787 as MATH788 varies over all integral tuples with coordinates at most MATH789 in absolute value. |
+| 之前第 3 句 | `s269` |  | Then by showing that MATH790 typically has Galois group MATH791 and very rarely has Galois group MATH792 (which occurs when the fields provided by MATH793 and MATH794 collide), we will deduce that MATH795 must have produced many different fields to begin with, that is, MATH796 must grow at least like a small power of MATH797. |
+| 之前第 2 句 | `s270` |  | See also REF132 for a hint at a similar philosophy applied to generating infinitely many MATH798-extensions if one such extension is known. |
+| 之前第 1 句 | `s271` |  | In order to put this into action in precise terms, we require a quantitative version of the Hilbert irreducibility theorem, for which we cite REF133: |
+| 之后第 1 句 | `s275` |  | We also require the following key lemma: |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s272` | premise (前提) | ✅ | Suppose MATH799 is an irreducible polynomial with splitting field MATH800 over MATH801 such that MATH802. |
@@ -1934,6 +2556,12 @@
 
 **位置**：Solving the Riemann-Hilbert problem > Asymptotic behavior at infinity　**节路径**：[48, 51]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 1 句 | `s790` |  | Using this lemma, we can study the growth of the functions MATH1528 as MATH1529 tends to infinity. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s791` | premise (前提) | ✅ | Assume the quadratic differential MATH1530 is saddle-free and has only poles of order two. |
@@ -1945,6 +2573,15 @@
 ### 75. 2203.13885 · `i0boundedness` · assertion
 
 **位置**：Invariant subcategories > I_0 -invariants　**节路径**：[16, 17]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 4 句 | `s315` |  | For the proof of Lemma REF97, we will need a related statement adapted to MATH505. |
+| 之前第 3 句 | `s316` |  | Because of the lack of an a priori MATH506-action, we cannot speak directly of MATH507-invariant objects in MATH508. |
+| 之前第 2 句 | `s317` |  | Even if we could, there would be no convolution functor. |
+| 之前第 1 句 | `s318` |  | Instead, as a proxy, we will look at the images of convolutions with MATH509-invariant objects in MATH510. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -1963,6 +2600,16 @@
 **位置**：Introduction　**节路径**：[1]　**断言**：True
 
 **在引言里**；`restated_by`: —
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 3 句 | `s48` |  | Note that a similar result was obtained in REF18 under different approximation assumptions. |
+| 之前第 2 句 | `s49` |  | An interesting situation when the previous results apply is when MATH147 equals a product of tensor powers of several holomorphic line bundles, MATH148, where MATH149, MATH150, are sequences in MATH151 such that MATH152 as MATH153, where MATH154 and MATH155 are given. |
+| 之前第 1 句 | `s50` |  | This means that MATH156 approximate the semiclassical ray MATH157 with a remainder MATH158, as MATH159 (cf.also REF19). |
+| 之后第 1 句 | `s57` |  | We apply Theorem REF20 to study the asymptotic distribution of common zeros of random sequences of MATH185-tuples of sections of MATH186 as MATH187, see REF21 for previous results and references. |
+| 之后第 2 句 | `s58` |  | Let MATH188 be a compact Kähler manifold of dimension MATH189 and let MATH190, MATH191, be a sequence of Hermitian holomorphic line bundles on MATH192. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2001,6 +2648,13 @@
 
 **位置**：Proof of the Erdős-Chvátal Simplex Conjecture for \frac{n}{C} \leq k\leq \frac{d-1}{d}n > Preliminaries　**节路径**：[59, 61]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 2 句 | `s1618` |  | In addition to these previous results, we will need three more propositions. |
+| 之前第 1 句 | `s1619` |  | The first proposition obtains an upper bound on the average of MATH3853-biased measures of MATH3854-wise cross intersecting families, using a simple coupling argument. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s1620` | premise (前提) | ✅ | Let MATH3855 be some integers, and suppose that MATH3856 are MATH3857-wise cross intersecting families. |
@@ -2012,6 +2666,13 @@
 ### 78. 2007.04924 · `eq:groth` · assertion
 
 **位置**：Decategorification of the GIT {\mathcal H} -schober > Duality　**节路径**：[56, 57]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 2 句 | `s671` |  | In this section we will construct a canonical duality isomorphism in MATH1488, MATH1489, where MATH1490 represents the pullback of equivariant KS-data under MATH1491. |
+| 之前第 1 句 | `s672` |  | Concretely, MATH1492 |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2093,6 +2754,18 @@
 
 **位置**：Divisorial contractions in the non-isotropic case　**节路径**：[26]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s828` |  | Moreover, the S-equivalence in REF241 true even if MATH2137 is strictly MATH2138-semistable, so the curves contracted by MATH2139 are in direct correspondence with the curves of S-equivalent objects contracted by MATH2140, where this is the analogous morphism for MATH2141. |
+| 之前第 4 句 | `s829` |  | When MATH2142 proper, that is, MATH2143 for all MATH2144, the codimension of the exceptional locus of MATH2145 is at least two, so the same remains true of MATH2146. |
+| 之前第 3 句 | `s830` |  | When MATH2147, however, this exceptional locus has codimension one and the two moduli spaces MATH2148 are isomorphic. |
+| 之前第 2 句 | `s831` |  | We explore in the next section when this divisor is contracted upon crossing the wall MATH2149. |
+| 之前第 1 句 | `s832` |  | In this section we aim to prove the following result. |
+| 之后第 1 句 | `s836` |  | By Lemma REF242, we know that the locus of strictly MATH2167-semistable objects has codimension one if and only if MATH2168 for some class MATH2169. |
+| 之后第 2 句 | `s837` |  | In particular, this condition must be met if MATH2170 induces a divisorial contraction. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s833` | premise (前提) | ✅ | Assume that the potential wall MATH2150 is non-isotropic. |
@@ -2105,6 +2778,18 @@
 ### 83. 1508.02032 · `est` · assertion
 
 **位置**：The First Branching Law of A_{r,s;s,r}(k_1, k_2) > Matrix Coefficients of \omega(n, n; r,s)　**节路径**：[15, 17]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s567` |  | This will cause no loss of generality. |
+| 之前第 4 句 | `s568` |  | Then as an element in MATH969, MATH970. |
+| 之前第 3 句 | `s569` |  | We have for any MATH971, MATH972. |
+| 之前第 2 句 | `s570` |  | When MATH973, MATH974 is in a compact group. |
+| 之前第 1 句 | `s571` |  | We have MATH975. |
+| 之后第 1 句 | `s577` |  | Proof: Without loss of generality, assume MATH985 and MATH986. |
+| 之后第 2 句 | `s578` |  | This will cause no problem with the estimates of matrix coefficients. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2147,6 +2832,18 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s51` | 是 | Recall that an endomorphism MATH96 is called MATH97-polarized for some MATH98, if there is an ample line bundle MATH99 such that MATH100. |
+| 之前第 4 句 | `s52` |  | For example, if MATH101, the MATH102-Frobenius is MATH103-polarized. |
+| 之前第 3 句 | `s53` |  | If MATH104 is MATH105-polarized, then MATH106 for MATH107. |
+| 之前第 2 句 | `s54` |  | So all polarized endomorphisms are straight. |
+| 之前第 1 句 | `s55` |  | By Theorem REF24, we get the following consequence. |
+| 之后第 1 句 | `s58` |  | This result generalizes Deligne's theorem REF27, which proves Weil's Riemann Hypothesis, for any straight endomorphisms. |
+| 之后第 2 句 | `s59` |  | However, Deligne's theorem REF28 plays a key role in our proof of Theorem REF25 (hence Corollary REF26). |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s56` | premise (前提) | ✅ | Assume that MATH108 is a MATH109-straight endomorphism for some MATH110. |
@@ -2174,6 +2871,16 @@
 
 **位置**：The Smale conjecture in lens spaces > Space of minimal tori in lens spaces　**节路径**：[2, 3]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s94` |  | The quotient MATH137 denotes the space of unoriented and unparameterized images of MATH138 under MATH139. |
+| 之前第 4 句 | `s95` |  | Similarly MATH140 denotes the space of oriented but unparameterized images of MATH141 under isometries. |
+| 之前第 3 句 | `s96` |  | We need the following classification for minimal tori in lens spaces due to Brendle REF68. |
+| 之前第 2 句 | `s97` | 是 | Let MATH142 denote the projection map. |
+| 之前第 1 句 | `s98` |  | We have: |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s99` | other (未定) | ✅ | If MATH143 is an embedded minimal torus in round MATH144 then MATH145 for some Clifford torus MATH146 in MATH147. |
@@ -2194,6 +2901,17 @@
 
 **位置**：Tile odometers > Basic definitions　**节路径**：[22, 23]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s711` |  | When MATH1809 is a sequence of tiles such MATH1810 is a subtile of MATH1811, we call MATH1812 an ancestor tile of MATH1813. |
+| 之前第 4 句 | `s712` |  | Restrictions MATH1814 of odometers to ancestor tiles MATH1815 of MATH1816 are called ancestor odometers of MATH1817. |
+| 之前第 3 句 | `s713` |  | The following lemma asserts that this makes sense: |
+| 之前第 1 句 | `s715` |  | By induction, tile odometers are easily seen to be centrally symmetric: |
+| 之后第 1 句 | `s717` |  | Our main goal in this section is to prove inductively that each circle MATH1830 has an associated tile odometer. |
+| 之后第 2 句 | `s718` |  | (Note that, inductively, the definition immediately gives that tile odometers for a given circle are unique up to odometer translation.) |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s716` | other (未定) | ✅ | If MATH1825 is a tile odometer with domain MATH1826, then MATH1827 with domain MATH1828 is a translation of MATH1829. |
@@ -2211,6 +2929,16 @@
 ### 87. 1504.04132 · `prop:1` · assertion
 
 **位置**：Oscillation seminorm　**节路径**：[3]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s71` |  | It is not difficult to see that every Cauchy sequence has a limit. |
+| 之前第 4 句 | `s72` |  | But, unlike the one-parameter situation, it is not true that every convergent two-parameter sequence must be bounded. |
+| 之前第 3 句 | `s73` |  | To see this it suffices to consider MATH123 |
+| 之前第 2 句 | `s74` |  | This is the main obstacle which prevents the two-parameter supremum norm from being controlled from above by the oscillation seminorm. |
+| 之前第 1 句 | `s75` |  | However, the two-parameter oscillation seminorm is still a very useful object in problems involving pointwise convergence. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2245,6 +2973,15 @@
 
 **位置**：Main result. > Reformulation of the main result in terms of quantum LS paths.　**节路径**：[9, 14]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 2 句 | `s358` | 是 | Let MATH1277 be such that MATH1278, and define MATH1279 as in REF199. |
+| 之前第 1 句 | `s359` |  | The following is a corollary of Theorem REF200. |
+| 之后第 1 句 | `s361` |  | We will give a proof of this corollary in §REF201. |
+| 之后第 2 句 | `s362` |  | Here we apply the formula REF202 in Theorem REF203 to the case that MATH1282 is a minuscule weight, i.e., MATH1283 for all MATH1284; we know that MATH1285 is just a fundamental weight MATH1286 satisfying the condition that MATH1287. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s360` | other (未定) | ✅ | For MATH1280, the following equality holds: MATH1281. |
@@ -2260,6 +2997,12 @@
 ### 90. 1612.09194 · `lm:convolve-bound` · assertion
 
 **位置**：Proof of Proposition newpropindep　**节路径**：[34]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 1 句 | `s599` | 是 | Let MATH1215 denote the Identity (infinite) matrix and let us denote MATH1216, where MATH1217 and MATH1218 |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2293,6 +3036,12 @@
 
 **位置**：Flopping walls　**节路径**：[33]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 1 句 | `s1430` |  | Now we prove the converse to Proposition REF518, namely that if MATH3848 does not fall into any of the above mentioned cases, then MATH3849 is not a genuine wall. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s1431` | premise (前提) | ✅ | Assume that MATH3850 is primitive and that MATH3851 induces neither a divisorial contraction nor a MATH3852-fibration. |
@@ -2313,6 +3062,12 @@
 
 **位置**：The Case of Motivic Homotopy Theory:
  The Motivic Hurewicz Theorem　**节路径**：[5]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之后第 1 句 | `s263` |  | Here REF145 denotes the homotopy object in REF146, and similarly for REF147. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2340,6 +3095,16 @@
 ### 93. 2409.01182 · `lemmaH1` · assertion
 
 **位置**：Modification of the hairpin and linearization　**节路径**：[14]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s675` |  | We use the same sign conventions and orientations described in Section REF537. |
+| 之前第 4 句 | `s676` |  | Then the curvature of the boundary of MATH1496 is given by MATH1497. |
+| 之前第 3 句 | `s677` |  | For the unperturbed case we have a result without assuming even symmetry in MATH1498 of MATH1499, MATH1500, but instead assuming MATH1501, where MATH1502 is arclength. |
+| 之前第 2 句 | `s678` |  | We note that the integrals in REF538 are well defined if MATH1503, MATH1504, by the decay of MATH1505 from Lemma REF539. |
+| 之前第 1 句 | `s679` |  | We also remark that if MATH1506 and MATH1507 are even with respect to MATH1508, then REF540 holds. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2369,6 +3134,12 @@
 
 **位置**：Preliminaries　**节路径**：[2]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 1 句 | `s155` |  | Theorem REF72 was used to establish the next fact. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s156` | other (未定) | ✅ | (REF73) Let MATH532 and MATH533 be smooth algebraic varieties and MATH534 be a normal algebraic variety. |
@@ -2394,6 +3165,16 @@
 
 **位置**：Asymptotic expansion of Bergman kernel > Asymptotics of the scaled operators　**节路径**：[6, 8]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s227` |  | Let MATH679 be the smooth positive function defined by the equation MATH680, with MATH681. |
+| 之前第 4 句 | `s228` |  | For MATH682, MATH683 and MATH684, set MATH685. |
+| 之前第 3 句 | `s229` | 是 | Let MATH686 be an orthonormal basis of MATH687. |
+| 之前第 2 句 | `s230` |  | Then MATH688, form an orthonormal basis of MATH689. |
+| 之前第 1 句 | `s231` |  | Set MATH690. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s232` | other (未定) | ✅ | The following holds as MATH691: MATH692. |
@@ -2409,6 +3190,16 @@
 ### 96. 1904.09434 · `prop:29xp,1` · assertion
 
 **位置**：Metric estimates > Estimates based on the conformal measure.　**节路径**：[20, 25]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s337` |  | Consequences for first entry maps. |
+| 之前第 4 句 | `s338` |  | We will now use these results to obtain an estimate for the domains of first entry maps. |
+| 之前第 3 句 | `s339` |  | Recall how, by Proposition REF140, on every component of its domain the map MATH756 has a univalent extension onto MATH757. |
+| 之前第 2 句 | `s340` |  | By composing that with the first entry map into MATH758, one get a univalent extension onto MATH759 with a further continuation onto MATH760. |
+| 之前第 1 句 | `s341` |  | Recall that MATH761 is used to denote MATH762-dimensional Lebesgue measure of sets in MATH763. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2428,6 +3219,18 @@
 
 **位置**：The random K_4 -free graph H_q^* > Pseudorandomness in H_q^*　**节路径**：[6, 7]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s170` |  | Using the approach in this paper, we can show MATH377 which is effective for MATH378, and is in this sense best possible, since MATH379 has independent sets of size MATH380. |
+| 之前第 4 句 | `s171` |  | The separation of small from medium cliques is key in eliminating the logarithmic factor in Conlon's bound, and this solves a question raised in the concluding remarks of Conlon REF108. |
+| 之前第 3 句 | `s172` |  | For MATH381, the approach in this paper may be used to give a similar lower bound on MATH382. |
+| 之前第 2 句 | `s173` |  | However, for our purposes, it is more convenient to use in MATH383 a lower bound of the form MATH384 in order to prove Theorem REF109. |
+| 之前第 1 句 | `s174` |  | The main result of this section, which essentially says that sets of large quadratic size in MATH385 induce many edges with high probability, is proved using the Hoeffding-Azuma Inequality REF110, which may be stated in the following form: |
+| 之后第 1 句 | `s177` |  | If MATH393 for all MATH394, then the martingale as in Proposition REF111 is called MATH395-Lipschitz. |
+| 之后第 2 句 | `s178` |  | For a set MATH396, it is convenient to define the random variable MATH397. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s175` | other (未定) | ✅ | (Hoeffding-Azuma Inequality) Let MATH386 and MATH387 be reals, and MATH388 be a martingale with MATH389 and MATH390 for all MATH391. |
@@ -2446,6 +3249,16 @@
 ### 98. 2108.12785 · `baco5` · assertion
 
 **位置**：The category \mathscr{BC} > Categorification of height　**节路径**：[17, 31]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s417` |  | If MATH1216 is a BC, set MATH1217 |
+| 之前第 4 句 | `s418` |  | This is a MATH1218-module; hence MATH1219 is a functor from the category MATH1220 to the category of vector spaces over MATH1221. |
+| 之前第 3 句 | `s419` |  | Thanks to the arguments in the proof of Corollary REF147, we also have MATH1222 |
+| 之前第 2 句 | `s420` |  | We recall (see REF148) that we also have MATH1223. |
+| 之前第 1 句 | `s421` |  | This is a MATH1224-module as well. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2497,6 +3310,16 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s48` |  | One of the most powerful uses of a result like REF26 appears in the next three results. |
+| 之前第 4 句 | `s49` |  | They all follow a similar pattern. |
+| 之前第 3 句 | `s50` |  | To study a given moduli space MATH112, we apply a Fourier-Mukai transform MATH113 inducing an isomorphism MATH114, where MATH115 has a more familiar form, say that of a well-understand type of coherent sheaf. |
+| 之前第 2 句 | `s51` |  | Using REF27, we know that there is a birational map MATH116, where MATH117 is now in the so-called Gieseker chamber so that MATH118 is simply the moduli space of stable sheaves of Mukai vector MATH119 and determinant MATH120. |
+| 之前第 1 句 | `s52` |  | An argument exactly along these lines gives the next two results: |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s53` | premise (前提) | ✅ | Let MATH121 be a primitive Mukai vector such that MATH122 is odd. |
@@ -2518,6 +3341,16 @@
 
 **位置**：Isomorphisms between moduli spaces of parabolic vector bundles　**节路径**：[7]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s1117` |  | Then, in particular, their intersection is preserved by MATH2976. |
+| 之前第 4 句 | `s1118` | 是 | Let MATH2977 be the subset of spectral curves which are singular over each MATH2978. |
+| 之前第 3 句 | `s1119` |  | The only way this can happen is if the spectral curve is non-reduced, so MATH2979 is precisely the set of non-reduced spectral curves. |
+| 之前第 2 句 | `s1120` |  | Clearly, it decomposes in irreducible components depending on the degree of the non-reduced factor. |
+| 之前第 1 句 | `s1121` |  | MATH2980 where MATH2981 for MATH2982 and, if MATH2983 is even, MATH2984 with MATH2985. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s1122` | premise (前提) | ✅ | Suppose that MATH2986 and let MATH2987 be a map such that MATH2988. |
@@ -2538,6 +3371,16 @@
 ### 103. 1808.01468 · `lem:io-kap` · assertion
 
 **位置**：Main result. > Semi-infinite Lakshmibai-Seshadri paths.　**节路径**：[9, 10]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 3 句 | `s312` |  | If MATH1083 and MATH1084 satisfy MATH1085, that is, if MATH1086, then we define MATH1087 by the following recursive formula: MATH1088; we call MATH1089 the final direction of MATH1090 with respect to MATH1091. |
+| 之前第 2 句 | `s313` |  | Similarly, if MATH1092 and MATH1093 satisfy MATH1094, that is, if MATH1095, then we define MATH1096 by the following recursive formula (from MATH1097 to MATH1098): MATH1099; we call MATH1100 the initial direction of MATH1101 with respect to MATH1102. |
+| 之前第 1 句 | `s314` |  | The next lemma follows from Lemma REF162 and Corollary REF163. |
+| 之后第 1 句 | `s318` |  | We take an arbitrary MATH1110. |
+| 之后第 2 句 | `s319` |  | Let MATH1111 denote the (level-zero) extremal weight module of extremal weight MATH1112 over MATH1113, which is defined to be the integrable MATH1114-module generated by a single element MATH1115 with the defining relation that "MATH1116 is an extremal weight vector of weight MATH1117". |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2572,6 +3415,15 @@
 
 **位置**：Detailed Overview of the Proof Strategy in the General Case > Overview of the proof of Theorem thm:Junta-approx-theorem　**节路径**：[30, 31]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 4 句 | `s721` |  | Thus, in order to accomplish Step 2, it is sufficient to show that: |
+| 之前第 1 句 | `s724` |  | Thus, in order to accomplish Step 3, it is sufficient to show that: |
+| 之后第 1 句 | `s726` |  | Propositions REF254 and REF255 may be of independent interest. |
+| 之后第 2 句 | `s727` |  | The proof of their formal versions (namely, Propositions REF256 and REF257, respectively) span Section REF258. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s725` | other (未定) | ✅ | Any MATH1521 MATH1522-uncapturable families MATH1523 cross contain a copy of any MATH1524-expanded hypergraph. |
@@ -2587,6 +3439,12 @@
 ### 105. 2203.13885 · `quotientcriterion` · assertion
 
 **位置**：Generation > Reduction step　**节路径**：[19, 20]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 1 句 | `s363` | 是 | As shorthand, we say that a (not necessarily fully faithful) functor MATH590 between categories generates under colimits if the essential image of MATH591 generates MATH592 under colimits. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2609,6 +3467,12 @@
 ### 106. 2005.02821 · `weight_comp` · assertion
 
 **位置**：{The spectrum of Beurling-Fourier algebra and complexification} > Point-spectrum Correspondence　**节路径**：[6, 7]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 1 句 | `s367` |  | Next, we prove a 'partial converse' of Theorem REF104, which shows that every element in MATH1071 can be seen as coming from a weight inverse. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2633,6 +3497,13 @@
 
 **位置**：Complete intersections of residual characteristic not 2　**节路径**：[2]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s32` |  | By REF11 we have MATH95. |
+| 之前第 4 句 | `s33` | 是 | Let MATH96 denote the length of an MATH97-module and write MATH98 for the Euler characteristic map: MATH99. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s37` | premise (前提) | ✅ | Let MATH108 be a local ring of dimension MATH109 such that MATH110 is invertible in MATH111. |
@@ -2652,6 +3523,17 @@
 ### 108. 2004.00523 · `theorem#74` · assertion
 
 **位置**：The Gross-Siebert program > Toric degenerations > The fan construction　**节路径**：[8, 10, 11]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s208` |  | Given such an open gluing data for MATH488, one can associate a closed gluing data MATH489 for the fan picture of MATH490 (see REF77). |
+| 之前第 4 句 | `s209` |  | There is then an obstruction map MATH491 such that when MATH492, a projective scheme MATH493 can be constructed. |
+| 之前第 3 句 | `s210` | 是 | Throughout this paper, we assume that all closed gluing data are induced by open gluing data for the fan picture. |
+| 之前第 2 句 | `s211` |  | We also assume that MATH494 and MATH495. |
+| 之前第 1 句 | `s212` |  | One of the main result in REF78 is the following |
+| 之后第 2 句 | `s216` |  | As aforementioned, the reconstruction problem in mirror symmetry is to construct a polarized toric degeneration MATH505 whose central fiber is given by MATH506 for some open gluing data MATH507 over MATH508. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2679,6 +3561,15 @@
 
 **位置**：Stable phase transitions ( n=3 ) > Curvature estimates　**节路径**：[15, 17]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s408` |  | In fact, Proposition REF333 and REF334-REF335 establish the following: |
+| 之前第 3 句 | `s410` |  | This estimate is key for our geometric applications, since it says that the mean curvature of the zero sets MATH715 dominates the effect of interactions between the sheets. |
+| 之前第 2 句 | `s411` |  | This will allow us to treat the sheets (essentially) like disjoint minimal surfaces. |
+| 之前第 1 句 | `s412` |  | In what follows, we let MATH716 be a smooth MATH717-ball equipped with a Riemannian metric MATH718 so that MATH719 is a geodesic MATH720-ball centered at MATH721 (with respect to MATH722). |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s413` | premise (前提) | ✅ | Suppose MATH723 and MATH724 on MATH725. |
@@ -2691,6 +3582,16 @@
 
 **位置**：Further properties of the identities > Counting problems　**节路径**：[25, 26]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s629` |  | For McShane type identities, there is asymptotic growth, which follows essentially from the work of Mirzakhani on the growth of simple closed geodesics REF81 (see REF82 for a general reference on counting mapping class group orbits of curves). |
+| 之前第 4 句 | `s630` |  | Of course, one has to be careful as how one is measuring the length of an element of the index set: if the index set is a collection of orthogeodesics between boundary curves, then the length of the orthogeodesic is a natural measure. |
+| 之前第 3 句 | `s631` |  | If the index set is an embedded or immersed pair of pants, the total length of boundary curves would be a natural choice. |
+| 之前第 2 句 | `s632` |  | In any event, we don't aim to prove precise asymptotic formulas for our identities, but simply state the problem and make some immediate observations. |
+| 之前第 1 句 | `s633` |  | For exact formulas, growth will invariably be dependent on the grading. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s634` | other (未定) | ✅ | For fixed MATH1144, MATH1145 and any admissible metric MATH1146 and the growth of the number of elements in the index set is roughly quadratic if the surface MATH1147 is Euclidean, and roughly exponential when MATH1148 is hyperbolic. |
@@ -2701,6 +3602,15 @@
 ### 111. 2401.04000 · `cor:compare` · assertion
 
 **位置**：Main results　**节路径**：[5]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s86` |  | In particular, for any Borel subset MATH158, we have MATH159, where MATH160. |
+| 之前第 1 句 | `s90` |  | Although the error term here depends on the Borel set, the estimate can be made uniform over all such sets, provided that MATH172 is small, i.e., there are not too many intervals. |
+| 之后第 1 句 | `s95` |  | As mentioned after Proposition REF28, the correlation between primes in two disjoint short intervals is asymptotically inversely proportional to their separation, and is negative. |
+| 之后第 2 句 | `s96` |  | Therefore, informally speaking, the weighted prime counts in multiple short intervals resemble jointly normal point charges. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2715,6 +3625,12 @@
 ### 112. 2404.14628 · `lem:SmallPrime` · assertion
 
 **位置**：Proof of Proposition prop:SmallPrimes　**节路径**：[15]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 1 句 | `s564` |  | In this section we prove Proposition REF266. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2735,6 +3651,13 @@
 
 **位置**：The k=4 case and further considerations > Above the diagonal　**节路径**：[15, 17]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 2 句 | `s587` |  | The Stabilization Theorem addresses what happens at or below the MATH1491 diagonal. |
+| 之前第 1 句 | `s588` |  | We conclude this section with an observation on what happens above the diagonal and a conjectural converse, which generalizes Conjecture 4.2 of REF201. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s589` | premise (前提) | ✅ | For all MATH1492, if MATH1493 has an irreducible with exactly MATH1494 columns then MATH1495. |
@@ -2750,6 +3673,18 @@
 ### 114. 1706.03645 · `prop:infty_injective_obj` · assertion
 
 **位置**：The category \operatorname{Rep}(S_{\infty}) > The category \operatorname{Rep}(S_{\infty})　**节路径**：[13, 16]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s197` | 是 | We denote its simple objects again by MATH460 and the injective hulls by MATH461. |
+| 之前第 4 句 | `s198` |  | Note that they are not equivalent as tensor categories with their obvious tensor product as discussed in REF62. |
+| 之前第 3 句 | `s199` |  | However both tensor products are exact. |
+| 之前第 2 句 | `s200` |  | For MATH462 this can be proven as for MATH463 in REF63. |
+| 之前第 1 句 | `s201` |  | We will also use the following facts (see REF64 REF65) which follow from the identification with MATH464. |
+| 之后第 1 句 | `s211` |  | The category MATH480 is "generated" by the permutation representation MATH481 in the following sense: the category MATH482 has enough injective objects, and the injective objects are precisely the direct summands of finite direct sums of MATH483 for different MATH484. |
+| 之后第 2 句 | `s212` |  | Let us say a few words about morphisms between tensor powers of MATH485. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2779,6 +3714,12 @@
 
 **位置**：Generalisations of localisation and henselisation > E -localisation　**节路径**：[10, 11]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 4 句 | `s234` |  | The following is the technical key to all of our constructions which follow. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s238` | other (未定) | ✅ | There is a cofibrantly generated model structure (which we call the MATH672-model structure) on the category of those non-negatively graded MATH673-DGAs MATH674 with MATH675, in which weak equivalence are quasi-isomorphisms and fibrations are surjective in strictly positive chain degrees. |
@@ -2791,6 +3732,14 @@
 ### 116. 1905.12404 · `prop:basicTransPresentation` · assertion
 
 **位置**：Basic transformations for quasi-parabolic vector bundles　**节路径**：[5]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 3 句 | `s765` |  | Then, using the composition rules it is easy to check that the inverse of a basic transformation MATH1977 for MATH1978 is MATH1979 |
+| 之前第 2 句 | `s766` |  | And the inverse for MATH1980 is MATH1981 |
+| 之前第 1 句 | `s767` |  | With this presentation we can describe the abstract group structure of MATH1982. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2838,6 +3787,16 @@
 
 **位置**：Families that are cross free of a matching > Proof overview　**节路径**：[21, 22]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 3 句 | `s501` |  | The main step of the proof is the first one. |
+| 之前第 2 句 | `s502` |  | The basic idea here is to decompose our family MATH1045 into parts that are `easier to understand'. |
+| 之前第 1 句 | `s503` |  | For this, we use the notion of capturability, introduced by Dinur and Friedgut REF197. |
+| 之后第 1 句 | `s507` |  | Note that an MATH1054-uncapturable family is MATH1055-uncapturable for any MATH1056, and that for any MATH1057, if MATH1058 is MATH1059-uncapturable, then MATH1060 is MATH1061-uncapturable. |
+| 之后第 2 句 | `s508` |  | The proof of Step 1 consists of two parts. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s504` | premise (前提) | ✅ | Let MATH1046 be an integer, and let MATH1047. |
@@ -2851,6 +3810,18 @@
 
 **位置**：Overview > New results II: counting number fields　**节路径**：[1, 6]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s89` |  | In general, our approach can be seen as a new strategy that vastly generalizes the applicability of the result of Kowalski and Michel to families of automorphic MATH242-functions corresponding not just to cuspidal automorphic representations but also to isobaric automorphic representations. |
+| 之前第 4 句 | `s90` |  | We expect this new method will be relevant to other problems of interest. |
+| 之前第 3 句 | `s91` |  | Our new effective Chebotarev theorem for families of fields relies on quantitative counts for number fields in two ways. |
+| 之前第 2 句 | `s92` |  | First, we must bound from above the number of fields in the family that have a fixed discriminant; second we must bound from below the number of fields in the family with bounded discriminant. |
+| 之前第 1 句 | `s93` |  | In general, such questions lie in the arena of Malle's conjecture REF50 and the Malle-Bhargava principle REF51, and many questions remain open. |
+| 之后第 1 句 | `s95` |  | Each of our main results takes the form of an effective Chebotarev density theorem that holds for each field within a family of fields, except for fields belonging to a possible subfamily of density zero. |
+| 之后第 2 句 | `s96` |  | In all cases, proving an upper bound for MATH249 is a significant part of our new work; in many cases, proving a lower bound for MATH250 is also a significant part of our new work. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s94` | definition (定义) | ✅ | Within a certain family MATH243, we say a subset MATH244 has density zero if for some MATH245 and some MATH246, for all MATH247, MATH248. |
@@ -2861,6 +3832,14 @@
 ### 119. 2108.12785 · `definition#284` · definition
 
 **位置**：Filtered (\varphi,N) -modules > Filtered (\varphi,N) -modules over C > Filtered (\varphi,N) -modules and vector bundles　**节路径**：[44, 51, 52]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s792` |  | A filtered MATH2651-module MATH2652 over MATH2653 is a pair MATH2654, where: |
+| 之前第 2 句 | `s795` |  | To such an MATH2660 one can attach a vector bundle MATH2661 on MATH2662, characterized by MATH2663. |
+| 之前第 1 句 | `s796` |  | We set MATH2664 |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2873,6 +3852,16 @@
 ### 120. 1511.02418 · `definition#218` · definition
 
 **位置**：The Newton stratification on the flag variety > The mixed characteristic affine Grassmannian　**节路径**：[6, 10]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s614` |  | Now, we fix a conjugacy class MATH1382 of cocharacters MATH1383, defined over MATH1384. |
+| 之前第 4 句 | `s615` |  | In the following, we assume that MATH1385 is an MATH1386-algebra. |
+| 之前第 3 句 | `s616` |  | Any choice of representative MATH1387 in this conjugacy class determines an ascending filtration MATH1388 on MATH1389, where MATH1390 is the direct sum of all subspaces where MATH1391 acts through weights MATH1392 REF15. |
+| 之前第 2 句 | `s617` | 是 | Let MATH1393 be the rigid-analytic flag variety parametrizing all such filtrations. |
+| 之前第 1 句 | `s618` |  | The choice of MATH1394 identifies MATH1395, where MATH1396 is the stabilizer of MATH1397. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2903,6 +3892,17 @@
 
 **位置**：Rota-Baxter Lie algebroids and Rota-Baxter Lie groupoids > Rota-Baxter Lie groupoids and integration of Rota-Baxter Lie algebroids　**节路径**：[11, 14]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s410` |  | When MATH674 for MATH675, we call the Lie groupoid a transitive Lie groupoid. |
+| 之前第 4 句 | `s411` |  | The Lie algebroid associated to a transitive Lie groupoid is a transitive Lie algebroid. |
+| 之前第 3 句 | `s412` | 是 | Let MATH676 be a transitive Lie groupoid. |
+| 之前第 2 句 | `s413` |  | Its isotropy group at MATH677 is defined to be MATH678. |
+| 之前第 1 句 | `s414` | 是 | Denote by MATH679 the bundle of Lie groups over MATH680 whose fiber at MATH681 is the Lie group MATH682. |
+| 之后第 1 句 | `s416` |  | The requirements MATH688 and MATH689 are to ensure that the multiplications appeared in the above formula are well defined. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s415` | other (未定) | ✅ | A Rota-Baxter operator on a transitive Lie groupoid MATH683 is a map MATH684 covering the identity map on MATH685 with respect to the target map, that is, MATH686, satisfying MATH687. |
@@ -2922,6 +3922,13 @@
 ### 122. 1511.02418 · `definition#419` · definition
 
 **位置**：The geometry of Newton strata and Igusa varieties > A product formula　**节路径**：[12, 15]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 2 句 | `s1313` |  | Now we go back to the study of Igusa varieties. |
+| 之前第 1 句 | `s1314` | 是 | Let MATH3338 be the adic generic fiber of the formal scheme MATH3339. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -2964,6 +3971,18 @@
 
 **位置**：Dimension, Nerves, and Helly-type Theorems　**节路径**：[6]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s108` |  | But MATH252 contains MATH253 as a subgroup of finite index, and this acts non-trivially on a tree via its projection to any factor, so MATH254. |
+| 之前第 4 句 | `s109` |  | In this section we record the basic facts about dimension that we need, along with the consequences of Theorem REF62 that will be most useful for us. |
+| 之前第 3 句 | `s110` |  | The treatise of Hurewicz and Wallmann REF63 summarizes the classical results on dimension theory due to Borsuk, Kuratowski and others, proving in particular that various definitions of dimension (inductive covering dimension, Cech cohomological dimension, etc.) |
+| 之前第 2 句 | `s111` |  | are equivalent for second countable metric spaces. |
+| 之前第 1 句 | `s112` |  | For our purposes, the most useful definition is the following. |
+| 之后第 1 句 | `s114` |  | The metric on a geodesic space MATH262 is convex if for any pair of geodesics MATH263 parameterized proportional to arc length, MATH264 is a convex function. |
+| 之后第 2 句 | `s115` |  | In this circumstance, we say that MATH265 is a convex metric space. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s113` | other (未定) | ✅ | A topological space MATH255 has dimension at most MATH256, written MATH257, if for every closed subspace MATH258, every continuous map MATH259 to a sphere of dimension MATH260 extends to a continuous map MATH261. |
@@ -2976,6 +3995,14 @@
 **位置**：Introduction > Integrable billiards and Birkhoff conjecture　**节路径**：[1, 2]　**断言**：True
 
 **在引言里**；`restated_by`: —
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 3 句 | `s66` |  | Despite its long history and the amount of attention that this conjecture has captured, it remains still open. |
+| 之前第 2 句 | `s67` |  | As far as our understanding of integrable billiards is concerned, the most important related results are the above-mentioned theorem by Bialy REF44 (see also REF45), a result by Innami REF5 REF46, in which he shows that the existence of caustics with rotation numbers accumulating to MATH60 implies that the billiard must be an ellipse REF6, a result by Delshams and Ramírez-Ros REF47 in which they study entire perturbations of elliptic billiards and prove that any nontrivial symmetric perturbation of the elliptic billiard is not integrable, near homoclinic solutions, and a very recent result by Avila, De Simoi and Kaloshin REF48 in which they show a perturbative version of this conjecture for ellipses of small eccentricity. |
+| 之前第 1 句 | `s68` | 是 | Let us introduce an important notion for this paper. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -3004,6 +4031,18 @@
 
 **位置**：Orthogeodesics, natural collars and concave cores > Natural collars and concave cores　**节路径**：[5, 7]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s152` |  | In particular, a geodesic loop which turns at least one time around the boundary component enters the first natural collar. |
+| 之前第 4 句 | `s153` |  | We prove a more general proposition in the next section. |
+| 之前第 3 句 | `s154` |  | This proposition suggests a natural generalization of the notion of natural collar (hence the use of the word "first" before). |
+| 之前第 2 句 | `s155` |  | A geodesic that enters the first natural collar either hits the boundary element or wraps around it at least once. |
+| 之前第 1 句 | `s156` |  | For a positive integer MATH178, we want to define the MATH179-th natural collar as the geometric region in which geodesics either hit the boundary element or wrap around it at least MATH180 times. |
+| 之后第 1 句 | `s161` |  | REF6 |
+| 之后第 2 句 | `s162` |  | Note that the MATH192-th natural collar makes sense for all MATH193 for boundary geodesics or cusps but only makes sense for cone points of angle less than or equal to MATH194, and it is empty in case of equality. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s157` | other (未定) | ✅ | The MATH181-th natural collar MATH182 of a boundary component MATH183 is |
@@ -3017,6 +4056,13 @@
 ### 126. 2211.08409 · `definition#191` · definition
 
 **位置**：Proofs of the main results > Koszul resolutions　**节路径**：[25, 27]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之后第 1 句 | `s928` |  | The following proposition is well-known. |
+| 之后第 2 句 | `s929` |  | See for example REF242. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -3084,6 +4130,17 @@
 
 **位置**：Moduli of stable slc pairs > Compact moduli of stable pairs　**节路径**：[20, 22]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s499` |  | Sections 6.4 and 8.3 of REF130 are closely related to our setup. |
+| 之前第 4 句 | `s500` |  | The situation for K3 surfaces (note MATH1073) is easier because if MATH1074 is the stable limit of a one-parameter family of K3 pairs MATH1075 then the divisor MATH1076 is, perhaps surprisingly, Cartier and not merely MATH1077-Cartier. |
+| 之前第 3 句 | `s501` |  | Indeed, the pair MATH1078 is the central fiber of the stable model of a divisor model we defined and discussed in Section REF131. |
+| 之前第 2 句 | `s502` |  | We state the main theorem for the moduli functor we need in this paper. |
+| 之前第 1 句 | `s503` |  | The details are in given in REF132. |
+| 之后第 2 句 | `s509` |  | By REF133, for a fixed degree MATH1097 there exists an MATH1098 such that for any MATH1099 the moduli stacks MATH1100 and MATH1101 coincide. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s504` | other (未定) | ✅ | For a fixed degree MATH1079 and fixed rational number MATH1080, a stable MATH1081-trivial pair of type MATH1082 is a pair MATH1083 such that |
@@ -3103,6 +4160,18 @@
 ### 129. 1509.07711 · `def_negligible` · definition
 
 **位置**：Existence and properties of tangent currents　**节路径**：[3]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s291` |  | We now prove the third inequality. |
+| 之前第 4 句 | `s292` | 是 | Let MATH687 be a smooth function with compact support in MATH688 such that MATH689 and MATH690 in a neighbourhood of the support of MATH691. |
+| 之前第 3 句 | `s293` |  | We have by the Cauchy-Schwarz inequality MATH692. |
+| 之前第 2 句 | `s294` |  | We deduce the third inequality in the proposition from the first and second ones by replacing MATH693 with MATH694. |
+| 之前第 1 句 | `s295` |  | The last inequality can be obtained in the same way. |
+| 之后第 1 句 | `s300` |  | Note that Property (1) is often easy to check. |
+| 之后第 2 句 | `s301` |  | If we use the coordinates MATH713 instead of MATH714, then Property (2) is equivalent to (2a) the coefficients of MATH715 are bounded and (2b) the sup-norm of the coefficient of MATH716 tends to 0 as MATH717. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -3139,6 +4208,18 @@
 ### 130. 1901.04848 · `definition#41` · definition
 
 **位置**：Review: Stability conditions on Enriques surfaces, K3 surfaces, and moduli spaces > The algebraic Mukai lattice　**节路径**：[7, 8]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s131` |  | The main references are REF48. |
+| 之前第 4 句 | `s132` | 是 | Throughout this section, MATH286 will denote a K3 or Enriques surface. |
+| 之前第 3 句 | `s133` | 是 | Let MATH287 be an Enriques surface over an algebraically closed field MATH288 of MATH289, and let MATH290 be its covering K3 surface with covering map MATH291 and covering involution MATH292. |
+| 之前第 2 句 | `s134` | 是 | We denote by MATH293 the algebraic part of the whole cohomology of MATH294, namely MATH295. |
+| 之前第 1 句 | `s135` |  | Similarly, for the Enriques surface MATH296, we define MATH297, where MATH298. |
+| 之后第 1 句 | `s142` |  | Given a Mukai vector MATH316, we denote its orthogonal complement by MATH317. |
+| 之后第 2 句 | `s143` |  | We call a Mukai vector MATH318 primitive if it is not divisible in MATH319. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -3182,6 +4263,15 @@
 ### 131. 2502.03028 · `defn:linear-rewriting-system-modulo` · definition
 
 **位置**：Linear Gray rewriting modulo > Linear rewriting modulo > Linear rewriting system modulo　**节路径**：[34, 46, 47]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s665` |  | For MATH1211 a vector in MATH1212, we set MATH1213 and call MATH1214 the MATH1215\nobreakdash-projective support of MATH1216. |
+| 之前第 1 句 | `s669` |  | A set MATH1221 of linear relations on MATH1222 is said to be MATH1223\nobreakdash-adapted if it is left-monomial and we have MATH1224 for every MATH1225. |
+| 之后第 1 句 | `s671` |  | We sometimes leave MATH1232 implicit, and call MATH1233 a linear REF73. |
+| 之后第 2 句 | `s672` |  | Note that if MATH1234 (i.e.the set of relations in MATH1235 is empty), we recover the notion of linear rewriting system. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -3229,6 +4319,15 @@
 
 **位置**：Main theorem for recognizable divisors > Moduli of anticanonical pairs　**节路径**：[30, 32]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 4 句 | `s958` |  | More precisely, if MATH2220 is an isotropic vector corresponding to some MATH2221-cusp of MATH2222, we restrict the decomposition MATH2223 to the subspace MATH2224. |
+| 之前第 2 句 | `s960` |  | We prove here that Type III slc strata contain no complete curve by considering the periods of anticanonical pairs. |
+| 之前第 1 句 | `s961` |  | A useful general reference is REF239. |
+| 之后第 2 句 | `s965` |  | It suffices to take a deformation for which MATH2234. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s962` | premise (前提) | ✅ | Let MATH2227 be an anticanonical pair with MATH2228 an oriented, labeled cycle of rational curves. |
@@ -3240,6 +4339,15 @@
 ### 134. 2101.12186 · `gm-mod` · definition
 
 **位置**：\lambda -families > The global Friedman-Scattone theorem　**节路径**：[23, 26]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 2 句 | `s663` |  | REF164 states that any two Kulikov models with the same MATH1441 are related by M0, M1, and M2 modifications and topologically trivial deformations. |
+| 之前第 1 句 | `s664` |  | We require an analogue of this statement on the level of the entire MATH1442-family. |
+| 之后第 1 句 | `s671` |  | In all three cases, the divisor MATH1463 is smooth. |
+| 之后第 2 句 | `s672` |  | Indeed in the GM1, GM2 cases, MATH1464 is the (smooth) discriminant divisor MATH1465, and in the GM0 case it is the closure of Noether-Lefschetz divisor, a hypersurface subtorus, in the divisorial toroidal extension MATH1466. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -3267,6 +4375,16 @@
 ### 135. 2008.02221 · `def.d1` · definition
 
 **位置**：Preliminaries　**节路径**：[2]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s87` |  | Acknowledgements. |
+| 之前第 4 句 | `s88` |  | The authors are grateful to Leonid Vaserstein and Mikhail Zaidenberg for useful consultations. |
+| 之前第 3 句 | `s89` |  | They are also deeply indebted to the referee for a very thorough and helpful review. |
+| 之前第 2 句 | `s90` |  | In particular, the referee corrected a mistake in the original proof of Lemma REF44 and suggested a better proof of Proposition REF45 which we use in this text. |
+| 之前第 1 句 | `s91` |  | In this section we present some technical tools developed in REF46 which require the following definitions. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -3308,6 +4426,16 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s45` |  | In this paper, we will consider smooth dagger varieties over MATH114 or MATH115 (without any assumption on the existence of nice models): |
+| 之前第 4 句 | `s46` |  | MATH116 Any proper or partially proper rigid analytic variety has a natural dagger structure, and this includes, in particular, analytifications of algebraic varieties, Stein varieties (e.g. étale coverings of Drinfeld's spaces in any dimension), or, more generally, holomorphically convex varieties (proper fibrations over a Stein base). |
+| 之前第 3 句 | `s47` |  | MATH117 Dagger varieties that are not necessarily partially proper include overconvergent affinoids or, more generally, quasi-compact rigid analytic varieties with an overconvergent structure. |
+| 之前第 2 句 | `s48` |  | As we have seen in the case of algebraic varieties, Fontaine's conjectures MATH118 and MATH119 can be split in two: a "de Rham-to-étale" direction, and a "étale-to-de Rham" direction. |
+| 之前第 1 句 | `s49` |  | We are going to state analogous conjectures for analytic varieties but with étale cohomology replaced with pro-étale cohomology (i.e., we are dealing with "rational" MATH120-adic Hodge theory and not "integral" MATH121-adic Hodge theory; in particular, the pro-étale cohomology of the analytication of an algebraic variety is much bigger than the étale cohomology of the algebraic variety - the latter is finite dimensional). |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s50` | other (未定) | ✅ | (de Rham-to-pro-étale MATH122 + MATH123) Let MATH124 be a smooth dagger variety over MATH125. |
@@ -3334,6 +4462,18 @@
 
 **在引言里**；`restated_by`: —
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s23` |  | In fact, Arnold (REF5) discovered a line bundle of degree 0 on an elliptic curve that does not satisfy the formal principle. |
+| 之前第 4 句 | `s24` |  | On the other hand, the formal principle holds in many cases of MATH39, if the normal bundle MATH40 satisfies certain positivity or negativity conditions (see the surveys in REF6 and Section VII.4 of REF7). |
+| 之前第 3 句 | `s25` |  | In REF8, Hirschowitz explored the possibility of replacing complex-analytic or differential-geometric positivity conditions on the normal bundle MATH41 by more geometric conditions in terms of the deformations of the submanifold MATH42 in MATH43 and proposed a very interesting conjecture. |
+| 之前第 2 句 | `s26` |  | To avoid technicalities, let us assume that the submanifold MATH44 is unobstructed, i.e., all infinitesimal deformations MATH45 can be realized as actual deformations of MATH46 in MATH47 (this is equivalent to the smoothness of the Douady space of MATH48 at the point corresponding to MATH49). |
+| 之前第 1 句 | `s27` |  | Then we can state Hirschowitz's conjecture in the introduction of REF9 in the following way. |
+| 之后第 1 句 | `s31` |  | Note that the zero section MATH57 in Definition REF10 is always unobstructed. |
+| 之后第 2 句 | `s32` |  | So Conjecture REF11 predicts the following. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s28` | premise (前提) | ✅ | Let MATH50 be an unobstructed compact submanifold of a complex manifold. |
@@ -3346,6 +4486,14 @@
 ### 139. 2108.12785 · `cst1` · open
 
 **位置**：Pro-étale-to-de Rham comparison theorems > The pro-étale-to-de Rham C_st -conjecture for varieties over K　**节路径**：[81, 82]　**断言**：False
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 3 句 | `s1197` |  | In this chapter we propose a recipe to extract, from the pro-étale cohomology of varieties defined over MATH3468, the Hyodo-Kato and de Rham cohomologies (as modules over the relevant rings) and, for varieties defined over MATH3469, to extract also Frobenius, monodromy, and the naive Hodge filtration. |
+| 之前第 2 句 | `s1198` |  | In this section, we study the following conjecture extracting, for analytic spaces over MATH3470, the Hyodo-Kato and de Rham cohomologies from the pro-étale cohomology. |
+| 之前第 1 句 | `s1199` |  | This extends to MATH3471-adic analytic spaces the MATH3472-conjecture of Fontaine. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -3360,6 +4508,18 @@
 **位置**：Introduction　**节路径**：[1]　**断言**：False
 
 **在引言里**；`restated_by`: —
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s57` |  | Since MATH134, one has the following inequality (see also Section REF38) MATH135. |
+| 之前第 4 句 | `s58` |  | It was originally expected that the inequality (REF39) is always an equality for MATH136. |
+| 之前第 3 句 | `s59` |  | This, however, is now known to fail. |
+| 之前第 2 句 | `s60` |  | Indeed, Bopp REF40 showed that the for a general MATH137-gonal curve of sufficiently high genus, if MATH138, then MATH139. |
+| 之前第 1 句 | `s61` |  | Schreyer's Conjecture REF42 concerns the value of the highest non-zero Betti number in the linear strand and predicts that in this case, under suitable generality assumptions, inequality (REF41) is an equality. |
+| 之后第 1 句 | `s65` |  | The converse statement is straightforward. |
+| 之后第 2 句 | `s66` |  | Indeed, if MATH147 does not consist of a reduced single point, then MATH148, see REF43. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -3419,6 +4579,18 @@
 
 **位置**：A basis for graded {\mathfrak{gl}_{2}} -foams > Graded {\mathfrak{gl}_{2}} -foams > Presentation by a linear Gray polygraph　**节路径**：[62, 63, 64]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s1031` |  | The set of 1-cells MATH2042 is given by the following, for all MATH2043: MATH2044 |
+| 之前第 4 句 | `s1032` |  | We read 1\nobreakdash-morphism from right to left: for instance if MATH2045, then the first 1\nobreakdash-cell is a 1\nobreakdash-morphism from MATH2046 to MATH2047. |
+| 之前第 3 句 | `s1033` |  | The label MATH2048, called the colour of the strand, has value MATH2049. |
+| 之前第 2 句 | `s1034` |  | One side of the strand is shaded: this encodes the fact that MATH2050, where MATH2051 labels the shaded region. |
+| 之前第 1 句 | `s1035` |  | The label of one region determines the label on the other region. |
+| 之后第 1 句 | `s1037` |  | We shall omit to label regions with objects, and instead record shadings. |
+| 之后第 2 句 | `s1038` |  | For instance, the two diagrams MATH2056 encodes the same data. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s1036` | other (未定) | ✅ | A strand labelled by a colour MATH2052 is called an MATH2053-strand and a region shaded with a colour MATH2054 is called an MATH2055-shading. |
@@ -3438,6 +4610,18 @@
 ### 143. 2502.03028 · `notation#172` · notation
 
 **位置**：Linear Gray rewriting modulo　**节路径**：[34]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s421` |  | Each of these features requires its own treatment, in addition to a description of how they combine. |
+| 之前第 4 句 | `s422` |  | REF328 introduce coherence modulo, abstract rewriting modulo and higher rewriting modulo, respectively. |
+| 之前第 3 句 | `s423` |  | After reading these sections, the reader is equipped to read the application to foam isotopies given in REF329. |
+| 之前第 2 句 | `s424` |  | REF330 discuss linear rewriting modulo and higher linear rewriting modulo, respectively; these sections are the technical core of the paper. |
+| 之前第 1 句 | `s425` |  | We sometimes use graded MATH576-foams (REF331) as a source of (counter)examples; the reader is then referred to REF332 for the definitions. |
+| 之后第 1 句 | `s428` |  | Given a groupoid MATH583, one may be interested in understanding its set of connected components MATH584, or its MATH585, that is, its coherence. |
+| 之后第 2 句 | `s429` |  | In this section, we describe how to use convergence to answer both questions. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -3479,6 +4663,16 @@
 **位置**：Higher reflection functors in type \mathbb{A} > Relation to the higher Waldhausen
  \operatorname{S}_{•} -constructions　**节路径**：[14, 19]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s381` | 是 | Let MATH854 be a field and MATH855. |
+| 之前第 4 句 | `s382` |  | In Corollary REF145 and Corollary REF146 we established equivalences MATH856 and MATH857, respectively. |
+| 之前第 3 句 | `s383` |  | In § REF147 we have seen that these equivalences allow us to develop a combinatorial approach to higher reflection functors in type MATH858. |
+| 之前第 2 句 | `s384` |  | However, there is more to be learnt: It follows from equivalence REF148 that the various derived categories MATH859 can be organised into a simplicial object and equivalence REF149 implies that this simplicial object carries a canonical paracyclic structure. |
+| 之前第 1 句 | `s385` |  | We formulate this statement more generally as follows. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s386` | other (未定) | ✅ | Following Section 1.1.4 in REF150, we denote the MATH860-category of (small) stable MATH861-categories and exact functors between them by MATH862. |
@@ -3494,6 +4688,15 @@
 ### 146. 1805.08538 · `openetale` · setup
 
 **位置**：Generalisations of localisation and henselisation　**节路径**：[10]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 3 句 | `s184` |  | We now generalise the ideas from REF70, finding ways to replace the standard model structure with Quillen equivalent model structures having many more cofibrant objects, thus allowing us to calculate mapping spaces and cotangent complexes more easily in cases of interest. |
+| 之前第 2 句 | `s185` |  | Recall that we are fixing a rational Fermat theory MATH508. |
+| 之前第 1 句 | `s186` |  | We now consider classes of morphisms behaving like open immersions or étale maps. |
+| 之后第 1 句 | `s191` |  | If we think of MATH523-algebras as rings of functions on spaces, then the final condition says that if we have MATH524 in MATH525 and a map MATH526 with MATH527 closed, then there exists MATH528 in MATH529 with the projection MATH530 being an isomorphism, and the projection MATH531 then being MATH532. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -3521,6 +4724,13 @@
 
 **位置**：Notations and Convention　**节路径**：[4]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 1 句 | `s272` | 是 | Let us list some notations which will remain unchanged through the rest of the paper. |
+| 之后第 1 句 | `s274` |  | In the case when MATH973 contains an irreducible component which is not a once-punctured curve we shall often use the following important convention. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s273` | other (未定) | ✅ | We suppose further that - MATH943 is a normal quasi-affine variety of dimension MATH944; - MATH945 is a locally nilpotent nonzero vector field on MATH946; - MATH947 is a partial quotient morphism associated with MATH948; - MATH949 is a smooth open dense subset of MATH950 such that MATH951 is a smooth morphism and MATH952 does not vanish on MATH953 (i.e., MATH954 is as in Remark REF105); - for any MATH955 we let MATH956 and MATH957 (i.e., MATH958 is a partial quotient morphism associated with MATH959); - MATH960 is a smooth (but not necessarily irreducible) curve in MATH961 such that MATH962 and MATH963 is closed in an affine variety containing MATH964 as a dense open subset; - MATH965 is the defining ideal of MATH966 in MATH967 (except for Section 5 where MATH968 is an identity matrix); - MATH969 is the natural projection onto the normal bundle MATH970 of MATH971 in MATH972. |
@@ -3539,6 +4749,14 @@
 
 **位置**：The Gross-Siebert program > Affine manifolds with singularities and their polyhedral decompositions　**节路径**：[8, 9]　**断言**：True
 
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 4 句 | `s169` |  | The sheaf MATH391 also fits into the following exact sequence: MATH392, where MATH393 is the lattice inherited from the integral structure and MATH394 is the dual lattice. |
+| 之后第 1 句 | `s174` |  | Given a regular polyhedral decomposition MATH405, one can obtain another affine manifold with singularities MATH406 together with a regular polyhedral decomposition MATH407 by taking the dual cell of each cell in MATH408. |
+| 之后第 2 句 | `s175` |  | We will not give the precise construction here but let us mention some facts about MATH409. |
+
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
 | `s173` | other (未定) | ✅ | All polyhedral decompositions in this paper are assumed to be regular; in particular, they are integral and toric. |
@@ -3554,6 +4772,13 @@
 ### 149. 2103.00377 · `assumption:stabilizer-extend` · setup
 
 **位置**：Reduction to quasi-isolated blocks > Going to Levi subgroups　**节路径**：[20, 21]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 1 句 | `s677` |  | In the spirit of Theorem REF223 (iv.a) and Proposition REF224 (i.a), we make the following assumption: |
+| 之后第 1 句 | `s679` |  | If Assumption REF225 is true then we say that it holds for MATH1954. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
@@ -3574,6 +4799,18 @@
 ### 150. 1709.09637 · `KM_condition_composed` · setup
 
 **位置**：A zero density result for families of Dedekind zeta functions > Defining a family of automorphic representations　**节路径**：[33, 35]　**断言**：True
+
+**前后的正文**（同一篇里命题附近的正文句，便于判断上下文该不该带）：
+
+| 位置 | 句号 | 已在上下文 | 原文 |
+|:--|:--|:--:|:--|
+| 之前第 5 句 | `s615` |  | We need to rule out this possibility that a "bad" exceptional representation in MATH1892 could lead to an MATH1893-function that "contaminates" MATH1894 for a positive proportion of fields in MATH1895. |
+| 之前第 4 句 | `s616` |  | In this section, we state appropriate conditions on a set MATH1896 of Galois extensions that allow us to rule out this problem (see in particular the condition (REF339) below). |
+| 之前第 3 句 | `s617` |  | In § REF340, we show that the families of fields that we consider in our main theorems obey these conditions. |
+| 之前第 2 句 | `s618` |  | Now we state the conditions we assume on the set MATH1897 of Galois extensions and the associated families MATH1898 of automorphic representations (MATH1899), building on Condition REF341. |
+| 之前第 1 句 | `s619` |  | (Note that we explicitly assume the Strong Artin Conjecture below, but for certain groups MATH1900 it is known; see § REF342.) |
+| 之后第 1 句 | `s627` |  | We will call MATH1926 and MATH1927 for MATH1928 the family parameters for MATH1929. |
+| 之后第 2 句 | `s628` |  | To bound on average the number of zeroes of MATH1930-functions MATH1931 in a certain region, as the field MATH1932 varies over the family MATH1933, we will apply Theorem REF345 repeatedly, under the assumption of Condition REF346. |
 
 | 句号 | 角色 | 保留 | 原文 |
 |:--|:--|:--:|:--|
