@@ -322,8 +322,9 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 `\input{txdtools}` 在语料里没有对应文件，`conditionals.py:757` 因此整篇保留。整篇 pending 的论文没有句子可建树。
 语料里主文件含 `\input`/`\include` 的论文很多，需要量一下其中多少篇因此整篇 pending。
 
-**(b) 公式标签没进 `formulas.json`**：`\begin{align}\label{Gad}` 这类 display 的记录 `label` 为 `None`，
-`\ref{Gad}` 只有 `ref_target`。§4.3 的例子里 `X` 的定义因此带不进来。
+**(b) 公式标签没进 `formulas.json`**——**2026-11-25 已修**（作者 `6712f7c`）。现在
+`\begin{equation}\label{eq:x}` 的 display 记录 `label` 是 `eq:x`，规则 7 的公式那一半可以做了。
+§4.3 的例子里 `REF139 → \label{Gad}` 现在能解析到那条 `align`。
 
 **(c) 机械角色会错**：§4.3 的 `MATH263`（命名被判成约束）、`MATH273`（范围限定被判成命题）。
 叶子 `role` 不能直接当真值用。

@@ -58,6 +58,9 @@ import os
 import re
 import sys
 import tempfile
+import hashlib
+import rule_reviews
+import manual_review
 import unicodedata
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -101,7 +104,7 @@ DROP_ENVS = (
 )
 
 #: sectioning commands, outermost first
-HEADING_CMDS = ("section", "subsection", "subsubsection", "paragraph",
+HEADING_CMDS = ("part", "chapter", "section", "subsection", "subsubsection", "paragraph",
                 "subparagraph")
 
 #: accent commands -> combining character
@@ -317,6 +320,8 @@ class Unit:
     section: str
     title: Optional[str]
     body: str
+    section_scope: tuple = ()
+    enclosing_units: tuple = ()
 
 
 @dataclass
@@ -344,6 +349,9 @@ class FormulaRecord:
     ref_kind: Optional[str] = None
     opaque: bool = False
     unrecognized_commands: List[str] = field(default_factory=list)
+    labels: List[str] = field(default_factory=list)
+    rows: List[dict] = field(default_factory=list)
+    display_tags: List[dict] = field(default_factory=list)
     #: the sentence this formula came from was dropped, so nothing points at
     #: the record; the anchors say where it stood
     orphan: bool = False
@@ -351,6 +359,9 @@ class FormulaRecord:
 
     def to_dict(self) -> dict:
         out = dict(self.__dict__)
+        for key in ('labels', 'rows', 'display_tags'):
+            if not out[key]:
+                del out[key]
         if not self.opaque:
             out.pop('opaque', None)
         if not self.unrecognized_commands:
@@ -372,6 +383,10 @@ class Span:
     body: str
     env: Optional[str] = None
     label: Optional[str] = None
+
+    labels: List[str] = field(default_factory=list)
+    row_labels: List[List[str]] = field(default_factory=list)
+    display_tags: List[dict] = field(default_factory=list)
 
 
 #: ``\partmarker{step}`` comes from normalize when a paper writes a bare
@@ -406,6 +421,8 @@ class Sentence:
     #: {"kind": "step", "index": 3} when the sentence starts a declared part
     part: Optional[dict] = None
     content_kind: str = "prose"
+    section_scope: tuple = ()
+    enclosing_units: tuple = ()
 
     def to_dict(self) -> dict:
         d = dict(self.__dict__)
@@ -1652,6 +1669,70 @@ def tokenize(sentence: str) -> List[str]:
 # --------------------------------------------------------------------------
 
 
+ALIGN_TOKEN = re.compile(r"\\(?:begin|end)\s*\{[^{}]+\}|\\\\|\\[a-zA-Z@]+|\\.|[{}&]")
+ROW_NUMBERED_ENVS = {"align", "alignat", "flalign", "xalignat", "xxalignat", "gather", "eqnarray", "IEEEeqnarray"}
+DISPLAY_LABEL = re.compile(r"\\(rowlabel|label|taglabel|tag)\*?\s*\{")
+
+
+def alignment_cells(body):
+    """Split only alignment tabs and row breaks belonging to the outer display."""
+    rows, cells = [], []
+    start = depth = 0
+    for token in ALIGN_TOKEN.finditer(body):
+        if token.start() < start:
+            continue
+        value = token[0]
+        if value == "{" or value.startswith(r"\begin") and value.endswith("}"):
+            depth += 1
+        elif value == "}" or value.startswith(r"\end") and value.endswith("}"):
+            depth = max(0, depth - 1)
+        elif not depth and value in ("&", r"\\"):
+            cells.append(body[start:token.start()])
+            start = token.end()
+            if value == r"\\":
+                rows.append(cells)
+                cells = []
+                option = re.match(r"\*?\s*\[", body[start:])
+                if option:
+                    start = find_group_end(body, start + option.end() - 1) or start
+                elif body.startswith("*", start):
+                    start += 1
+    cells.append(body[start:])
+    if not rows or any(cell.strip() for cell in cells):
+        rows.append(cells)
+    return rows
+
+
+def display_marks(body):
+    """Read balanced label/tag arguments, preserving offsets for source cleanup."""
+    pos = 0
+    for m in DISPLAY_LABEL.finditer(body):
+        if m.start() < pos or (m.start() - len(body[:m.start()].rstrip("\\"))) % 2:
+            continue
+        pos = find_group_end(body, m.end()-1)
+        if pos is None:
+            return
+        yield m.start(), pos, m[1], body[m.end():pos-1]
+
+
+def formula_destinations(formulas):
+    targets = {}
+    for f in formulas:
+        if f.get("kind") not in ("display", "inline"):
+            continue
+        for label in f.get("labels", []):
+            targets[label] = {"formula": f["id"]}
+        for n, row in enumerate(f.get("rows", []), 1):
+            for label in row.get("labels", []):
+                targets[label] = {"formula": f["id"], "row": n}
+    return targets
+
+
+def reference_keys(target):
+    # A comma may also occur inside a single label; callers prefer an exact match.
+    return [k.strip() for k in (target or "").split(",") if k.strip()]
+
+
 def find_math_spans(text: str, clean: bool = True, inspect_arguments=False,
                     report_unclosed=True) -> List[Span]:
     """Locate ``$..$``, ``$$..$$``, ``\\(..\\)``, ``\\[..\\]`` and display envs."""
@@ -1794,15 +1875,29 @@ def find_math_spans(text: str, clean: bool = True, inspect_arguments=False,
     for s in spans:
         # Opaque formula interiors are data, not a place for heuristic cleanup.
         # In particular, unknown argument groups may hold text or nested math.
-        if not clean or unknown_commands(s.body):
+        if not clean:
             continue
-        # \taglabel{X} is a \tag the normalizer turned into a label; it is not a
-        # \label, so the hoisting that moves \label out of the body never sees it
-        for lm in re.finditer(r"\\(?:label|taglabel)\{([^}]*)\}", s.body):
-            s.label = lm.group(1)
-            break
-        if s.label:
-            s.body = re.sub(r"\\(?:label|taglabel)\{[^}]*\}", " ", s.body).strip()
+        marks = list(display_marks(s.body))
+        if marks:
+            s.labels = [name for _, _, kind, name in marks if kind in ("label", "rowlabel")]
+            s.label = s.labels[0] if s.labels else marks[0][3]
+            cells_by_row = alignment_cells(s.body)
+            for n, cells in enumerate(cells_by_row, 1):
+                for _, _, kind, tag in display_marks("&".join(cells)):
+                    if kind in ("tag", "taglabel"):
+                        s.display_tags.append({"value":tag, "line":n})
+            if len(cells_by_row) > 1:
+                kinds = {"rowlabel"}
+                if (s.env or "").rstrip("*") in ROW_NUMBERED_ENVS:
+                    kinds.add("label")
+                s.row_labels = [[name for _, _, kind, name in display_marks("&".join(cells)) if kind in kinds]
+                                for cells in cells_by_row]
+        if unknown_commands(s.body):
+            continue
+        for start, end, _, _ in reversed(marks):
+            s.body = s.body[:start] + " " + s.body[end:]
+        if marks:
+            s.body = s.body.strip()
         if "\\ensuremath" in s.body:
             # the wrapper means "this is maths", already true inside a formula
             s.body = re.sub(r"\\ensuremath\s*\{([^{}]*)\}", r"\1", s.body)
@@ -1838,6 +1933,7 @@ TRAILING_PUNCT_RE = re.compile(r"([.,;:?])((?:\s*" + TRAILER + r")*)\s*$")
 # These substitutions depend on the active math style or a document counter.
 # Keeping their source protects operands even when the name table knows them.
 COUNTER_TOKEN = r'\\the(?:equation|eqnarray|section|subsection|subsubsection|figure|table|chapter|part|page|appendix|footnote|enumi|enumii|enumiii|enumiv|theorem|lemma|definition|proposition|corollary|remark|example)(?![A-Za-z@])'
+DRAWING = re.compile(r"\\(?:xymatrix\b|begin\{(?:diagram|tikzcd|tikzpicture|xy)\})")
 CONTEXTUAL_MATH = re.compile(r'\\mathchoice(?![A-Za-z@])|' + COUNTER_TOKEN)
 
 
@@ -1871,7 +1967,7 @@ def split_side_condition(core: str) -> Tuple[str, Optional[str]]:
     if not m:
         return core, None
     tail = m.group(2)
-    if not SIDE_MARK_RE.search(tail):
+    if not SIDE_MARK_RE.search(tail) or TEXT_CMD_RE.search(tail):
         return core, None
     return m.group(1).strip(), tail
 
@@ -1885,8 +1981,7 @@ TEXT_CMD_RE = re.compile(
     r"|textsc|mbox)\s*\{")
 
 #: what a phrase inside \\text{...} does in its formula.  The choice needs only
-#: the formula around it, so it is judged once per phrase and kept in
-#: data/slot_roles.json, not guessed by a growing table in this file.
+#: the formula and its sentence. Paper-local answers refer to a single slot.
 SLOT_ANSWERS = (
     "condition",        # the condition in {x | condition}
     "proposition",      # a whole statement, e.g. between two \iff
@@ -1915,7 +2010,7 @@ SLOT_INSTRUCTIONS = (
     "if-then, 'scope' for a quantifier, 'connective' for and/or, 'restriction' "
     "for 'where', 'default' for 'otherwise', 'label' for a name used inside a "
     "subscript, 'text' for running words that carry no structure. 'sig' is the "
-    "normalised phrase, so the same answer is reused in other papers."
+    "normalised phrase. Answer each occurrence by its own id and anchor."
 )
 
 
@@ -1946,7 +2041,8 @@ def lexicon_functions() -> set:
     global _LEXICON_FUNCTIONS
     if _LEXICON_FUNCTIONS is None:
         try:
-            data = json.load(open(LEXICON_PATH, encoding="utf-8"))
+            with open(LEXICON_PATH, encoding="utf-8") as stream:
+                data = json.load(stream)
             _LEXICON_FUNCTIONS = {
                 n.lower() for n in
                 ((data.get("commands") or {}).get("function") or [])}
@@ -1982,6 +2078,17 @@ def is_operator_name(raw: str, roles: Optional[Dict[str, str]] = None,
     return slot_key(raw) in lexicon_functions()
 
 
+def text_groups(body):
+    """Yield complete outer text commands with their argument and source bounds."""
+    cursor = 0
+    while match := TEXT_CMD_RE.search(body, cursor):
+        end = find_group_end(body, match.end() - 1)
+        if end is None:
+            break
+        yield match.start(), end, body[match.end():end - 1]
+        cursor = end
+
+
 def extract_text_slots(body: str, promoted: Optional[List[str]] = None,
                        roles: Optional[Dict[str, str]] = None,
                        declared: Optional[set] = None
@@ -1998,33 +2105,47 @@ def extract_text_slots(body: str, promoted: Optional[List[str]] = None,
     slots: List[dict] = []
     out: List[str] = []
     cursor = 0
-    while True:
-        m = TEXT_CMD_RE.search(body, cursor)
-        if not m:
-            out.append(body[cursor:])
-            break
-        end = find_group_end(body, m.end() - 1)
-        if end is None:
-            out.append(body[cursor:])
-            break
-        out.append(body[cursor: m.start()])
-        raw = body[m.end(): end - 1]
-        if is_operator_name(raw, roles, declared):
+    for start, end, raw in text_groups(body):
+        out.append(body[cursor:start])
+        # A standalone word labelling a symbol's subscript has its own role,
+        # including when that word also names an operator elsewhere.
+        prefix, suffix = body[:start], body[end:]
+        named = is_operator_name(raw, roles, declared)
+        script = re.search(r"([_^])\{\s*$", prefix)
+        simple_script = script and re.match(r"\s*\}", suffix) and raw.strip().isalpha()
+        label = simple_script and (named or (
+            re.search(r"[A-Za-z0-9]_\{\s*$", prefix)
+            and not re.search(r"\\[A-Za-z]+_\{\s*$", prefix)))
+        applied = named and re.match(r"\s*(?:\\left\s*)?[(\[]", suffix)
+        if applied and not re.match(r"\\text(?![A-Za-z@])", body[start:]):
             out.append("\\operatorname{%s}" % raw)
             if promoted is not None:
                 promoted.append(raw)
             cursor = end
             continue
+        role = classify_text_slot(raw, roles)
+        rule = "slot_table"
+        if label:
+            role, rule = "label", "symbol_script_label"
+            if script[1] == "_":
+                rule = "symbol_subscript_label"
+        elif applied:
+            role, rule = "operator", "applied_operator_name"
+        elif role == "operator":
+            role = "unclassified"
         slots.append({
             "index": len(slots) + 1,
             "raw": raw,
             "key": slot_key(raw),
-            "role": classify_text_slot(raw, roles),
+            "role": role,
+            "rule": rule,
+            "offset": start,
             "before": "".join(out)[-30:],
             "after": body[end: end + 30],
         })
         out.append("<TXT%d>" % len(slots))
         cursor = end
+    out.append(body[cursor:])
     return "".join(out), slots
 
 
@@ -2248,6 +2369,13 @@ def top_level_relations(body: str,
         elif kind[:3] == "TXT" and kind[3:] in predicates:
             found.append({"pos": pos, "end": end, "op": body[pos:end],
                           "symbol": predicates[kind[3:]]})
+    negated = {"=":"≠", "∈":"∉", "∋":"∌", "<":"≮", ">":"≯", "≤":"≰", "≥":"≱",
+               "⊂":"⊄", "⊆":"⊈", "⊃":"⊅", "⊇":"⊉", "≡":"≢", "≈":"≉", "∼":"≁"}
+    for relation in found:
+        modifier = re.search(r"(?<!\\)\\not\s*$", body[:relation["pos"]])
+        if modifier:
+            relation.update(pos=modifier.start(), op=body[modifier.start():relation["end"]],
+                            symbol=negated.get(relation["symbol"], r"\not " + relation["op"]))
     return found
 
 
@@ -2360,6 +2488,34 @@ def is_simple_identifier(s: str) -> bool:
 def last_word_prefix(before: str) -> str:
     m = re.search(r"([A-Za-z][A-Za-z\-']*)[^A-Za-z]*$", before)
     return m.group(1).lower() if m else ""
+
+
+def aligned_relations(body, slots=None):
+    if "&" not in body and r"\\" not in body:
+        return []
+    lines = alignment_cells(body)
+    if len(lines) == 1 and len(lines[0]) == 1:
+        return []
+    rows = []
+    for cells in lines:
+        row = {"expanded": "&".join(cells).strip(), "relations": []}
+        # eqnarray puts the relation alone in the middle of three cells.
+        groups = [cells[i:i+2] for i in range(0, len(cells), 2)]
+        if len(cells) == 3:
+            middle = cells[1].strip()
+            rels = top_level_relations(middle, slots)
+            if len(rels) == 1 and rels[0]["pos"] == 0 and rels[0]["end"] == len(middle):
+                groups = [cells]
+        for group in groups:
+            expression = "".join(group).strip().rstrip(",;").rstrip()
+            relations = top_level_relations(expression, slots)
+            if relations:
+                rel = relations[-1]
+                row["relations"].append({"symbol": rel["symbol"],
+                                         "lhs": expression[:rel["pos"]].strip(),
+                                         "rhs": expression[rel["end"]:].strip()})
+        rows.append(row)
+    return rows
 
 
 def classify_role(body: str, kind: str, before: str, after: str,
@@ -2553,7 +2709,7 @@ def unknown_commands(body: str) -> List[str]:
     """
     out = []
     for name in control_words(body):
-        if name == 'taglabel':
+        if name in ('taglabel', 'rowlabel'):
             continue  # Internal label transport produced by normalize, not math vocabulary.
         if (name not in LEXICON_COMMANDS and name not in ANSWERED_COMMANDS
                 and name not in _PAPER_ANSWERED):
@@ -2592,7 +2748,8 @@ class LatexToNL:
                  sentence_answers: Optional[Dict[str, str]] = None,
                  style_paths: Optional[Sequence[str]] = None,
                  base_dir: str = ".",
-                 slot_roles: Optional[Dict[str, str]] = None, switches=None) -> None:
+                 slot_roles: Optional[Dict[str, str]] = None, switches=None,
+                 slot_answers=None, paper="", reviewed=None) -> None:
         self.proposition_form = proposition_form
         self.max_words = max_words
         self.merge_display = merge_display
@@ -2614,7 +2771,11 @@ class LatexToNL:
             load_slot_roles() if slot_roles is None else slot_roles)
         #: phrases still without a role; for the answer file
         self.slots_pending: List[dict] = []
-        self._slot_seen: Dict[str, dict] = {}
+        self.slot_questions: List[dict] = []
+        self.reviewed = reviewed or {}
+        self.applied_boundaries = []
+        self.slot_answers = slot_answers or {}
+        self.paper = paper
         #: environments unwrapped because they were not known
         self.unwrapped_envs: Dict[str, int] = {}
         #: theorem-like environments: the built-in ones plus \newtheorem
@@ -2670,6 +2831,8 @@ class LatexToNL:
 
     # -- entry point ----------------------------------------------------
     def convert(self, tex: str) -> Dict[str, object]:
+        if not self.paper:
+            self.paper = hashlib.sha256(tex.encode("utf-8")).hexdigest()
         tex = strip_comments(tex)
         self.macros.parse(tex)
         # the switches a paper declares live in its preamble, which is stripped
@@ -2703,6 +2866,7 @@ class LatexToNL:
         body = normalize.conditionals.preserve_late_conditions(body)
         body = keeper._preserve_floats(body)
         body = keeper._preserve_notes(body)
+        body = keeper._preserve_graphics(body)
         body = preserved.restore_calls(body, keeper.held_calls)
         body = keeper.preserve_prose_calls(body, self.macros)
         body = preserved.locate(body, self.sources)
@@ -2742,24 +2906,43 @@ class LatexToNL:
                        "and carry no orphan anchor: %s"
                        % (len(unmarked), ", ".join(unmarked[:5])))
         self._resolve_boundary_sids()
+        by_fid = {fid: sent for sent in self.sentences for fid in sent.formulas}
+        raw_by_id = {rec.id: rec.raw for rec in self.formulas if rec.kind != "ref"}
+        for item in self.slot_questions:
+            sent = by_fid.get(item["formula"])
+            if sent:
+                item["sid"] = sent.sid
+                item["sentence"] = re.sub(r"MATH\d+", lambda m: "$" + raw_by_id[m[0]] + "$"
+                                          if m[0] in raw_by_id else m[0], sent.text)
 
         names: Dict[str, int] = {}
         for name in self.operator_names:
             names[name] = names.get(name, 0) + 1
+        formulas = [f.to_dict() for f in self.formulas]
+        targets = formula_destinations(formulas)
+        for f in formulas:
+            if f.get("ref_kind") == "ref":
+                key = f["ref_target"]
+                keys = [key] if key in targets else reference_keys(key)
+                matches = [dict(label=k, **targets[k]) for k in keys if k in targets]
+                if matches:
+                    f["ref_destinations"] = matches
         return {
             "sentences": [s.to_dict() for s in self.sentences],
-            "formulas": [f.to_dict() for f in self.formulas],
+            "formulas": formulas,
             "content_blocks": self.content_blocks,
             "unresolved": list(self.unresolved),
             "formula_diagnostics": list(self.formula_diagnostics),
             "operator_names": names,
             "sentence_boundaries": list(self.boundaries),
             "boundaries_joined": self._boundaries_joined,
+            "manual_boundaries": self.applied_boundaries,
             "answers_unused": sorted(set(self.sentence_answers)
                                      - self._answers_used),
             "styles": [os.path.basename(p) for p in self.styles],
             "unwrapped_envs": dict(self.unwrapped_envs),
             "slots_pending": list(self.slots_pending),
+            "slot_questions": self.slot_questions,
         }
 
     def _extract_preserved(self, body: str) -> str:
@@ -2811,7 +2994,7 @@ class LatexToNL:
             note = self._shield_opaque_math(note)
             before = len(self.sentences)
             unit = Unit(uid=block["id"], env="caption" if pending else block["kind"],
-                        section=anchors[0].section if anchors else "",
+                        section=anchors[0].section if anchors else "", section_scope=anchors[0].section_scope if anchors else (),
                         title=None, body=note)
             self._process_unit(unit)
             block["preview_sentence_ids" if pending else "sentence_ids"] = [s.sid for s in self.sentences[before:]]
@@ -2894,38 +3077,54 @@ class LatexToNL:
 
     # -- stage: segmentation -------------------------------------------
     def _segment(self, body: str) -> List[Unit]:
-        chunks: List[Tuple[str, str]] = []
-        heading_re = re.compile(r"\\(" + "|".join(HEADING_CMDS) + r")\*?\s*\{")
+        chunks = []
+        heading_re = re.compile(r"\\(" + "|".join(HEADING_CMDS) + r")(?![A-Za-z@])\*?\s*")
         pos = 0
         stack: Dict[str, str] = {}
         current = ""
-        for m in heading_re.finditer(body):
-            chunks.append((current, body[pos: m.start()]))
-            end = find_group_end(body, m.end() - 1)
-            if end is None:
-                pos = m.end()
+        scope = {}
+        for number, m in enumerate(heading_re.finditer(body), 1):
+            start = m.end()
+            if m.start() < pos:
                 continue
-            title = self._clean_heading(body[m.end(): end - 1])
+            if body.startswith("[", start):
+                after_short = find_group_end(body, start)
+                if after_short is None:
+                    continue
+                start = after_short
+                while start < len(body) and body[start].isspace():
+                    start += 1
+            if not body.startswith("{", start):
+                continue
+            end = find_group_end(body, start)
+            if end is None:
+                continue
+            chunks.append((current, tuple(scope.values()), body[pos: m.start()]))
+            title = self._clean_heading(body[start + 1:end - 1])
             if m.group(1) in ("paragraph", "subparagraph") and title.endswith("."):
                 # a run-in heading ("Run-in. Text follows.") is the start of the
                 # sentence, not a section of its own (AUDIT.md small items)
-                chunks.append((current, " " + title))
+                chunks.append((current, tuple(scope.values()), " " + title))
                 pos = end
                 continue
             level = HEADING_CMDS.index(m.group(1))
             for k in list(stack):
                 if HEADING_CMDS.index(k) >= level:
                     del stack[k]
+                    del scope[k]
+            scope[m.group(1)] = number
             stack[m.group(1)] = title
             ordered = sorted(stack.items(),
                              key=lambda kv: HEADING_CMDS.index(kv[0]))
             current = " > ".join(t for _k, t in ordered)
             pos = end
-        chunks.append((current, body[pos:]))
+        chunks.append((current, tuple(scope.values()), body[pos:]))
 
         units: List[Unit] = []
-        for section, chunk in chunks:
-            units.extend(self._units_in_chunk(chunk, section))
+        for section, section_scope, chunk in chunks:
+            for unit in self._units_in_chunk(chunk, section):
+                unit.section_scope = section_scope
+                units.append(unit)
         return units
 
     def _clean_heading(self, title: str) -> str:
@@ -2991,7 +3190,14 @@ class LatexToNL:
             if env == "proof" and title is None and last_claim:
                 title = "proof of " + last_claim
             pieces = self._split_items(content)
-            if len(pieces) > 1:
+            if begin_re.search(content):
+                for child in self._units_in_chunk(content, section):
+                    if child.env == "prose":
+                        units.append(Unit(uid, env, section, title, child.body))
+                    else:
+                        child.enclosing_units = (uid,) + child.enclosing_units
+                        units.append(child)
+            elif len(pieces) > 1:
                 for k, piece in enumerate(pieces, start=1):
                     units.append(Unit("%s/item%d" % (uid, k), env, section,
                                       title, piece))
@@ -3241,7 +3447,7 @@ class LatexToNL:
                              if real_words > self.max_words else [])
                     self.sentences.append(Sentence(
                         sid="s%d" % self._sentence_count, text=sent, unit=unit.uid,
-                        env=unit.env, section=unit.section, title=unit.title,
+                        env=unit.env, section=unit.section, title=unit.title, section_scope=unit.section_scope, enclosing_units=unit.enclosing_units,
                         speech_act=classify_speech_act(sent),
                         formulas=ids, tokens=toks, words=words, flags=flags,
                         part=part, content_kind=content_kind,
@@ -3266,6 +3472,10 @@ class LatexToNL:
                 left = out[-1]
                 sig = boundary_sig(left, sent)
                 answer = self.sentence_answers.get(sig)
+                manual = self.reviewed.get(("sentence", sig))
+                if manual:
+                    answer = manual["answer"]
+                    self.applied_boundaries.append({"sig": sig, "answer": answer, **manual_review.provenance(manual)})
                 if answer is not None:
                     self._answers_used.add(sig)
                 # A single initial before a capitalized word is ambiguous:
@@ -3312,6 +3522,8 @@ class LatexToNL:
 
     def _clean_segment(self, text: str) -> str:
         """Clean prose that sits outside math spans."""
+        text = re.sub(r"(?<!\\)\\(th|TH)(?![A-Za-z@])(?:[ \t]+|\n[ \t]*)?",
+                      lambda m: "þ" if m[1] == "th" else "Þ", text)
         # spacing and page machinery, starred or not: \vspace*{0.2in} was
         # reaching the sentence stream as a "sentence" of its own
         text = re.sub(r"\\(?:vspace|hspace|vskip|hskip|kern|rule)\*?"
@@ -3491,24 +3703,40 @@ class LatexToNL:
         joined = re.sub(r" +([,;.!?:])", r"\1", joined)
         return joined, records
 
-    def _record_slot(self, fid: str, slot: dict) -> None:
-        """One phrase that needs a role, deduplicated by the phrase itself."""
-        key = slot.get("key") or slot_key(slot["raw"])
-        item = self._slot_seen.get(key)
-        if item is None:
-            item = {
-                "sig": key,
-                "raw": re.sub(r"\s+", " ", slot["raw"]).strip(),
-                "context": re.sub(r"\s+", " ", slot.get("before", "")
-                                  + "<TXT>" + slot.get("after", ""))[-80:],
-                "formula": fid,
-                "count": 1,
-                "answer": None,
-            }
-            self._slot_seen[key] = item
-            self.slots_pending.append(item)
-        else:
-            item["count"] += 1
+    def _slot_record(self, fid, slot, formula, source_id, before, after):
+        ident = "%s.t%d" % (fid, slot["index"])
+        fields = [self.paper, ident, formula, slot["offset"], before, after]
+        anchor = hashlib.sha256(json.dumps(fields, ensure_ascii=False).encode("utf-8")).hexdigest()
+        item = {"id": ident, "anchor": anchor, "paper": self.paper, "sig": slot["key"],
+                "formula": fid, "source_formula": source_id, "latex": formula, "offset": slot["offset"], "raw": slot["raw"],
+                "count": 1, "answer": None}
+        row = self.slot_answers.get(anchor, {})
+        answer = row.get("answer")
+        if row.get("id") != ident or answer not in SLOT_ANSWERS:
+            answer = None
+        role = slot["role"]
+        record = {"id": ident, "anchor": anchor, "raw": slot["raw"],
+                  "before": slot["before"].strip(), "after": slot["after"].strip()}
+        manual = self.reviewed.get(("slot", anchor))
+        if manual:
+            answer = role = manual["answer"]
+            record.update(manual_review.provenance(manual))
+        elif role != "unclassified":
+            record["rule"] = slot["rule"]
+            if answer and rule_reviews.from_model(row.get("source")):
+                record["model_review"] = rule_reviews.compare(slot["rule"], role, answer,
+                                                              row["source"], row.get("model"))
+        elif answer:
+            role = answer
+            record["source"] = row.get("source") or "manual"
+            if row.get("model"):
+                record["model"] = row["model"]
+        slot["role"] = record["role"] = role
+        if not answer:
+            self.slot_questions.append(item)
+            if role == "unclassified":
+                self.slots_pending.append(item)
+        return record
 
     #: commands that print nothing, so the character after them is the one the
     #: reader sees.  Without this the lookahead stopped at the backslash of a
@@ -3524,6 +3752,20 @@ class LatexToNL:
     #: an enumerated item: "(b) Let ...", "(iv) The ...", "1. Let ..."
     ITEM_LABEL_AFTER_DISPLAY = re.compile(
         r"\s*[\[(]?\s*(?:[0-9]+|[a-zA-Z]|[ivxIVX]+)\s*[\]).:]\s")
+
+    def _display_decision(self, rec, message, split, drop):
+        key = manual_review.digest([rec.id, rec.raw, message])
+        decision = self.reviewed.get(("display", key))
+        if decision:
+            split = decision["answer"] == "split"
+            mark = rec.trailing_punct
+            drop = (mark in (",", ";") if split else mark in (".", "!", "?"))
+            self.applied_boundaries.append({"id": rec.id, "answer": decision["answer"], **manual_review.provenance(decision)})
+        else:
+            self._note(rec.id, message)
+        if drop:
+            rec.flags.append("mark_dropped")
+        return split, drop
 
     def _display_end(self, rest: str, trailing: str,
                      rec: FormulaRecord) -> Tuple[bool, bool]:
@@ -3566,18 +3808,14 @@ class LatexToNL:
             # a new sentence.  A comma here means the author joined two
             # sentences with the wrong mark.
             if trailing and trailing in ",;":
-                rec.flags.append("mark_dropped")
-                self._note(rec.id, "a new sentence follows but the display ends "
-                                   "with %r; the mark is dropped" % trailing)
-                return True, True
+                return self._display_decision(rec, "a new sentence follows but the display ends "
+                                              "with %r; the mark is dropped" % trailing, True, True)
             return True, False
         if nxt.islower():
             # the sentence goes on.  A full stop here was not the end of one.
             if trailing == ".":
-                rec.flags.append("mark_dropped")
-                self._note(rec.id, "the sentence continues in lower case but the "
-                                   "display ends with '.'; the mark is dropped")
-                return False, True
+                return self._display_decision(rec, "the sentence continues in lower case but the "
+                                              "display ends with '.'; the mark is dropped", False, True)
             return False, False
         # an inline formula, a number, a bracket, a reference: the character
         # says nothing, so the author's punctuation decides
@@ -3586,15 +3824,14 @@ class LatexToNL:
         if trailing and trailing in ",;":
             return False, False
         rec.flags.append("sentence_end_unclear")
-        self._note(rec.id, "display ends without punctuation and an inline "
-                           "formula follows; sentence boundary not decided")
-        return False, False
+        return self._display_decision(rec, "display ends without punctuation and an inline "
+                                      "formula follows; sentence boundary not decided", False, False)
 
     def _make_records(self, body: str, span: Span, before: str,
                       after: str) -> List[FormulaRecord]:
         """Turn one math span into one or several table records."""
         unknown = unknown_commands(body)
-        drawing = bool(re.search(r'\\(?:xymatrix\b|begin\{(?:diagram|tikzcd|tikzpicture|xy)\})', body))
+        drawing = bool(DRAWING.search(body))
         if (unknown or CONTEXTUAL_MATH.search(body)) and not drawing:
             # No whitelist completion required. One formula, intact arguments,
             # no qquad/side-condition/slot rewriting or inferred mathematical role.
@@ -3603,6 +3840,8 @@ class LatexToNL:
             rec = FormulaRecord(id=pid, raw=body, expanded=core, kind=span.kind,
                                 role='opaque', opaque=True, unrecognized_commands=unknown,
                                 env=span.env, label=span.label, trailing_punct=punct,
+                                labels=list(span.labels), display_tags=list(span.display_tags),
+                                rows=[{"labels": names} if names else {} for names in span.row_labels] if any(span.row_labels) else [],
                                 flags=['opaque_formula'], context_before=before[-120:],
                                 context_after=after[:80])
             if unknown:
@@ -3610,32 +3849,40 @@ class LatexToNL:
                     'Formula preserved without interpreting internal commands', commands=unknown)
             return [rec]
         parts: List[str] = [body]
+        original_parts = parts
         side: List[str] = []
         terminal = ""
 
-        if span.kind == "display" and self.split_qquad:
+        if span.kind == "display" and self.split_qquad and not span.label and r"\\" not in body:
             raw_parts = [p.strip() for p in split_top_level(body, "\\qquad")]
             raw_parts = [p for p in raw_parts if p]
             if len(raw_parts) > 1:
                 last = raw_parts[-1]
                 core_last, punct_last = strip_trailing_punct(last)
                 if core_last.startswith("(") and core_last.endswith(")") \
-                        and len(core_last) > 2:
+                        and len(core_last) > 2 and not TEXT_CMD_RE.search(core_last):
                     side.append(core_last)
                     terminal = punct_last
                     raw_parts = raw_parts[:-1]
                 cleaned: List[str] = []
+                origins = []
                 for k, piece in enumerate(raw_parts):
                     core, punct = strip_trailing_punct(piece)
                     if k == len(raw_parts) - 1 and not terminal:
                         terminal = punct
                     if core:
                         cleaned.append(core)
+                        origins.append(piece)
                 if cleaned:
-                    parts = cleaned
+                    parts, original_parts = cleaned, origins
 
         records: List[FormulaRecord] = []
+        source_id = "MATH%d" % (self._math_count + 1)
+        next_offset = 0
         for idx, part in enumerate(parts):
+            original_part = original_parts[idx]
+            part_offset = body.index(original_part, next_offset)
+            next_offset = part_offset + len(original_part)
             # ``\(..\)`` inside a formula is nested math, which TeX does not
             # allow: the author meant the content, and the delimiters arrive
             # from a macro that wrapped its argument in inline math (a
@@ -3652,30 +3899,33 @@ class LatexToNL:
             # never appear in canonical text, and the drawing's body was being
             # read as a formula (its ``$..$`` inside a ``\makebox`` even became a
             # separate record), with ``\ar`` and friends counted as words.
-            diagram = bool(re.search(
-                r"\\(?:xymatrix\b|begin\{(?:tikzcd|tikzpicture|xy)\})"
-                r"|\\begin\{diagram\}", core))
+            diagram = bool(DRAWING.search(core))
             if diagram:
                 core = "\\operatorname{diagram}"
             core, extra_side = split_side_condition(core)
             if extra_side:
                 side.append(extra_side)
             pid = self._next_math_id()
+            original_core = core
             core, raw_slots = extract_text_slots(
                 core, self.operator_names, self.slot_roles,
                 self.declared_operators)
-            text_slots = [{
-                "id": "%s.t%d" % (pid, s["index"]),
-                "raw": s["raw"],
-                "role": s["role"],
-                "before": s["before"].strip(),
-                "after": s["after"].strip(),
-            } for s in raw_slots]
-            for s in raw_slots:
-                if s["role"] == "unclassified":
-                    self._record_slot(pid, s)
-            role, flags, top = classify_role(core, span.kind, before, after,
-                                             raw_slots)
+            # Mark the complete math span even for split displays and cleaned delimiters.
+            if raw_slots:
+                offsets = {clean[0]: raw[0] for clean, raw in
+                           zip(text_groups(original_core), text_groups(original_part))}
+                for slot in raw_slots:
+                    slot["offset"] = part_offset + offsets[slot["offset"]]
+            text_slots = [self._slot_record(pid, slot, body, source_id, before, after)
+                          for slot in raw_slots]
+            role, flags, top = classify_role(core, span.kind, before, after, raw_slots)
+            rows = aligned_relations(core, raw_slots) if span.kind == "display" and not diagram else []
+            if rows:
+                flags = [flag for flag in flags if flag != "relation_chain"] + ["alignment"]
+                top = rows[0]["relations"][0] if len(rows) == 1 and len(rows[0]["relations"]) == 1 else None
+                for row, labels in zip(rows, span.row_labels):
+                    if labels:
+                        row["labels"] = labels
             if diagram:
                 role, flags = "term", ["diagram"]
             affix = None
@@ -3691,7 +3941,8 @@ class LatexToNL:
                 trailing_punct=punct if idx == len(parts) - 1 else "",
                 side_conditions=list(side) if idx == len(parts) - 1 else [],
                 text_slots=text_slots,
-                top_relation=top, flags=list(flags),
+                top_relation=top, flags=list(flags), rows=rows,
+                labels=list(span.labels), display_tags=list(span.display_tags),
                 context_before=re.sub(r"\s+", " ", normalize_dashes_quotes(
                     before.replace(HARD_BREAK, " "))).strip()[-80:],
                 context_after=re.sub(r"\s+", " ", normalize_dashes_quotes(
@@ -3860,7 +4111,9 @@ def write_outputs(result: Dict[str, object], out_dir: str,
     with open(os.path.join(out_dir, "content_blocks.json"), "w", encoding="utf-8") as f:
         json.dump(result.get("content_blocks", []), f, ensure_ascii=False, indent=2)
     with open(os.path.join(out_dir, "split_status.json"), "w", encoding="utf-8") as f:
-        json.dump({"version": 2,
+        json.dump({"version": 2, "paper_id": result.get("paper_id"),
+                   "manual_boundaries": result.get("manual_boundaries", []),
+                   "structure_schema": result.get("structure_schema", 0),
                    "counts": {key: len(result.get(key, [])) for key in ('sentences','formulas','content_blocks')},
                    "pending": {"content": sum(b.get('status') == 'pending' for b in result.get('content_blocks', [])),
                                "boundaries": sum(not b.get('answer') for b in result.get('sentence_boundaries', [])),
@@ -4091,11 +4344,7 @@ def _self_test() -> int:
           str(r["unresolved"]))
 
     print("[12c] an upright name is an operator, not a text slot")
-    # the paper has to say the name is an operator somewhere: it writes
-    # \operatorname{Ric} (a \DeclareMathOperator expands to that form) and
-    # \operatorname{PIC}, so \textup{Ric} and C_{\textup{PIC}} are the same
-    # names set upright.  Without that evidence they stay text slots, which the
-    # check below [12d] covers.
+    # An applied upright name and an isolated script label have distinct roles.
     r = run("We have $\\textup{Ric}(S)\\ge 0\\quad\\text{for every } S"
             "\\in C_{\\textup{PIC}}$ and $\\textbf{v}=0$ and $n\\text{ even}$,"
             " where $\\operatorname{Ric}(T)$ and $\\operatorname{PIC}$ are "
@@ -4103,13 +4352,13 @@ def _self_test() -> int:
     f = r["formulas"][0]
     check("name kept in formula", "\\operatorname{Ric}(S)" in f["expanded"],
           f["expanded"])
-    check("label kept in subscript", "C_{\\operatorname{PIC}}" in f["expanded"],
+    check("label kept in subscript", "C_{<TXT2>}" in f["expanded"] and f["text_slots"][1]["role"] == "label",
           f["expanded"])
     check("phrase is still a slot",
-          [s["raw"] for s in f["text_slots"]] == ["for every "],
+          [s["raw"] for s in f["text_slots"]] == ["for every ", "PIC"],
           str(f["text_slots"]))
     check("raw untouched", "\\textup{Ric}" in f["raw"], f["raw"])
-    check("names reported", r["operator_names"] == {"Ric": 1, "PIC": 1},
+    check("names reported", r["operator_names"] == {"Ric": 1},
           str(r["operator_names"]))
     check("single letter left alone",
           len(r["formulas"][1]["text_slots"]) == 1, str(r["formulas"][1]))
@@ -4142,9 +4391,8 @@ def _self_test() -> int:
           len(pend) == 1 and pend[0]["sig"] == "whatever it takes"
           and pend[0]["count"] == 1, str(pend))
     r = run("A $\\text{odd phrase}$ then $\\text{odd phrase}$.")
-    check("the same phrase is listed once with a count",
-          len(r["slots_pending"]) == 1
-          and r["slots_pending"][0]["count"] == 2, str(r["slots_pending"]))
+    check("each occurrence of the same phrase has its own question",
+          [i["id"] for i in r["slots_pending"]] == ["MATH1.t1", "MATH2.t1"], str(r["slots_pending"]))
     r = run("A $\\text{odd phrase}$.", slot_roles={"odd phrase": "predicate"})
     check("a supplied answer is used",
           r["formulas"][0]["text_slots"][0]["role"] == "predicate"
@@ -4602,7 +4850,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         help="phrases inside \\text{...} that still need a "
                              "role (default: <out>/slot_todo.json)")
     parser.add_argument("--merge-slot-answers", metavar="PATH",
-                        help="answered slot list; folded into data/slot_roles.json")
+                        help="apply answers by paper, slot ID and occurrence anchor")
     parser.add_argument("--slot-table", metavar="PATH", default=SLOT_TABLE_PATH,
                         help="phrase -> role table (default: data/slot_roles.json)")
     parser.add_argument("--style", action="append", metavar="PATH",
@@ -4628,16 +4876,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     if args.self_test:
         return _self_test()
+    slot_answers = {}
     if args.merge_slot_answers:
-        used, rejected = merge_slot_answers(args.merge_slot_answers,
-                                            args.slot_table)
-        for sig, answer in rejected:
-            print("rejected slot answer %r: %r is not one of %s"
-                  % (sig, answer, list(SLOT_ANSWERS)))
-        print("slot answers folded into %s: %d"
-              % (os.path.basename(args.slot_table), used))
+        with open(args.merge_slot_answers, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        rows = doc.get("items", []) if isinstance(doc, dict) else doc
+        slot_answers = {row["anchor"]: row for row in rows if row.get("id") and row.get("anchor")}
         if not args.tex:
-            return 0
+            if slot_answers or os.path.abspath(args.slot_table) == os.path.abspath(SLOT_TABLE_PATH):
+                parser.error("use an input paper to apply occurrence answers; legacy import requires an explicit private --slot-table")
+            used, rejected = merge_slot_answers(args.merge_slot_answers, args.slot_table)
+            return 1 if rejected else 0
+        if rows and not slot_answers:
+            print("Legacy phrase-only answers lack locations; regenerating slot questions.")
     if not args.tex:
         parser.error("no input file given (or use --self-test)")
 
@@ -4669,12 +4920,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         style_paths=args.style,
         switches=dict(args.switch),
         base_dir=os.path.dirname(os.path.abspath(args.tex)),
-        slot_roles=load_slot_roles(args.slot_table),
+        slot_roles=load_slot_roles(args.slot_table), slot_answers=slot_answers,
+        paper=args.paper_id or "",
+        reviewed=manual_review.decisions(args.out, args.paper_id or hashlib.sha256(tex.encode()).hexdigest()),
     )
     conv.sources = sources
     conv.canonical = bool(args.canonical)
     use_paper_id(args.paper_id)
+    _PAPER_ANSWERED.update(key for kind, key in conv.reviewed if kind == "names")
     result = conv.convert(tex)
+    result["paper_id"] = conv.paper
+    import formula_review
+    evidence, numbers = formula_review.evidence(args.out, conv.paper) if args.canonical else ({}, {})
+    formula_review.attach(result["formulas"], evidence, numbers, conv.reviewed)
+    result["structure_schema"] = 1
+    for block in result["content_blocks"]:
+        if (block.get("kind") == "float" and block.get("status") == "pending"
+                and ("content", manual_review.block_key(block)) in conv.reviewed):
+            block.update(status="retained", **manual_review.provenance(conv.reviewed[("content", manual_review.block_key(block))]))
     paths = write_outputs(result, args.out, write_tokens=not args.no_tok)
     # after the conversion: writing here used to produce an empty ledger,
     # because nothing had been recorded yet
@@ -4711,11 +4974,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     elif os.path.exists(todo_path):
         os.remove(todo_path)
     slot_path = args.slot_todo or os.path.join(args.out, "slot_todo.json")
+    review_path = os.path.join(args.out, "slot_questions.json")
+    if result["slot_questions"]:
+        write_slot_todo(result["slot_questions"], review_path)
+    elif os.path.exists(review_path):
+        os.remove(review_path)
     if result["slots_pending"]:
         write_slot_todo(result["slots_pending"], slot_path)
         with open(slot_path, encoding="utf-8") as fh:
-            disk = {i["sig"] for i in json.load(fh)["items"]}
-        assert disk == {i["sig"] for i in result["slots_pending"]}, (
+            disk = {i["id"] for i in json.load(fh)["items"]}
+        assert disk == {i["id"] for i in result["slots_pending"]}, (
             len(disk), len(result["slots_pending"]))
         print("text slots to judge: %d phrases (%d uses) -> %s"
               % (len(result["slots_pending"]),

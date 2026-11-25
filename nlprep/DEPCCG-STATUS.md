@@ -10,6 +10,27 @@
 
 ---
 
+## 0.5 2026-11-25：切分已同步到标准仓库，DepCCG 在新切分上复验通过
+
+`gted/nlprep/scripts` 的切分层已与 `fornlprep`（`0105fea`）逐字节一致（19 个文件，`check_splitter_sync.py` 0 差异）。
+用同步后的切分重跑 danmark：
+
+| 项 | 结果 |
+|:--|:--|
+| 切分 | 1,458 句 / 2,983 公式；`verify_output --strict` **rc=1**（8 条 `check:linkage`，见下） |
+| DepCCG | **1,427 / 1,427 有树，失败 0**，72.8 s，叶子与词元**全部一致**，主谓宾字段 1,427 条 |
+| 根范畴 | `S[dcl]` 1,161 / `NP` 257 / `S[qem]` 5 / `S[q]` 4 |
+
+**rc=1 不是同步造成的**：用标准仓库自己的 `run.sh` 跑同一篇，`issues.json` 的 `counts` 与我们完全相同
+（`check:C4` 10、`check:C5` 42、`check:linkage` 8、`check:pending` 353、`formula:diagnostic` 13）。
+新版本在 danmark 上本来就报 8 条 `missing or misplaced formula label`（`eq:ranact` 等）和 353 条
+`<fid>/relation` 复核项。
+
+另：**公式标签现在会写进 `formulas.json` 了**（作者在 `6712f7c` 里做了）。本文 §2.1 与 §3 里
+"公式标签没导出"的说法已过时，`\label{eq:x}` 的 display 记录 `label` 为 `eq:x`。
+
+---
+
 ## 0. 核对用的输入与命令
 
 | 项 | 值 |

@@ -69,6 +69,7 @@ import preserved
 import conditionals
 import format_names
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -233,6 +234,41 @@ def local_styles(root_path: str, text: str) -> List[str]:
     return out
 
 
+def read_style_sources(paths, sources):
+    styles = {}
+    queue = [(os.path.splitext(os.path.basename(path))[0], path) for path in paths]
+    seen = set()
+    while queue:
+        name, path = queue.pop(0)
+        if name in styles or not os.path.isfile(path):
+            continue
+        sty = read_source(path, sources=sources)
+        styles[name] = sty
+        path = os.path.abspath(path)
+        if path in seen:
+            continue
+        seen.add(path)
+        for package in L.USE_PACKAGE_RE.finditer(sty):
+            for dep in package[1].split(','):
+                dep = dep.strip()
+                queue.append((dep, os.path.join(os.path.dirname(path), dep + '.sty')))
+    return styles
+
+
+def paper_identity(main, sources, dependencies):
+    """Bind answers to a specific entry file and the version of its local inputs."""
+    main = os.path.realpath(main)
+    base = os.path.dirname(main)
+    files = dict(dependencies)
+    for path in sources:
+        relative = os.path.relpath(path, base).replace(os.sep, "/")
+        if relative not in files:
+            with open(path, "rb") as fh:
+                files[relative] = hashlib.sha256(fh.read()).hexdigest()
+    key = json.dumps([os.path.normcase(main), files], sort_keys=True, ensure_ascii=False)
+    return "sha256-" + hashlib.sha256(key.encode("utf-8")).hexdigest(), files
+
+
 def augment_macros(macros, text: str) -> None:
     """Extra forms ``MacroTable.parse`` does not read: ``\\providecommand``."""
     spans = L.definition_spans(text, tuple(macros.decl_aliases))
@@ -356,17 +392,15 @@ def read_theorem_decls(text: str) -> Dict[str, str]:
         if end is None:
             continue
         display = re.sub(r"\\[A-Za-z]+|[{}~]", " ", text[i + 1: end - 1])
-        words = re.findall(r"[A-Za-z]+", display)
-        kind = THEOREM_KINDS.get((words[0].lower() if words else ""), "")
-        if not kind and counter:
-            # ``\newtheorem{taller}[lemma]{$\!\!$}``: the display name is empty,
-            # so the counter it shares says what kind this is (MERGE-PLAN F6)
-            kind = THEOREM_KINDS.get(counter.lower()) or out.get(counter, "")
-        if not kind:
-            kind = (words[0].lower() if words else m.group(1).lower())
+        words = re.findall(r"[^\W\d_]+", display)
+        if words:
+            title = words[0].lower()
+            kind = THEOREM_KINDS.get(title, title)
+        elif not re.sub(r"\\(?:[,;:! ]|quad\b|qquad\b)|[\s{}$~]", "", text[i + 1:end - 1]):
+            kind = out.get(counter) or THEOREM_KINDS.get(counter.lower()) or m.group(1).lower()
+        else:
+            kind = m.group(1).lower()
         out[m.group(1)] = kind
-        if counter and not THEOREM_KINDS.get(kind.lower()):
-            out.setdefault(counter, kind)
     return out
 
 
@@ -677,7 +711,7 @@ class Normalizer:
         self._diagrams: List[str] = []
         self.theorem_envs = {}
         self.structural_names = (set(self.DEF_CMDS) | set(L.META_CMDS) | set(L.NOT_AN_ARGUMENT) | set(L.LAYOUT_WRAPPERS)
-                                 | L.STANDARD_SECTION_NAMES | {'partmarker', 'taglabel', 'nlprepcontent'})
+                                 | L.STANDARD_SECTION_NAMES | {'partmarker', 'taglabel', 'rowlabel', 'nlprepcontent'})
         self.sources = {}
         self.switch_defaults = switches or {}
         self.kept_macros = {}
@@ -690,7 +724,7 @@ class Normalizer:
         self.dimension_names: set = set()
 
     # -- entry ----------------------------------------------------------
-    def normalize(self, tex: str, style_paths: List[str] = ()) -> str:
+    def normalize(self, tex: str, style_paths: List[str] = (), *, loaded_styles=None) -> str:
         """Normalise, then feed the result back until it stops changing.
 
         Each rewrite can expose work for a later one (a macro expands to an
@@ -700,7 +734,7 @@ class Normalizer:
         guarantee local instead of leaving it to every caller.  ``self.stats``
         describes the first pass; ``extra_rounds`` says how many more it took.
         """
-        out = self._run(tex, style_paths)
+        out = self._run(tex, self.read_styles(style_paths) if loaded_styles is None else loaded_styles)
         for _ in range(4):
             # the same name table: re-reading the data files per round would let
             # a round disagree with the one before it about the same command
@@ -717,7 +751,7 @@ class Normalizer:
                 self.stats["not_converged"] = 1
         return preserved.locate(out, self.sources)
 
-    def _run(self, tex: str, style_paths: List[str] = ()) -> str:
+    def _run(self, tex: str, styles=None) -> str:
         tex, capsules = preserved.mask(tex)
         tex = L.strip_comments(tex)
         macros = L.MacroTable()
@@ -730,7 +764,7 @@ class Normalizer:
         # unknown container.  These are the largest class of unknown
         # environment in the corpus (rmk alone: 89 papers, 850 uses).
         self.theorem_envs = read_theorem_decls(tex)
-        styles = self.read_styles(style_paths)
+        styles = styles or {}
         for sty in styles.values():
             macros.parse(sty)
             augment_macros(macros, sty)
@@ -779,13 +813,14 @@ class Normalizer:
         # Preserve semantic side content before any layout/name cleanup. Shield
         # newly created capsules in this pass as well as ones from prior passes.
         body = self._preserve_floats(body)
-        body = self._preserve_graphics(body)
         body = self._preserve_notes(body)
+        body = self._preserve_graphics(body)
         body = preserved.restore_calls(body, self.held_calls)
         body = self.preserve_prose_calls(body, macros)
         body, new_capsules = preserved.mask(body, 'NEW')
         body, opaque_math = self._protect_opaque_math(
             body, known=lambda name: self._known_name(name, macros))
+        body = self._preserve_unobserved_list_counters(body)
         body = L.drop_metadata(body)
         body = L.drop_command_all_args(body, self.TITLE_CMDS)
         body = self._drop_bare(body)
@@ -944,24 +979,7 @@ class Normalizer:
         return name in RULE_NAMES
 
     def read_styles(self, paths):
-        styles = {}
-        queue = [(os.path.splitext(os.path.basename(path))[0], path) for path in paths]
-        seen = set()
-        while queue:
-            name, path = queue.pop(0)
-            if name in styles or not os.path.isfile(path):
-                continue
-            sty = read_source(path, sources=self.sources)
-            styles[name] = sty
-            path = os.path.abspath(path)
-            if path in seen:
-                continue
-            seen.add(path)
-            for package in L.USE_PACKAGE_RE.finditer(sty):
-                for dep in package[1].split(','):
-                    dep = dep.strip()
-                    queue.append((dep, os.path.join(os.path.dirname(path), dep + '.sty')))
-        return styles
+        return read_style_sources(paths, self.sources)
 
     def execute_document(self, preamble, body, macros, styles, source):
         """Execute ordinary definitions at their call sites; leave specialist
@@ -1058,11 +1076,16 @@ class Normalizer:
             i = bisect_right(starts, match.start()) - 1
             if i >= 0 and match.start() < spans[i].end:
                 continue
-            if name in self.structural_names or self._known_name(name, macros):
+            if name == 'today':
+                # The build determines the date and its language. Keep the token
+                # at its prose site after any document-defined expansion.
+                stop, reason = match.end(), 'build_date'
+            elif name in self.structural_names or self._known_name(name, macros):
                 continue
-            stop = preserved.call_end(body, match.end())
+            else:
+                stop, reason = preserved.call_end(body, match.end()), 'missing_definition'
             raw = body[match.start():stop]
-            fields = dict(command=match[0], reason='missing_definition',
+            fields = dict(command=match[0], reason=reason,
                           source_stage='expanded_body', offset=match.start())
             if name in self.kept_macros:
                 fields.update(reason='unsupported_definition', definition=self.kept_macros[name])
@@ -1097,20 +1120,23 @@ class Normalizer:
         out.append(body[pos:])
         return ''.join(out)
 
-    #: A picture is not prose: ``\includegraphics[opt]{path}`` outside a float
-    #: (``\begin{center}``, a bare ``\begin{equation}``) used to survive into a
-    #: sentence as the literal command and its file path -- six of them in
-    #: 1811.02461 reached the sentence stream and tripped the C2 check.  It is
-    #: preserved as a content block like a float, so nothing is lost and no
-    #: control word reaches a sentence.
+    # Keep standalone graphics as anchored content. Inside a math span the
+    # graphic already has an owner and must stay in that formula.
     GRAPHIC_RE = re.compile(
         r"\\(?:includegraphics|includesvg|includestandalone)\*?(?![A-Za-z@])"
         r"\s*(?:\[[^\]]*\]\s*)*\{")
 
     def _preserve_graphics(self, body: str) -> str:
         out, pos = [], 0
+        if not self.GRAPHIC_RE.search(body):
+            return body
+        spans = iter(L.find_math_spans(body, clean=False, inspect_arguments=True,
+                                       report_unclosed=False))
+        span = next(spans, None)
         for m in self.GRAPHIC_RE.finditer(body):
-            if m.start() < pos:
+            while span and span.end <= m.start():
+                span = next(spans, None)
+            if m.start() < pos or (span and span.start <= m.start()):
                 continue
             end = L.find_group_end(body, m.end() - 1)
             if end is None:
@@ -1136,11 +1162,6 @@ class Normalizer:
         macros = getattr(self, "macros", None) or L.MacroTable()
         body = macros.expand(text)
         body = self._apply_names(body)
-        # build-time metadata (	oday prints the build date): the value says
-        # nothing about the paper, and the original stays in raw
-        body, k = re.subn(r"\\today(?![A-Za-z])", "", body)
-        if k:
-            self.stats["content_meta_removed:today"] += k
         return body
 
     def _preserve_notes(self, body: str) -> str:
@@ -1164,7 +1185,8 @@ class Normalizer:
                     while cursor < len(body) and body[cursor] in " \t\n":
                         cursor += 1
             if cursor >= len(body) or body[cursor] != "{":
-                stop = cursor + 1 if cursor < len(body) else cursor
+                token = conditionals.TOKEN.match(body, cursor)
+                stop = token.end() if token else min(cursor + 1, len(body))
                 out.append(body[pos:m.start()])
                 out.append(preserved.pack(m.group(1), body[m.start():stop],
                            status='pending', reason='note_without_argument',
@@ -1258,7 +1280,7 @@ class Normalizer:
         body = self._keep_first_of_two(body, "texorpdfstring")
         # \hyperref[label]{text}: the text is the content, the label is the link
         # hyperref takes [label] then {text}: one brace group is enough
-        body = self._unwrap_last_arg(body, "hyperref", min_groups=1)
+        body = self._unwrap_last_arg(body, "hyperref")
         # a marginal note, an edit tag and a proof heading print text that is
         # not part of the proposition; the tag's number is display metadata
         # a \tag{3} is the equation's number: turn it into a label before the
@@ -1287,10 +1309,13 @@ class Normalizer:
         body = re.sub(r"\\[lc]?dots(?![A-Za-z@])", "\u2026", body)
         body = re.sub(r"\\vdots(?![A-Za-z@])", "\u22ee", body)
         body = re.sub(r"\\ddots(?![A-Za-z@])", "\u22f1", body)
-        # \theequation, \thesection: a counter's value, which the reference
-        # table already carries.  The counter names are listed, because \the is
-        # a prefix of \theorem and \thebibliography.
-        body = re.sub(L.COUNTER_TOKEN, " ", body)
+        if re.search(L.COUNTER_TOKEN, body):
+            spans = L.find_math_spans(body, clean=False, inspect_arguments=True, report_unclosed=False)
+            def keep_counter(match):
+                if any(s.start <= match.start() < s.end for s in spans):
+                    return match[0]
+                return preserved.pack("counter", match[0], status="pending", reason="unobserved_counter")
+            body = re.sub(L.COUNTER_TOKEN, keep_counter, body)
         # text ligatures that arrive as commands
         body = re.sub(r"\\ae(?![A-Za-z@])", "\u00e6", body)
         body = re.sub(r"\\oe(?![A-Za-z@])", "\u0153", body)
@@ -1310,7 +1335,7 @@ class Normalizer:
             body = self._unwrap_one(body, cmd)
         # boxes: keep the content, drop the size.  Early, because a drawing
         # inside a box must still be reachable by the environment pass.
-        for cmd in ("scalebox", "resizebox", "raisebox", "rotatebox"):
+        for cmd in ("scalebox", "resizebox", "raisebox", "rotatebox", "framebox"):
             body = self._unwrap_last_arg(body, cmd)
         return body
 
@@ -1739,13 +1764,8 @@ class Normalizer:
     def _bracket_displays(self, body: str) -> str:
         """``\\[...\\]`` and ``$$...$$`` are displays, not environments."""
         def repl(m):
-            # _hoist returns (label, tag, body) -- unpacking it in this order
-            # used to put the formula before \begin{display} and leave the
-            # environment empty in more than half of all displays
-            label, tag, inner = self._hoist(m.group(1))
             self.stats["display_bracket"] += 1
-            return "\n%s%s\\begin{display}%s\\end{display}\n" % (
-                label, tag, inner.strip())
+            return "\n\\begin{display}%s\\end{display}\n" % m.group(1).strip()
 
         body = re.sub(r"(?<!\\)\\\[(.+?)(?<!\\)\\\]", repl, body, flags=re.S)
         return self._bracket_doubles(body)
@@ -2026,10 +2046,8 @@ class Normalizer:
                 if close is None:
                     out.append(body[i:])
                     break
-                label, tag, inner = self._hoist(body[i + 2: close])
                 self.stats["display_bracket"] += 1
-                out.append("\n%s%s\\begin{display}%s\\end{display}\n"
-                           % (label, tag, inner.strip()))
+                out.append("\n\\begin{display}%s\\end{display}\n" % body[i+2:close].strip())
                 i = close + 2
                 continue
             in_inline = True
@@ -2113,7 +2131,7 @@ class Normalizer:
                 pos = m.start()
         return body
 
-    def _envs(self, text: str, depth: int) -> str:
+    def _envs(self, text: str, depth: int, display_body=False) -> str:
         out: List[str] = []
         pos = 0
         while True:
@@ -2143,6 +2161,15 @@ class Normalizer:
                 continue
             out.append(text[pos: m.start()])
             inner = text[m.end(): em.start()]
+            if display_body and self.name_to.get(env, (None,))[0] == "inner_display":
+                outside = text[:m.start()] + text[em.end():]
+                for start, end, _, _ in reversed(list(L.display_marks(outside))):
+                    outside = outside[:start] + outside[end:]
+                if outside.strip(" \n\t.,;:"):
+                    body = self._transform(env, inner, depth).strip()
+                    out.append(r"\begin{grid}{" + env + "}" + body + r"\end{grid}")
+                    pos = em.end()
+                    continue
             out.append(self._transform(env, inner, depth))
             pos = em.end()
         return "".join(out)
@@ -2173,7 +2200,7 @@ class Normalizer:
             return "\\begin{statement}{%s}%s\\end{statement}" % (
                 kind or "theorem", self._envs(rest, depth))
         if env == "display":
-            return "\\begin{display}%s\\end{display}" % self._envs(inner, depth)
+            return "\\begin{display}%s\\end{display}" % self._envs(inner, depth, display_body=True)
         if env == "grid":
             name, rest = self._brace_arg(inner)
             return "\\begin{grid}{%s}%s\\end{grid}" % (
@@ -2214,7 +2241,16 @@ class Normalizer:
                 env.lower())
             if kind:
                 cls = "statement"
-        opt, rest = self._opt_arg(inner)
+        base_env = env.rstrip("*")
+        takes_option = (cls in ("statement", "list") or env == "restatable"
+                        or base_env in ("aligned", "alignedat", "gathered", "multlined",
+                                        "IEEEeqnarray", "subeqn", "minipage", "multicols",
+                                        "mdframed", "tcolorbox"))
+        opt, rest = self._opt_arg(inner) if takes_option else (None, inner)
+        if base_env in ("alignat", "alignedat", "xalignat", "xxalignat"):
+            columns, after = self._brace_arg(rest)
+            if columns is not None:
+                rest = after
 
         if cls is None:
             # rule 2: TeX's own semantics -- \begin{X} runs \X.  When X is a
@@ -2260,16 +2296,23 @@ class Normalizer:
             self.stats["env_statement:" + env] += 1
             return "\\begin{statement}{%s}%s%s\\end{statement}" % (
                 kind, opt or "", self._envs(rest, depth))
+        if base_env == "subequations":
+            # A counter scope may enclose prose and several independent displays.
+            return "\n" + self._envs(rest, depth) + "\n"
         if cls == "display":
             self.stats["env_display:" + env] += 1
             if env.startswith("IEEEeqnarray") or env.startswith("subeqn"):
                 _, rest = self._brace_arg(rest)   # {rCl}: a column spec
-            body = self._envs((opt or "") + rest, depth)
-            label, tag, body = self._hoist(body)
-            return "%s%s\\begin{display}%s\\end{display}" % (label, tag,
-                                                             body.strip())
+            body = self._envs((opt or "") + rest, depth, display_body=True)
+            if base_env in L.ROW_NUMBERED_ENVS and r"\label" in body and len(L.alignment_cells(body)) > 1:
+                for start, _, name, _ in reversed(list(L.display_marks(body))):
+                    if name == "label":
+                        body = body[:start] + r"\rowlabel" + body[start + len(r"\label"):]
+            return "\\begin{display}%s\\end{display}" % body.strip()
         if cls == "grid":
             self.stats["env_grid:" + env] += 1
+            if env == "array":
+                _, rest = self._opt_arg(rest)
             body = self._envs((opt or "") + rest, depth)
             if env == "array" or env.endswith("NiceArray") \
                     or env.endswith("NiceMatrix") or env == "NiceTabular":
@@ -2284,19 +2327,29 @@ class Normalizer:
         return "\\begin{%s}%s%s\\end{%s}" % (env, opt or "",
                                              self._envs(rest, depth), env)
 
-    def _hoist(self, body: str) -> Tuple[str, str, str]:
-        label = tag = ""
-        m = re.search(r"\\label\s*\{[^{}]*\}", body)
-        if m:
-            label = m.group(0) + "\n"
-            body = body[:m.start()] + body[m.end():]
-        m = re.search(r"\\tag\s*\{[^{}]*\}", body)
-        if m:
-            tag = m.group(0) + "\n"
-            body = body[:m.start()] + body[m.end():]
-        return label, tag, body
-
     # -- lists ----------------------------------------------------------
+    @staticmethod
+    def _preserve_unobserved_list_counters(body):
+        # TeX replay inserts the printed label of each affected item. Without
+        # that evidence retain the list as one reviewable source block.
+        if not re.search(r"\\(?:setcounter|addtocounter)\s*\{enum[iv]+\}", body):
+            return body
+        pos = 0
+        opening = re.compile(r"\\begin\s*\{enumerate\}")
+        while match := opening.search(body, pos):
+            end = L.find_env_end(body, match.end(), "enumerate")
+            if not end:
+                break
+            source = body[match.start():end.end()]
+            if (re.search(r"\\(?:setcounter|addtocounter)\s*\{enum[iv]+\}", source) and
+                    re.search(r"\\item(?![A-Za-z@])\s*(?!\s|\[)", source)):
+                capsule = preserved.pack("list", source, status="pending", reason="unobserved_item_numbers")
+                body = body[:match.start()] + capsule + body[end.end():]
+                pos = match.start()+len(capsule)
+            else:
+                pos = match.end()
+        return body
+
     def _list(self, env: str, opt: Optional[str], inner: str,
               depth: int) -> str:
         spec = parse_label_option(opt)
@@ -2469,51 +2522,38 @@ class Normalizer:
             body = (body[:m.start()] + body[m.start(1) + 1: first - 1]
                     + body[second:])
 
-    def _unwrap_last_arg(self, body: str, name: str,
-                         min_groups: int = 2) -> str:
-        """``\\scalebox{0.7}{x}`` -> ``x`` (drop the size, keep the content).
-
-        As a META command the whole call went, so a drawing wrapped in
-        ``\\scalebox`` vanished and left an empty display behind.
-
-        These calls have one argument that is content and one or more that are
-        not: a raise, an angle, a scale, or an optional ``[0ex]`` height and
-        depth.  The content is the last brace group, the rest is size.  Only the
-        brace groups were counted, so ``\\raisebox{-0.25ex}[0ex][0ex]{x}``
-        stopped at the first ``[`` and the call came out as
-        ``\\raisebox [0ex][0ex]{x}`` -- a command that means nothing, inside a
-        formula.  The optional groups are skipped, not counted.
-        """
-        pat = re.compile(r"\\" + name + r"(?![A-Za-z@])\s*")
+    def _unwrap_last_arg(self, body: str, name: str) -> str:
+        """Read the command's signature and leave the next independent group intact."""
+        signatures = {"raisebox": "{[[{", "scalebox": "{[{", "resizebox": "{{{",
+                      "rotatebox": "[{{", "framebox": "[[{", "hyperref": "[{"}
+        pat = re.compile(r"\\" + name + r"(?![A-Za-z@])" + (r"\*?" if name == "resizebox" else ""))
         pos = 0
-        while True:
-            m = pat.search(body, pos)
-            if not m:
-                return body
-            i = m.end()
-            groups: List[Tuple[int, int]] = []
-            while True:
-                j = i
-                while j < len(body) and body[j] in " \t\n":
-                    j += 1
-                if j < len(body) and body[j] in "{[":
-                    end = L.find_group_end(body, j)
-                    if end is None:
-                        break
-                    if body[j] == "{":
-                        groups.append((j + 1, end - 1))
-                    i = end
-                    continue
-                break
-            if len(groups) < min_groups:
-                pos = m.end()
+        while match := pat.search(body, pos):
+            cursor = match.end()
+            signature = signatures[name]
+            if name == "hyperref" and not body[cursor:].lstrip().startswith("["):
+                signature = "{{{{"  # legacy URL/category/name/text form
+            for delimiter in signature:
+                while cursor < len(body) and body[cursor].isspace():
+                    cursor += 1
+                if not body.startswith(delimiter, cursor):
+                    if delimiter == "[":
+                        continue
+                    break
+                end = L.find_group_end(body, cursor)
+                if end is None:
+                    break
+                start, cursor = cursor + 1, end
+            else:
+                body = body[:match.start()] + body[start:cursor-1] + body[cursor:]
+                pos = match.start()
+                self.stats["unwrap:" + name] += 1
                 continue
-            s, e = groups[-1]
-            body = body[:m.start()] + body[s:e] + body[i:]
-            pos = m.start()
-            self.stats["unwrap:" + name] += 1
+            pos = match.end()
+        return body
 
     def _commands(self, body: str) -> str:
+        body = re.sub(r"\\(ref|eqref|cref|Cref|autoref)\*(?=\s*\{)", r"\\\1", body)
         # one reference form: \eqref{x}, \cref{x}, \autoref{x} -> \ref{x}
         for old in ("eqref", "cref", "Cref", "autoref", "cites"):
             new = "ref" if old != "cites" else "cite"
@@ -2570,14 +2610,6 @@ class Normalizer:
             body, k = re.subn(r"\\" + cmd + r"(?![A-Za-z])", "", body)
             if k:
                 self.stats["layout_removed:" + cmd] += k
-        # \th is TeX's thorn character, but this corpus uses it as an empty
-        # authoring marker right before a reference or a label ("from \th\ref{x}",
-        # "\begin{proposition}\th\label{x}"); the class that made it empty is not
-        # shipped with the source (MERGE-PLAN F5)
-        body, k = re.subn(r"\\th(?![A-Za-z])\s*(?=\\(?:ref|eqref|label|cite|autoref|cref)\b)",
-                          "", body)
-        if k:
-            self.stats["meta_marker:th"] += k
         body = self._drop_section_machinery(body)
         body = self._drop_inline_tikz(body)
         return self._apply_names(body)
@@ -2807,8 +2839,7 @@ class Normalizer:
             extra = extra | set(self.names.unwrap) | set(self.names.ignore)
         extra = extra | self.dimension_names
         allowed = (self.lexicon | extra |
-                   {"begin", "end", "item", "label", "tag", "ref", "cite",
-                    "section", "subsection", "subsubsection", "paragraph",
+                   set(L.HEADING_CMDS) | {"begin", "end", "item", "label", "rowlabel", "tag", "taglabel", "ref", "cite",
                     "statement", "display", "list", "grid", "diagram"})
         out = Counter()
         for name in L.control_words(body):
@@ -3082,7 +3113,7 @@ def self_test() -> int:
         ("size stripped", "\\left" not in out and "( \\frac{a}{b} )" in out),
         ("display canonical", out.count("\\begin{display}") == 2),
         ("statement canonical", "\\begin{statement}{lemma}" in out),
-        ("label hoisted", "\\label{eq:a}\n\\begin{display}" in out),
+        ("label stays in its display", re.search(r"\\begin\{display\}(?:(?!\\end\{display\}).)*?\\label\{eq:a\}", out, re.S) is not None),
         ("list canonical", "\\begin{list}{enumerate}" in out),
         ("label rendered", "\\item[(i)] first" in out
          and "\\item[(ii)] second" in out),
@@ -3189,7 +3220,9 @@ def main(argv: List[str] = None) -> int:
                     help="write the ledger of let-throughs here")
     ap.add_argument("--check", action="store_true",
                     help="assert fixed point and closed vocabulary")
-    ap.add_argument("--paper-id",
+    ids = ap.add_mutually_exclusive_group()
+    ids.add_argument("--hash-paper", action="store_true", help="identify this entry and its local inputs by SHA-256")
+    ids.add_argument("--paper-id",
                     help="select the per-paper answers in data/name_answers.json"
                          " (a paper may give its own meaning to a name)")
     ap.add_argument("--switch", type=conditionals.switch_option, action="append", default=[],
@@ -3201,7 +3234,8 @@ def main(argv: List[str] = None) -> int:
         return self_test()
     if not args.tex:
         ap.error("give a .tex file or --self-test")
-    n = Normalizer(paper=args.paper_id or "", switches=dict(args.switch))
+    sources = {}
+    dependencies = {}
 
     if args.out and not args.tex_engine:
         tex_execution.clear_report(os.path.dirname(args.out))
@@ -3209,17 +3243,44 @@ def main(argv: List[str] = None) -> int:
         if not args.out or args.no_inputs or args.style or args.switch:
             ap.error("--tex-engine requires -o and uses the project's own inputs, styles and switches")
         report_path = os.path.join(os.path.dirname(args.out), 'execution.json')
-        tex = tex_execution.observe(args.tex, args.tex_engine, report_path, n.sources)
+        tex = tex_execution.observe(args.tex, args.tex_engine, report_path, sources)
+        if args.hash_paper:
+            with open(report_path, encoding="utf-8") as fh:
+                dependencies = json.load(fh).get("local_dependency_sha256", {})
     elif args.no_inputs:
         with open(args.tex, encoding="utf-8", errors="replace") as fh:
             tex = fh.read()
-        n.sources[os.path.abspath(args.tex)] = tex
+        sources[os.path.abspath(args.tex)] = tex
     else:
-        tex = read_source(args.tex, sources=n.sources)
+        tex = read_source(args.tex, sources=sources)
     styles = list(args.style)
     if not args.no_inputs:
         styles += local_styles(args.tex, tex)
-    out = n.normalize(tex, styles)
+    loaded_styles = read_style_sources(styles, sources)
+    if args.hash_paper and not args.tex_engine:
+        classes = [os.path.join(os.path.dirname(args.tex), name + ".cls")
+                   for name in re.findall(r"\\documentclass\s*(?:\[[^\]]*\]\s*)?\{([^}]+)\}", L.lexical_view(tex))]
+        read_style_sources(classes, sources)
+    paper = args.paper_id or ""
+    if args.hash_paper:
+        paper, dependencies = paper_identity(args.tex, sources, dependencies)
+        if not args.tex_engine and any(
+                re.search(r"\\includeonly(?![A-Za-z@])|\\endinput(?![A-Za-z@])[^\n]*\n\s*\S",
+                          L.lexical_view(raw))
+                for path, raw in sources.items() if path.lower().endswith(".tex")):
+            main = os.path.abspath(args.tex)
+            tex = preserved.pack("tex_execution", sources[main], status="pending",
+                                 reason="file selection requires a TeX engine", file=main,
+                                 input_sources={p: raw for p, raw in sources.items() if p != main})
+    import manual_review
+    manual_names = manual_review.decisions(os.path.dirname(args.out) or ".", paper, "names") if args.out else {}
+    table = NameTable(paper=paper)
+    for name, decision in manual_names.items():
+        if table.origin.get(name) not in ("tex", "override"):
+            table._add(name, decision, decision.get("source", "manual"), force=True)
+    n = Normalizer(names=table, paper=paper, switches=dict(args.switch))
+    n.sources = sources
+    out = n.normalize(tex, loaded_styles=loaded_styles)
     vocab = n.vocabulary(out)
     # Whole-document name inventory is informational. Only names outside known
     # mathematical boundaries can prevent text/formula splitting.
@@ -3233,6 +3294,8 @@ def main(argv: List[str] = None) -> int:
     report = {
         "kept_macros": dict(n.kept_macros),
         "input": args.tex,
+        "paper_id": paper,
+        "manual_names": manual_names,
         "input_chars": len(tex),
         "output_chars": len(out),
         "stats": dict(sorted(n.stats.items())),
@@ -3244,6 +3307,8 @@ def main(argv: List[str] = None) -> int:
         "labels_unrendered": {"%s %s" % k: v
                               for k, v in n.unrendered.most_common()},
     }
+    if args.hash_paper:
+        report["source_sha256"] = dependencies
     if args.check:
         again = Normalizer(n.names).normalize(out)
         report["idempotent"] = again == out
@@ -3258,6 +3323,12 @@ def main(argv: List[str] = None) -> int:
         print("issues written: %s" % args.issues)
 
     if args.stats:
+        import formula_review
+        directory = os.path.dirname(os.path.abspath(args.stats))
+        evidence = formula_review.source_evidence(tex, sources, paper, out)
+        tex_execution.write_report(formula_review.evidence_path(directory), evidence)
+        report["source_evidence"] = "source_evidence.json"
+        report["source_evidence_sha256"] = manual_review.digest(evidence)
         with open(args.stats, "w", encoding="utf-8") as fh:
             json.dump(report, fh, ensure_ascii=False, indent=2)
     print(json.dumps({k: report[k] for k in

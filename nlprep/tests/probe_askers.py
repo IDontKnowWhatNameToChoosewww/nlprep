@@ -92,13 +92,21 @@ check("7. only allowed slot roles were written",
       all(i["answer"] in json.load(open(slot_todo, encoding="utf-8"))["allowed_answers"]
           for i in doc.get("items") or []))
 
+# The splitter now takes slot answers per occurrence (each question carries a
+# slot id and a paper anchor); a phrase-only answer file is refused instead of
+# being applied to every phrase with the same shape.  Our asker here still writes
+# the phrase-only shape -- it has not been brought to the occurrence schema yet --
+# so this check pins the refusal, not a successful merge.  When ask_slots.py is
+# synced, flip it to assert the role actually changed.
 table = os.path.join(tmp, "slot_roles.json")
 r = run("latex2nl.py", [os.path.join(image, "normalized.tex"), "-o", image,
                         "--canonical", "--merge-slot-answers", slot_answers,
                         "--slot-table", table])
 roles = json.load(open(table, encoding="utf-8"))["roles"] if os.path.exists(table) else {}
-check("8. the merge folds the answer into the table",
-      r.returncode == 0 and roles, str(roles)[:120])
+applied = "Legacy phrase-only answers lack locations" in r.stdout
+check("8. a phrase-only answer file is refused, not applied everywhere",
+      r.returncode == 0 and applied and not roles,
+      (r.stdout[-160:], str(roles)[:80]))
 
 # ---- 3. a rerun resumes instead of overwriting ---------------------------
 resume = os.path.join(tmp, "resume")
