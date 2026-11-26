@@ -490,7 +490,7 @@ S5 换问题（"这句是否引入后文要用的记号/对象/定义？"、"是
 2. 补齐 S4（600 篇、155,382 个适用匹配、0 反例）与剩余 S5 抽样（37 条），
    把"S4 pass + S5 ≥95%"的 candidate 提为 certain。
 
-最终：**153 条 = 43 certain + 110 candidate**，**五层全过 41 条**。
+补样后一度为 **153 条（43 certain / 110 candidate）**；随后删掉 18 条不可量的、并把 S4+S5 都通过的提为 certain，**最终 135 条 = 41 certain + 94 candidate**（见 §4.2.6），五层全过 **41 条**。
 
 **量不出来的直接丢掉**：16 条宣布句（`leadin-*`、`cand-to-prove` 等）和 2 条样本不足的
 （`conclusion-we-show` 8 句、`leadin-we-now` 2 句）已从表里删除——标准要求 S5 可量，
