@@ -274,30 +274,6 @@
   "audit": "S5 55% (11/20)"
  },
  {
-  "id": "leadin-then",
-  "kind": "leadin",
-  "position": "whole",
-  "regex": "^then[:.]?$",
-  "meaning": "引导后面的条目",
-  "example": "Then",
-  "certainty": "certain",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
- },
- {
-  "id": "leadin-then-following",
-  "kind": "leadin",
-  "position": "whole",
-  "regex": "^then (one of )?the following\\b.*:$",
-  "meaning": "引导后面的条目",
-  "example": "Then one of the following holds:",
-  "certainty": "certain",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
- },
- {
   "id": "definition-we-say",
   "kind": "definition",
   "position": "any",
@@ -541,7 +517,7 @@
  },
  {
   "id": "conclusion-there-is",
-  "kind": "conclusion",
+  "kind": "premise",
   "position": "initial",
   "regex": "^there (is|are|exists?)\\b",
   "meaning": "存在性结论（也可能是前提，存疑）",
@@ -550,8 +526,8 @@
   "certainty": "candidate",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": 0.0,
-  "audit": "S5 0% (0/20)"
+  "s5": 0.7,
+  "audit": "S5 70% against premise after relabel"
  },
  {
   "id": "conclusion-this-shows",
@@ -677,19 +653,6 @@
   "s4": "pass",
   "s5": 0.75,
   "audit": "S5 75% (9/12)"
- },
- {
-  "id": "leadin-the-following",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^the following\\b",
-  "meaning": "引导后面的条目/列表",
-  "example": "The following are equivalent:",
-  "certainty": "candidate",
-  "source": "500 篇调研（2026-11-25）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
  },
  {
   "id": "conclusion-if-then",
@@ -823,19 +786,6 @@
   "audit": "S4 pass; S5 100%"
  },
  {
-  "id": "conclusion-we-show",
-  "kind": "conclusion",
-  "position": "initial",
-  "regex": "^we (show|prove)\\b",
-  "meaning": "断言/引导",
-  "example": "We prove that X is closed.",
-  "certainty": "candidate",
-  "source": "500 篇调研（2026-11-25）",
-  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
-  "s4": "pass",
-  "s5": "insufficient (8 answered)"
- },
- {
   "id": "premise-we-assume",
   "kind": "premise",
   "position": "initial",
@@ -903,7 +853,7 @@
  },
  {
   "id": "premise-for-all",
-  "kind": "premise",
+  "kind": "conclusion",
   "position": "initial",
   "regex": "^for all\\b",
   "meaning": "全称",
@@ -912,8 +862,8 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": 0.2,
-  "audit": "S5 20% (4/20)"
+  "s5": 0.75,
+  "audit": "S5 75% against conclusion after relabel"
  },
  {
   "id": "premise-without-loss",
@@ -1050,45 +1000,6 @@
   "s5": 0.25
  },
  {
-  "id": "leadin-we-now",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^we now\\b",
-  "meaning": "宣布接下来",
-  "example": "We now prove the claim.",
-  "certainty": "candidate",
-  "source": "1,000 篇普查（2026-11-26）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "pass",
-  "s5": "insufficient (2 answered)"
- },
- {
-  "id": "leadin-we-will",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^we will\\b",
-  "meaning": "宣布接下来",
-  "example": "We will show that X is closed.",
-  "certainty": "candidate",
-  "source": "1,000 篇普查（2026-11-26）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
- },
- {
-  "id": "leadin-to-prove",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^to prove\\b",
-  "meaning": "宣布目的",
-  "example": "To prove the claim, ...",
-  "certainty": "candidate",
-  "source": "1,000 篇普查（2026-11-26）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
- },
- {
   "id": "definition-define",
   "kind": "definition",
   "position": "initial",
@@ -1183,19 +1094,6 @@
   "s5": 0.6
  },
  {
-  "id": "cand-the-following",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^the\\ following\\b",
-  "meaning": "全语料普查候选",
-  "example": "the following",
-  "certainty": "candidate",
-  "source": "全语料普查（2026-11-26）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
- },
- {
   "id": "cand-for-all",
   "kind": "premise",
   "position": "initial",
@@ -1236,7 +1134,7 @@
  },
  {
   "id": "cand-there-exists",
-  "kind": "conclusion",
+  "kind": "premise",
   "position": "initial",
   "regex": "^there\\ exists\\b",
   "meaning": "全语料普查候选",
@@ -1245,7 +1143,8 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": 0.0
+  "s5": 0.8,
+  "audit": "S5 80% against premise after relabel"
  },
  {
   "id": "cand-for-every",
@@ -1547,19 +1446,6 @@
   "s5": 0.35
  },
  {
-  "id": "cand-as-desired",
-  "kind": "conclusion",
-  "position": "initial",
-  "regex": "^as\\ desired\\b",
-  "meaning": "全语料普查候选",
-  "example": "as desired",
-  "certainty": "candidate",
-  "source": "全语料普查（2026-11-26）",
-  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
-  "s4": "no_applicable",
-  "s5": "pending"
- },
- {
   "id": "cand-we-remark",
   "kind": "continuation",
   "position": "initial",
@@ -1571,19 +1457,6 @@
   "condition": "句首；不是单元第一句",
   "s4": "pass",
   "s5": 0.0
- },
- {
-  "id": "cand-as-required",
-  "kind": "conclusion",
-  "position": "initial",
-  "regex": "^as\\ required\\b",
-  "meaning": "全语料普查候选",
-  "example": "as required",
-  "certainty": "candidate",
-  "source": "全语料普查（2026-11-26）",
-  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
-  "s4": "no_applicable",
-  "s5": "pending"
  },
  {
   "id": "cand-we-further",
@@ -1652,19 +1525,6 @@
   "s5": 0.85
  },
  {
-  "id": "cand-to-prove",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^to\\ prove\\b",
-  "meaning": "全语料普查候选",
-  "example": "to prove",
-  "certainty": "candidate",
-  "source": "全语料普查（2026-11-26）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
- },
- {
   "id": "cand-by-theorem",
   "kind": "conclusion",
   "position": "initial",
@@ -1691,19 +1551,6 @@
   "s5": 0.2
  },
  {
-  "id": "cand-to-show",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^to\\ show\\b",
-  "meaning": "全语料普查候选",
-  "example": "to show",
-  "certainty": "candidate",
-  "source": "全语料普查（2026-11-26）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
- },
- {
   "id": "cand-by-corollary",
   "kind": "conclusion",
   "position": "initial",
@@ -1715,19 +1562,6 @@
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
   "s5": 0.6
- },
- {
-  "id": "cand-then-the-following",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^then\\ the\\ following\\b",
-  "meaning": "全语料普查候选",
-  "example": "then the following",
-  "certainty": "candidate",
-  "source": "全语料普查（2026-11-26）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
  },
  {
   "id": "cand-let-us-now",
@@ -1756,19 +1590,6 @@
   "s5": 0.0
  },
  {
-  "id": "ex-next-we",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^next\\ we\\b",
-  "meaning": "扩展词典候选",
-  "example": "next we",
-  "certainty": "candidate",
-  "source": "全语料普查·扩展（2026-11-26）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
- },
- {
   "id": "ex-more-precisely",
   "kind": "continuation",
   "position": "initial",
@@ -1780,32 +1601,6 @@
   "condition": "句首；不是单元第一句",
   "s4": "pass",
   "s5": 0.667
- },
- {
-  "id": "ex-finally-we",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^finally\\ we\\b",
-  "meaning": "扩展词典候选",
-  "example": "finally we",
-  "certainty": "candidate",
-  "source": "全语料普查·扩展（2026-11-26）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
- },
- {
-  "id": "ex-first-we",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^first\\ we\\b",
-  "meaning": "扩展词典候选",
-  "example": "first we",
-  "certainty": "candidate",
-  "source": "全语料普查·扩展（2026-11-26）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
  },
  {
   "id": "ex-we-call",
@@ -1820,32 +1615,6 @@
   "s4": "pass",
   "s5": 1.0,
   "audit": "S4 pass; S5 100%"
- },
- {
-  "id": "ex-we-start",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^we\\ start\\b",
-  "meaning": "扩展词典候选",
-  "example": "we start",
-  "certainty": "candidate",
-  "source": "全语料普查·扩展（2026-11-26）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
- },
- {
-  "id": "ex-we-begin",
-  "kind": "leadin",
-  "position": "initial",
-  "regex": "^we\\ begin\\b",
-  "meaning": "扩展词典候选",
-  "example": "we begin",
-  "certainty": "candidate",
-  "source": "全语料普查·扩展（2026-11-26）",
-  "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "no_applicable",
-  "s5": "pending"
  },
  {
   "id": "ex-for-instance",

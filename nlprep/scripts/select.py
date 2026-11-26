@@ -76,8 +76,36 @@ def qid(kind, paper, unit, sid, question):
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
+MARKER_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "data", "selection_markers.json")
+_MARKERS = None
+
+
+def role_markers():
+    """The certain role markers from data/selection_markers.json, compiled."""
+    global _MARKERS
+    if _MARKERS is None:
+        order = {"definition": 0, "conclusion": 1, "continuation": 2,
+                 "premise": 3}
+        out = []
+        try:
+            table = json.load(open(MARKER_PATH, encoding="utf-8"))
+        except OSError:
+            table = []
+        for m in table:
+            if m.get("certainty") != "certain":
+                continue
+            if m.get("kind") not in order:
+                continue
+            out.append((order[m["kind"]], m["kind"], m.get("position", "initial"),
+                        re.compile(m["regex"], re.I)))
+        out.sort(key=lambda x: x[0])
+        _MARKERS = out
+    return _MARKERS
+
+
 def certain_role(sent, purpose_name, nxt_is_item, is_first):
-    """Rule 4, strict table: only what the wording cannot make ambiguous."""
+    """Rule 4: structural facts, then the certain markers of the table."""
     kind = sent.get("content_kind")
     if kind == "formula_only":
         return "formula", None
@@ -89,21 +117,22 @@ def certain_role(sent, purpose_name, nxt_is_item, is_first):
                         or (low.startswith("then") and "the following" in low
                             and low.rstrip().endswith(":"))):
         return "leadin", None
-    if purpose_name == "definition":
-        if DEF_RE.search(low):
-            return "definition", None
-        return None, "definition unit, no we say/is called marker"
-    if re.match(r"^(then|hence|therefore|thus|consequently|it follows|"
-                r"we conclude|as a consequence)\b", low):
-        return "conclusion", None
-    if not is_first and re.match(
-            r"^(moreover|further|furthermore|in addition|in particular|also|"
-            r"more generally|similarly)\b", low):
-        return "continuation", None
-    if re.match(r"^(let|assume|suppose|fix|choose|take)\b", low) \
-            and not re.search(r"\b(if|then|unless|whenever)\b", low):
-        return "premise", None
-    return None, "no unambiguous trigger"
+    for _order, mkind, position, rx in role_markers():
+        if mkind == "definition":
+            if purpose_name != "definition":
+                continue
+        else:
+            if purpose_name == "definition":
+                continue
+        if mkind == "continuation" and is_first:
+            continue
+        if mkind == "premise" and re.search(
+                r"\b(if|then|unless|whenever)\b", low):
+            continue
+        target = text if position == "whole" else low
+        if rx.search(target):
+            return mkind, None
+    return None, "no certain marker"
 
 
 def load_run(out):

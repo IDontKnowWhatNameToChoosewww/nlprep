@@ -492,14 +492,31 @@ S5 换问题（"这句是否引入后文要用的记号/对象/定义？"、"是
 
 最终：**153 条 = 43 certain + 110 candidate**，**五层全过 41 条**。
 
-仍未量的：
+**量不出来的直接丢掉**：16 条宣布句（`leadin-*`、`cand-to-prove` 等）和 2 条样本不足的
+（`conclusion-we-show` 8 句、`leadin-we-now` 2 句）已从表里删除——标准要求 S5 可量，
+凑不够样本的不留在表里。`leadin` 本身是**结构规则**（光秃秃的 `Then` + 后面紧跟条目 + 冒号），
+留在 `select.py` 里，不依赖词表。
 
-| 项 | 条数 | 说明 |
-|:--|--:|:--|
-| `leadin-*` 与 `cand-*/ex-*` 的宣布句 | 16 | S5 抽样在 600 篇里没凑够 10 句（`leadin` 需要"后面紧跟条目"，罕见） |
-| 样本不足 | 2 | `conclusion-we-show` 8 句、`leadin-we-now` 2 句 |
+### 4.2.6 把表接进代码（2026-11-26 晚）
 
-`leadin-then`、`leadin-then-following` 两条保留 certain，但 `s5: pending` 明写——S5 上它们还没被量过。S5 的数字是**模型判的**（`by: model`），不是人工；人工抽检后才能当准确率。
+`select.py` 的 `certain_role()` 现在读 `data/selection_markers.json`：只取 `certainty: certain`
+的角色词，按 `kind` 的优先级（definition → conclusion → continuation → premise）匹配，
+条件按类别施加（定义类只在定义命题里、接续不能是首句、前提句内不能有 if/then/unless/whenever）。
+结构事实（`formula_only`/`reference_only`、`leadin` 形状）仍在代码里，不依赖词表。
+
+同时按 S5 的实际答案改了三条量词/存在句的类别（不是拍脑袋，是模型多数票）：
+
+| 词 | 原类别 | 改为 | 依据 |
+|:--|:--|:--|:--|
+| `for all` | premise | **conclusion** | 20 句里 15 句被判 conclusion |
+| `there is` | conclusion | **premise** | 14/20 判 premise |
+| `there exists` | conclusion | **premise** | 16/20 判 premise |
+
+它们仍标 candidate（一致率 70–80%，不到 95%），只是类别改对；这样以后量够了可以直接升 certain。
+
+**代价**：100 篇上机械判定的结论句从 1,103 降到 **17**（`Then`/`Thus`/`Therefore` 都被 S5 降为
+candidate，不再机械判），角色题从 3,243 升到 **4,391**，总题量 9,690 → **10,838**。这是
+"只判确定无疑"的直接结果，不是 bug。S5 的数字是**模型判的**（`by: model`），不是人工；人工抽检后才能当准确率。
 
 ### 4.2.2 统一检查：certain 词的结构反例（600 篇）
 

@@ -6,8 +6,8 @@
  "unresolved_refs": 114,
  "cites": 136,
  "skipped": 5,
- "roles_pending": 3243,
- "llm_pending": 9690,
+ "roles_pending": 4391,
+ "llm_pending": 10838,
  "purposes": {
   "assertion": 3048,
   "open": 52,
@@ -16,21 +16,22 @@
   "setup": 11
  },
  "roles": {
-  "premise": 1938,
-  "conclusion": 1103,
+  "premise": 1984,
   "item": 2937,
-  "continuation": 394,
+  "continuation": 249,
   "formula": 47,
-  "definition": 152,
+  "definition": 189,
+  "conclusion": 17,
   "reference": 1
  },
  "carried": {
   "formula": 438,
-  "unit": 386
+  "item": 96,
+  "unit": 290
  },
  "ledger": {
   "select:no-purpose": 65,
-  "select:role-pending": 3243,
+  "select:role-pending": 4391,
   "select:ref-unresolved": 114,
   "select:paper-pending": 5,
   "select:self-enclosed": 53,
@@ -38,11 +39,11 @@
  },
  "questions": {
   "purpose": 65,
-  "role": 3243,
+  "role": 4391,
   "context": 6106,
   "restated": 199,
   "convention_scope": 76,
   "nested": 1
  },
- "identical_twice": 100
+ "identical_twice": null
 }
