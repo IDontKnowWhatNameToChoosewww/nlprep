@@ -7,7 +7,7 @@
  "cites": 136,
  "skipped": 5,
  "roles_pending": 4391,
- "llm_pending": 10838,
+ "llm_pending": 10721,
  "purposes": {
   "assertion": 3048,
   "open": 52,
@@ -38,10 +38,10 @@
   "select:llm-pending": 94
  },
  "questions": {
-  "purpose": 65,
+  "purpose": 42,
   "role": 4391,
   "context": 6106,
-  "restated": 199,
+  "restated": 105,
   "convention_scope": 76,
   "nested": 1
  },

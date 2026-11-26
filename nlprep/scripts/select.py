@@ -179,6 +179,10 @@ def _question(kind, paper, unit, sid, question, options, evidence, answers,
     answer = answers.get(ident)
     if answer in options:
         return answer, None
+    # the same question can be reached from several item units of one base;
+    # keep one copy
+    if any(q["id"] == ident for q in questions):
+        return None, ident
     questions.append({"id": ident, "kind": kind, "paper": paper, "unit": unit,
                       "sid": sid, "question": question, "options": options,
                       "evidence": evidence, "answer": None})
@@ -210,16 +214,22 @@ def select(out, paper, answers=None):
         by_unit.setdefault(s.get("unit") or "", []).append(s)
 
     # ---- rule 2: purpose, exact names only ----------------------------
+    # Item units rarely have a base unit of their own: the splitter emits
+    # "mthm.1/item1" for every item, with the environment name on the item.
+    # Ask once per base (or per unit when it is not an item) and give every
+    # item of that base the same answer, instead of asking once per item.
     unit_purpose = OrderedDict()
     dropped_units = set()
     for unit, ss in by_unit.items():
         env = ss[0].get("env")
         pu = purpose_of(env)
         if pu is None:
+            m = ITEM_RE.match(unit)
+            ask_unit = m.group(1) if m else unit
             ans, ident = _question(
-                "purpose", paper, unit, None,
-                "What is this environment? (%s)" % (unit,), PURPOSE_OPTIONS,
-                {"env": env, "unit": unit,
+                "purpose", paper, ask_unit, None,
+                "What is this environment? (%s)" % (ask_unit,), PURPOSE_OPTIONS,
+                {"env": env, "unit": ask_unit,
                  "first_sentences": [x["sid"] for x in ss[:3]]}, answers,
                 questions)
             if ans in (None, "drop", "abstain"):

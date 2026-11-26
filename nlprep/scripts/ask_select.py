@@ -1,24 +1,29 @@
 #!/usr/bin/env python3
 """Ask the selection questions and write the answers back.
 
-select.py leaves a question in selection_llm_todo.json whenever the wording
-does not settle a decision.  This script asks a model, in fixed batches, and
-writes answers to selection_answers.json; --merge re-runs select.py with that
-file, which fills only the empty places (answer keyed by the question's id).
+select.py leaves a question in selection_llm_todo.json whenever the wording does not
+settle a decision.  This script asks a model in fixed batches and writes answers to
+selection_answers.json; --merge re-runs select.py with that file, which fills only the
+empty places (answers are keyed by the question's id).
 
     python3 ask_select.py --run OUT               # what is open, by kind
     python3 ask_select.py --run OUT --answer      # ask the model
     python3 ask_select.py --run OUT --merge       # re-run select.py with answers
 
-The answers file is the cache: a second --answer asks only what is still open.
+The evidence in a question is a list of sentence ids; the asker loads
+sentences.jsonl from the run and shows the model the actual text (a question without
+the sentence is unanswerable).  Answers are checkpointed after every batch, so a
+killed run loses at most one batch.
 """
 from __future__ import annotations
 
 import argparse
+import concurrent.futures as cf
 import json
 import os
 import subprocess
 import sys
+import threading
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -26,19 +31,21 @@ if HERE not in sys.path:
 
 import pending_names as P  # noqa: E402
 
-BATCH = 16
+BATCH = 12
+WORKERS = 8
 PROMPTS = {
     "role": ("Each item is one sentence inside a mathematical statement. Say what it "
-             "does: premise (introduces an object/assumption), leadin (a bare Then "
-             "announcing items), conclusion (the claim or an inference such as Then/"
-             "It follows), continuation (an additional claim: Moreover/Further/In "
-             "particular), definition (the sentence that defines the term), or abstain."),
+             "does: premise (introduces an object/assumption: Let/Assume/Fix), leadin "
+             "(a bare Then announcing items), conclusion (the claim or an inference: "
+             "Then/Hence/It follows), continuation (an additional claim: Moreover/"
+             "Further/In particular), definition (defines the term), or abstain."),
     "purpose": ("Each item is an environment from a paper. Say what it is: assertion, "
                 "definition, notation, setup, open (conjecture/question), drop (remark/"
                 "example/proof or no mathematical statement), or abstain."),
-    "nested": ("An inner unit sits inside an outer one. Should its sentences be merged "
-               "into the outer statement (merge), kept separate (separate), or abstain?"),
-    "context": ("For each pair, say whether understanding the statement needs that "
+    "nested": ("An inner environment sits inside an outer one. Should its sentences be "
+               "merged into the outer statement (merge), kept separate (separate), or "
+               "abstain?"),
+    "context": ("For each item say whether understanding the statement needs the "
                 "candidate sentence (need), not (not-needed), or abstain."),
     "convention_scope": ("Say how far the convention applies: paper (whole paper), "
                          "section (its section), from-here (this point on), or abstain."),
@@ -53,14 +60,84 @@ def load(path, default):
     return json.load(open(path, encoding="utf-8"))
 
 
-def prompt_for(items):
-    text = [PROMPTS[items[0]["kind"]], "",
-            'Answer as JSON: {"answers":[{"id":"<id>","answer":"<option>"}]}. '
-            "Use only the options given, and abstain when unsure.", "", "items:"]
+def load_sentences(run):
+    by_sid, by_unit = {}, {}
+    path = os.path.join(run, "sentences.jsonl")
+    if not os.path.exists(path):
+        return by_sid, by_unit
+    for line in open(path, encoding="utf-8"):
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        by_sid[rec["sid"]] = rec
+        by_unit.setdefault(rec.get("unit") or "", []).append(rec)
+    return by_sid, by_unit
+
+
+def cut(text, n=240):
+    text = " ".join((text or "").split())
+    return text[:n] + ("…" if len(text) > n else "")
+
+
+def evidence_for(item, by_sid, by_unit):
+    """Turn the id-only evidence into the text the model needs."""
+    ev = item.get("evidence") or {}
+    kind = item["kind"]
+    out = {}
+    if kind == "role":
+        sids = ev.get("proposition") or []
+        shown = [S for S in sids]
+        out["purpose"] = ev.get("purpose")
+        out["why"] = ev.get("why")
+        if item.get("sid") in by_sid:
+            out["sentence"] = cut(by_sid[item["sid"]].get("text"))
+        ctx = []
+        for sid in shown:
+            if sid == item.get("sid"):
+                continue
+            rec = by_sid.get(sid)
+            if rec:
+                ctx.append(cut(rec.get("text")))
+        out["statement_sentences"] = ctx[:6]
+    elif kind == "purpose":
+        out["env"] = ev.get("env")
+        out["unit"] = ev.get("unit")
+        out["first_sentences"] = [cut(by_sid[s].get("text"))
+                                  for s in (ev.get("first_sentences") or [])
+                                  if s in by_sid][:3]
+    elif kind == "context":
+        out["statement_sentences"] = [cut(by_sid[s].get("text"))
+                                      for s in (ev.get("proposition") or [])
+                                      if s in by_sid][:4]
+        if ev.get("candidate") in by_sid:
+            out["candidate"] = cut(by_sid[ev["candidate"]].get("text"))
+    elif kind == "nested":
+        for key in ("inner", "outer"):
+            recs = by_unit.get(ev.get(key) or "") or []
+            if recs:
+                out[key + "_first"] = [cut(r.get("text")) for r in recs[:2]]
+    elif kind == "convention_scope":
+        sid = ev.get("sentence")
+        if sid in by_sid:
+            out["sentence"] = cut(by_sid[sid].get("text"))
+    elif kind == "restated":
+        for key in ("statement", "later"):
+            recs = by_unit.get(ev.get(key) or "") or []
+            if recs:
+                out[key + "_first"] = [cut(r.get("text")) for r in recs[:2]]
+    return out
+
+
+def prompt_for(items, by_sid, by_unit):
+    lines = [PROMPTS[items[0]["kind"]], "",
+             'Answer as JSON: {"answers":[{"id":"<id>","answer":"<option>"}]}. '
+             "Use only the listed options, and abstain when unsure.", "", "items:"]
     for it in items:
-        text.append(json.dumps({"id": it["id"], "options": it["options"],
-                                "evidence": it["evidence"]}, ensure_ascii=False))
-    return "\n".join(text)
+        lines.append(json.dumps({
+            "id": it["id"], "question": it.get("question"),
+            "options": it.get("options"),
+            "evidence": evidence_for(it, by_sid, by_unit)}, ensure_ascii=False))
+    return "\n".join(lines)
 
 
 def main(argv=None):
@@ -71,6 +148,7 @@ def main(argv=None):
     ap.add_argument("--backend", default=None)
     ap.add_argument("--model", default=None)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--workers", type=int, default=WORKERS)
     a = ap.parse_args(argv)
     todo_path = os.path.join(a.run, "selection_llm_todo.json")
     if not os.path.exists(todo_path):
@@ -79,6 +157,7 @@ def main(argv=None):
     items = (load(todo_path, {}) or {}).get("items") or []
     ans_path = os.path.join(a.run, "selection_answers.json")
     answers = (load(ans_path, {}) or {}).get("answers") or {}
+    by_sid, by_unit = load_sentences(a.run)
 
     if not a.answer and not a.merge:
         counts = {}
@@ -89,52 +168,75 @@ def main(argv=None):
             print("  %-18s %d" % (k, counts[k]))
         return 0
 
-    if a.answer:
-        cfg = P.backend_config(a.backend)
-        if a.model:
-            cfg["model"] = a.model
-        open_items = [it for it in items if it["id"] not in answers]
-        if a.limit:
-            open_items = open_items[:a.limit]
-        print("backend %s model %s | %d open" % (cfg["backend"], cfg["model"],
-                                                 len(open_items)))
-        by_kind = {}
-        for it in open_items:
-            by_kind.setdefault(it["kind"], []).append(it)
-        asked = 0
-        for kind, group in by_kind.items():
-            for start in range(0, len(group), BATCH):
-                block = group[start:start + BATCH]
-                try:
-                    text = P.call_model(cfg, prompt_for(block), timeout=240)
-                except Exception as exc:                # noqa: BLE001
-                    print("  %s block failed: %r" % (kind, exc))
-                    continue
-                asked += 1
-                got = P._json_from(text) or {}
-                for ans in got.get("answers") or []:
-                    ident = str(ans.get("id") or "")
-                    option = str(ans.get("answer") or "").strip()
-                    want = {it["id"]: it["options"] for it in block}.get(ident)
-                    if want and option in want and option != "abstain":
-                        answers[ident] = option
-                print("  %-18s block %d/%d: %d answered"
-                      % (kind, start // BATCH + 1,
-                         (len(group) + BATCH - 1) // BATCH, len(answers)))
-        json.dump({"answers": answers}, open(ans_path, "w", encoding="utf-8"),
-                  ensure_ascii=False, indent=1)
-        print("%d answers -> %s" % (len(answers), ans_path))
-        return 0
+    if a.merge:
+        if not answers:
+            print("no answers to merge")
+            return 1
+        r = subprocess.run([sys.executable, os.path.join(HERE, "select.py"),
+                            "--run", a.run, "--answers", ans_path],
+                           capture_output=True, text=True)
+        print(r.stdout.strip() or r.stderr[-400:])
+        return r.returncode
 
-    # merge: re-run select.py with the answers; it fills only empty places
-    if not answers:
-        print("no answers to merge")
-        return 1
-    r = subprocess.run([sys.executable, os.path.join(HERE, "select.py"),
-                        "--run", a.run, "--answers", ans_path],
-                       capture_output=True, text=True)
-    print(r.stdout.strip() or r.stderr[-300:])
-    return r.returncode
+    cfg = P.backend_config(a.backend)
+    if a.model:
+        cfg["model"] = a.model
+    open_items = [it for it in items if it["id"] not in answers]
+    if a.limit:
+        open_items = open_items[:a.limit]
+    print("backend %s model %s | %d open of %d"
+          % (cfg["backend"], cfg["model"], len(open_items), len(items)),
+          flush=True)
+    lock = threading.Lock()
+
+    def save():
+        tmp = ans_path + ".tmp"
+        json.dump({"answers": answers}, open(tmp, "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+        os.replace(tmp, ans_path)
+
+    def ask(block):
+        try:
+            text = P.call_model(cfg, prompt_for(block, by_sid, by_unit),
+                                timeout=240)
+        except Exception as exc:                        # noqa: BLE001
+            return block, "error %r" % (exc,)
+        got = P._json_from(text) or {}
+        out = {}
+        want = {it["id"]: it["options"] for it in block}
+        for ans in got.get("answers") or []:
+            ident = str(ans.get("id") or "")
+            option = str(ans.get("answer") or "").strip()
+            if ident in want and option in want[ident] and option != "abstain":
+                out[ident] = option
+        return block, out
+
+    by_kind = {}
+    for it in open_items:
+        by_kind.setdefault(it["kind"], []).append(it)
+    tasks = []
+    for kind, group in by_kind.items():
+        for start in range(0, len(group), BATCH):
+            tasks.append(group[start:start + BATCH])
+    done = 0
+    with cf.ThreadPoolExecutor(max_workers=a.workers) as pool:
+        futs = [pool.submit(ask, b) for b in tasks]
+        for fut in cf.as_completed(futs):
+            block, out = fut.result()
+            if isinstance(out, str):
+                print("  batch failed:", out, flush=True)
+                continue
+            with lock:
+                answers.update(out)
+                done += 1
+                if done % 5 == 0 or done == len(tasks):
+                    save()
+                    print("  %d/%d batches, %d answers"
+                          % (done, len(tasks), len(answers)), flush=True)
+    with lock:
+        save()
+    print("%d answers -> %s" % (len(answers), ans_path))
+    return 0
 
 
 if __name__ == "__main__":
