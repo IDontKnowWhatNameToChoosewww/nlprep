@@ -9,7 +9,7 @@
   "certainty": "certain",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "premise-assume",
@@ -21,7 +21,7 @@
   "certainty": "certain",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "premise-suppose",
@@ -33,7 +33,7 @@
   "certainty": "certain",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "premise-fix",
@@ -45,7 +45,7 @@
   "certainty": "certain",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "premise-choose",
@@ -57,7 +57,7 @@
   "certainty": "certain",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "premise-take",
@@ -66,10 +66,11 @@
   "regex": "^take\\b",
   "meaning": "取一个对象",
   "example": "Take $n$ large enough.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.9,
+  "audit": "S5 90% (18/20)"
  },
  {
   "id": "conclusion-then",
@@ -78,10 +79,11 @@
   "regex": "^then\\b",
   "meaning": "结论（或引导，视后文条目）",
   "example": "Then $f$ is continuous.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.9,
+  "audit": "S5 90% (18/20)"
  },
  {
   "id": "conclusion-hence",
@@ -93,7 +95,7 @@
   "certainty": "certain",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.95
  },
  {
   "id": "conclusion-therefore",
@@ -102,10 +104,11 @@
   "regex": "^therefore\\b",
   "meaning": "推论",
   "example": "Therefore $x=y$.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.9,
+  "audit": "S5 90% (18/20)"
  },
  {
   "id": "conclusion-thus",
@@ -114,10 +117,11 @@
   "regex": "^thus\\b",
   "meaning": "推论",
   "example": "Thus the set is open.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.75,
+  "audit": "S5 75% (15/20)"
  },
  {
   "id": "conclusion-consequently",
@@ -129,7 +133,7 @@
   "certainty": "certain",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "conclusion-it-follows",
@@ -141,7 +145,7 @@
   "certainty": "certain",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.95
  },
  {
   "id": "conclusion-we-conclude",
@@ -153,7 +157,7 @@
   "certainty": "certain",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "conclusion-as-a-consequence",
@@ -162,10 +166,11 @@
   "regex": "^as a consequence\\b",
   "meaning": "推论",
   "example": "As a consequence, $K$ is compact.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.9,
+  "audit": "S5 90% (18/20)"
  },
  {
   "id": "continuation-moreover",
@@ -177,7 +182,7 @@
   "certainty": "certain",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "continuation-further",
@@ -189,7 +194,7 @@
   "certainty": "certain",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.95
  },
  {
   "id": "continuation-furthermore",
@@ -201,7 +206,7 @@
   "certainty": "certain",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.95
  },
  {
   "id": "continuation-in-addition",
@@ -210,10 +215,11 @@
   "regex": "^in addition\\b",
   "meaning": "附加结论",
   "example": "In addition, $f$ is smooth.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.65,
+  "audit": "S5 65% (13/20)"
  },
  {
   "id": "continuation-in-particular",
@@ -222,10 +228,11 @@
   "regex": "^in particular\\b",
   "meaning": "特例",
   "example": "In particular, $x=0$ works.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.75,
+  "audit": "S5 75% (15/20)"
  },
  {
   "id": "continuation-also",
@@ -234,10 +241,11 @@
   "regex": "^also\\b",
   "meaning": "附加结论",
   "example": "Also, $g$ is continuous.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.25,
+  "audit": "S5 25% (5/20)"
  },
  {
   "id": "continuation-more-generally",
@@ -246,10 +254,11 @@
   "regex": "^more generally\\b",
   "meaning": "推广",
   "example": "More generally, $X$ is a manifold.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.3,
+  "audit": "S5 30% (6/20)"
  },
  {
   "id": "continuation-similarly",
@@ -258,10 +267,11 @@
   "regex": "^similarly\\b",
   "meaning": "同理",
   "example": "Similarly, $Y$ is compact.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.55,
+  "audit": "S5 55% (11/20)"
  },
  {
   "id": "leadin-then",
@@ -297,7 +307,7 @@
   "certainty": "certain",
   "condition": "只在定义类命题里",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "definition-is-called",
@@ -309,7 +319,7 @@
   "certainty": "certain",
   "condition": "只在定义类命题里",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "definition-is-said-to-be",
@@ -321,7 +331,7 @@
   "certainty": "certain",
   "condition": "只在定义类命题里",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "convention-throughout",
@@ -451,10 +461,11 @@
   "meaning": "全称假设",
   "example": "For any x in X, ...",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.65,
+  "audit": "S5 65% (13/20)"
  },
  {
   "id": "premise-for-every",
@@ -467,7 +478,7 @@
   "certainty": "certain",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.95
  },
  {
   "id": "premise-consider",
@@ -477,10 +488,11 @@
   "meaning": "引入对象",
   "example": "Consider the map f.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.55,
+  "audit": "S5 55% (11/20)"
  },
  {
   "id": "conclusion-we-have",
@@ -490,10 +502,11 @@
   "meaning": "结论（常有公式）",
   "example": "We have f(x)=0.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.65,
+  "audit": "S5 65% (13/20)"
  },
  {
   "id": "conclusion-we-obtain",
@@ -503,10 +516,11 @@
   "meaning": "结论",
   "example": "We obtain the bound.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.9,
+  "audit": "S5 90% (18/20)"
  },
  {
   "id": "conclusion-by-lemma",
@@ -516,10 +530,11 @@
   "meaning": "由前文结果推出",
   "example": "By Lemma 2.1, X is closed.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.9,
+  "audit": "S5 90% (18/20)"
  },
  {
   "id": "conclusion-there-is",
@@ -529,10 +544,11 @@
   "meaning": "存在性结论（也可能是前提，存疑）",
   "example": "There is a unique solution.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.0,
+  "audit": "S5 0% (0/20)"
  },
  {
   "id": "conclusion-this-shows",
@@ -542,10 +558,11 @@
   "meaning": "由前文推出",
   "example": "This shows that X is open.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.85,
+  "audit": "S5 85% (17/20)"
  },
  {
   "id": "continuation-note-that",
@@ -559,7 +576,7 @@
   "audit": "195/1435 matched as the first sentence of a unit",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.35
  },
  {
   "id": "continuation-on-the-other-hand",
@@ -573,7 +590,7 @@
   "audit": "1/523 first sentence",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.15
  },
  {
   "id": "continuation-in-other-words",
@@ -587,7 +604,7 @@
   "audit": "1/174 first sentence",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.6
  },
  {
   "id": "continuation-as-a-result",
@@ -601,7 +618,7 @@
   "audit": "1/47 first sentence",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.0
  },
  {
   "id": "context-let-us-denote",
@@ -679,7 +696,7 @@
   "source": "500 篇调研（2026-11-25）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.75
  },
  {
   "id": "premise-if",
@@ -692,7 +709,7 @@
   "source": "500 篇调研（2026-11-25）",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.7
  },
  {
   "id": "conclusion-by",
@@ -705,7 +722,7 @@
   "source": "500 篇调研（2026-11-25）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.7
  },
  {
   "id": "conclusion-since",
@@ -718,7 +735,7 @@
   "source": "500 篇调研（2026-11-25）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.9
  },
  {
   "id": "continuation-it-is",
@@ -731,7 +748,7 @@
   "source": "500 篇调研（2026-11-25）",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.45
  },
  {
   "id": "conclusion-this-is",
@@ -744,7 +761,7 @@
   "source": "500 篇调研（2026-11-25）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.25
  },
  {
   "id": "continuation-as-above",
@@ -757,7 +774,7 @@
   "source": "500 篇调研（2026-11-25）",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.15
  },
  {
   "id": "continuation-recall",
@@ -770,7 +787,7 @@
   "source": "500 篇调研（2026-11-25）",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.0
  },
  {
   "id": "continuation-observe",
@@ -783,7 +800,7 @@
   "source": "500 篇调研（2026-11-25）",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.2
  },
  {
   "id": "conclusion-we-claim",
@@ -796,7 +813,7 @@
   "source": "500 篇调研（2026-11-25）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "conclusion-we-show",
@@ -809,7 +826,7 @@
   "source": "500 篇调研（2026-11-25）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": "insufficient (8 answered)"
  },
  {
   "id": "premise-we-assume",
@@ -822,7 +839,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "premise-we-suppose",
@@ -835,7 +852,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "premise-we-fix",
@@ -844,11 +861,12 @@
   "regex": "^we fix\\b",
   "meaning": "固定对象",
   "example": "We fix a basis.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.85,
+  "audit": "S5 85% (17/20)"
  },
  {
   "id": "premise-assume-that",
@@ -861,7 +879,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "premise-suppose-that",
@@ -874,7 +892,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "premise-for-all",
@@ -883,11 +901,12 @@
   "regex": "^for all\\b",
   "meaning": "全称",
   "example": "For all x in X, ...",
-  "certainty": "certain",
+  "certainty": "candidate",
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.2,
+  "audit": "S5 20% (4/20)"
  },
  {
   "id": "premise-without-loss",
@@ -900,7 +919,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "premise-let-us",
@@ -909,11 +928,12 @@
   "regex": "^let us\\b",
   "meaning": "引入/构造",
   "example": "Let us define f.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.45,
+  "audit": "S5 45% (9/20)"
  },
  {
   "id": "conclusion-we-obtain2",
@@ -926,7 +946,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "conclusion-we-get",
@@ -935,11 +955,12 @@
   "regex": "^we get\\b",
   "meaning": "结论",
   "example": "We get f(x)=0.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.8,
+  "audit": "S5 80% (16/20)"
  },
  {
   "id": "conclusion-we-deduce",
@@ -952,7 +973,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "conclusion-this-proves",
@@ -961,11 +982,12 @@
   "regex": "^this proves\\b",
   "meaning": "结论",
   "example": "This proves the claim.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.9,
+  "audit": "S5 90% (18/20)"
  },
  {
   "id": "conclusion-this-implies",
@@ -978,7 +1000,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "conclusion-one-obtains",
@@ -991,7 +1013,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": "insufficient (3 answered)"
  },
  {
   "id": "continuation-notice",
@@ -1004,7 +1026,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.05
  },
  {
   "id": "continuation-remark-that",
@@ -1017,7 +1039,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不是单元第一句",
   "s4": "pass",
-  "s5": "pending"
+  "s5": "insufficient (9 answered)"
  },
  {
   "id": "leadin-we-now",
@@ -1030,7 +1052,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "后面紧跟条目；多词形式以冒号结尾",
   "s4": "pass",
-  "s5": "pending"
+  "s5": "insufficient (1 answered)"
  },
  {
   "id": "leadin-we-will",
@@ -1069,7 +1091,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "只在定义类命题里",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "context-in-this-section",
@@ -1134,7 +1156,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.8
  },
  {
   "id": "conclusion-by-ref",
@@ -1147,7 +1169,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.6
  },
  {
   "id": "cand-the-following",
@@ -1173,7 +1195,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.25
  },
  {
   "id": "cand-for-any",
@@ -1186,7 +1208,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.8
  },
  {
   "id": "cand-we-can",
@@ -1199,7 +1221,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.1
  },
  {
   "id": "cand-there-exists",
@@ -1212,7 +1234,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.0
  },
  {
   "id": "cand-for-every",
@@ -1225,7 +1247,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.8
  },
  {
   "id": "cand-for-some",
@@ -1238,7 +1260,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.632
  },
  {
   "id": "cand-for-each",
@@ -1251,7 +1273,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.4
  },
  {
   "id": "cand-we-may",
@@ -1264,7 +1286,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.05
  },
  {
   "id": "cand-the-above",
@@ -1277,7 +1299,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.05
  },
  {
   "id": "cand-let-us",
@@ -1290,7 +1312,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.45
  },
  {
   "id": "cand-we-use",
@@ -1303,7 +1325,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.05
  },
  {
   "id": "cand-one-can",
@@ -1316,7 +1338,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.1
  },
  {
   "id": "cand-we-also",
@@ -1329,7 +1351,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.4
  },
  {
   "id": "cand-we-prove",
@@ -1342,7 +1364,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.3
  },
  {
   "id": "cand-we-see",
@@ -1355,7 +1377,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.0
  },
  {
   "id": "cand-in-this-section",
@@ -1381,7 +1403,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.0
  },
  {
   "id": "cand-we-need",
@@ -1394,7 +1416,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.0
  },
  {
   "id": "cand-there-exist",
@@ -1407,7 +1429,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.0
  },
  {
   "id": "cand-we-show",
@@ -1420,7 +1442,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.4
  },
  {
   "id": "cand-as-above",
@@ -1433,7 +1455,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.15
  },
  {
   "id": "cand-in-this-paper",
@@ -1459,7 +1481,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.3
  },
  {
   "id": "cand-it-is-easy",
@@ -1472,7 +1494,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.05
  },
  {
   "id": "cand-it-remains",
@@ -1485,7 +1507,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.0
  },
  {
   "id": "cand-it-is-clear",
@@ -1498,7 +1520,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.0
  },
  {
   "id": "cand-as-before",
@@ -1511,7 +1533,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.35
  },
  {
   "id": "cand-as-desired",
@@ -1537,7 +1559,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.0
  },
  {
   "id": "cand-as-required",
@@ -1563,7 +1585,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.55
  },
  {
   "id": "cand-in-the-sequel",
@@ -1589,7 +1611,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "cand-in-fact",
@@ -1602,7 +1624,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.35
  },
  {
   "id": "cand-by-proposition",
@@ -1615,7 +1637,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.85
  },
  {
   "id": "cand-to-prove",
@@ -1641,7 +1663,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.8
  },
  {
   "id": "cand-in-general",
@@ -1654,7 +1676,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.2
  },
  {
   "id": "cand-to-show",
@@ -1680,7 +1702,7 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.6
  },
  {
   "id": "cand-then-the-following",
@@ -1706,6 +1728,6 @@
   "source": "全语料普查（2026-11-26）",
   "condition": "",
   "s4": "pending",
-  "s5": "pending"
+  "s5": 0.3
  }
 ]

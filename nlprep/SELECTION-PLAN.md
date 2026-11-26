@@ -389,7 +389,7 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 
 字段：`kind`（`premise`/`conclusion`/`continuation`/`leadin`/`definition`/`convention`/`context`）、
 `position`（`initial`/`any`/`whole`）、`certainty`（`certain` = 产物里没有反例，`candidate` = 有覆盖但两可）。
-**134 条：66 certain，68 candidate。**（2026-11-26 全语料普查后按统一标准去留，见 §4.2.3）
+**134 条：44 certain，90 candidate。**（2026-11-26 全语料普查后按统一标准去留，见 §4.2.3）
 
 ### 4.2.1 全语料数字（5,614 篇）
 
@@ -445,7 +445,34 @@ candidate 再多覆盖约 14 个百分点。全语料的 48.6% 是"任一关键�
 `there is/exists`、`by lemma/theorem/proposition/corollary`、`in this section/paper`、
 `as above/before`、`to prove/show` 等。
 
-S4：600 篇、137,194 个适用匹配、**0 反例**；S5 全部 `pending`（按词抽样量语义精确率的活还没做）。
+S4：600 篇、137,194 个适用匹配、**0 反例**。
+
+### 4.2.5 S5：每个词的语义精确率（2026-11-26 晚，模型判）
+
+从 600 篇里给每个角色词抽最多 20 句（1,988 条），模型按 7 类判、与词表标注比：
+
+| 结果 | 词数 |
+|:--|--:|
+| S5 通过（≥95%，n≥10） | **27** |
+| 低于阈值，降为 candidate | **22** |
+| 样本不足（<10） | 4 |
+
+于是 certain 从 66 降到 **44**，candidate 升到 **90**（表 134 条）。降级的 22 条里有几类是
+**规则本身的问题**，不只是词的问题：
+
+| 词 | 精确率 | 说明 |
+|:--|--:|:--|
+| `for all` | 20% | 在陈述句里 `For all x, P` 是**断言**（结论），不是前提；规则把它当前提 |
+| `for some` / `for any` / `for each` | 63% / 65% / 40% | 同上，量词句在命题里常是结论 |
+| `there is` / `there exists` | 0% / 0% | 存在句被判成 premise/other，说明"存在=结论"不成立 |
+| `also` / `more generally` / `similarly` | 25% / 30% / 55% | 模型多判 conclusion，接续标签过窄 |
+| `we have` | 65% | 与"引导"混淆 |
+
+**结论**：S5 不是"词表精确率"这么简单——它暴露了**角色类别与命题结构的关系**：量词句、存在句
+在陈述里是断言（结论），在证明步骤里才是前提；同一个词的角色取决于它所在单元。这一点要等
+`SELECTION-PLAN` 的角色表下一次修订，不是靠删词解决。
+
+S5 的数字是**模型判的**（`by: model`），不是人工；人工抽检后才能当准确率。
 
 ### 4.2.2 统一检查：certain 词的结构反例（600 篇）
 
