@@ -63,7 +63,7 @@
   "propositions": 3697,
   "llm_pending": 13046,
   "roles_pending": 5514,
-  "identical_twice": null,
+  "identical_twice": 100,
   "skipped": 5
  }
 }
