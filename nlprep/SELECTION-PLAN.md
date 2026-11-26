@@ -389,7 +389,7 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 
 字段：`kind`（`premise`/`conclusion`/`continuation`/`leadin`/`definition`/`convention`/`context`）、
 `position`（`initial`/`any`/`whole`）、`certainty`（`certain` = 产物里没有反例，`candidate` = 有覆盖但两可）。
-**91 条：66 certain，25 candidate。**（2026-11-26 按 1,000 篇普查扩充，见 §4.2.3）
+**134 条：66 certain，68 candidate。**（2026-11-26 全语料普查后按统一标准去留，见 §4.2.3）
 
 ### 4.2.1 全语料数字（5,614 篇）
 
@@ -421,10 +421,31 @@ candidate 再多覆盖约 14 个百分点。全语料的 48.6% 是"任一关键�
 | certain | 49 | **66** |
 | candidate | 16 | **25** |
 
-同一批 1,000 篇的覆盖：普查前 **48.7%**，普查后 **50.5%**（只算 certain **34.8%**）。
-26 条新增只多 1.8 个百分点——剩余句子多是 `the/we/in/for/this` 开头或公式开头，
-关键词法的上限就在 50% 附近。没加的高频词与原因（`the` 7.1 万次、`we` 6.8 万次等）
-在复核表里逐条列出。
+同一批 1,000 篇的覆盖：普查前 **48.7%**，1,000 篇普查后 **50.5%**，全语料普查 + 统一复核后
+**52.5%**（只算 certain **34.8%**）——三次加词合计只多 3.8 个百分点，关键词法的上限就在 50% 附近。
+
+### 4.2.4 全语料普查与统一去留（2026-11-26 晚）
+
+`markers_inventory.py` 在**全部 5,614 篇**上重跑普查（所有句首 1/2/3 词 + 90 个连接词）：
+2,255,062 陈述句、1,784,522 正文句、13 篇超时跳过。清单 `markers_inventory_all.md`。
+
+按统一标准（S1 形态 / S2 映射 / S3 条件 / S4 审计 / S5 语义）逐条去留，复核表
+`markers_unified_review.md`：
+
+| 决定 | 条数 |
+|:--|--:|
+| 保留 certain（S4 通过，S5 待量） | **66** |
+| 保留 candidate | **68** |
+| 丢弃 | **383**（虚词组合、以虚词结尾、含公式占位符、无角色映射） |
+| 合计在表 | **134** |
+
+丢弃的例子：`then the`（以虚词结尾）、`let math be`（含公式占位符）、`such that`/`so that`
+（从句连接，不标记命题角色）、`the`/`we`/`in`/`for`/`this`（虚词/代词）。
+新增的 43 条 candidate：`the following`、`for all/any/every/some/each`、`we can/use/prove/show`、
+`there is/exists`、`by lemma/theorem/proposition/corollary`、`in this section/paper`、
+`as above/before`、`to prove/show` 等。
+
+S4：600 篇、137,194 个适用匹配、**0 反例**；S5 全部 `pending`（按词抽样量语义精确率的活还没做）。
 
 ### 4.2.2 统一检查：certain 词的结构反例（600 篇）
 

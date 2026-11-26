@@ -3,13 +3,17 @@
 import json
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GTED = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-STATE = os.path.join(HERE, "markers_inventory_state.json")
+STATE = os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1
+                     else "markers_inventory_state.json")
 MARKERS = os.path.join(GTED, "nlprep", "data", "selection_markers.json")
-OUT_MD = os.path.join(HERE, "markers_inventory_1000.md")
-OUT_JSON = os.path.join(HERE, "markers_inventory_1000.json")
+OUT_MD = os.path.join(HERE, (sys.argv[2] if len(sys.argv) > 2
+                        else "markers_inventory_1000.md"))
+OUT_JSON = os.path.join(HERE, (sys.argv[3] if len(sys.argv) > 3
+                          else "markers_inventory_1000.json"))
 BAD = re.compile(r"^(math|ref)\d+$")
 
 
