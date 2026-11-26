@@ -12,6 +12,7 @@
 | `cand-we-need` | continuation | candidate | 0% | demote |
 | `cand-we-remark` | continuation | candidate | 0% | demote |
 | `cand-we-see` | continuation | candidate | 0% | demote |
+| `conclusion-one-obtains` | conclusion | candidate | 0% | demote |
 | `conclusion-there-is` | conclusion | candidate | 0% | demote |
 | `continuation-as-a-result` | continuation | candidate | 0% | demote |
 | `continuation-recall` | continuation | candidate | 0% | demote |
@@ -44,9 +45,11 @@
 | `cand-let-us` | premise | candidate | 45% | demote |
 | `continuation-it-is` | continuation | candidate | 45% | demote |
 | `premise-let-us` | premise | candidate | 45% | demote |
+| `context-in-the-sequel` | context | candidate | 50% | demote |
 | `cand-we-further` | continuation | candidate | 55% | demote |
 | `continuation-similarly` | continuation | candidate | 55% | demote |
 | `premise-consider` | premise | candidate | 55% | demote |
+| `context-in-this-paper` | context | candidate | 58% | demote |
 | `cand-by-corollary` | conclusion | candidate | 60% | demote |
 | `conclusion-by-ref` | conclusion | candidate | 60% | demote |
 | `continuation-in-other-words` | continuation | candidate | 60% | demote |
@@ -54,16 +57,22 @@
 | `conclusion-we-have` | conclusion | candidate | 65% | demote |
 | `continuation-in-addition` | continuation | candidate | 65% | demote |
 | `premise-for-any` | premise | candidate | 65% | demote |
+| `context-in-this-section` | context | candidate | 67% | demote |
+| `context-we-write` | context | candidate | 67% | demote |
 | `conclusion-by` | conclusion | candidate | 70% | demote |
 | `premise-if` | premise | candidate | 70% | demote |
 | `conclusion-if-then` | conclusion | candidate | 75% | demote |
 | `conclusion-thus` | conclusion | candidate | 75% | demote |
+| `context-throughout-the-paper` | context | candidate | 75% | demote |
+| `context-we-put` | context | candidate | 75% | demote |
 | `continuation-in-particular` | continuation | candidate | 75% | demote |
 | `cand-by-theorem` | conclusion | candidate | 80% | demote |
 | `cand-for-any` | premise | candidate | 80% | demote |
 | `cand-for-every` | premise | candidate | 80% | demote |
 | `conclusion-by-the` | conclusion | candidate | 80% | demote |
 | `conclusion-we-get` | conclusion | candidate | 80% | demote |
+| `context-let` | context | candidate | 83% | demote |
+| `convention-throughout` | convention | candidate | 83% | demote |
 | `cand-by-proposition` | conclusion | candidate | 85% | demote |
 | `conclusion-this-shows` | conclusion | candidate | 85% | demote |
 | `premise-we-fix` | premise | candidate | 85% | demote |
@@ -82,15 +91,23 @@
 | `premise-for-every` | premise | certain | 95% | pass |
 | `cand-by-lemma` | conclusion | candidate | 100% | pass |
 | `conclusion-consequently` | conclusion | certain | 100% | pass |
-| `conclusion-one-obtains` | conclusion | certain | insufficient (3 answered) | insufficient |
 | `conclusion-this-implies` | conclusion | certain | 100% | pass |
 | `conclusion-we-claim` | conclusion | candidate | 100% | pass |
 | `conclusion-we-conclude` | conclusion | certain | 100% | pass |
 | `conclusion-we-deduce` | conclusion | certain | 100% | pass |
 | `conclusion-we-obtain2` | conclusion | certain | 100% | pass |
 | `conclusion-we-show` | conclusion | candidate | insufficient (8 answered) | insufficient |
+| `context-fix` | context | certain | 100% | pass |
+| `context-for-the-rest` | context | certain | 100% | pass |
+| `context-let-us-denote` | context | certain | 100% | pass |
+| `context-we-define` | context | certain | 100% | pass |
+| `context-we-denote` | context | certain | 100% | pass |
+| `context-we-say` | context | certain | 100% | pass |
 | `continuation-moreover` | continuation | certain | 100% | pass |
 | `continuation-remark-that` | continuation | candidate | insufficient (9 answered) | insufficient |
+| `convention-from-now-on` | convention | certain | 100% | pass |
+| `convention-henceforth` | convention | certain | 100% | pass |
+| `convention-unless-otherwise` | convention | certain | 100% | pass |
 | `definition-define` | definition | candidate | 100% | pass |
 | `definition-is-called` | definition | certain | 100% | pass |
 | `definition-is-said-to-be` | definition | certain | 100% | pass |
@@ -112,8 +129,8 @@
 | 项 | 数 |
 |:--|--:|
 | 表内条目 | 134 |
-| certain（S4 通过 + S5 ≥95%） | 44 |
-| candidate | 90 |
-| S5 通过 | 27 |
-| S5 低于阈值而降级 | 22 |
-| 样本不足 | 4 |
+| certain（S4 通过 + S5 ≥95%） | 35 |
+| candidate | 99 |
+| S5 通过 | 36 |
+| S5 低于阈值而降级 | 31 |
+| 样本不足 | 3 |

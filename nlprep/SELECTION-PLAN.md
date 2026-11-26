@@ -472,7 +472,20 @@ S4：600 篇、137,194 个适用匹配、**0 反例**。
 在陈述里是断言（结论），在证明步骤里才是前提；同一个词的角色取决于它所在单元。这一点要等
 `SELECTION-PLAN` 的角色表下一次修订，不是靠删词解决。
 
-S5 的数字是**模型判的**（`by: model`），不是人工；人工抽检后才能当准确率。
+
+
+**S5 补样（context / convention / leadin，2026-11-26 晚）**：这 20 条不是角色词，
+S5 换问题（"这句是否引入后文要用的记号/对象/定义？"、"是否陈述持续有效的约定？"），
+从 600 篇里补到 12 句/条：
+
+| 结果 | 条数 | 例子 |
+|:--|--:|:--|
+| 通过（≥95%） | 9 | `henceforth`、`from now on`、`unless otherwise`、`we denote`、`we define`、`fix`、`we say`、`let us denote`、`for the rest` |
+| 降级 | 9 | `throughout` 83%、`context-let` 83%、`we write` 67%、`in this paper` 58%、`in the sequel` 50%、`we put` 75%、`in this section` 67%、`throughout the paper` 75%、`one obtains` 0% |
+| 仍无样本 | 2 | `leadin-then`、`leadin-then-following`（600 篇里没有满足"后面紧跟条目"的实例） |
+
+于是 certain **44 → 35**，candidate 99；**五层全过 33 条**（另有 3 条 S5 通过但 S4 待审）。
+`leadin` 两条保留 certain 但标 `s5: insufficient`——S5 上它们还没被量过。S5 的数字是**模型判的**（`by: model`），不是人工；人工抽检后才能当准确率。
 
 ### 4.2.2 统一检查：certain 词的结构反例（600 篇）
 

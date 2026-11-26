@@ -282,7 +282,7 @@
   "example": "Then",
   "certainty": "certain",
   "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "pass",
+  "s4": "no_applicable",
   "s5": "pending"
  },
  {
@@ -294,7 +294,7 @@
   "example": "Then one of the following holds:",
   "certainty": "certain",
   "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "pass",
+  "s4": "no_applicable",
   "s5": "pending"
  },
  {
@@ -340,10 +340,11 @@
   "regex": "^throughout\\b",
   "meaning": "约定",
   "example": "Throughout, $k$ is algebraically closed.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "正文句、句首",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.833,
+  "audit": "S5 83% (10/12)"
  },
  {
   "id": "convention-henceforth",
@@ -355,7 +356,7 @@
   "certainty": "certain",
   "condition": "正文句、句首",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "convention-from-now-on",
@@ -367,7 +368,7 @@
   "certainty": "certain",
   "condition": "正文句、句首",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "convention-unless-otherwise",
@@ -379,7 +380,7 @@
   "certainty": "certain",
   "condition": "正文句、句首",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "context-let",
@@ -388,10 +389,11 @@
   "regex": "^let\\b",
   "meaning": "上下文候选：引入符号",
   "example": "Let $G$ be a group.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.833,
+  "audit": "S5 83% (10/12)"
  },
  {
   "id": "context-we-denote",
@@ -403,7 +405,7 @@
   "certainty": "certain",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "context-we-write",
@@ -412,10 +414,11 @@
   "regex": "^we write\\b",
   "meaning": "上下文候选：记号",
   "example": "We write $f\\sim g$ if ...",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.667,
+  "audit": "S5 67% (8/12)"
  },
  {
   "id": "context-we-define",
@@ -427,7 +430,7 @@
   "certainty": "certain",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "context-fix",
@@ -439,7 +442,7 @@
   "certainty": "certain",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "context-we-say",
@@ -451,7 +454,7 @@
   "certainty": "certain",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "premise-for-any",
@@ -631,7 +634,7 @@
   "certainty": "certain",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "context-throughout-the-paper",
@@ -641,10 +644,11 @@
   "meaning": "上下文候选：整篇约定",
   "example": "Throughout this paper, k is closed.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.75,
+  "audit": "S5 75% (9/12)"
  },
  {
   "id": "context-in-this-paper",
@@ -654,10 +658,11 @@
   "meaning": "上下文候选：整篇约定",
   "example": "In this paper, all rings are commutative.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.583,
+  "audit": "S5 58% (7/12)"
  },
  {
   "id": "context-we-put",
@@ -667,10 +672,11 @@
   "meaning": "上下文候选：记号",
   "example": "We put h = f - g.",
   "source": "200 篇调研（2026-11-25）",
-  "certainty": "certain",
+  "certainty": "candidate",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.75,
+  "audit": "S5 75% (9/12)"
  },
  {
   "id": "leadin-the-following",
@@ -682,7 +688,7 @@
   "certainty": "candidate",
   "source": "500 篇调研（2026-11-25）",
   "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "pass",
+  "s4": "no_applicable",
   "s5": "pending"
  },
  {
@@ -1009,11 +1015,12 @@
   "regex": "^one obtains\\b",
   "meaning": "结论",
   "example": "One obtains the estimate.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "句首；不在定义类命题里；后面不是紧跟条目",
   "s4": "pass",
-  "s5": "insufficient (3 answered)"
+  "s5": 0.0,
+  "audit": "S5 0% (0/11)"
  },
  {
   "id": "continuation-notice",
@@ -1064,7 +1071,7 @@
   "certainty": "candidate",
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "pass",
+  "s4": "no_applicable",
   "s5": "pending"
  },
  {
@@ -1077,7 +1084,7 @@
   "certainty": "candidate",
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "后面紧跟条目；多词形式以冒号结尾",
-  "s4": "pass",
+  "s4": "no_applicable",
   "s5": "pending"
  },
  {
@@ -1100,11 +1107,12 @@
   "regex": "^in this section\\b",
   "meaning": "本节约定",
   "example": "In this section, k is closed.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.667,
+  "audit": "S5 67% (8/12)"
  },
  {
   "id": "context-in-the-sequel",
@@ -1113,11 +1121,12 @@
   "regex": "^in the sequel\\b",
   "meaning": "后文约定",
   "example": "In the sequel, X is a scheme.",
-  "certainty": "certain",
+  "certainty": "candidate",
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 0.5,
+  "audit": "S5 50% (6/12)"
  },
  {
   "id": "context-for-the-rest",
@@ -1130,7 +1139,7 @@
   "source": "1,000 篇普查（2026-11-26）",
   "condition": "正文句、在命题之前、同节或上级节",
   "s4": "pass",
-  "s5": "pending"
+  "s5": 1.0
  },
  {
   "id": "context-as-usual",
@@ -1180,8 +1189,8 @@
   "example": "the following",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "后面紧跟条目；多词形式以冒号结尾",
+  "s4": "no_applicable",
   "s5": "pending"
  },
  {
@@ -1193,8 +1202,8 @@
   "example": "for all",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
+  "s4": "pass",
   "s5": 0.25
  },
  {
@@ -1206,8 +1215,8 @@
   "example": "for any",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
+  "s4": "pass",
   "s5": 0.8
  },
  {
@@ -1219,8 +1228,8 @@
   "example": "we can",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.1
  },
  {
@@ -1232,8 +1241,8 @@
   "example": "there exists",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
+  "s4": "pass",
   "s5": 0.0
  },
  {
@@ -1245,8 +1254,8 @@
   "example": "for every",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
+  "s4": "pass",
   "s5": 0.8
  },
  {
@@ -1258,8 +1267,8 @@
   "example": "for some",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
+  "s4": "pass",
   "s5": 0.632
  },
  {
@@ -1271,8 +1280,8 @@
   "example": "for each",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
+  "s4": "pass",
   "s5": 0.4
  },
  {
@@ -1284,8 +1293,8 @@
   "example": "we may",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.05
  },
  {
@@ -1297,8 +1306,8 @@
   "example": "the above",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.05
  },
  {
@@ -1310,8 +1319,8 @@
   "example": "let us",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
+  "s4": "pass",
   "s5": 0.45
  },
  {
@@ -1323,8 +1332,8 @@
   "example": "we use",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.05
  },
  {
@@ -1336,8 +1345,8 @@
   "example": "one can",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.1
  },
  {
@@ -1349,8 +1358,8 @@
   "example": "we also",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.4
  },
  {
@@ -1362,8 +1371,8 @@
   "example": "we prove",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
+  "s4": "pass",
   "s5": 0.3
  },
  {
@@ -1375,8 +1384,8 @@
   "example": "we see",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.0
  },
  {
@@ -1388,8 +1397,8 @@
   "example": "in this section",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "正文句、在命题之前、同节或上级节",
+  "s4": "pass",
   "s5": "pending"
  },
  {
@@ -1401,8 +1410,8 @@
   "example": "it suffices",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.0
  },
  {
@@ -1414,8 +1423,8 @@
   "example": "we need",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.0
  },
  {
@@ -1427,8 +1436,8 @@
   "example": "there exist",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
+  "s4": "pass",
   "s5": 0.0
  },
  {
@@ -1440,8 +1449,8 @@
   "example": "we show",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
+  "s4": "pass",
   "s5": 0.4
  },
  {
@@ -1453,8 +1462,8 @@
   "example": "as above",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.15
  },
  {
@@ -1466,8 +1475,8 @@
   "example": "in this paper",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "正文句、在命题之前、同节或上级节",
+  "s4": "pass",
   "s5": "pending"
  },
  {
@@ -1479,8 +1488,8 @@
   "example": "we note",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.3
  },
  {
@@ -1492,8 +1501,8 @@
   "example": "it is easy",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.05
  },
  {
@@ -1505,8 +1514,8 @@
   "example": "it remains",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.0
  },
  {
@@ -1518,8 +1527,8 @@
   "example": "it is clear",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.0
  },
  {
@@ -1531,8 +1540,8 @@
   "example": "as before",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.35
  },
  {
@@ -1544,8 +1553,8 @@
   "example": "as desired",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
+  "s4": "no_applicable",
   "s5": "pending"
  },
  {
@@ -1557,8 +1566,8 @@
   "example": "we remark",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.0
  },
  {
@@ -1570,8 +1579,8 @@
   "example": "as required",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
+  "s4": "no_applicable",
   "s5": "pending"
  },
  {
@@ -1583,8 +1592,8 @@
   "example": "we further",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.55
  },
  {
@@ -1596,8 +1605,8 @@
   "example": "in the sequel",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "正文句、在命题之前、同节或上级节",
+  "s4": "pass",
   "s5": "pending"
  },
  {
@@ -1609,8 +1618,8 @@
   "example": "by lemma",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
+  "s4": "pass",
   "s5": 1.0
  },
  {
@@ -1622,8 +1631,8 @@
   "example": "in fact",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.35
  },
  {
@@ -1635,8 +1644,8 @@
   "example": "by proposition",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
+  "s4": "pass",
   "s5": 0.85
  },
  {
@@ -1648,8 +1657,8 @@
   "example": "to prove",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "后面紧跟条目；多词形式以冒号结尾",
+  "s4": "no_applicable",
   "s5": "pending"
  },
  {
@@ -1661,8 +1670,8 @@
   "example": "by theorem",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
+  "s4": "pass",
   "s5": 0.8
  },
  {
@@ -1674,8 +1683,8 @@
   "example": "in general",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不是单元第一句",
+  "s4": "pass",
   "s5": 0.2
  },
  {
@@ -1687,8 +1696,8 @@
   "example": "to show",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "后面紧跟条目；多词形式以冒号结尾",
+  "s4": "no_applicable",
   "s5": "pending"
  },
  {
@@ -1700,8 +1709,8 @@
   "example": "by corollary",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；后面不是紧跟条目",
+  "s4": "pass",
   "s5": 0.6
  },
  {
@@ -1713,8 +1722,8 @@
   "example": "then the following",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "后面紧跟条目；多词形式以冒号结尾",
+  "s4": "no_applicable",
   "s5": "pending"
  },
  {
@@ -1726,8 +1735,8 @@
   "example": "let us now",
   "certainty": "candidate",
   "source": "全语料普查（2026-11-26）",
-  "condition": "",
-  "s4": "pending",
+  "condition": "句首；不在定义类命题里；句内无 if/then/unless/whenever",
+  "s4": "pass",
   "s5": 0.3
  }
 ]
