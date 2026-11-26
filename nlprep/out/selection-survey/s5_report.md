@@ -16,6 +16,10 @@
 | `conclusion-there-is` | conclusion | candidate | 0% | demote |
 | `continuation-as-a-result` | continuation | candidate | 0% | demote |
 | `continuation-recall` | continuation | candidate | 0% | demote |
+| `ex-in-this-case` | premise | candidate | 0% | demote |
+| `ex-in-view-of` | conclusion | candidate | 0% | demote |
+| `ex-it-is-well-known` | conclusion | candidate | 0% | demote |
+| `ex-it-suffices-to` | continuation | candidate | 0% | demote |
 | `cand-it-is-easy` | continuation | candidate | 5% | demote |
 | `cand-the-above` | continuation | candidate | 5% | demote |
 | `cand-we-may` | continuation | candidate | 5% | demote |
@@ -32,10 +36,13 @@
 | `cand-for-all` | premise | candidate | 25% | demote |
 | `conclusion-this-is` | conclusion | candidate | 25% | demote |
 | `continuation-also` | continuation | candidate | 25% | demote |
+| `continuation-remark-that` | continuation | candidate | 25% | demote |
+| `ex-in-the-case` | premise | candidate | 25% | demote |
 | `cand-let-us-now` | premise | candidate | 30% | demote |
 | `cand-we-note` | continuation | candidate | 30% | demote |
 | `cand-we-prove` | conclusion | candidate | 30% | demote |
 | `continuation-more-generally` | continuation | candidate | 30% | demote |
+| `ex-it-remains-to` | continuation | candidate | 33% | demote |
 | `cand-as-before` | continuation | candidate | 35% | demote |
 | `cand-in-fact` | continuation | candidate | 35% | demote |
 | `continuation-note-that` | continuation | candidate | 35% | demote |
@@ -45,7 +52,9 @@
 | `cand-let-us` | premise | candidate | 45% | demote |
 | `continuation-it-is` | continuation | candidate | 45% | demote |
 | `premise-let-us` | premise | candidate | 45% | demote |
+| `cand-in-the-sequel` | context | candidate | 50% | demote |
 | `context-in-the-sequel` | context | candidate | 50% | demote |
+| `ex-for-instance` | continuation | candidate | 50% | demote |
 | `cand-we-further` | continuation | candidate | 55% | demote |
 | `continuation-similarly` | continuation | candidate | 55% | demote |
 | `premise-consider` | premise | candidate | 55% | demote |
@@ -59,8 +68,11 @@
 | `premise-for-any` | premise | candidate | 65% | demote |
 | `context-in-this-section` | context | candidate | 67% | demote |
 | `context-we-write` | context | candidate | 67% | demote |
+| `ex-more-precisely` | continuation | candidate | 67% | demote |
 | `conclusion-by` | conclusion | candidate | 70% | demote |
 | `premise-if` | premise | candidate | 70% | demote |
+| `cand-in-this-paper` | context | candidate | 75% | demote |
+| `cand-in-this-section` | context | candidate | 75% | demote |
 | `conclusion-if-then` | conclusion | candidate | 75% | demote |
 | `conclusion-thus` | conclusion | candidate | 75% | demote |
 | `context-throughout-the-paper` | context | candidate | 75% | demote |
@@ -71,6 +83,7 @@
 | `cand-for-every` | premise | candidate | 80% | demote |
 | `conclusion-by-the` | conclusion | candidate | 80% | demote |
 | `conclusion-we-get` | conclusion | candidate | 80% | demote |
+| `ex-in-what-follows` | convention | candidate | 82% | demote |
 | `context-let` | context | candidate | 83% | demote |
 | `convention-throughout` | convention | candidate | 83% | demote |
 | `cand-by-proposition` | conclusion | candidate | 85% | demote |
@@ -84,15 +97,16 @@
 | `conclusion-this-proves` | conclusion | candidate | 90% | demote |
 | `conclusion-we-obtain` | conclusion | candidate | 90% | demote |
 | `premise-take` | premise | candidate | 90% | demote |
+| `context-as-usual` | context | candidate | 92% | demote |
 | `conclusion-hence` | conclusion | certain | 95% | pass |
 | `conclusion-it-follows` | conclusion | certain | 95% | pass |
 | `continuation-further` | continuation | certain | 95% | pass |
 | `continuation-furthermore` | continuation | certain | 95% | pass |
 | `premise-for-every` | premise | certain | 95% | pass |
-| `cand-by-lemma` | conclusion | candidate | 100% | pass |
+| `cand-by-lemma` | conclusion | certain | 100% | pass |
 | `conclusion-consequently` | conclusion | certain | 100% | pass |
 | `conclusion-this-implies` | conclusion | certain | 100% | pass |
-| `conclusion-we-claim` | conclusion | candidate | 100% | pass |
+| `conclusion-we-claim` | conclusion | certain | 100% | pass |
 | `conclusion-we-conclude` | conclusion | certain | 100% | pass |
 | `conclusion-we-deduce` | conclusion | certain | 100% | pass |
 | `conclusion-we-obtain2` | conclusion | certain | 100% | pass |
@@ -104,15 +118,19 @@
 | `context-we-denote` | context | certain | 100% | pass |
 | `context-we-say` | context | certain | 100% | pass |
 | `continuation-moreover` | continuation | certain | 100% | pass |
-| `continuation-remark-that` | continuation | candidate | insufficient (9 answered) | insufficient |
 | `convention-from-now-on` | convention | certain | 100% | pass |
 | `convention-henceforth` | convention | certain | 100% | pass |
 | `convention-unless-otherwise` | convention | certain | 100% | pass |
-| `definition-define` | definition | candidate | 100% | pass |
+| `definition-define` | definition | certain | 100% | pass |
 | `definition-is-called` | definition | certain | 100% | pass |
 | `definition-is-said-to-be` | definition | certain | 100% | pass |
 | `definition-we-say` | definition | certain | 100% | pass |
-| `leadin-we-now` | leadin | candidate | insufficient (1 answered) | insufficient |
+| `ex-we-call` | definition | certain | 100% | pass |
+| `ex-we-conclude-that` | conclusion | certain | 100% | pass |
+| `ex-we-denote-by` | definition | certain | 100% | pass |
+| `ex-we-may-assume` | premise | certain | 100% | pass |
+| `ex-we-say-that` | definition | certain | 100% | pass |
+| `leadin-we-now` | leadin | candidate | insufficient (2 answered) | insufficient |
 | `premise-assume` | premise | certain | 100% | pass |
 | `premise-assume-that` | premise | certain | 100% | pass |
 | `premise-choose` | premise | certain | 100% | pass |
@@ -128,9 +146,9 @@
 
 | 项 | 数 |
 |:--|--:|
-| 表内条目 | 134 |
-| certain（S4 通过 + S5 ≥95%） | 35 |
-| candidate | 99 |
-| S5 通过 | 36 |
+| 表内条目 | 153 |
+| certain（S4 通过 + S5 ≥95%） | 43 |
+| candidate | 110 |
+| S5 通过 | 41 |
 | S5 低于阈值而降级 | 31 |
-| 样本不足 | 3 |
+| 样本不足 | 2 |

@@ -422,7 +422,7 @@ candidate 再多覆盖约 14 个百分点。全语料的 48.6% 是"任一关键�
 | candidate | 16 | **25** |
 
 同一批 1,000 篇的覆盖：普查前 **48.7%**，1,000 篇普查后 **50.5%**，全语料普查 + 统一复核后
-**52.5%**（只算 certain **34.8%**）——三次加词合计只多 3.8 个百分点，关键词法的上限就在 50% 附近。
+**53.6%**（只算 certain **34.8%**）——多次加词合计只多 4.9 个百分点，关键词法的上限就在 50% 附近。
 
 ### 4.2.4 全语料普查与统一去留（2026-11-26 晚）
 
@@ -484,8 +484,22 @@ S5 换问题（"这句是否引入后文要用的记号/对象/定义？"、"是
 | 降级 | 9 | `throughout` 83%、`context-let` 83%、`we write` 67%、`in this paper` 58%、`in the sequel` 50%、`we put` 75%、`in this section` 67%、`throughout the paper` 75%、`one obtains` 0% |
 | 仍无样本 | 2 | `leadin-then`、`leadin-then-following`（600 篇里没有满足"后面紧跟条目"的实例） |
 
-于是 certain **44 → 35**，candidate 99；**五层全过 33 条**（另有 3 条 S5 通过但 S4 待审）。
-`leadin` 两条保留 certain 但标 `s5: insufficient`——S5 上它们还没被量过。S5 的数字是**模型判的**（`by: model`），不是人工；人工抽检后才能当准确率。
+于是 certain **44 → 35**，candidate 99。之后又做了两轮收尾：
+
+1. 用更大的话语标记词典在 73.6 万个开头里再匹配：表 134 → **153** 条（+19 candidate）；
+2. 补齐 S4（600 篇、155,382 个适用匹配、0 反例）与剩余 S5 抽样（37 条），
+   把"S4 pass + S5 ≥95%"的 candidate 提为 certain。
+
+最终：**153 条 = 43 certain + 110 candidate**，**五层全过 41 条**。
+
+仍未量的：
+
+| 项 | 条数 | 说明 |
+|:--|--:|:--|
+| `leadin-*` 与 `cand-*/ex-*` 的宣布句 | 16 | S5 抽样在 600 篇里没凑够 10 句（`leadin` 需要"后面紧跟条目"，罕见） |
+| 样本不足 | 2 | `conclusion-we-show` 8 句、`leadin-we-now` 2 句 |
+
+`leadin-then`、`leadin-then-following` 两条保留 certain，但 `s5: pending` 明写——S5 上它们还没被量过。S5 的数字是**模型判的**（`by: model`），不是人工；人工抽检后才能当准确率。
 
 ### 4.2.2 统一检查：certain 词的结构反例（600 篇）
 

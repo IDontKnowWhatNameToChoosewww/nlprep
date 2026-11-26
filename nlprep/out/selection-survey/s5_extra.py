@@ -86,6 +86,7 @@ def main(argv=None):
     ap.add_argument("--min", type=int, default=12, help="goal per marker")
     ap.add_argument("--max-chunks", type=int, default=15)
     ap.add_argument("--ids", default=None, help="comma separated marker ids")
+    ap.add_argument("--ids-file", default=None, help="one marker id per line")
     ap.add_argument("--out", default="s5_extra_items.json")
     a = ap.parse_args(argv)
     store = os.path.abspath(os.path.join(HERE, a.store))
@@ -93,7 +94,10 @@ def main(argv=None):
     allm = {m["id"]: m for m in json.load(open(MARKERS, encoding="utf-8"))}
     base = json.load(open(os.path.join(HERE, "s5_items.json"),
                           encoding="utf-8"))["items"]
-    if a.ids:
+    if a.ids_file:
+        ids = [x.strip() for x in open(os.path.join(HERE, a.ids_file),
+                                       encoding="utf-8") if x.strip()]
+    elif a.ids:
         ids = [x for x in a.ids.split(",") if x]
     else:
         targets = []

@@ -1,1447 +1,143 @@
 {
  "per": 20,
  "items": {
-  "convention-throughout": [
+  "continuation-remark-that": [
    {
-    "marker": "convention-throughout",
-    "kind": "convention",
-    "paper": "1504.04132",
-    "sid": "s63",
-    "purpose": "prose",
-    "text": "Throughout the whole article, unless otherwise stated, we will write MATH97 (MATH98) if there is an absolute constant MATH99 such that MATH100 (MATH101)."
+    "marker": "continuation-remark-that",
+    "kind": "continuation",
+    "paper": "2001.07080",
+    "sid": "s719",
+    "purpose": "proof",
+    "text": "Remark that MATH1727 is a discrete second countable space, so MATH1728 is countable."
    },
    {
-    "marker": "convention-throughout",
-    "kind": "convention",
-    "paper": "1508.02032",
-    "sid": "s196",
+    "marker": "continuation-remark-that",
+    "kind": "continuation",
+    "paper": "2012.12019",
+    "sid": "s267",
     "purpose": "prose",
-    "text": "Throughout this paper, we mostly work in the category of smooth representations."
+    "text": "Remark that MATH767."
    },
    {
-    "marker": "convention-throughout",
-    "kind": "convention",
-    "paper": "1508.02032",
-    "sid": "s509",
+    "marker": "continuation-remark-that",
+    "kind": "continuation",
+    "paper": "2210.05855",
+    "sid": "s103",
     "purpose": "prose",
-    "text": "Throughout this section assume MATH872."
-   },
-   {
-    "marker": "convention-throughout",
-    "kind": "convention",
-    "paper": "0708.2512",
-    "sid": "s62",
-    "purpose": "prose",
-    "text": "Throughout this paper, we always denote by MATH144 the equivalence class of MATH145 in MATH146, i.e., MATH147, and never denote the complex conjugate of MATH148."
-   },
-   {
-    "marker": "convention-throughout",
-    "kind": "convention",
-    "paper": "1708.05648",
-    "sid": "s411",
-    "purpose": "prose",
-    "text": "Throughout this Appendix we assume that MATH856."
-   },
-   {
-    "marker": "convention-throughout",
-    "kind": "convention",
-    "paper": "1706.03645",
-    "sid": "s123",
-    "purpose": "prose",
-    "text": "Throughout the next few sections, we will heavily use the following induced representations of symmetric groups: MATH291"
-   },
-   {
-    "marker": "convention-throughout",
-    "kind": "convention",
-    "paper": "1710.08780",
-    "sid": "s74",
-    "purpose": "prose",
-    "text": "Throughout the paper we are going to use the following notation, most of which is quite standard."
-   },
-   {
-    "marker": "convention-throughout",
-    "kind": "convention",
-    "paper": "1710.08780",
-    "sid": "s177",
-    "purpose": "prose",
-    "text": "Throughout this section we adopt the following notational convention: if MATH484 is a maximal ideal of MATH485, and MATH486 is an MATH487-module, then MATH488 denotes the MATH489-adic completion of MATH490."
-   },
-   {
-    "marker": "convention-throughout",
-    "kind": "convention",
-    "paper": "1711.08665",
-    "sid": "s72",
-    "purpose": "prose",
-    "text": "Throughout this paper, we restrict mainly to the case where the center-unstable subspace is two-dimensional."
-   },
-   {
-    "marker": "convention-throughout",
-    "kind": "convention",
-    "paper": "1711.08665",
-    "sid": "s626",
-    "purpose": "prose",
-    "text": "Throughout, MATH1395 is a compact Riemannian manifold and MATH1396 is a local MATH1397 diffeomorphism with singularity set MATH1398."
-   },
-   {
-    "marker": "convention-throughout",
-    "kind": "convention",
-    "paper": "1802.02089",
-    "sid": "s488",
-    "purpose": "prose",
-    "text": "Throughout this section the value MATH1100 will be denoted by MATH1101."
-   },
-   {
-    "marker": "convention-throughout",
-    "kind": "convention",
-    "paper": "1707.02643",
-    "sid": "s335",
-    "purpose": "prose",
-    "text": "Throughout the paper, we use bold letters to denote random variables and regular letters to denote fixed (i.e., non-random values)."
+    "text": "Remark that we use MATH197 instead of MATH198 since this is the common notation in Sasakian geometry."
    }
   ],
-  "convention-henceforth": [
+  "leadin-we-now": [
    {
-    "marker": "convention-henceforth",
-    "kind": "convention",
-    "paper": "2310.05756",
-    "sid": "s544",
-    "purpose": "prose",
-    "text": "Henceforth we will assume that MATH1293 has been so oriented."
-   },
-   {
-    "marker": "convention-henceforth",
-    "kind": "convention",
-    "paper": "1704.02584",
-    "sid": "s15",
-    "purpose": "prose",
-    "text": "Henceforth we assume MATH16 to be abelian."
-   },
-   {
-    "marker": "convention-henceforth",
-    "kind": "convention",
-    "paper": "1704.02584",
-    "sid": "s92",
-    "purpose": "prose",
-    "text": "Henceforth we set MATH89, unless otherwise stated."
-   },
-   {
-    "marker": "convention-henceforth",
-    "kind": "convention",
-    "paper": "2204.06473",
-    "sid": "s394",
-    "purpose": "prose",
-    "text": "Henceforth we assume that the big quantum cohomology MATH1005 of the base MATH1006 converges."
-   },
-   {
-    "marker": "convention-henceforth",
-    "kind": "convention",
-    "paper": "1511.06322",
-    "sid": "s29",
-    "purpose": "prose",
-    "text": "Henceforth MATH54 denotes an MATH55-dimensional MATH56-module."
-   },
-   {
-    "marker": "convention-henceforth",
-    "kind": "convention",
-    "paper": "1603.04246",
-    "sid": "s74",
-    "purpose": "prose",
-    "text": "Henceforth we assume MATH89."
-   },
-   {
-    "marker": "convention-henceforth",
-    "kind": "convention",
-    "paper": "1707.06417",
-    "sid": "s683",
-    "purpose": "prose",
-    "text": "Henceforth we fix a non-archimedean local field MATH1846 of residue characteristic MATH1847 and finite Galois extension MATH1848 of degree MATH1849 and inertia degree MATH1850."
-   },
-   {
-    "marker": "convention-henceforth",
-    "kind": "convention",
-    "paper": "1707.06417",
-    "sid": "s1138",
-    "purpose": "prose",
-    "text": "Henceforth we will leave MATH2969 implicit, and simply refer to MATH2970-Higgs bundles as Higgs bundles."
-   },
-   {
-    "marker": "convention-henceforth",
-    "kind": "convention",
-    "paper": "1812.01174",
-    "sid": "s175",
-    "purpose": "prose",
-    "text": "Henceforth we will suppose that all local functions are in MATH427."
-   },
-   {
-    "marker": "convention-henceforth",
-    "kind": "convention",
-    "paper": "1807.02721",
-    "sid": "s889",
-    "purpose": "prose",
-    "text": "Henceforth we will drop the coefficients MATH2364 from the notation."
-   },
-   {
-    "marker": "convention-henceforth",
-    "kind": "convention",
-    "paper": "1710.00905",
-    "sid": "s543",
-    "purpose": "prose",
-    "text": "Henceforth until the end of the paper, let MATH1333 be a non-archimedean local field with residue cardinality MATH1334, MATH1335 be its ring of integers, MATH1336 be a uniformizer, and normalize the absolute value so that MATH1337."
-   },
-   {
-    "marker": "convention-henceforth",
-    "kind": "convention",
-    "paper": "1710.00905",
-    "sid": "s948",
-    "purpose": "prose",
-    "text": "Henceforth assume MATH2516."
+    "marker": "leadin-we-now",
+    "kind": "leadin",
+    "paper": "1503.04156",
+    "sid": "s971",
+    "purpose": "proof",
+    "text": "We now achieve the proof of Proposition REF429: topologically power mixing of MATH2734 implies that MATH2735 has no approximate eigenfunction by Sections 3 and 5 of REF431, thus Proposition REF430 follows."
    }
   ],
-  "convention-from-now-on": [
+  "context-as-usual": [
    {
-    "marker": "convention-from-now-on",
-    "kind": "convention",
-    "paper": "1504.04132",
-    "sid": "s22",
-    "purpose": "prose",
-    "text": "From now on MATH39 will be always a subset of MATH40, for some MATH41 satisfying the following two parameter separation condition: for any MATH42, if MATH43 then MATH44."
-   },
-   {
-    "marker": "convention-from-now-on",
-    "kind": "convention",
-    "paper": "1509.07711",
-    "sid": "s194",
-    "purpose": "prose",
-    "text": "From now on, we assume that MATH440 is a smooth irreducible analytic subset of dimension 1 of MATH441."
-   },
-   {
-    "marker": "convention-from-now-on",
-    "kind": "convention",
-    "paper": "1509.07711",
-    "sid": "s400",
-    "purpose": "prose",
-    "text": "From now on, the map MATH952 is the one constructed in Example REF51."
-   },
-   {
-    "marker": "convention-from-now-on",
-    "kind": "convention",
-    "paper": "1509.07711",
-    "sid": "s510",
-    "purpose": "prose",
-    "text": "From now on, assume for simplicity that MATH1213 and hence MATH1214 is a sector of angle MATH1215 having MATH1216 in its boundary (otherwise, it has MATH1217 in the boundary and we need to change slightly the definition of the map MATH1218 below)."
-   },
-   {
-    "marker": "convention-from-now-on",
-    "kind": "convention",
-    "paper": "1508.02032",
-    "sid": "s236",
-    "purpose": "prose",
-    "text": "From now on suppose that MATH387 is CCR or equivalently liminaire (REF49 REF50)."
-   },
-   {
-    "marker": "convention-from-now-on",
-    "kind": "convention",
-    "paper": "1508.02032",
-    "sid": "s748",
-    "purpose": "prose",
-    "text": "From now on, REF7."
-   },
-   {
-    "marker": "convention-from-now-on",
-    "kind": "convention",
-    "paper": "1711.08665",
-    "sid": "s317",
-    "purpose": "prose",
-    "text": "From now on, we refer to MATH690 as the stable foliation."
-   },
-   {
-    "marker": "convention-from-now-on",
-    "kind": "convention",
-    "paper": "1711.08665",
-    "sid": "s403",
-    "purpose": "prose",
-    "text": "From now on, we write MATH910 and MATH911 with the understanding that MATH912 and MATH913 are not defined everywhere (and are piecewise smooth where defined)."
-   },
-   {
-    "marker": "convention-from-now-on",
-    "kind": "convention",
-    "paper": "1709.09637",
-    "sid": "s444",
-    "purpose": "prose",
-    "text": "From now on, instead of the zero-free region (REF206), we work with the possibly smaller region MATH1360, which excludes the possible fixed zero MATH1361."
-   },
-   {
-    "marker": "convention-from-now-on",
-    "kind": "convention",
-    "paper": "1805.08538",
-    "sid": "s167",
-    "purpose": "prose",
-    "text": "From now on, we fix a rational Fermat theory MATH459."
-   },
-   {
-    "marker": "convention-from-now-on",
-    "kind": "convention",
-    "paper": "1802.02089",
-    "sid": "s77",
-    "purpose": "prose",
-    "text": "From now on, we simply write \"solution\" insted of \"weak solution\", for the sake of brevity."
-   },
-   {
-    "marker": "convention-from-now-on",
-    "kind": "convention",
-    "paper": "1809.03803",
-    "sid": "s194",
-    "purpose": "prose",
-    "text": "From now on, for brevity, we will use the notation MATH440."
-   }
-  ],
-  "convention-unless-otherwise": [
-   {
-    "marker": "convention-unless-otherwise",
-    "kind": "convention",
-    "paper": "1508.02032",
-    "sid": "s135",
-    "purpose": "prose",
-    "text": "Unless otherwise stated, the statements we underline in this paper will be assumed through out the rest of this paper."
-   },
-   {
-    "marker": "convention-unless-otherwise",
-    "kind": "convention",
-    "paper": "2005.02821",
-    "sid": "s196",
-    "purpose": "prose",
-    "text": "Unless otherwise stated we will write MATH626 for the corresponding closure."
-   },
-   {
-    "marker": "convention-unless-otherwise",
-    "kind": "convention",
-    "paper": "2007.04924",
-    "sid": "s172",
-    "purpose": "prose",
-    "text": "Unless otherwise specified we will use the notation MATH314 in a concrete sense which we now outline."
-   },
-   {
-    "marker": "convention-unless-otherwise",
-    "kind": "convention",
-    "paper": "2106.09220",
-    "sid": "s89",
-    "purpose": "prose",
-    "text": "Unless otherwise stated, the indices MATH203, MATH204, MATH205, MATH206, and MATH207 take values from MATH208 to the dimension MATH209 of the underlying manifold MATH210, and MATH211 and MATH212 range over values from MATH213 to the number MATH214 of blowing-up points of solutions."
-   },
-   {
-    "marker": "convention-unless-otherwise",
-    "kind": "convention",
-    "paper": "2108.12785",
-    "sid": "s131",
-    "purpose": "prose",
-    "text": "Unless otherwise stated all formal schemes are MATH286-adic, locally of finite type, and equidimensional."
-   },
-   {
-    "marker": "convention-unless-otherwise",
-    "kind": "convention",
-    "paper": "2108.12785",
-    "sid": "s142",
-    "purpose": "prose",
-    "text": "Unless otherwise stated, we work in the derived (stable) MATH307-category MATH308 of left-bounded complexes of a quasi-abelian category MATH309 (the latter will be clear from the context)."
-   },
-   {
-    "marker": "convention-unless-otherwise",
-    "kind": "convention",
-    "paper": "1806.02428",
-    "sid": "s65",
-    "purpose": "prose",
-    "text": "Unless otherwise stated, we assume that MATH110 is a connected smooth complex algebraic variety equipped with the algebraic action of a connected linear algebraic group MATH111."
-   },
-   {
-    "marker": "convention-unless-otherwise",
-    "kind": "convention",
-    "paper": "1912.12721",
-    "sid": "s48",
-    "purpose": "prose",
-    "text": "Unless otherwise specified, an algebra in this paper is assumed to be defined over a field MATH60 of characteristic zero."
-   },
-   {
-    "marker": "convention-unless-otherwise",
-    "kind": "convention",
-    "paper": "2010.10800",
-    "sid": "s80",
-    "purpose": "prose",
-    "text": "Unless otherwise stated an algebraic group will be an affine algebraic group over MATH259."
-   },
-   {
-    "marker": "convention-unless-otherwise",
-    "kind": "convention",
-    "paper": "2010.10800",
-    "sid": "s608",
-    "purpose": "prose",
-    "text": "Unless otherwise stated, we assume from now on that MATH1906 is a nonzero rigid nilpotent element of MATH1907 and we retain the conventions introduced earlier."
-   },
-   {
-    "marker": "convention-unless-otherwise",
-    "kind": "convention",
-    "paper": "2212.05905",
-    "sid": "s127",
-    "purpose": "prose",
-    "text": "Unless otherwise stated, constants in this section depend only on MATH264, MATH265, MATH266, MATH267, and possibly MATH268."
-   },
-   {
-    "marker": "convention-unless-otherwise",
-    "kind": "convention",
-    "paper": "2306.17291",
-    "sid": "s124",
-    "purpose": "prose",
-    "text": "Unless otherwise specified, we implicitly assume that the center MATH214, of any surface box MATH215, is in MATH216, that is, MATH217."
-   }
-  ],
-  "context-let": [
-   {
-    "marker": "context-let",
+    "marker": "context-as-usual",
     "kind": "context",
     "paper": "1602.03438",
-    "sid": "s106",
+    "sid": "s98",
     "purpose": "prose",
-    "text": "Let MATH157 denote the set of convex bodies (compact and convex sets) in MATH158 endowed with the Hausdorff metric, and let MATH159 denote the set of convex bodies in MATH160 which are symmetric with respect to the origin."
+    "text": "As usual, we denote by MATH125 the MATH126-dimensional Euclidean space, equipped with the standard scalar product MATH127."
    },
    {
-    "marker": "context-let",
+    "marker": "context-as-usual",
     "kind": "context",
-    "paper": "1602.03438",
-    "sid": "s127",
+    "paper": "1410.4511",
+    "sid": "s45",
     "purpose": "prose",
-    "text": "Let MATH192 be an Abelian semigroup."
+    "text": "As usual MATH90 means the pushdown MATH91."
    },
    {
-    "marker": "context-let",
-    "kind": "context",
-    "paper": "1504.04132",
-    "sid": "s4",
-    "purpose": "prose",
-    "text": "Let MATH2 for MATH3."
-   },
-   {
-    "marker": "context-let",
-    "kind": "context",
-    "paper": "1504.04132",
-    "sid": "s29",
-    "purpose": "prose",
-    "text": "Let us recall that in the one-parameter case an oscillation seminorm MATH57 for a sequence MATH58 is defined by MATH59, for any lacunary sequence MATH60."
-   },
-   {
-    "marker": "context-let",
-    "kind": "context",
-    "paper": "1504.04132",
-    "sid": "s38",
-    "purpose": "prose",
-    "text": "Let us observe that the oscillation seminorm does not control the two-parameter supremum anymore."
-   },
-   {
-    "marker": "context-let",
-    "kind": "context",
-    "paper": "1504.04132",
-    "sid": "s65",
-    "purpose": "prose",
-    "text": "Let us fix a lacunary sequence MATH103, i.e. a sequence satisfying MATH104 for all MATH105 and some MATH106."
-   },
-   {
-    "marker": "context-let",
-    "kind": "context",
-    "paper": "1504.04132",
-    "sid": "s102",
-    "purpose": "prose",
-    "text": "Let us observe that MATH177."
-   },
-   {
-    "marker": "context-let",
-    "kind": "context",
-    "paper": "1504.04132",
-    "sid": "s182",
-    "purpose": "prose",
-    "text": "Let MATH361 be a finite subset of MATH362 for some MATH363."
-   },
-   {
-    "marker": "context-let",
-    "kind": "context",
-    "paper": "1504.04132",
-    "sid": "s184",
-    "purpose": "prose",
-    "text": "Let MATH367."
-   },
-   {
-    "marker": "context-let",
-    "kind": "context",
-    "paper": "1502.01141",
-    "sid": "s27",
-    "purpose": "prose",
-    "text": "Let us start with a compact spin manifold MATH21 of even dimension and a (Hermitian) complex vector bundle MATH22."
-   },
-   {
-    "marker": "context-let",
-    "kind": "context",
-    "paper": "1502.01141",
-    "sid": "s73",
-    "purpose": "prose",
-    "text": "Let MATH131 be the space of all unitary connections on MATH132, and MATH133 be the group of unitary gauge transformations."
-   },
-   {
-    "marker": "context-let",
-    "kind": "context",
-    "paper": "1502.01141",
-    "sid": "s247",
-    "purpose": "prose",
-    "text": "Let MATH568 be an even dimensional spin manifold."
-   }
-  ],
-  "context-we-denote": [
-   {
-    "marker": "context-we-denote",
-    "kind": "context",
-    "paper": "1602.03438",
-    "sid": "s13",
-    "purpose": "prose",
-    "text": "We denote by MATH8 the space of convex and compact sets (convex bodies) in MATH9."
-   },
-   {
-    "marker": "context-we-denote",
-    "kind": "context",
-    "paper": "1602.03438",
-    "sid": "s58",
-    "purpose": "prose",
-    "text": "We denote by MATH67 the space of continuous and translation invariant Minkowski valuations and by MATH68 the subspace of MATH69 consisting of Minkowski valuations with symmetric image."
-   },
-   {
-    "marker": "context-we-denote",
-    "kind": "context",
-    "paper": "1502.01141",
-    "sid": "s74",
-    "purpose": "prose",
-    "text": "We denote the MATH134-principal bundle (of frames) of MATH135 by MATH136, fix a base point MATH137 and introduce the space MATH138 of gauge equivalent classes of framed connections."
-   },
-   {
-    "marker": "context-we-denote",
-    "kind": "context",
-    "paper": "1502.01141",
-    "sid": "s177",
-    "purpose": "prose",
-    "text": "We denote MATH394 to be a coarse moduli space of simple bundles on MATH395 with fixed Chern classes which has a well-defined restriction morphism MATH396, to a coarse moduli space of simple bundles on MATH397 with fixed Chern classes."
-   },
-   {
-    "marker": "context-we-denote",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s73",
-    "purpose": "prose",
-    "text": "We denote them by MATH122 with MATH123 normalized parameter (see 2.3 REF23)."
-   },
-   {
-    "marker": "context-we-denote",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s417",
-    "purpose": "prose",
-    "text": "We denote the discrete series representation with Harish-Chandra parameter MATH733 by MATH734."
-   },
-   {
-    "marker": "context-we-denote",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s484",
-    "purpose": "prose",
-    "text": "We denote this MATH847 by MATH848."
-   },
-   {
-    "marker": "context-we-denote",
-    "kind": "context",
-    "paper": "1607.08880",
-    "sid": "s58",
-    "purpose": "prose",
-    "text": "We denote by MATH74 the (complex) dimension of MATH75 and MATH76."
-   },
-   {
-    "marker": "context-we-denote",
-    "kind": "context",
-    "paper": "1406.6416",
-    "sid": "s29",
-    "purpose": "prose",
-    "text": "We denote the Thom spectrum of this virtual bundle by MATH59, for a definition of the Thom spectrum of a virtual bundle see e.g. REF19."
-   },
-   {
-    "marker": "context-we-denote",
-    "kind": "context",
-    "paper": "1406.6416",
-    "sid": "s181",
-    "purpose": "prose",
-    "text": "We denote the stabilizer of MATH442 by MATH443."
-   },
-   {
-    "marker": "context-we-denote",
-    "kind": "context",
-    "paper": "1406.6416",
-    "sid": "s261",
-    "purpose": "prose",
-    "text": "We denote by MATH651 the space of all bundle maps MATH652 from the tangent bundle of MATH653 to MATH654 that are standard on a germ of a collar of the boundary and equipped with the compact-open topology (See REF81 for more details)."
-   },
-   {
-    "marker": "context-we-denote",
-    "kind": "context",
-    "paper": "0708.2512",
-    "sid": "s150",
-    "purpose": "prose",
-    "text": "We denote by MATH364 the fixed-point multiplicity of MATH365 at MATH366."
-   }
-  ],
-  "context-we-write": [
-   {
-    "marker": "context-we-write",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s243",
-    "purpose": "prose",
-    "text": "We write MATH404 to be the closure of the direct sum of all subrepresentations of MATH405 equivalent to MATH406."
-   },
-   {
-    "marker": "context-we-write",
-    "kind": "context",
-    "paper": "1309.3267",
-    "sid": "s170",
-    "purpose": "prose",
-    "text": "We write MATH326 for the Ford circle associated to the reduced fraction MATH327."
-   },
-   {
-    "marker": "context-we-write",
-    "kind": "context",
-    "paper": "1309.3267",
-    "sid": "s693",
-    "purpose": "prose",
-    "text": "We write MATH1734 for the domain of MATH1735, and MATH1736 for the slope of MATH1737, which is the average of MATH1738 over squares MATH1739; this is a measure of an average gradient for MATH1740."
-   },
-   {
-    "marker": "context-we-write",
-    "kind": "context",
-    "paper": "1706.03645",
-    "sid": "s108",
-    "purpose": "prose",
-    "text": "We write MATH245 if MATH246 has size MATH247."
-   },
-   {
-    "marker": "context-we-write",
-    "kind": "context",
-    "paper": "1706.03645",
-    "sid": "s112",
-    "purpose": "prose",
-    "text": "We write MATH261 if there is some MATH262 for which MATH263."
-   },
-   {
-    "marker": "context-we-write",
-    "kind": "context",
-    "paper": "1707.02643",
-    "sid": "s861",
-    "purpose": "prose",
-    "text": "We write MATH1878 for some MATH1879-uniform multi-hypergraph MATH1880 of size MATH1881, and suppose on the contrary that MATH1882 contains a rainbow copy of MATH1883, for sufficiently large MATH1884 to be determined below."
-   },
-   {
-    "marker": "context-we-write",
-    "kind": "context",
-    "paper": "1903.09490",
-    "sid": "s173",
-    "purpose": "prose",
-    "text": "We write MATH409 if they coincide under the inclusions MATH410."
-   },
-   {
-    "marker": "context-we-write",
-    "kind": "context",
-    "paper": "1902.05321",
-    "sid": "s401",
-    "purpose": "prose",
-    "text": "We write homology classes without brackets and we set MATH911 so that a Seifert matrix computation yields MATH912."
-   },
-   {
-    "marker": "context-we-write",
-    "kind": "context",
-    "paper": "1808.01468",
-    "sid": "s896",
-    "purpose": "prose",
-    "text": "We write MATH2501 and MATH2502 as MATH2503 and MATH2504, respectively."
-   },
-   {
-    "marker": "context-we-write",
-    "kind": "context",
-    "paper": "1808.01468",
-    "sid": "s920",
-    "purpose": "prose",
-    "text": "We write MATH2557 as MATH2558, and define MATH2559 to be the set of MATH2560-tuples of partitions MATH2561 such that MATH2562 is a partition of length less than or equal to MATH2563 for each MATH2564; for MATH2565, we define MATH2566 and MATH2567 as in §REF509."
-   },
-   {
-    "marker": "context-we-write",
-    "kind": "context",
-    "paper": "1904.09434",
-    "sid": "s479",
-    "purpose": "prose",
-    "text": "We write using one after another Theorem REF185, then Proposition REF186 and Fact REF187: MATH1058."
-   },
-   {
-    "marker": "context-we-write",
-    "kind": "context",
-    "paper": "2002.12421",
-    "sid": "s68",
-    "purpose": "prose",
-    "text": "We write MATH102, where MATH103 is the MATH104 element rotation."
-   }
-  ],
-  "context-we-define": [
-   {
-    "marker": "context-we-define",
-    "kind": "context",
-    "paper": "1502.01141",
-    "sid": "s64",
-    "purpose": "prose",
-    "text": "We define relative orientations for restriction morphisms and partially verify their existences."
-   },
-   {
-    "marker": "context-we-define",
-    "kind": "context",
-    "paper": "1502.01141",
-    "sid": "s248",
-    "purpose": "prose",
-    "text": "We define its complex spinor bundles by MATH569."
-   },
-   {
-    "marker": "context-we-define",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s249",
-    "purpose": "prose",
-    "text": "We define MATH421 to be the closure of the direct sum of all MATH422."
-   },
-   {
-    "marker": "context-we-define",
-    "kind": "context",
-    "paper": "0708.2512",
-    "sid": "s209",
-    "purpose": "prose",
-    "text": "We define the subgroup MATH516 of MATH517 acting on MATH518, and show the existence of the bijection MATH519 in Proposition REF144."
-   },
-   {
-    "marker": "context-we-define",
-    "kind": "context",
-    "paper": "1606.01637",
-    "sid": "s161",
-    "purpose": "prose",
-    "text": "We define MATH351, and note that MATH352 maps MATH353 into itself, and moreover in this fourth case MATH354."
-   },
-   {
-    "marker": "context-we-define",
-    "kind": "context",
-    "paper": "1708.05648",
-    "sid": "s148",
-    "purpose": "prose",
-    "text": "We define MATH277."
-   },
-   {
-    "marker": "context-we-define",
-    "kind": "context",
-    "paper": "1703.07443",
-    "sid": "s116",
-    "purpose": "prose",
-    "text": "We define the volume of MATH264 with respect to the triple MATH265 to be MATH266."
-   },
-   {
-    "marker": "context-we-define",
+    "marker": "context-as-usual",
     "kind": "context",
     "paper": "1610.04424",
-    "sid": "s90",
+    "sid": "s10",
     "purpose": "prose",
-    "text": "We define the Eagon-Northcott divisor MATH209 on MATH210 parametrizing moduli points MATH211 with MATH212."
+    "text": "As usual, the graded Betti numbers of MATH24 are defined by MATH25."
    },
    {
-    "marker": "context-we-define",
-    "kind": "context",
-    "paper": "1706.03645",
-    "sid": "s188",
-    "purpose": "prose",
-    "text": "We define MATH445."
-   },
-   {
-    "marker": "context-we-define",
-    "kind": "context",
-    "paper": "1706.03645",
-    "sid": "s263",
-    "purpose": "prose",
-    "text": "We define MATH622 as the idempotent completion of the additive envelope of MATH623."
-   },
-   {
-    "marker": "context-we-define",
-    "kind": "context",
-    "paper": "1612.09194",
-    "sid": "s179",
-    "purpose": "prose",
-    "text": "We define the following elliptic integrals."
-   },
-   {
-    "marker": "context-we-define",
-    "kind": "context",
-    "paper": "1612.09194",
-    "sid": "s205",
-    "purpose": "prose",
-    "text": "We define the rotation number associated to the caustic MATH275 to be MATH276."
-   }
-  ],
-  "context-fix": [
-   {
-    "marker": "context-fix",
-    "kind": "context",
-    "paper": "1509.07711",
-    "sid": "s141",
-    "purpose": "prose",
-    "text": "Fix a Kähler form MATH305 on MATH306."
-   },
-   {
-    "marker": "context-fix",
-    "kind": "context",
-    "paper": "1509.07711",
-    "sid": "s240",
-    "purpose": "prose",
-    "text": "Fix a local holomorphic coordinate system MATH568 of MATH569, with MATH570 and MATH571, defined on an open set such that MATH572 is given there by the equation MATH573."
-   },
-   {
-    "marker": "context-fix",
-    "kind": "context",
-    "paper": "1509.07711",
-    "sid": "s264",
-    "purpose": "prose",
-    "text": "Fix also a Kähler form MATH633 on MATH634 and choose a constant MATH635 large enough."
-   },
-   {
-    "marker": "context-fix",
-    "kind": "context",
-    "paper": "1509.07711",
-    "sid": "s379",
-    "purpose": "prose",
-    "text": "Fix also a closed disc MATH905 in MATH906."
-   },
-   {
-    "marker": "context-fix",
-    "kind": "context",
-    "paper": "1509.07711",
-    "sid": "s652",
-    "purpose": "prose",
-    "text": "Fix a smooth function MATH1530 with compact support in the annulus MATH1531 such that MATH1532."
-   },
-   {
-    "marker": "context-fix",
-    "kind": "context",
-    "paper": "1509.07711",
-    "sid": "s672",
-    "purpose": "prose",
-    "text": "Fix a constant MATH1574 large enough."
-   },
-   {
-    "marker": "context-fix",
-    "kind": "context",
-    "paper": "1509.07711",
-    "sid": "s726",
-    "purpose": "prose",
-    "text": "Fix a constant MATH1694 large enough depending only on MATH1695."
-   },
-   {
-    "marker": "context-fix",
-    "kind": "context",
-    "paper": "1509.07711",
-    "sid": "s759",
-    "purpose": "prose",
-    "text": "Fix also an MATH1755 large enough."
-   },
-   {
-    "marker": "context-fix",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s279",
-    "purpose": "prose",
-    "text": "Fix MATH476."
-   },
-   {
-    "marker": "context-fix",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s402",
-    "purpose": "prose",
-    "text": "Fix once for all a positive root system for MATH709 such that the dominant Weyl chamber is parametrized by MATH710."
-   },
-   {
-    "marker": "context-fix",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s478",
-    "purpose": "prose",
-    "text": "Fix a standard compact Cartan MATH833 in MATH834."
-   },
-   {
-    "marker": "context-fix",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s479",
-    "purpose": "prose",
-    "text": "Fix a standard positive root system in MATH835, i.e., the positive roots are MATH836."
-   }
-  ],
-  "context-we-say": [
-   {
-    "marker": "context-we-say",
-    "kind": "context",
-    "paper": "1602.03438",
-    "sid": "s129",
-    "purpose": "prose",
-    "text": "We say that MATH197 is translation invariant if MATH198 for all MATH199 and MATH200."
-   },
-   {
-    "marker": "context-we-say",
-    "kind": "context",
-    "paper": "1602.03438",
-    "sid": "s130",
-    "purpose": "prose",
-    "text": "If MATH201 is a topological space, we say that MATH202 is continuous, if it is continuous with respect to the Hausdorff topology on MATH203."
-   },
-   {
-    "marker": "context-we-say",
-    "kind": "context",
-    "paper": "1602.03438",
-    "sid": "s131",
-    "purpose": "prose",
-    "text": "If there is a multiplication between the positive real numbers and the elements in MATH204, then we say that MATH205 is homogeneous of degree MATH206, if MATH207 for all MATH208."
-   },
-   {
-    "marker": "context-we-say",
-    "kind": "context",
-    "paper": "1602.03438",
-    "sid": "s134",
-    "purpose": "prose",
-    "text": "If MATH216 is defined for all MATH217, then we say that MATH218 is odd if MATH219 for every MATH220, and MATH221 is called an MATH222."
-   },
-   {
-    "marker": "context-we-say",
-    "kind": "context",
-    "paper": "1504.04132",
-    "sid": "s67",
-    "purpose": "prose",
-    "text": "We say that a two-parameter sequence of complex numbers MATH109 converges to MATH110 if for every MATH111 there is MATH112 such that for all MATH113 MATH114."
-   },
-   {
-    "marker": "context-we-say",
-    "kind": "context",
-    "paper": "1504.04132",
-    "sid": "s70",
-    "purpose": "prose",
-    "text": "We say that a two-parameter sequence MATH118 is a Cauchy sequence if for all MATH119 there is MATH120 such that for all MATH121 MATH122."
-   },
-   {
-    "marker": "context-we-say",
-    "kind": "context",
-    "paper": "1509.07711",
-    "sid": "s32",
-    "purpose": "prose",
-    "text": "If a holomorphic vector field MATH39 has an isolated zero at some point MATH40, we say that the singularity MATH41 is hyperbolic if the two eigenvalues of the linear part of the vector field at MATH42 have non-real quotient."
-   },
-   {
-    "marker": "context-we-say",
-    "kind": "context",
-    "paper": "1509.07711",
-    "sid": "s140",
-    "purpose": "prose",
-    "text": "We say that MATH304 is a parametrized holomorphic disc."
-   },
-   {
-    "marker": "context-we-say",
-    "kind": "context",
-    "paper": "1410.4511",
-    "sid": "s78",
-    "purpose": "prose",
-    "text": "We say MATH156 is endowed with a map MATH157, where MATH158 is an algebraic space over MATH159 and MATH160 is a proper morphism, if an integral subscheme MATH161 is contracted by MATH162 (i.e. MATH163) if and only if MATH164 is not big."
-   },
-   {
-    "marker": "context-we-say",
-    "kind": "context",
-    "paper": "1410.4511",
-    "sid": "s95",
-    "purpose": "prose",
-    "text": "When MATH209 has rational coefficients we say MATH210 is a MATH211-boundary."
-   },
-   {
-    "marker": "context-we-say",
-    "kind": "context",
-    "paper": "1410.4511",
-    "sid": "s96",
-    "purpose": "prose",
-    "text": "We say that MATH212 is log smooth if MATH213 is smooth and MATH214 has simple normal crossing singularities."
-   },
-   {
-    "marker": "context-we-say",
-    "kind": "context",
-    "paper": "1410.4511",
-    "sid": "s101",
-    "purpose": "prose",
-    "text": "We say that the pair is log canonical or lc for short (resp. Kawamata log terminal or klt for short) if MATH229 (resp. MATH230) for any prime divisor MATH231 on birational models of MATH232."
-   }
-  ],
-  "context-let-us-denote": [
-   {
-    "marker": "context-let-us-denote",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s392",
-    "purpose": "prose",
-    "text": "Let us denote Howe's correspondence from MATH689 to MATH690 by MATH691."
-   },
-   {
-    "marker": "context-let-us-denote",
-    "kind": "context",
-    "paper": "1609.02468",
-    "sid": "s220",
-    "purpose": "prose",
-    "text": "Let us denote MATH322."
-   },
-   {
-    "marker": "context-let-us-denote",
-    "kind": "context",
-    "paper": "1612.09194",
-    "sid": "s26",
-    "purpose": "prose",
-    "text": "Let us denote by MATH39 the Euclidean distance between two points on MATH40."
-   },
-   {
-    "marker": "context-let-us-denote",
-    "kind": "context",
-    "paper": "1612.09194",
-    "sid": "s171",
-    "purpose": "prose",
-    "text": "Let us denote by MATH206 the set of ellipses in MATH207 with circles being degenerate points."
-   },
-   {
-    "marker": "context-let-us-denote",
-    "kind": "context",
-    "paper": "1612.09194",
-    "sid": "s244",
-    "purpose": "prose",
-    "text": "Let us denote MATH361 and let MATH362 be the generating function of the billiard map inside MATH363; in particular, MATH364, where MATH365 denotes the generating function of the billiard map inside MATH366 and MATH367 denotes a term bounded by MATH368 times a factor depending on MATH369, and MATH370"
-   },
-   {
-    "marker": "context-let-us-denote",
-    "kind": "context",
-    "paper": "1612.09194",
-    "sid": "s307",
-    "purpose": "prose",
-    "text": "Let us denote by MATH528 the MATH529-norm induced by the inner product with weight MATH530, i.e., MATH531."
-   },
-   {
-    "marker": "context-let-us-denote",
-    "kind": "context",
-    "paper": "1612.09194",
-    "sid": "s377",
-    "purpose": "prose",
-    "text": "Let us denote by MATH700 the set of ellipses whose Hausdorff distance from MATH701 is not larger than MATH702: MATH703, where MATH704 is sufficiently small (to be determined)."
-   },
-   {
-    "marker": "context-let-us-denote",
-    "kind": "context",
-    "paper": "1612.09194",
-    "sid": "s378",
-    "purpose": "prose",
-    "text": "Let us denote by MATH705 the set of parameters corresponding to ellipses in MATH706: MATH707."
-   },
-   {
-    "marker": "context-let-us-denote",
-    "kind": "context",
-    "paper": "1904.09434",
-    "sid": "s392",
-    "purpose": "prose",
-    "text": "Let us denote the union of the domains of such extensions by MATH891."
-   },
-   {
-    "marker": "context-let-us-denote",
-    "kind": "context",
-    "paper": "2011.07716",
-    "sid": "s283",
-    "purpose": "prose",
-    "text": "Let us write MATH910 for the norm obtained on the fiber MATH911 (non-canonically isomorphic with MATH912) by pulling back MATH913 along the natural map MATH914."
-   },
-   {
-    "marker": "context-let-us-denote",
-    "kind": "context",
-    "paper": "1905.12404",
-    "sid": "s195",
-    "purpose": "prose",
-    "text": "Let us denote MATH452 where MATH453 for any MATH454 and MATH455."
-   },
-   {
-    "marker": "context-let-us-denote",
-    "kind": "context",
-    "paper": "1905.12404",
-    "sid": "s203",
-    "purpose": "prose",
-    "text": "Let us denote by MATH474"
-   }
-  ],
-  "context-throughout-the-paper": [
-   {
-    "marker": "context-throughout-the-paper",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s196",
-    "purpose": "prose",
-    "text": "Throughout this paper, we mostly work in the category of smooth representations."
-   },
-   {
-    "marker": "context-throughout-the-paper",
-    "kind": "context",
-    "paper": "0708.2512",
-    "sid": "s62",
-    "purpose": "prose",
-    "text": "Throughout this paper, we always denote by MATH144 the equivalence class of MATH145 in MATH146, i.e., MATH147, and never denote the complex conjugate of MATH148."
-   },
-   {
-    "marker": "context-throughout-the-paper",
-    "kind": "context",
-    "paper": "1710.08780",
-    "sid": "s74",
-    "purpose": "prose",
-    "text": "Throughout the paper we are going to use the following notation, most of which is quite standard."
-   },
-   {
-    "marker": "context-throughout-the-paper",
-    "kind": "context",
-    "paper": "1711.08665",
-    "sid": "s72",
-    "purpose": "prose",
-    "text": "Throughout this paper, we restrict mainly to the case where the center-unstable subspace is two-dimensional."
-   },
-   {
-    "marker": "context-throughout-the-paper",
-    "kind": "context",
-    "paper": "1707.02643",
-    "sid": "s335",
-    "purpose": "prose",
-    "text": "Throughout the paper, we use bold letters to denote random variables and regular letters to denote fixed (i.e., non-random values)."
-   },
-   {
-    "marker": "context-throughout-the-paper",
-    "kind": "context",
-    "paper": "1809.03803",
-    "sid": "s8",
-    "purpose": "prose",
-    "text": "Throughout the article, we fix a finite set of multi-indices MATH9 with lexicographical order."
-   },
-   {
-    "marker": "context-throughout-the-paper",
-    "kind": "context",
-    "paper": "1809.03803",
-    "sid": "s25",
-    "purpose": "prose",
-    "text": "Throughout the article, MATH55 denotes a MATH56-finite measure space."
-   },
-   {
-    "marker": "context-throughout-the-paper",
-    "kind": "context",
-    "paper": "1902.05321",
-    "sid": "s118",
-    "purpose": "prose",
-    "text": "Throughout this article, we work in the topological category and we assume that all manifolds are compact and oriented."
-   },
-   {
-    "marker": "context-throughout-the-paper",
-    "kind": "context",
-    "paper": "1811.02461",
-    "sid": "s43",
-    "purpose": "prose",
-    "text": "Throughout the article we use freely the language of MATH79-categories as developed in REF23."
-   },
-   {
-    "marker": "context-throughout-the-paper",
-    "kind": "context",
-    "paper": "2001.07080",
-    "sid": "s123",
-    "purpose": "prose",
-    "text": "Throughout the paper, we will assume, unless otherwise stated, that MATH221 is a locally compact (Hausdorff) abelian group."
-   },
-   {
-    "marker": "context-throughout-the-paper",
-    "kind": "context",
-    "paper": "2004.00523",
-    "sid": "s210",
-    "purpose": "prose",
-    "text": "Throughout this paper, we assume that all closed gluing data are induced by open gluing data for the fan picture."
-   },
-   {
-    "marker": "context-throughout-the-paper",
-    "kind": "context",
-    "paper": "2010.02884",
-    "sid": "s149",
-    "purpose": "prose",
-    "text": "Throughout this paper, MATH234 is a smooth closed manifold of dimension MATH235."
-   }
-  ],
-  "context-in-this-paper": [
-   {
-    "marker": "context-in-this-paper",
-    "kind": "context",
-    "paper": "1602.03438",
-    "sid": "s12",
-    "purpose": "prose",
-    "text": "In this paper, we focus on the affine isoperimetric inequality associated to the difference body operator."
-   },
-   {
-    "marker": "context-in-this-paper",
-    "kind": "context",
-    "paper": "1602.03438",
-    "sid": "s36",
-    "purpose": "prose",
-    "text": "In this paper we aim to use a property of a different nature: a metric-geometrical property, namely the fulfillment of the following volume constraint, recently introduced in REF18 (see also REF19)."
-   },
-   {
-    "marker": "context-in-this-paper",
-    "kind": "context",
-    "paper": "1502.01141",
-    "sid": "s26",
-    "purpose": "prose",
-    "text": "In this paper, we show that all these orientability results have their origin in spin geometry REF32, and then generalize and strengthen them to Calabi-Yau manifolds of any dimension."
-   },
-   {
-    "marker": "context-in-this-paper",
-    "kind": "context",
-    "paper": "1604.07644",
-    "sid": "s8",
-    "purpose": "prose",
-    "text": "In this note we prove:"
-   },
-   {
-    "marker": "context-in-this-paper",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s140",
-    "purpose": "prose",
-    "text": "In this paper, we shall study the invariant tensor product associated with smooth representations equipped with invariant Hermitian forms."
-   },
-   {
-    "marker": "context-in-this-paper",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s303",
-    "purpose": "prose",
-    "text": "In this paper, we will not discuss MATH519."
-   },
-   {
-    "marker": "context-in-this-paper",
-    "kind": "context",
-    "paper": "1508.02032",
-    "sid": "s773",
-    "purpose": "prose",
-    "text": "In this paper, we shall establish the multiplicity one part of the GGP conjecture inductively using the reciprocity theorem."
-   },
-   {
-    "marker": "context-in-this-paper",
-    "kind": "context",
-    "paper": "1607.08880",
-    "sid": "s12",
-    "purpose": "prose",
-    "text": "In this paper we test conjectures REF8 and REF9 in the case MATH20, i.e. when MATH21 is a specific rational surface with a map MATH22 such that the generic fiber is an elliptic curve."
-   },
-   {
-    "marker": "context-in-this-paper",
-    "kind": "context",
-    "paper": "1606.01637",
-    "sid": "s18",
-    "purpose": "prose",
-    "text": "In this note we resolve Saffari's conjecture in general:"
-   },
-   {
-    "marker": "context-in-this-paper",
-    "kind": "context",
-    "paper": "1702.02560",
-    "sid": "s8",
-    "purpose": "prose",
-    "text": "In this paper, we prove this latter inequality holds in a large number of cases:"
-   },
-   {
-    "marker": "context-in-this-paper",
-    "kind": "context",
-    "paper": "1609.02468",
-    "sid": "s3",
-    "purpose": "prose",
-    "text": "In this paper, we propose a two dimensional model that we call \"hyperbolic Boussinesq system\"."
-   },
-   {
-    "marker": "context-in-this-paper",
-    "kind": "context",
-    "paper": "1611.06261",
-    "sid": "s30",
-    "purpose": "prose",
-    "text": "In this paper we will find a spectral characterization of maximality for general one-parameter dynamical systems, not necessarily separable or MATH92-finite (Condition 4.3.)."
-   }
-  ],
-  "context-we-put": [
-   {
-    "marker": "context-we-put",
-    "kind": "context",
-    "paper": "0708.2512",
-    "sid": "s50",
-    "purpose": "prose",
-    "text": "We put MATH109 for MATH110, where MATH111 is considered counted with multiplicity."
-   },
-   {
-    "marker": "context-we-put",
-    "kind": "context",
-    "paper": "0708.2512",
-    "sid": "s58",
-    "purpose": "prose",
-    "text": "We put MATH128, MATH129 and MATH130."
-   },
-   {
-    "marker": "context-we-put",
-    "kind": "context",
-    "paper": "0708.2512",
-    "sid": "s460",
-    "purpose": "prose",
-    "text": "We put MATH1217, MATH1218, MATH1219 and MATH1220."
-   },
-   {
-    "marker": "context-we-put",
-    "kind": "context",
-    "paper": "0708.2512",
-    "sid": "s486",
-    "purpose": "prose",
-    "text": "We put MATH1293 and define the map MATH1294 by MATH1295, where the indices MATH1296 range in MATH1297 and MATH1298."
-   },
-   {
-    "marker": "context-we-put",
-    "kind": "context",
-    "paper": "0708.2512",
-    "sid": "s677",
-    "purpose": "prose",
-    "text": "We put MATH1899."
-   },
-   {
-    "marker": "context-we-put",
-    "kind": "context",
-    "paper": "1609.02468",
-    "sid": "s64",
-    "purpose": "prose",
-    "text": "We set MATH62."
-   },
-   {
-    "marker": "context-we-put",
-    "kind": "context",
-    "paper": "1708.05648",
-    "sid": "s350",
-    "purpose": "prose",
-    "text": "We put MATH735 and by the monotonicity formula for MATH736 we have MATH737."
-   },
-   {
-    "marker": "context-we-put",
-    "kind": "context",
-    "paper": "1708.05648",
-    "sid": "s520",
-    "purpose": "prose",
-    "text": "We put then MATH1091."
-   },
-   {
-    "marker": "context-we-put",
-    "kind": "context",
-    "paper": "1709.09637",
-    "sid": "s960",
-    "purpose": "prose",
-    "text": "We set MATH2931, in which case we are counting primes that split completely in MATH2932 and hence in MATH2933."
-   },
-   {
-    "marker": "context-we-put",
+    "marker": "context-as-usual",
     "kind": "context",
     "paper": "1802.02089",
-    "sid": "s156",
+    "sid": "s204",
     "purpose": "prose",
-    "text": "We set MATH283."
+    "text": "As usual, MATH425 denotes the outer unit normal vector on MATH426, and MATH427 denotes the outer normal derivative."
    },
    {
-    "marker": "context-we-put",
+    "marker": "context-as-usual",
     "kind": "context",
-    "paper": "1808.01468",
-    "sid": "s99",
+    "paper": "1511.02418",
+    "sid": "s959",
     "purpose": "prose",
-    "text": "We set MATH452, MATH453, MATH454, MATH455, MATH456, MATH457, and MATH458; we denote by MATH459 the projection from MATH460 onto MATH461 (resp., MATH462) with kernel MATH463 (resp., MATH464)."
+    "text": "As usual, we denote by MATH2329 the half-sum of the positive roots."
    },
    {
-    "marker": "context-we-put",
+    "marker": "context-as-usual",
     "kind": "context",
-    "paper": "1808.01468",
-    "sid": "s287",
+    "paper": "1810.03672",
+    "sid": "s554",
     "purpose": "prose",
-    "text": "We set MATH993."
+    "text": "As usual, MATH1046 is a MATH1047-dimensional lattice polytope with lattice points MATH1048."
+   },
+   {
+    "marker": "context-as-usual",
+    "kind": "context",
+    "paper": "2001.07080",
+    "sid": "s282",
+    "purpose": "prose",
+    "text": "As usual, let MATH593 be a (second-countable) locally compact abelian group, and let MATH594 be the Pontryagin dual of MATH595."
+   },
+   {
+    "marker": "context-as-usual",
+    "kind": "context",
+    "paper": "1901.04848",
+    "sid": "s1336",
+    "purpose": "prose",
+    "text": "As usual, we follow the orientation described in REF483 so that MATH3591, and hence MATH3592, and denote by MATH3593 the unique (up to MATH3594) MATH3595-stable object of class MATH3596."
+   },
+   {
+    "marker": "context-as-usual",
+    "kind": "context",
+    "paper": "2103.00377",
+    "sid": "s58",
+    "purpose": "prose",
+    "text": "As usual, the cardinality of a set, or the order of a finite group, MATH78, is denoted by MATH79."
+   },
+   {
+    "marker": "context-as-usual",
+    "kind": "context",
+    "paper": "2103.00377",
+    "sid": "s72",
+    "purpose": "prose",
+    "text": "As usual, we often identify characters in MATH131 with their inflations to MATH132."
+   },
+   {
+    "marker": "context-as-usual",
+    "kind": "context",
+    "paper": "2202.05496",
+    "sid": "s199",
+    "purpose": "prose",
+    "text": "As usual, the Virasoro algebra MATH577 is the Lie algebra with basis MATH578 with MATH579 central and commutators MATH580 for MATH581."
+   },
+   {
+    "marker": "context-as-usual",
+    "kind": "context",
+    "paper": "2209.02607",
+    "sid": "s339",
+    "purpose": "prose",
+    "text": "As usual, MATH658 denotes the definable closure, i.e., MATH659 is the collection of elements MATH660 such that the singleton MATH661 is MATH662-definable."
    }
   ],
-  "conclusion-one-obtains": [
+  "cand-in-this-section": [
    {
-    "marker": "conclusion-one-obtains",
-    "kind": "conclusion",
-    "paper": "1503.04156",
-    "sid": "s1066",
-    "purpose": "prose",
-    "text": "One obtains (REF462) for MATH3082 with some constant MATH3083 and MATH3084."
-   },
-   {
-    "marker": "conclusion-one-obtains",
-    "kind": "conclusion",
-    "paper": "2408.07044",
-    "sid": "s482",
-    "purpose": "prose",
-    "text": "One obtains the analogous statement, i.e. the existence of a maximal MATH1312 for negative juncture orbits by swapping MATH1313 for MATH1314 in the argument."
-   },
-   {
-    "marker": "conclusion-one-obtains",
-    "kind": "conclusion",
-    "paper": "1807.07515",
-    "sid": "s754",
-    "purpose": "proof",
-    "text": "One obtains MATH1841 by first taking a conditional expectation given MATH1842 in REF500 then applying Lemma REF501."
-   },
-   {
-    "marker": "conclusion-one-obtains",
-    "kind": "conclusion",
-    "paper": "1609.01033",
-    "sid": "s313",
-    "purpose": "prose",
-    "text": "One obtains a category of pairs."
-   },
-   {
-    "marker": "conclusion-one-obtains",
-    "kind": "conclusion",
-    "paper": "1609.01033",
-    "sid": "s428",
-    "purpose": "prose",
-    "text": "One obtains sequences MATH972 and MATH973 as in Lemma REF150."
-   },
-   {
-    "marker": "conclusion-one-obtains",
-    "kind": "conclusion",
-    "paper": "1609.01033",
-    "sid": "s586",
-    "purpose": "example",
-    "text": "One obtains a smooth map MATH1304; see REF223."
-   },
-   {
-    "marker": "conclusion-one-obtains",
-    "kind": "conclusion",
-    "paper": "1708.04153",
-    "sid": "s540",
-    "purpose": "prose",
-    "text": "One obtains a MATH1324-dimensional space containing MATH1325, which must be MATH1326 since MATH1327."
-   },
-   {
-    "marker": "conclusion-one-obtains",
-    "kind": "conclusion",
-    "paper": "1708.07395",
-    "sid": "s422",
-    "purpose": "proof",
-    "text": "One obtains two polygonal lines, even and odd."
-   }
-  ],
-  "context-in-this-section": [
-   {
-    "marker": "context-in-this-section",
+    "marker": "cand-in-this-section",
     "kind": "context",
     "paper": "1504.04132",
     "sid": "s99",
@@ -1449,31 +145,7 @@
     "text": "In this section we prove a two-parameter version of the Rademacher-Menshov theorem."
    },
    {
-    "marker": "context-in-this-section",
-    "kind": "context",
-    "paper": "1502.01141",
-    "sid": "s135",
-    "purpose": "prose",
-    "text": "In this section, we will show that the existence of square roots is in fact a phenomenon in spin geometry, and prove their existence over spaces of gauge equivalent classes of irreducible connections on spin manifolds MATH300's with MATH301 or MATH302."
-   },
-   {
-    "marker": "context-in-this-section",
-    "kind": "context",
-    "paper": "1502.01141",
-    "sid": "s241",
-    "purpose": "prose",
-    "text": "In this section, we recall some basic facts in spin geometry."
-   },
-   {
-    "marker": "context-in-this-section",
-    "kind": "context",
-    "paper": "1502.01141",
-    "sid": "s277",
-    "purpose": "prose",
-    "text": "In this section, we recall the Seidel-Thomas twist REF144 and how it could be used to identify a moduli space of simple sheaves to a moduli space of simple holomorphic bundles, which is the work of Joyce and Song REF145."
-   },
-   {
-    "marker": "context-in-this-section",
+    "marker": "cand-in-this-section",
     "kind": "context",
     "paper": "1509.07711",
     "sid": "s251",
@@ -1481,7 +153,7 @@
     "text": "In this section, we will prove the last two results from the previous section."
    },
    {
-    "marker": "context-in-this-section",
+    "marker": "cand-in-this-section",
     "kind": "context",
     "paper": "1509.07711",
     "sid": "s595",
@@ -1489,7 +161,31 @@
     "text": "In this section, we will prove the following theorem which implies the results stated in the introduction."
    },
    {
-    "marker": "context-in-this-section",
+    "marker": "cand-in-this-section",
+    "kind": "context",
+    "paper": "1502.01141",
+    "sid": "s135",
+    "purpose": "prose",
+    "text": "In this section, we will show that the existence of square roots is in fact a phenomenon in spin geometry, and prove their existence over spaces of gauge equivalent classes of irreducible connections on spin manifolds MATH300's with MATH301 or MATH302."
+   },
+   {
+    "marker": "cand-in-this-section",
+    "kind": "context",
+    "paper": "1502.01141",
+    "sid": "s241",
+    "purpose": "prose",
+    "text": "In this section, we recall some basic facts in spin geometry."
+   },
+   {
+    "marker": "cand-in-this-section",
+    "kind": "context",
+    "paper": "1502.01141",
+    "sid": "s277",
+    "purpose": "prose",
+    "text": "In this section, we recall the Seidel-Thomas twist REF144 and how it could be used to identify a moduli space of simple sheaves to a moduli space of simple holomorphic bundles, which is the work of Joyce and Song REF145."
+   },
+   {
+    "marker": "cand-in-this-section",
     "kind": "context",
     "paper": "1410.4511",
     "sid": "s380",
@@ -1497,7 +193,7 @@
     "text": "In this section we prove finiteness of minimal models and derive termination with scaling under certain assumptions."
    },
    {
-    "marker": "context-in-this-section",
+    "marker": "cand-in-this-section",
     "kind": "context",
     "paper": "1508.02032",
     "sid": "s138",
@@ -1505,7 +201,7 @@
     "text": "In this section, we shall formulate the concept of invariant tensor product."
    },
    {
-    "marker": "context-in-this-section",
+    "marker": "cand-in-this-section",
     "kind": "context",
     "paper": "1508.02032",
     "sid": "s473",
@@ -1513,7 +209,7 @@
     "text": "In this section, we shall focus on a class of small MATH825 when MATH826 is maximal parabolic."
    },
    {
-    "marker": "context-in-this-section",
+    "marker": "cand-in-this-section",
     "kind": "context",
     "paper": "1508.02032",
     "sid": "s514",
@@ -1521,25 +217,123 @@
     "text": "In this section, we may simply write MATH880 for MATH881."
    },
    {
-    "marker": "context-in-this-section",
+    "marker": "cand-in-this-section",
     "kind": "context",
-    "paper": "1607.08880",
-    "sid": "s148",
+    "paper": "1606.01637",
+    "sid": "s129",
     "purpose": "prose",
-    "text": "In this section we construct the monodromy action on the relative homology MATH280, which by duality will induce the desired action on MATH281."
+    "text": "In this section we prove Lemma REF52."
    },
    {
-    "marker": "context-in-this-section",
+    "marker": "cand-in-this-section",
     "kind": "context",
-    "paper": "1607.08880",
-    "sid": "s377",
+    "paper": "0708.2512",
+    "sid": "s164",
     "purpose": "prose",
-    "text": "In this section we keep the notation from Section REF138."
+    "text": "In this section, we give three examples which illustrate the calculation of MATH383 in Main Theorem REF99."
    }
   ],
-  "context-in-the-sequel": [
+  "cand-in-this-paper": [
    {
-    "marker": "context-in-the-sequel",
+    "marker": "cand-in-this-paper",
+    "kind": "context",
+    "paper": "1602.03438",
+    "sid": "s12",
+    "purpose": "prose",
+    "text": "In this paper, we focus on the affine isoperimetric inequality associated to the difference body operator."
+   },
+   {
+    "marker": "cand-in-this-paper",
+    "kind": "context",
+    "paper": "1602.03438",
+    "sid": "s36",
+    "purpose": "prose",
+    "text": "In this paper we aim to use a property of a different nature: a metric-geometrical property, namely the fulfillment of the following volume constraint, recently introduced in REF18 (see also REF19)."
+   },
+   {
+    "marker": "cand-in-this-paper",
+    "kind": "context",
+    "paper": "1502.01141",
+    "sid": "s26",
+    "purpose": "prose",
+    "text": "In this paper, we show that all these orientability results have their origin in spin geometry REF32, and then generalize and strengthen them to Calabi-Yau manifolds of any dimension."
+   },
+   {
+    "marker": "cand-in-this-paper",
+    "kind": "context",
+    "paper": "1508.02032",
+    "sid": "s140",
+    "purpose": "prose",
+    "text": "In this paper, we shall study the invariant tensor product associated with smooth representations equipped with invariant Hermitian forms."
+   },
+   {
+    "marker": "cand-in-this-paper",
+    "kind": "context",
+    "paper": "1508.02032",
+    "sid": "s303",
+    "purpose": "prose",
+    "text": "In this paper, we will not discuss MATH519."
+   },
+   {
+    "marker": "cand-in-this-paper",
+    "kind": "context",
+    "paper": "1508.02032",
+    "sid": "s773",
+    "purpose": "prose",
+    "text": "In this paper, we shall establish the multiplicity one part of the GGP conjecture inductively using the reciprocity theorem."
+   },
+   {
+    "marker": "cand-in-this-paper",
+    "kind": "context",
+    "paper": "1607.08880",
+    "sid": "s12",
+    "purpose": "prose",
+    "text": "In this paper we test conjectures REF8 and REF9 in the case MATH20, i.e. when MATH21 is a specific rational surface with a map MATH22 such that the generic fiber is an elliptic curve."
+   },
+   {
+    "marker": "cand-in-this-paper",
+    "kind": "context",
+    "paper": "1702.02560",
+    "sid": "s8",
+    "purpose": "prose",
+    "text": "In this paper, we prove this latter inequality holds in a large number of cases:"
+   },
+   {
+    "marker": "cand-in-this-paper",
+    "kind": "context",
+    "paper": "1609.02468",
+    "sid": "s3",
+    "purpose": "prose",
+    "text": "In this paper, we propose a two dimensional model that we call \"hyperbolic Boussinesq system\"."
+   },
+   {
+    "marker": "cand-in-this-paper",
+    "kind": "context",
+    "paper": "1611.06261",
+    "sid": "s30",
+    "purpose": "prose",
+    "text": "In this paper we will find a spectral characterization of maximality for general one-parameter dynamical systems, not necessarily separable or MATH92-finite (Condition 4.3.)."
+   },
+   {
+    "marker": "cand-in-this-paper",
+    "kind": "context",
+    "paper": "1703.07443",
+    "sid": "s14",
+    "purpose": "prose",
+    "text": "In this paper, we are primarily interested in the representation volume for Lie groups that contain closed and cocompact semisimple subgroups."
+   },
+   {
+    "marker": "cand-in-this-paper",
+    "kind": "context",
+    "paper": "1703.07443",
+    "sid": "s108",
+    "purpose": "prose",
+    "text": "In this paper, for any finitely generated group MATH231, we understand the MATH232-representation variety MATH233 as the set of all homomorphisms of MATH234 into MATH235."
+   }
+  ],
+  "cand-in-the-sequel": [
+   {
+    "marker": "cand-in-the-sequel",
     "kind": "context",
     "paper": "2009.03492",
     "sid": "s371",
@@ -1547,7 +341,7 @@
     "text": "In the sequel, we introduce actions of post-Lie algebras on manifolds, which will produce a class of interesting examples of post-Lie algebroids."
    },
    {
-    "marker": "context-in-the-sequel",
+    "marker": "cand-in-the-sequel",
     "kind": "context",
     "paper": "2012.12019",
     "sid": "s203",
@@ -1555,7 +349,7 @@
     "text": "In the sequel we fix MATH605 small such that (REF109) holds."
    },
    {
-    "marker": "context-in-the-sequel",
+    "marker": "cand-in-the-sequel",
     "kind": "context",
     "paper": "2006.04872",
     "sid": "s239",
@@ -1563,7 +357,7 @@
     "text": "In the sequel we will show that it lives in the concave core for special orthogeodesics (see Remark REF47)."
    },
    {
-    "marker": "context-in-the-sequel",
+    "marker": "cand-in-the-sequel",
     "kind": "context",
     "paper": "2107.09942",
     "sid": "s12",
@@ -1571,7 +365,7 @@
     "text": "In the sequel REF21 we complete the proof of the asymptotic formula for the distance between the invariant manifolds."
    },
    {
-    "marker": "context-in-the-sequel",
+    "marker": "cand-in-the-sequel",
     "kind": "context",
     "paper": "2410.11622",
     "sid": "s144",
@@ -1579,7 +373,7 @@
     "text": "In the sequel we may suppress this isomorphism."
    },
    {
-    "marker": "context-in-the-sequel",
+    "marker": "cand-in-the-sequel",
     "kind": "context",
     "paper": "1801.07435",
     "sid": "s145",
@@ -1587,7 +381,7 @@
     "text": "In the sequel, we shall use a deformation argument in the framework of the topological degree theory (see for instance REF55), in order to prove the following."
    },
    {
-    "marker": "context-in-the-sequel",
+    "marker": "cand-in-the-sequel",
     "kind": "context",
     "paper": "1610.10080",
     "sid": "s216",
@@ -1595,7 +389,7 @@
     "text": "In the sequel the parameters are always assumed to satisfy conditions REF175."
    },
    {
-    "marker": "context-in-the-sequel",
+    "marker": "cand-in-the-sequel",
     "kind": "context",
     "paper": "1805.02101",
     "sid": "s208",
@@ -1603,7 +397,7 @@
     "text": "In the sequel of this paper, we will only be concerned with the reductive case."
    },
    {
-    "marker": "context-in-the-sequel",
+    "marker": "cand-in-the-sequel",
     "kind": "context",
     "paper": "1805.02101",
     "sid": "s377",
@@ -1611,7 +405,7 @@
     "text": "In the sequel, we draw some consequences of the above proposition."
    },
    {
-    "marker": "context-in-the-sequel",
+    "marker": "cand-in-the-sequel",
     "kind": "context",
     "paper": "1706.09394",
     "sid": "s106",
@@ -1619,7 +413,7 @@
     "text": "In the sequel, MATH291 will be regarded as a metric Lie group, and MATH292 will denote its identity element."
    },
    {
-    "marker": "context-in-the-sequel",
+    "marker": "cand-in-the-sequel",
     "kind": "context",
     "paper": "2003.07749",
     "sid": "s356",
@@ -1627,7 +421,7 @@
     "text": "In the sequel, given a set MATH1008, we denote the usual supremum norm of a function MATH1009 defined on MATH1010 by MATH1011."
    },
    {
-    "marker": "context-in-the-sequel",
+    "marker": "cand-in-the-sequel",
     "kind": "context",
     "paper": "2306.17291",
     "sid": "s309",
@@ -1635,102 +429,1376 @@
     "text": "In the sequel, we will often employ the notation MATH701, since we will often plug the function MATH702 in place of MATH703 and hence this notation is more convenient."
    }
   ],
-  "context-for-the-rest": [
+  "ex-it-is-well-known": [
    {
-    "marker": "context-for-the-rest",
-    "kind": "context",
-    "paper": "1509.07711",
-    "sid": "s432",
-    "purpose": "prose",
-    "text": "For the rest of the proof, we use real coordinates MATH1026 such that MATH1027 and MATH1028."
-   },
-   {
-    "marker": "context-for-the-rest",
-    "kind": "context",
+    "marker": "ex-it-is-well-known",
+    "kind": "conclusion",
     "paper": "1609.02468",
-    "sid": "s241",
+    "sid": "s17",
     "purpose": "prose",
-    "text": "For the rest of this section, we will choose MATH384 so that MATH385."
+    "text": "It is well known that the 2D Boussinesq system is essentially identical to the 3D axi-symmetric Euler equation away from the axis MATH9 (see, e.g. REF5)."
    },
    {
-    "marker": "context-for-the-rest",
-    "kind": "context",
-    "paper": "1309.3267",
-    "sid": "s331",
+    "marker": "ex-it-is-well-known",
+    "kind": "conclusion",
+    "paper": "1802.02089",
+    "sid": "s407",
     "purpose": "prose",
-    "text": "For the rest of this paper, we identify MATH681 with MATH682 and MATH683 with MATH684 in the usual way."
+    "text": "It is well known that statements like Proposition REF250 are extremely useful for the study of the nodal set of solutions to elliptic equations, see REF253."
    },
    {
-    "marker": "context-for-the-rest",
-    "kind": "context",
-    "paper": "1710.08780",
+    "marker": "ex-it-is-well-known",
+    "kind": "conclusion",
+    "paper": "1810.03672",
+    "sid": "s623",
+    "purpose": "prose",
+    "text": "It is well known that decomposable graphical models have ML degree one REF319."
+   },
+   {
+    "marker": "ex-it-is-well-known",
+    "kind": "conclusion",
+    "paper": "1906.11723",
+    "sid": "s57",
+    "purpose": "prose",
+    "text": "It is well known that there exist finitely generated groups of intermediate growth, which implies that there exist normal coverings of closed manifolds with such deck transformation groups."
+   },
+   {
+    "marker": "ex-it-is-well-known",
+    "kind": "conclusion",
+    "paper": "2010.02884",
+    "sid": "s385",
+    "purpose": "prose",
+    "text": "It is well known (see e.g. REF11 ) that MATH888 is a Weyl pseudodifferential operator of order MATH889, MATH890 and MATH891 is an entire function of MATH892."
+   },
+   {
+    "marker": "ex-it-is-well-known",
+    "kind": "conclusion",
+    "paper": "1901.04848",
+    "sid": "s1514",
+    "purpose": "prose",
+    "text": "It is well known that, using the Fourier-Mukai transform MATH4086, the moduli space MATH4087 is isomorphic to a moduli space of rank two Gieseker stable sheaves of Mukai vector MATH4088 on MATH4089."
+   },
+   {
+    "marker": "ex-it-is-well-known",
+    "kind": "conclusion",
+    "paper": "1901.04848",
+    "sid": "s1521",
+    "purpose": "proof",
+    "text": "It is well known that crossing the LGU wall of the Gieseker chamber for MATH4110 is induced by the Fourier-Mukai transform MATH4111."
+   },
+   {
+    "marker": "ex-it-is-well-known",
+    "kind": "conclusion",
+    "paper": "1912.05938",
+    "sid": "s213",
+    "purpose": "prose",
+    "text": "It is well known that any two ideal triangulations of a marked bordered surface MATH320 are related by a sequence of flips REF289."
+   },
+   {
+    "marker": "ex-it-is-well-known",
+    "kind": "conclusion",
+    "paper": "2203.13885",
+    "sid": "s366",
+    "purpose": "proof",
+    "text": "It is well known (see e.g. Lemma I.1.5.4.3 of REF111) that MATH598 generates under colimits iff its (not necessarily continuous) right adjoint MATH599 is conservative."
+   },
+   {
+    "marker": "ex-it-is-well-known",
+    "kind": "conclusion",
+    "paper": "2402.19174",
+    "sid": "s330",
+    "purpose": "proof",
+    "text": "It is well known (see REF116) that the composition product MATH840 decomposes into irreducibles as follows MATH841."
+   },
+   {
+    "marker": "ex-it-is-well-known",
+    "kind": "conclusion",
+    "paper": "2410.11622",
+    "sid": "s330",
+    "purpose": "prose",
+    "text": "It is well known that each matrix element of MATH869 (with respect to any basis of MATH870) is a polynomial in the matrix elements of MATH871."
+   },
+   {
+    "marker": "ex-it-is-well-known",
+    "kind": "conclusion",
+    "paper": "2509.03217",
+    "sid": "s8",
+    "purpose": "prose",
+    "text": "It is well known that viscosity solutions to the Laplace equation MATH11 are smooth (even analytic) and admit appropriate estimates."
+   }
+  ],
+  "ex-more-precisely": [
+   {
+    "marker": "ex-more-precisely",
+    "kind": "continuation",
+    "paper": "1602.03438",
+    "sid": "s93",
+    "purpose": "prose",
+    "text": "More precisely, Section REF43 is devoted to show that we have actually a dichotomy under the hypotheses of Theorem REF44."
+   },
+   {
+    "marker": "ex-more-precisely",
+    "kind": "continuation",
+    "paper": "1509.07711",
+    "sid": "s45",
+    "purpose": "prose",
+    "text": "More precisely, let MATH82 and MATH83 denote the unit disc and the disc of center 0 and radius MATH84 in MATH85."
+   },
+   {
+    "marker": "ex-more-precisely",
+    "kind": "continuation",
+    "paper": "1509.07711",
+    "sid": "s305",
+    "purpose": "prose",
+    "text": "More precisely, the following lemma will be used later."
+   },
+   {
+    "marker": "ex-more-precisely",
+    "kind": "continuation",
+    "paper": "1410.4511",
+    "sid": "s614",
+    "purpose": "proof",
+    "text": "More precisely, the coefficient of each prime divisor MATH1967 in MATH1968 is of the form MATH1969 for some MATH1970 and MATH1971 where MATH1972 and MATH1973 are the coefficients of MATH1974 and MATH1975 respectively (MATH1976 if the corresponding component of MATH1977 contains MATH1978; similarly M"
+   },
+   {
+    "marker": "ex-more-precisely",
+    "kind": "continuation",
+    "paper": "0708.2512",
+    "sid": "s218",
+    "purpose": "prose",
+    "text": "More precisely, in Section REF157, we give the explicit expression of the set MATH545 in Lemma REF158, and determine the number MATH546 for each MATH547 with MATH548 and MATH549 in Theorems REF159 and REF160."
+   },
+   {
+    "marker": "ex-more-precisely",
+    "kind": "continuation",
+    "paper": "1607.08880",
+    "sid": "s128",
+    "purpose": "prose",
+    "text": "More precisely, we consider a rational elliptic surface MATH232 with MATH233 being a reduced divisor which is a wheel of MATH234 rational curves, MATH235 (it is a nodal rational curve if MATH236)."
+   },
+   {
+    "marker": "ex-more-precisely",
+    "kind": "continuation",
+    "paper": "1607.08880",
+    "sid": "s273",
+    "purpose": "assertion",
+    "text": "More precisely, the MATH553-action on MATH554 has 2 Jordan blocks of size 2 and 8 blocks of size 1."
+   },
+   {
+    "marker": "ex-more-precisely",
+    "kind": "continuation",
+    "paper": "1406.6416",
+    "sid": "s50",
+    "purpose": "prose",
+    "text": "More precisely, in REF28 we show"
+   },
+   {
+    "marker": "ex-more-precisely",
+    "kind": "continuation",
+    "paper": "1703.07443",
+    "sid": "s524",
+    "purpose": "proof",
+    "text": "More precisely, the homomorphism MATH1445 is the canonical homomorphism introduced in Subsection REF86, (Formula REF87)."
+   },
+   {
+    "marker": "ex-more-precisely",
+    "kind": "continuation",
+    "paper": "1708.05648",
+    "sid": "s46",
+    "purpose": "prose",
+    "text": "More precisely, for a map MATH103 with MATH104."
+   },
+   {
+    "marker": "ex-more-precisely",
+    "kind": "continuation",
+    "paper": "1708.05648",
+    "sid": "s64",
+    "purpose": "prose",
+    "text": "More precisely in Subsection REF49, we prove a monotonicity formula, Theorem REF50, which we generalize in Subsection REF51 for the general functional (REF52)."
+   },
+   {
+    "marker": "ex-more-precisely",
+    "kind": "continuation",
+    "paper": "1708.05648",
+    "sid": "s224",
+    "purpose": "prose",
+    "text": "More precisely, we have a sequence of maps MATH448 which satisfies MATH449 where MATH450 satisfies Assumption REF130."
+   }
+  ],
+  "ex-we-call": [
+   {
+    "marker": "ex-we-call",
+    "kind": "definition",
+    "paper": "1509.07711",
+    "sid": "s145",
+    "purpose": "definition",
+    "text": "We call Nevanlinna current associated with MATH316 any cluster value of MATH317 when MATH318."
+   },
+   {
+    "marker": "ex-we-call",
+    "kind": "definition",
+    "paper": "1410.4511",
+    "sid": "s133",
+    "purpose": "prose",
+    "text": "We call MATH381 a nef reduction map of MATH382 and call MATH383 the nef dimension of MATH384 and denote it by MATH385."
+   },
+   {
+    "marker": "ex-we-call",
+    "kind": "definition",
+    "paper": "1508.02032",
+    "sid": "s33",
+    "purpose": "definition",
+    "text": "We call such a sign sequence the (interlacing) sign pattern of MATH64 and MATH65."
+   },
+   {
+    "marker": "ex-we-call",
+    "kind": "definition",
+    "paper": "1508.02032",
+    "sid": "s77",
+    "purpose": "prose",
+    "text": "We call such a group diagonally embedded in MATH129."
+   },
+   {
+    "marker": "ex-we-call",
+    "kind": "definition",
+    "paper": "1508.02032",
+    "sid": "s136",
+    "purpose": "prose",
+    "text": "We call a number half integer if and only if it is an integer plus MATH188."
+   },
+   {
+    "marker": "ex-we-call",
+    "kind": "definition",
+    "paper": "1508.02032",
+    "sid": "s245",
+    "purpose": "prose",
+    "text": "We call MATH408 the MATH409-isotypic subspace of MATH410."
+   },
+   {
+    "marker": "ex-we-call",
+    "kind": "definition",
+    "paper": "1508.02032",
+    "sid": "s246",
+    "purpose": "prose",
+    "text": "We call the Hilbert space MATH411 the multiplicity space."
+   },
+   {
+    "marker": "ex-we-call",
+    "kind": "definition",
+    "paper": "1508.02032",
+    "sid": "s260",
+    "purpose": "prose",
+    "text": "We call a unitary representation MATH438 square integrable or MATH439 if there is a dense subspace MATH440 in MATH441 such that all matrix coefficients MATH442 are in MATH443."
+   },
+   {
+    "marker": "ex-we-call",
+    "kind": "definition",
+    "paper": "1508.02032",
+    "sid": "s412",
+    "purpose": "prose",
+    "text": "We call MATH725 the Harish-Chandra parameter."
+   },
+   {
+    "marker": "ex-we-call",
+    "kind": "definition",
+    "paper": "1508.02032",
+    "sid": "s747",
+    "purpose": "prose",
+    "text": "We call MATH1238 the sign sequence."
+   },
+   {
+    "marker": "ex-we-call",
+    "kind": "definition",
+    "paper": "1607.08880",
+    "sid": "s381",
+    "purpose": "prose",
+    "text": "We call MATH750 a Landau-Ginzburg model for MATH751."
+   },
+   {
+    "marker": "ex-we-call",
+    "kind": "definition",
+    "paper": "1610.04424",
+    "sid": "s573",
+    "purpose": "prose",
+    "text": "We call such covers associated via this construction the Harris-Mumford covers over MATH1499."
+   }
+  ],
+  "ex-for-instance": [
+   {
+    "marker": "ex-for-instance",
+    "kind": "continuation",
+    "paper": "1705.01034",
+    "sid": "s21",
+    "purpose": "prose",
+    "text": "For instance, in the case of Figure REF37 above the differential of MATH20 contains the information of the binary sequence along the leftmost vertical blue path."
+   },
+   {
+    "marker": "ex-for-instance",
+    "kind": "continuation",
+    "paper": "1705.01034",
+    "sid": "s31",
+    "purpose": "prose",
+    "text": "For instance, there is a canonical action of MATH37 on MATH38 acting by dg-isomorphisms and we introduce the dg-algebra MATH39 of fixed elements of this action, which is equipped with MATH40."
+   },
+   {
+    "marker": "ex-for-instance",
+    "kind": "continuation",
+    "paper": "1910.00644",
+    "sid": "s99",
+    "purpose": "remark",
+    "text": "For instance, MATH205 has an exact factorization MATH206 with MATH207 and MATH208, which is included in part (i)."
+   },
+   {
+    "marker": "ex-for-instance",
+    "kind": "continuation",
+    "paper": "1803.02716",
+    "sid": "s279",
+    "purpose": "remark",
+    "text": "For instance, the ambient Laplace-Beltrami operator expands as MATH414."
+   },
+   {
+    "marker": "ex-for-instance",
+    "kind": "continuation",
+    "paper": "2001.07080",
+    "sid": "s30",
+    "purpose": "prose",
+    "text": "For instance, the integers MATH45, finite cyclic groups MATH46 and the circle group MATH47 are important when sampling or periodizing Gabor frames on MATH48 REF14."
+   },
+   {
+    "marker": "ex-for-instance",
+    "kind": "continuation",
+    "paper": "2005.02821",
+    "sid": "s255",
+    "purpose": "remark",
+    "text": "For instance MATH803 and MATH804."
+   },
+   {
+    "marker": "ex-for-instance",
+    "kind": "continuation",
+    "paper": "1907.09403",
+    "sid": "s200",
+    "purpose": "remark",
+    "text": "For instance, with MATH396 take MATH397, where MATH398 is unbounded but belongs to MATH399."
+   },
+   {
+    "marker": "ex-for-instance",
+    "kind": "continuation",
+    "paper": "2008.02221",
+    "sid": "s277",
+    "purpose": "remark",
+    "text": "For instance, if MATH992 is a linear algebraic group without nontrivial characters, then every nonzero nilpotent element of its Lie algebra yields a locally nilpotent vector field on MATH993 for which condition (MATH994) is true."
+   },
+   {
+    "marker": "ex-for-instance",
+    "kind": "continuation",
+    "paper": "2006.04872",
+    "sid": "s43",
+    "purpose": "prose",
+    "text": "For instance if both MATH36 and MATH37 have grade MATH38, the boundary curves of the immersed pair of pants are MATH39, MATH40 and MATH41."
+   },
+   {
+    "marker": "ex-for-instance",
+    "kind": "continuation",
+    "paper": "2103.15360",
+    "sid": "s115",
+    "purpose": "prose",
+    "text": "For instance, if MATH203 contains bubble towers (that is MATH204), one neither knows the existence of MATH205 satisfying REF39, nor has a simple control of the interaction as REF40."
+   },
+   {
+    "marker": "ex-for-instance",
+    "kind": "continuation",
+    "paper": "2101.12186",
+    "sid": "s29",
+    "purpose": "prose",
+    "text": "For instance MATH44, MATH45, etc."
+   },
+   {
+    "marker": "ex-for-instance",
+    "kind": "continuation",
+    "paper": "2101.12186",
+    "sid": "s528",
+    "purpose": "remark",
+    "text": "For instance, on the stack MATH1153 of degree MATH1154 K3 surfaces, there is a nontrivial generic inertia group MATH1155."
+   }
+  ],
+  "ex-in-this-case": [
+   {
+    "marker": "ex-in-this-case",
+    "kind": "premise",
+    "paper": "1504.04132",
+    "sid": "s68",
+    "purpose": "prose",
+    "text": "In this case we write MATH115."
+   },
+   {
+    "marker": "ex-in-this-case",
+    "kind": "premise",
+    "paper": "1410.4511",
+    "sid": "s76",
+    "purpose": "prose",
+    "text": "In this case, by a fibre of MATH147 we always mean a scheme-theoretic fibre unless stated otherwise."
+   },
+   {
+    "marker": "ex-in-this-case",
+    "kind": "premise",
+    "paper": "1410.4511",
+    "sid": "s222",
+    "purpose": "proof",
+    "text": "In this case MATH662 is ample."
+   },
+   {
+    "marker": "ex-in-this-case",
+    "kind": "premise",
+    "paper": "1508.02032",
+    "sid": "s819",
+    "purpose": "prose",
+    "text": "In this case, the interlacing relation allows equalities."
+   },
+   {
+    "marker": "ex-in-this-case",
+    "kind": "premise",
+    "paper": "1508.02032",
+    "sid": "s840",
+    "purpose": "item",
+    "text": "In this case, we will go to the covering MATH1403."
+   },
+   {
+    "marker": "ex-in-this-case",
+    "kind": "premise",
+    "paper": "1508.02032",
+    "sid": "s843",
+    "purpose": "item",
+    "text": "In this case, we may still go to the covering MATH1407 which splits."
+   },
+   {
+    "marker": "ex-in-this-case",
+    "kind": "premise",
+    "paper": "1606.01637",
+    "sid": "s134",
+    "purpose": "prose",
+    "text": "In this case, as before, for MATH292 with MATH293., it is clear that REF54 is true since each matrix entry of which we are taking the expectation will be a Laurent polynomial in MATH294 with only odd powers."
+   },
+   {
+    "marker": "ex-in-this-case",
+    "kind": "premise",
+    "paper": "1606.01637",
+    "sid": "s137",
+    "purpose": "prose",
+    "text": "In this case, for MATH298 with MATH299."
+   },
+   {
+    "marker": "ex-in-this-case",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s166",
+    "purpose": "example",
+    "text": "In this case we have MATH386 by the assertion (REF100) in Main Theorem REF101; however in this example we shall find it again by following the steps in Main Theorem REF102."
+   },
+   {
+    "marker": "ex-in-this-case",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s173",
+    "purpose": "example",
+    "text": "In this case we have MATH404 and MATH405 by the equality (REF105)."
+   },
+   {
+    "marker": "ex-in-this-case",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s182",
+    "purpose": "example",
+    "text": "In this case, by Definition REF111, we have MATH447, MATH448, MATH449, MATH450, MATH451 and MATH452."
+   },
+   {
+    "marker": "ex-in-this-case",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s373",
+    "purpose": "example",
+    "text": "In this case, we have MATH1000."
+   }
+  ],
+  "ex-we-say-that": [
+   {
+    "marker": "ex-we-say-that",
+    "kind": "definition",
+    "paper": "1602.03438",
+    "sid": "s38",
+    "purpose": "definition",
+    "text": "We say that MATH40 satisfies a volume constraint (VC) if there are constants MATH41 such that MATH42."
+   },
+   {
+    "marker": "ex-we-say-that",
+    "kind": "definition",
+    "paper": "1602.03438",
+    "sid": "s129",
+    "purpose": "prose",
+    "text": "We say that MATH197 is translation invariant if MATH198 for all MATH199 and MATH200."
+   },
+   {
+    "marker": "ex-we-say-that",
+    "kind": "definition",
+    "paper": "1504.04132",
+    "sid": "s67",
+    "purpose": "prose",
+    "text": "We say that a two-parameter sequence of complex numbers MATH109 converges to MATH110 if for every MATH111 there is MATH112 such that for all MATH113 MATH114."
+   },
+   {
+    "marker": "ex-we-say-that",
+    "kind": "definition",
+    "paper": "1504.04132",
+    "sid": "s70",
+    "purpose": "prose",
+    "text": "We say that a two-parameter sequence MATH118 is a Cauchy sequence if for all MATH119 there is MATH120 such that for all MATH121 MATH122."
+   },
+   {
+    "marker": "ex-we-say-that",
+    "kind": "definition",
+    "paper": "1509.07711",
+    "sid": "s140",
+    "purpose": "prose",
+    "text": "We say that MATH304 is a parametrized holomorphic disc."
+   },
+   {
+    "marker": "ex-we-say-that",
+    "kind": "definition",
+    "paper": "1509.07711",
+    "sid": "s151",
+    "purpose": "definition",
+    "text": "We say that the map MATH328 crosses MATH329 properly if the restriction of MATH330 to each connected component of MATH331 is a proper map into MATH332."
+   },
+   {
+    "marker": "ex-we-say-that",
+    "kind": "definition",
+    "paper": "1509.07711",
+    "sid": "s152",
+    "purpose": "definition",
+    "text": "We say that MATH333 crosses MATH334 locally properly if every point in MATH335 admits a neighbourhood MATH336 such that MATH337 crosses MATH338 properly."
+   },
+   {
+    "marker": "ex-we-say-that",
+    "kind": "definition",
+    "paper": "1509.07711",
+    "sid": "s297",
+    "purpose": "definition",
+    "text": "We say that this family is negligible if the support MATH700 tends to MATH701 as MATH702 and if we have in any local coordinate system as above"
+   },
+   {
+    "marker": "ex-we-say-that",
+    "kind": "definition",
+    "paper": "1410.4511",
     "sid": "s96",
     "purpose": "prose",
-    "text": "For the rest of this section let MATH229 be a finite group and let MATH230 be a cyclic group of order MATH231."
+    "text": "We say that MATH212 is log smooth if MATH213 is smooth and MATH214 has simple normal crossing singularities."
    },
    {
-    "marker": "context-for-the-rest",
-    "kind": "context",
-    "paper": "2001.07080",
-    "sid": "s181",
+    "marker": "ex-we-say-that",
+    "kind": "definition",
+    "paper": "1410.4511",
+    "sid": "s101",
     "purpose": "prose",
-    "text": "For the rest of the paper, we will view MATH349 as a topological group with the Braconnier topology."
+    "text": "We say that the pair is log canonical or lc for short (resp. Kawamata log terminal or klt for short) if MATH229 (resp. MATH230) for any prime divisor MATH231 on birational models of MATH232."
    },
    {
-    "marker": "context-for-the-rest",
-    "kind": "context",
-    "paper": "1901.04848",
-    "sid": "s1588",
+    "marker": "ex-we-say-that",
+    "kind": "definition",
+    "paper": "1410.4511",
+    "sid": "s110",
     "purpose": "prose",
-    "text": "For the rest of the section, we assume that MATH4281 is odd."
+    "text": "We say that MATH269 is a weak lc model of MATH270 over MATH271 if in addition (1) MATH272 is nef/MATH273, and (2) for any prime divisor MATH274 on MATH275 which is exceptional/MATH276, we have MATH277"
    },
    {
-    "marker": "context-for-the-rest",
-    "kind": "context",
-    "paper": "1901.04848",
-    "sid": "s1644",
+    "marker": "ex-we-say-that",
+    "kind": "definition",
+    "paper": "1508.02032",
+    "sid": "s31",
+    "purpose": "definition",
+    "text": "We say that two Harish-Chandra parameters MATH45 and MATH46, of MATH47 and MATH48 respectively, satisfy the Gan-Gross-Prasad or simply the Gross-Prasad interlacing relation, if one can line up MATH49 and MATH50 in the descending ordering such that the corresponding sequence of signs from MATH51 and "
+   }
+  ],
+  "ex-we-denote-by": [
+   {
+    "marker": "ex-we-denote-by",
+    "kind": "definition",
+    "paper": "1602.03438",
+    "sid": "s13",
     "purpose": "prose",
-    "text": "For the rest of the section, we assume that MATH4443 is even."
+    "text": "We denote by MATH8 the space of convex and compact sets (convex bodies) in MATH9."
    },
    {
-    "marker": "context-for-the-rest",
-    "kind": "context",
-    "paper": "2111.12660",
+    "marker": "ex-we-denote-by",
+    "kind": "definition",
+    "paper": "1602.03438",
+    "sid": "s58",
+    "purpose": "prose",
+    "text": "We denote by MATH67 the space of continuous and translation invariant Minkowski valuations and by MATH68 the subspace of MATH69 consisting of Minkowski valuations with symmetric image."
+   },
+   {
+    "marker": "ex-we-denote-by",
+    "kind": "definition",
+    "paper": "0708.2512",
+    "sid": "s119",
+    "purpose": "definition",
+    "text": "We denote by MATH270 the collection of maximal elements of MATH271 with respect to the inclusion relations, i.e., MATH272."
+   },
+   {
+    "marker": "ex-we-denote-by",
+    "kind": "definition",
+    "paper": "0708.2512",
+    "sid": "s150",
+    "purpose": "prose",
+    "text": "We denote by MATH364 the fixed-point multiplicity of MATH365 at MATH366."
+   },
+   {
+    "marker": "ex-we-denote-by",
+    "kind": "definition",
+    "paper": "0708.2512",
+    "sid": "s485",
+    "purpose": "prose",
+    "text": "We denote by MATH1286 an element of MATH1287, where the indices MATH1288 range in MATH1289, MATH1290, MATH1291 and MATH1292."
+   },
+   {
+    "marker": "ex-we-denote-by",
+    "kind": "definition",
+    "paper": "0708.2512",
+    "sid": "s640",
+    "purpose": "proof",
+    "text": "We denote by MATH1788 the square matrix MATH1789 defined in Lemma REF416."
+   },
+   {
+    "marker": "ex-we-denote-by",
+    "kind": "definition",
+    "paper": "0708.2512",
+    "sid": "s748",
+    "purpose": "proof",
+    "text": "We denote by MATH2102 the orthogonal complement of the linear subspace spanned by MATH2103 in MATH2104."
+   },
+   {
+    "marker": "ex-we-denote-by",
+    "kind": "definition",
+    "paper": "1607.08880",
+    "sid": "s58",
+    "purpose": "prose",
+    "text": "We denote by MATH74 the (complex) dimension of MATH75 and MATH76."
+   },
+   {
+    "marker": "ex-we-denote-by",
+    "kind": "definition",
+    "paper": "1406.6416",
+    "sid": "s261",
+    "purpose": "prose",
+    "text": "We denote by MATH651 the space of all bundle maps MATH652 from the tangent bundle of MATH653 to MATH654 that are standard on a germ of a collar of the boundary and equipped with the compact-open topology (See REF81 for more details)."
+   },
+   {
+    "marker": "ex-we-denote-by",
+    "kind": "definition",
+    "paper": "1610.04424",
+    "sid": "s502",
+    "purpose": "proof",
+    "text": "We denote by MATH1307 the blow-up of MATH1308 at MATH1309 and set MATH1310."
+   },
+   {
+    "marker": "ex-we-denote-by",
+    "kind": "definition",
+    "paper": "1703.07443",
+    "sid": "s461",
+    "purpose": "prose",
+    "text": "We denote by MATH1240 the forms that are annihilated by both MATH1241 and MATH1242 for every MATH1243."
+   },
+   {
+    "marker": "ex-we-denote-by",
+    "kind": "definition",
+    "paper": "1703.07443",
+    "sid": "s515",
+    "purpose": "proof",
+    "text": "We denote by MATH1406 the maps obtained by composition along the upper row, which are therefore MATH1407-equivariant, and vary smoothly as parametrized by MATH1408."
+   }
+  ],
+  "ex-in-the-case": [
+   {
+    "marker": "ex-in-the-case",
+    "kind": "premise",
+    "paper": "1509.07711",
+    "sid": "s29",
+    "purpose": "prose",
+    "text": "In the case of dimension 2 that we consider, foliations can be also given locally by a non-zero holomorphic 1-form and the leaves are Riemann surfaces on which this form vanishes."
+   },
+   {
+    "marker": "ex-in-the-case",
+    "kind": "premise",
+    "paper": "1508.02032",
+    "sid": "s124",
+    "purpose": "prose",
+    "text": "In the case of MATH183, all of them can be obtained by Howe's correspondence up to a central character."
+   },
+   {
+    "marker": "ex-in-the-case",
+    "kind": "premise",
+    "paper": "1508.02032",
+    "sid": "s753",
+    "purpose": "prose",
+    "text": "In the case that all entries of MATH1258 and MATH1259 are distinct, there will be only one unique sign pattern."
+   },
+   {
+    "marker": "ex-in-the-case",
+    "kind": "premise",
+    "paper": "1508.02032",
+    "sid": "s760",
+    "purpose": "prose",
+    "text": "In the case there are no negative signs MATH1264 and MATH1265, only MATH1266 or MATH1267 are allowed."
+   },
+   {
+    "marker": "ex-in-the-case",
+    "kind": "premise",
+    "paper": "1606.01637",
+    "sid": "s175",
+    "purpose": "prose",
+    "text": "In the case that MATH383 lies on the boundary, we need the additional computation that for MATH384., we have MATH385 and MATH386, but use the same argument."
+   },
+   {
+    "marker": "ex-in-the-case",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s13",
+    "purpose": "prose",
+    "text": "In the case MATH32, Milnor REF4 showed that MATH33 is also bijective, which was the starting point of his study of the complex dynamics of cubic polynomials."
+   },
+   {
+    "marker": "ex-in-the-case",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s87",
+    "purpose": "remark",
+    "text": "In the case MATH198, Example REF49 in Section REF50 in this paper is the unique example which satisfies our condition (REF51) but not Fujimura's condition in her Theorem 12."
+   },
+   {
+    "marker": "ex-in-the-case",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s88",
+    "purpose": "remark",
+    "text": "In the case MATH199, she also showed Main Theorem REF52(REF53) in REF54."
+   },
+   {
+    "marker": "ex-in-the-case",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s775",
+    "purpose": "proof",
+    "text": "In the case MATH2174, the family MATH2175 consists of the equivalence class of the empty set and that of MATH2176."
+   },
+   {
+    "marker": "ex-in-the-case",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s785",
+    "purpose": "proof",
+    "text": "In the case MATH2204 or MATH2205, we only give the list of MATH2206 which generate all the maximal MATH2207 in MATH2208."
+   },
+   {
+    "marker": "ex-in-the-case",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s786",
+    "purpose": "proof",
+    "text": "In the case MATH2209, there are six maximal elements in MATH2210, and they are obtained from MATH2211 such that MATH2212 is equal to either of the followings: MATH2213."
+   },
+   {
+    "marker": "ex-in-the-case",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s787",
+    "purpose": "proof",
+    "text": "In the case MATH2214, there are 27 maximal elements in MATH2215, and they are obtained from MATH2216 such that MATH2217 is equal to either of the followings: MATH2218"
+   }
+  ],
+  "ex-it-remains-to": [
+   {
+    "marker": "ex-it-remains-to",
+    "kind": "continuation",
+    "paper": "1509.07711",
+    "sid": "s273",
+    "purpose": "prose",
+    "text": "It remains to check that MATH647 on the domain MATH648."
+   },
+   {
+    "marker": "ex-it-remains-to",
+    "kind": "continuation",
+    "paper": "1509.07711",
+    "sid": "s398",
+    "purpose": "prose",
+    "text": "It remains to compute the mass of the measure MATH949."
+   },
+   {
+    "marker": "ex-it-remains-to",
+    "kind": "continuation",
+    "paper": "1509.07711",
+    "sid": "s448",
+    "purpose": "prose",
+    "text": "It remains to compute the mass of MATH1065."
+   },
+   {
+    "marker": "ex-it-remains-to",
+    "kind": "continuation",
+    "paper": "1509.07711",
+    "sid": "s537",
+    "purpose": "prose",
+    "text": "It remains to check that MATH1301."
+   },
+   {
+    "marker": "ex-it-remains-to",
+    "kind": "continuation",
+    "paper": "1509.07711",
+    "sid": "s650",
+    "purpose": "prose",
+    "text": "It remains to prove that MATH1529."
+   },
+   {
+    "marker": "ex-it-remains-to",
+    "kind": "continuation",
+    "paper": "1509.07711",
+    "sid": "s722",
+    "purpose": "prose",
+    "text": "It remains to prove a similar estimate for the integral on MATH1689."
+   },
+   {
+    "marker": "ex-it-remains-to",
+    "kind": "continuation",
+    "paper": "1509.07711",
+    "sid": "s751",
+    "purpose": "prose",
+    "text": "It remains to check that MATH1746"
+   },
+   {
+    "marker": "ex-it-remains-to",
+    "kind": "continuation",
+    "paper": "1410.4511",
+    "sid": "s642",
+    "purpose": "proof",
+    "text": "It remains to show that MATH2061 is big."
+   },
+   {
+    "marker": "ex-it-remains-to",
+    "kind": "continuation",
+    "paper": "1410.4511",
+    "sid": "s867",
+    "purpose": "proof",
+    "text": "It remains to show that MATH2676 is semi-ample."
+   },
+   {
+    "marker": "ex-it-remains-to",
+    "kind": "continuation",
+    "paper": "1607.08880",
+    "sid": "s363",
+    "purpose": "proof",
+    "text": "It remains to prove the exactness of the first two rows."
+   },
+   {
+    "marker": "ex-it-remains-to",
+    "kind": "continuation",
+    "paper": "1609.02468",
+    "sid": "s117",
+    "purpose": "proof",
+    "text": "It remains to estimate the derivatives of the solution."
+   },
+   {
+    "marker": "ex-it-remains-to",
+    "kind": "continuation",
+    "paper": "1609.02468",
+    "sid": "s279",
+    "purpose": "proof",
+    "text": "It remains to consider the contribution of MATH451."
+   }
+  ],
+  "ex-in-view-of": [
+   {
+    "marker": "ex-in-view-of",
+    "kind": "conclusion",
+    "paper": "1602.03438",
+    "sid": "s120",
+    "purpose": "prose",
+    "text": "In view of this, we will use both notations, MATH180 and MATH181, as arguments in a mixed volume involving the convex body MATH182."
+   },
+   {
+    "marker": "ex-in-view-of",
+    "kind": "conclusion",
+    "paper": "1504.04132",
+    "sid": "s118",
+    "purpose": "proof",
+    "text": "In view of REF40, the second term of REF41 can be immediately dominated by the second sum on the right-hand side of REF42."
+   },
+   {
+    "marker": "ex-in-view-of",
+    "kind": "conclusion",
+    "paper": "1504.04132",
+    "sid": "s219",
+    "purpose": "proof",
+    "text": "In view of the proof for the region MATH435 we get MATH436."
+   },
+   {
+    "marker": "ex-in-view-of",
+    "kind": "conclusion",
+    "paper": "1511.02418",
+    "sid": "s1028",
+    "purpose": "remark",
+    "text": "In view of the theory developed in Subsection REF225 and Corollary REF226 in particular, the dimension of MATH2534 should match the dimension of central leaves inside the Newton stratum corresponding to MATH2535 on the special fiber of a corresponding Shimura variety."
+   },
+   {
+    "marker": "ex-in-view-of",
+    "kind": "conclusion",
+    "paper": "1511.02418",
+    "sid": "s1193",
+    "purpose": "remark",
+    "text": "In view of the theory developed in Section REF264, we can identify the set of endomorphisms of MATH2987, which lift to arbitrary MATH2988, with the MATH2989-torsion in the étale MATH2990-divisible group MATH2991."
+   },
+   {
+    "marker": "ex-in-view-of",
+    "kind": "conclusion",
+    "paper": "1809.03803",
+    "sid": "s27",
+    "purpose": "prose",
+    "text": "In view of our assumptions on MATH61, we see that MATH62 and MATH63 for MATH64, therefore only MATH65 will be relevant for us."
+   },
+   {
+    "marker": "ex-in-view-of",
+    "kind": "conclusion",
+    "paper": "1809.03803",
     "sid": "s378",
     "purpose": "prose",
-    "text": "For the rest of this section, we fix MATH941 of capacity MATH942 and MATH943 as in the proposition statement, and we take MATH944 to be the number of components of MATH945."
+    "text": "In view of REF256 and REF257, for MATH878, we have MATH879."
    },
    {
-    "marker": "context-for-the-rest",
-    "kind": "context",
-    "paper": "2203.13885",
-    "sid": "s189",
+    "marker": "ex-in-view-of",
+    "kind": "conclusion",
+    "paper": "1808.01468",
+    "sid": "s35",
     "purpose": "prose",
-    "text": "For the rest of this paper, we will only be concerned with critical level representations, i.e., those MATH302-modules where the center acts via the character corresponding to negative one half times the Killing form."
+    "text": "In view of the commutativity of the diagram above and the injectivity of the MATH226-linear map MATH227, the proof of our Chevalley formula for anti-dominant weights in MATH228 is reduced to the proof of the corresponding identity in Corollary REF31 below for the graded characters of Demazure submod"
    },
    {
-    "marker": "context-for-the-rest",
-    "kind": "context",
-    "paper": "2209.02607",
-    "sid": "s436",
-    "purpose": "prose",
-    "text": "For the rest of the section and throughout the paper, fix a set MATH907 of cardinality MATH908."
+    "marker": "ex-in-view-of",
+    "kind": "conclusion",
+    "paper": "1811.02461",
+    "sid": "s157",
+    "purpose": "proof",
+    "text": "In view of the explicit model for MATH363 given in Definition REF48, the statements are equivalent to saying that the map of abelian groups MATH364 induced by MATH365 is surjective with kernel MATH366 generated by:"
    },
    {
-    "marker": "context-for-the-rest",
-    "kind": "context",
-    "paper": "2209.02607",
-    "sid": "s505",
-    "purpose": "prose",
-    "text": "For the rest of this section, we fix MATH1056 and as before, we will write MATH1057 instead of MATH1058."
+    "marker": "ex-in-view-of",
+    "kind": "conclusion",
+    "paper": "1811.02461",
+    "sid": "s222",
+    "purpose": "notation",
+    "text": "In view of the above identification, this is immaterial as it amounts to a relabelling of the objects."
    },
    {
-    "marker": "context-for-the-rest",
-    "kind": "context",
-    "paper": "1210.5597",
-    "sid": "s73",
+    "marker": "ex-in-view-of",
+    "kind": "conclusion",
+    "paper": "1811.02461",
+    "sid": "s391",
+    "purpose": "proof",
+    "text": "In view of Proposition REF151, we only need to verify that the values of the simplicial (resp.paracyclic) objects are really stable MATH878-categories and that the functoriality is provided by exact functors."
+   },
+   {
+    "marker": "ex-in-view-of",
+    "kind": "conclusion",
+    "paper": "1811.02461",
+    "sid": "s709",
+    "purpose": "proof",
+    "text": "In view of þ REF232 it is enough to consider the case of MATH1717-th horns."
+   }
+  ],
+  "ex-it-suffices-to": [
+   {
+    "marker": "ex-it-suffices-to",
+    "kind": "continuation",
+    "paper": "1508.02032",
+    "sid": "s521",
     "purpose": "prose",
-    "text": "For the rest of this article we shall adopt this alternative definition of a conformally Fedosov manifold."
+    "text": "It suffices to compute MATH891."
+   },
+   {
+    "marker": "ex-it-suffices-to",
+    "kind": "continuation",
+    "paper": "0708.2512",
+    "sid": "s469",
+    "purpose": "proof",
+    "text": "It suffices to show the invertibility of the square matrix composed of the coefficients of MATH1247 for MATH1248 and MATH1249 in the right hand side of the expressions (REF297)."
+   },
+   {
+    "marker": "ex-it-suffices-to",
+    "kind": "continuation",
+    "paper": "1607.08880",
+    "sid": "s280",
+    "purpose": "proof",
+    "text": "It suffices to take any ample line bundle MATH562 on MATH563, so that its restriction MATH564 is also ample and MATH565 restricts to MATH566."
+   },
+   {
+    "marker": "ex-it-suffices-to",
+    "kind": "continuation",
+    "paper": "1612.09194",
+    "sid": "s569",
+    "purpose": "proof",
+    "text": "It suffices to show that it is increasing with respect to MATH1146."
+   },
+   {
+    "marker": "ex-it-suffices-to",
+    "kind": "continuation",
+    "paper": "1612.09194",
+    "sid": "s651",
+    "purpose": "proof",
+    "text": "It suffices to notice that the above integral consists of a combination of their Fourier coefficients."
+   },
+   {
+    "marker": "ex-it-suffices-to",
+    "kind": "continuation",
+    "paper": "1709.09637",
+    "sid": "s526",
+    "purpose": "proof",
+    "text": "It suffices to assume MATH1634 and to take MATH1635 to be the maximum of (REF273), (REF274) and (REF275)."
+   },
+   {
+    "marker": "ex-it-suffices-to",
+    "kind": "continuation",
+    "paper": "1705.01034",
+    "sid": "s167",
+    "purpose": "proof",
+    "text": "It suffices to show this for two orientations that differ in exactly one edge MATH406, and let MATH407 and MATH408 be the chain differentials corresponding to the two choices of orientation."
+   },
+   {
+    "marker": "ex-it-suffices-to",
+    "kind": "continuation",
+    "paper": "1705.01034",
+    "sid": "s172",
+    "purpose": "proof",
+    "text": "It suffices to prove MATH421 for MATH422, since MATH423 on the coefficient ring MATH424."
+   },
+   {
+    "marker": "ex-it-suffices-to",
+    "kind": "continuation",
+    "paper": "1705.01034",
+    "sid": "s264",
+    "purpose": "proof",
+    "text": "It suffices to prove this for each face MATH698 and the three generators MATH699, and MATH700."
+   },
+   {
+    "marker": "ex-it-suffices-to",
+    "kind": "continuation",
+    "paper": "1705.01034",
+    "sid": "s310",
+    "purpose": "proof",
+    "text": "It suffices to prove that the isomorphisms constructed in Section REF88 commute with the action of MATH880."
+   },
+   {
+    "marker": "ex-it-suffices-to",
+    "kind": "continuation",
+    "paper": "1705.01034",
+    "sid": "s339",
+    "purpose": "proof",
+    "text": "It suffices to show that MATH967, since the equation to solve is MATH968."
+   },
+   {
+    "marker": "ex-it-suffices-to",
+    "kind": "continuation",
+    "paper": "1705.01034",
+    "sid": "s456",
+    "purpose": "proof",
+    "text": "It suffices to prove that there exists a labelling of faces of MATH1215 satisfying Equation REF114 around every edge."
+   }
+  ],
+  "ex-we-conclude-that": [
+   {
+    "marker": "ex-we-conclude-that",
+    "kind": "conclusion",
+    "paper": "1509.07711",
+    "sid": "s373",
+    "purpose": "prose",
+    "text": "We conclude that extremal elements in MATH892 are multiples of currents of integration on fibers of MATH893."
+   },
+   {
+    "marker": "ex-we-conclude-that",
+    "kind": "conclusion",
+    "paper": "1410.4511",
+    "sid": "s842",
+    "purpose": "proof",
+    "text": "We conclude that MATH2625"
+   },
+   {
+    "marker": "ex-we-conclude-that",
+    "kind": "conclusion",
+    "paper": "1508.02032",
+    "sid": "s293",
+    "purpose": "prose",
+    "text": "We conclude that if MATH502, then MATH503."
+   },
+   {
+    "marker": "ex-we-conclude-that",
+    "kind": "conclusion",
+    "paper": "1706.03645",
+    "sid": "s507",
+    "purpose": "proof",
+    "text": "We conclude that MATH1295, and the proposition is proved."
+   },
+   {
+    "marker": "ex-we-conclude-that",
+    "kind": "conclusion",
+    "paper": "1710.08780",
+    "sid": "s353",
+    "purpose": "proof",
+    "text": "We conclude that MATH1019 restricted to MATH1020 is locally free."
+   },
+   {
+    "marker": "ex-we-conclude-that",
+    "kind": "conclusion",
+    "paper": "1710.08780",
+    "sid": "s430",
+    "purpose": "proof",
+    "text": "We conclude that MATH1242"
+   },
+   {
+    "marker": "ex-we-conclude-that",
+    "kind": "conclusion",
+    "paper": "1709.09637",
+    "sid": "s823",
+    "purpose": "prose",
+    "text": "We conclude that MATH2535 holds since Property MATH2536 is known."
+   },
+   {
+    "marker": "ex-we-conclude-that",
+    "kind": "conclusion",
+    "paper": "1903.09490",
+    "sid": "s315",
+    "purpose": "proof",
+    "text": "We conclude that the formal principle holds for the inclusion MATH807."
+   },
+   {
+    "marker": "ex-we-conclude-that",
+    "kind": "conclusion",
+    "paper": "1801.01389",
+    "sid": "s366",
+    "purpose": "proof",
+    "text": "We conclude that MATH838"
+   },
+   {
+    "marker": "ex-we-conclude-that",
+    "kind": "conclusion",
+    "paper": "1801.01389",
+    "sid": "s659",
+    "purpose": "proof",
+    "text": "We conclude that MATH1465"
+   },
+   {
+    "marker": "ex-we-conclude-that",
+    "kind": "conclusion",
+    "paper": "1801.01389",
+    "sid": "s895",
+    "purpose": "proof",
+    "text": "We conclude that MATH1905"
+   },
+   {
+    "marker": "ex-we-conclude-that",
+    "kind": "conclusion",
+    "paper": "1801.01389",
+    "sid": "s928",
+    "purpose": "proof",
+    "text": "We conclude that MATH1964."
+   }
+  ],
+  "ex-in-what-follows": [
+   {
+    "marker": "ex-in-what-follows",
+    "kind": "convention",
+    "paper": "1509.07711",
+    "sid": "s649",
+    "purpose": "prose",
+    "text": "In what follows, consider a singular point MATH1527 of MATH1528."
+   },
+   {
+    "marker": "ex-in-what-follows",
+    "kind": "convention",
+    "paper": "1611.06261",
+    "sid": "s19",
+    "purpose": "prose",
+    "text": "In what follows a system MATH42consisting of a C* algebra MATH43, a locally compact group MATH44and a homeomorphism MATH45from MATH46into the group MATH47of all automorphisms of MATH48such that the mapping MATH49is continuous from MATH50 to MATH51 with the norm topology for every MATH52, will be cal"
+   },
+   {
+    "marker": "ex-in-what-follows",
+    "kind": "convention",
+    "paper": "1610.04424",
+    "sid": "s76",
+    "purpose": "prose",
+    "text": "In what follows, MATH162 denotes the subvariety of base point free pencils of degree MATH163 on a curve MATH164."
+   },
+   {
+    "marker": "ex-in-what-follows",
+    "kind": "convention",
+    "paper": "1708.05648",
+    "sid": "s381",
+    "purpose": "prose",
+    "text": "In what follows, we develop the quantitative version of the MATH798-regularity theorem, Theorem REF208, which combined with Theorem REF209 leads to the proof of Theorem REF210."
+   },
+   {
+    "marker": "ex-in-what-follows",
+    "kind": "convention",
+    "paper": "1802.02089",
+    "sid": "s203",
+    "purpose": "prose",
+    "text": "In what follows, we fix MATH424 solution to REF133, and we recall or derive several relations involving the above quantities and their derivatives, which will be frequently used throughout the paper."
+   },
+   {
+    "marker": "ex-in-what-follows",
+    "kind": "convention",
+    "paper": "1811.02461",
+    "sid": "s223",
+    "purpose": "prose",
+    "text": "In what follows we use freely the terminology and results about cubical diagrams in stable MATH528-categories from Appendix REF83."
+   },
+   {
+    "marker": "ex-in-what-follows",
+    "kind": "convention",
+    "paper": "1803.02716",
+    "sid": "s412",
+    "purpose": "prose",
+    "text": "In what follows, we let MATH716 be a smooth MATH717-ball equipped with a Riemannian metric MATH718 so that MATH719 is a geodesic MATH720-ball centered at MATH721 (with respect to MATH722)."
+   },
+   {
+    "marker": "ex-in-what-follows",
+    "kind": "convention",
+    "paper": "1803.02716",
+    "sid": "s816",
+    "purpose": "prose",
+    "text": "In what follows:"
+   },
+   {
+    "marker": "ex-in-what-follows",
+    "kind": "convention",
+    "paper": "1803.02716",
+    "sid": "s1207",
+    "purpose": "prose",
+    "text": "In what follows we work in Fermi coordinates with respect to MATH2516."
+   },
+   {
+    "marker": "ex-in-what-follows",
+    "kind": "convention",
+    "paper": "2005.02821",
+    "sid": "s351",
+    "purpose": "prose",
+    "text": "In what follows we shall use the notation MATH1039 for the closed operator MATH1040 when there is no risk of confusion."
+   },
+   {
+    "marker": "ex-in-what-follows",
+    "kind": "convention",
+    "paper": "2012.12019",
+    "sid": "s264",
+    "purpose": "prose",
+    "text": "In what follows we also introduce the complex coordinates MATH756 on MATH757."
+   },
+   {
+    "marker": "ex-in-what-follows",
+    "kind": "convention",
+    "paper": "2105.02998",
+    "sid": "s133",
+    "purpose": "prose",
+    "text": "In what follows, when referring to the geometric fundamental group of a geometrically irreducible curve MATH254 over a field MATH255, we mean MATH256 where MATH257 is the generic point of MATH258."
+   }
+  ],
+  "ex-we-may-assume": [
+   {
+    "marker": "ex-we-may-assume",
+    "kind": "premise",
+    "paper": "1504.04132",
+    "sid": "s130",
+    "purpose": "proof",
+    "text": "We may assume that MATH232, MATH233, for some MATH234."
+   },
+   {
+    "marker": "ex-we-may-assume",
+    "kind": "premise",
+    "paper": "1410.4511",
+    "sid": "s390",
+    "purpose": "proof",
+    "text": "We may assume that the dimension of MATH1213 is positive."
+   },
+   {
+    "marker": "ex-we-may-assume",
+    "kind": "premise",
+    "paper": "1410.4511",
+    "sid": "s425",
+    "purpose": "proof",
+    "text": "We may assume that MATH1332."
+   },
+   {
+    "marker": "ex-we-may-assume",
+    "kind": "premise",
+    "paper": "1410.4511",
+    "sid": "s485",
+    "purpose": "proof",
+    "text": "We may assume each MATH1499 is normal and irreducible."
+   },
+   {
+    "marker": "ex-we-may-assume",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s280",
+    "purpose": "proof",
+    "text": "We may assume that the integers MATH704 are positive and that the rests are negative."
+   },
+   {
+    "marker": "ex-we-may-assume",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s572",
+    "purpose": "proof",
+    "text": "We may assume MATH1567."
+   },
+   {
+    "marker": "ex-we-may-assume",
+    "kind": "premise",
+    "paper": "0708.2512",
+    "sid": "s691",
+    "purpose": "proof",
+    "text": "We may assume MATH1941 and MATH1942."
+   },
+   {
+    "marker": "ex-we-may-assume",
+    "kind": "premise",
+    "paper": "1610.04424",
+    "sid": "s139",
+    "purpose": "proof",
+    "text": "We may assume MATH310 and as explained in the previous section, it is enough to prove that for any line bundle MATH311, we have MATH312."
+   },
+   {
+    "marker": "ex-we-may-assume",
+    "kind": "premise",
+    "paper": "1309.3267",
+    "sid": "s875",
+    "purpose": "proof",
+    "text": "We may assume that MATH2283 is the largest parent."
+   },
+   {
+    "marker": "ex-we-may-assume",
+    "kind": "premise",
+    "paper": "1710.08780",
+    "sid": "s305",
+    "purpose": "proof",
+    "text": "We may assume without loss that the MATH843 are lattices in MATH844."
+   },
+   {
+    "marker": "ex-we-may-assume",
+    "kind": "premise",
+    "paper": "1709.09637",
+    "sid": "s431",
+    "purpose": "prose",
+    "text": "We may assume that MATH1327 has degree MATH1328 over MATH1329, since in the case MATH1330, MATH1331 is simply counting rational primes MATH1332."
+   },
+   {
+    "marker": "ex-we-may-assume",
+    "kind": "premise",
+    "paper": "1707.02643",
+    "sid": "s425",
+    "purpose": "proof",
+    "text": "We may assume that MATH867, for otherwise the lemma holds trivially."
    }
   ]
  }
