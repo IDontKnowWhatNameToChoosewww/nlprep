@@ -377,7 +377,7 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 因此**不需要人工复核**：结构事实的对错由产物本身决定，规则只要和它一致就是对的；
 语义部分（角色、上下文、用途、重述、约定范围）本来就交 LLM，不参与"准确率"的说法。
 
-## 4.2 关键词表：500 篇调研（2026-11-25）
+## 4.2 关键词表：全语料调研（2026-11-26）
 
 **表在哪**：`nlprep/data/selection_markers.json`，一条是"词 → 它标记什么"：
 
@@ -388,62 +388,49 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 ```
 
 字段：`kind`（`premise`/`conclusion`/`continuation`/`leadin`/`definition`/`convention`/`context`）、
-`position`（`initial`/`any`/`whole`）、`certainty`（`certain` = 只有一种读法，`candidate` = 有覆盖但两可）。
-**65 条：53 条 certain，12 条 candidate。**
+`position`（`initial`/`any`/`whole`）、`certainty`（`certain` = 产物里没有反例，`candidate` = 有覆盖但两可）。
+**65 条：49 certain，16 candidate。**
 
-**三个样本、共 500 篇**（互不相交，确定性抽取）：
+### 4.2.1 全语料数字（5,614 篇）
 
-| 样本 | 篇数 | 切分目录 | 报告 |
-|:--|--:|:--|:--|
-| 第一批 | 100 | `/tmp/sel100` | `markers_report.md` |
-| 第二批 | 200 | `/tmp/sel200` | `markers_report_200.md` |
-| 第三批 | 300 | `/tmp/sel300` | `markers_report_300.md`（certain）/ `_all.md` |
+切分与统计用 `markers_stream.py`：每 200 篇一个 chunk，产物放 `nlprep/out/run-store`
+（工作区内，重启不丢），扫完删目录、进度写 `markers_all_state.json`，可断点续跑。
 
-**第三批 300 篇的数字**（审计之后）：
+| 项 | 值 |
+|:--|--:|
+| 论文 | **5,614**（11 篇单篇超时/被杀，已记在 state 的 `failed`） |
+| 陈述句 | **2,257,696** |
+| 陈述句被词表覆盖 | **1,096,192 = 48.6%**（含 16 条 candidate） |
+| 正文 | **1,787,321**，覆盖 **137,779 = 7.7%** |
 
-| 表 | 陈述句覆盖 | 正文覆盖 |
-|:--|--:|--:|
-| 只算 certain（49 条） | 41,247 / 119,080 = **34.6%** | 7,122 / 93,829 = **7.6%** |
-| 加上 candidate（65 条） | 58,197 / 119,080 = **48.9%** | 同 7.6% |
+分开看：只算 49 条 certain 的覆盖率在 300 篇样本上是 **34.6%**（`markers_report_300.md`），
+candidate 再多覆盖约 14 个百分点。全语料的 48.6% 是"任一关键词命中"，不是"角色判对"。
 
-### 4.2.1 审计：certain 词的反例（2026-11-25）
+报告：`out/selection-survey/markers_report_all.md`（词频、覆盖率、未覆盖开头）。
 
-"certain" 现在的定义是**产物里没有结构反例**，不是"语义上绝对正确"。审计脚本
-`markers_audit.py` 对每个匹配检查该词自己的前置条件（定义单元里的 `Let`、后面跟条目的
-`Then`、首句的 `Moreover`、定义词出现在非定义单元等），300 篇的结果在
-`markers_audit_300.md`：
+### 4.2.2 统一检查：certain 词的结构反例（600 篇）
 
-| 词 | 匹配 | 违反 | 反例形态 |
-|:--|--:|--:|:--|
-| `note that` | 1,435 | 195（13.6%） | 出现在单元首句，"接续"没有可接续的句子 |
-| `on the other hand` | 523 | 1 | 同上 |
-| `in other words` | 174 | 1 | 同上 |
-| `as a result` | 47 | 1 | 同上 |
-| `if … then`（candidate） | 3,299 | 188 | 定义单元里 139、条目形态 49 |
-| `by`（candidate） | 4,850 | 116 | 定义单元 47、条目形态 69 |
-| `since`（candidate） | 4,164 | 58 | 条目形态 39、定义单元 19 |
-| `it is`（candidate） | 903 | 173 | 首句 173 |
+`markers_audit_stream.py` 对每个匹配先判"适不适用"（定义单元里的前提/结论词、首句的接续词、
+非定义单元里的定义词、后面没有条目的 leadin 都不算），再看适用范围内有没有矛盾：
 
-据此把前四条从 certain 降为 candidate（`certainty: candidate` + `audit` 字段），
-certain 从 53 条减到 **49 条**，覆盖从 36.5% 降到 **34.6%**。其余 certain 词在这 300 篇里
-**0 反例**。
+- 结论词出现在**以冒号结尾、后面紧跟条目**的句子上 → 其实是 leadin；
+- leadin 后面没有条目；
+- 约定/上下文词出现在非正文单元。
 
-**但审计只查结构条件，不查语义**：`we have`（"We have the following theorem" 其实是引导）、
-`there is`（存在句可能是前提）这类问题，结构审计看不出来。要量每个词的语义精确率，只能
-按词抽样、逐句判角色（模型或人）。
+600 篇（`papers600.txt`）的结果在 `markers_audit_600.md`：
 
-也就是说：12 条两可模式（`if … then`、`if`、`by`、`since`、`it is`、`this is`、`the following`、
-`as above/before`、`recall that`、`observe that`、`we claim`、`we show/prove`）能多覆盖 **12.4
-个百分点**的陈述句，但每条都有第二种读法，所以标 `candidate`，不进机械判定、只作候选。
+| 项 | 值 |
+|:--|--:|
+| 匹配 | 251,304 |
+| 适用 | **125,652** |
+| 违反 | **0** |
 
-**还没覆盖的高频开头**（300 篇，certain 表）：`for`（1,255）、`in the`（713）、`we will`（601）、
-`for the`（581）、`as`（476）、`in this`（419）、`we can`（388）、`we now`（384）。这些要么是
-公式主语（`MATH… is …`），要么是通用词，单靠词表收益递减。
+也就是说：**49 条 certain 词在 600 篇里没有一条结构反例**。这是"结构上自洽"，
+不是"语义上永远正确"——`We have the following theorem`（`we have` 其实是引导）、
+`There is a unique solution`（证明里可能是前提）这类问题，结构审计看不出来；要量语义精确率，
+只能按词抽样逐句判角色（模型或人）。
 
-**还没做的**：表目前是文档与统计源，`select.py` 里的正则仍是手写；要让它成为唯一数据源，
-需要给表加 `condition`（仅定义类、后面跟条目、非首句）并让代码读表，再按词量**精确率**。
-
-## 5. 三项核实的结果## 5. 三项核实的结果（2026-11-25 已完成）
+## 5. 三项核实的结果## 5. 三项核实的结果## 5. 三项核实的结果（2026-11-25 已完成）
 
 | # | 问题 | 结论 | 依据 |
 |--:|:--|:--|:--|

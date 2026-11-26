@@ -37,16 +37,22 @@ def split_one(job):
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     src = os.path.join(GTED, "newarticle", pid, root)
     t = time.time()
-    r1 = subprocess.run([sys.executable, "-X", "utf8", S + "/normalize.py", src,
-                         "-o", d + "/normalized.tex", "--stats",
-                         d + "/normalize-stats.json", "--paper-id", pid],
-                        capture_output=True, text=True, env=env, timeout=1800)
+    try:
+        r1 = subprocess.run([sys.executable, "-X", "utf8", S + "/normalize.py", src,
+                             "-o", d + "/normalized.tex", "--stats",
+                             d + "/normalize-stats.json", "--paper-id", pid],
+                            capture_output=True, text=True, env=env, timeout=300)
+    except subprocess.TimeoutExpired:
+        return pid, "normalize timeout", time.time() - t
     if r1.returncode:
         return pid, "normalize %d" % r1.returncode, time.time() - t
-    r2 = subprocess.run([sys.executable, "-X", "utf8", S + "/latex2nl.py",
-                         d + "/normalized.tex", "-o", d, "--canonical",
-                         "--paper-id", pid], capture_output=True, text=True,
-                        env=env, timeout=1800)
+    try:
+        r2 = subprocess.run([sys.executable, "-X", "utf8", S + "/latex2nl.py",
+                             d + "/normalized.tex", "-o", d, "--canonical",
+                             "--paper-id", pid], capture_output=True, text=True,
+                            env=env, timeout=300)
+    except subprocess.TimeoutExpired:
+        return pid, "latex2nl timeout", time.time() - t
     if r2.returncode:
         return pid, "latex2nl %d" % r2.returncode, time.time() - t
     return pid, 0, time.time() - t
@@ -146,8 +152,9 @@ def main(argv=None):
         state["papers"] += len(block)
         for pid in block:
             shutil.rmtree(os.path.join(store, pid), ignore_errors=True)
-        json.dump(state, open(state_path, "w", encoding="utf-8"),
-                  ensure_ascii=False)
+        tmp = state_path + ".tmp"
+        json.dump(state, open(tmp, "w", encoding="utf-8"), ensure_ascii=False)
+        os.replace(tmp, state_path)
         print("chunk %d-%d: %d papers, %.1fs | statements %d covered %d (%.1f%%)"
               % (start, start + len(block), len(block), time.time() - t0,
                  state["statements"], state["covered"],
