@@ -389,7 +389,7 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 
 字段：`kind`（`premise`/`conclusion`/`continuation`/`leadin`/`definition`/`convention`/`context`）、
 `position`（`initial`/`any`/`whole`）、`certainty`（`certain` = 产物里没有反例，`candidate` = 有覆盖但两可）。
-**65 条：49 certain，16 candidate。**
+**91 条：66 certain，25 candidate。**（2026-11-26 按 1,000 篇普查扩充，见 §4.2.3）
 
 ### 4.2.1 全语料数字（5,614 篇）
 
@@ -407,6 +407,24 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 candidate 再多覆盖约 14 个百分点。全语料的 48.6% 是"任一关键词命中"，不是"角色判对"。
 
 报告：`out/selection-survey/markers_report_all.md`（词频、覆盖率、未覆盖开头）。
+
+### 4.2.3 普查 → 复核（2026-11-26，1,000 篇）
+
+之前的 65 条是"补漏"：只挖现有词表没覆盖的句子、只看句首 1–3 词、只收判断为单读法的条目。
+改成先普查后复核：`markers_inventory.py` 在 1,000 篇上收**所有**句首 1/2/3 词 + 90 个连接词
+（不按现有词表过滤），产物 `markers_inventory_1000.md`；复核表 `markers_inventory_review.md`
+逐条决定加不加、certain 还是 candidate，一个都不删。
+
+| | 之前 | 之后 |
+|:--|--:|--:|
+| 总条数 | 65 | **91** |
+| certain | 49 | **66** |
+| candidate | 16 | **25** |
+
+同一批 1,000 篇的覆盖：普查前 **48.7%**，普查后 **50.5%**（只算 certain **34.8%**）。
+26 条新增只多 1.8 个百分点——剩余句子多是 `the/we/in/for/this` 开头或公式开头，
+关键词法的上限就在 50% 附近。没加的高频词与原因（`the` 7.1 万次、`we` 6.8 万次等）
+在复核表里逐条列出。
 
 ### 4.2.2 统一检查：certain 词的结构反例（600 篇）
 

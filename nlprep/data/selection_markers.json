@@ -615,5 +615,265 @@
   "example": "We prove that X is closed.",
   "certainty": "candidate",
   "source": "500 篇调研（2026-11-25）"
+ },
+ {
+  "id": "premise-we-assume",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^we assume\\b",
+  "meaning": "假设",
+  "example": "We assume that f is continuous.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "premise-we-suppose",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^we suppose\\b",
+  "meaning": "假设",
+  "example": "We suppose that x is odd.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "premise-we-fix",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^we fix\\b",
+  "meaning": "固定对象",
+  "example": "We fix a basis.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "premise-assume-that",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^assume that\\b",
+  "meaning": "假设",
+  "example": "Assume that X is compact.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "premise-suppose-that",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^suppose that\\b",
+  "meaning": "假设",
+  "example": "Suppose that n is even.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "premise-for-all",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^for all\\b",
+  "meaning": "全称",
+  "example": "For all x in X, ...",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "premise-without-loss",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^without loss\\b",
+  "meaning": "不失一般性",
+  "example": "Without loss of generality, x>0.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "premise-let-us",
+  "kind": "premise",
+  "position": "initial",
+  "regex": "^let us\\b",
+  "meaning": "引入/构造",
+  "example": "Let us define f.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "conclusion-we-obtain2",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^we obtain\\b",
+  "meaning": "结论",
+  "example": "We obtain the bound.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "conclusion-we-get",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^we get\\b",
+  "meaning": "结论",
+  "example": "We get f(x)=0.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "conclusion-we-deduce",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^we deduce\\b",
+  "meaning": "推论",
+  "example": "We deduce that X is closed.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "conclusion-this-proves",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^this proves\\b",
+  "meaning": "结论",
+  "example": "This proves the claim.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "conclusion-this-implies",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^this implies\\b",
+  "meaning": "结论",
+  "example": "This implies x=0.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "conclusion-one-obtains",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^one obtains\\b",
+  "meaning": "结论",
+  "example": "One obtains the estimate.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "continuation-notice",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^notice that\\b",
+  "meaning": "补充",
+  "example": "Notice that X is dense.",
+  "certainty": "candidate",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "continuation-remark-that",
+  "kind": "continuation",
+  "position": "initial",
+  "regex": "^remark that\\b",
+  "meaning": "补充",
+  "example": "Remark that X is open.",
+  "certainty": "candidate",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "leadin-we-now",
+  "kind": "leadin",
+  "position": "initial",
+  "regex": "^we now\\b",
+  "meaning": "宣布接下来",
+  "example": "We now prove the claim.",
+  "certainty": "candidate",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "leadin-we-will",
+  "kind": "leadin",
+  "position": "initial",
+  "regex": "^we will\\b",
+  "meaning": "宣布接下来",
+  "example": "We will show that X is closed.",
+  "certainty": "candidate",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "leadin-to-prove",
+  "kind": "leadin",
+  "position": "initial",
+  "regex": "^to prove\\b",
+  "meaning": "宣布目的",
+  "example": "To prove the claim, ...",
+  "certainty": "candidate",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "definition-define",
+  "kind": "definition",
+  "position": "initial",
+  "regex": "^define\\b",
+  "meaning": "定义",
+  "example": "Define f(x)=x.",
+  "certainty": "candidate",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "context-in-this-section",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^in this section\\b",
+  "meaning": "本节约定",
+  "example": "In this section, k is closed.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "context-in-the-sequel",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^in the sequel\\b",
+  "meaning": "后文约定",
+  "example": "In the sequel, X is a scheme.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "context-for-the-rest",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^for the rest\\b",
+  "meaning": "后文约定",
+  "example": "For the rest of the paper, n is fixed.",
+  "certainty": "certain",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "context-as-usual",
+  "kind": "context",
+  "position": "initial",
+  "regex": "^as usual\\b",
+  "meaning": "默认约定",
+  "example": "As usual, X denotes ...",
+  "certainty": "candidate",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "conclusion-by-the",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^by the\\b",
+  "meaning": "由前文",
+  "example": "By the above, X is open.",
+  "certainty": "candidate",
+  "source": "1,000 篇普查（2026-11-26）"
+ },
+ {
+  "id": "conclusion-by-ref",
+  "kind": "conclusion",
+  "position": "initial",
+  "regex": "^by (ref|math)\\d",
+  "meaning": "由前文结果",
+  "example": "By Lemma 2.1, ...",
+  "certainty": "candidate",
+  "source": "1,000 篇普查（2026-11-26）"
  }
 ]

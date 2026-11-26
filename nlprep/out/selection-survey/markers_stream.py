@@ -65,10 +65,17 @@ def main(argv=None):
     ap.add_argument("--chunk", type=int, default=200)
     ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--state", default="markers_all_state.json")
+    ap.add_argument("--certain-only", action="store_true")
+    ap.add_argument("--exclude-new", action="store_true")
     a = ap.parse_args(argv)
     store = os.path.abspath(os.path.join(HERE, a.store))
     os.makedirs(store, exist_ok=True)
     markers = json.load(open(MARKERS, encoding="utf-8"))
+    if a.certain_only:
+        markers = [m for m in markers if m.get("certainty", "certain") == "certain"]
+    if a.exclude_new:
+        markers = [m for m in markers
+                   if m.get("source") != "1,000 篇普查（2026-11-26）"]
     patterns = [(m, re.compile(m["regex"], re.I)) for m in markers]
     ids = open(os.path.join(HERE, a.list), encoding="utf-8").read().split()
     man = {}

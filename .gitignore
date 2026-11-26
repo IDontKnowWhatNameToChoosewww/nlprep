@@ -48,3 +48,7 @@ nlprep/out/*/issues.json
 /nlprep/out/selection-survey/markers_all_state.json
 /nlprep/out/selection-survey/markers_audit_600_state.json
 /nlprep/out/selection-survey/markers_all_state.json
+/nlprep/out/selection-survey/markers_cover1000_state.json
+/nlprep/out/selection-survey/markers_cover1000_certain_state.json
+/nlprep/out/selection-survey/markers_cover1000_old_state.json
+/nlprep/out/selection-survey/markers_inventory_state.json
