@@ -239,10 +239,10 @@ intro_q = [it for it in todo if it["kind"] == "restated"
 check("20. one restatement with two candidates is two questions",
       len(intro_q) == 2 and len({it["id"] for it in intro_q}) == 2,
       str([(it["id"], it["evidence"].get("later")) for it in intro_q]))
-check("21. ',where' without a space does not raise",
+check("21. ',where' without a space does not raise and is marked",
       r.returncode == 0
       and [x.get("has_where") for p in rows for x in p["sentences"]
-           if x["sid"] == "s24"],
+           if x["sid"] == "s24"] == [True],
       (r.returncode, r.stderr[-160:]))
 
 # determinism

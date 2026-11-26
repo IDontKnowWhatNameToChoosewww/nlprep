@@ -20,11 +20,14 @@
 复现：
 
 ```sh
-python3 nlprep/out/selection-survey/sel_run100.py      # 切分 100 篇 -> /tmp/sel100/<id>/（10 进程，约 1 分钟）
-python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp/sel100/_measure.json
+cd nlprep
+python3 out/selection-survey/sel_run.py --list papers.txt --out /tmp/sel100 --jobs 12   # 切分 100 篇，约 1 分钟
+python3 out/selection-survey/sel_batch.py --runs /tmp/sel100 --twice                  # 选句两次，写 select_100.json
+python3 out/selection-survey/gold_certain.py /tmp/sel100                              # 重建结构标准集
+python3 out/selection-survey/gold_score.py --runs /tmp/sel100                         # 打分
 ```
 
-本次结果存档在 `out/selection-survey/sel_measure_2026-11-25.json`。
+§0.1–§0.3 的数字来自 11-25 的统计脚本（已在清理时删除），结果存档在 `out/selection-survey/sel_measure_2026-11-25.json`。
 
 ### 0.1 总量
 
@@ -80,7 +83,7 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 | 产物与源 tex 冲突 | **以源 tex 为准**，同时记成切分缺陷（进 `OPEN.md`），不在选句里绕过 |
 
 11-22 的调研与本次实测都是这个口径：`out/selection-survey/survey_keep.py` 在进程内调 `normalize` + `latex2nl`，
-`sel_run100.py` 调两个脚本再读产物；源 tex 只在数 `\footnote`、查 `\label` 挂在哪、确认 `\input` 文件缺失时读。
+`sel_run.py` 调两个脚本再读产物；源 tex 只在数 `\footnote`、查 `\label` 挂在哪、确认 `\input` 文件缺失时读。
 
 ---
 
@@ -107,9 +110,9 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 |:--|:--|:--|--:|
 | 命题分组（规则 1） | `/itemN` 并回父命题（结构） | — | 2,141 个条目 |
 | 嵌套单元（规则 1.4） | 只有外层是命题的句子记 `owned_by` | "内层这条是外层命题的一部分，还是独立命题？" | 651 句有嵌套，实际出题 **1** 道（其余是 proof/自己包含自己） |
-| 用途（规则 2） | 环境名在精确名单里（见规则 2） | "这个环境是断言/定义/记号/设定/未断言/不保留？" | 精确名覆盖 3,638 个命题；**59 道** purpose 题 |
+| 用途（规则 2） | 环境名在精确名单里（见规则 2） | "这个环境是断言/定义/记号/设定/未断言/不保留？" | 命题 3,697 个全部来自精确名单；名单外的单元出 **59 道** purpose 题 |
 | 是否断言（规则 3） | 由用途直接得出（`conjecture`、`question` → `false`） | 随用途一起问 | — |
-| 句子角色（规则 4） | 见规则 4 的严格表 | "这句在命题里是前提/结论/接续/定义/引导？" | 机械 **4,301** 句，待答 **5,514** 句 |
+| 句子角色（规则 4） | 见规则 4 的严格表 | "这句在命题里是前提/结论/接续/定义/引导？" | 机械 **3,063** 句（不含条目），待答 **5,514** 句 |
 | 上下文（规则 5） | 只生成候选（触发句 + 同节或上级节） | "理解这条命题需要这句吗？" | **7,157 对**（命题 × 句） |
 | 约定（规则 6） | 是约定：句首 `Throughout`/`Henceforth`/`From now on`/`Unless otherwise stated`；范围：句中**明说** `this paper`/`the paper`/`this section` 等 | 没明说范围的："这条约定管到哪里？" | **107 句**，明说 **49**、出题 **58** |
 | 引用目标（规则 7） | 精确匹配单元 id、条目前缀、公式 `label`/`resolved_references` | 对不上的不问（产物里没有目标，LLM 也找不到），只记录 | — |
@@ -118,7 +121,7 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 | 脚注（规则 10） | `anchor_ref` 精确匹配、`status == parsed` | — | — |
 | 整篇跳过 | `tex_execution` 整篇待办或句子 < 10 | — | 5 篇 |
 
-用途分类沿用调研脚本 `out/selection-survey/survey_keep.py` 的 `PURPOSE` 正则表（`sel_measure.py` 里有同一份）：
+用途分类用规则 2 的精确名单（11-25 以前用的 `survey_keep.py` 子串正则已弃用）：
 `assertion`、`definition`、`setup`、`notation`、`open` 五类**保留**；`remark`、`proof`、`prose`、`caption`、`footnote` 不作为命题，但可以作为上下文或被带上。
 
 ### 规则 1：按命题选，条目并回
@@ -158,8 +161,8 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 证据是环境名、`\newtheorem` 的显示名（若产物里有）和单元前三句；答案回来之前该单元不进 `selection.jsonl`，
 记账 `select:no-purpose`。
 
-实测：精确名覆盖 3,696 个命题；名单外的 15 个（`construction` 6、`problem` 4、`property` 4、`statement` 1）
-加上原来就归不了类的 38 个（`main` 23、`step` 6、`rewriting` 5 等）交 LLM。
+实测（11-27）：名单外的环境出 **59 道** purpose 题（按 base 合并后，`main`、`problem`、`construction`、`step`、
+`rewriting`、`property` 等）；答案回来之前这些单元不进 `selection.jsonl`。
 
 ### 规则 3：保留五类，未断言另标
 
@@ -179,7 +182,7 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 | `item` | 句子来自 `/itemN` 单元，且句首有条目编号 | 结构事实 |
 | `leadin` | 句子是光秃秃的 `Then` / `Then:`，或以 `Then` 开头、含 `the following`、以 `:` 结尾；**且**下一句属于条目单元 | 句子本身没有断言内容 |
 | `definition` | 命题用途是 `definition`，且句中有 `we say`、`is called`、`is said to be` | 定义标记词只有一种读法 |
-| `conclusion` | 命题用途**不是** `definition`；句首是 `Then`、`Hence`、`Therefore`、`Thus`、`Consequently`、`It follows`、`We conclude`、`As a consequence`；且不是上面的 `leadin` | 句首推论词 |
+| `conclusion` | 命题用途**不是** `definition`；句首命中 `data/selection_markers.json` 里 `certainty: certain` 的结论词（`Hence`、`Consequently`、`It follows`、`We conclude` 等）；**下一句不是条目**。`Then`、`Thus`、`Therefore` 经 S5 降为 candidate，**不再机械判**（§4.2.5–4.2.6） | 表里只留无反例、S5 ≥95% 的词 |
 | `continuation` | 用途不是 `definition`；**不是命题第一句**；句首是 `Moreover`、`Furthermore`、`In addition`、`In particular`、`Also`、`Further`、`More generally`、`Similarly` | 句首接续词，且前面有可接续的句子 |
 | `premise` | 用途不是 `definition`；句首是 `Let`、`Assume`、`Suppose`、`Fix`、`Choose`、`Take`；**且句子其余部分不含** `if`、`then`、`unless`、`whenever` | 声明动词开头、没有夹带条件或结论 |
 
@@ -194,9 +197,9 @@ python3 nlprep/out/selection-survey/sel_measure.py     # 统计 -> 屏幕 + /tmp
 | 以 `Then` 开头、后面跟条目的**整句**当 `leadin` | `Then MATH271 is a lattice in MATH272.` 是结论（2001.07080，2 句；1607.08880，1 句） |
 | "末句兜底当结论"、"`Given …` 没有声明动词就当结论" | 是启发式，不是措辞确定 |
 
-**效果（100 篇实测，2026-11-27）**：命题内句子共 9,815 句，机械判定 **4,301** 句（premise 2,354、
-continuation 305、definition 231、leadin 78、conclusion 20、formula 71、reference 4、item 1,238），
-其余 **5,514** 句进 `selection_llm_todo.json`。结构标准集 **3,720 / 3,720 = 100%**。
+**效果（100 篇实测，2026-11-27）**：命题内非条目句共 8,577 句，机械判定 **3,063** 句（premise 2,354、
+continuation 305、definition 231、leadin 78、conclusion 20、formula 71、reference 4），其余 **5,514** 句
+进 `selection_llm_todo.json`；另有条目句 1,238 句。结构标准集 **3,720 / 3,720 = 100%**。
 机械角色的语义精确率只有 S5 的模型判（`by: model`），人工抽检后才能当准确率。
 
 ### 规则 5：带上正文里的上下文
@@ -356,7 +359,7 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 | 4 | 同上 | 规则 5 写 `context_candidates` + `context` 题；`context` 初始为空 | `context` 里每条都带 `by` |
 | 5 | 同上 | 规则 6 分"是约定"（机械）和"范围"（明说才机械，否则出题） | 85 句里 45 句出题 |
 | 6 | 同上 | 规则 9 不再写 `restated_by`，按 ≥ 0.5 出 `restated` 题 | 机械输出里 `restated_by` 全为 `null` |
-| 7 | `scripts/ask_select_roles.py` → 改名 `ask_select.py` | 读 `selection_llm_todo.json`，按 `kind` 出题（每类一段固定提示词）、`--answer` 问、`--merge` 写回、哈希缓存 | 同一篇 `--merge` 两次，`selection.jsonl` 逐字节相同 |
+| 7 | `scripts/ask_select.py`（原 `ask_select_roles.py`） | 读 `selection_llm_todo.json`，按 `kind` 出题（每类一段固定提示词）、`--answer` 问、`--merge` 写回、哈希缓存 | 同一篇 `--merge` 两次，`selection.jsonl` 逐字节相同 |
 | 8 | `tests/probe_select.py` | 改断言：上面每类各一条"机械不判、出题"的夹具；收回的五种触发各一条反例 | `run_all` 全绿 |
 | 9 | `out/selection-survey/gold_score.py` | 分开报：机械精确率（必须 100%）、机械覆盖率、LLM 与标准集一致率、`abstain` 率 | — |
 | 10 | `data/issue_kinds.json` | 登记 `select:llm-pending` | — |
@@ -651,7 +654,10 @@ purpose 42、restated 199、convention_scope 76、nested 1），比分组前少 
 
 ---
 
-## 6.5 执行状态（2026-11-25 夜）
+## 6.5 执行状态（2026-11-25 夜，**已过时**）
+
+> 本节与 §6.6 是 11-25 的历史记录：文件名（`selection_role_todo.json`、`ask_select_roles.py`）与数字都已被
+> 取代。现状以 §8.5 为准：输出 `selection_llm_todo.json`，提问脚本是 `ask_select.py`。
 
 > **11-25 深夜按 §1.0 改了规则（文档）**：本节下面的数字是改规则**之前**的代码跑出来的；代码按 §3.1 改完后要重跑
 > `sel_batch.py --twice` 和 `gold_score.py`，再更新这里。
@@ -786,7 +792,7 @@ python3 -X utf8 tests/probe_select.py
 
 另外：结构标准集**只查结构事实**，上面 1–4 都查不出；`probe_select.py` 没有"引导部分 + 条目"、`Throughout the paper`、一条引言命题对多个候选这三种夹具。
 
-### 8.3 本文与代码或现状不一致
+### 8.3 本文与代码或现状不一致（11-27 已逐条改正，第 21 条在 11-26 已改）
 
 | # | 位置 | 不一致 |
 |--:|:--|:--|
@@ -818,7 +824,7 @@ python3 -X utf8 tests/probe_select.py
 | 1 | `/itemN` 单元里只有句首带条目编号的句子算条目；其余（`Let …`、`Then`）回到命题正文，走规则 4 | `sentences` 为空、只有条目的命题 **520 → 21**，其中首条目无编号的 **471 → 0**；`leadin` **0 → 78**；有 `leadin` 的命题 78 个 |
 | 2 | `qid` 增加 `extra`，重述题把后文命题 id 放进去；`restated_by` 只写第一个 `same` | 重述题 **105 → 257**（不再互相覆盖）；探针第 20 条 |
 | 3 | 约定范围正则改为 `(?:in\|throughout\|for)\s+(?:this\|the)\s+(paper\|article\|note\|thesis\|monograph)` 与 `(section\|subsection\|chapter\|paragraph)` | 明说 **49**、出题 **58**（原来 18 句明说仍被出题）；探针第 19 条 |
-| 4 | `_carry`：目标是命题时带"自己的句子 + 全部条目句子"；目标是本篇存在但不是命题的单元时带它的句子（`kind: unit`） | `ref` 及 `ref-unresolved` 两类 **1,000 / 1,000**；对不上的引用 114 → 104 |
+| 4 | `_carry`：目标是命题时带"自己的句子 + 全部条目句子"；目标是本篇存在但不是命题的单元时带它的句子（`kind: unit`） | `ref` **797 / 797**、`ref-unresolved` **98 / 98**；对不上的引用 114 → 104 |
 | 5 | `DROP` 补 `footnotetext`、`symbolfootnote` | purpose 题里不再出现这两类 |
 | 6 | 嵌套 `merge` 后把句子从内层命题删掉 | 不会重复 |
 | 7 | `,where` 统一用 `re.split(r",\s*where\b", …)` | `has_where` 337/337；探针第 21 条 |
@@ -834,9 +840,10 @@ python3 -X utf8 tests/probe_select.py
 | 项 | 修复前 | 修复后 |
 |:--|--:|--:|
 | 命题 / 跳过 | 3,697 / 5 | 3,697 / 5 |
-| 条目并回 | 2,141 | **1,237**（引导部分不再算条目） |
+| 条目并回 | 2,133 | **1,237**（引导部分不再算条目） |
 | 只有条目的命题 | 520（其中 471 错） | **21**（0 错） |
-| 机械角色 | 3,243 | **4,301**（premise 2,354、continuation 305、definition 231、leadin 78、conclusion 20、formula 71、reference 4、item 1,238） |
+| 机械角色（不含条目） | 2,487 | **3,063**（premise 2,354、continuation 305、definition 231、leadin 78、conclusion 20、formula 71、reference 4） |
+| 条目句 | 2,937 | **1,238** |
 | 角色题 | 4,391 | **5,514** |
 | 上下文题 | 6,106 | **7,157** |
 | purpose 题 | 42 | **59** |
