@@ -22,7 +22,8 @@ from collections import OrderedDict
 
 KEEP = ("assertion", "definition", "notation", "setup", "open")
 DROP = ("remark", "example", "note", "proof", "prose", "item", "caption",
-        "footnote", "acknowledgments", "acknowledgements")
+        "footnote", "footnotetext", "symbolfootnote",
+        "acknowledgments", "acknowledgements")
 EXACT = {
     "theorem": "assertion", "lemma": "assertion", "proposition": "assertion",
     "corollary": "assertion", "claim": "assertion", "sublemma": "assertion",
@@ -71,8 +72,14 @@ def strip_label(text):
     return LABEL_RE.sub("", text or "", 1)
 
 
-def qid(kind, paper, unit, sid, question):
-    raw = "|".join([kind, paper, unit or "", sid or "", question])
+def qid(kind, paper, unit, sid, question, extra=""):
+    """Identity of one question.
+
+    ``extra`` carries whatever else tells two questions of the same kind apart:
+    the sentence text, so that re-splitting invalidates a stale answer even when
+    the ids did not move, and the later statement's id for a restated pair.
+    """
+    raw = "|".join([kind, paper, unit or "", sid or "", question, extra])
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
@@ -174,8 +181,8 @@ def load_answers(path):
 
 
 def _question(kind, paper, unit, sid, question, options, evidence, answers,
-              questions):
-    ident = qid(kind, paper, unit, sid, question)
+              questions, extra=""):
+    ident = qid(kind, paper, unit, sid, question, extra)
     answer = answers.get(ident)
     if answer in options:
         return answer, None
@@ -201,7 +208,9 @@ def select(out, paper, answers=None):
             "unresolved_refs": 0, "cites": 0, "footnotes": 0,
             "pending_blocks": 0, "questions": {}, "skipped": None}
 
-    if len(sents) < 10:
+    whole_pending = any(b.get("kind") == "tex_execution"
+                        and b.get("status") == "pending" for b in blocks)
+    if len(sents) < 10 or whole_pending:
         meta["skipped"] = "paper-pending"
         issues["select:paper-pending"].append({"paper": paper,
                                                "sentences": len(sents)})
@@ -231,7 +240,8 @@ def select(out, paper, answers=None):
                 "What is this environment? (%s)" % (ask_unit,), PURPOSE_OPTIONS,
                 {"env": env, "unit": ask_unit,
                  "first_sentences": [x["sid"] for x in ss[:3]]}, answers,
-                questions)
+                questions,
+                extra="%s|%s" % (env, ",".join(x["sid"] for x in ss[:3])))
             if ans in (None, "drop", "abstain"):
                 if ans is None:
                     issues["select:no-purpose"].append(
@@ -255,11 +265,21 @@ def select(out, paper, answers=None):
             if prop is None:
                 prop = props[base] = _new_prop(paper, base, ss[0], pu)
                 prop["_order"] = order[ss[0]["sid"]]
-            prop["items"].append({"unit": unit,
-                                  "sids": [x["sid"] for x in ss]})
+            # The splitter numbers every piece of a list "/itemN", including the
+            # lead-in that comes before "(a)": a piece with no item label is the
+            # statement's own text -- a premise, or the "Then" that announces the
+            # items -- and must go through the role rules, not be swallowed.
+            marked = [x for x in ss if LABEL_RE.match(x["text"] or "")]
             for x in ss:
-                prop["sentences"].append({"sid": x["sid"], "role": "item"})
-            meta["items"] += 1
+                if LABEL_RE.match(x["text"] or ""):
+                    continue
+                prop["sentences"].append({"sid": x["sid"]})
+            if marked:
+                prop["items"].append({"unit": unit,
+                                      "sids": [x["sid"] for x in marked]})
+                for x in marked:
+                    prop["sentences"].append({"sid": x["sid"], "role": "item"})
+                meta["items"] += 1
             continue
         if pu in KEEP:
             prop = props.get(unit)
@@ -300,6 +320,10 @@ def select(out, paper, answers=None):
                 props[outer]["sentences"].append({"sid": s["sid"],
                                                   "nested": True,
                                                   "by": "model"})
+                inner = props.get(own)
+                if inner is not None:
+                    inner["sentences"] = [r for r in inner["sentences"]
+                                          if r["sid"] != s["sid"]]
             continue
         if s["sid"] not in props[outer]["owned_by"]:
             props[outer]["owned_by"].append(s["sid"])
@@ -328,7 +352,9 @@ def select(out, paper, answers=None):
                 "What part does this sentence play in the statement?",
                 ROLE_OPTIONS,
                 {"proposition": [x["sid"] for x in p["sentences"]],
-                 "purpose": p["purpose"], "why": why}, answers, questions)
+                 "item_sids": [sid for it in p["items"] for sid in it["sids"]],
+                 "purpose": p["purpose"], "why": why}, answers, questions,
+                extra=text)
             meta["roles_pending"] += 1
             issues["select:role-pending"].append({"paper": paper,
                                                   "sid": rec["sid"],
@@ -369,7 +395,7 @@ def select(out, paper, answers=None):
                 "Does understanding this statement need that sentence?",
                 CONTEXT_OPTIONS,
                 {"proposition": [x["sid"] for x in p["sentences"]],
-                 "candidate": s["sid"]}, answers, questions)
+                 "candidate": s["sid"]}, answers, questions, extra=low)
             if ans == "need":
                 p["context"].append({"sid": s["sid"], "why": why,
                                      "by": "model"})
@@ -383,16 +409,19 @@ def select(out, paper, answers=None):
             continue
         meta["conventions"] += 1
         scope, by = None, None
-        if re.search(r"(in|throughout) this (the )?(paper|article|note)", low, re.I):
+        if re.search(r"\b(?:in|throughout|for)\s+(?:this|the)\s+"
+                     r"(?:paper|article|note|thesis|monograph)\b", low, re.I):
             scope, by = [], "rule"
-        elif re.search(r"(in|throughout) this (the )?(section|subsection|chapter)",
-                       low, re.I):
+        elif re.search(r"\b(?:in|throughout|for)\s+(?:this|the)\s+"
+                       r"(?:section|subsection|chapter|paragraph)\b", low,
+                       re.I):
             scope, by = s.get("section_scope") or [], "rule"
         else:
             ans, _ = _question(
                 "convention_scope", paper, s.get("unit") or "", s["sid"],
-                "How far does this convention apply?", SCOPE_OPTIONS,
-                {"sentence": s["sid"]}, answers, questions)
+                "How far does this convention apply? from-here means the rest of "
+                "this section, not the whole paper.", SCOPE_OPTIONS,
+                {"sentence": s["sid"]}, answers, questions, extra=low)
             meta["convention_scope_pending"] += 1
             if ans == "paper":
                 scope, by = [], "model"
@@ -431,6 +460,9 @@ def select(out, paper, answers=None):
     item_map = {it["unit"]: it["sids"] for p in props.values()
                 for it in p["items"]}
     block_by_ref = {b.get("anchor_ref"): b for b in blocks}
+    unit_sids = {}
+    for s in sents:
+        unit_sids.setdefault(s.get("unit") or "", []).append(s["sid"])
     sent_formulas = {}
     for s in sents:
         for fid in s.get("formulas") or []:
@@ -465,7 +497,7 @@ def select(out, paper, answers=None):
                     if not target:
                         continue
                     got = _carry(target, props, item_map, label_fid, resolved,
-                                 sent_formulas)
+                                 sent_formulas, unit_sids)
                     if got is None:
                         p["unresolved_refs"].append(target)
                         meta["unresolved_refs"] += 1
@@ -481,10 +513,9 @@ def select(out, paper, answers=None):
     for p in props.values():
         for rec in p["sentences"]:
             text = by_sid[rec["sid"]].get("text") or ""
-            if re.search(r",\s*where\b", text):
-                tail = text.split(", where", 1)[1]
-                if re.search(r"(?:MATH|REF)\d+", tail):
-                    rec["has_where"] = True
+            parts = re.split(r",\s*where\b", text, maxsplit=1)
+            if len(parts) == 2 and re.search(r"(?:MATH|REF)\d+", parts[1]):
+                rec["has_where"] = True
 
     # ---- rule 9: introduction, restatement candidates -----------------
     def words_of(p):
@@ -513,8 +544,8 @@ def select(out, paper, answers=None):
                 "restated", paper, a["id"], None,
                 "Are these two statements the same one?", RESTATED_OPTIONS,
                 {"statement": a["id"], "later": b["id"], "overlap": round(j, 2)},
-                answers, questions)
-            if ans == "same":
+                answers, questions, extra=b["id"])
+            if ans == "same" and a["flags"]["restated_by"] is None:
                 a["flags"]["restated_by"] = b["id"]
                 a["flags"]["restated_by_by"] = "model"
 
@@ -538,19 +569,28 @@ def _new_prop(paper, unit, sent, pu):
             "owned_by": [], "flags": {}}
 
 
-def _carry(target, props, item_map, label_fid, resolved, sent_formulas):
+def _carry(target, props, item_map, label_fid, resolved, sent_formulas,
+           unit_sids=None):
     if target in props:
         prop = props[target]
-        sids = [x["sid"] for x in prop["sentences"]]
-        if not sids and prop.get("items"):
+        own = [x["sid"] for x in prop["sentences"]]
+        item_sids = [sid for it in prop["items"] for sid in it["sids"]]
+        if not own:
             # the statement was split into items only; the reference points at
             # those items, and a unit with no sentences would break the closure
             return {"target": target, "kind": "item", "unit": target,
-                    "sids": [sid for it in prop["items"] for sid in it["sids"]]}
-        return {"target": target, "kind": "unit", "sids": sids}
+                    "sids": item_sids}
+        # a statement can be a lead-in plus items: carrying only its own
+        # sentences would drop the items the reference is really about
+        return {"target": target, "kind": "unit", "sids": own + item_sids}
     if target in item_map:
         return {"target": target, "kind": "item", "unit": target,
                 "sids": list(item_map[target])}
+    if unit_sids and target in unit_sids:
+        # a unit of this paper that is not a kept statement (a remark, an
+        # example): rule 7 brings its sentences along instead of calling the
+        # reference unresolved
+        return {"target": target, "kind": "unit", "sids": list(unit_sids[target])}
     for p in props.values():
         for it in p["items"]:
             if it["unit"].startswith(target + "/"):

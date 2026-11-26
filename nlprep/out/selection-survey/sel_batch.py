@@ -66,6 +66,15 @@ def main(argv=None):
             if digest(os.path.join(run, "selection.jsonl")) == before:
                 same += 1
     total["identical_twice"] = same if a.twice else None
+    # An empty run directory used to produce an all-zero summary and write it over
+    # the archived result; refuse instead of publishing zeros.
+    if total["papers"] == 0:
+        print("no paper was selected under %s; nothing written" % a.runs)
+        return 2
+    if total["papers"] < len(ids) // 2:
+        print("only %d of %d papers were selected; nothing written"
+              % (total["papers"], len(ids)))
+        return 2
     out = os.path.join(HERE, "select_100.json")
     json.dump(total, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(out, "a", encoding="utf-8").write("\n")

@@ -28,6 +28,7 @@ PAPERS = os.path.join(GTED, "nlprep", "out", "selection-survey", "papers.txt")
 OUT = os.path.join(GTED, "nlprep", "data", "selection_gold.jsonl")
 
 ITEM_RE = re.compile(r"^(.*?)/item\d+$")
+LABEL_RE = re.compile(r"^\s*(?:\((?:\w{1,4})\)|[A-Za-z0-9]{1,4}\.)\s+")
 CONV_RE = re.compile(r"^(Throughout|Henceforth|From now on|"
                      r"Unless otherwise stated)\b", re.I)
 KEEP = ("theorem", "lemma", "proposition", "corollary", "claim", "sublemma",
@@ -74,8 +75,14 @@ def main():
         items = []
         for unit in sorted({u for u in units if ITEM_RE.match(u or "")}):
             m = ITEM_RE.match(unit)
-            sids = sorted({x["sid"] for x in sents if x["unit"] == unit})
-            env = next(x["env"] for x in sents if x["unit"] == unit)
+            # The splitter numbers the lead-in before "(a)" as /itemN as well; a
+            # piece with no item label is the statement's own text, not an item.
+            sids = sorted({x["sid"] for x in sents
+                           if x["unit"] == unit and LABEL_RE.match(x["text"] or "")})
+            if not sids:
+                continue
+            env = next(x["env"] for x in sents
+                       if x["unit"] == unit and x["sid"] in sids)
             items.append({"unit": unit, "base": m.group(1), "sids": sids,
                           "env": env})
         kinds = {s["sid"]: ("formula" if s.get("content_kind") == "formula_only"
@@ -85,6 +92,45 @@ def main():
         unit_of = {s["sid"]: s["unit"] for s in sents}
         item_units = {it["unit"] for it in items}
         base_of = {it["base"]: it["unit"] for it in items}
+        # what a reference has to resolve to, by the same priority select.py
+        # uses: a kept statement -> its sentences; an item of one -> the item;
+        # a label -> the formula; anything else -> unresolved
+        prop_units = set(keep_units)
+        merged_items = set()
+        for unit in (u for u in units if ITEM_RE.match(u or "")):
+            base = ITEM_RE.match(unit).group(1)
+            # select.py merges an item unit whose own environment is a kept
+            # kind even when the paper has no base unit of its own
+            env = next(x["env"] for x in sents if x["unit"] == unit)
+            if base in keep_units or purpose(env):
+                prop_units.add(base)
+                merged_items.add(unit)
+        # a proposition's own text = the sentences of its unit and of its item
+        # units that carry no item label (the lead-in before "(a)")
+        def own_text(u):
+            for x in sents:
+                if x["unit"] == u or x["unit"].startswith(u + "/item"):
+                    if not LABEL_RE.match(x.get("text") or ""):
+                        return True
+            return False
+
+        own_sentences = {u: own_text(u) for u in prop_units}
+
+        def want_of(t):
+            # same priority as select.py's _carry: a proposition first, then a
+            # merged item unit, then any other unit of the paper, then a label
+            if t in prop_units:
+                return "unit" if own_sentences.get(t) else "item"
+            if t in merged_items:
+                return "item"
+            if any(u.startswith(t + "/") and u in merged_items for u in units):
+                return "item"
+            if t in units:
+                return "unit"
+            if t in labels or t in resolved:
+                return "formula"
+            return "unresolved"
+
         refs = []
         for s in sents:
             for fid in s.get("formulas") or []:
@@ -95,12 +141,8 @@ def main():
                     t = t.strip()
                     if not t:
                         continue
-                    refs.append({
-                        "sid": s["sid"], "ref": fid, "target": t,
-                        "unit": t in keep_units,
-                        "item": t in item_units,
-                        "base": t in base_of,
-                        "formula": t in labels or t in resolved})
+                    refs.append({"sid": s["sid"], "ref": fid, "target": t,
+                                 "want": want_of(t)})
         block_by_ref = {b.get("anchor_ref"): b for b in blocks}
         footnotes = []
         for s in sents:
@@ -120,19 +162,21 @@ def main():
             if not CONV_RE.search(t):
                 continue
             scope = None
-            if re.search(r"(in|throughout) this (the )?(paper|article|note)",
-                         t, re.I):
+            if re.search(r"\b(?:in|throughout|for)\s+(?:this|the)\s+"
+                         r"(?:paper|article|note|thesis|monograph)\b", t, re.I):
                 scope = []
-            elif re.search(r"(in|throughout) this (the )?"
-                           r"(section|subsection|chapter)", t, re.I):
+            elif re.search(r"\b(?:in|throughout|for)\s+(?:this|the)\s+"
+                           r"(?:section|subsection|chapter|paragraph)\b", t,
+                           re.I):
                 scope = s.get("section_scope") or []
             convs.append({"sid": s["sid"], "scope": scope})
         intro = [s["unit"] for s in sents
                  if "introduction" in (s.get("section") or "").lower()]
-        has_where = [s["sid"] for s in sents
-                     if re.search(r",\s*where\b", s.get("text") or "")
-                     and re.search(r"(?:MATH|REF)\d+",
-                                   (s.get("text") or "").split(", where", 1)[1])]
+        has_where = []
+        for s in sents:
+            parts = re.split(r",\s*where\b", s.get("text") or "", maxsplit=1)
+            if len(parts) == 2 and re.search(r"(?:MATH|REF)\d+", parts[1]):
+                has_where.append(s["sid"])
         rows.append({"paper": pid, "skipped": None, "items": items,
                      "kinds": kinds, "refs": refs, "footnotes": footnotes,
                      "conventions": convs, "intro": sorted(set(intro)),

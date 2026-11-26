@@ -5,7 +5,7 @@
 
 **一句话现状（2026-11-25 更新）**：切分层已与公开包同步（`check_splitter_sync.py`
 19 个文件逐字节一致），DepCCG 适配器把公式角色写进 `parses.jsonl`，`run_corpus` 有解析列，
-选句层 `select.py` 已实现；**11-25 深夜规则改为"只有确定无疑才机械判定，其余一律交 LLM"**（文档已改、代码待改），详见 §13。
+选句层 `select.py` 已实现，规则是"只有确定无疑才机械判定，其余一律交 LLM"；11-27 修完 11-26 夜核查的4 处错误与 2 处验收漏洞，`probe_select` 38 条、`run_all` 30/30，详见 §13 与 `SELECTION-PLAN.md` §8.5。
 
 **11-16 的旧数字**：四段能自动跑完、全语料收敛、判定可复现；20 篇抽样里**只有一个命令**
 既不在词表、TeX 也不认识，而且那是论文自己写错的名字（`\notequiv`）；公式角色的答案库
@@ -715,10 +715,11 @@ retainTokens   = messageBudget * retainRatio(0.16)                             =
 | 角色判定改为保守 | 机械 6,164/9,880（62.4%），精确率 95.8%；3,716 句交模型 | `ask_select_roles.py` |
 | 选句标准集 | 150 条，AI 复核（`by: AI`），可读版 `gold_review.md` | `data/selection_gold.jsonl` |
 
-| 选句规则改为"确定才机械" | 文档：`SELECTION-PLAN.md` §1.0（总原则与逐项划分）、规则 2/4/5/6/9、§2 的 `selection_llm_todo.json`；**代码未改** | 模拟：机械 184/184（100%），覆盖 53.0% |
+| 选句规则改为"确定才机械" | `SELECTION-PLAN.md` §1.0、规则 2/4/5/6/9、§2 的 `selection_llm_todo.json` | 100 篇：机械 4,301 句、待答 5,514 句 |
+| 选句代码核查与修复 | `SELECTION-PLAN.md` §8（11-26 夜问题清单）与 §8.5（11-27 修法与复验） | 结构标准集 3,720/3,720；两次运行 100/100 逐字节相同；`probe_select` 38 条、`run_all` 30/30 |
 
-**接着做什么**：按 `SELECTION-PLAN.md` §3.1 改 `select.py`、`ask_select_roles.py`（→ `ask_select.py`）、
-探针与打分脚本；然后问 LLM、人工抽检 40–50 条，最后进 `TREE-PLAN.md`。
+**接着做什么**：按 `SELECTION-PLAN.md` §8.5 之后的三步——问 LLM（`ask_select.py --answer`，13,046 道）、
+人工抽检 40–50 条把 `by: model` 变成可报的准确率、最后进 `TREE-PLAN.md`。
 
 ## 12. 已合并：`HANDOVER-log.md` 的要点（2026-11-20）
 

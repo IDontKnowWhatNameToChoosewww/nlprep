@@ -34,11 +34,16 @@ import pending_names as P  # noqa: E402
 BATCH = 12
 WORKERS = 8
 PROMPTS = {
-    "role": ("Each item is one sentence inside a mathematical statement. Say what it "
-             "does: premise (introduces an object/assumption: Let/Assume/Fix), leadin "
-             "(a bare Then announcing items), conclusion (the claim or an inference: "
-             "Then/Hence/It follows), continuation (an additional claim: Moreover/"
-             "Further/In particular), definition (defines the term), or abstain."),
+    # The role prompt deliberately names no trigger word: the mechanical rules
+    # already handle the unambiguous ones, and paraphrasing them here would ask
+    # the model to copy a guess instead of reading the statement.
+    "role": ("The item is one sentence of a mathematical statement; you get the whole "
+             "statement in order, with the target sentence marked. Say what the target "
+             "does: premise (introduces an object, notation or assumption the statement "
+             "then uses), leadin (announces the items that follow and asserts nothing "
+             "itself), conclusion (asserts the claim, or is the inference drawn from "
+             "the premises), continuation (adds a further claim to one already made), "
+             "definition (introduces the meaning of a term), or abstain."),
     "purpose": ("Each item is an environment from a paper. Say what it is: assertion, "
                 "definition, notation, setup, open (conjecture/question), drop (remark/"
                 "example/proof or no mathematical statement), or abstain."),
@@ -47,8 +52,9 @@ PROMPTS = {
                "abstain?"),
     "context": ("For each item say whether understanding the statement needs the "
                 "candidate sentence (need), not (not-needed), or abstain."),
-    "convention_scope": ("Say how far the convention applies: paper (whole paper), "
-                         "section (its section), from-here (this point on), or abstain."),
+    "convention_scope": ("Say how far the convention applies: paper (the whole "
+                         "paper), section (its whole section), from-here (only the "
+                         "rest of its section, from this sentence on), or abstain."),
     "restated": ("Two statements are compared. Are they the same statement (same), "
                  "different (different), or abstain?"),
 }
@@ -86,19 +92,22 @@ def evidence_for(item, by_sid, by_unit):
     out = {}
     if kind == "role":
         sids = ev.get("proposition") or []
-        shown = [S for S in sids]
+        targets = set(ev.get("item_sids") or [])
         out["purpose"] = ev.get("purpose")
-        out["why"] = ev.get("why")
-        if item.get("sid") in by_sid:
-            out["sentence"] = cut(by_sid[item["sid"]].get("text"))
-        ctx = []
-        for sid in shown:
-            if sid == item.get("sid"):
-                continue
+        # the model has to see the order: "continuation, but not the first
+        # sentence" and "announces the items that follow" are both positional
+        rows = []
+        for n, sid in enumerate(sids, 1):
             rec = by_sid.get(sid)
-            if rec:
-                ctx.append(cut(rec.get("text")))
-        out["statement_sentences"] = ctx[:6]
+            if not rec:
+                continue
+            rows.append({"n": n, "text": cut(rec.get("text"), 200),
+                         "target": sid == item.get("sid"),
+                         "item": sid in targets})
+        out["statement"] = rows[:10]
+        out["note"] = ("the statement, in order; \"target\" is the sentence to "
+                       "classify and \"item\" marks the numbered items it may "
+                       "announce")
     elif kind == "purpose":
         out["env"] = ev.get("env")
         out["unit"] = ev.get("unit")
@@ -115,16 +124,22 @@ def evidence_for(item, by_sid, by_unit):
         for key in ("inner", "outer"):
             recs = by_unit.get(ev.get(key) or "") or []
             if recs:
-                out[key + "_first"] = [cut(r.get("text")) for r in recs[:2]]
+                out[key] = {"env": recs[0].get("env"),
+                            "section": recs[0].get("section"),
+                            "sentences": [cut(r.get("text")) for r in recs[:4]]}
     elif kind == "convention_scope":
         sid = ev.get("sentence")
         if sid in by_sid:
-            out["sentence"] = cut(by_sid[sid].get("text"))
+            rec = by_sid[sid]
+            out["sentence"] = cut(rec.get("text"))
+            out["section"] = rec.get("section")
     elif kind == "restated":
         for key in ("statement", "later"):
             recs = by_unit.get(ev.get(key) or "") or []
             if recs:
-                out[key + "_first"] = [cut(r.get("text")) for r in recs[:2]]
+                out[key] = {"env": recs[0].get("env"),
+                            "section": recs[0].get("section"),
+                            "sentences": [cut(r.get("text")) for r in recs[:4]]}
     return out
 
 
@@ -176,6 +191,12 @@ def main(argv=None):
                             "--run", a.run, "--answers", ans_path],
                            capture_output=True, text=True)
         print(r.stdout.strip() or r.stderr[-400:])
+        if r.returncode == 0:
+            left = (load(todo_path, {}) or {}).get("items") or []
+            if left:
+                # answers can open new questions (a purpose answer turns one unit
+                # into several statements, which then need role answers)
+                print("%d questions are still open; run --answer again" % len(left))
         return r.returncode
 
     cfg = P.backend_config(a.backend)

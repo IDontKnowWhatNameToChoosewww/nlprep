@@ -123,6 +123,24 @@ sents = [
          "theorem", formulas=("MATH8",)),
     sent("s16", "The main theorem shows that MATH8 is true.", "thm:later",
          "theorem", formulas=("MATH8",), section="2 Results"),
+    # the splitter numbers the lead-in before "(a)" as /item1 too:
+    sent("s17", "Let MATH9 be given.", "thm:c/item1", "theorem",
+         formulas=("MATH9",)),
+    sent("s18", "Then", "thm:c/item1", "theorem"),
+    sent("s19", "(a) MATH10 holds.", "thm:c/item2", "theorem",
+         formulas=("MATH10",)),
+    # a convention that names the whole paper in words
+    sent("s20", "Throughout the paper, MATH11 is fixed.", "prose#5", "prose"),
+    # one introduction statement restated twice in the body
+    sent("s21", "Every compact set is closed and bounded.", "thm:r", "theorem",
+         formulas=("MATH12",)),
+    sent("s22", "Every compact set is closed and bounded.", "thm:r2",
+         "theorem", formulas=("MATH12",), section="3 Results"),
+    sent("s23", "Every compact set is closed and bounded.", "thm:r3",
+         "theorem", formulas=("MATH12",), section="4 Results"),
+    # ",where" without the space must not raise
+    sent("s24", "The value MATH13 is the sum,where MATH14 is fixed.",
+         "thm:w", "theorem", formulas=("MATH13", "MATH14")),
 ]
 forms = [
     formula("MATH1", "display", label="eq:1"),
@@ -135,6 +153,9 @@ forms = [
     formula("REF4", "ref", "ref", "eq:1"),
     formula("REF5", "ref", "ref", "no:such"),
     formula("REF6", "ref", "content"),
+    formula("MATH9", "display"), formula("MATH10", "display"),
+    formula("MATH11", "inline"), formula("MATH12", "display"),
+    formula("MATH13", "inline"), formula("MATH14", "inline"),
 ]
 blocks = [{"id": "content1", "kind": "footnote", "status": "parsed",
            "anchor_ref": "REF6", "raw": "\\footnote{a note}"}]
@@ -197,6 +218,32 @@ check("14. an unknown target is recorded",
 check("15. a parsed footnote is carried",
       by_id["thm:b"]["footnotes"] == [{"ref": "REF6", "block": "content1"}],
       str(by_id["thm:b"]["footnotes"]))
+
+# ---- the four fixes of the 11-27 review --------------------------------
+check("17. a lead-in inside /item1 is not an item",
+      [it["unit"] for it in by_id["thm:c"]["items"]] == ["thm:c/item2"]
+      and {x["sid"] for x in by_id["thm:c"]["sentences"]} == {"s17", "s18"},
+      str(by_id["thm:c"])[:180])
+roles2 = {x["sid"]: x.get("role") for p in rows for x in p["sentences"]}
+check("18. the premise and the Then of that lead-in get roles",
+      roles2.get("s17") == "premise" and roles2.get("s18") == "leadin",
+      str({k: roles2.get(k) for k in ("s17", "s18")}))
+check("19. 'throughout the paper' needs no scope question",
+      any(c["sid"] == "s20" and c["by"] == "rule" and c["scope"] == []
+          for p in rows for c in p["conventions"])
+      and not any(it["kind"] == "convention_scope" and it["sid"] == "s20"
+                  for it in todo),
+      str([c["sid"] for p in rows for c in p["conventions"]]))
+intro_q = [it for it in todo if it["kind"] == "restated"
+           and it["evidence"].get("statement") == "thm:r"]
+check("20. one restatement with two candidates is two questions",
+      len(intro_q) == 2 and len({it["id"] for it in intro_q}) == 2,
+      str([(it["id"], it["evidence"].get("later")) for it in intro_q]))
+check("21. ',where' without a space does not raise",
+      r.returncode == 0
+      and [x.get("has_where") for p in rows for x in p["sentences"]
+           if x["sid"] == "s24"],
+      (r.returncode, r.stderr[-160:]))
 
 # determinism
 before = open(os.path.join(run1, "selection.jsonl"), "rb").read()

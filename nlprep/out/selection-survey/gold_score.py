@@ -35,6 +35,18 @@ def main(argv=None):
     ap.add_argument("--answers", default=None)
     a = ap.parse_args(argv)
     gold = load(GOLD)
+    # A run directory with nothing in it used to pass every negative check
+    # ("never selected") vacuously and then overwrite the archived result.
+    if not os.path.isdir(a.runs):
+        print("no run directory: %s" % a.runs)
+        return 2
+    missing = [g["paper"] for g in gold if not g.get("skipped")
+               and not os.path.exists(os.path.join(a.runs, g["paper"],
+                                                   "sentences.jsonl"))]
+    if missing:
+        print("%d papers have no sentences.jsonl under %s (e.g. %s); run sel_run.py first"
+              % (len(missing), a.runs, ", ".join(missing[:3])))
+        return 2
     stats = {}
     fails = []
 
@@ -95,16 +107,16 @@ def main(argv=None):
                     if c.get("ref") == ref["ref"] and c.get("target") == ref["target"]:
                         hit = c
             target = ref["target"]
-            if ref.get("unit") and target in by_id:
-                want = "unit"
-            elif (ref.get("item") or ref.get("base")) and any(
-                    it["unit"] == target or it["unit"].startswith(target + "/")
-                    for r in rows for it in r.get("items") or []):
-                want = "item"
-            elif ref.get("formula"):
-                want = "formula"
-            else:
-                want = "unresolved"
+            want = ref.get("want")
+            if want is None:                      # older gold file
+                if ref.get("item") or ref.get("base"):
+                    want = "item"
+                elif ref.get("unit"):
+                    want = "unit"
+                elif ref.get("formula"):
+                    want = "formula"
+                else:
+                    want = "unresolved"
             if want == "unresolved":
                 bump("ref-unresolved", hit is None,
                      "%s %s %s" % (pid, ref["sid"], target))
@@ -130,15 +142,16 @@ def main(argv=None):
                 bump("convention-asked", asked and not attached,
                      "%s %s" % (pid, c["sid"]))
             else:
-                bumped = False
-                for r in rows:
-                    scope = r.get("section_scope") or []
-                    if list(c["scope"]) == list(scope)[:len(c["scope"])] and \
-                            any(c["sid"] == x.get("sid")
-                                for x in r.get("conventions") or []):
-                        bumped = True
-                bump("convention", bumped or not rows,
-                     "%s %s" % (pid, c["sid"]))
+                # only propositions whose scope falls inside the convention's
+                # scope must carry it; when none does, the check is vacuous
+                inside = [r for r in rows
+                          if list(c["scope"])
+                          == list(r.get("section_scope") or [])[:len(c["scope"])]]
+                bumped = all(any(c["sid"] == x.get("sid")
+                                 for x in r.get("conventions") or [])
+                             for r in inside)
+                bump("convention", bumped, "%s %s inside=%d"
+                     % (pid, c["sid"], len(inside)))
         # 6. introduction flag
         for unit in g.get("intro") or []:
             if unit in by_id:

@@ -1,17 +1,17 @@
 {
  "convention": {
-  "checked": 31,
-  "ok": 31,
+  "checked": 49,
+  "ok": 49,
   "rate": 1.0
  },
  "convention-asked": {
-  "checked": 76,
-  "ok": 76,
+  "checked": 58,
+  "ok": 58,
   "rate": 1.0
  },
  "has_where": {
-  "checked": 293,
-  "ok": 293,
+  "checked": 337,
+  "ok": 337,
   "rate": 1.0
  },
  "intro": {
@@ -20,50 +20,50 @@
   "rate": 1.0
  },
  "item": {
-  "checked": 2133,
-  "ok": 2133,
+  "checked": 1237,
+  "ok": 1237,
   "rate": 1.0
  },
  "item-asked": {
-  "checked": 28,
-  "ok": 28,
+  "checked": 20,
+  "ok": 20,
   "rate": 1.0
  },
  "item-dropped": {
-  "checked": 528,
-  "ok": 528,
+  "checked": 207,
+  "ok": 207,
   "rate": 1.0
  },
  "kind": {
-  "checked": 48,
-  "ok": 48,
+  "checked": 75,
+  "ok": 75,
   "rate": 1.0
  },
  "kind-not-selected": {
-  "checked": 548,
-  "ok": 548,
+  "checked": 521,
+  "ok": 521,
   "rate": 1.0
  },
  "ref": {
-  "checked": 684,
-  "ok": 684,
+  "checked": 797,
+  "ok": 797,
   "rate": 1.0
  },
  "ref-unresolved": {
-  "checked": 81,
-  "ok": 81,
+  "checked": 98,
+  "ok": 98,
   "rate": 1.0
  },
  "all": {
-  "checked": 4771,
-  "ok": 4771,
+  "checked": 3720,
+  "ok": 3720,
   "rate": 1.0
  },
  "hundred": {
   "propositions": 3697,
-  "llm_pending": 9690,
-  "roles_pending": 3243,
-  "identical_twice": 100,
+  "llm_pending": 13046,
+  "roles_pending": 5514,
+  "identical_twice": null,
   "skipped": 5
  }
 }

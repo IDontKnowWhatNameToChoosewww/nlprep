@@ -1,13 +1,13 @@
 {
  "papers": 100,
  "propositions": 3697,
- "items": 2133,
+ "items": 1237,
  "footnotes": 35,
- "unresolved_refs": 114,
+ "unresolved_refs": 104,
  "cites": 136,
  "skipped": 5,
- "roles_pending": 4391,
- "llm_pending": 10721,
+ "roles_pending": 5514,
+ "llm_pending": 13046,
  "purposes": {
   "assertion": 3048,
   "open": 52,
@@ -16,34 +16,34 @@
   "setup": 11
  },
  "roles": {
-  "premise": 1984,
-  "item": 2937,
-  "continuation": 249,
-  "formula": 47,
-  "definition": 189,
-  "conclusion": 17,
-  "reference": 1
+  "premise": 2354,
+  "item": 1238,
+  "definition": 231,
+  "leadin": 78,
+  "continuation": 305,
+  "formula": 71,
+  "conclusion": 20,
+  "reference": 4
  },
  "carried": {
-  "formula": 438,
-  "item": 96,
-  "unit": 290
+  "unit": 396,
+  "formula": 438
  },
  "ledger": {
-  "select:no-purpose": 65,
-  "select:role-pending": 4391,
-  "select:ref-unresolved": 114,
+  "select:no-purpose": 59,
+  "select:role-pending": 5514,
+  "select:ref-unresolved": 104,
   "select:paper-pending": 5,
   "select:self-enclosed": 53,
   "select:llm-pending": 94
  },
  "questions": {
-  "purpose": 42,
-  "role": 4391,
-  "context": 6106,
-  "restated": 105,
-  "convention_scope": 76,
+  "purpose": 59,
+  "role": 5514,
+  "context": 7157,
+  "restated": 257,
+  "convention_scope": 58,
   "nested": 1
  },
- "identical_twice": null
+ "identical_twice": 100
 }
