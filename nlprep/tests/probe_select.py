@@ -72,6 +72,30 @@ def run(path, answers=None):
     return r, rows, todo.get("items") or [], meta
 
 
+# ---- the table drives certain_role -------------------------------------
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("select_rules", SCRIPT)
+_S = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_S)
+
+
+def _role(text, purpose="assertion", nxt_item=False, first=False):
+    return _S.certain_role({"text": text, "content_kind": "prose"}, purpose,
+                           nxt_item, first)[0]
+
+
+_t = [("Hence MATH1 holds.", "assertion", False, False, "conclusion"),
+      ("Then MATH1 holds.", "assertion", False, False, None),
+      ("Let G be a group.", "assertion", False, False, "premise"),
+      ("We say X is compact.", "assertion", False, False, None),
+      ("We say X is compact.", "definition", False, False, "definition"),
+      ("Moreover X is open.", "assertion", False, True, None),
+      ("Hence X is open.", "assertion", True, False, None),
+      ("Let X be a set if Y.", "assertion", False, False, None)]
+for text, purpose, nxt, first, want in _t:
+    got = _role(text, purpose, nxt, first)
+    check("table role %-28r -> %s" % (text[:26], want), got == want, repr(got))
+
 tmp = "/tmp/probe_select"
 shutil.rmtree(tmp, ignore_errors=True)
 os.makedirs(tmp)

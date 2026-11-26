@@ -105,7 +105,13 @@ def role_markers():
 
 
 def certain_role(sent, purpose_name, nxt_is_item, is_first):
-    """Rule 4: structural facts, then the certain markers of the table."""
+    """Rule 4: structural facts, then the certain markers of the table.
+
+    The table is data/selection_markers.json; only certainty:certain role markers
+    are used, and their conditions are applied here (a definition only in a
+    definition unit, a continuation not first, a conclusion not directly before
+    the items it would announce, a premise without if/then/unless/whenever).
+    """
     kind = sent.get("content_kind")
     if kind == "formula_only":
         return "formula", None
@@ -125,6 +131,11 @@ def certain_role(sent, purpose_name, nxt_is_item, is_first):
             if purpose_name == "definition":
                 continue
         if mkind == "continuation" and is_first:
+            continue
+        if mkind == "conclusion" and nxt_is_item:
+            # the table's condition: "后面不是紧跟条目"; an announcement ending
+            # in a colon was already taken as a leadin above, anything else is
+            # ambiguous and becomes a question
             continue
         if mkind == "premise" and re.search(
                 r"\b(if|then|unless|whenever)\b", low):
