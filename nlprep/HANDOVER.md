@@ -709,7 +709,8 @@ retainTokens   = messageBudget * retainRatio(0.16)                             =
 | 切分层与公开包同步 | 19 个文件逐字节一致 | `scripts/check_splitter_sync.py` |
 | DepCCG B 方案：公式角色进解析结果 | `sem: {token: clause}`、`role_unsure`、`roles_source` | `DEPCCG-STATUS.md` §3.5；danmark 前 40 句 9 条带 `sem` |
 | `run_corpus` 解析列 | 解析率、叶子一致率、根范畴分布 | 40/1427 句、叶子 40/40、根 `S[dcl] 37 / NP 3` |
-| 选句层 `select.py` | 规则 1–10；100 篇 3,711 命题、2,141 条目 | `SELECTION-PLAN.md` §6.5 |
+| 选句层 `select.py` | 规则 1–10；100 篇 3,711 命题、2,141 条目；角色只判确定无疑的，其余 4,391 句出题 | `SELECTION-PLAN.md` §6.5 |
+| 关键词表 | 135 条（41 certain / 94 candidate），已接进 `select.py`；5,614 篇普查、S4 0 反例、S5 41 条全过 | `SELECTION-PLAN.md` §4.2 |
 | 角色判定改为保守 | 机械 6,164/9,880（62.4%），精确率 95.8%；3,716 句交模型 | `ask_select_roles.py` |
 | 选句标准集 | 150 条，AI 复核（`by: AI`），可读版 `gold_review.md` | `data/selection_gold.jsonl` |
 

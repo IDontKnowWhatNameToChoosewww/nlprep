@@ -389,7 +389,7 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 
 字段：`kind`（`premise`/`conclusion`/`continuation`/`leadin`/`definition`/`convention`/`context`）、
 `position`（`initial`/`any`/`whole`）、`certainty`（`certain` = 产物里没有反例，`candidate` = 有覆盖但两可）。
-**134 条：44 certain，90 candidate。**（2026-11-26 全语料普查后按统一标准去留，见 §4.2.3）
+**135 条：41 certain，94 candidate。**（2026-11-26 全语料普查 + 统一标准 + S5 后定稿，见 §4.2.6）
 
 ### 4.2.1 全语料数字（5,614 篇）
 
@@ -437,7 +437,7 @@ candidate 再多覆盖约 14 个百分点。全语料的 48.6% 是"任一关键�
 | 保留 certain（S4 通过，S5 待量） | **66** |
 | 保留 candidate | **68** |
 | 丢弃 | **383**（虚词组合、以虚词结尾、含公式占位符、无角色映射） |
-| 合计在表 | **134** |
+| 合计在表 | **134**（当时；最终 135，见 §4.2.6） |
 
 丢弃的例子：`then the`（以虚词结尾）、`let math be`（含公式占位符）、`such that`/`so that`
 （从句连接，不标记命题角色）、`the`/`we`/`in`/`for`/`this`（虚词/代词）。
@@ -457,7 +457,7 @@ S4：600 篇、137,194 个适用匹配、**0 反例**。
 | 低于阈值，降为 candidate | **22** |
 | 样本不足（<10） | 4 |
 
-于是 certain 从 66 降到 **44**，candidate 升到 **90**（表 134 条）。降级的 22 条里有几类是
+于是 certain 从 66 降到 **44**，candidate 升到 **90**（表 134 条；之后补样、提升、删不可量的，最终见 §4.2.6）。降级的 22 条里有几类是
 **规则本身的问题**，不只是词的问题：
 
 | 词 | 精确率 | 说明 |
@@ -516,7 +516,27 @@ S5 换问题（"这句是否引入后文要用的记号/对象/定义？"、"是
 
 **代价**：100 篇上机械判定的结论句从 1,103 降到 **17**（`Then`/`Thus`/`Therefore` 都被 S5 降为
 candidate，不再机械判），角色题从 3,243 升到 **4,391**，总题量 9,690 → **10,838**。这是
-"只判确定无疑"的直接结果，不是 bug。S5 的数字是**模型判的**（`by: model`），不是人工；人工抽检后才能当准确率。
+"只判确定无疑"的直接结果，不是 bug。
+
+**最终状态（2026-11-26 夜）**：表 **135 条 = 41 certain + 94 candidate**；
+S4 审计 119 条有适用匹配、0 反例；S5 ≥95% 41 条；**五层全过 41 条**；
+量不出来的 18 条（16 条宣布句 + 2 条样本不足）已删除。
+
+### 4.2.7 复现与工作区（2026-11-26 清理后）
+
+| 目的 | 脚本 |
+|:--|:--|
+| 抽样 | `markers_sample_all.py`（全语料 id）、`markers_sample3.py`（300 篇） |
+| 候选普查 | `markers_inventory.py`（全语料）、`inventory_report.py`（出清单） |
+| 关键词统计 | `markers_stream.py`（全语料）、`markers_report_state.py`（出报告） |
+| 结构审计 | `markers_audit_stream.py`、`markers_audit_report.py` |
+| 去留/复核 | `unified_clean.py`、`markers_unified.py`、`unified_md.py`、`markers_expand.py` |
+| S5 | `s5_sample.py`、`s5_ask2.py`/`s5_ask3.py`、`s5_score.py`/`s5_score2.py`、`s5_report_final.py` |
+| 选句 | `sel_run.py`、`sel_batch.py`、`select.py` |
+| 结构标准集 | `gold_certain.py`、`gold_score.py` |
+
+工作区约定：运行目录 `nlprep/out/run-store`、进度 `*_state.json` 都**不进仓库**（已 gitignore），
+每次跑完清理；本轮清理删掉了 250 MB 中间状态、12 个被取代的脚本和所有 `__pycache__`。S5 的数字是**模型判的**（`by: model`），不是人工；人工抽检后才能当准确率。
 
 ### 4.2.2 统一检查：certain 词的结构反例（600 篇）
 
