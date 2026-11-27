@@ -161,9 +161,10 @@ python3 out/prose-survey/prose_survey.py report    # -> prose_survey.json
 | 5%–20% | — | 不适用 |
 | **> 20%** | **49.3%** | **倾向**给每个正文段落出一道 `paragraph` 题，并把"正文段落已判过的比例"列为验收指标 |
 
-**为什么是"暂定"**：49.3% 是模型判的；§4 第 2 步的人工 40 段核验还没做（见 §8.2）。按 §4 第 3 步，
-`keep` 一致率不足 80% 就以人工为准、样本扩到 100 段再定。一致率够了，`SELECTION-PLAN.md` §6.7 才把
-"倾向"改成"决定"。
+**人工 40 段已核验（2026-11-27）**：`keep` 一致率 **71.8%**（去掉双方 abstain 为 73.7%），
+`kind` 一致率 **46.2%**——按 §4 第 3 步，**低于 80% 的线，以人工为准，样本扩到 100 段**（见 §8.2）。
+所以模型那个 49.3% 不采用；人工 40 段自己的 `keep: yes` 句数是 **95/103 = 92.2%**，
+比模型高得多（模型在 40 段上只判了 27/40 段 yes）。
 
 补充：`assertion` 在 `keep: yes` 里占 369/1,097 = **33.6%**（不是多数，但足够大），
 按 §6 要"另议正文结论是否升格为命题"——这改变建树输入，不在本次调研内；在升格决定之前，
@@ -178,12 +179,24 @@ python3 out/prose-survey/prose_survey.py report    # -> prose_survey.json
 | 项 | 状态 |
 |:--|:--|
 | 模型标注 | ✅ 2,051 段，`kind`+`keep` |
-| 人工 40 段 | ⏳ 样本已生成：`out/prose-survey/prose_human_sample.md`（固定种子 20261127，不含模型答案） |
-| 一致率 | ❌ 未量；量出来之前，上面的 49.3% 只能当"模型认为"的数字 |
+| 人工 40 段 | ✅ 已标（`prose_human_sample.csv`），与模型比：**keep 71.8%、kind 46.2%** |
+| 一致率结论 | `keep` < 80% → **以人工为准**，样本扩到 100 段（`prose_human_sample100.csv`：40 已标 + 60 待标） |
 
-人工样本按 §4 第 2 步标注后，替换 §8 的表并重算一致率；若 `keep` 一致率 < 80%，
-以人工 40 段为准并把人工样本扩到 100 段。
+人工 40 段与模型的分歧不是随机的：
 
-**这一步不能由模型代标**：样本文件里 `kind`、`keep` 两栏留空就是为了让人独立填，填完再和
-`out/prose-survey/prose_answers.json` 的模型答案对比。在那之前，§8 的所有数字都只能读作
-"模型认为"。
+| 分歧 | 数量 | 说明 |
+|:--|--:|:--|
+| 人 `yes` / 模型 `no` | 8 | 模型**少保留**，主要漏掉定义/约定式段落 |
+| 人 `no` / 模型 `yes` | 2 | 模型多保留 |
+| `kind` 不一致 | 21/39 | 模型把 `navigation` 判成 `argument`/`assertion`，把 `assertion` 判成 `definition`/`setup` |
+
+人工 40 段的构成：`keep: yes` **33/40 段（82.5%）**，句数 **95/103 = 92.2%**；
+按 kind：assertion 12、definition 8、navigation 9、argument 7、setup 3、other 1。
+（`argument` 7 段全部 `keep: yes`；`navigation` 9 段里 3 段 yes、6 段 no。）
+
+`kind` 只有 46% 一致，说明"这一段主要做什么"的边界本身需要更明确的定义；扩到 100 段时会
+在填表说明里补一条：**只做推导/计算、没有引入记号也没有陈述结论的段落，`keep=no`**。
+
+扩样表：`out/prose-survey/prose_human_sample100.csv`（前 40 行已标、后 60 行待标），
+桌面副本 `prose-human-100/`。填完运行 `prose_agreement.py --csv prose_human_sample100.csv`；
+100 段结果出来之前，`paragraph` 题不实现。

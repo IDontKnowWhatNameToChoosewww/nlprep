@@ -7,6 +7,7 @@ Reads prose_human_sample.csv (kind/keep columns filled) and prose_answers.json;
 prints the agreement on keep and on kind separately, writes prose_agreement.json,
 and lists disagreements.  Rows left empty are reported as unfilled.
 """
+import argparse
 import csv
 import json
 import os
@@ -19,9 +20,13 @@ KINDS = ("definition", "assertion", "setup", "argument", "navigation", "other")
 KEEPS = ("yes", "no", "abstain")
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--csv", default=os.path.basename(CSV))
+    a = ap.parse_args(argv)
+    path = os.path.join(HERE, a.csv)
     answers = json.load(open(ANSWERS, encoding="utf-8"))
-    rows = list(csv.DictReader(open(CSV, encoding="utf-8")))
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
     filled = [r for r in rows
               if r["kind"].strip() in KINDS and r["keep"].strip() in KEEPS]
     unpicked = [r["id"] for r in rows
@@ -53,6 +58,7 @@ def main():
             if r["keep"].strip() != a["keep"]
             or r["kind"].strip() != a["kind"]],
     }
+    out["csv"] = os.path.basename(path)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps({k: out[k] for k in
                       ("rows", "filled", "compared", "keep_agreement",
