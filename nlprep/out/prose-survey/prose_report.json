@@ -1,0 +1,140 @@
+{
+ "papers": 20,
+ "prose_paragraphs": 2589,
+ "untouched_paragraphs": 2094,
+ "untouched_share": 80.9,
+ "untouched_sentences": 5441,
+ "answered": 2048,
+ "keep_paragraphs": 1097,
+ "drop_paragraphs": 951,
+ "abstain_paragraphs": 46,
+ "keep_sentences": 2680,
+ "drop_sentences": 2681,
+ "abstain_sentences": 80,
+ "keep_sentence_share": 49.3,
+ "kinds": {
+  "definition": 497,
+  "setup": 203,
+  "navigation": 247,
+  "assertion": 374,
+  "argument": 637,
+  "other": 93
+ },
+ "keep_by_kind": {
+  "definition": 497,
+  "setup": 202,
+  "assertion": 369,
+  "argument": 29
+ },
+ "keep_features": {
+  "in_introduction": 162,
+  "has_def_words": 202,
+  "has_define_formula": 75,
+  "ctx_trigger_initial": 83,
+  "after_last_statement": 26
+ },
+ "keep_papers": {
+  "0708.2512": 38,
+  "1502.01141": 24,
+  "1511.02418": 178,
+  "1609.02468": 13,
+  "1703.07443": 40,
+  "1708.05648": 37,
+  "1802.02089": 36,
+  "1808.01468": 26,
+  "1901.04848": 98,
+  "1905.12404": 129,
+  "1912.05938": 192,
+  "2006.04872": 93,
+  "2011.07716": 16,
+  "2103.15360": 13,
+  "2110.07080": 39,
+  "2206.12386": 21,
+  "2302.09603": 25,
+  "2307.14871": 17,
+  "2402.19174": 30,
+  "2410.11622": 32
+ },
+ "examples": {
+  "definition": [
+   {
+    "paper": "0708.2512",
+    "unit": "prose#1",
+    "section": "",
+    "text": "We consider the family MATH1 of affine conjugacy classes of polynomial maps of one complex variable with degree MATH2, and study the map MATH3 which maps each MATH4 to the set of fixed-point multipliers of MATH5. We show"
+   },
+   {
+    "paper": "0708.2512",
+    "unit": "prose#8",
+    "section": "Introduction",
+    "text": "Here, we denote the cardinality of a set MATH49 by MATH50. Similar results for rational maps are given by Milnor in REF9 and REF10."
+   },
+   {
+    "paper": "0708.2512",
+    "unit": "prose#9",
+    "section": "Introduction",
+    "text": "Based on the results above, this paper provides an algorithm for counting the number of elements of each fiber MATH51 for all MATH52 and for all MATH53 except when MATH54 for some MATH55. In practice, for each MATH56 wit"
+   }
+  ],
+  "setup": [
+   {
+    "paper": "0708.2512",
+    "unit": "prose#3",
+    "section": "Introduction",
+    "text": "Since multipliers of fixed points have played a central role in the study of the complex dynamics, it is natural to ask to what extent fixed-point multipliers of MATH23 determine the original map MATH24. For polynomial m"
+   },
+   {
+    "paper": "0708.2512",
+    "unit": "prose#16",
+    "section": "Introduction",
+    "text": "We have three main theorems in this paper. The rest of Introduction is devoted to state Main Theorems REF31, REF32 and REF33. To state them explicitly, we fix our notation first."
+   },
+   {
+    "paper": "0708.2512",
+    "unit": "prose#59",
+    "section": "Another expression of the set \\Phi_d^{-1}(\\bar{\\lambda})",
+    "text": "In this section we start proving the main theorems. In the rest of this paper, we always assume that MATH558 is a natural number with MATH559."
+   }
+  ],
+  "assertion": [
+   {
+    "paper": "0708.2512",
+    "unit": "prose#12",
+    "section": "Introduction",
+    "text": "Regarding the moduli space of rational maps, let us recall an important result of McMullen REF21. He investigated the map MATH72 which maps each Möbius conjugacy class of rational maps of MATH73 of degree MATH74 to the s"
+   },
+   {
+    "paper": "0708.2512",
+    "unit": "prose#13",
+    "section": "Introduction",
+    "text": "It is not hard to see that MATH84 is an embedding, and in fact maps MATH85 isomorphically onto a hyperplane in MATH86 (see REF22). However by looking at (flexible or rigid) Lattès examples, we can no longer expect MATH87"
+   },
+   {
+    "paper": "0708.2512",
+    "unit": "prose#23",
+    "section": "Introduction",
+    "text": "We now state the first main theorem in this paper."
+   }
+  ],
+  "argument": [
+   {
+    "paper": "0708.2512",
+    "unit": "prose#213",
+    "section": "Proof of Theorem thm.B",
+    "text": "On the basis of Propositions REF411 and REF412, we prove the following:"
+   },
+   {
+    "paper": "1511.02418",
+    "unit": "prose#117",
+    "section": "Refining the Hodge-Tate period map > Hodge cycles and torsors",
+    "text": "Since MATH778 is independent of the choice of symplectic embedding, so is MATH779. This MATH780-torsor corresponds to trivializing the graded pieces of the Hodge filtration on MATH781 individually. By the Tannakian forma"
+   },
+   {
+    "paper": "1609.02468",
+    "unit": "prose#23",
+    "section": "Preliminaries",
+    "text": "Due to Lemma REF74, to prove Theorem REF75 it suffices to construct a solution with a bounded MATH159 and MATH160 (and then to address uniqueness). For this purpose, it will be more convenient for us to work in the MATH1"
+   }
+  ]
+ }
+}
