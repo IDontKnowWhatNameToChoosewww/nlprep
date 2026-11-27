@@ -1,26 +1,23 @@
 {
  "papers": 100,
  "prose_candidates": 9498,
- "prose_kept": 6040,
- "prose_pending": 299,
- "judged_share": 96.9,
- "kept_share": 63.6,
- "kept_sentences": 15873,
+ "prose_kept": 6252,
+ "prose_pending": 0,
+ "judged_share": 100.0,
+ "kept_share": 65.8,
+ "kept_sentences": 16385,
  "kept_kinds": {
-  "setup": 1162,
-  "definition": 1577,
-  "assertion": 1238,
-  "argument": 2044,
+  "setup": 1207,
+  "definition": 1631,
+  "assertion": 1284,
+  "argument": 2111,
   "navigation": 15,
   "other": 4
  },
  "questions_left": {
-  "role": 237,
-  "restated": 69,
-  "context": 9308,
-  "convention_scope": 2,
-  "paragraph": 299,
-  "nested": 4
+  "restated": 42,
+  "context": 49,
+  "role": 15
  },
- "context_needed_from_paragraphs": 1073
+ "context_needed_from_paragraphs": 2254
 }
