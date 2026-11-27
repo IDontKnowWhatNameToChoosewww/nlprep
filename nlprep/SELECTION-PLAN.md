@@ -693,6 +693,7 @@ danmark 的列表条目经过 latex2nl 后**标签被剥掉**（"For MATH114, th
 | 引用闭包完整性 | `carried` 的目标都能在产物里找到：**必须 100%**，否则是程序错 |
 | 确定性 | 同一篇跑两次，`selection.jsonl` 逐字节相同 |
 | 覆盖 | 100 篇上：跳过的论文数、`select:no-purpose` 数、`select:no-role` 句数、`select:ref-unresolved` 数 |
+| 正文段落已判比例 | 没被选句碰到的正文段落里，已出 `paragraph` 题并答过的比例；实现后进验收 |
 
 ---
 
@@ -765,6 +766,38 @@ danmark 的列表条目经过 latex2nl 后**标签被剥掉**（"For MATH114, th
 #**`other` 占 2,127 句（约 21%）**，是目前最大的一块；§4 的标准集应优先标这一批。
 `no-purpose` 的 38 个单元里 `main` 23、`step` 6、`rewriting` 5，其余 4 个——`caption`
 不再进待办（浮动体的说明文字由内容块带，不作为命题）。
+
+## 6.7 正文段落入口：调研结论（2026-11-27，按 `PROSE-SURVEY.md`）
+
+**调研已跑完**（模型标注，人工 40 段待做；详见 `PROSE-SURVEY.md` §8）：
+
+| 项 | 值 |
+|:--|--:|
+| 样本 | 20 篇，2,589 个正文/条目段落 |
+| 选句没碰到 | **2,094 段（80.9%）**，5,441 句 |
+| 模型判 `keep: yes` | **1,097 段（52.4%）**，**2,680 / 5,441 句 = 49.3%** |
+| 构成 | definition 497、assertion 369、setup 202、argument 29 |
+
+按 `PROSE-SURVEY.md` §6 事先定的规则，**49.3% > 20%**，所以：
+
+**决定：给每个没被选句碰到的正文段落出一道 `paragraph` 题；"正文段落已判过的比例"进验收指标。**
+
+**设计（尚未实现，写在这里避免走样）**：
+
+| 项 | 取值 |
+|:--|:--|
+| 出题对象 | `env` 是 `prose`/`item`、且全部句子都不在 `selection.jsonl` 任何位置的单元；整段全是 `formula_only`/`reference_only` 的不出 |
+| 题 | `kind: paragraph`，一段一题，证据给段落原文（`MATHn` 占位）和所在节标题，**不给机械特征**（避免锚定） |
+| 选项 | `keep-definition` / `keep-assertion` / `keep-setup` / `keep-argument` / `keep-navigation` / `keep-other` / `drop` / `abstain`（一个选项同时编码 kind 与 keep，避免两问） |
+| 答案落点 | `keep-*` → 段落以对应 `purpose` 进 `selection.jsonl`（`kind` 记在 `paragraph_kind`）；`drop` → 只记一笔账；`abstain` → 保持 open |
+| 记账 | `select:paragraph-pending`（已登记 kinds 表，gate none） |
+| 验收 | 上表"正文段落已判比例"；正文段落全部答过之前，语料导出要能区分"没问"与"问了说不要" |
+
+`keep: yes` 里 `assertion` 占 33.6%——**要不要把正文结论升格成命题**是另一个决定（改变建树输入），
+本次调研不回答，等 `paragraph` 题实现后按实际数据另议。
+
+**实现顺序**：先接 `paragraph` 题（出题、答题、回填、账本），再在 100 篇上量"正文段落已判比例"，
+最后才谈升格。
 
 ## 7. 与其它文档的关系
 

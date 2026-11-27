@@ -712,6 +712,7 @@ retainTokens   = messageBudget * retainRatio(0.16)                             =
 | 选句层 `selection.py` | 规则 1–10；100 篇 3,711 命题、2,141 条目；角色只判确定无疑的，其余 4,391 句出题 | `SELECTION-PLAN.md` §6.5 |
 | 关键词表 | 135 条（41 certain / 94 candidate），已接进 `selection.py`；5,614 篇普查、S4 0 反例、S5 41 条全过 | `SELECTION-PLAN.md` §4.2 |
 | LLM 接入 | `ask_select.py` 已接：证据换成原句、8 路并发、每 5 批落盘；5 篇端到端 480 题答 466（97%），角色题 227→19 | `SELECTION-PLAN.md` §4.2.9 |
+| 正文段落 | 调研 20 篇：2,094/2,589 段（80.9%）未被选句碰到；模型判 `keep: yes` 49.3% 句 → 按 PROSE-SURVEY §6 决定每段出 `paragraph` 题（未实现） | `SELECTION-PLAN.md` §6.7 |
 | 脚本改名 | `select.py` → `selection.py`：conda python3.13 下 `select` 非内置，被仓库同名文件遮蔽导致 `--merge` 崩；复测 38/38、30/30 | §4.2.10 |
 | 角色判定改为保守 | 机械 6,164/9,880（62.4%），精确率 95.8%；3,716 句交模型 | `ask_select_roles.py` |
 | 选句标准集 | 150 条，AI 复核（`by: AI`），可读版 `gold_review.md` | `data/selection_gold.jsonl` |
