@@ -778,26 +778,29 @@ danmark 的列表条目经过 latex2nl 后**标签被剥掉**（"For MATH114, th
 | 模型判 `keep: yes` | **1,097 段（52.4%）**，**2,680 / 5,441 句 = 49.3%** |
 | 构成 | definition 497、assertion 369、setup 202、argument 29 |
 
-按 `PROSE-SURVEY.md` §6 事先定的规则，**49.3% > 20%**，所以：
+按 `PROSE-SURVEY.md` §6 事先定的规则，**49.3% > 20%**，所以**倾向**给每个没被选句碰到的正文段落
+出一道 `paragraph` 题，并把"正文段落已判过的比例"列为验收指标。
 
-**决定：给每个没被选句碰到的正文段落出一道 `paragraph` 题；"正文段落已判过的比例"进验收指标。**
+**这条决定现在还是暂定的**：49.3% 是模型判的数字，`PROSE-SURVEY.md` §4 第 2 步的人工 40 段核验还没做
+（`out/prose-survey/prose_human_sample.md`）。按同一份文档的约定，一致率不足 80% 就以人工为准、把样本扩到
+100 段再定；一致率够了，这里才改成"决定"。
 
 **设计（尚未实现，写在这里避免走样）**：
 
 | 项 | 取值 |
 |:--|:--|
-| 出题对象 | `env` 是 `prose`/`item`、且全部句子都不在 `selection.jsonl` 任何位置的单元；整段全是 `formula_only`/`reference_only` 的不出 |
+| 出题对象 | `env` 是 `prose`/`item`，且**仍未被判过**的单元：既没有 `paragraph` 答案，也不是已答过的 `context_candidates`，也不在 `context`/`conventions`/`carried` 里。整段全是 `formula_only`/`reference_only` 的不出 |
 | 题 | `kind: paragraph`，一段一题，证据给段落原文（`MATHn` 占位）和所在节标题，**不给机械特征**（避免锚定） |
-| 选项 | `keep-definition` / `keep-assertion` / `keep-setup` / `keep-argument` / `keep-navigation` / `keep-other` / `drop` / `abstain`（一个选项同时编码 kind 与 keep，避免两问） |
-| 答案落点 | `keep-*` → 段落以对应 `purpose` 进 `selection.jsonl`（`kind` 记在 `paragraph_kind`）；`drop` → 只记一笔账；`abstain` → 保持 open |
-| 记账 | `select:paragraph-pending`（已登记 kinds 表，gate none） |
-| 验收 | 上表"正文段落已判比例"；正文段落全部答过之前，语料导出要能区分"没问"与"问了说不要" |
+| 问法 | **两个字段，与调研一致**：`kind` ∈ `definition`/`assertion`/`setup`/`argument`/`navigation`/`other`，`keep` ∈ `yes`/`no`/`abstain`。**不合成一个选项**——合成后"论证但不保留"只剩一个取值，`kind` 就丢了，调研的 49.3% 也不能直接当这道题的证据 |
+| 答案落点 | `keep: yes` 的段落写进**单独的文件** `OUT/selection_prose.jsonl`（一行一段：`paper`、`unit`、`sids`、`kind`、`keep`、`by`、`section`），**不进 `selection.jsonl` 的命题流**；只有 `kind` 是 `definition`/`setup` 的，按作用域成为同节命题的 `context_candidates`（走现有 `context` 题决定要不要带）。`keep: no` 只记一笔账，`abstain` 保持 open |
+| 为什么不进命题流 | 正文里的结论要不要升格为命题，改变建树输入，是另一个决定（`keep: yes` 里 `assertion` 占 33.6%）。升格之前必须在产物里能区分"正式定理"与"正文陈述"，所以先分文件 |
+| 记账 | `select:paragraph-pending`（实现时在 `data/issue_kinds.json` 登记，`gate: none`；现在还没有） |
+| 题目 id | `qid` 的 `extra` 带段落原文，重新切分后旧答案自动作废（与其它题一致） |
+| 题量估计 | 20 篇 2,094 段；按比例外推 100 篇约 9,800 通题，会叠在现有 13,046 题之上 |
+| 验收 | "正文段落已判比例"（没被判过的正文段落 / 全部正文段落）；正文段落全部答过之前，语料导出要能区分"没问"与"问了说不要" |
 
-`keep: yes` 里 `assertion` 占 33.6%——**要不要把正文结论升格成命题**是另一个决定（改变建树输入），
-本次调研不回答，等 `paragraph` 题实现后按实际数据另议。
-
-**实现顺序**：先接 `paragraph` 题（出题、答题、回填、账本），再在 100 篇上量"正文段落已判比例"，
-最后才谈升格。
+**实现顺序**：先做人工 40 段核验并定稿这条决定 → 接 `paragraph` 题（出题、答题、回填、分文件、账本）→
+在 100 篇上量"正文段落已判比例" → 最后才谈正文结论升格。
 
 ## 7. 与其它文档的关系
 

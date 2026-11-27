@@ -437,7 +437,7 @@ python3 nlprep/scripts/ask_roles.py --compare /tmp/todo.json
 | 绘图命令 118 | `\ar` 44、`\save`/`\restore` 40、`\arrow` 21… | **`\begin{diagram}` 只有 `normalize` 认**，`latex2nl` 把它当未知环境拆掉，整套 xy/tikz 落到正文；图里 `\makebox{$…$}` 的公式还单独成了一条记录 | `use_canonical_names()` 加上 `diagram`，判定正则加 `\begin\{diagram\}` |
 | 已答过的名字 227 | 208 + 19 | `unknown_commands()` 只查词表，**不查 TeX 的判定和答案文件**；TeX 说 `\ncong` 是关系、`\bigm` 是文本命令，照样报"不认识" | 认识的来源并列：词表 ∪ `tex_names.json` ∪ `name_answers.json` |
 | 自己造的名字 71 | `\betan`、`\betap`、`\lambdau`、`\sigmau`、`\inftyr`、`\varepsilonV`… 12 个 | 细间距 `\, \; \: \!` 是**无条件字符串删除**：`\e^{\b\,n}` 展开成 `\varepsilon^{\beta n}` 后再删 `\,`，就成了 `^{\betan}`——一个不存在的命令。上一轮修的是宏展开时的粘接，同一类错误在删间距时又发生了一次 | 删间距时若两侧都是字母（或 `}` + 字母）就留一个空格；`\ ` 同样处理 |
-| `\Set` 40 | 40 | **不是论文宏**：它是 `braket` 宏包的一参数定界符，定义了 `\Set{x | p(x)}` = `\{x \mid p(x)\}`，论文只 `\usepackage{braket}`，正文里没有定义 | 进 LaTeX 词表（`structure`，arity 1）——它是宏包语义，任何加载它的论文都一样 |
+| `\Set` 40 | 40 | **不是论文宏**：它是 `braket` 宏包的一参数定界符，定义了 `\Set{x \| p(x)}` = `\{x \mid p(x)\}`，论文只 `\usepackage{braket}`，正文里没有定义 | 进 LaTeX 词表（`structure`，arity 1）——它是宏包语义，任何加载它的论文都一样 |
 | 其余 4 | `\s`、`\xymatrixrowsep`、`\xymatrixcolsep`、`\notequiv` | `\\s_0` 被读成 `\s`（扫描没跳换行）；`\xymatrix` 的 `@…` 选项；`\notequiv` 是论文自己写错的名字（TeX 也说不认识） | 扫描器改成 `control_words()`，换行与控制符号跳过；后两个留在 §6.1 |
 
 **验证方式**：每改一处跑一次 20 篇，比"公式里不认识"的次/名字数：
@@ -712,7 +712,7 @@ retainTokens   = messageBudget * retainRatio(0.16)                             =
 | 选句层 `selection.py` | 规则 1–10；100 篇 3,711 命题、2,141 条目；角色只判确定无疑的，其余 4,391 句出题 | `SELECTION-PLAN.md` §6.5 |
 | 关键词表 | 135 条（41 certain / 94 candidate），已接进 `selection.py`；5,614 篇普查、S4 0 反例、S5 41 条全过 | `SELECTION-PLAN.md` §4.2 |
 | LLM 接入 | `ask_select.py` 已接：证据换成原句、8 路并发、每 5 批落盘；5 篇端到端 480 题答 466（97%），角色题 227→19 | `SELECTION-PLAN.md` §4.2.9 |
-| 正文段落 | 调研 20 篇：2,094/2,589 段（80.9%）未被选句碰到；模型判 `keep: yes` 49.3% 句 → 按 PROSE-SURVEY §6 决定每段出 `paragraph` 题（未实现） | `SELECTION-PLAN.md` §6.7 |
+| 正文段落 | 调研 20 篇：2,094/2,589 段（80.9%）未被选句碰到；模型判 `keep: yes` 49.3% 句 → 倾向每段出 `paragraph` 题，**待 §4 第 2 步人工 40 段核验后定稿**；未实现 | `SELECTION-PLAN.md` §6.7、`PROSE-SURVEY.md` §8 |
 | 脚本改名 | `select.py` → `selection.py`：conda python3.13 下 `select` 非内置，被仓库同名文件遮蔽导致 `--merge` 崩；复测 38/38、30/30 | §4.2.10 |
 | 角色判定改为保守 | 机械 6,164/9,880（62.4%），精确率 95.8%；3,716 句交模型 | `ask_select_roles.py` |
 | 选句标准集 | 150 条，AI 复核（`by: AI`），可读版 `gold_review.md` | `data/selection_gold.jsonl` |
