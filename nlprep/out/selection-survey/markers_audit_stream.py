@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit the keyword table on a paper list, chunk by chunk, resumable.
 
-A match is only audited where select.py would assign that role at all:
+A match is only audited where selection.py would assign that role at all:
 a premise/conclusion word inside a definition unit is not applicable, nor a
 continuation as the first sentence, nor a definition word outside a definition
 unit, nor a leadin whose next unit is not an item.  Within that scope a

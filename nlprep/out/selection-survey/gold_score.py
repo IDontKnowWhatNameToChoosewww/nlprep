@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score select.py against the certain standard set (data/selection_gold.jsonl).
+"""Score selection.py against the certain standard set (data/selection_gold.jsonl).
 
 The standard set holds structural facts only (gold_certain.py).  Every check here
 is a definitional expectation, so any mismatch is a code bug, not a matter of
@@ -13,7 +13,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GTED = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-SCRIPT = os.path.join(GTED, "nlprep", "scripts", "select.py")
+SCRIPT = os.path.join(GTED, "nlprep", "scripts", "selection.py")
 GOLD = os.path.join(GTED, "nlprep", "data", "selection_gold.jsonl")
 OUT = os.path.join(HERE, "gold_score.json")
 DROP_ENV = {"remark", "example", "note", "proof", "prose", "item", "caption",

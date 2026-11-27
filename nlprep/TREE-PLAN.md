@@ -225,7 +225,7 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 
 ## 6. 两段实现
 
-### 6.1 `select.py`：命题分组与句子角色（不建树）
+### 6.1 `selection.py`：命题分组与句子角色（不建树）
 
 | 项 | 设计 |
 |:--|:--|
@@ -292,7 +292,7 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 | 步 | 做什么 | 依赖 | 量级 |
 |--:|:--|:--|:--|
 | 0 | 把 §2 的 10 条规则补回 `SELECTION-SURVEY.md` | — | 很小 |
-| 1 | `select.py`：命题分组、`purpose` 映射、角色、引用、账本 | — | 中 |
+| 1 | `selection.py`：命题分组、`purpose` 映射、角色、引用、账本 | — | 中 |
 | 2 | 建树标准集：150 个命题，规则预填 + 人工修正 | 1 | 中（要人标） |
 | 3 | `tree.py` 第一版：步骤 1、2、5 + 忠实性门 | 1、2 | 中 |
 | 4 | 连接词与量词：先规则（步骤 3、4） | 3 | 中 |

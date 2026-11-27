@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run select.py over the hundred-paper sample and aggregate its meta files.
+"""Run selection.py over the hundred-paper sample and aggregate its meta files.
 
     python3 out/selection-survey/sel_batch.py                # /tmp/sel100
     python3 out/selection-survey/sel_batch.py --runs DIR --twice
@@ -16,7 +16,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GTED = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-SCRIPT = os.path.join(GTED, "nlprep", "scripts", "select.py")
+SCRIPT = os.path.join(GTED, "nlprep", "scripts", "selection.py")
 PAPERS = os.path.join(HERE, "papers.txt")
 
 

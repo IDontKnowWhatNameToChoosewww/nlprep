@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Ask the selection questions and write the answers back.
 
-select.py leaves a question in selection_llm_todo.json whenever the wording does not
+selection.py leaves a question in selection_llm_todo.json whenever the wording does not
 settle a decision.  This script asks a model in fixed batches and writes answers to
-selection_answers.json; --merge re-runs select.py with that file, which fills only the
+selection_answers.json; --merge re-runs selection.py with that file, which fills only the
 empty places (answers are keyed by the question's id).
 
     python3 ask_select.py --run OUT               # what is open, by kind
     python3 ask_select.py --run OUT --answer      # ask the model
-    python3 ask_select.py --run OUT --merge       # re-run select.py with answers
+    python3 ask_select.py --run OUT --merge       # re-run selection.py with answers
 
 The evidence in a question is a list of sentence ids; the asker loads
 sentences.jsonl from the run and shows the model the actual text (a question without
@@ -167,7 +167,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     todo_path = os.path.join(a.run, "selection_llm_todo.json")
     if not os.path.exists(todo_path):
-        print("no selection_llm_todo.json; run select.py first")
+        print("no selection_llm_todo.json; run selection.py first")
         return 2
     items = (load(todo_path, {}) or {}).get("items") or []
     ans_path = os.path.join(a.run, "selection_answers.json")
@@ -187,7 +187,7 @@ def main(argv=None):
         if not answers:
             print("no answers to merge")
             return 1
-        r = subprocess.run([sys.executable, os.path.join(HERE, "select.py"),
+        r = subprocess.run([sys.executable, os.path.join(HERE, "selection.py"),
                             "--run", a.run, "--answers", ans_path],
                            capture_output=True, text=True)
         print(r.stdout.strip() or r.stderr[-400:])

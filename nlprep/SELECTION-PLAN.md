@@ -338,14 +338,14 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 | 步 | 操作 | 产物 | 验收 |
 |--:|:--|:--|:--|
 | 1 | 先做 §5 的三项核实，把结论补进本文 | 本文 | 三项都有实测结论 |
-| 2 | 写 `nlprep/scripts/select.py`：`python3 nlprep/scripts/select.py --run OUT`，按 §1 的顺序实现规则 1、2、3、4，输出 §2 的三个文件 | `select.py` | 在 `1208.1590` 上 `thm:G_ad` 的输出与 §2 示例一致 |
+| 2 | 写 `nlprep/scripts/selection.py`：`python3 nlprep/scripts/selection.py --run OUT`，按 §1 的顺序实现规则 1、2、3、4，输出 §2 的三个文件 | `selection.py` | 在 `1208.1590` 上 `thm:G_ad` 的输出与 §2 示例一致 |
 | 3 | 加规则 7、10（引用、脚注） | 同上 | 每个 `carried` 的目标都能在本篇产物里找到（100%） |
 | 4 | 加规则 5、6、8、9 | 同上 | — |
-| 5 | 写 `nlprep/tests/probe_select.py`，用小夹具覆盖：条目并回、正文列表不并回、`Then` 单独成句是 `leadin`、`\ref` 到单元/条目/公式各一、对不上的引用进 `unresolved_refs`、脚注带上、`acknowledgments` 进待办、整篇 pending 被跳过；并加进 `tests/run_all.py` | 探针 | 全绿；`run_all` 30/30 |
-| 6 | 批量：在 100 篇上跑 `select.py`，汇总 `selection.meta.json` | `out/selection-survey/select_100.json` | 两次运行输出逐字节相同 |
+| 5 | 写 `nlprep/tests/probe_selection.py`，用小夹具覆盖：条目并回、正文列表不并回、`Then` 单独成句是 `leadin`、`\ref` 到单元/条目/公式各一、对不上的引用进 `unresolved_refs`、脚注带上、`acknowledgments` 进待办、整篇 pending 被跳过；并加进 `tests/run_all.py` | 探针 | 全绿；`run_all` 30/30 |
+| 6 | 批量：在 100 篇上跑 `selection.py`，汇总 `selection.meta.json` | `out/selection-survey/select_100.json` | 两次运行输出逐字节相同 |
 | 7 | 建选句标准集（§4），量 §6 的指标 | `data/selection_gold.jsonl` | — |
 
-`select.py` 只用标准库，不 import 下游（`lexicon`、`roles`），不调模型。
+`selection.py` 只用标准库，不 import 下游（`lexicon`、`roles`），不调模型。
 
 ### 3.1 按 §1.0 改代码的具体操作（**2026-11-25 已实施**）
 
@@ -353,14 +353,14 @@ LLM 的约束（与 `TREE-PLAN.md` 的模型约束一致）：
 
 | 步 | 文件 | 改什么 | 验收 |
 |--:|:--|:--|:--|
-| 1 | `scripts/select.py` | `purpose()` 换成规则 2 的精确名单；名单外出 `purpose` 题 | 100 篇：精确名 3,696，题 53 道（15 + 38） |
+| 1 | `scripts/selection.py` | `purpose()` 换成规则 2 的精确名单；名单外出 `purpose` 题 | 100 篇：精确名 3,696，题 53 道（15 + 38） |
 | 2 | 同上 | `certain_role()` 换成规则 4 的严格表；删掉末句兜底、`Given` 规则、句中 `we assume` 触发、定义类里的 `Let/Define` | 150 条标准集上机械判定一致率 100% |
 | 3 | 同上 | 规则 1.4 只记 `owned_by`，保留五类的内层出 `nested` 题 | `nested: true` 只在答案回来后出现 |
 | 4 | 同上 | 规则 5 写 `context_candidates` + `context` 题；`context` 初始为空 | `context` 里每条都带 `by` |
 | 5 | 同上 | 规则 6 分"是约定"（机械）和"范围"（明说才机械，否则出题） | 85 句里 45 句出题 |
 | 6 | 同上 | 规则 9 不再写 `restated_by`，按 ≥ 0.5 出 `restated` 题 | 机械输出里 `restated_by` 全为 `null` |
 | 7 | `scripts/ask_select.py`（原 `ask_select_roles.py`） | 读 `selection_llm_todo.json`，按 `kind` 出题（每类一段固定提示词）、`--answer` 问、`--merge` 写回、哈希缓存 | 同一篇 `--merge` 两次，`selection.jsonl` 逐字节相同 |
-| 8 | `tests/probe_select.py` | 改断言：上面每类各一条"机械不判、出题"的夹具；收回的五种触发各一条反例 | `run_all` 全绿 |
+| 8 | `tests/probe_selection.py` | 改断言：上面每类各一条"机械不判、出题"的夹具；收回的五种触发各一条反例 | `run_all` 全绿 |
 | 9 | `out/selection-survey/gold_score.py` | 分开报：机械精确率（必须 100%）、机械覆盖率、LLM 与标准集一致率、`abstain` 率 | — |
 | 10 | `data/issue_kinds.json` | 登记 `select:llm-pending` | — |
 
@@ -515,11 +515,11 @@ S5 换问题（"这句是否引入后文要用的记号/对象/定义？"、"是
 **量不出来的直接丢掉**：16 条宣布句（`leadin-*`、`cand-to-prove` 等）和 2 条样本不足的
 （`conclusion-we-show` 8 句、`leadin-we-now` 2 句）已从表里删除——标准要求 S5 可量，
 凑不够样本的不留在表里。`leadin` 本身是**结构规则**（光秃秃的 `Then` + 后面紧跟条目 + 冒号），
-留在 `select.py` 里，不依赖词表。
+留在 `selection.py` 里，不依赖词表。
 
 ### 4.2.6 把表接进代码（2026-11-26 晚）
 
-`select.py` 的 `certain_role()` 现在读 `data/selection_markers.json`：只取 `certainty: certain`
+`selection.py` 的 `certain_role()` 现在读 `data/selection_markers.json`：只取 `certainty: certain`
 的角色词，按 `kind` 的优先级（definition → conclusion → continuation → premise）匹配，
 条件按类别施加（定义类只在定义命题里、接续不能是首句、前提句内不能有 if/then/unless/whenever）。
 结构事实（`formula_only`/`reference_only`、`leadin` 形状）仍在代码里，不依赖词表。
@@ -561,7 +561,7 @@ S4 审计 119 条有适用匹配、0 反例；S5 ≥95% 41 条；**五层全过 
 
 ### 4.2.9 接入 LLM（2026-11-26 夜）
 
-`ask_select.py` 接上了：`select.py` 留题 → asker 问模型 → `--merge` 回填。
+`ask_select.py` 接上了：`selection.py` 留题 → asker 问模型 → `--merge` 回填。
 
 **改了的四处**：
 
@@ -584,6 +584,31 @@ S4 审计 119 条有适用匹配、0 反例；S5 ≥95% 41 条；**五层全过 
 **100 篇的题量**（purpose 分组后）：total **10,721**（role 4,391、context 6,106、
 purpose 42、restated 199、convention_scope 76、nested 1），比分组前少 117 道 purpose 题。
 
+### 4.2.10 脚本改名：`select.py` → `selection.py`（2026-11-27）
+
+**现象**：`ask_select.py --merge` 在 conda `python3.13` 下崩：
+
+```
+TypeError: select() takes from 2 to 3 positional arguments but 5 were given
+  File ".../selectors.py", line 314, in select
+    r, w, _ = self._select(self._readers, self._writers, [], timeout)
+```
+
+**原因**：conda 的 `python3.13` 里 `select` **不是内置模块**，而是 `lib-dynload` 里的文件模块；
+跑 `nlprep/scripts/ask_select.py` 时 `sys.path[0]` 就是 `nlprep/scripts`，于是 `import select`
+导到仓库的 `scripts/select.py`。stdlib `selectors` 里 `_select = select.select` 被当成**类属性**，
+`self._select(...)` 触发方法绑定（self + 4 个参数 = 5），而仓库函数签名是
+`select(out, paper, answers=None)`，所以报 "2 to 3"。
+
+系统 `python3.12` 的 `select` 是**内置模块**（builtin 优先于 sys.path），所以之前一直没炸；
+换成 conda 解释器才暴露。
+
+**修法**：文件改名 `nlprep/scripts/selection.py`，同步更新调用点（`ask_select.py`、探针、
+`sel_batch.py`、`gold_score.py`、`gold_certain.py`、`markers_audit_stream.py`）和文档。
+
+**复测**：conda `python3.13` 下 `ask_select --merge`、`probe_select` **38/38** 通过；
+系统 `python3.12` 下 `run_all` **30/30**。
+
 ### 4.2.7 复现与工作区（2026-11-26 清理后）
 
 | 目的 | 脚本 |
@@ -594,7 +619,7 @@ purpose 42、restated 199、convention_scope 76、nested 1），比分组前少 
 | 结构审计 | `markers_audit_stream.py`、`markers_audit_report.py` |
 | 去留/复核 | `unified_clean.py`、`markers_unified.py`、`unified_md.py`、`markers_expand.py` |
 | S5 | `s5_sample.py`、`s5_ask2.py`/`s5_ask3.py`、`s5_score.py`/`s5_score2.py`、`s5_report_final.py` |
-| 选句 | `sel_run.py`、`sel_batch.py`、`select.py` |
+| 选句 | `sel_run.py`、`sel_batch.py`、`selection.py` |
 | 结构标准集 | `gold_certain.py`、`gold_score.py` |
 
 工作区约定：运行目录 `nlprep/out/run-store`、进度 `*_state.json` 都**不进仓库**（已 gitignore），
@@ -666,9 +691,9 @@ purpose 42、restated 199、convention_scope 76、nested 1），比分组前少 
 
 | 产物 | 内容 |
 |:--|:--|
-| `nlprep/scripts/select.py` | 规则 1–10；输出 `selection.jsonl`、`selection_todo.json`、`selection_role_todo.json`、`selection.meta.json` |
+| `nlprep/scripts/selection.py` | 规则 1–10；输出 `selection.jsonl`、`selection_todo.json`、`selection_role_todo.json`、`selection.meta.json` |
 | `nlprep/scripts/ask_select_roles.py` | 角色待办的模型问答：`--answer` 提问、`--merge` 写回（`role_by: model`） |
-| `nlprep/tests/probe_select.py` | 26 条，进 `run_all`，**30/30** |
+| `nlprep/tests/probe_selection.py` | 26 条，进 `run_all`，**30/30** |
 | `out/selection-survey/sel_batch.py` | 100 篇批量，`--twice` 比两次运行的字节 |
 | `nlprep/data/selection_gold.jsonl` | 150 条标准集，`by: AI` 复核过（**不是人**） |
 | `out/selection-survey/gold_score.py` | 预填/当前规则与标准集的比对 |
@@ -696,10 +721,10 @@ purpose 42、restated 199、convention_scope 76、nested 1），比分组前少 
 
 | 步 | 结果 |
 |--:|:--|
-| 2 | `nlprep/scripts/select.py`：规则 1–10，输出 `selection.jsonl`、`selection_todo.json`、`selection.meta.json`；`1208.1590` 的 `thm:G_ad` 与 §2 示例一致（s122 `premise`、s123 `leadin`、条目从 `item2` 起） |
+| 2 | `nlprep/scripts/selection.py`：规则 1–10，输出 `selection.jsonl`、`selection_todo.json`、`selection.meta.json`；`1208.1590` 的 `thm:G_ad` 与 §2 示例一致（s122 `premise`、s123 `leadin`、条目从 `item2` 起） |
 | 3 | 引用四种目标都能带：`unit` 390、`formula` 438（100 篇合计），对不上的进 `unresolved_refs`；`carried` 的目标 100% 在本篇产物里找得到（找不到就不写） |
 | 4 | 规则 5、6、8、9 已实现；约定按 `section_scope` 前缀生效，`Through out this paper` 视为整篇 |
-| 5 | `nlprep/tests/probe_select.py` **16 条**，覆盖条目并回、正文列表不并回、`Then` 单独成句是 `leadin`、四种引用、脚注、`acknowledgments` 与 `main` 的分流、整篇跳过；已进 `run_all`，**30/30** |
+| 5 | `nlprep/tests/probe_selection.py` **16 条**，覆盖条目并回、正文列表不并回、`Then` 单独成句是 `leadin`、四种引用、脚注、`acknowledgments` 与 `main` 的分流、整篇跳过；已进 `run_all`，**30/30** |
 | 6 | `out/selection-survey/sel_batch.py` 在 100 篇上跑两遍：**100/100 逐字节相同**；汇总在 `out/selection-survey/select_100.json` |
 
 100 篇的汇总（与 §0 的 11-25 切分一致）：
@@ -750,7 +775,7 @@ cd /home/roger/gted/nlprep
 python3 out/selection-survey/sel_run.py --list papers.txt --out /tmp/sel100 --jobs 12   # 100 篇、0 失败、65 s
 python3 out/selection-survey/sel_batch.py --runs /tmp/sel100 --twice
 python3 out/selection-survey/gold_score.py --runs /tmp/sel100
-python3 -X utf8 tests/probe_select.py
+python3 -X utf8 tests/probe_selection.py
 ```
 
 | 项 | 结果 |
@@ -758,7 +783,7 @@ python3 -X utf8 tests/probe_select.py
 | 与仓库存档比 | 命题 3,697、角色待判 4,391、LLM 题 10,838、各类题数，**全部一致** |
 | 确定性 | 两次运行 **100 / 100 逐字节相同** |
 | 结构标准集 | **4,771 / 4,771** |
-| 探针 | `probe_select.py` **25 / 25** |
+| 探针 | `probe_selection.py` **25 / 25** |
 
 能复现，但下面的错误这三道关都看不出来：标准集只查结构事实，探针没有覆盖这些写法。
 
@@ -766,20 +791,20 @@ python3 -X utf8 tests/probe_select.py
 
 | # | 位置 | 错误 | 实测（100 篇） | 修法 |
 |--:|:--|:--|:--|:--|
-| 1 | `select.py:231-240`、`:293`、`:321-325` | 切分把**列表前的引导部分**也编成 `/item1`（如 `Let MATH256 be …` + `Then`）。代码把所有 `/itemN` 单元一律标 `item` 并移出 `sentences`，于是前提和 `Then` 都被当成条目 | 只有条目、`sentences` 为空的命题 **520** 个，其中 **471** 个的"首条目"其实是引导部分；**`leadin` 一次都没判出**；这 520 个命题的**上下文候选全为 0**（`:330` 在 `sentences` 为空时取 `first = 0`） | `/item1` 若句首没有条目编号，就作为命题正文（参与规则 4），不计条目；`first` 改用命题所有句子（含条目）里最早的一句 |
-| 2 | `select.py:491` | 引言重述题的 id：`sid = None` 且问题文字固定，**同一条引言命题对多个后文候选得到同一个 id** | 199 道 `restated` 题里 **129 道 id 重复**；答一次 `same` 会套到所有候选，`restated_by` 落到最后一个 | 把后文命题 id 放进 `qid` |
-| 3 | `select.py:365`、`:367` | 约定范围正则写成 `this (the )?(paper…)`，本意是 `(this\|the)` | `Throughout the paper/article` 识别不出，**18 句**明说了范围仍被出题 | 改为 `(?:this\|the)` |
-| 4 | `select.py:_carry` | 规则 7 写"带上该单元所属的命题**或该单元的句子**"，代码只在目标是保留五类命题时才带 | **10 个**引用的目标是本篇里存在的单元（remark、example 等），被记成 `unresolved` | 目标是本篇单元但不是命题时，带上该单元的句子，记 `kind: unit` |
+| 1 | `selection.py:231-240`、`:293`、`:321-325` | 切分把**列表前的引导部分**也编成 `/item1`（如 `Let MATH256 be …` + `Then`）。代码把所有 `/itemN` 单元一律标 `item` 并移出 `sentences`，于是前提和 `Then` 都被当成条目 | 只有条目、`sentences` 为空的命题 **520** 个，其中 **471** 个的"首条目"其实是引导部分；**`leadin` 一次都没判出**；这 520 个命题的**上下文候选全为 0**（`:330` 在 `sentences` 为空时取 `first = 0`） | `/item1` 若句首没有条目编号，就作为命题正文（参与规则 4），不计条目；`first` 改用命题所有句子（含条目）里最早的一句 |
+| 2 | `selection.py:491` | 引言重述题的 id：`sid = None` 且问题文字固定，**同一条引言命题对多个后文候选得到同一个 id** | 199 道 `restated` 题里 **129 道 id 重复**；答一次 `same` 会套到所有候选，`restated_by` 落到最后一个 | 把后文命题 id 放进 `qid` |
+| 3 | `selection.py:365`、`:367` | 约定范围正则写成 `this (the )?(paper…)`，本意是 `(this\|the)` | `Throughout the paper/article` 识别不出，**18 句**明说了范围仍被出题 | 改为 `(?:this\|the)` |
+| 4 | `selection.py:_carry` | 规则 7 写"带上该单元所属的命题**或该单元的句子**"，代码只在目标是保留五类命题时才带 | **10 个**引用的目标是本篇里存在的单元（remark、example 等），被记成 `unresolved` | 目标是本篇单元但不是命题时，带上该单元的句子，记 `kind: unit` |
 
 其它小错：
 
 | # | 位置 | 错误 |
 |--:|:--|:--|
-| 5 | `select.py:24` `DROP` | 缺 `footnotetext`、`symbolfootnote`，多出 **6** 道 purpose 题 |
-| 6 | `select.py:278-281` | 嵌套单元答 `merge` 后句子并入外层，但内层命题里还留一份（重复） |
-| 7 | `select.py:463-464` | 用 `,\s*where` 判、按 `", where"` 切，`,where` 这种写法会抛 `IndexError` |
-| 8 | `select.py:189` | 整篇跳过只看"句子 < 10"，没查规则里写的 `tex_execution` 整篇待办 |
-| 9 | `select.py:74` `qid` | 本文说"按题目内容的哈希缓存"，`qid` 只哈希 kind/paper/unit/sid/问题文字，**不含句子内容**：重新切分后编号不变、内容变了，旧答案会被误用 |
+| 5 | `selection.py:24` `DROP` | 缺 `footnotetext`、`symbolfootnote`，多出 **6** 道 purpose 题 |
+| 6 | `selection.py:278-281` | 嵌套单元答 `merge` 后句子并入外层，但内层命题里还留一份（重复） |
+| 7 | `selection.py:463-464` | 用 `,\s*where` 判、按 `", where"` 切，`,where` 这种写法会抛 `IndexError` |
+| 8 | `selection.py:189` | 整篇跳过只看"句子 < 10"，没查规则里写的 `tex_execution` 整篇待办 |
+| 9 | `selection.py:74` `qid` | 本文说"按题目内容的哈希缓存"，`qid` 只哈希 kind/paper/unit/sid/问题文字，**不含句子内容**：重新切分后编号不变、内容变了，旧答案会被误用 |
 
 ### 8.2 验收脚本的漏洞
 
@@ -790,7 +815,7 @@ python3 -X utf8 tests/probe_select.py
 | 10 | `gold_score.py` | 没有任何输出时，否定类检查**空真通过**：`item-dropped 528/528`、`kind-not-selected 596/596` | 运行目录为空或缺 `selection.jsonl` 时报错退出 |
 | 11 | `sel_batch.py`、`gold_score.py` | 输入为空时**用全零覆盖仓库存档**（`select_100.json`、`gold_score.json`、`gold_score.md`）。这次已用 `git checkout` 恢复 | 同上；写存档前校验论文数 |
 
-另外：结构标准集**只查结构事实**，上面 1–4 都查不出；`probe_select.py` 没有"引导部分 + 条目"、`Throughout the paper`、一条引言命题对多个候选这三种夹具。
+另外：结构标准集**只查结构事实**，上面 1–4 都查不出；`probe_selection.py` 没有"引导部分 + 条目"、`Throughout the paper`、一条引言命题对多个候选这三种夹具。
 
 ### 8.3 本文与代码或现状不一致（11-27 已逐条改正，第 21 条在 11-26 已改）
 
@@ -812,14 +837,14 @@ python3 -X utf8 tests/probe_select.py
 1. 8.1 第 1 条（引导部分误作条目）：修完后 `leadin`、上下文候选会恢复，角色题与上下文题数都会变；
 2. 8.1 第 2、3、4 条；
 3. 8.2：两个脚本在输入为空时报错、不写存档；
-4. `probe_select.py` 补三类夹具（8.2 末尾）；
+4. `probe_selection.py` 补三类夹具（8.2 末尾）；
 5. 重跑 §8.0 的四条命令，按新数字统一改 §0、§1.0、规则 2/4/5/6、§2、§3.1、§4.2.2、§6.5（第 12–20 条）。
 
 ### 8.5 修复与复验（2026-11-27 凌晨）
 
 **改了什么**
 
-| # | 修法（`select.py` 除注明外） | 复验 |
+| # | 修法（`selection.py` 除注明外） | 复验 |
 |--:|:--|:--|
 | 1 | `/itemN` 单元里只有句首带条目编号的句子算条目；其余（`Let …`、`Then`）回到命题正文，走规则 4 | `sentences` 为空、只有条目的命题 **520 → 21**，其中首条目无编号的 **471 → 0**；`leadin` **0 → 78**；有 `leadin` 的命题 78 个 |
 | 2 | `qid` 增加 `extra`，重述题把后文命题 id 放进去；`restated_by` 只写第一个 `same` | 重述题 **105 → 257**（不再互相覆盖）；探针第 20 条 |
@@ -856,7 +881,7 @@ python3 -X utf8 tests/probe_select.py
 
 题量上升是预期的：引导句、前提句回到命题正文后不再被条目吞掉，才需要判它们的角色；上下文候选也随之恢复。
 
-**探针新增的四条夹具**（`probe_select.py` 第 17–21 条）：引导部分落在 `/item1` 里、`Throughout the paper`
+**探针新增的四条夹具**（`probe_selection.py` 第 17–21 条）：引导部分落在 `/item1` 里、`Throughout the paper`
 不出题、一条引言命题对两个后文候选出两道题、`,where` 无空格不抛异常。
 
 **仍然没做的**：机械角色的**语义**精确率依旧只有 S5 的模型判（`by: model`），人工抽检 40–50 条才能报准确率；

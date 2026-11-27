@@ -5,8 +5,8 @@ Implements SELECTION-PLAN.md sections 1 and 2: rule 1-10, with the 2026-11-25
 evening principle (1.0): only structural facts and sentence-initial triggers are
 decided here; everything else becomes a question in selection_llm_todo.json.
 
-    python3 select.py --run OUT
-    python3 select.py --run OUT --answers OUT/selection_answers.json
+    python3 selection.py --run OUT
+    python3 selection.py --run OUT --answers OUT/selection_answers.json
 
 Standard library only; no model call, no downstream import.
 """

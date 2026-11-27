@@ -7,7 +7,7 @@ state = json.load(open(os.path.join(HERE, "markers_audit_600_state.json"),
 P = "/home/roger/gted/nlprep/data/selection_markers.json"
 markers = json.load(open(P, encoding="utf-8"))
 rows = ["# 关键词表审计：600 篇（只看适用匹配）", "",
-        "一个匹配只有在 select.py 本来会判该角色时才算“适用”：定义单元里的前提/结论词、"
+        "一个匹配只有在 selection.py 本来会判该角色时才算“适用”：定义单元里的前提/结论词、"
         "首句的接续词、非定义单元里的定义词、后面没有条目的 leadin，都不算。"
         "适用范围内的矛盾才是真反例。", "",
         "| 词 | 类别 | certainty | 匹配 | 适用 | 违反 | 违反率 | 形态 |",

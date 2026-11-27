@@ -14,7 +14,7 @@ artifacts alone, one line per paper:
     has_where    sentences carrying ", where MATHn"
 
 Every expectation is a structural fact of the artifacts, not a judgement, so the
-mechanical side of select.py must reproduce it 100%.
+mechanical side of selection.py must reproduce it 100%.
 """
 import json
 import os
@@ -92,14 +92,14 @@ def main():
         unit_of = {s["sid"]: s["unit"] for s in sents}
         item_units = {it["unit"] for it in items}
         base_of = {it["base"]: it["unit"] for it in items}
-        # what a reference has to resolve to, by the same priority select.py
+        # what a reference has to resolve to, by the same priority selection.py
         # uses: a kept statement -> its sentences; an item of one -> the item;
         # a label -> the formula; anything else -> unresolved
         prop_units = set(keep_units)
         merged_items = set()
         for unit in (u for u in units if ITEM_RE.match(u or "")):
             base = ITEM_RE.match(unit).group(1)
-            # select.py merges an item unit whose own environment is a kept
+            # selection.py merges an item unit whose own environment is a kept
             # kind even when the paper has no base unit of its own
             env = next(x["env"] for x in sents if x["unit"] == unit)
             if base in keep_units or purpose(env):
@@ -117,7 +117,7 @@ def main():
         own_sentences = {u: own_text(u) for u in prop_units}
 
         def want_of(t):
-            # same priority as select.py's _carry: a proposition first, then a
+            # same priority as selection.py's _carry: a proposition first, then a
             # merged item unit, then any other unit of the paper, then a label
             if t in prop_units:
                 return "unit" if own_sentences.get(t) else "item"

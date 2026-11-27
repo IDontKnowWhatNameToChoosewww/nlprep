@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Probes for select.py and the question/answer cycle (SELECTION-PLAN 1-2).
+"""Probes for selection.py and the question/answer cycle (SELECTION-PLAN 1-2).
 
 Builds one run directory, checks that the mechanical decisions are exactly the
 certain ones, that every other decision is a question of the right kind, that
@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 GTED = "/home/roger/gted"
-SCRIPT = os.path.join(GTED, "nlprep", "scripts", "select.py")
+SCRIPT = os.path.join(GTED, "nlprep", "scripts", "selection.py")
 RESULTS = []
 
 
