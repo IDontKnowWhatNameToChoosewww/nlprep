@@ -209,5 +209,11 @@ python3 out/prose-survey/prose_survey.py report    # -> prose_survey.json
 `kind` 一致率 54.1%，说明"这一段主要做什么"的边界仍需更明确的定义；但 **`keep` 的一致率不达标时
 以人工为准**，这个分歧不影响"要不要留"的结论。
 
+**模型在 100 篇上的实际保留率（2026-11-28）**：9,498 个正文段落候选，判完 96.9%，
+`keep: yes` **6,040 段（63.6%）**、15,873 句；按 kind：argument 2,044、definition 1,577、
+assertion 1,238、setup 1,162、navigation 15、other 4。人工 100 段是 78% 段 / 83.5% 句，
+模型仍偏保守，且把 `argument` 留得过多（人工口径里论证段只有 10/13 该留）。
+明细：`out/prose-survey/prose_model_100.json`。
+
 **结论（2026-11-27 定稿）**：人工 100 段的 `keep: yes` 句数占比 **83.5%**，远超 §6 的 20% 门槛 →
 给每个没被选句碰到的正文段落出一道 `paragraph` 题；设计已实现，见 `SELECTION-PLAN.md` §6.7。

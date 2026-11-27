@@ -1,0 +1,26 @@
+{
+ "papers": 100,
+ "prose_candidates": 9498,
+ "prose_kept": 6040,
+ "prose_pending": 299,
+ "judged_share": 96.9,
+ "kept_share": 63.6,
+ "kept_sentences": 15873,
+ "kept_kinds": {
+  "setup": 1162,
+  "definition": 1577,
+  "assertion": 1238,
+  "argument": 2044,
+  "navigation": 15,
+  "other": 4
+ },
+ "questions_left": {
+  "role": 237,
+  "restated": 69,
+  "context": 9308,
+  "convention_scope": 2,
+  "paragraph": 299,
+  "nested": 4
+ },
+ "context_needed_from_paragraphs": 1073
+}
