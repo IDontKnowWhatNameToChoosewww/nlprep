@@ -1,0 +1,116 @@
+# 正文段落调研：选句没碰到的正文里，需要保留的内容多不多
+
+2026-11-27。**本文是调研方案，调研还没做。**
+
+## 0. 要回答的问题
+
+选句只把定理类环境当作命题，正文段落只能经由规则 5（句首触发词）当上下文候选进来。100 篇实测：
+**9,781 个正文段落（24,459 句）没有一句被选句碰到**（既不在命题里，也不是上下文候选、约定或被引用带上的内容）。
+
+本调研只回答一件事：**这些段落里，做形式化需要保留的内容有多少、是什么。**结论决定要不要给正文另开一个
+交 LLM 的入口（"每段问一次这段是什么"），以及做到什么程度。
+
+不回答：怎么改 `selection.py`、正文里的结论要不要升格为命题——那是调研之后的决定。
+
+---
+
+## 1. 样本
+
+| 项 | 做法 |
+|:--|:--|
+| 来源 | `out/selection-survey/papers.txt` 的 100 篇，去掉整篇没切出来的 5 篇，剩 95 篇 |
+| 抽法 | 在 95 篇里**等距取 20 篇**（第 0、4.75、9.5 … 篇，取整），不随机，复现时结果相同 |
+| 切分 | 当前 `gted/nlprep/scripts` 的切分（与 `fornlprep` 同步的版本）；运行目录 `/tmp/sel100` |
+| 选句 | 当前 `scripts/selection.py` |
+
+## 2. 调研对象：一个"没被碰到的正文段落"
+
+一个切分单元同时满足下面三条，才算一个调研对象：
+
+1. 单元的 `env` 是 `prose` 或 `item`（正文段落或正文里的列表项）；
+2. 它的**每一句**都不在本篇 `selection.jsonl` 的任何位置：命题句子、条目、`context_candidates`、`conventions`、`carried`；
+3. 不是整段都为 `formula_only` / `reference_only`（只有公式或只有引用的段落没有可判的文字）。
+
+证明（`proof`）、remark、example、图注、脚注**不在范围内**：它们是按设计不选的，只在被引用时带上。
+
+## 3. 每段要标什么
+
+### 3.1 类型（`kind`，单选）
+
+| 取值 | 含义 | 例（100 篇里实际出现的） |
+|:--|:--|:--|
+| `definition` | 定义术语，或引入后文要用的记号、对象 | `Here, we denote the cardinality of a set MATH49 by MATH50.` |
+| `assertion` | 陈述一个数学结论或事实（证过的、引用的、声称的都算） | `Generic fiber of MATH42 consists of MATH43 points.` |
+| `setup` | 为后文固定一个持续有效的假设或约定 | `We fix our notation first, which is valid throughout Sections REF293 and REF294.` |
+| `argument` | 证明、计算、推导或例子的一部分 | `Using standard trigonometry identities, we have MATH926 …` |
+| `navigation` | 介绍论文结构、历史、动机、文献或提纲 | `In Section REF112 we give the description of the nodal set …` |
+| `other` | 以上都不是 | — |
+
+### 3.2 是否需要保留（`keep`）
+
+问题：**一个要把这篇论文的命题抽出来做形式化的人，需不需要这一段？**
+
+- `yes`：它定义了某个东西、陈述了一个结论，或者固定了某条命题要依赖的假设；
+- `no`：它只是论证、动机、综述或导览；
+- `abstain`：文字太零碎，判不了。
+
+`kind` 和 `keep` 分开标：同是 `argument`，中间顺手定义了一个后文要用的记号（`We set MATH927 to be the polynomial MATH928.`）
+应标 `keep: yes`。
+
+### 3.3 机械特征（不需要人判，脚本直接算，用来解释"为什么现有规则没抓到"）
+
+| 特征 | 怎么算 | 对应现有规则的哪个缺口 |
+|:--|:--|:--|
+| `has_define_formula` | 段内某条公式的 `expanded` 含 `:=`、`\coloneqq`、`=:`、`\stackrel{\mathrm{def}}{=}` 等 | 规则 5 写了"公式定义"但从未实现 |
+| `has_def_words` | 段内**任意位置**有 `we say`、`we define`、`we denote`、`denote by`、`is called`、`we put`、`we set`、`we write`、`stands for` 等 | 规则 5 只认句首 |
+| `ctx_trigger_initial` | 段内有句子能被规则 5 现有的句首正则命中 | 命中了却仍没进候选 → 说明是"位置/作用域"限制挡住的 |
+| `after_last_statement` | 段落在本篇最后一个命题之后 | 规则 5 只往命题**之前**找 |
+| `in_introduction` | 所在节标题含 `Introduction` | 引言里的重述与导览 |
+
+## 4. 谁来标、怎么标
+
+| 步 | 做什么 | 证据级别 |
+|--:|:--|:--|
+| 1 | 模型标全部调研对象的 `kind` + `keep`，每批 10 段，固定提示词、温度 0、答案只收选项内的值 | `by: model` |
+| 2 | **人**从中按固定随机种子抽 **40 段**独立标注（不看模型答案），量人与模型在 `keep` 和 `kind` 上的一致率 | `by: person` |
+| 3 | 若 `keep` 一致率低于 80%，模型结果只作参考，结论以人工 40 段为准，并把人工样本扩到 100 段 | — |
+
+标注时给标注者看：段落原文（公式是 `MATHn`，可另附展开式）、所在节标题。不给机械特征，避免锚定。
+
+脚本草稿：`out/prose-survey/prose_survey.py`（`build` 收集调研对象、`ask` 问模型、`report` 汇总）。
+**草稿只跑通过 `build`，`ask` 与 `report` 还没有正式运行，结果文件都已删除。**
+
+```sh
+cd /home/roger/gted/nlprep
+python3 out/selection-survey/sel_run.py --list papers.txt --out /tmp/sel100 --jobs 12   # 若 /tmp/sel100 不在
+python3 out/prose-survey/prose_survey.py build     # -> out/prose-survey/prose_items.json
+python3 out/prose-survey/prose_survey.py ask       # -> prose_answers.json（可续跑）
+python3 out/prose-survey/prose_survey.py report    # -> prose_survey.json
+```
+
+## 5. 要报的数
+
+| 表 | 内容 |
+|:--|:--|
+| 总量 | 20 篇的正文段落数、没被碰到的段落数与句数、占比 |
+| 结果 | `keep: yes / no / abstain` 的段数与句数；按篇列出 |
+| 构成 | `keep: yes` 的段落按 `kind` 分布 |
+| 缺口 | `keep: yes` 的段落里各机械特征的占比——回答"改规则（机械）能补多少、必须交 LLM 的有多少" |
+| 位置 | `keep: yes` 里在引言的、在最后一个命题之后的各多少 |
+| 可信度 | 人工 40 段与模型的一致率（`keep`、`kind` 分开报），以及不一致的例子 |
+| 例子 | 每个 `kind` 各给 3 个 `keep: yes` 的原文例子 |
+
+## 6. 结论怎么用（事先定好，避免看了结果再找理由）
+
+| 结果 | 决定 |
+|:--|:--|
+| `keep: yes` 的句数 **< 5%** 的未碰到正文句 | 不另开入口；只把"公式定义"与非句首定义词补进规则 5 |
+| **5%–20%** | 只对带机械特征（§3.3 前两项）的段落出 LLM 题，其余不看 |
+| **> 20%** | 按 `SELECTION-PLAN.md` 的方案给每个正文段落出一道 `paragraph` 题，并把"正文段落已判过的比例"列为验收指标 |
+| `assertion` 在 `keep: yes` 里占多数 | 另议"正文结论是否升格为命题"，因为它改变建树的输入 |
+
+## 7. 局限
+
+- 20 篇、等距抽样，只能估比例，不能保证覆盖所有写法；
+- `keep` 的定义依赖"形式化需要什么"，人和模型对引言里的结论重述可能分歧大，需要在一致率里单独看引言部分；
+- 调研对象依赖当前选句代码：规则 5 一改，"没被碰到"的集合就变，结论只对当前版本成立。
