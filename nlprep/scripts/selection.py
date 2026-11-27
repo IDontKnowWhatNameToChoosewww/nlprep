@@ -50,9 +50,14 @@ NESTED_OPTIONS = ["merge", "separate", "abstain"]
 CONTEXT_OPTIONS = ["need", "not-needed", "abstain"]
 SCOPE_OPTIONS = ["paper", "section", "from-here", "abstain"]
 RESTATED_OPTIONS = ["same", "different", "abstain"]
+PARAGRAPH_KINDS = ("definition", "assertion", "setup", "argument",
+                   "navigation", "other")
+PARAGRAPH_KEEP = ("yes", "no", "abstain")
+PARAGRAPH_Q = "What kind of paragraph is this, and is it needed?"
 LEDGER_KINDS = ("select:no-purpose", "select:role-pending",
                 "select:ref-unresolved", "select:paper-pending",
-                "select:self-enclosed", "select:llm-pending")
+                "select:self-enclosed", "select:llm-pending",
+                "select:paragraph-pending")
 
 
 def purpose_of(env):
@@ -208,7 +213,9 @@ def select(out, paper, answers=None):
             "conventions": 0, "convention_scope_pending": 0,
             "nested": 0, "restated_candidates": 0, "carried": {},
             "unresolved_refs": 0, "cites": 0, "footnotes": 0,
-            "pending_blocks": 0, "questions": {}, "skipped": None}
+            "pending_blocks": 0, "questions": {}, "skipped": None,
+            "prose_candidates": 0, "prose_pending": 0,
+            "prose_kept": 0}
 
     whole_pending = any(b.get("kind") == "tex_execution"
                         and b.get("status") == "pending" for b in blocks)
@@ -557,6 +564,80 @@ def select(out, paper, answers=None):
                 a["flags"]["restated_by"] = b["id"]
                 a["flags"]["restated_by_by"] = "model"
 
+    # ---- rule 11: prose paragraphs selection never touches -------------
+    touched = set()
+    for p in props.values():
+        touched.update(x["sid"] for x in p["sentences"])
+        touched.update(sid for it in p["items"] for sid in it["sids"])
+        touched.update(c["sid"] for c in p.get("context_candidates") or [])
+        touched.update(c["sid"] for c in p.get("conventions") or [])
+        touched.update(sid for c in p.get("carried") or []
+                       for sid in (c.get("sids") or []))
+    para_units = OrderedDict()
+    for s in sents:
+        if (s.get("env") or "").lower() in ("prose", "item"):
+            para_units.setdefault(s.get("unit") or "", []).append(s)
+    prose = []
+    for unit, ss in para_units.items():
+        if any(x["sid"] in touched for x in ss):
+            continue
+        if all(x.get("content_kind") in ("formula_only", "reference_only")
+               for x in ss):
+            continue
+        text = " ".join(x.get("text") or "" for x in ss)
+        ident = qid("paragraph", paper, unit, None, PARAGRAPH_Q, text[:400])
+        meta["prose_candidates"] += 1
+        ans = answers.get(ident)
+        ok = (isinstance(ans, dict) and ans.get("kind") in PARAGRAPH_KINDS
+              and ans.get("keep") in ("yes", "no"))
+        if ok:
+            kind, keep = ans["kind"], ans["keep"]
+            if keep == "yes":
+                prose.append({"paper": paper, "unit": unit, "kind": kind,
+                              "keep": keep, "sids": [x["sid"] for x in ss],
+                              "section": ss[0].get("section") or "",
+                              "by": "model"})
+                meta["prose_kept"] += 1
+                if kind in ("definition", "setup"):
+                    pscope = list(ss[0].get("section_scope") or [])
+                    for p in props.values():
+                        if not prefix(pscope, p.get("section_scope") or []):
+                            continue
+                        if any(c.get("sid") == ss[0]["sid"]
+                               for c in p["context_candidates"]):
+                            continue
+                        p["context_candidates"].append(
+                            {"sid": ss[0]["sid"], "why": "paragraph-%s" % kind,
+                             "by": "model"})
+                        ans2, _ = _question(
+                            "context", paper, p["id"], ss[0]["sid"],
+                            "Does understanding this statement need that sentence?",
+                            CONTEXT_OPTIONS,
+                            {"proposition": [x["sid"] for x in p["sentences"]],
+                             "candidate": ss[0]["sid"],
+                             "why": "paragraph-%s" % kind},
+                            answers, questions)
+                        if ans2 == "need":
+                            p["context"].append({"sid": ss[0]["sid"],
+                                                 "why": "paragraph-%s" % kind,
+                                                 "by": "model"})
+                            meta["context_needed"] += 1
+            continue
+        if not any(q["id"] == ident for q in questions):
+            meta["prose_pending"] += 1
+            questions.append({"id": ident, "kind": "paragraph", "paper": paper,
+                              "unit": unit, "sid": None, "question": PARAGRAPH_Q,
+                              "options": list(PARAGRAPH_KINDS) + ["yes", "no",
+                                                                "abstain"],
+                              "evidence": {"sids": [x["sid"] for x in ss],
+                                           "section": ss[0].get("section") or "",
+                                           "n_sentences": len(ss)},
+                              "answer": None})
+    meta["prose"] = prose
+    if meta["prose_pending"]:
+        issues["select:paragraph-pending"].append(
+            {"paper": paper, "questions": meta["prose_pending"]})
+
     meta["questions"] = {}
     for q in questions:
         meta["questions"][q["kind"]] = meta["questions"].get(q["kind"], 0) + 1
@@ -642,6 +723,11 @@ def main(argv=None):
     with open(os.path.join(out, "selection_llm_todo.json"), "w",
               encoding="utf-8") as fh:
         json.dump({"items": questions}, fh, ensure_ascii=False, indent=1)
+    prose = meta.pop("prose", [])
+    with open(os.path.join(out, "selection_prose.jsonl"), "w",
+              encoding="utf-8") as fh:
+        for rec in prose:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
     meta["ledger"] = {k: len(v) for k, v in issues.items()}
     meta["llm_pending"] = len(questions)
     with open(os.path.join(out, "selection.meta.json"), "w", encoding="utf-8") as fh:

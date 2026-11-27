@@ -1,72 +1,11 @@
 {
  "rows": 100,
- "filled": 40,
- "unfilled": [
-  "1cb19d0494ac",
-  "e9b709863948",
-  "04c45e74f5a0",
-  "c8063821154f",
-  "84fde65afa6d",
-  "470900d37d1b",
-  "63f9dc14eccf",
-  "aced2ccb85a2",
-  "8fd23797a935",
-  "dcd9f7de1462",
-  "dbbd64d88f5a",
-  "a0c70ba136c4",
-  "8945b0aa2f0f",
-  "b984cde3d36c",
-  "5173c6de6f44",
-  "0cc5c44e229e",
-  "d6d955c85e71",
-  "37c6448d8bd1",
-  "1ea6bd54960c",
-  "3d372a633b38",
-  "d5ac32e7f935",
-  "35552a128123",
-  "94d7313a451a",
-  "f25207dfa1e8",
-  "c29cfabfba8b",
-  "2be68f65696c",
-  "dec33250ae7e",
-  "3903bd6425a1",
-  "a6d15ed1d937",
-  "fc02867df2e8",
-  "17e1d42e50ba",
-  "6b874e98bb63",
-  "49871718a7c0",
-  "644c036a2fa8",
-  "6a4dd555fecf",
-  "18b199551d52",
-  "e97dfff03ee0",
-  "045b6185bb3e",
-  "20b26bd44033",
-  "5ec73d4d6e86",
-  "fe7fef394c64",
-  "332300cf8676",
-  "042718813287",
-  "8300e3c6e598",
-  "b51896ed3dac",
-  "54ddd134cb8a",
-  "bbe938dbd79a",
-  "e7f7fccb5e67",
-  "aefc419405b5",
-  "e3fd1d659bbf",
-  "6114a953d156",
-  "ce763a0f5b63",
-  "df86b65c7c26",
-  "c90116a6893d",
-  "40263e6e0ccf",
-  "b473cfaac926",
-  "470d7efba14f",
-  "a317ce4deaaa",
-  "67b0adcb765a",
-  "5472c153d4d8"
- ],
- "compared": 39,
- "keep_agreement": 0.718,
- "keep_agreement_yes_no": 0.737,
- "kind_agreement": 0.462,
+ "filled": 100,
+ "unfilled": [],
+ "compared": 98,
+ "keep_agreement": 0.694,
+ "keep_agreement_yes_no": 0.716,
+ "kind_agreement": 0.541,
  "disagreements": [
   {
    "id": "764fcd0f043a",
@@ -366,6 +305,378 @@
    "model": {
     "kind": "definition",
     "keep": "yes"
+   }
+  },
+  {
+   "id": "c8063821154f",
+   "paper": "1802.02089",
+   "human": {
+    "kind": "navigation",
+    "keep": "no"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "aced2ccb85a2",
+   "paper": "1905.12404",
+   "human": {
+    "kind": "other",
+    "keep": "abstain"
+   },
+   "model": {
+    "kind": "other",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "dcd9f7de1462",
+   "paper": "1511.02418",
+   "human": {
+    "kind": "navigation",
+    "keep": "no"
+   },
+   "model": {
+    "kind": "setup",
+    "keep": "yes"
+   }
+  },
+  {
+   "id": "8945b0aa2f0f",
+   "paper": "1511.02418",
+   "human": {
+    "kind": "other",
+    "keep": "no"
+   },
+   "model": {
+    "kind": "navigation",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "b984cde3d36c",
+   "paper": "1808.01468",
+   "human": {
+    "kind": "assertion",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "5173c6de6f44",
+   "paper": "1901.04848",
+   "human": {
+    "kind": "navigation",
+    "keep": "no"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "0cc5c44e229e",
+   "paper": "1511.02418",
+   "human": {
+    "kind": "navigation",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "assertion",
+    "keep": "yes"
+   }
+  },
+  {
+   "id": "3d372a633b38",
+   "paper": "1511.02418",
+   "human": {
+    "kind": "definition",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "assertion",
+    "keep": "yes"
+   }
+  },
+  {
+   "id": "d5ac32e7f935",
+   "paper": "2206.12386",
+   "human": {
+    "kind": "navigation",
+    "keep": "no"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "94d7313a451a",
+   "paper": "2402.19174",
+   "human": {
+    "kind": "definition",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "setup",
+    "keep": "yes"
+   }
+  },
+  {
+   "id": "2be68f65696c",
+   "paper": "2402.19174",
+   "human": {
+    "kind": "definition",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "dec33250ae7e",
+   "paper": "1905.12404",
+   "human": {
+    "kind": "assertion",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "a6d15ed1d937",
+   "paper": "2006.04872",
+   "human": {
+    "kind": "argument",
+    "keep": "no"
+   },
+   "model": {
+    "kind": "assertion",
+    "keep": "yes"
+   }
+  },
+  {
+   "id": "17e1d42e50ba",
+   "paper": "1802.02089",
+   "human": {
+    "kind": "argument",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "6b874e98bb63",
+   "paper": "1905.12404",
+   "human": {
+    "kind": "navigation",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "6a4dd555fecf",
+   "paper": "2302.09603",
+   "human": {
+    "kind": "assertion",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "definition",
+    "keep": "yes"
+   }
+  },
+  {
+   "id": "18b199551d52",
+   "paper": "1905.12404",
+   "human": {
+    "kind": "navigation",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "navigation",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "e97dfff03ee0",
+   "paper": "1905.12404",
+   "human": {
+    "kind": "assertion",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "fe7fef394c64",
+   "paper": "1708.05648",
+   "human": {
+    "kind": "assertion",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "54ddd134cb8a",
+   "paper": "1511.02418",
+   "human": {
+    "kind": "assertion",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "setup",
+    "keep": "yes"
+   }
+  },
+  {
+   "id": "bbe938dbd79a",
+   "paper": "1511.02418",
+   "human": {
+    "kind": "argument",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "e7f7fccb5e67",
+   "paper": "1502.01141",
+   "human": {
+    "kind": "navigation",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "navigation",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "aefc419405b5",
+   "paper": "1511.02418",
+   "human": {
+    "kind": "definition",
+    "keep": "abstain"
+   },
+   "model": {
+    "kind": "definition",
+    "keep": "yes"
+   }
+  },
+  {
+   "id": "6114a953d156",
+   "paper": "1901.04848",
+   "human": {
+    "kind": "definition",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "setup",
+    "keep": "yes"
+   }
+  },
+  {
+   "id": "ce763a0f5b63",
+   "paper": "1905.12404",
+   "human": {
+    "kind": "assertion",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "df86b65c7c26",
+   "paper": "1912.05938",
+   "human": {
+    "kind": "definition",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "other",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "b473cfaac926",
+   "paper": "1905.12404",
+   "human": {
+    "kind": "assertion",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "definition",
+    "keep": "yes"
+   }
+  },
+  {
+   "id": "470d7efba14f",
+   "paper": "0708.2512",
+   "human": {
+    "kind": "navigation",
+    "keep": "no"
+   },
+   "model": {
+    "kind": "definition",
+    "keep": "yes"
+   }
+  },
+  {
+   "id": "a317ce4deaaa",
+   "paper": "1609.02468",
+   "human": {
+    "kind": "setup",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "yes"
+   }
+  },
+  {
+   "id": "67b0adcb765a",
+   "paper": "1912.05938",
+   "human": {
+    "kind": "assertion",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
+   }
+  },
+  {
+   "id": "5472c153d4d8",
+   "paper": "1703.07443",
+   "human": {
+    "kind": "argument",
+    "keep": "yes"
+   },
+   "model": {
+    "kind": "argument",
+    "keep": "no"
    }
   }
  ],

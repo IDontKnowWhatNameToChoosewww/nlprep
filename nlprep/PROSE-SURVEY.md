@@ -161,10 +161,12 @@ python3 out/prose-survey/prose_survey.py report    # -> prose_survey.json
 | 5%–20% | — | 不适用 |
 | **> 20%** | **49.3%** | **倾向**给每个正文段落出一道 `paragraph` 题，并把"正文段落已判过的比例"列为验收指标 |
 
-**人工 40 段已核验（2026-11-27）**：`keep` 一致率 **71.8%**（去掉双方 abstain 为 73.7%），
-`kind` 一致率 **46.2%**——按 §4 第 3 步，**低于 80% 的线，以人工为准，样本扩到 100 段**（见 §8.2）。
-所以模型那个 49.3% 不采用；人工 40 段自己的 `keep: yes` 句数是 **95/103 = 92.2%**，
-比模型高得多（模型在 40 段上只判了 27/40 段 yes）。
+**人工 100 段已完成（2026-11-27）**：`keep` 一致率 **69.4%**（去掉双方 abstain 为 71.6%），
+`kind` 一致率 **54.1%**——低于 80% 的线，按 §4 第 3 步**以人工 100 段为准，模型数字不采用**。
+
+人工 100 段自己的 `keep: yes` 是 **78/100 段**、**232/278 句 = 83.5%**；模型在同一批 100 段上只判了
+61/100 段、**164/278 句 = 59.0%**——模型系统性地**少保留**（人 yes/模型 no 有 22 段，人 no/模型 yes 5 段）。
+所以本调研的结论数字用 **83.5%**，不是模型全量的 49.3%。
 
 补充：`assertion` 在 `keep: yes` 里占 369/1,097 = **33.6%**（不是多数，但足够大），
 按 §6 要"另议正文结论是否升格为命题"——这改变建树输入，不在本次调研内；在升格决定之前，
@@ -179,8 +181,8 @@ python3 out/prose-survey/prose_survey.py report    # -> prose_survey.json
 | 项 | 状态 |
 |:--|:--|
 | 模型标注 | ✅ 2,051 段，`kind`+`keep` |
-| 人工 40 段 | ✅ 已标（`prose_human_sample.csv`），与模型比：**keep 71.8%、kind 46.2%** |
-| 一致率结论 | `keep` < 80% → **以人工为准**，样本扩到 100 段（`prose_human_sample100.csv`：40 已标 + 60 待标） |
+| 人工 100 段 | ✅ 已标（`prose_human_sample100.csv`），与模型比：**keep 69.4%、kind 54.1%** |
+| 一致率结论 | `keep` < 80% → **以人工 100 段为准**；结论数字改为人工的 **83.5%** |
 
 人工 40 段与模型的分歧不是随机的：
 
@@ -190,13 +192,22 @@ python3 out/prose-survey/prose_survey.py report    # -> prose_survey.json
 | 人 `no` / 模型 `yes` | 2 | 模型多保留 |
 | `kind` 不一致 | 21/39 | 模型把 `navigation` 判成 `argument`/`assertion`，把 `assertion` 判成 `definition`/`setup` |
 
-人工 40 段的构成：`keep: yes` **33/40 段（82.5%）**，句数 **95/103 = 92.2%**；
-按 kind：assertion 12、definition 8、navigation 9、argument 7、setup 3、other 1。
-（`argument` 7 段全部 `keep: yes`；`navigation` 9 段里 3 段 yes、6 段 no。）
+人工 100 段的构成：`keep: yes` **78 段**，句数 **232/278 = 83.5%**；按 kind：
 
-`kind` 只有 46% 一致，说明"这一段主要做什么"的边界本身需要更明确的定义；扩到 100 段时会
-在填表说明里补一条：**只做推导/计算、没有引入记号也没有陈述结论的段落，`keep=no`**。
+| kind | 段数 | keep: yes |
+|:--|--:|--:|
+| assertion | 26 | 26 |
+| definition | 29 | 28（1 段 abstain） |
+| setup | 7 | 7 |
+| argument | 13 | 10 |
+| navigation | 22 | 7 |
+| other | 3 | 0（2 abstain、1 no） |
 
-扩样表：`out/prose-survey/prose_human_sample100.csv`（前 40 行已标、后 60 行待标），
-桌面副本 `prose-human-100/`。填完运行 `prose_agreement.py --csv prose_human_sample100.csv`；
-100 段结果出来之前，`paragraph` 题不实现。
+`argument` 10/13 段 yes，`navigation` 只 7/22 段 yes——这与"形式化需要什么"的直觉一致：
+定义、结论、假设要留；纯导览不要；论证段里含定义/结论的才要。
+
+`kind` 一致率 54.1%，说明"这一段主要做什么"的边界仍需更明确的定义；但 **`keep` 的一致率不达标时
+以人工为准**，这个分歧不影响"要不要留"的结论。
+
+**结论（2026-11-27 定稿）**：人工 100 段的 `keep: yes` 句数占比 **83.5%**，远超 §6 的 20% 门槛 →
+给每个没被选句碰到的正文段落出一道 `paragraph` 题；设计已实现，见 `SELECTION-PLAN.md` §6.7。

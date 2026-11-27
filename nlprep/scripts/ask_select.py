@@ -57,6 +57,14 @@ PROMPTS = {
                          "rest of its section, from this sentence on), or abstain."),
     "restated": ("Two statements are compared. Are they the same statement (same), "
                  "different (different), or abstain?"),
+    "paragraph": ("Each item is a paragraph of running text, not a theorem "
+                  "environment. Answer two fields: kind = definition (defines a "
+                  "term or introduces notation needed later), assertion (states a "
+                  "result), setup (fixes a standing assumption), argument (needed "
+                  "part of a proof or computation), navigation (outline, history, "
+                  "motivation), other; keep = yes (needed for formalising the "
+                  "statements), no (only argument, motivation, survey or guide), "
+                  "abstain."),
 }
 
 
@@ -133,6 +141,12 @@ def evidence_for(item, by_sid, by_unit):
             rec = by_sid[sid]
             out["sentence"] = cut(rec.get("text"))
             out["section"] = rec.get("section")
+    elif kind == "paragraph":
+        out["section"] = ev.get("section")
+        out["n_sentences"] = ev.get("n_sentences")
+        out["paragraph_sentences"] = [cut(by_sid[s].get("text"))
+                                      for s in (ev.get("sids") or [])
+                                      if s in by_sid]
     elif kind == "restated":
         for key in ("statement", "later"):
             recs = by_unit.get(ev.get(key) or "") or []
@@ -144,9 +158,14 @@ def evidence_for(item, by_sid, by_unit):
 
 
 def prompt_for(items, by_sid, by_unit):
-    lines = [PROMPTS[items[0]["kind"]], "",
-             'Answer as JSON: {"answers":[{"id":"<id>","answer":"<option>"}]}. '
-             "Use only the listed options, and abstain when unsure.", "", "items:"]
+    lines = [PROMPTS[items[0]["kind"]], ""]
+    if items[0]["kind"] == "paragraph":
+        lines.append('Answer as JSON: {"answers":[{"id":"<id>","kind":"<kind>",'
+                     '"keep":"<yes|no|abstain>"}]}. Use only the listed values.')
+    else:
+        lines.append('Answer as JSON: {"answers":[{"id":"<id>","answer":"<option>"}]}. '
+                     "Use only the listed options, and abstain when unsure.")
+    lines += ["", "items:"]
     for it in items:
         lines.append(json.dumps({
             "id": it["id"], "question": it.get("question"),
@@ -227,6 +246,15 @@ def main(argv=None):
         want = {it["id"]: it["options"] for it in block}
         for ans in got.get("answers") or []:
             ident = str(ans.get("id") or "")
+            if block[0]["kind"] == "paragraph":
+                k = str(ans.get("kind") or "").strip()
+                kp = str(ans.get("keep") or "").strip()
+                if (ident in want
+                        and k in ("definition", "assertion", "setup",
+                                  "argument", "navigation", "other")
+                        and kp in ("yes", "no")):
+                    out[ident] = {"kind": k, "keep": kp}
+                continue
             option = str(ans.get("answer") or "").strip()
             if ident in want and option in want[ident] and option != "abstain":
                 out[ident] = option

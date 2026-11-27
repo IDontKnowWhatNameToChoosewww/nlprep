@@ -7,7 +7,7 @@
  "cites": 136,
  "skipped": 5,
  "roles_pending": 4824,
- "llm_pending": 12269,
+ "llm_pending": 21776,
  "purposes": {
   "assertion": 3048,
   "open": 52,
@@ -36,13 +36,15 @@
   "select:ref-unresolved": 104,
   "select:paper-pending": 5,
   "select:self-enclosed": 53,
-  "select:llm-pending": 94
+  "select:llm-pending": 95,
+  "select:paragraph-pending": 95
  },
  "questions": {
   "purpose": 36,
   "role": 4824,
   "context": 7088,
   "restated": 262,
+  "paragraph": 9507,
   "convention_scope": 58,
   "nested": 1
  },

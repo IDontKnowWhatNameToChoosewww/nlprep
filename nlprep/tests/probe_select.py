@@ -209,6 +209,11 @@ check("12. an introduction restatement is a question",
       str(by_id["thm:intro"]["flags"]))
 
 carried = by_id["thm:b"]["carried"]
+para_q = [it for it in todo if it["kind"] == "paragraph"]
+check("12b. an untouched prose paragraph is a paragraph question",
+      len(para_q) == 1 and para_q[0]["unit"] == "prose#4/item1",
+      str([(it["kind"], it["unit"]) for it in todo if it["kind"] == "paragraph"]))
+
 check("13. unit, item and formula targets are carried",
       {c["kind"] for c in carried} == {"unit", "item", "formula"},
       str(carried))
@@ -266,6 +271,8 @@ for it in todo:
         ans[it["id"]] = "merge"
     elif it["kind"] == "restated":
         ans[it["id"]] = "same"
+    elif it["kind"] == "paragraph":
+        ans[it["id"]] = {"kind": "assertion", "keep": "yes"}
 ans_path = os.path.join(run1, "selection_answers.json")
 json.dump({"answers": ans}, open(ans_path, "w"), ensure_ascii=False)
 r2, rows2, todo2, meta2 = run(run1, ans_path)
@@ -293,6 +300,14 @@ check("22. an answered restatement is written",
       str(by2["thm:intro"]["flags"]))
 check("23. answered questions leave the todo",
       len(todo2) < len(todo), "%d -> %d" % (len(todo), len(todo2)))
+prose_path = os.path.join(run1, "selection_prose.jsonl")
+prose_rows = ([json.loads(l) for l in open(prose_path, encoding="utf-8")
+               if l.strip()] if os.path.exists(prose_path) else [])
+check("24b. a kept paragraph goes to selection_prose.jsonl",
+      len(prose_rows) == 1 and prose_rows[0]["unit"] == "prose#4/item1"
+      and prose_rows[0]["kind"] == "assertion",
+      str(prose_rows))
+
 check("24. a rule role is not overwritten",
       roles2.get("s4") == ("premise", "rule"), str(roles2.get("s4")))
 
