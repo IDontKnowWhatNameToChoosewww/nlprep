@@ -1,6 +1,13 @@
 # 正文调研人工样本（40 段，固定种子 20261127）
 
-不看模型答案，逐段填 kind / keep：
+**怎么填**：只填 `kind` 和 `keep` 两列，不看模型答案，也不看机械特征。
+
+- `kind` ∈ `definition` / `assertion` / `setup` / `argument` / `navigation` / `other`
+- `keep` ∈ `yes` / `no` / `abstain`
+
+填完后运行：`python3 out/prose-survey/prose_agreement.py`，它会算人与模型的一致率。
+
+可编辑文件：`prose_human_sample.csv`（下表同内容，方便阅读）。
 
 | # | paper | section | text | kind | keep |
 |--:|:--|:--|:--|:--|:--|
@@ -44,5 +51,3 @@
 | 38 | 2410.11622 | Reduction of the Mathieu conjecture | Theorem REF91 applies to all compact connected Lie groups that are direct products of simple groups and circles. While in view of examples like MATH1030 it is not the case that every compact connected Lie group is of this form, Theorem REF92 shows that we are  |  |  |
 | 39 | 1703.07443 | Central extension > Associated homogeneo | The homogeneous space MATH969 is equipped with a proper transitive action MATH970 defined by MATH971. |  |  |
 | 40 | 1905.12404 | Basic transformations for quasi-paraboli | Tensor with a line bundle MATH1875 |  |  |
-
-kind ∈ definition/assertion/setup/argument/navigation/other；keep ∈ yes/no/abstain
