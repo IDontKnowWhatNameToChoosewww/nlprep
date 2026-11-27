@@ -34,7 +34,7 @@ EXACT = {
     "setup": "setup",
     "conjecture": "open", "question": "open",
 }
-ITEM_RE = re.compile(r"^(.*?)/item\d+$")
+ITEM_RE = re.compile(r"^(.*?)/item(\d+)$")
 LABEL_RE = re.compile(r"^\s*(?:\((?:\w{1,4})\)|[A-Za-z0-9]{1,4}\.)\s+")
 CONV_RE = re.compile(r"^(Throughout|Henceforth|From now on|"
                      r"Unless otherwise stated)\b", re.I)
@@ -140,6 +140,8 @@ def certain_role(sent, purpose_name, nxt_is_item, is_first):
         if mkind == "continuation" and is_first:
             continue
         if mkind == "conclusion" and nxt_is_item:
+            continue
+        if mkind == "conclusion" and nxt_is_item:
             # the table's condition: "后面不是紧跟条目"; an announcement ending
             # in a colon was already taken as a leadin above, anything else is
             # ambiguous and becomes a question
@@ -241,7 +243,7 @@ def select(out, paper, answers=None):
                 {"env": env, "unit": ask_unit,
                  "first_sentences": [x["sid"] for x in ss[:3]]}, answers,
                 questions,
-                extra="%s|%s" % (env, ",".join(x["sid"] for x in ss[:3])))
+                extra="%s|%s" % (env, ask_unit))
             if ans in (None, "drop", "abstain"):
                 if ans is None:
                     issues["select:no-purpose"].append(
@@ -270,14 +272,20 @@ def select(out, paper, answers=None):
             # statement's own text -- a premise, or the "Then" that announces the
             # items -- and must go through the role rules, not be swallowed.
             marked = [x for x in ss if LABEL_RE.match(x["text"] or "")]
+            # /item1 may hold the lead-in ("The action satisfies the
+            # following:"), which is statement text; /item2 and later are the
+            # items themselves even when latex2nl stripped their (a)/(i)
+            # labels -- the unit name is the structural evidence.
+            items = list(ss) if int(m.group(2)) >= 2 else marked
+            item_ids = {x["sid"] for x in items}
             for x in ss:
-                if LABEL_RE.match(x["text"] or ""):
+                if x["sid"] in item_ids:
                     continue
                 prop["sentences"].append({"sid": x["sid"]})
-            if marked:
+            if items:
                 prop["items"].append({"unit": unit,
-                                      "sids": [x["sid"] for x in marked]})
-                for x in marked:
+                                      "sids": [x["sid"] for x in items]})
+                for x in items:
                     prop["sentences"].append({"sid": x["sid"], "role": "item"})
                 meta["items"] += 1
             continue

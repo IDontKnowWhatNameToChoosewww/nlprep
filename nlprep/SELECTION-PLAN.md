@@ -581,8 +581,7 @@ S4 审计 119 条有适用匹配、0 反例；S5 ≥95% 41 条；**五层全过 
 | 合并后角色题 | 227 → **19** |
 | 命题数 | 合并 purpose 答案后有增（如 48→53、21→53 等） |
 
-**100 篇的题量**（purpose 分组后）：total **10,721**（role 4,391、context 6,106、
-purpose 42、restated 199、convention_scope 76、nested 1），比分组前少 117 道 purpose 题。
+**100 篇的题量**（2026-11-27 复测，含条目单元修正后）：total **12,269**（role 4,824、context 7,088、purpose 36、restated 262、convention_scope 58、nested 1）。题量比之前的 10,721 高，主要是两处修正的结果：结论紧跟条目改为出题（不再机械判），以及 /item2 及以后的无标签条目不再当普通句判角色。
 
 ### 4.2.10 脚本改名：`select.py` → `selection.py`（2026-11-27）
 
@@ -608,6 +607,24 @@ TypeError: select() takes from 2 to 3 positional arguments but 5 were given
 
 **复测**：conda `python3.13` 下 `ask_select --merge`、`probe_select` **38/38** 通过；
 系统 `python3.12` 下 `run_all` **30/30**。
+
+### 4.2.11 条目单元没有标签时（danmark，2026-11-27）
+
+danmark 的列表条目经过 latex2nl 后**标签被剥掉**（"For MATH114, the induced action …"），
+原来的规则只把带 `(a)`/`(i)` 的句子算条目，于是 16 个 `/itemN` 单元里 0 个成为条目：
+
+```
+{"paper": "danmark", "propositions": 57, "items": 0, ...}
+```
+
+修法：把 `/itemN` 的单元名当作结构证据——
+
+| 单元 | 处理 |
+|:--|:--|
+| `/item1` | 带标签的句子是条目；不带标签的是**引导部分**，按命题正文判角色 |
+| `/item2` 及以后 | 整单元都是条目，即使标签被剥掉 |
+
+复测 danmark：`items 0 → 5`，角色题 74 → 70，总题量 109 → 105。探针 **38/38**、`run_all` **30/30**。
 
 ### 4.2.7 复现与工作区（2026-11-26 清理后）
 
