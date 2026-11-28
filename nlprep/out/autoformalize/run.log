@@ -1,0 +1,34 @@
+backend api-openai model qwen3.7-flash | 6 statements
+  1905.12404   lemma:recoverDx  faithful=False check=FAIL
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1905_12404_lemma_recoverDx.lean:4:19: error: expected token
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1905_12404_lemma_recoverDx.lean:7:29: error: Function expected at
+       sing
+     but this term has type
+       D
+     
+     Note: Expected a function because this term is being applied to the argument
+       (f x)
+     /home/roge
+  2110.07080   theorem#46       faithful=True check=PASS
+  1705.01034   lem:nat mor      faithful=False check=FAIL
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1705_01034_lem_nat_mor.lean:3:4: warning: declaration uses `sorry`
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1705_01034_lem_nat_mor.lean:5:4: warning: declaration uses `sorry`
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1705_01034_lem_nat_mor.lean:7:4: warning: declaration uses `sorry`
+     /home/roger/gted/nlprep/out/
+  1803.02716   claim#301        faithful=False check=FAIL
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1803_02716_claim_301.lean:3:4: warning: declaration uses `sorry`
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1803_02716_claim_301.lean:5:4: warning: declaration uses `sorry`
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1803_02716_claim_301.lean:11:11: error: unexpected token ':'; expected '}'
+  1901.04848   Prop:equiv2      faithful=False check=FAIL
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1901_04848_Prop_equiv2.lean:3:41: error: type expected, got
+       (Group : Type ?u.7 → Type ?u.7)
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1901_04848_Prop_equiv2.lean:5:4: warning: declaration uses `sorry`
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1901_04848_Prop_equiv2.lean:8:23: error: Application type mismatch: 
+  1907.09403   thm:lambda star  faithful=True check=FAIL
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1907_09403_thm_lambda_star.lean:3:4: warning: declaration uses `sorry`
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1907_09403_thm_lambda_star.lean:4:89: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+       Top ℝ
+     
+     Hint: Type class instance resolution failures can be inspected with the `set_opti
+
+1 / 6 通过 Lean 检查 -> /home/roger/gted/nlprep/out/autoformalize/results.json

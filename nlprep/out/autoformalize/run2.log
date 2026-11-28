@@ -1,0 +1,33 @@
+backend api-openai model qwen3.7-flash | 6 statements
+  1607.08880   lemma:ZtoD       faithful=False check=FAIL
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1607_08880_lemma_ZtoD.lean:3:20: error: failed to solve universe constraint
+       u_1 =?= max ?u.3 ?u.4
+     while trying to unify
+       Type u_1 : Type (u_1 + 1)
+     with
+       Type : Type 1
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_1607_08880_lemma_ZtoD.lean:5:69: error: Application type mismatch: The argument
+       MATH486
+
+  2111.12660   lem:balay        faithful=False check=PASS
+  2011.07716   prop:pullbackcanonicaldivisors faithful=False check=FAIL
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_2011_07716_prop_pullbackcanonicaldivisors.lean:4:43: error: invalid binder annotation, type is not a class instance
+       ?m.2
+     
+     Note: Use the command `set_option checkBinderAnnotations false` to disable the check
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_2011_07716_prop_pullbackcanonicaldivisors.lean:5:25: error(lean.syn
+  2301.01196   finitetype       faithful=False check=FAIL
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_2301_01196_finitetype.lean:3:23: error: unexpected token 'theorem'; expected term
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_2301_01196_finitetype.lean:5:39: error: invalid binder annotation, type is not a class instance
+       ?m.2
+     
+     Note: Use the command `set_option checkBinderAnnotations false` to disable the check
+  2310.05756   finalretractprop faithful=False check=FAIL
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_2310_05756_finalretractprop.lean:6:30: error(lean.unknownIdentifier): Unknown identifier `Iic`
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_2310_05756_finalretractprop.lean:6:38: error(lean.unknownIdentifier): Unknown identifier `Icc`
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_2310_05756_finalretractprop.lean:12:34: erro
+  2009.03492   G*               faithful=False check=FAIL
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_2009_03492_G_.lean:3:4: error(lean.inferDefTypeFailed): Failed to infer type of definition `RotaBaxterLieGroup`
+     /home/roger/gted/nlprep/out/autoformalize/lean/stmt_2009_03492_G_.lean:5:8: warning: declaration uses `sorry`
+
+1 / 6 通过 Lean 检查 -> /home/roger/gted/nlprep/out/autoformalize/results_context.json

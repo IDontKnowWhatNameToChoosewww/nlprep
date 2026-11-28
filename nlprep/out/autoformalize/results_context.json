@@ -1,0 +1,202 @@
+[
+ {
+  "paper": "1607.08880",
+  "unit": "lemma:ZtoD",
+  "purpose": "assertion",
+  "sids": [
+   "s238"
+  ],
+  "text": "The restriction map MATH486 is surjective.",
+  "formulas": [
+   {
+    "id": "MATH486",
+    "latex": "s\\colon H^2(Z)\\rightarrow H^2(D)",
+    "role": "term"
+   }
+  ],
+  "lean": "def ZtoD : Type* := ℤ →ₗ[ℤ] ℤ\n\ntheorem lemma_ZtoD_surjective (MATH486 : ZtoD) : Function.Surjective MATH486 := by sorry",
+  "faithful": false,
+  "missing": [
+   "H^2(Z)",
+   "H^2(D)",
+   "The specific cohomology groups and the restriction map between them"
+  ],
+  "note": "The natural language statement refers to specific cohomology groups H^2(Z) and H^2(D) which are not standard Mathlib types without further context about what Z and D represent (likely spaces or schemes), so I defined a generic linear map type for the example.",
+  "name": "stmt_1607_08880_lemma_ZtoD",
+  "check": {
+   "ok": false,
+   "rc": 1,
+   "output": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1607_08880_lemma_ZtoD.lean:3:20: error: failed to solve universe constraint\n  u_1 =?= max ?u.3 ?u.4\nwhile trying to unify\n  Type u_1 : Type (u_1 + 1)\nwith\n  Type : Type 1\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1607_08880_lemma_ZtoD.lean:5:69: error: Application type mismatch: The argument\n  MATH486\nhas type\n  ZtoD\nbut is expected to have type\n  ?m.1 → ?m.2\nin the application\n  Function.Surjective MATH486",
+   "file": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1607_08880_lemma_ZtoD.lean"
+  }
+ },
+ {
+  "paper": "2111.12660",
+  "unit": "lem:balay",
+  "purpose": "assertion",
+  "sids": [
+   "s567"
+  ],
+  "text": "Given any MATH1437, we have the following:",
+  "formulas": [
+   {
+    "id": "MATH1437",
+    "latex": "b > a > 0",
+    "role": "proposition"
+   }
+  ],
+  "lean": "def MATH1437 (a b : ℝ) : Prop := b > a ∧ a > 0\n\ntheorem lem_balay (a b : ℝ) (h : MATH1437 a b) : True := by sorry",
+  "faithful": false,
+  "missing": [
+   "The conclusion of the lemma is not provided in the input; only the hypothesis `b > a > 0` is given. The theorem body `True` is a placeholder."
+  ],
+  "note": "The natural language statement provides only the hypothesis context for MATH1437 but omits the actual conclusion of the lemma, making it impossible to formalize the full statement faithfully.",
+  "name": "stmt_2111_12660_lem_balay",
+  "check": {
+   "ok": true,
+   "rc": 0,
+   "output": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2111_12660_lem_balay.lean:5:8: warning: declaration uses `sorry`",
+   "file": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2111_12660_lem_balay.lean"
+  }
+ },
+ {
+  "paper": "2011.07716",
+  "unit": "prop:pullbackcanonicaldivisors",
+  "purpose": "assertion",
+  "sids": [
+   "s158"
+  ],
+  "text": "MATH498 if MATH499 and MATH500 if MATH501.",
+  "formulas": [
+   {
+    "id": "MATH498",
+    "latex": "\\pi^\\ast K_{\\mathbb P/G} = K_{\\mathbb P}",
+    "role": "proposition"
+   },
+   {
+    "id": "MATH499",
+    "latex": "|G| \\neq 2",
+    "role": "proposition"
+   },
+   {
+    "id": "MATH500",
+    "latex": "\\pi^\\ast K_{\\mathbb P/G} = 2K_{\\mathbb P}",
+    "role": "proposition"
+   },
+   {
+    "id": "MATH501",
+    "latex": "|G| = 2",
+    "role": "proposition"
+   }
+  ],
+  "lean": "variable (G : Type*) [Group G] [Fintype G]\nvariable (P : Type*) [TopologicalSpace P] [Scheme P]\nvariable (quotient_map : P →* P) -- Placeholder for the quotient map\n\ndef MATH499 := Fintype.card G ≠ 2\n\ndef MATH501 := Fintype.card G = 2\n\n-- Assuming canonical divisors and pullbacks are available in Mathlib or defined as needed.\n-- K_X denotes the canonical divisor of X.\n-- pi^* denotes the pullback of divisors.\nvariable (K_P : Divisor P)\nvariable (K_P_G : Divisor (P ⧸ G)) -- Placeholder for quotient variety\nvariable (pullback_div : Divisor P → Divisor (P ⧸ G)) -- Placeholder for pullback\n\ndef MATH498 := pullback_div K_P_G = K_P\n\ndef MATH500 := pullback_div K_P_G = 2 • K_P\n\ntheorem prop_pullback_canonical_divisors : MATH499 → MATH498 ∨ (MATH501 → MATH500) := by sorry",
+  "faithful": false,
+  "missing": [
+   "Canonical divisor type/class in Mathlib (e.g., `Divisor` on schemes)",
+   "Pullback of canonical divisors under quotient maps",
+   "Projective space construction and its canonical divisor",
+   "Quotient variety construction"
+  ],
+  "note": "The statement involves geometric objects (canonical divisors, projective spaces, quotient varieties) that require significant setup in Mathlib not directly expressible with basic variable declarations without defining the underlying scheme theory structures.",
+  "name": "stmt_2011_07716_prop_pullbackcanonicaldivisors",
+  "check": {
+   "ok": false,
+   "rc": 1,
+   "output": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2011_07716_prop_pullbackcanonicaldivisors.lean:4:43: error: invalid binder annotation, type is not a class instance\n  ?m.2\n\nNote: Use the command `set_option checkBinderAnnotations false` to disable the check\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2011_07716_prop_pullbackcanonicaldivisors.lean:5:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  MulOne P\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/home/roger/gted/nlpr",
+   "file": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2011_07716_prop_pullbackcanonicaldivisors.lean"
+  }
+ },
+ {
+  "paper": "2301.01196",
+  "unit": "finitetype",
+  "purpose": "assertion",
+  "sids": [
+   "s164"
+  ],
+  "text": "The moduli stack MATH216 is of finite type.",
+  "formulas": [
+   {
+    "id": "MATH216",
+    "latex": "\\mathcal{Q}_{g, \\alpha}^{\\mathrm{log}}(X|D,\\beta)",
+    "role": "term"
+   }
+  ],
+  "lean": "def MATH216 : Type u := -- Placeholder for the moduli stack \\mathcal{Q}_{g, \\alpha}^{\\mathrm{log}}(X|D,\\beta)\n\ntheorem finitetype (MATH216 : Type u) [IsModuliStack MATH216] : IsFiniteType MATH216 := by sorry",
+  "faithful": false,
+  "missing": [
+   "IsModuliStack",
+   "IsFiniteType",
+   "The specific definition of the moduli stack of logarithmic quasimaps"
+  ],
+  "note": "Mathlib does not have a direct `IsFiniteType` predicate for arbitrary stacks or types in this context; it requires defining the notion of finite type for stacks and the specific moduli space structure.",
+  "name": "stmt_2301_01196_finitetype",
+  "check": {
+   "ok": false,
+   "rc": 1,
+   "output": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2301_01196_finitetype.lean:3:23: error: unexpected token 'theorem'; expected term\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2301_01196_finitetype.lean:5:39: error: invalid binder annotation, type is not a class instance\n  ?m.2\n\nNote: Use the command `set_option checkBinderAnnotations false` to disable the check",
+   "file": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2301_01196_finitetype.lean"
+  }
+ },
+ {
+  "paper": "2310.05756",
+  "unit": "finalretractprop",
+  "purpose": "assertion",
+  "sids": [
+   "s610"
+  ],
+  "text": "There exists a homotopy MATH1447, such that",
+  "formulas": [
+   {
+    "id": "MATH1447",
+    "latex": "F: [0,1] \\times \\alpha_i \\rightarrow \\mathcal{T}",
+    "role": "term"
+   }
+  ],
+  "lean": "def T := Type* -- Assuming \\mathcal{T} is a type\nvariable (α_i : Type*) [TopologicalSpace α_i] [TopologicalSpace T]\n\ndef MATH1447 : Prop := ∃ (F : Iic 0 × Icc 0 1 → α_i → T), True \n-- Note: The natural language says \"There exists a homotopy MATH1447... such that MATH1447 = F: ...\". \n-- This phrasing is slightly ambiguous. It likely means \"There exists a map F, which we call MATH1447, of the form...\".\n-- However, standard homotopies are maps from X x [0,1]. Here the domain is [0,1] x alpha_i. \n-- Let's assume the statement asserts the existence of such a function F.\n\ntheorem finalretractprop : ∃ (F : Iic 0 × Icc 0 1 → α_i → T), True := by sorry",
+  "faithful": false,
+  "missing": [
+   "Precise topological structure of \\mathcal{T} and \\alpha_i",
+   "Definition of 'homotopy' in this specific context (usually implies continuous deformation between two maps, but here it seems to define a single map or a family)",
+   "The condition 'such that...' is incomplete in the prompt; usually there's a property F must satisfy"
+  ],
+  "note": "The natural language statement is incomplete ('such that' clause missing) and defines MATH1447 as an equality to a function signature rather than a proposition, making direct translation difficult without assumptions.",
+  "name": "stmt_2310_05756_finalretractprop",
+  "check": {
+   "ok": false,
+   "rc": 1,
+   "output": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2310_05756_finalretractprop.lean:6:30: error(lean.unknownIdentifier): Unknown identifier `Iic`\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2310_05756_finalretractprop.lean:6:38: error(lean.unknownIdentifier): Unknown identifier `Icc`\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2310_05756_finalretractprop.lean:12:34: error: Function expected at\n  Iic\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  0\n\nHint: The identifier `Iic` is unknown, and Lean's `autoImplicit` op",
+   "file": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2310_05756_finalretractprop.lean"
+  }
+ },
+ {
+  "paper": "2009.03492",
+  "unit": "G*",
+  "purpose": "assertion",
+  "sids": [
+   "s156"
+  ],
+  "text": "(G*) Let MATH215 be a Rota-Baxter Lie group.",
+  "formulas": [
+   {
+    "id": "MATH215",
+    "latex": "(G,\\mathfrak{B})",
+    "role": "term"
+   }
+  ],
+  "lean": "def RotaBaxterLieGroup (G : Type*) [Group G] [TopologicalSpace G] [ContinuousMul G] [ContinuousInv G] := by sorry\n\ntheorem MATH215_is_Rota_Baxter_Lie_Group (MATH215 : RotaBaxterLieGroup) : True := by sorry",
+  "faithful": false,
+  "missing": [
+   "RotaBaxterLieGroup",
+   "Lie group structure on a type",
+   "Pairing of Lie group and Lie algebra"
+  ],
+  "note": "The concept of a 'Rota-Baxter Lie group' is not standard in Mathlib; it requires defining a new structure combining a Lie group with a Rota-Baxter operator or related Lie algebra structure, which is not present.",
+  "name": "stmt_2009_03492_G_",
+  "check": {
+   "ok": false,
+   "rc": 1,
+   "output": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2009_03492_G_.lean:3:4: error(lean.inferDefTypeFailed): Failed to infer type of definition `RotaBaxterLieGroup`\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2009_03492_G_.lean:5:8: warning: declaration uses `sorry`",
+   "file": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2009_03492_G_.lean"
+  }
+ }
+]

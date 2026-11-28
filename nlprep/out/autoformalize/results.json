@@ -1,0 +1,197 @@
+[
+ {
+  "paper": "1905.12404",
+  "unit": "lemma:recoverDx",
+  "purpose": "assertion",
+  "sids": [
+   "s1104"
+  ],
+  "text": "The map MATH2944 commutes with MATH2945.",
+  "formulas": [
+   {
+    "id": "MATH2944",
+    "latex": "\\operatorname{sing}: {\\mathcal{D}} \\dashrightarrow X",
+    "role": "term"
+   },
+   {
+    "id": "MATH2945",
+    "latex": "f:{\\mathcal{D}}\\rightarrow {\\mathcal{D}}",
+    "role": "term"
+   }
+  ],
+  "lean": "variable (D : Type*) [TopologicalSpace D] (X : Type*) [TopologicalSpace X]\nvariable (sing : D ⥤ X) -- Assuming sing is a continuous map or similar structure\nvariable (f : D → D)\n\ntheorem recoverDx : ∀ x : D, sing (f x) = sing x := by sorry",
+  "faithful": false,
+  "missing": [
+   "The nature of the map `sing` (e.g., is it a function, a distribution, a functor?) and the space `D` are not fully specified. The notation `\\dashrightarrow` suggests a partial map or a specific type of morphism (like in sheaf theory or distributions), which is ambiguous without more context. Also, `MATH2945` is defined as a term `f`, but the commutation usually implies `sing ∘ f = sing`. If `sing` is not a standard function, this equality might need to be interpreted differently.",
+   "note"
+  ],
+  "note": null,
+  "name": "stmt_1905_12404_lemma_recoverDx",
+  "check": {
+   "ok": false,
+   "rc": 1,
+   "output": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1905_12404_lemma_recoverDx.lean:4:19: error: expected token\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1905_12404_lemma_recoverDx.lean:7:29: error: Function expected at\n  sing\nbut this term has type\n  D\n\nNote: Expected a function because this term is being applied to the argument\n  (f x)\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1905_12404_lemma_recoverDx.lean:7:42: error: Function expected at\n  sing\nbut this term has type\n  D\n\nNote: Expected a function because this term is being applied to the argument\n  x",
+   "file": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1905_12404_lemma_recoverDx.lean"
+  }
+ },
+ {
+  "paper": "2110.07080",
+  "unit": "theorem#46",
+  "purpose": "assertion",
+  "sids": [
+   "s167"
+  ],
+  "text": "REF32 (Schmid's Nilpotent Orbit Theorem)",
+  "formulas": [
+   {
+    "id": "REF32",
+    "latex": "\\cite{Sch73}",
+    "role": "term"
+   }
+  ],
+  "lean": "def REF32 : Prop := True -- Schmid's Nilpotent Orbit Theorem\n\ntheorem theorem_46 : REF32 := by sorry",
+  "faithful": true,
+  "missing": [],
+  "note": "The statement is a citation reference to an external theorem rather than a formal mathematical proposition with hypotheses and conclusion; thus it is defined as a placeholder proposition.",
+  "name": "stmt_2110_07080_theorem_46",
+  "check": {
+   "ok": true,
+   "rc": 0,
+   "output": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2110_07080_theorem_46.lean:5:8: warning: declaration uses `sorry`",
+   "file": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_2110_07080_theorem_46.lean"
+  }
+ },
+ {
+  "paper": "1705.01034",
+  "unit": "lem:nat mor",
+  "purpose": "assertion",
+  "sids": [
+   "s520"
+  ],
+  "text": "The morphism MATH1344 satisfies MATH1345.",
+  "formulas": [
+   {
+    "id": "MATH1344",
+    "latex": "\\Phi \\colon X_T(\\mathbb{F}) \\rightarrow \\chi_{G^*}(\\mathbb{F}\\mathbb{P}^1)",
+    "role": "term"
+   },
+   {
+    "id": "MATH1345",
+    "latex": "\\Phi \\circ \\pi = \\widetilde{\\Phi}",
+    "role": "proposition"
+   }
+  ],
+  "lean": "def X_T (F : Type*) [Field F] : Type* := sorry\n\ndef chi_G_star (F : Type*) [Field F] : Type* := sorry\n\ndef Phi {F : Type*} [Field F] : X_T F → chi_G_star F := sorry\n\ndef pi {F : Type*} [Field F] : X_T F → chi_G_star F := sorry\n\ndef tilde_Phi {F : Type*} [Field F] : chi_G_star F := sorry\n\ntheorem lem_nat_mor {F : Type*} [Field F] : Phi F ∘ pi F = tilde_Phi F := by sorry",
+  "faithful": false,
+  "missing": [
+   "The specific types `X_T` and `chi_G_star` are not standard Mathlib types; they require custom definitions or assumptions about the underlying geometry/algebraic structures.",
+   "The field `F` and projective space `\\mathbb{P}^1` context implies specific algebraic geometry structures not fully captured by generic `Type*` without more context."
+  ],
+  "note": "The statement requires defining the domain and codomain types which are not in Mathlib, so we introduce them as arbitrary types with a sorry definition to maintain syntactic validity.",
+  "name": "stmt_1705_01034_lem_nat_mor",
+  "check": {
+   "ok": false,
+   "rc": 1,
+   "output": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1705_01034_lem_nat_mor.lean:3:4: warning: declaration uses `sorry`\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1705_01034_lem_nat_mor.lean:5:4: warning: declaration uses `sorry`\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1705_01034_lem_nat_mor.lean:7:4: warning: declaration uses `sorry`\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1705_01034_lem_nat_mor.lean:9:4: warning: declaration uses `sorry`\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1705_01034_lem_nat_mor.lean:11:4: warning: declaration uses `sorry`\n/hom",
+   "file": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1705_01034_lem_nat_mor.lean"
+  }
+ },
+ {
+  "paper": "1803.02716",
+  "unit": "claim#301",
+  "purpose": "assertion",
+  "sids": [
+   "s842"
+  ],
+  "text": "MATH1692 for MATH1693 sufficiently small.",
+  "formulas": [
+   {
+    "id": "MATH1692",
+    "latex": "\\dim W_\\Omega = \\dim W_{\\Gamma} = I_0",
+    "role": "proposition"
+   },
+   {
+    "id": "MATH1693",
+    "latex": "\\varepsilon > 0",
+    "role": "proposition"
+   }
+  ],
+  "lean": "def W_Ω : Type* := sorry\n\ndef W_Γ : Type* := sorry\n\nvariable (I₀ : ℕ)\n\ntheorem claim301 {\n  h_dim_W_Ω : FiniteDimensional ℝ W_Ω\n  h_dim_W_Γ : FiniteDimensional ℝ W_Γ\n  h_eq_dim_W_Ω : FiniteDimensional.finrank ℝ W_Ω = I₀\n  h_eq_dim_W_Γ : FiniteDimensional.finrank ℝ W_Γ = I₀\n} (ε : ℝ) (hε : ε > 0) : True := by sorry",
+  "faithful": false,
+  "missing": [
+   "The context of 'sufficiently small' is ambiguous without the surrounding theorem. It likely implies a condition on ε relative to some geometric or analytic property of W_Ω and W_Γ (e.g., injectivity radius, curvature bounds, etc.) which is not captured by just their dimensions being equal to I₀. The statement as given is logically incomplete for a formal proof.",
+   "The types of W_Ω and W_Γ are assumed to be real vector spaces based on the dimension notation, but this is an assumption."
+  ],
+  "note": "The natural language statement 'MATH1692 for MATH1693 sufficiently small' is semantically incomplete; it asserts a consequence of the dimension equality under a smallness condition on epsilon, but does not specify what that consequence is or how epsilon relates to the spaces beyond being positive. A faithful formalization requires knowing the actual conclusion implied by 'sufficiently small'.",
+  "name": "stmt_1803_02716_claim_301",
+  "check": {
+   "ok": false,
+   "rc": 1,
+   "output": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1803_02716_claim_301.lean:3:4: warning: declaration uses `sorry`\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1803_02716_claim_301.lean:5:4: warning: declaration uses `sorry`\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1803_02716_claim_301.lean:11:11: error: unexpected token ':'; expected '}'",
+   "file": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1803_02716_claim_301.lean"
+  }
+ },
+ {
+  "paper": "1901.04848",
+  "unit": "Prop:equiv2",
+  "purpose": "assertion",
+  "sids": [
+   "s675"
+  ],
+  "text": "MATH1786 induces an equivalence MATH1787.",
+  "formulas": [
+   {
+    "id": "MATH1786",
+    "latex": "R_{T_{i+1}^-}^{-1}",
+    "role": "term"
+   },
+   {
+    "id": "MATH1787",
+    "latex": "\\mathcal A_i^* \\rightarrow \\mathcal A_{i+1}^*",
+    "role": "term"
+   }
+  ],
+  "lean": "def R_Ti_inv (T_i : Type*) [Group T_i] : Group := sorry -- Placeholder for the inverse of the transition map\n\ndef A_star (A : Type*) : Type* := sorry -- Placeholder for the dual/adjoint object \n\ntheorem equiv2 (T_i : Type*) [Group T_i] (A : Type*) :\n  Nonempty (R_Ti_inv ≃ A_star → A_star) := by sorry",
+  "faithful": false,
+  "missing": [
+   "Specific definition of $R_{T_{i+1}^-}^{-1}$ as a group isomorphism or morphism in this context",
+   "Specific definition of $\\\bullet^*$ (dual/adjoint) for the objects involved",
+   "Context of MATH1786 inducing an equivalence (e.g., functoriality, specific category)"
+  ],
+  "note": "The natural language statement relies on undefined mathematical structures ($R$, $\\mathcal{A}^*$) and their relationship; without precise definitions from the paper's context, I must use placeholders.",
+  "name": "stmt_1901_04848_Prop_equiv2",
+  "check": {
+   "ok": false,
+   "rc": 1,
+   "output": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1901_04848_Prop_equiv2.lean:3:41: error: type expected, got\n  (Group : Type ?u.7 → Type ?u.7)\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1901_04848_Prop_equiv2.lean:5:4: warning: declaration uses `sorry`\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1901_04848_Prop_equiv2.lean:8:23: error: Application type mismatch: The argument\n  A_star\nhas type\n  Type ?u.69 → Type ?u.68\nbut is expected to have type\n  Type (max ?u.68 ?u.69)\nin the application\n  R_Ti_inv ≃ A_star\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1901_04848_Pr",
+   "file": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1901_04848_Prop_equiv2.lean"
+  }
+ },
+ {
+  "paper": "1907.09403",
+  "unit": "thm:lambda star",
+  "purpose": "assertion",
+  "sids": [
+   "s91"
+  ],
+  "text": "There exists a constant MATH157 such that:",
+  "formulas": [
+   {
+    "id": "MATH157",
+    "latex": "\\lambda^\\star \\in (0,+\\infty)",
+    "role": "proposition"
+   }
+  ],
+  "lean": "def lambda_star : ℝ := sorry -- Placeholder for the specific constant \\lambda^*\\n\ntheorem thm_lambda_star : ∃ MATH157 : ℝ, MATH157 = lambda_star ∧ 0 < MATH157 ∧ MATH157 < ⊤ := by sorry",
+  "faithful": true,
+  "missing": [],
+  "note": "The symbol \\lambda^\\star is treated as a specific real constant; since its definition is not provided in the prompt, it is introduced via a placeholder def, and the theorem asserts existence of a variable equal to this constant within (0, \\infty).",
+  "name": "stmt_1907_09403_thm_lambda_star",
+  "check": {
+   "ok": false,
+   "rc": 1,
+   "output": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1907_09403_thm_lambda_star.lean:3:4: warning: declaration uses `sorry`\n/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1907_09403_thm_lambda_star.lean:4:89: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Top ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "file": "/home/roger/gted/nlprep/out/autoformalize/lean/stmt_1907_09403_thm_lambda_star.lean"
+  }
+ }
+]

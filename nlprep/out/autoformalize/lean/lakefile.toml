@@ -1,0 +1,9 @@
+name = "gtedProbe"
+defaultTargets = ["GtedProbe"]
+
+[[require]]
+name = "mathlib"
+path = "/home/roger/LeanTransAndReas/.lake/packages/mathlib"
+
+[[lean_lib]]
+name = "GtedProbe"

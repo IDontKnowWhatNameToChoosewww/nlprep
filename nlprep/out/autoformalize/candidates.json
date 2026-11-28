@@ -1,0 +1,394 @@
+[
+ {
+  "paper": "1905.12404",
+  "unit": "lemma:recoverDx",
+  "purpose": "assertion",
+  "sids": [
+   "s1104"
+  ],
+  "text": "The map MATH2944 commutes with MATH2945.",
+  "formulas": [
+   {
+    "id": "MATH2944",
+    "latex": "\\operatorname{sing}: {\\mathcal{D}} \\dashrightarrow X",
+    "role": "term"
+   },
+   {
+    "id": "MATH2945",
+    "latex": "f:{\\mathcal{D}}\\rightarrow {\\mathcal{D}}",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "2110.07080",
+  "unit": "theorem#46",
+  "purpose": "assertion",
+  "sids": [
+   "s167"
+  ],
+  "text": "REF32 (Schmid's Nilpotent Orbit Theorem)",
+  "formulas": [
+   {
+    "id": "REF32",
+    "latex": "\\cite{Sch73}",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "1705.01034",
+  "unit": "lem:nat mor",
+  "purpose": "assertion",
+  "sids": [
+   "s520"
+  ],
+  "text": "The morphism MATH1344 satisfies MATH1345.",
+  "formulas": [
+   {
+    "id": "MATH1344",
+    "latex": "\\Phi \\colon X_T(\\mathbb{F}) \\rightarrow \\chi_{G^*}(\\mathbb{F}\\mathbb{P}^1)",
+    "role": "term"
+   },
+   {
+    "id": "MATH1345",
+    "latex": "\\Phi \\circ \\pi = \\widetilde{\\Phi}",
+    "role": "proposition"
+   }
+  ]
+ },
+ {
+  "paper": "1803.02716",
+  "unit": "claim#301",
+  "purpose": "assertion",
+  "sids": [
+   "s842"
+  ],
+  "text": "MATH1692 for MATH1693 sufficiently small.",
+  "formulas": [
+   {
+    "id": "MATH1692",
+    "latex": "\\dim W_\\Omega = \\dim W_{\\Gamma} = I_0",
+    "role": "proposition"
+   },
+   {
+    "id": "MATH1693",
+    "latex": "\\varepsilon > 0",
+    "role": "proposition"
+   }
+  ]
+ },
+ {
+  "paper": "1901.04848",
+  "unit": "Prop:equiv2",
+  "purpose": "assertion",
+  "sids": [
+   "s675"
+  ],
+  "text": "MATH1786 induces an equivalence MATH1787.",
+  "formulas": [
+   {
+    "id": "MATH1786",
+    "latex": "R_{T_{i+1}^-}^{-1}",
+    "role": "term"
+   },
+   {
+    "id": "MATH1787",
+    "latex": "\\mathcal A_i^* \\rightarrow \\mathcal A_{i+1}^*",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "1907.09403",
+  "unit": "thm:lambda star",
+  "purpose": "assertion",
+  "sids": [
+   "s91"
+  ],
+  "text": "There exists a constant MATH157 such that:",
+  "formulas": [
+   {
+    "id": "MATH157",
+    "latex": "\\lambda^\\star \\in (0,+\\infty)",
+    "role": "proposition"
+   }
+  ]
+ },
+ {
+  "paper": "1607.08880",
+  "unit": "lemma:ZtoD",
+  "purpose": "assertion",
+  "sids": [
+   "s238"
+  ],
+  "text": "The restriction map MATH486 is surjective.",
+  "formulas": [
+   {
+    "id": "MATH486",
+    "latex": "s\\colon H^2(Z)\\rightarrow H^2(D)",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "2111.12660",
+  "unit": "lem:balay",
+  "purpose": "assertion",
+  "sids": [
+   "s567"
+  ],
+  "text": "Given any MATH1437, we have the following:",
+  "formulas": [
+   {
+    "id": "MATH1437",
+    "latex": "b > a > 0",
+    "role": "proposition"
+   }
+  ]
+ },
+ {
+  "paper": "2011.07716",
+  "unit": "prop:pullbackcanonicaldivisors",
+  "purpose": "assertion",
+  "sids": [
+   "s158"
+  ],
+  "text": "MATH498 if MATH499 and MATH500 if MATH501.",
+  "formulas": [
+   {
+    "id": "MATH498",
+    "latex": "\\pi^\\ast K_{\\mathbb P/G} = K_{\\mathbb P}",
+    "role": "proposition"
+   },
+   {
+    "id": "MATH499",
+    "latex": "|G| \\neq 2",
+    "role": "proposition"
+   },
+   {
+    "id": "MATH500",
+    "latex": "\\pi^\\ast K_{\\mathbb P/G} = 2K_{\\mathbb P}",
+    "role": "proposition"
+   },
+   {
+    "id": "MATH501",
+    "latex": "|G| = 2",
+    "role": "proposition"
+   }
+  ]
+ },
+ {
+  "paper": "2301.01196",
+  "unit": "finitetype",
+  "purpose": "assertion",
+  "sids": [
+   "s164"
+  ],
+  "text": "The moduli stack MATH216 is of finite type.",
+  "formulas": [
+   {
+    "id": "MATH216",
+    "latex": "\\mathcal{Q}_{g, \\alpha}^{\\mathrm{log}}(X|D,\\beta)",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "2310.05756",
+  "unit": "finalretractprop",
+  "purpose": "assertion",
+  "sids": [
+   "s610"
+  ],
+  "text": "There exists a homotopy MATH1447, such that",
+  "formulas": [
+   {
+    "id": "MATH1447",
+    "latex": "F: [0,1] \\times \\alpha_i \\rightarrow \\mathcal{T}",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "2009.03492",
+  "unit": "G*",
+  "purpose": "assertion",
+  "sids": [
+   "s156"
+  ],
+  "text": "(G*) Let MATH215 be a Rota-Baxter Lie group.",
+  "formulas": [
+   {
+    "id": "MATH215",
+    "latex": "(G,\\mathfrak{B})",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "2005.02821",
+  "unit": "bijection",
+  "purpose": "assertion",
+  "sids": [
+   "s220"
+  ],
+  "text": "The map MATH700 is a bijection onto MATH701.",
+  "formulas": [
+   {
+    "id": "MATH700",
+    "latex": "\\alpha\\in\\Lambda\\mapsto \\exp{i\\alpha}",
+    "role": "proposition"
+   },
+   {
+    "id": "MATH701",
+    "latex": "G_{\\mathbb C,\\lambda}\\cap\\overline{VN(G)}^+",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "1606.01637",
+  "unit": "thm:montgomery",
+  "purpose": "assertion",
+  "sids": [
+   "s21"
+  ],
+  "text": "For any rectangle MATH38, MATH39, as MATH40.",
+  "formulas": [
+   {
+    "id": "MATH38",
+    "latex": "E\\subseteq D",
+    "role": "proposition"
+   },
+   {
+    "id": "MATH39",
+    "latex": "\\mathbb{P}( \\frac{P_k(\\omega)}{\\sqrt{2^{k+1}}} \\in E ) \\sim \\frac{1}{\\pi} |E|",
+    "role": "proposition"
+   },
+   {
+    "id": "MATH40",
+    "latex": "k\\rightarrow\\infty",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "2101.12186",
+  "unit": "thm:pic-lef",
+  "purpose": "assertion",
+  "sids": [
+   "s215",
+   "s216"
+  ],
+  "text": "Let MATH391 be a Kulikov model. We have that",
+  "formulas": [
+   {
+    "id": "MATH391",
+    "latex": "X\\rightarrow (C,0)",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "1406.6416",
+  "unit": "corollary#15",
+  "purpose": "assertion",
+  "sids": [
+   "s44"
+  ],
+  "text": "For any prime MATH80, the natural map MATH81.",
+  "formulas": [
+   {
+    "id": "MATH80",
+    "latex": "p",
+    "role": "term"
+   },
+   {
+    "id": "MATH81",
+    "latex": "\\operatorname{diagram}",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "2203.13885",
+  "unit": "main",
+  "purpose": "assertion",
+  "sids": [
+   "s288"
+  ],
+  "text": "The functor MATH457 is a t-exact equivalence.",
+  "formulas": [
+   {
+    "id": "MATH457",
+    "latex": "\\Gamma^{\\operatorname{Hecke}}",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "2502.03028",
+  "unit": "cor:Morse-regular_iso_coherent_on_reduced_foams",
+  "purpose": "assertion",
+  "sids": [
+   "s1112"
+  ],
+  "text": "MATH2200 is scalar-coherent on reduced foams.",
+  "formulas": [
+   {
+    "id": "MATH2200",
+    "latex": "{\\mathsf{E}_{}}^\\top",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "1707.02643",
+  "unit": "claim#264",
+  "purpose": "assertion",
+  "sids": [
+   "s649"
+  ],
+  "text": "Each family MATH1357 is contained in MATH1358.",
+  "formulas": [
+   {
+    "id": "MATH1357",
+    "latex": "\\mathcal{G}_{i}",
+    "role": "term"
+   },
+   {
+    "id": "MATH1358",
+    "latex": "\\mathcal{U}",
+    "role": "term"
+   }
+  ]
+ },
+ {
+  "paper": "2108.12785",
+  "unit": "proposition#74",
+  "purpose": "assertion",
+  "sids": [
+   "s215",
+   "s216"
+  ],
+  "text": "(i) MATH505. (ii) MATH506 is dense in MATH507.",
+  "formulas": [
+   {
+    "id": "MATH505",
+    "latex": "\\mathrm{Hom}_{{\\mathscr G}_K}(C,C)\\simeq K",
+    "role": "proposition"
+   },
+   {
+    "id": "MATH506",
+    "latex": "\\overline K",
+    "role": "term"
+   },
+   {
+    "id": "MATH507",
+    "latex": "\\mathbf{B}_{\\mathrm{dR}}^+",
+    "role": "term"
+   }
+  ]
+ }
+]
