@@ -1,0 +1,106 @@
+{
+ "paper": "0708.2512",
+ "lean": "AutoLeanOutput.lean",
+ "declarations": [
+  {
+   "name": "theorem_A",
+   "comment": [
+    "theorem",
+    "A"
+   ],
+   "printed": "A",
+   "labels": [
+    "thm.A"
+   ],
+   "unit": "thm.A",
+   "how": "label+kind",
+   "ambiguous": false
+  },
+  {
+   "name": "prop_6_2",
+   "comment": [
+    "proposition",
+    "6.2"
+   ],
+   "printed": "6.2",
+   "labels": [
+    "pr.mt1",
+    "eq.4.7"
+   ],
+   "unit": "pr.mt1",
+   "how": "label+kind",
+   "ambiguous": true
+  },
+  {
+   "name": "def_5_2",
+   "comment": [
+    "definition",
+    "5.2"
+   ],
+   "printed": "5.2",
+   "labels": [
+    "df.4.1",
+    "eq.4.1"
+   ],
+   "unit": "df.4.1",
+   "how": "label+kind",
+   "ambiguous": true
+  },
+  {
+   "name": "prop_4_3",
+   "comment": [
+    "proposition",
+    "4.3"
+   ],
+   "printed": "4.3",
+   "labels": [
+    "eq.2.6",
+    "pr.2.3"
+   ],
+   "unit": "pr.2.3",
+   "how": "label+kind",
+   "ambiguous": true
+  },
+  {
+   "name": "prop_8_1",
+   "comment": [
+    "proposition",
+    "8.1"
+   ],
+   "printed": "8.1",
+   "labels": [
+    "pr.6.1",
+    "eq.6.1.2"
+   ],
+   "unit": "pr.6.1",
+   "how": "label+kind",
+   "ambiguous": true
+  },
+  {
+   "name": "def_4_2",
+   "comment": [
+    "definition",
+    "4.2"
+   ],
+   "printed": "4.2",
+   "labels": [
+    "eq.2.4",
+    "df.2.2"
+   ],
+   "unit": "df.2.2",
+   "how": "label+kind",
+   "ambiguous": true
+  },
+  {
+   "name": "aux_mono",
+   "comment": null,
+   "printed": null,
+   "labels": [],
+   "unit": null,
+   "how": "注释里没有编号",
+   "ambiguous": false
+  }
+ ],
+ "paired": 6,
+ "total": 7
+}
