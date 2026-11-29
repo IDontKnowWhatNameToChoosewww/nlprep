@@ -1,0 +1,33 @@
+import MoonshineMinimal.SpinCoordinates
+
+#check MoonshineMinimal.SpinCoordinates.spinIndexEquiv
+#check MoonshineMinimal.SpinCoordinates.wEquiv
+#check MoonshineMinimal.SpinCoordinates.bform_w_compatibility
+#check MoonshineMinimal.SpinCoordinates.qmat_forward_entry
+#check MoonshineMinimal.SpinCoordinates.w_gram
+#print axioms MoonshineMinimal.SpinCoordinates.spinIndexEquiv
+#print axioms MoonshineMinimal.SpinCoordinates.index_forward_sign
+#print axioms MoonshineMinimal.SpinCoordinates.index_inverse_sign
+#print axioms MoonshineMinimal.SpinCoordinates.index_forward_word
+#print axioms MoonshineMinimal.SpinCoordinates.index_inverse_word
+#print axioms MoonshineMinimal.SpinCoordinates.wToFedorPopov
+#print axioms MoonshineMinimal.SpinCoordinates.wToCFSG
+#print axioms MoonshineMinimal.SpinCoordinates.wEquiv
+#print axioms MoonshineMinimal.SpinCoordinates.w_forward_entry
+#print axioms MoonshineMinimal.SpinCoordinates.w_inverse_entry
+#print axioms MoonshineMinimal.SpinCoordinates.w_forward_at_index
+#print axioms MoonshineMinimal.SpinCoordinates.w_inverse_at_index
+#print axioms MoonshineMinimal.SpinCoordinates.w_left_inverse
+#print axioms MoonshineMinimal.SpinCoordinates.w_right_inverse
+#print axioms MoonshineMinimal.SpinCoordinates.w_dot_compatibility
+#print axioms MoonshineMinimal.SpinCoordinates.cfsg_bform_w
+#print axioms MoonshineMinimal.SpinCoordinates.fedorPopov_bform_w
+#print axioms MoonshineMinimal.SpinCoordinates.bform_w_compatibility
+#print axioms MoonshineMinimal.SpinCoordinates.omega_forward
+#print axioms MoonshineMinimal.SpinCoordinates.pi_forward
+#print axioms MoonshineMinimal.SpinCoordinates.shift_forward
+#print axioms MoonshineMinimal.SpinCoordinates.qPerm_forward
+#print axioms MoonshineMinimal.SpinCoordinates.qSign_forward
+#print axioms MoonshineMinimal.SpinCoordinates.qmat_forward_entry
+#print axioms MoonshineMinimal.SpinCoordinates.w_right_mul
+#print axioms MoonshineMinimal.SpinCoordinates.w_gram

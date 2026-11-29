@@ -1,0 +1,106 @@
+\section{Moonshine: A Case Study}\label{sec:moonshine-case}
+
+The Moonshine Conjecture begins with an unexpected
+connection between the \(j\)-invariant, which classifies complex elliptic
+curves (equivalently, complex tori), and the Monster, the largest sporadic
+finite simple group. Moonshine has several formulations and extensions. In
+this paper we formalize one of its most famous and illuminating
+statements:
+\begin{theorem}
+The vertex operator algebra \(V^\natural\) has graded character
+\(j(\tau)-744\), and its full automorphism group is isomorphic to the Monster.
+\end{theorem}
+This explains in particular the famous equation:
+
+\[ 196884 = 196883 + 1. \]
+
+Frenkel, Lepowsky, and Meurman constructed \(V^\natural\), giving this
+correspondence an algebraic foundation. Building on their work, Borcherds
+proved the Conway--Norton moonshine conjecture in 1992 using methods inspired
+by string theory, an achievement recognized by a Fields Medal in 1998
+\cite{GannonMoonshine2004,QuantaMoonshine2015}.
+
+Formalizing this result required connecting two large
+formal worlds: the VOA repository \cite{VOARepo2026} and AxiomMath's CFSG
+repository \cite{CFSGRepo2026}.\footnote{Most of the heavy lifting was done in these two repositories.} Our
+formalization \cite{MoonshineMinimal2026} proves the following
+theorem\footnote{During the writing of this paper, the VOA repository released
+v1.06, independently formalizing the result displayed here and a qualitative
+Conway--Norton statement \cite{VOARepo1062026}. The latter proves that each
+McKay--Thompson series satisfies eight analytic conditions defining a normalized
+Hauptmodul. Chapter~16 of their accompanying textbook proves the equivalence
+with the usual geometric definition on paper; this equivalence is not
+formalized in Lean.
+The formal statement asserts that
+suitable groups exist; it does not identify them with the groups specified by
+Conway and Norton for each Monster conjugacy class, or establish the prescribed
+relation between level and element order.}:
+
+\begin{lstlisting}[style=leanCode]
+theorem moonshineConjecture :
+    ∃ e : VOA.Aut Vnat ≃* MonsterGroup,
+      char Vnat = fun τ => VOA.jInvariant τ - 744
+\end{lstlisting}
+
+\subsection*{Semantic Gap: What Did We Formalize?}
+
+At first sight, this looks like a faithful translation of the mathematical
+statement. But what, exactly, do its symbols mean? What is \code{Vnat}?
+What is \code{jInvariant}, and is it defined as the
+intended \(j\)-function in the mathematical literature? What is \code{VOA.Aut};
+does it use the usual notion of a VOA automorphism, and does each automorphism
+respect the conformal vector? What is \code{MonsterGroup}, and does it denote
+the intended Monster group?\footnote{The Lean formalization of Fermat's Last
+Theorem \cite{AnthropicFLT2026} is a useful contrast. Its statement only
+involves positive integers, addition, equality, and exponentiation, all of which
+can be inspected quickly.}
+
+Indeed, these symbols come from the VOA repository and the CFSG repository. One
+must inspect those repositories to check their meanings. But their dependency
+graphs are too large to inspect quickly. Once one also wants to understand the
+proof and its intermediate lemmas, the same questions arise for the terms
+appearing there. The burden
+of semantic checking can quickly grow.
+
+\subsection*{Building a Bridge Between Repositories}
+
+To finalize our formalization of the
+Moonshine Conjecture, we had to connect the relevant VOA and CFSG results.
+This required a careful bridge between the two repositories. But the CFSG
+repository was developed against newer Lean and Mathlib versions than those
+used by the VOA repository, so we first migrated the VOA development to
+compatible dependency versions. Only after that could we construct the
+required bridge.
+
+The two repositories represented one of the key objects (the Griess algebra)
+by different Lean objects, using different coordinates, bases,
+quotient types, and representatives. We had to construct and verify a
+coordinate equivalence, prove that it preserved the product and bilinear form,
+and transport the relevant generated-subgroup statement across it.
+
+\subsection*{Versioning: Maintaining Trust}
+
+We could resolve these issues in our project. Our concern is how they will
+scale as more independently maintained repositories are connected:
+
+\begin{enumerate}
+  \item Different repositories may use different versions of Lean, Mathlib,
+        and shared libraries. Connecting them can require migrations and
+        renewed semantic review. (A successful kernel check is not enough:
+        maintainers must also check that the migrated definitions and
+        statements preserve the intended mathematical meaning.) As more
+        repositories are linked, a change in one dependency can create work
+        across several projects.
+  \item Our proof uses a pinned fork of the VOA repository. Lean's kernel
+        checks the proof against that fork, but this does not settle who will
+        maintain it, follow upstream changes, or review the versions that
+        later users rely on.
+\end{enumerate}
+
+A platform that brings together mathematical repositories must also check the
+meaning of the connections between them. Different formal objects may
+represent the same mathematical structure, but proving an isomorphism between
+them does not by itself establish that the bridge expresses the intended
+mathematical identification. Its meaning depends on the objects being
+connected and on what downstream results require it to preserve. That
+interpretation must also survive changes on either side.

@@ -1,0 +1,13 @@
+import MoonshineMinimal.LatticeOrthogonalCoordinates
+
+#check MoonshineMinimal.LatticeOrthogonalCoordinates.latticeOEquiv
+#check MoonshineMinimal.LatticeOrthogonalCoordinates.modTwoEnd_forward
+#print axioms MoonshineMinimal.LatticeOrthogonalCoordinates.ratVec_eq
+#print axioms MoonshineMinimal.LatticeOrthogonalCoordinates.latticeQ_eq
+#print axioms MoonshineMinimal.LatticeOrthogonalCoordinates.latticeO_membership
+#print axioms MoonshineMinimal.LatticeOrthogonalCoordinates.latticeOEquiv
+#print axioms MoonshineMinimal.LatticeOrthogonalCoordinates.forward_mat
+#print axioms MoonshineMinimal.LatticeOrthogonalCoordinates.inverse_mat
+#print axioms MoonshineMinimal.LatticeOrthogonalCoordinates.latVec_eq
+#print axioms MoonshineMinimal.LatticeOrthogonalCoordinates.latHom_forward
+#print axioms MoonshineMinimal.LatticeOrthogonalCoordinates.modTwoEnd_forward

@@ -4,7 +4,8 @@ import gzip, io, json, os, re, shutil, subprocess, sys, tarfile, time, zipfile
 
 ROOT = "/home/roger/gted/leanarticle"
 META = "/home/roger/gted/nlprep/out/public-lean/repo_meta.json"
-PICKS = ["2611.29848", "2611.28952", "2611.33504", "2611.32796"]
+CATALOG = "/home/roger/gted/nlprep/out/public-lean/math_formalization_with_repo.json"
+PICKS = ["2611.29848", "2611.28952", "2611.33504", "2611.32796", "2611.27001"]
 UA = {"User-Agent": "Mozilla/5.0 (research corpus fetch; local use)"}
 
 
@@ -121,11 +122,29 @@ def tree_stats(path):
 def main():
     os.makedirs(ROOT, exist_ok=True)
     meta = {c["id"]: c for c in json.load(open(META, encoding="utf-8"))}
+    # 富化数据可能缺篇（API 限额）；用完整清单里的 repo 地址补上
+    for row in json.load(open(CATALOG, encoding="utf-8")):
+        c = meta.get(row["id"])
+        if c is None:
+            import re as _re
+            m = _re.match(r"https?://github\.com/([^/]+)/([^/#?]+)", row.get("repo") or "")
+            if not m:
+                continue
+            meta[row["id"]] = {"id": row["id"], "title": row["title"],
+                               "published": row.get("published"),
+                               "category": row.get("primary_category"),
+                               "repo": row["repo"], "note": row.get("lean_note"),
+                               "owner": m.group(1),
+                               "repo_name": m.group(2).rstrip(".git"),
+                               "size_kb": None, "license": None,
+                               "default_branch": "main", "from": "catalog"}
     manifest = []
     for aid in PICKS:
         c = meta.get(aid)
         if not c:
             print("没有 %s 的元数据，跳过" % aid); continue
+        if c.get("from") == "catalog":
+            print("   元数据来自完整清单（富化数据里缺这一篇），分支按 main 试")
         d = os.path.join(ROOT, aid)
         tex = os.path.join(d, "tex")
         lean = os.path.join(d, "lean")

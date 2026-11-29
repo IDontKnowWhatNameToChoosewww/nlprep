@@ -1,0 +1,30 @@
+import MoonshineMinimal.SpinGroupCoordinates
+
+#check MoonshineMinimal.SpinGroupCoordinates.spinGLEquiv
+#check MoonshineMinimal.SpinGroupCoordinates.QEquiv
+#check MoonshineMinimal.SpinGroupCoordinates.Q_gl_compatibility
+#check MoonshineMinimal.SpinGroupCoordinates.phi_forward
+#print axioms MoonshineMinimal.SpinGroupCoordinates.spinMatrixEquiv
+#print axioms MoonshineMinimal.SpinGroupCoordinates.spinGLEquiv
+#print axioms MoonshineMinimal.SpinGroupCoordinates.gl_forward_entry
+#print axioms MoonshineMinimal.SpinGroupCoordinates.gl_inverse_entry
+#print axioms MoonshineMinimal.SpinGroupCoordinates.spinCoordEquiv
+#print axioms MoonshineMinimal.SpinGroupCoordinates.coord_forward_sign
+#print axioms MoonshineMinimal.SpinGroupCoordinates.coord_forward_code
+#print axioms MoonshineMinimal.SpinGroupCoordinates.coord_forward_cocode
+#print axioms MoonshineMinimal.SpinGroupCoordinates.parkerEquiv
+#print axioms MoonshineMinimal.SpinGroupCoordinates.toGL_forward
+#print axioms MoonshineMinimal.SpinGroupCoordinates.XU_forward
+#print axioms MoonshineMinimal.SpinGroupCoordinates.DU_forward
+#print axioms MoonshineMinimal.SpinGroupCoordinates.TU_forward
+#print axioms MoonshineMinimal.SpinGroupCoordinates.QEquiv
+#print axioms MoonshineMinimal.SpinGroupCoordinates.Q_forward_spinCoord
+#print axioms MoonshineMinimal.SpinGroupCoordinates.Q_coordinate_forward
+#print axioms MoonshineMinimal.SpinGroupCoordinates.Q_gl_compatibility
+#print axioms MoonshineMinimal.SpinGroupCoordinates.Q_map
+#print axioms MoonshineMinimal.SpinGroupCoordinates.coordOf_forward
+#print axioms MoonshineMinimal.SpinGroupCoordinates.centralCoord_forward
+#print axioms MoonshineMinimal.SpinGroupCoordinates.rep_forward
+#print axioms MoonshineMinimal.SpinGroupCoordinates.quotientEquiv
+#print axioms MoonshineMinimal.SpinGroupCoordinates.quotient_forward_mk
+#print axioms MoonshineMinimal.SpinGroupCoordinates.phi_forward

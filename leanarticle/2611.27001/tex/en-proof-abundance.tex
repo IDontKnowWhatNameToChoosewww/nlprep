@@ -1,0 +1,65 @@
+\section{Conclusions: What Remains After Proof Abundance}\label{sec:repo-obligations}
+
+The Moonshine Conjecture has been formalized. So what? Why do we still feel
+that there are gaps everywhere, and that there are endlessly many gaps to
+fill?
+
+These are not gaps in the Lean proof itself. They are all the things that
+remain hard to know after the proof compiles: whether the definitions mean what
+we think they mean, whether an intermediate lemma is using the right object,
+whether a bridge really connects the two mathematical structures that it claims
+to connect, and whether any of this remains true after the surrounding
+repositories change. Once someone points to one of these questions, it may be
+possible to check. The problem is that there are too many of them, spread
+across too many definitions, lemmas, repositories, and versions.
+
+This leaves us with the following lessons for building durable, reusable, and
+trusted public mathematical repositories in the agentic era.
+
+\subsection{The Bottleneck Is the Maintainer, Not the Prover}\label{sec:semantic-maintainers}
+
+We now have more proofs, and proofs are becoming cheap. What is the next
+bottleneck? As we have argued, whether semantic work has been done well cannot
+itself be cheaply checked or reproduced by every later user. We are therefore
+pushed back toward a familiar trust model: each repository will need a trusted
+group of maintainers, and the community will have to trust that they have done
+the hard work of guarding its semantics. As we explained in Section~\ref{sec:versioning},
+this is not a once-and-for-all task. It requires ongoing work. This also
+challenges the view that the answer is simply to collect large numbers of
+contributions. A quick inspection reveals quality problems in some (if not many) existing
+repositories. If repositories with high quality
+standards already require sustained expert maintenance, it is unclear what a
+community can responsibly do with artifacts produced without it.
+
+There may be platforms
+that collect and curate trusted combinations, but they will not make the
+underlying work disappear: updates, forks, and new bridges can introduce new
+semantic review obligations.
+
+\subsection{A Version Bump Is Not a Semantic Repair}\label{sec:semantic-versioning}
+
+\begingroup
+\widowpenalty=10000
+Versioning invites a false but tempting picture: find a problem, bump a
+dependency, repair the errors reported by Lean, release a new version, and move on. For
+a small and isolated bug, this may be enough. Whether it is enough depends on
+the scope of the change. Each
+correction can change definitions, interfaces, or bridges, and can therefore
+change what downstream results are really using.
+No package manager or successful build can
+decide whether these changes still preserve the mathematical meaning that users
+relied on. Maintainers earn trust not by keeping proofs accepted by Lean's kernel, but by
+doing the harder work of understanding these changes, explaining their
+consequences, and deciding what their community should still stand behind.
+\par\endgroup
+
+
+\subsection{Reliable Reuse Comes Before Public Mathematics}\label{sec:tao-horizon}
+
+Terence Tao has articulated a larger and attractive vision: formal mathematics
+should not merely certify proofs, but become something that people can
+navigate, explain, learn from, and build with \cite{Tao2026}. We share this
+ambition. Before a formal artifact can serve as trusted public mathematics, it must first
+be something that a community can reliably reuse: its meanings must be
+understood well enough, and its versions maintained carefully enough, that
+later readers have something stable to explain, teach, or extend.

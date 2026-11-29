@@ -1,0 +1,15 @@
+import MoonshineMinimal.CocycleCoordinates
+
+#check MoonshineMinimal.CocycleCoordinates.theta_forward
+#check MoonshineMinimal.CocycleCoordinates.thetaD_forward
+#check MoonshineMinimal.CocycleCoordinates.thetaD_inverse
+#print axioms MoonshineMinimal.CocycleCoordinates.weight_form_eq
+#print axioms MoonshineMinimal.CocycleCoordinates.overlap_form_eq
+#print axioms MoonshineMinimal.CocycleCoordinates.triple_form_eq
+#print axioms MoonshineMinimal.CocycleCoordinates.beta_eq
+#print axioms MoonshineMinimal.CocycleCoordinates.theta_coordinates_eq
+#print axioms MoonshineMinimal.CocycleCoordinates.repr_forward
+#print axioms MoonshineMinimal.CocycleCoordinates.theta_forward
+#print axioms MoonshineMinimal.CocycleCoordinates.thetaL_forward
+#print axioms MoonshineMinimal.CocycleCoordinates.thetaD_forward
+#print axioms MoonshineMinimal.CocycleCoordinates.thetaD_inverse

@@ -1,0 +1,26 @@
+import MoonshineMinimal.ShortCoordinates
+
+#check MoonshineMinimal.ShortCoordinates.shortEquiv
+#check MoonshineMinimal.ShortCoordinates.xEquiv
+#check MoonshineMinimal.ShortCoordinates.uvec_forward
+#print axioms MoonshineMinimal.ShortCoordinates.shortEquiv
+#print axioms MoonshineMinimal.ShortCoordinates.index_forward_pair
+#print axioms MoonshineMinimal.ShortCoordinates.index_inverse_pair
+#print axioms MoonshineMinimal.ShortCoordinates.index_forward_word
+#print axioms MoonshineMinimal.ShortCoordinates.index_inverse_word
+#print axioms MoonshineMinimal.ShortCoordinates.index_left_inverse
+#print axioms MoonshineMinimal.ShortCoordinates.index_right_inverse
+#print axioms MoonshineMinimal.ShortCoordinates.xToFedorPopov
+#print axioms MoonshineMinimal.ShortCoordinates.xToCFSG
+#print axioms MoonshineMinimal.ShortCoordinates.xEquiv
+#print axioms MoonshineMinimal.ShortCoordinates.x_forward_entry
+#print axioms MoonshineMinimal.ShortCoordinates.x_inverse_entry
+#print axioms MoonshineMinimal.ShortCoordinates.x_forward_at_index
+#print axioms MoonshineMinimal.ShortCoordinates.x_inverse_at_index
+#print axioms MoonshineMinimal.ShortCoordinates.x_left_inverse
+#print axioms MoonshineMinimal.ShortCoordinates.x_right_inverse
+#print axioms MoonshineMinimal.ShortCoordinates.x_dot_compatibility
+#print axioms MoonshineMinimal.ShortCoordinates.uvec_forward
+#print axioms MoonshineMinimal.ShortCoordinates.uvec_inverse
+#print axioms MoonshineMinimal.ShortCoordinates.uvec_forward_entry
+#print axioms MoonshineMinimal.ShortCoordinates.uvec_inverse_entry

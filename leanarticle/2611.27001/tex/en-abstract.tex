@@ -1,0 +1,33 @@
+\begin{abstract}
+The celebrated and intimidating Moonshine Conjecture has now been formalized
+in Lean \cite{MoonshineMinimal2026,VOARepo1062026}. This achievement might suggest
+that, once a sufficiently large library compiles, the principal mathematical
+work is complete. This paper tells a less optimistic story.
+
+During our formalization project, we repeatedly encountered two problems that
+a formally checked proof alone does not settle: (1) whether the formal
+statements actually express the mathematics we humans expect, and (2) how
+that meaning survives as the repositories and their dependencies evolve.
+
+We argue that there is no magic pill that turns a large agent-produced library
+into mathematics a community can trust. Even after the proofs are checked by the
+Lean kernel, someone must judge whether the definitions and statements express
+the intended mathematics and whether future updates preserve that meaning. This
+work, even when done, can only be trusted. We must therefore return to the usual
+trust model: relying on the mathematical judgment of maintainers and expert
+communities.
+
+But semantic review is expensive, making it tempting to keep producing code and
+take successful kernel checks as sufficient grounds for trust. This shortcut
+accumulates semantic debt: definitions and results with unchecked mathematical
+interpretations are reused as foundations for further work. A library may keep
+compiling and produce the desired formal theorem while users lose track of which
+mathematical claims they can responsibly rely on.
+
+Reliable reuse is also a prerequisite for Terence Tao’s vision of formal
+mathematics as something people can navigate, explain, learn from, and build
+with \cite{Tao2026}.
+This paper takes our work connecting the VOA
+and CFSG repositories for the Moonshine Conjecture as a case study of the
+challenges of reliable reuse as formal developments scale.
+\end{abstract}

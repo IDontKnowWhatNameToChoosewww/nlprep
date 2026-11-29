@@ -130,7 +130,7 @@
   "license": "MIT",
   "repo_size_kb": 371,
   "lean_note": "Stability, well-posedness and a priori error derivations from an assumed list of discrete inequalities are formalised in Lean 4 with Mathlib, with an AI assistant.",
-  "tex_format": "tar",
+  "tex_format": "already present",
   "tex_log": [],
   "tex": {
    "files": 12,
@@ -169,6 +169,55 @@
     ".md": 4,
     ".sh": 2,
     ".json": 1
+   }
+  }
+ },
+ {
+  "arxiv_id": "2611.27001",
+  "title": "Moonshine Conjecture Formalized",
+  "published": "2026-11-20",
+  "category": "math.QA",
+  "arxiv_url": "https://arxiv.org/abs/2611.27001",
+  "repo": "https://github.com/jcguu95/moonshine-conjecture",
+  "repo_ref": "main",
+  "repo_archive_sha256": "8819f0bcd79d46c26f60a2a97d69778a102729bda7042d6b16f8bc2eada5eb0c",
+  "license": null,
+  "repo_size_kb": null,
+  "lean_note": "Formalizes the Moonshine theorem in Lean by connecting the VOA and CFSG repositories, migrating Lean/Mathlib versions and building Griess algebra bridges.",
+  "tex_format": "tar",
+  "tex_log": [],
+  "tex": {
+   "files": 10,
+   "bytes": 234920,
+   "by_ext": {
+    ".tex": 9,
+    "(none)": 1
+   }
+  },
+  "tex_files": [
+   "_source",
+   "en-abstract.tex",
+   "en-acknowledgements.tex",
+   "en-background.tex",
+   "en-moonshine.tex",
+   "en-proof-abundance.tex",
+   "en-semantic-gap.tex",
+   "en-versioning.tex",
+   "main.tex",
+   "references.tex"
+  ],
+  "lean": {
+   "files": 57,
+   "bytes": 930237,
+   "by_ext": {
+    ".lean": 45,
+    "(none)": 3,
+    ".md": 2,
+    ".json": 2,
+    ".py": 2,
+    ".toml": 1,
+    ".shallow": 1,
+    ".patch": 1
    }
   }
  }

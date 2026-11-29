@@ -28,11 +28,18 @@ leanarticle/
 | [2611.28952](https://arxiv.org/abs/2611.28952) | Nilpotent tridiagonal matrices with entries in {-1,0,1} | [marcelbtec/nilpotent-tridiagonal](https://github.com/marcelbtec/nilpotent-tridiagonal) | Apache-2.0 | 1 个 .tex | 16 |
 | [2611.32796](https://arxiv.org/abs/2611.32796) | Higher Order Unfitted Discontinuous Galerkin Methods in Space and Time | [fabianheimann/st_dgdg_release](https://github.com/fabianheimann/st_dgdg_release) | MIT | 12 个文件 | 24 |
 | [2611.33504](https://arxiv.org/abs/2611.33504) | The Whitney sphere and tori as self-shrinkers | [micah541/HSLflow-Whitney](https://github.com/micah541/HSLflow-Whitney) | MIT | 1 个 .tex | 144 |
+| [2611.27001](https://arxiv.org/abs/2611.27001) | Moonshine Conjecture Formalized | [jcguu95/moonshine-conjecture](https://github.com/jcguu95/moonshine-conjecture) | 见仓库 | 7 个 .tex | 45 |
 
-选这四篇的条件：论文里有 Lean 形式化、仓库在 GitHub、仓库体积小（45–468 KB）、许可证明确。
+选这五篇的条件：论文里有 Lean 形式化、仓库在 GitHub、仓库体积小（45–468 KB；`2611.27001` 的体积没能查到）、
+许可证明确。
 
-`2611.27001` 试过但没留下来：TeX 取到了，仓库元数据在选材阶段丢了（GitHub API 限额），Lean 侧没取到，
-空目录已删。要补的话把它加进 `PICKS` 再跑一次。
+**`2611.27001` 是补进来的**：它在选材阶段的富化数据（`repo_meta.json`，含体积和许可证）里被 GitHub 的
+60 次/小时限额截断了，而下载脚本当时只读那份文件，于是被跳过。现在脚本在缺条目时**回落到 644 篇清单里
+原始的 `repo` 地址**，分支名按 `main` 试。所以它的 `size_kb` 和 `license` 在 `manifest.json` 里是 `null`，
+`license` 一栏在上表里写"见仓库"。
+
+这一篇的形态和其它四篇不同：它的说明是"连接 VOA 与 CFSG 两个仓库、迁移 Lean/Mathlib 版本、搭 Griess 代数桥"，
+**更像把已有形式化拼起来**，不是从零形式化这篇论文；仓库里还有若干 `*Audit.lean`。当样本用时要单独看。
 
 ## 怎么取的
 

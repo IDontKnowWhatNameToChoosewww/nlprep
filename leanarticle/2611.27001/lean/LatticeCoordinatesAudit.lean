@@ -1,0 +1,36 @@
+import MoonshineMinimal.LatticeCoordinates
+
+#check MoonshineMinimal.LatticeCoordinates.latticeEquiv
+#check MoonshineMinimal.LatticeCoordinates.l2Equiv
+#check MoonshineMinimal.LatticeCoordinates.phi0_forward
+#check MoonshineMinimal.LatticeCoordinates.isShortCoord_forward
+#print axioms MoonshineMinimal.LatticeCoordinates.IntVector
+#print axioms MoonshineMinimal.LatticeCoordinates.LatticeCFSG
+#print axioms MoonshineMinimal.LatticeCoordinates.LatticeFedorPopov
+#print axioms MoonshineMinimal.LatticeCoordinates.L2CFSG
+#print axioms MoonshineMinimal.LatticeCoordinates.L2FedorPopov
+#print axioms MoonshineMinimal.LatticeCoordinates.lattice_set_eq
+#print axioms MoonshineMinimal.LatticeCoordinates.lattice_membership
+#print axioms MoonshineMinimal.LatticeCoordinates.lattice_subgroup_eq
+#print axioms MoonshineMinimal.LatticeCoordinates.latticeEquiv
+#print axioms MoonshineMinimal.LatticeCoordinates.lattice_forward_vector
+#print axioms MoonshineMinimal.LatticeCoordinates.lattice_inverse_vector
+#print axioms MoonshineMinimal.LatticeCoordinates.doubleCFSG
+#print axioms MoonshineMinimal.LatticeCoordinates.doubleFedorPopov
+#print axioms MoonshineMinimal.LatticeCoordinates.doubles_map
+#print axioms MoonshineMinimal.LatticeCoordinates.quotientIntEquiv
+#print axioms MoonshineMinimal.LatticeCoordinates.l2Equiv
+#print axioms MoonshineMinimal.LatticeCoordinates.l2_forward_mk
+#print axioms MoonshineMinimal.LatticeCoordinates.l2_inverse_mk
+#print axioms MoonshineMinimal.LatticeCoordinates.cls_forward
+#print axioms MoonshineMinimal.LatticeCoordinates.classOf_forward
+#print axioms MoonshineMinimal.LatticeCoordinates.minVecs_eq
+#print axioms MoonshineMinimal.LatticeCoordinates.lamSum_eq
+#print axioms MoonshineMinimal.LatticeCoordinates.lamVec_forward
+#print axioms MoonshineMinimal.LatticeCoordinates.lamCode_eq
+#print axioms MoonshineMinimal.LatticeCoordinates.lamCodeCls_forward
+#print axioms MoonshineMinimal.LatticeCoordinates.lamCocode_forward
+#print axioms MoonshineMinimal.LatticeCoordinates.lamX_forward
+#print axioms MoonshineMinimal.LatticeCoordinates.lamT_forward
+#print axioms MoonshineMinimal.LatticeCoordinates.phi0_forward
+#print axioms MoonshineMinimal.LatticeCoordinates.isShortCoord_forward

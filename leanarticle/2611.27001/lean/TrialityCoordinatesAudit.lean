@@ -1,0 +1,24 @@
+import MoonshineMinimal.TrialityCoordinates
+
+#check MoonshineMinimal.TrialityCoordinates.tIndexEquiv
+#check MoonshineMinimal.TrialityCoordinates.tbasis_forward
+#check MoonshineMinimal.TrialityCoordinates.tauB_conjugate_mem_Gmat
+#print axioms MoonshineMinimal.TrialityCoordinates.ltPairEquiv
+#print axioms MoonshineMinimal.TrialityCoordinates.tIndexEquiv
+#print axioms MoonshineMinimal.TrialityCoordinates.tIndex_diag
+#print axioms MoonshineMinimal.TrialityCoordinates.tIndex_pair
+#print axioms MoonshineMinimal.TrialityCoordinates.tIndex_odd
+#print axioms MoonshineMinimal.TrialityCoordinates.tIndex_oct
+#print axioms MoonshineMinimal.TrialityCoordinates.basisA_forward
+#print axioms MoonshineMinimal.TrialityCoordinates.rMinus_Q_forward
+#print axioms MoonshineMinimal.TrialityCoordinates.rPlus_Q_forward
+#print axioms MoonshineMinimal.TrialityCoordinates.rOdd_Q_forward
+#print axioms MoonshineMinimal.TrialityCoordinates.rOct_Q_forward
+#print axioms MoonshineMinimal.TrialityCoordinates.rOctQ_Q_forward
+#print axioms MoonshineMinimal.TrialityCoordinates.tensor_E_forward
+#print axioms MoonshineMinimal.TrialityCoordinates.tbasis_forward
+#print axioms MoonshineMinimal.TrialityCoordinates.octHD_forward
+#print axioms MoonshineMinimal.TrialityCoordinates.tauB_tbasis_forward
+#print axioms MoonshineMinimal.TrialityCoordinates.tauB_forward
+#print axioms MoonshineMinimal.TrialityCoordinates.tauB_conjugate
+#print axioms MoonshineMinimal.TrialityCoordinates.tauB_conjugate_mem_Gmat

@@ -1,0 +1,21 @@
+import MoonshineMinimal.VisibleCoordinates
+
+#print axioms MoonshineMinimal.VisibleCoordinates.dyadic_membership
+#print axioms MoonshineMinimal.VisibleCoordinates.spinMatrix_transpose
+#print axioms MoonshineMinimal.VisibleCoordinates.Q_membership
+#print axioms MoonshineMinimal.VisibleCoordinates.normalizer_forward
+#print axioms MoonshineMinimal.VisibleCoordinates.phi_Q_forward
+#print axioms MoonshineMinimal.VisibleCoordinates.compatible_forward
+#print axioms MoonshineMinimal.VisibleCoordinates.PvisForward
+#print axioms MoonshineMinimal.VisibleCoordinates.pair_forward_spin
+#print axioms MoonshineMinimal.VisibleCoordinates.pair_forward_lattice
+#print axioms MoonshineMinimal.VisibleCoordinates.conjQ_forward
+#print axioms MoonshineMinimal.VisibleCoordinates.thetaA_forward
+#print axioms MoonshineMinimal.VisibleCoordinates.spinMatrix_w_forward
+#print axioms MoonshineMinimal.VisibleCoordinates.thetaW_forward
+#print axioms MoonshineMinimal.VisibleCoordinates.thetaX_forward
+#print axioms MoonshineMinimal.VisibleCoordinates.theta_forward
+#print axioms MoonshineMinimal.VisibleCoordinates.thetaEquiv_forward
+#print axioms MoonshineMinimal.VisibleCoordinates.thetaEquiv_conjugate
+#print axioms MoonshineMinimal.VisibleCoordinates.Gvis_forward
+#print axioms MoonshineMinimal.VisibleCoordinates.Gvis_forward_mem_Gmat

@@ -1,0 +1,25 @@
+import MoonshineMinimal.GolayCoordinates
+
+#check MoonshineMinimal.GolayCoordinates.codeEquiv
+#check MoonshineMinimal.GolayCoordinates.codeZeroEquiv
+#check MoonshineMinimal.GolayCoordinates.cocodeEquiv
+#print axioms MoonshineMinimal.GolayCoordinates.Word
+#print axioms MoonshineMinimal.GolayCoordinates.generator_eq
+#print axioms MoonshineMinimal.GolayCoordinates.code_submodule_eq
+#print axioms MoonshineMinimal.GolayCoordinates.codeToFedorPopov
+#print axioms MoonshineMinimal.GolayCoordinates.codeToCFSG
+#print axioms MoonshineMinimal.GolayCoordinates.codeEquiv
+#print axioms MoonshineMinimal.GolayCoordinates.code_forward_word
+#print axioms MoonshineMinimal.GolayCoordinates.code_inverse_word
+#print axioms MoonshineMinimal.GolayCoordinates.code_forward_entry
+#print axioms MoonshineMinimal.GolayCoordinates.code_inverse_entry
+#print axioms MoonshineMinimal.GolayCoordinates.psi_eq
+#print axioms MoonshineMinimal.GolayCoordinates.mu_forward
+#print axioms MoonshineMinimal.GolayCoordinates.mu_inverse
+#print axioms MoonshineMinimal.GolayCoordinates.codeZeroEquiv
+#print axioms MoonshineMinimal.GolayCoordinates.codeZero_forward_word
+#print axioms MoonshineMinimal.GolayCoordinates.codeZero_inverse_word
+#print axioms MoonshineMinimal.GolayCoordinates.cocodeEquiv
+#print axioms MoonshineMinimal.GolayCoordinates.cocode_forward_mk
+#print axioms MoonshineMinimal.GolayCoordinates.cocode_inverse_mk
+#print axioms MoonshineMinimal.GolayCoordinates.pair_compatibility

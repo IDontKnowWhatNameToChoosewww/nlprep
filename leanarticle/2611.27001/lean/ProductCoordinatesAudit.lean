@@ -1,0 +1,26 @@
+import MoonshineMinimal.ProductCoordinates
+
+#check MoonshineMinimal.ProductCoordinates.shortPairEquiv
+#check MoonshineMinimal.ProductCoordinates.tau_forward
+#check MoonshineMinimal.ProductCoordinates.sandwich_forward
+#check MoonshineMinimal.ProductCoordinates.product_forward
+#print axioms MoonshineMinimal.ProductCoordinates.uQ_forward
+#print axioms MoonshineMinimal.ProductCoordinates.Umat_forward
+#print axioms MoonshineMinimal.ProductCoordinates.qf_forward
+#print axioms MoonshineMinimal.ProductCoordinates.shortPairEquiv
+#print axioms MoonshineMinimal.ProductCoordinates.short_add_condition
+#print axioms MoonshineMinimal.ProductCoordinates.tau_forward
+#print axioms MoonshineMinimal.ProductCoordinates.Rmat_forward_entry
+#print axioms MoonshineMinimal.ProductCoordinates.Rmat_w_forward
+#print axioms MoonshineMinimal.ProductCoordinates.sandwich_forward
+#print axioms MoonshineMinimal.ProductCoordinates.Am_forward
+#print axioms MoonshineMinimal.ProductCoordinates.xs_forward
+#print axioms MoonshineMinimal.ProductCoordinates.Nm_forward
+#print axioms MoonshineMinimal.ProductCoordinates.Umat_sum_forward
+#print axioms MoonshineMinimal.ProductCoordinates.tau_sum_forward
+#print axioms MoonshineMinimal.ProductCoordinates.W_sum_forward
+#print axioms MoonshineMinimal.ProductCoordinates.gmulA_forward
+#print axioms MoonshineMinimal.ProductCoordinates.gmulX_forward
+#print axioms MoonshineMinimal.ProductCoordinates.gmulWHalf_forward
+#print axioms MoonshineMinimal.ProductCoordinates.gmulW_forward
+#print axioms MoonshineMinimal.ProductCoordinates.product_forward

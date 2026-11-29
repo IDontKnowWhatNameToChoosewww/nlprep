@@ -1,0 +1,22 @@
+import MoonshineMinimal.SymmetricCoordinates
+
+#check MoonshineMinimal.SymmetricCoordinates.symmetricMatrixEquiv
+#check MoonshineMinimal.SymmetricCoordinates.bform_compatibility
+#print axioms MoonshineMinimal.SymmetricCoordinates.toFedorPopov
+#print axioms MoonshineMinimal.SymmetricCoordinates.toCFSG
+#print axioms MoonshineMinimal.SymmetricCoordinates.symmetricMatrixEquiv
+#print axioms MoonshineMinimal.SymmetricCoordinates.forward_matrix
+#print axioms MoonshineMinimal.SymmetricCoordinates.inverse_matrix
+#print axioms MoonshineMinimal.SymmetricCoordinates.left_inverse
+#print axioms MoonshineMinimal.SymmetricCoordinates.right_inverse
+#print axioms MoonshineMinimal.SymmetricCoordinates.forward_entry
+#print axioms MoonshineMinimal.SymmetricCoordinates.inverse_entry
+#print axioms MoonshineMinimal.SymmetricCoordinates.embedCFSG
+#print axioms MoonshineMinimal.SymmetricCoordinates.embedFedorPopov
+#print axioms MoonshineMinimal.SymmetricCoordinates.embedCFSG_apply
+#print axioms MoonshineMinimal.SymmetricCoordinates.embedFedorPopov_apply
+#print axioms MoonshineMinimal.SymmetricCoordinates.embedCFSG_injective
+#print axioms MoonshineMinimal.SymmetricCoordinates.embedFedorPopov_injective
+#print axioms MoonshineMinimal.SymmetricCoordinates.cfsg_bform_trace
+#print axioms MoonshineMinimal.SymmetricCoordinates.fedorPopov_bform_trace
+#print axioms MoonshineMinimal.SymmetricCoordinates.bform_compatibility

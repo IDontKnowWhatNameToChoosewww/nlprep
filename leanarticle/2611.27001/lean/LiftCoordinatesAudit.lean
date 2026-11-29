@@ -1,0 +1,7 @@
+import MoonshineMinimal.LiftCoordinates
+
+#check MoonshineMinimal.LiftCoordinates.xLift_forward
+#print axioms MoonshineMinimal.LiftCoordinates.x_single_forward
+#print axioms MoonshineMinimal.LiftCoordinates.isShortCoord_Q_forward
+#print axioms MoonshineMinimal.LiftCoordinates.shortIndex_Q_forward
+#print axioms MoonshineMinimal.LiftCoordinates.xLift_forward
