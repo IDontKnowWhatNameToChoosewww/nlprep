@@ -142,6 +142,23 @@ s3  主语 we   谓语 work entirely over the complex numbers
 | 2 | 在同一批段落上判 `kind`，与已有标签比一致率与混淆矩阵 | 100 段人工标注 + 9,498 段模型标注 |
 | 3 | 只在**准备机械判**的那几种形态上抽 **10–15 句**核对，确认没有第二种读法 | 人工 |
 
+**首轮试跑（2026-11-29，100 段人工标注）**：按第 1 步写了一版句子级规则
+（祈使句 + `Let/Define/Denote…`、任意位置的定义动词、`this paper/section` 主语、
+`we prove/show`/`hence` 等谓词），在 100 段人工标注上按"一段内优先级最高的一句"汇总成段落
+`kind`，与人工比：
+
+| 项 | 值 |
+|:--|--:|
+| 段落 | 100 |
+| 一致率 | **37%** |
+
+混淆主要在 `definition→assertion`（17）、`assertion→argument`（9）、
+`navigation→argument`（9）、`navigation→assertion`（6）。也就是说：**主谓宾里的形态不足以
+判段落的 kind**，规则版只能当"第二意见"的一个信号，不能当分类器。要按第 2 步继续，需要换
+更强的句子特征（或直接让模型给每个候选句标 kind，再用 DepCCG 只做交叉核对），
+并把 2,094 段的模型标注也跑一遍（5,354 句在 CPU 上要数小时，需 GPU 或分批）。
+结果：`out/depccg-review/kind-rules-100.json`，规则：`out/depccg-review/kind_rules.py`。
+
 先做第 1、2 步（不需要新标注）。第 3 步的清单已生成：`nlprep/out/depccg-review/depccg-review-50.md`
 （danmark 50 句正文；实测 3 句祈使、2 句虚主语、14 句宾语为空，其中 `where the action MATH239 is induced by
 the point MATH240` 把施动者并进了谓语）。

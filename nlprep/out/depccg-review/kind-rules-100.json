@@ -1,0 +1,25 @@
+{
+ "paragraphs": 100,
+ "compared": 100,
+ "accuracy": 0.37,
+ "confusion": {
+  "assertion->assertion": 15,
+  "definition->definition": 9,
+  "navigation->assertion": 6,
+  "navigation->navigation": 7,
+  "argument->assertion": 5,
+  "assertion->argument": 9,
+  "navigation->argument": 9,
+  "setup->argument": 3,
+  "definition->assertion": 17,
+  "setup->setup": 1,
+  "argument->argument": 5,
+  "argument->definition": 3,
+  "definition->argument": 2,
+  "other->assertion": 3,
+  "setup->definition": 1,
+  "assertion->navigation": 2,
+  "setup->assertion": 2,
+  "definition->navigation": 1
+ }
+}
