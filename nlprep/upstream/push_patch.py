@@ -39,7 +39,14 @@ def write(path, text):
 
 
 def sub(text, old, new, what, expect=1):
-    """Replace ``old`` where it must appear exactly ``expect`` times."""
+    """Replace ``old`` where it must appear exactly ``expect`` times.
+
+    Running the script twice must not fail or change anything, so an edit whose
+    result is already in place is left alone.
+    """
+    if old not in text and new in text:
+        print("    %-28s already in place" % what)
+        return text
     n = text.count(old)
     if n != expect:
         raise SystemExit("%s: expected %d occurrence(s), found %d\n---\n%s"
@@ -50,8 +57,13 @@ def sub(text, old, new, what, expect=1):
 def patch_selection(root):
     path = os.path.join(root, "scripts", "selection.py")
     s = read(path)
-    s = sub(s, "Implements SELECTION-PLAN.md sections 1 and 2",
-            "Implements SELECTION.md: the rules and the questions they leave",
+    s = sub(s,
+            """Implements rules 1-11 of SELECTION-PLAN.md, under its first principle: only
+structural facts and sentence-initial triggers are decided here, and everything
+else becomes a question in selection_llm_todo.json.""",
+            """Implements rules 1-11 of SELECTION.md: only structural facts and
+sentence-initial triggers are decided here, and everything else becomes a
+question in selection_llm_todo.json.""",
             "selection.py header")
     # 规则数目在文件头也写了一遍；推过去的版本没有 SELECTION-PLAN 的章节号
     s = sub(s, "python3 selection.py --run OUT",
@@ -101,16 +113,21 @@ SCRIPT = os.path.join(ROOT, "scripts", "selection.py")''',
     s = sub(s, 'tmp = "/tmp/probe_select"',
             "tmp = tempfile.mkdtemp(prefix=\"probe_select-\")",
             "probe_select.py temp directory")
-    s = sub(s, "import subprocess\nimport sys\n",
-            "import subprocess\nimport sys\nimport tempfile\n",
-            "probe_select.py imports tempfile")
+    if "import tempfile" not in s:
+        # this replacement contains its own source text, so it needs a guard
+        s = sub(s, "import subprocess\nimport sys\n",
+                "import subprocess\nimport sys\nimport tempfile\n",
+                "probe_select.py imports tempfile")
     # 原先先 rmtree 再 makedirs；mkdtemp 已经建好目录，退出时负责清理
     s = sub(s, """shutil.rmtree(tmp, ignore_errors=True)
 os.makedirs(tmp)
 """, """atexit.register(shutil.rmtree, tmp, True)
 """, "probe_select.py temp dir handling")
-    s = sub(s, "import shutil\n", "import atexit\nimport shutil\n",
-            "probe_select.py imports atexit")
+    # "import atexit" sits inside its own replacement, so it needs an explicit
+    # guard: the skip inside sub() cannot tell this edit apart from an applied one
+    if "import atexit" not in s:
+        s = sub(s, "import shutil\n", "import atexit\nimport shutil\n",
+                "probe_select.py imports atexit")
     write(path, s)
     print("  probe_select.py   paths from __file__, tempfile")
 

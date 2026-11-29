@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Select what a paper keeps: statements, their candidates, and the questions.
 
-Implements SELECTION-PLAN.md sections 1 and 2: rule 1-10, with the 2026-11-25
-evening principle (1.0): only structural facts and sentence-initial triggers are
-decided here; everything else becomes a question in selection_llm_todo.json.
+Implements rules 1-11 of SELECTION-PLAN.md, under its first principle: only
+structural facts and sentence-initial triggers are decided here, and everything
+else becomes a question in selection_llm_todo.json.
 
     python3 selection.py --run OUT
     python3 selection.py --run OUT --answers OUT/selection_answers.json

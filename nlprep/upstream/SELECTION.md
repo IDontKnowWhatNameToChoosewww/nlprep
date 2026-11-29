@@ -70,7 +70,8 @@ python3 pipeline/scripts/ask_select.py --run OUT --merge       # 带着答案重
 
 ## 账本
 
-写入 `data/issue_kinds.json` 登记的种类，均为 `gate: none`：
+选句不调用 `scripts/issues.py`；它把七类未决事项的计数写进 `selection.meta.json` 的 `ledger` 字段，
+同一批种类也登记在 `data/issue_kinds.json`（均为 `gate: none`），便于与管线其它阶段的账本用同一套名字：
 
 | 种类 | 含义 |
 |---|---|
