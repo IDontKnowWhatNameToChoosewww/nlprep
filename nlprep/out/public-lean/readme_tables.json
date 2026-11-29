@@ -1,0 +1,4900 @@
+[
+ {
+  "id": "2611.34896",
+  "title": "Weakly Pointed Fusion $Π$-supercategories over fields of characteristic not two",
+  "repo": "https://github.com/KotaroKawasumi/realrmod-lean",
+  "published": "2026-11-25",
+  "category": "math.QA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.34784",
+  "title": "Territorial Conflict as a Cellular Automaton: Frozen Domains and Active Fronts in a Risk-Derived Local Rule",
+  "repo": "https://github.com/MaTeArNog/RiskAutomata",
+  "published": "2026-11-25",
+  "category": "math.DS",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2611.34337",
+  "title": "A Counterexample to Single-Control Null Controllability of Stochastic Heat Equations",
+  "repo": "https://github.com/guohaoji21/stochastic-heat-lean",
+  "published": "2026-11-25",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.34269",
+  "title": "Degree-respecting labellings with ordered neighbour sums",
+  "repo": "https://github.com/uda-lab/degree-labeling",
+  "published": "2026-11-25",
+  "category": "math.CO"
+ },
+ {
+  "id": "2611.33697",
+  "title": "Singularities in global pluripotential theory",
+  "repo": "https://github.com/MingchenXia/SGPT-lean",
+  "published": "2026-11-25",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.33504",
+  "title": "The Whitney sphere and tori as self-shrinkers",
+  "repo": "https://github.com/micah541/HSLflow-Whitney",
+  "published": "2026-11-24",
+  "category": "math.DG",
+  "readme_lines": 13,
+  "readme_examples": [
+   "| Lemma 1 (shrinker criterion) | `Whitney.shrinker_iff` |",
+   "| Theorem 1 (Whitney sphere, `c = 2n(n+2)`) | `Whitney.whitney_sphere_self_shrinker`; on `Sⁿ`: `WhitneyFlow.isShrinker_Wsph`; angle: `Whitney.Sphere.meanCurv_eq_J_tgrad_angle`, `lap_angle`, `det_frame",
+   "| Corollary 1 (products) | `Whitney.whitney_product_shrinker_iff`, `whitney_product_lagrangian_immersion`, `ne_card_zero_set`; flow: `WhitneyFlow.whitney_product_flow` |"
+  ]
+ },
+ {
+  "id": "2611.33433",
+  "title": "Differentiability of the shape function in the planar corner growth model",
+  "repo": "https://github.com/cjanjigi/LPP",
+  "published": "2026-11-24",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.32796",
+  "title": "Higher Order Unfitted Discontinuous Galerkin Methods in Space and Time",
+  "repo": "https://github.com/fabianheimann/st_dgdg_release",
+  "published": "2026-11-24",
+  "category": "math.NA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.32322",
+  "title": "Breaking Resonance: Square-root acceleration for Metropolis-adjusted randomized Hamiltonian Monte Carlo",
+  "repo": "https://github.com/nawafbourabee/breaking-resonance-lean",
+  "published": "2026-11-24",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.31549",
+  "title": "A Hereditarily Atomic Domain without ACCP",
+  "repo": "https://github.com/mtoenisk/hereditary-atomicity-and-accp",
+  "published": "2026-11-23",
+  "category": "math.AC",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2611.30371",
+  "title": "The limit shape of uniform random antichains in $[0,1]^d$",
+  "repo": "https://github.com/MinjaePark-Math/antichain-lean",
+  "published": "2026-11-23",
+  "category": "math.PR",
+  "readme_lines": 1,
+  "readme_examples": [
+   "The proof specializes the weighted Gaussian partition estimate of Proposition 1.3 to zero weights. The counting statement is [`Antichain.antichain_counting_source_direct`](Antichain/DirectSourceEndpoi"
+  ]
+ },
+ {
+  "id": "2611.29848",
+  "title": "Circle-Pattern Linear Systems for the Twenty Trivalent Delaunay Types of a Genus-Two Surface: Rank, Feasibility and Polytope Dimension",
+  "repo": "https://github.com/armandorodado/weierstrass-delaunay",
+  "published": "2026-11-23",
+  "category": "math.GT",
+  "readme_lines": 2,
+  "readme_examples": [
+   "**`Paper1Combinatorics.lean`** (Remark 4.6 of the paper) proves:",
+   "**`paper1_verification.py`** (Remark 8.12) recomputes, on the dual-triangulation"
+  ]
+ },
+ {
+  "id": "2611.29718",
+  "title": "Unary maps are restrictions of linear maps and $k$-ary maps are restrictions of homogeneous maps",
+  "repo": "https://github.com/roman3017/HomBin",
+  "published": "2026-11-22",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.29381",
+  "title": "Gaussian Belief Propagation and Periodic Jacobi Matrices on Trees: Spectral Curve, Antibound Poles, and Fixed Points",
+  "repo": "https://github.com/ywatanabex/gaussian-bp-jacobi-lean",
+  "published": "2026-11-22",
+  "category": "math.SP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.29323",
+  "title": "Sharp Volume Contraction of a Centrally Cut John Ellipsoid",
+  "repo": "https://github.com/DrZhouKarl/SharpContractionCutJohnEllipsoid",
+  "published": "2026-11-22",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.29233",
+  "title": "Unknotting number is strictly subadditive for the trefoil",
+  "repo": "https://github.com/dtubbenhauer/unknot-trefoil",
+  "published": "2026-11-22",
+  "category": "math.GT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.29222",
+  "title": "The Geometry of Banach space operator-valued measures with cyclic dilations",
+  "repo": "https://github.com/JoesephShen/The-Geometry-of-Banach-space-operator-valued-measures-with-cyclic-dilations-Lean-4",
+  "published": "2026-11-22",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.28952",
+  "title": "Nilpotent tridiagonal matrices with entries in {-1,0,1}",
+  "repo": "https://github.com/marcelbtec/nilpotent-tridiagonal",
+  "published": "2026-11-21",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2611.28474",
+  "title": "On the tensor product of semistable Hermitian adelic vector bundles over an adelic curve",
+  "repo": "https://github.com/YijunYuan/AdelicBostConjecture",
+  "published": "2026-11-21",
+  "category": "math.AG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.27001",
+  "title": "Moonshine Conjecture Formalized",
+  "repo": "https://github.com/jcguu95/moonshine-conjecture",
+  "published": "2026-11-20",
+  "category": "math.QA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.26772",
+  "title": "Finite-Time Singularity Formation for the Three-Dimensional Euler Equations",
+  "repo": "https://github.com/mcoiculescu/EulerBlowupPublic",
+  "published": "2026-11-19",
+  "category": "math.AP",
+  "readme_lines": 4,
+  "readme_examples": [
+   "Lean names. `TorusEuler.Paper.Statement.theorem_1_1` states Theorem 1.1,",
+   "`TorusEuler.Paper.theorem_1_1` proves it, and `TorusEuler.theorem11` in",
+   "The formalization also contains an earlier direct proof of Theorem 1.1, `TorusEuler.theorem11_library`"
+  ]
+ },
+ {
+  "id": "2611.26766",
+  "title": "A reciprocal-matrix proof of Sendov's theorem and applications to control theory",
+  "repo": "https://github.com/luchesart/Sendov",
+  "published": "2026-11-19",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.26675",
+  "title": "Uniformising random greedy maximal independent sets on graphs with at most five vertices",
+  "repo": "https://github.com/jfairfaxball-348/Inverse-Greedy",
+  "published": "2026-11-19",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.25266",
+  "title": "Nilpotent skew-symmetric tridiagonal Bohemian matrices: a proof of Corless's conjecture",
+  "repo": "https://github.com/marcelbtec/corless-nilpotent",
+  "published": "2026-11-18",
+  "category": "math.CO"
+ },
+ {
+  "id": "2611.24842",
+  "title": "Higher-order estimates for $p$-harmonic functions in the plane",
+  "repo": "https://github.com/na0b/phigherorder-lean",
+  "published": "2026-11-18",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.24826",
+  "title": "Whitehead doubles and the failure of the AJ conjecture",
+  "repo": "https://github.com/DavetheSlayer/aj-conjecture-formalization",
+  "published": "2026-11-18",
+  "category": "math.GT",
+  "readme_lines": 3,
+  "readme_examples": [
+   "**Status (2026-11-20).** The main theorem of the paper (Theorem 1.1: the AJ radical equality fails for the twisted Whitehead doubles of the torus knots `T(r, ±s)`, for every integer twist, both clasp ",
+   "| `lean/Proofs/` | All proofs: 1,165 files, about 170,000 lines, in five libraries. `AJConjecture/` (266 files: the definitions of the statement, the skein-theoretic and q-algebraic machinery, the unk",
+   "| [`docs/`](docs/) | The scope notes: [`FOUR_FAMILIES.md`](docs/FOUR_FAMILIES.md) (Theorem 1.1), [`FURTHER_CLAIMS.md`](docs/FURTHER_CLAIMS.md) (Sections 7.6, 8.4, 8.5, 9, Theorem B.1 (4)), [`V1_SCOPE."
+  ]
+ },
+ {
+  "id": "2611.24577",
+  "title": "Stafford's conjecture on cyclicity of torsion modules",
+  "repo": "https://github.com/itpplasma/stafford38-formal",
+  "published": "2026-11-18",
+  "category": "math.RA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.24528",
+  "title": "Free Products of Vector Lattices",
+  "repo": "https://github.com/GonzMA/FreeProductsVecLat",
+  "published": "2026-11-18",
+  "category": "math.FA"
+ },
+ {
+  "id": "2611.23413",
+  "title": "On the $\\mathbb{F}_q$-linear relations among multiple zeta values in positive characteristic",
+  "repo": "https://github.com/jinyuanhu2004/On-the-Fq-linear-relations",
+  "published": "2026-11-17",
+  "category": "math.NT",
+  "readme_lines": 5,
+  "readme_examples": [
+   "| Theorem 1.10, §2 | `FinalBinary.theorem_1_10_section_two` | Every homogeneous relation is a linear combination of the BCP generators. Every such combination is a relation. |",
+   "| Theorem 1.10, §4 | `EditionOneFour.theorem_1_10` | Both cases use the procedure on pp. 24–25. Starting at $G=\\operatorname{Ind}P$, cancel its current least tuple when legal, and stop at zero or at a",
+   "| Lemma 1.8, Remark 2.14 and Theorem 1.9(iii) | `EditionOneCarry.lemma_1_8`, `remark_2_14`, `relation_iff_carry` | Formula (1.16) evaluates to zero, and its generators span $\\mathcal H(\\ker\\mathcal L)"
+  ]
+ },
+ {
+  "id": "2611.23136",
+  "title": "$p$-harmonic polynomials",
+  "repo": "https://github.com/na0b/pharmonicpoly-lean",
+  "published": "2026-11-17",
+  "category": "math.AP",
+  "readme_lines": 2,
+  "readme_examples": [
+   "| Theorem 1.1, polynomial solutions of E<sub>p</sub>(u) = 0 are affine | `MainTheorem` (`PHarmonicPoly.main_theorem` in `Challenge.lean`) | [`MainTheorem.lean`](PHarmonicPoly/MainTheorem.lean) |",
+   "| Lemma 2.1, the deficit estimate at the first Chebyshev node | `DeficitBound` (`PHarmonicPoly.deficit_bound`) | [`DeficitBound.lean`](PHarmonicPoly/DeficitBound.lean) |"
+  ]
+ },
+ {
+  "id": "2611.23014",
+  "title": "Stratonovich Waves Driven by Space-Time Gaussian Noise",
+  "repo": "https://github.com/chenle02/stratonovich-ham-second-moment-lean",
+  "published": "2026-11-17",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.22058",
+  "title": "Positivity in symmetric webs and block permanents",
+  "repo": "https://github.com/dtubbenhauer/permanents",
+  "published": "2026-11-17",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.21570",
+  "title": "Trustworthy Numerical Software in the Age of AI: What Would Turing Do?",
+  "repo": "https://github.com/the-numerical-proving-ground/gpumode-kernel-audit-2026",
+  "published": "2026-11-16",
+  "category": "math.NA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.20197",
+  "title": "Integral zero-sum incidence identities and Davenport constants in rank three",
+  "repo": "https://github.com/CiprianRad/Davenport_Project",
+  "published": "2026-11-15",
+  "category": "math.CO"
+ },
+ {
+  "id": "2611.20169",
+  "title": "A formally verified convergence theorem for the tug-of-war scheme of the normalized $p$-Laplacian",
+  "repo": "https://github.com/BehroozMoosavi/tugofwar_formalization",
+  "published": "2026-11-15",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.20099",
+  "title": "A Solution to the Birkhoff Problem",
+  "repo": "https://github.com/kevin-schlegel/Birkhoff-Problem",
+  "published": "2026-11-15",
+  "category": "math.RT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.19610",
+  "title": "On the number of elite primes",
+  "repo": "https://github.com/tali7965/Elite-prime-LEAN",
+  "published": "2026-11-14",
+  "category": "math.NT",
+  "readme_lines": 24,
+  "readme_examples": [
+   "| Lemma 2.1 (F1): Fermat numbers pairwise coprime, $\\prod_{i<n}F_i = 2^{2^n}-1$ | `F_coprime`, `prod_F_range` | `Basic.lean` |",
+   "| Lemma 2.1 (F2): $r \\mid F_n \\Rightarrow \\mathrm{ord}_r(2) = 2^{n+1}$, hence $e_r \\ge n+1$ | `ord_eq_of_dvd_F`, `ev_ge_of_dvd_F` | `Structure.lean` |",
+   "| Lemma 2.2: $p \\nmid F_n$ for $n \\ge e_p$ | `elite_not_dvd_F` | `Structure.lean` |"
+  ]
+ },
+ {
+  "id": "2611.19496",
+  "title": "Maximality of the Došen-Petrić Boolean Category",
+  "repo": "https://github.com/flengyel/Dosen-Petric-Maximality",
+  "published": "2026-11-14",
+  "category": "math.CT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.19243",
+  "title": "Veech dichotomy for specific covering surface over Veech surface",
+  "repo": "https://github.com/Ryan-Hao-Jan/Veech-dichotomy-for-cover",
+  "published": "2026-11-14",
+  "category": "math.DS",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.19084",
+  "title": "A proof of Schmeisser's conjecture",
+  "repo": "https://github.com/zhangteng2000/schmeisser-conjecture",
+  "published": "2026-11-14",
+  "category": "math.CV",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2611.17885",
+  "title": "Goodman-type lower bounds for graph homomorphism densities",
+  "repo": "https://github.com/mekty2012/GoodmanTypeBound",
+  "published": "2026-11-13",
+  "category": "math.CO",
+  "readme_lines": 14,
+  "readme_examples": [
+   "| Theorem 1.1 | A connected chordal graph whose maximal cliques all have the same size $k\\ge3$ satisfies the bound. | `Goodman.Methods.PureChordal.pureChordal_satisfiesLowerBound` | [Methods/PureChord",
+   "| Lemma 1.2 | The clique-tree criterion $b_1\\le b_2\\le\\cdots\\le b_k$. | `Goodman.Paper.Profile.chordal_satisfiesLowerBound_of_profile` | [Paper/Profile/Main.lean](lean/Goodman/Paper/Profile/Main.lean)",
+   "| Proposition 2.1 | The entropy gluing inequality along a clique tree. | `Goodman.Paper.Profile.gluing_inequality` | [Paper/Profile/Main.lean](lean/Goodman/Paper/Profile/Main.lean) |"
+  ]
+ },
+ {
+  "id": "2611.17685",
+  "title": "Semistable 1-Motives: Monodromy, Explicit Periods, and Local Duality",
+  "repo": "https://github.com/mohammadreza-mohajer/semistable-1-motives--lean4-checks",
+  "published": "2026-11-13",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.17205",
+  "title": "Forbidden subset sums in a linear range: an inverse theorem and the Erdős-Graham irregularity problem",
+  "repo": "https://github.com/matejasevick/erdos361",
+  "published": "2026-11-12",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.16536",
+  "title": "The Evertse-Ferretti interval result for a set of weights, and the exponent $1/2$ in three complexity bounds",
+  "repo": "https://github.com/rwst/Subspace-Theorems",
+  "published": "2026-11-12",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.15751",
+  "title": "Shift-Symmetric Configurations in $d$-Dimensional Cellular Automata: Enumeration, Bounds, Irreversibility, and Detection",
+  "repo": "https://github.com/peterbanda/d-dim-shift-symmetry-in-ca",
+  "published": "2026-11-11",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.15085",
+  "title": "Quantum unique ergodicity and the critical crossover for 1-d Gaussian band matrices",
+  "repo": "https://github.com/AxiomMath/BandMatrixQUE",
+  "published": "2026-11-11",
+  "category": "math.PR",
+  "readme_lines": 1,
+  "readme_examples": [
+   "library. It also proves `BlockBand.critical_construction`, which formalizes the last sentence of Theorem 1.3: the"
+  ]
+ },
+ {
+  "id": "2611.14914",
+  "title": "Sharp partition function bound for the attractive logarithmic gas",
+  "repo": "https://github.com/ZaytaM/DGR-Collab-Public",
+  "published": "2026-11-11",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.14899",
+  "title": "Existence, relative Morse index and the number of positive multi-peak solutions to subcritical Hamiltonian systems",
+  "repo": "https://github.com/kfkeyan2026/LE-multipeaks-Lean",
+  "published": "2026-11-11",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.14869",
+  "title": "Talagrand's Convolution Bound for Tensor Powers of Finite-State Markov Semigroups",
+  "repo": "https://github.com/AMarsh00/TalagrandConvolutionExtension",
+  "published": "2026-11-11",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.17373",
+  "title": "Smale's mean value constant (1981) equals 4",
+  "repo": "https://github.com/david44hello/paper_smale-mean-value-constant-equals-4",
+  "published": "2026-11-10",
+  "category": "math.CV",
+  "readme_lines": 0,
+  "lean_readme_lines": 1,
+  "lean_readme_examples": [
+   "For the degreewise bounds in the short abstract, [`Smale.Koebe.Kd_le_four`](Smale/Proofs/CFLBound.lean#L374) proves K(d) ≤ 4 and [`Smale.P030.Kd_lt_four`](Smale/P030/Contract.lean#L427) proves K(d) < "
+  ]
+ },
+ {
+  "id": "2611.14756",
+  "title": "Stability of equilibria in discrete-time modified-gradient systems and the multivariate breeder's equation",
+  "repo": "https://github.com/magbenji/discrete-modified-gradient-lean",
+  "published": "2026-11-10",
+  "category": "math.DS",
+  "readme_lines": 2,
+  "readme_examples": [
+   "| Theorem 5.1(ii) | `asympStable` | `Stability.lean` |",
+   "| Corollary 5.2 | `asympStable_weighted` | `Stability.lean` |"
+  ]
+ },
+ {
+  "id": "2611.14576",
+  "title": "The bias interval of the elephant random walk",
+  "repo": "https://github.com/apemm/elephant-bias-interval",
+  "published": "2026-11-10",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.14506",
+  "title": "Annular Obstructions and Skew-Shape Block Identities",
+  "repo": "https://github.com/adamtilepe/Annular_Obstructions_and_Skew-Shape_Block_Identities",
+  "published": "2026-11-10",
+  "category": "math.CO",
+  "readme_lines": 10,
+  "readme_examples": [
+   "| Theorem 3.2: non-unimodality (algebraic) | `AnnularFirstMutation.firstPolynomial_not_unimodal` |",
+   "| Proposition 3.4: log-concavity obstruction (algebraic) | `AnnularFourthMutation.D_not_logConcave` |",
+   "| Lemma 4.3: corrected valid block partition | `CanonicalBlocks.correctedKahaneBlocks_exists_unique` |"
+  ]
+ },
+ {
+  "id": "2611.14475",
+  "title": "Explicit restricted isometries with $k=m^{2/3-o(1)}$",
+  "repo": "https://github.com/ckuemmerle/ExplicitRIPTwoThirds",
+  "published": "2026-11-10",
+  "category": "math.FA",
+  "readme_lines": 1,
+  "readme_examples": [
+   "| `comparator.json` | The compared theorems `KM.main_theorem` (Theorem 1), `KM.unsigned_barrier` (Theorem 4), `KM.construction_barrier` (Proposition 10) and `KM.construction_barrier_host` (Proposition"
+  ]
+ },
+ {
+  "id": "2611.14014",
+  "title": "When do all iterates of $x^2 + a$ have maximal Galois group?",
+  "repo": "https://github.com/MichaelStollBayreuth/QuadraticIterates",
+  "published": "2026-11-10",
+  "category": "math.NT",
+  "readme_lines": 0,
+  "blueprint_lean": 0,
+  "blueprint_labels": 2
+ },
+ {
+  "id": "2611.13872",
+  "title": "LongTails: Automated Research in Optimization",
+  "repo": "https://github.com/k3nfalt/longtails",
+  "published": "2026-11-10",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.13584",
+  "title": "Exact (Non-)Accelerations of Heavy-Ball Discretizations",
+  "repo": "https://github.com/dmivilensky/PolynomialRealizationsProgram",
+  "published": "2026-11-10",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.13479",
+  "title": "Log-Concavity in Narayana Transforms and Stack-Sorting Fibers",
+  "repo": "https://github.com/AxiomMath/LogNarayana",
+  "published": "2026-11-10",
+  "category": "math.CO",
+  "readme_lines": 38,
+  "readme_examples": [
+   "| Theorem 1.1 | `List.isUltraLogConcave_fiberDescentPolynomial`, `List.isLogConcave_fiberDescentPolynomial` |",
+   "| Theorem 1.2 | `List.exists_isLaminar_basisGeneratingPolynomial_eq_fiberTopPolynomial`, `List.isLorentzian_fiberTopPolynomial` |",
+   "| Theorem 1.3 | `List.isLorentzian_fiberPeakPolynomial` |"
+  ]
+ },
+ {
+  "id": "2611.12836",
+  "title": "Property F implies weak integrality for non-degenerate pivotal braided fusion categories",
+  "repo": "https://github.com/project-numina/mtc",
+  "published": "2026-11-09",
+  "category": "math.QA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.12670",
+  "title": "Global zero distribution and pluripolar exceptional cones for complex linear differential equations",
+  "repo": "https://github.com/xyli9596/zero-density-lean-supplement",
+  "published": "2026-11-09",
+  "category": "math.CA"
+ },
+ {
+  "id": "2611.12550",
+  "title": "A Strict Upper Bound for Three-Point Weighted Selection in Planar Vector-Valued Regression",
+  "repo": "https://github.com/nZiben/weighted-selection-gap",
+  "published": "2026-11-09",
+  "category": "math.ST",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.12451",
+  "title": "A proof of the Theta conjecture",
+  "repo": "https://github.com/qiudun123/theta-conjecture",
+  "published": "2026-11-09",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.11805",
+  "title": "Operator Learning of Microstructure-Dependent Internal-Variable Models for Inelastic Homogenization: Approximation and Complexity",
+  "repo": "https://github.com/sgstepaniants/inelastic_hom_learn",
+  "published": "2026-11-09",
+  "category": "math.NA",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2611.11660",
+  "title": "On sinks and mirrors",
+  "repo": "https://github.com/Hu-Mingyuan/cluster-skeleton",
+  "published": "2026-11-08",
+  "category": "math.SG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.11577",
+  "title": "No regular icosahedron has a rational point on every face: a proof checked in Lean",
+  "repo": "https://github.com/MikhailLevit1987/icosahedron-rational-faces",
+  "published": "2026-11-08",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.11414",
+  "title": "The strong cylinder conjecture and Rédei's factorization conjecture in three dimensions",
+  "repo": "https://github.com/WeicongLi13/weicongli.github.com",
+  "published": "2026-11-08",
+  "category": "math.CO"
+ },
+ {
+  "id": "2611.11153",
+  "title": "Inhomogeneous deformations of $\\mathfrak{osp}(N|2n)$: triviality for any number of odd parameters",
+  "repo": "https://github.com/ritsumei-aoi/osp-odd-deformations",
+  "published": "2026-11-08",
+  "category": "math.RT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.11002",
+  "title": "The Herzog--Schönheim Conjecture for Solvable Groups",
+  "repo": "https://github.com/Jostamon/erdos274-hs-solvable",
+  "published": "2026-11-07",
+  "category": "math.GR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.10899",
+  "title": "New lower bounds for even and odd values of the partition function",
+  "repo": "https://github.com/mathlqwang/Partition-Parity-Lean",
+  "published": "2026-11-07",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.10537",
+  "title": "Formal Proof of an Anisotropic Calderón Uniqueness Theorem",
+  "repo": "https://github.com/catalin-carstea/anisotropic-calderon-lean",
+  "published": "2026-11-07",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.09787",
+  "title": "Braid Groups in Lean : Formalizing Dehornoy's Subword Reversing Algorithm",
+  "repo": "https://github.com/hannahfechtner/braids_better",
+  "published": "2026-11-06",
+  "category": "math.GR"
+ },
+ {
+  "id": "2611.09776",
+  "title": "The Localization Scale of the Block Anderson Model in One Dimension at Arbitrary Coupling and Volume",
+  "repo": "https://github.com/JYin80/Lean-LSBA1d",
+  "published": "2026-11-06",
+  "category": "math.PR",
+  "readme_lines": 7,
+  "readme_examples": [
+   "| Theorem 1.4, (1.17): lower half | `LSBA.lower_ratio_endpoint` | `LSBA/Main/Endpoints.lean` |",
+   "| Theorem 1.4, (1.17): both halves | `LSBA.main_ratio_endpoint` | `LSBA/Main/UpperEndpoints.lean` |",
+   "| Corollary 1.5, (1.18): lower half | `LSBA.lower_simultaneous_endpoint` | `LSBA/Main/Endpoints.lean` |"
+  ]
+ },
+ {
+  "id": "2611.09169",
+  "title": "The multiplier step size in classical two-block ADMM: convergence and counterexamples",
+  "repo": "https://github.com/bqliu815/ADMM-Multiplier-Step-Size",
+  "published": "2026-11-06",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.09114",
+  "title": "Annular webs and Guralnick's conjecture",
+  "repo": "https://github.com/dtubbenhauer/mutwo",
+  "published": "2026-11-06",
+  "category": "math.RT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.09066",
+  "title": "Hausdorff dimension of planar box-like self-affine sets with rotations",
+  "repo": "https://github.com/sascha2718/lean-diagonal-antidiagonal",
+  "published": "2026-11-06",
+  "category": "math.DS",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.08964",
+  "title": "Joint Approximation and the Mixed-Prime Character Group",
+  "repo": "https://github.com/irinayar/MyPseudotopology-Lean",
+  "published": "2026-11-06",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.08817",
+  "title": "Multilevel kernel approximation of log-Euclidean manifold-valued functions",
+  "repo": "https://github.com/nirsharon/log_Hilbert",
+  "published": "2026-11-06",
+  "category": "math.NA"
+ },
+ {
+  "id": "2611.08591",
+  "title": "Conley index theory for asymptotically autonomous systems and UV-to-IR connections",
+  "repo": "https://github.com/stacks-ai/papers",
+  "published": "2026-11-05",
+  "category": "math-ph"
+ },
+ {
+  "id": "2611.07981",
+  "title": "A stability order barrier and SSP bound for Runge--Kutta methods with non-negative coefficients: AI-assisted proofs",
+  "repo": "https://github.com/RKProofs/Lean-Files",
+  "published": "2026-11-05",
+  "category": "math.NA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.07424",
+  "title": "Randomly shifted lattice rules for SDEs with constant diffusion: error bounds uniform in time discretization and dimension",
+  "repo": "https://github.com/ZiyangYe2000/Lattice4SDE-Lean",
+  "published": "2026-11-05",
+  "category": "math.NA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.07395",
+  "title": "Rigorously Certified Neural-Network Computation of Nonlinear Water Waves at Near-Machine Precision",
+  "repo": "https://github.com/michalshavitNYU/Rigorously-certified-water-waves",
+  "published": "2026-11-05",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.07310",
+  "title": "Weak uniqueness for the stochastic heat equation with nondegenerate diffusion: the full Hölder regime",
+  "repo": "https://github.com/hanyi162013-Yihan/scalar-she-lean",
+  "published": "2026-11-05",
+  "category": "math.PR",
+  "readme_lines": 3,
+  "readme_examples": [
+   "| Theorem 1.1 | `SHEStochastic.ScalarManuscriptTheorems.theorem_1_1` | Deterministic `L²` data and bounded, uniformly nondegenerate diffusion of any positive global Hölder order |",
+   "| Theorem 1.2(i) | `SHEStochastic.ScalarManuscriptTheorems.theorem_1_2_i` | Deterministic `L²` data, the same diffusion assumptions, and Borel drift with horizon-local linear growth |",
+   "| Theorem 1.2(ii) | `SHEStochastic.ScalarManuscriptTheorems.theorem_1_2_ii` | Deterministic `L∞` data, uniformly nondegenerate and possibly unbounded diffusion of global Hölder order `0 < β ≤ 1`, and "
+  ]
+ },
+ {
+  "id": "2611.07303",
+  "title": "Gaps in the Most Frequent Sizes of Integer Sumsets",
+  "repo": "https://github.com/sawan201/PolyMathJr_MSTD",
+  "published": "2026-11-05",
+  "category": "math.CO"
+ },
+ {
+  "id": "2611.07290",
+  "title": "Rational Turán exponents of a single $k$-uniform hypergraph",
+  "repo": "https://github.com/clnudt/erdos-problem-571-hypergraph",
+  "published": "2026-11-05",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.21657",
+  "title": "Counting formulas and refined generating functions for inversion-sequence Classes 152 and 207",
+  "repo": "https://github.com/the-omega-institute/inversion-sequence-classes-152-207",
+  "published": "2026-11-04",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.07177",
+  "title": "Mahler's Problem on Liouville Numbers II. Rational Maps",
+  "repo": "https://github.com/DiegoMarquesMath/MahlerLeanII",
+  "published": "2026-11-04",
+  "category": "math.NT",
+  "readme_lines": 3,
+  "readme_examples": [
+   "| Lemma 4.1 — coefficient error and denominator bounds, (4.2)–(4.3) | [`Reconstruction.rational_reconstruction_bounds`](MahlerLeanII/RationalReconstruction.lean) |",
+   "| Proposition 5.3 — two-height counting | [`Counting.two_height_count`](MahlerLeanII/TwoHeightCount.lean) |",
+   "| Proposition 6.1 — single-point consequence | [`Escape.point_escape_of_sparse_count`](MahlerLeanII/SparseEscape.lean) |"
+  ]
+ },
+ {
+  "id": "2611.07052",
+  "title": "Compatible Hamel Topologies, Real Valued Isomorphisms and Rational Scalar Continuity",
+  "repo": "https://github.com/irinayar/MyPseudotopology-Lean",
+  "published": "2026-11-04",
+  "category": "math.GN",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.06998",
+  "title": "Resolving Tusnády's Problem",
+  "repo": "https://github.com/nicolawengiel/tusnady-lean",
+  "published": "2026-11-04",
+  "category": "math.CA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.06744",
+  "title": "A family of symmetric counterexamples to the bent sum decomposition conjecture",
+  "repo": "https://github.com/s1lverfish/2-bent-decomposition-counterexample-formalization",
+  "published": "2026-11-04",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.06616",
+  "title": "Vertex Operator Algebras in Lean: a formal library and its companion book",
+  "repo": "https://github.com/Fedor-Popov/Lean_VOA",
+  "published": "2026-11-04",
+  "category": "math.QA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.06493",
+  "title": "Nonisomorphic separable Banach spaces at Lipschitz distance one",
+  "repo": "https://github.com/r-tanaka-math/mathlib-annex",
+  "published": "2026-11-04",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.06325",
+  "title": "Representation embeddings and the third Brauer--Thrall conjecture",
+  "repo": "https://github.com/haruhisa-enomoto/third-brauer-thrall-conjecture",
+  "published": "2026-11-04",
+  "category": "math.RT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.05837",
+  "title": "Learning Coarse Spaces for Two-Grid Methods from Smoothed Errors with Applications to High-Contrast Porous Media Flow",
+  "repo": "https://github.com/cuichen1996/ROM-TG",
+  "published": "2026-11-04",
+  "category": "math.NA",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2611.05795",
+  "title": "Non-Pseudo-Arithmetic Hyperbolic 4-Manifolds",
+  "repo": "https://github.com/sashakolpakov/PseudoArithmetic",
+  "published": "2026-11-04",
+  "category": "math.GT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.05492",
+  "title": "Low moments of sums of extended Rademacher random multiplicative functions",
+  "repo": "https://github.com/MaximGerspach/low-moments-extended-rademacher",
+  "published": "2026-11-03",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.04862",
+  "title": "On Douglas' conjecture for $m$-Kronecker quivers",
+  "repo": "https://github.com/so-okada/kronecker-euler-sources",
+  "published": "2026-11-03",
+  "category": "math.RT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.04599",
+  "title": "Kaplansky's conjectures fail for torsion-free hyperbolic groups in positive characteristic",
+  "repo": "https://github.com/Apsiape/kaplansky-conjectures-hyperbolic-groups",
+  "published": "2026-11-03",
+  "category": "math.GR",
+  "readme_lines": 13,
+  "readme_examples": [
+   "Corollary 7.13, Section 8 and Theorem D. Appendix C of the paper and `DEPENDENCIES.md` list what is formalized.",
+   "| `bicyclic_algebra_check.py` | every identity of Lemma 2.1 in the bicyclic monoid ring over Z and F_2 (universal for ab = 1); the computations behind Lemmas 2.2 and 2.3 | Section 2 |",
+   "| `constants_check.py` | the inequalities (3) for the constants (2); the bookkeeping of Proposition 4.4; the arithmetic of Lemmas 3.5 and 3.6; the constant of Corollary 5.4 | Sections 3-5 |"
+  ]
+ },
+ {
+  "id": "2611.04575",
+  "title": "Polynomial configurations and pointwise averages along Piatetski--Shapiro primes",
+  "repo": "https://github.com/HamedMousaviMath/Lean-Formalization-Polynomial-Configurations-and-Pointwise-Averages-Along-Piatetski--Shapiro-Primes",
+  "published": "2026-11-03",
+  "category": "math.CO",
+  "readme_lines": 4,
+  "readme_examples": [
+   "| Theorem 1.1: configurations with pairwise distinct terms and a PS-prime parameter | `PSPrimes.quantitative_recurrence` | SS, TV, KM-R, KM-J |",
+   "| Theorem 1.2: almost-everywhere convergence of the actual PS-prime averages, with the ordinary-prime limit | `PSPrimes.pointwiseErgodicTheorem_of_external_inputs` | SS, TV, PNT, MW |",
+   "| Corollary 4.2: infinite lacunary r-variation of the weighted PS averages, r>2 | `PSPrimes.lacunary_variation_of_external_inputs` | SS, TV, MW-V |"
+  ],
+  "blueprint_lean": 17,
+  "blueprint_labels": 16
+ },
+ {
+  "id": "2611.04178",
+  "title": "Ramanujan-type congruences for the smallest parts function",
+  "repo": "https://github.com/larryrolen/SPT_noncanonical",
+  "published": "2026-11-03",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.04172",
+  "title": "Friedman--Stanley cofinality without Borel completeness",
+  "repo": "https://github.com/RayjunWang/FriedmanStanley",
+  "published": "2026-11-03",
+  "category": "math.LO",
+  "readme_lines": 1,
+  "readme_examples": [
+   "The exact main Theorem 1.2 from `FriedmanStanleyQuestion.tex` is fully proved"
+  ]
+ },
+ {
+  "id": "2611.26641",
+  "title": "Improving Razmyslov's (1974) bound: the Nagata-Higman index is at most $n^2-2$ for $n\\ge3$",
+  "repo": "https://github.com/david44hello/papers_supporting_materials",
+  "published": "2026-11-02",
+  "category": "math.RA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.06944",
+  "title": "Beyond Nine Gates: Classification of Full-Sided Mahjong Waits with $3n$ Ranks",
+  "repo": "https://github.com/sun123zxy/ninegates-lean4",
+  "published": "2026-11-02",
+  "category": "math.GM",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.03553",
+  "title": "Higher-order many-sorted categorial algebras via generalized hep-derivors",
+  "repo": "https://github.com/mariovagomarzal/categorial-algebras",
+  "published": "2026-11-02",
+  "category": "math.CT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.03190",
+  "title": "Asymptotically Optimal Weighted Edge Colorings via Local Bin Packing",
+  "repo": "https://github.com/rishigajjala/weighted-edge-coloring-challenges",
+  "published": "2026-11-02",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.02394",
+  "title": "On Lattice Tilings by Symmetric Limited Magnitude Error Balls: Q-polynomials and Ideal Characterization",
+  "repo": "https://github.com/Xiao-00000/Symmetric-Limited-Magnitude-Error-Ball",
+  "published": "2026-11-02",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.02043",
+  "title": "A proof of the sharpness conjectures for all saturated fusion systems",
+  "repo": "https://github.com/BaoyuZhang747/sharpness-Lean-Rocq",
+  "published": "2026-11-01",
+  "category": "math.GR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2611.01561",
+  "title": "A log-concavity criterion for finite nonnegative linearization",
+  "repo": "https://github.com/skypher/szkraw",
+  "published": "2026-11-01",
+  "category": "math.CA"
+ },
+ {
+  "id": "2611.00485",
+  "title": "On the Distribution of Prime Squares and Its Applications",
+  "repo": "https://github.com/HamedMousaviMath/lean4-paper-On-Distribution-of-Prime-Squares-formalization",
+  "published": "2026-10-31",
+  "category": "math.NT",
+  "readme_lines": 0,
+  "blueprint_lean": 52,
+  "blueprint_labels": 52
+ },
+ {
+  "id": "2611.00451",
+  "title": "Order continuity of induced homomorphisms between free Banach lattices",
+  "repo": "https://github.com/pedrotradacete/FBLOrderContinuousLH",
+  "published": "2026-10-30",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.42124",
+  "title": "Fluctuation bounds for rotationally invariant first-passage percolation",
+  "repo": "https://github.com/nitromannitol/FPP-variance",
+  "published": "2026-10-30",
+  "category": "math.PR",
+  "readme_lines": 6,
+  "readme_examples": [
+   "| Lattice paper, Theorem 1.1 | [`CurvatureVariance.lintegral_exp_passageTime_le`](CurvatureVariance/Statements/Main/LintegralExpPassageTimeLe.lean) |",
+   "| Continuum paper, Theorem 1.1 | [`IsotropicVariance.lintegral_exp_passageTime_le`](IsotropicVariance/Statements/Main/LintegralExpPassageTimeLe.lean) |",
+   "| Continuum paper, Theorem 1.2, white noise | [`IsotropicVariance.lintegral_exp_passageTime_le_of_isWhiteNoise`](IsotropicVariance/Statements/Main/LintegralExpPassageTimeLeOfIsWhiteNoise.lean) |"
+  ]
+ },
+ {
+  "id": "2610.41569",
+  "title": "On sign patterns of Fourier coefficients of theta quotients",
+  "repo": "https://github.com/bkanemath/Sign-Patterns-of-Fourier-Coefficients-of-Theta-Quotients",
+  "published": "2026-10-30",
+  "category": "math.NT",
+  "readme_lines": 3,
+  "readme_examples": [
+   "* `ThetaBasic.lean`: quasi-periodicity of `ϑ` (Lemma 2.2(2), proved)",
+   "* `Lemma41.lean`: Lemma 4.1",
+   "* `Theorem11.lean`, `Theorem13.lean`, `Theorem15.lean`: Sections 3, 4 and 5"
+  ]
+ },
+ {
+  "id": "2610.40863",
+  "title": "The Cranston--Li--Su--Wang--Xu (2026) conjecture is true",
+  "repo": "https://github.com/david44hello/papers_supporting_materials",
+  "published": "2026-10-29",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.40082",
+  "title": "A total variation threshold for the first coordinates of uniform parking functions via Lorentzian polynomials",
+  "repo": "https://github.com/igor-kortchemski/total-variation-threshold-parking-functions",
+  "published": "2026-10-29",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.39883",
+  "title": "Counterexamples to the pure semisimplicity conjecture and Coxeter type $\\mathbb{I}_2(m)$",
+  "repo": "https://github.com/oasisss6666/pure-semisimplicity-lean",
+  "published": "2026-10-29",
+  "category": "math.RA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.39760",
+  "title": "EPPA for Reducts of the Random Graph",
+  "repo": "https://github.com/shulda/lean_eppa_reducts",
+  "published": "2026-10-29",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.39637",
+  "title": "Solutions to several problems on infinite sumset configurations",
+  "repo": "https://github.com/daizisheng/kmrr25",
+  "published": "2026-10-29",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2611.00118",
+  "title": "On the second smallest ideal right-angled hyperbolic four-polytope",
+  "repo": "https://github.com/sashakolpakov/CoxeterPolytopes",
+  "published": "2026-10-28",
+  "category": "math.GT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.40703",
+  "title": "The Hibi--Li (2016) conjecture is fully resolved",
+  "repo": "https://github.com/david44hello/papers_supporting_materials",
+  "published": "2026-10-28",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.38900",
+  "title": "Sharp dimension bounds for right-angled hyperbolic polytopes",
+  "repo": "https://github.com/sashakolpakov/CoxeterPolytopes",
+  "published": "2026-10-28",
+  "category": "math.GT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.38870",
+  "title": "An asymptotic Jensen-Polya criterion for GRH",
+  "repo": "https://github.com/AxiomMath/RiemannJensen",
+  "published": "2026-10-28",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.37920",
+  "title": "High-chromatic tournament parts without a complete pair of cyclic triangles",
+  "repo": "https://github.com/Swang85/TournamentParts",
+  "published": "2026-10-27",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.37899",
+  "title": "Hierarchical Laminates Cannot Reproduce All Effective Properties of Planar Two-Phase Composites: A Counterexample with a 16-Component Potential",
+  "repo": "https://github.com/lcao11/hierarchical_laminates_lean",
+  "published": "2026-10-27",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.37630",
+  "title": "Approximate Counting for Mixed $p$-Spin Glasses in Weak External Fields via Cluster Expansion",
+  "repo": "https://github.com/qiangwu2/approximate-counting-spin-glasses",
+  "published": "2026-10-27",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.37377",
+  "title": "Class numbers and finiteness of norm Euclidean quadratic lattices over algebraic number fields",
+  "repo": "https://github.com/hzldew-git/PaperVerification",
+  "published": "2026-10-27",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.36964",
+  "title": "Counting the Fixed Points of Binary Belief Propagation: Generic Degree, Syzygies, and Real Solutions",
+  "repo": "https://github.com/ywatanabex/bp-degree-syzygies-lean",
+  "published": "2026-10-27",
+  "category": "math.AC",
+  "readme_lines": 21,
+  "readme_examples": [
+   "| Theorem 1.1: N(G) = Q(G) | `Paper.thm_structure_N_eq_Q`, `Paper.thm_degree`; counting form of the generic degree (`HasGenericDegree`): on the nonvanishing locus of a nonzero integer polynomial in th",
+   "| Theorem 1.1: 𝒰_G is a normal domain, finite over S_G, of dimension d_G = 3m + n − τ | `Paper.alg_normal_domain`, `Multigraph.incidenceRing_finite`, `Multigraph.ringKrullDim_incidenceRing`; proved fo",
+   "| Theorem 1.1: minimal free resolution, Betti table (`intro:betti`), projective dimension ρ | `Multigraph.projectiveDimension_incidenceRing`, `Paper.thm_structure_betti`; a finite free resolution with"
+  ]
+ },
+ {
+  "id": "2610.36648",
+  "title": "An upper bound of 60 for the Ramsey number R(3,3,3,3)",
+  "repo": "https://github.com/milostatarevic/r3333-upper-bound",
+  "published": "2026-10-27",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.36534",
+  "title": "Resolvent Components of Completely Normal Elements and the Morgan-Mullen Conjecture",
+  "repo": "https://github.com/florian-hellwig/morgan-mullen",
+  "published": "2026-10-27",
+  "category": "math.NT",
+  "readme_lines": 15,
+  "readme_examples": [
+   "(the same for `hachenberger_eq_iff`). Its proofs evaluate 6 of the 25 checkers, those of Theorem 7.8; `AuditDeep.lean`",
+   "of Proposition 6.5); `AuditDeep.lean` lists them and checks that they are among the checkers of the main theorem.",
+   "| Lemma 6.1 | `Model.numM_eq_sum_rho` ($M = \\sum_\\eta \\rho(\\eta)$), `Model.sumS_eq_sum_sEta` ($S = \\sum_\\eta s(\\eta)$) | `Sec6NumberOfConditions` |"
+  ]
+ },
+ {
+  "id": "2610.40683",
+  "title": "A Winner Classification for Rooted Partizan Edge Geography on Heterogeneous Bouquets of Cycles",
+  "repo": "https://github.com/adamtilepe/RootedTrailTrapHeterogeneousBouquets",
+  "published": "2026-10-26",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.36179",
+  "title": "Mutation-acyclicity in rank four is decidable but not semialgebraic",
+  "repo": "https://github.com/KTKAW/rank4-paper",
+  "published": "2026-10-26",
+  "category": "math.CO",
+  "readme_lines": 2,
+  "readme_examples": [
+   "| Theorem 6.2 and Remark 6.3 | [`census.py`](supplement/census.py), [`check_census.py`](supplement/check_census.py) | Enumerate 15,625 labeled tuples and check coverage and certificates for 695 repres",
+   "| Lemmas 4.2–4.4 and Proposition 4.5 | [`bruteforce_local.py`](supplement/bruteforce_local.py) | Finite sanity checks of the local case analysis, not a universal proof. |"
+  ]
+ },
+ {
+  "id": "2610.36158",
+  "title": "From boundary geometry to counterexamples in Smale's mean value problem",
+  "repo": "https://github.com/MColbrook/Interval_arithmetic_counterexample_Smale_mean_value",
+  "published": "2026-10-26",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.35809",
+  "title": "Parabolic Rectifiable Reifenberg for Measures",
+  "repo": "https://github.com/robertkoirala/parabolic-rectifiability",
+  "published": "2026-10-26",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.35781",
+  "title": "Persistence Pays: Square-root condition-number dependence for Metropolis-adjusted kinetic Langevin Monte Carlo with a non-reversibly updated accept/reject uniform",
+  "repo": "https://github.com/nawafbourabee/persistence-pays-lean",
+  "published": "2026-10-26",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.35492",
+  "title": "Uniform large-genus asymptotics of Weil-Petersson volumes",
+  "repo": "https://github.com/FrontierX-Lab/WPFormalization",
+  "published": "2026-10-26",
+  "category": "math.DG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.35465",
+  "title": "The Schur positivity of Lucas binomial differences",
+  "repo": "https://github.com/Lilan-Dai/lucas-schur-positivity",
+  "published": "2026-10-26",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.35006",
+  "title": "Non-liftability of the field of norms of the $p$-adic false Tate curve extension",
+  "repo": "https://github.com/YijunYuan/FalseTateNonliftability",
+  "published": "2026-10-26",
+  "category": "math.NT",
+  "readme_lines": 17,
+  "readme_examples": [
+   "**Proposition 1.4** (`FalseTateNonliftability.not_finiteLiftable_falseTate`). Let `F/ℚ_p` be finite",
+   "| Definition 1.1 (Berger) | `IsLiftable` (`Liftability/IsLiftable`); `CoordinateFamily.Lift`, `CoordinateFamily.Liftable` (`Liftability/Defs`); the ring `A_K`: `CoefficientRing O`, a complete DVR with",
+   "| Lemma 1.3 (3) | `tameGenerator`, notation `δ`; `orderOf_tameGenerator`, `padicCyclotomicCharacter_tameGenerator`, `orderOf_map_toZMod_padicCyclotomicCharacter_tameGenerator`; the relation `δ τ = τ^{"
+  ]
+ },
+ {
+  "id": "2610.34982",
+  "title": "Webs and exponentially large mu-coefficients",
+  "repo": "https://github.com/dtubbenhauer/mu",
+  "published": "2026-10-26",
+  "category": "math.RT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.34604",
+  "title": "Finiteness theorems for trace Euclidean quadratic lattices over totally real number fields",
+  "repo": "https://github.com/hzldew-git/PaperVerification",
+  "published": "2026-10-25",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.34309",
+  "title": "Beyond Brown's radial tests: admissibility, parabolicity, and a doubling-Poincaré prior that neither test decides",
+  "repo": "https://github.com/olegroshka/brown-radial-tests",
+  "published": "2026-10-25",
+  "category": "math.ST",
+  "readme_lines": 1,
+  "readme_examples": [
+   "| `one_dim_weights.py` | doubling ratios and spherical A₂ ratios of one-dimensional weights (Lemma 3.3) |"
+  ],
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2610.34087",
+  "title": "BFGS can converge to non-Clarke-stationary points with positive probability",
+  "repo": "https://github.com/LexiaoLai/Nonsmooth-BFGS-Nonstationary",
+  "published": "2026-10-25",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.33462",
+  "title": "Coordinate systems and maximal order complexity in Banach lattices",
+  "repo": "https://github.com/pedrotradacete/DSTBL3",
+  "published": "2026-10-24",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.33344",
+  "title": "The Number of Polytope Trees and Beyond",
+  "repo": "https://github.com/alialiev78/Polytope_Trees_Lean_Formalization",
+  "published": "2026-10-23",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.32879",
+  "title": "The lower tail of triangle counts in sparse random graphs",
+  "repo": "https://github.com/fifalsp/sparse-triangle-lower-tail-verification",
+  "published": "2026-10-23",
+  "category": "math.PR",
+  "readme_lines": 7,
+  "readme_examples": [
+   "| Lemma 3.11 (`lem:digits`), threshold constants | Encloses the crossing point and the printed values of $a_*$, $b_*$, $\\mu_*$ and $r_*$, including $0.2096696762 < r_* < 0.2096696763$. | [`endpoint_co",
+   "| Lemma 6.7 (`lem:penconstants`), penalized constants | Encloses the coexistence parameter and the printed values of $\\gamma_c$, $C(\\gamma_c)$, $r_-$ and $r_+$. | [`verify_penalized_constants.py`](ver",
+   "| Proposition 4.17 (`prop:cover`), twelve-cell cover at the threshold | Checks that the twelve cells cover the region, validates their support bounds and tangency coefficients, and proves all required"
+  ],
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2610.32857",
+  "title": "Self-similar solutions for the gSQG patch equations",
+  "repo": "https://github.com/javigomez2001/gSQGFormalization",
+  "published": "2026-10-23",
+  "category": "math.AP",
+  "readme_lines": 2,
+  "readme_examples": [
+   "| **Theorem 1.1** — self-similar solutions forming a corner, for 3/4 < p < 1 (7/4 < α < 2) | `GSQG.main` | [Sec3_FixedPoint/MainTheorem.lean](GSQG/Sec3_FixedPoint/MainTheorem.lean) |",
+   "| Theorem 1.1 for canonical 2D gSQG patches | `GSQG.c13_patch_main` | [PatchEquation/MainTheorem.lean](GSQG/PatchEquation/MainTheorem.lean) |"
+  ],
+  "blueprint_lean": 0,
+  "blueprint_labels": 0
+ },
+ {
+  "id": "2611.23279",
+  "title": "Existence of SRB measures for some Rössler systems",
+  "repo": "https://github.com/cabytheo-cloud/Rossler_SRB",
+  "published": "2026-10-22",
+  "category": "math.DS",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2610.31886",
+  "title": "A frame-indifferent rank-one convex function in three dimensions which is not quasiconvex",
+  "repo": "https://github.com/sergioconti/so3-r1c-and-not-qc",
+  "published": "2026-10-22",
+  "category": "math.AP",
+  "readme_lines": 9,
+  "readme_examples": [
+   "| `Reduced.lean` | Cofactor identities (1.3); the polynomial `P(e, c, b)` (3.4), Lemma 3.1 (zero set at the identity), Lemma 3.3 |",
+   "| `LocalMin.lean` | Nondegenerate minima: Lemma 4.1 |",
+   "| `Charts.lean` | The charts (3.7), local expansions, the matrices `A_k` and `LDLᵀ` certificates (Lemma 3.4) |"
+  ]
+ },
+ {
+  "id": "2610.30937",
+  "title": "The exponent $1/4$ in three complexity bounds: integer bases, continued fractions, and the $(3/2)^n$ steering word",
+  "repo": "https://github.com/rwst/Subspace-Theorems",
+  "published": "2026-10-22",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.30433",
+  "title": "Reflections on Trusting Lean",
+  "repo": "https://github.com/lrzbrsln/LeanPA",
+  "published": "2026-10-21",
+  "category": "math.LO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.29894",
+  "title": "Hitting time for loose Hamilton cycles in the random hypergraph process",
+  "repo": "https://github.com/WozMit/hitting-time-loose-hamilton",
+  "published": "2026-10-21",
+  "category": "math.CO",
+  "readme_lines": 1,
+  "readme_examples": [
+   "and its proof culminates in `Kahn.theorem42` in"
+  ]
+ },
+ {
+  "id": "2610.29608",
+  "title": "Residue Sums Modulo Products of Two Distinct Odd Primes",
+  "repo": "https://github.com/the-omega-institute/residue-sums-pq-data",
+  "published": "2026-10-21",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.28271",
+  "title": "A Complete Dichotomy for $L_\\infty$ Permutation Removal",
+  "repo": "https://github.com/ZRTMRH/le-shi-wei-linf-lean",
+  "published": "2026-10-20",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.27799",
+  "title": "New Directions in Irrationality",
+  "repo": "https://github.com/RamanujanMachine/new-directions-in-irrationality",
+  "published": "2026-10-20",
+  "category": "math.NT",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2610.27523",
+  "title": "An orthogonality inequality in $\\mathbb{RP}^{n-1}$ and the double-cap conjecture",
+  "repo": "https://github.com/allenibiapina/LeanShadow",
+  "published": "2026-10-20",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.27294",
+  "title": "Counterexamples to the total-current Hohenberg-Kohn conjecture",
+  "repo": "https://github.com/ERC-REGAL/mag_hk",
+  "published": "2026-10-19",
+  "category": "math-ph",
+  "readme_lines": 2,
+  "readme_examples": [
+   "| Theorem 3.1 | `thm:noninteracting` | `MagHK.NoninteractingTheorem.bounded_counterexample` and `gaussian_counterexample` |",
+   "| Theorem 4.1 | `thm:monopole` | `MagHK.MonopoleCounterexample.exists_pair` and `MagHK.MonopoleSubmission.exists_pair` |"
+  ]
+ },
+ {
+  "id": "2610.27145",
+  "title": "Class polynomial obstructions to canonical congruences for the smallest parts function",
+  "repo": "https://github.com/larryrolen/Spt_Noncongruences_Lean",
+  "published": "2026-10-19",
+  "category": "math.NT"
+ },
+ {
+  "id": "2610.26303",
+  "title": "The e-positivity of $\\mathrm{rowDiv}_k(e_μ)$",
+  "repo": "https://github.com/PerAlexandersson/PartitionDivisionLean",
+  "published": "2026-10-19",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.25104",
+  "title": "Non-Acceleration of the Heavy-Ball Method in 1D",
+  "repo": "https://github.com/kostfoto/Non-Acceleration-Heavy-Ball-1D",
+  "published": "2026-10-18",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.24850",
+  "title": "A curved three-dimensional simplex Hilbert transform",
+  "repo": "https://github.com/roos-j/lean-dfr",
+  "published": "2026-10-17",
+  "category": "math.CA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.24758",
+  "title": "Optimal single-track Gray codes from Gray-ordered necklaces",
+  "repo": "https://github.com/dzoba/single-track-gray-codes",
+  "published": "2026-10-17",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "lean_readme_lines": 1,
+  "lean_readme_examples": [
+   "| `Necklace.lean`, `Lift.lean` | `stgc_of_hamCycle`: a Hamilton cycle gives an optimal STGC for prime n (Lemma V, including the shift fix) | Lemma V |"
+  ]
+ },
+ {
+  "id": "2610.24631",
+  "title": "Random Tournaments Are Asymptotically Almost Surely Link-irregular",
+  "repo": "https://github.com/TPColor/bastien-khormali-conjecture",
+  "published": "2026-10-17",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.24371",
+  "title": "Pfaffian Positivity for Convex Kernels and Optimal Matching Bounds",
+  "repo": "https://github.com/wlpjohnson-math/convex-pfaffian-positivity-lean",
+  "published": "2026-10-17",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.24059",
+  "title": "Sharp zero forcing numbers for the generalized Petersen graphs $P(n,3)$ and $P(n,4)$",
+  "repo": "https://github.com/the-omega-institute/petersen-zero-forcing",
+  "published": "2026-10-16",
+  "category": "math.CO"
+ },
+ {
+  "id": "2610.23792",
+  "title": "Revisiting separators in string graphs, region intersection graphs, and induced-minor-free graphs",
+  "repo": "https://github.com/jacketsj/formalized-induced-minor-free-separators",
+  "published": "2026-10-16",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.23003",
+  "title": "Perron--Wright asymptotics and critical component processes for inhomogeneous random graphs",
+  "repo": "https://github.com/wentaohu20/PerronWrightFormalization",
+  "published": "2026-10-16",
+  "category": "math.PR",
+  "readme_lines": 2,
+  "readme_examples": [
+   "| Normalized local factorial quantity `N^(2q/3) E[count]` | [`CountableKernel.growingLocalExpectation`:32](PerronWright/Probability/CountableFixedSupportGrowingSource.lean#L32); the density and floor-",
+   "| Raw empirical-marked law used in the unstarred-window bad-mark probability | [`CountableKernel.empiricalUnnormalizedMarkedWindowLaw`:144](PerronWright/Probability/CountableComponentWindowLaw.lean#L1"
+  ]
+ },
+ {
+  "id": "2610.21899",
+  "title": "Isaac's Condition (TU) is false",
+  "repo": "https://github.com/rwst/lean-code",
+  "published": "2026-10-15",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.21511",
+  "title": "Imaginary quadratic fields of class number at most 2000",
+  "repo": "https://github.com/iwaokimura/cln-imq-2k",
+  "published": "2026-10-15",
+  "category": "math.NT",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2610.21268",
+  "title": "Poisson statistics for one-dimensional Anderson--Bernoulli Schrödinger operators",
+  "repo": "https://github.com/hanyi162013-Yihan/Poisson_Statistic_1dAndersonBernoulli",
+  "published": "2026-10-15",
+  "category": "math-ph"
+ },
+ {
+  "id": "2610.21178",
+  "title": "Coefficient choice in Galois-ring lifts of APN permutations: sharp unit-direction spectra and one-term optimal lifts",
+  "repo": "https://github.com/hirokifukui/residue-apn",
+  "published": "2026-10-15",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.21169",
+  "title": "Optimal Reduced Representatives of Quadratic APN Permutations in Odd Dimension",
+  "repo": "https://github.com/hirokifukui/apnlift",
+  "published": "2026-10-15",
+  "category": "math.NT"
+ },
+ {
+  "id": "2610.22410",
+  "title": "The square achievement game on $n \\times n$ boards",
+  "repo": "https://github.com/sean-reid/square-achievement",
+  "published": "2026-10-14",
+  "category": "math.CO"
+ },
+ {
+  "id": "2610.20976",
+  "title": "Chemotaxis models with signal-dependent sensitivity and a logistic-type source, III: Bifurcation and spike-like solutions",
+  "repo": "https://github.com/ianruau/Chemotaxis_simulation",
+  "published": "2026-10-14",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.20910",
+  "title": "Equality of the Jellium and the Uniform Electron Gas Energies",
+  "repo": "https://github.com/xyzw/jellium_ueg",
+  "published": "2026-10-14",
+  "category": "math-ph"
+ },
+ {
+  "id": "2610.20329",
+  "title": "Generation by lazy and invertible cellular automata over the Klein four-group",
+  "repo": "https://github.com/the-omega-institute/klein-four-lazy-ca-supplement",
+  "published": "2026-10-14",
+  "category": "math.GR"
+ },
+ {
+  "id": "2610.19309",
+  "title": "Ternary polynomial relations and periods of cusp forms",
+  "repo": "https://github.com/AxiomMath/TernaryPoly",
+  "published": "2026-10-13",
+  "category": "math.NT",
+  "readme_lines": 2,
+  "readme_examples": [
+   "**Theorem 1.1** ([`TernaryPeriodPolynomials.bachmann_van_ittersum`](TernaryPeriodPolynomials/MainTheorem.lean)).",
+   "**Theorem 1.2** ([`TernaryPeriodPolynomials.symmetric_solution_iff_eq_cyclicLift`](TernaryPeriodPolynomials/SymmetricClassification.lean))."
+  ]
+ },
+ {
+  "id": "2610.18944",
+  "title": "Improved Sidorenko bound for hypergraph Turan densities",
+  "repo": "https://github.com/xliu2022/improved-sidorenko-lean",
+  "published": "2026-10-13",
+  "category": "math.CO",
+  "readme_lines": 1,
+  "readme_examples": [
+   "- `ImprovedSidorenko.Registry.main_theorem`: Theorem 1.1 for that density, with"
+  ]
+ },
+ {
+  "id": "2610.18692",
+  "title": "Chain Continuity and Scott-Closed Interpolation",
+  "repo": "https://github.com/ChanYuxu/Recent-Progress-on--Domain-Theory",
+  "published": "2026-10-13",
+  "category": "math.GN",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.18623",
+  "title": "Minimax rates for pointwise CATE estimation: the role of design smoothness",
+  "repo": "https://github.com/houyx22/causal_lowerbound",
+  "published": "2026-10-13",
+  "category": "math.ST",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.18440",
+  "title": "A Central Limit Theorem for High-Temperature SYK Model: A case study on mathematical research using AI and Lean",
+  "repo": "https://github.com/TokyoProbabilityGroup/SYK_CLT",
+  "published": "2026-10-13",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.18340",
+  "title": "Prescribed and simultaneous failures of log-concavity in trees with perfect matchings",
+  "repo": "https://github.com/HUSTFRED/Math_open_problems",
+  "published": "2026-10-13",
+  "category": "math.CO"
+ },
+ {
+  "id": "2610.18277",
+  "title": "Goodman-type lower bounds for odd cycles I: The dense regime",
+  "repo": "https://github.com/mekty2012/OddCycleGoodman-lean",
+  "published": "2026-10-13",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.18916",
+  "title": "Certifying non-existence of integer points on curves",
+  "repo": "https://github.com/II-eugene-II/diophantine-certificates",
+  "published": "2026-10-12",
+  "category": "math.GM",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.17349",
+  "title": "Higher derivatives of the Gram function",
+  "repo": "https://github.com/raivydassimenas/gram-derivatives",
+  "published": "2026-10-12",
+  "category": "math.NT"
+ },
+ {
+  "id": "2610.17162",
+  "title": "Finite-order exponential mixing does not imply the central limit theorem",
+  "repo": "https://github.com/Manzatto/finite-order-mixing-does-not-imply-clt",
+  "published": "2026-10-12",
+  "category": "math.DS"
+ },
+ {
+  "id": "2610.16875",
+  "title": "Iterated Graph Systems (III): Alexander-Orbach conjecture on hierarchical lattices",
+  "repo": "https://github.com/Nero-17/LEAN-Formalisation-IGS-Alexander-Orbach-conjecture-on-hierarchical-lattice",
+  "published": "2026-10-12",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.16808",
+  "title": "The Bloch constant is strictly smaller than the Ahlfors--Grunsky value",
+  "repo": "https://github.com/zhangteng2000/Bloch-constant",
+  "published": "2026-10-12",
+  "category": "math.CV"
+ },
+ {
+  "id": "2610.16339",
+  "title": "Distinguishing sets and measures from their planar Brownian images",
+  "repo": "https://github.com/sascha2718/lean-brownian-images",
+  "published": "2026-10-12",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.16323",
+  "title": "A Lean formalisation of the disproof of Ramaekers's conjecture",
+  "repo": "https://github.com/Parcly-Taxel/Redhill",
+  "published": "2026-10-12",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.16059",
+  "title": "Baire measurable functions and automorphisms of the truth-table degrees",
+  "repo": "https://github.com/bjoernkjoshanssen/tt-auto",
+  "published": "2026-10-12",
+  "category": "math.LO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.16001",
+  "title": "Dot actions and Hessenberg spaces for dihedral groups",
+  "repo": "https://github.com/rhodges-math/dihedral-hessenberg",
+  "published": "2026-10-12",
+  "category": "math.CO"
+ },
+ {
+  "id": "2610.18901",
+  "title": "Uniform adjacency-degree probes from differential rigidity",
+  "repo": "https://github.com/Lzp88/AD",
+  "published": "2026-10-11",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2610.15914",
+  "title": "An Efficient, Lean 4 Verified Necessary and Sufficient Condition for Membership in Pedigree Polytopes",
+  "repo": "https://github.com/TiruArt/Pedigree-Polytopes-Lean4",
+  "published": "2026-10-11",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.15849",
+  "title": "Universal Shift Congruences for Weighted Permutation Sequences",
+  "repo": "https://github.com/ahaankallat/congruence-phenomena-lean",
+  "published": "2026-10-11",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.15785",
+  "title": "Translational tilings by axis-parallel polygonal sets",
+  "repo": "https://github.com/jaumededios/Tiling",
+  "published": "2026-10-11",
+  "category": "math.DS"
+ },
+ {
+  "id": "2610.15674",
+  "title": "Coprime pairs with equal sum of divisors, assuming smooth shifted primes",
+  "repo": "https://github.com/daizisheng/erdos-824",
+  "published": "2026-10-11",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.15424",
+  "title": "Every n points in the plane contain (m1 + o(1)) n points with no unit distance",
+  "repo": "https://github.com/daizisheng/erdos-1070",
+  "published": "2026-10-11",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.15217",
+  "title": "A counterexample to Vaught's Conjecture for $L_{ω_1,ω}$",
+  "repo": "https://github.com/cameronfreer/vaught-conjecture-counterexample",
+  "published": "2026-10-10",
+  "category": "math.LO",
+  "readme_lines": 5,
+  "readme_examples": [
+   "`Realization.stronglyCodedTerminalClasses_countable`, is an input of the proof of Proposition 4.35",
+   "pattern, `WeakSystem.bfEquivOfPatternMatchedTarget`).  Theorem 2.19: for a sentence `φ`, if at",
+   "coded models (`WeakSystem.thinnessTarget`).  Theorem 2.25 (a), in its general form: the base of a"
+  ]
+ },
+ {
+  "id": "2610.15067",
+  "title": "Maximum-modulus points on concentric circles",
+  "repo": "https://github.com/liyunpeng1991/liyunpeng1991.github.io",
+  "published": "2026-10-10",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.14892",
+  "title": "Coefficientwise Extremality and Rigidity for Independent Sets in Bipartite Graph Covers",
+  "repo": "https://github.com/ywatanabex/coefficientwise-rigidity-lean",
+  "published": "2026-10-10",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.14193",
+  "title": "Global Convergence and Reliable Stopping in a Safeguarded Modified Anderson--Björck Method",
+  "repo": "https://github.com/Proektsoft-EOOD/ModAB-Root-Finding",
+  "published": "2026-10-09",
+  "category": "math.NA"
+ },
+ {
+  "id": "2610.13940",
+  "title": "Sandpile avalanches in two dimensions are finite",
+  "repo": "https://github.com/nitromannitol/finite-avalanche",
+  "published": "2026-10-09",
+  "category": "math.PR",
+  "readme_lines": 19,
+  "readme_examples": [
+   "Theorem 1.1 is `FiniteAvalanchesCurrent.RegisteredPast.Main.finite_avalanches_origin`, in",
+   "| Theorem 1.1 | `FiniteAvalanchesCurrent.RegisteredPast.Main.finite_avalanches_origin` | Avalanches are finite, and the radius has a logarithmic tail. |",
+   "| Lemma 2.1 | `FiniteAvalanchesCurrent.HeldBurning.held_burning` | Burning with held vertices, and the pasts in the uniform spanning tree. |"
+  ]
+ },
+ {
+  "id": "2610.13897",
+  "title": "A Lean Formalization of the Hamilton--Perelman Proof of Thurston's Geometrization Conjecture",
+  "repo": "https://github.com/qinz1yang/differential-geometry",
+  "published": "2026-10-09",
+  "category": "math.DG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.13139",
+  "title": "Strict Dirichlet Pólya Inequality for Simply Connected Planar Domains",
+  "repo": "https://github.com/QuanyuTang/polya-dirichlet-simply-connected-formalization-Palomar-version",
+  "published": "2026-10-09",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.13063",
+  "title": "The Order Mass Identity of Rooted Forests, with a Direct Proof of the Extended Aldous-Broder Theorem",
+  "repo": "https://github.com/YuZh98/aldous-broder-lean",
+  "published": "2026-10-09",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.13014",
+  "title": "The order types of the supports of $p$-adic algebraic Hahn series",
+  "repo": "https://github.com/YijunYuan/PAdicOrderType",
+  "published": "2026-10-09",
+  "category": "math.NT",
+  "readme_lines": 2,
+  "readme_examples": [
+   "| Definition 2.3 / Lemma 2.4: digit vectors and uniqueness of normalization | `DigitSeries`, `DigitSeries.IsP`, `DigitSeries.norm`, `DigitSeries.eq_of_norm_sub_isInt` |",
+   "| Lemma 3.11: rigidity at maximum block count | `MarkerData.carry_free`, `hitBlocks_disjoint_of_maximal` |"
+  ]
+ },
+ {
+  "id": "2610.12831",
+  "title": "Reasonable bounds for Restricted Polynomial Progressions in $\\mathbb F^n_p$",
+  "repo": "https://github.com/lacey-gatech/restricted-polynomials-lean",
+  "published": "2026-10-09",
+  "category": "math.NT",
+  "readme_lines": 3,
+  "readme_examples": [
+   "| [`Challenge.lean`](Challenge.lean) | The statement of Theorem 1.1, with a deliberate `sorry`; Mathlib-only imports |",
+   "**Theorem 1.4** ([BKLM VII, Theorem 1]) is `RestrictedPolynomials.inverse_theorem_bklm`, in",
+   "**Theorem 5.11** ([Dim19, Theorem 1]) is `RestrictedPolynomials.dimitrov`, in"
+  ]
+ },
+ {
+  "id": "2610.14099",
+  "title": "Maximally symmetric $(23_4)$ configurations and the end of the existence problem for geometric $(n_4)$ configurations",
+  "repo": "https://github.com/welu2027/23_4-configuration",
+  "published": "2026-10-08",
+  "category": "math.CO"
+ },
+ {
+  "id": "2610.12434",
+  "title": "Global asymptotic stability of homogeneous polynomial vector fields is undecidable",
+  "repo": "https://github.com/j49liu/gas_decidability_lean",
+  "published": "2026-10-08",
+  "category": "math.DS",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.12335",
+  "title": "Anomalous scaling limit of a Brownian particle in a log-correlated potential",
+  "repo": "https://github.com/nitromannitol/subdiffusive-process",
+  "published": "2026-10-08",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.12234",
+  "title": "Improved zero-free half-planes for the quasi-Riemann hypothesis",
+  "repo": "https://github.com/liubaiying101/Slightly-improved-zero-free-half-planes-for-the-quasi-Riemann-hypothesis",
+  "published": "2026-10-08",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.12218",
+  "title": "Hierarchical Melnikov Realization: Logarithmic Factor Improvement to Hilbert Number Lower Bounds",
+  "repo": "https://github.com/AscendFoam/hierarchical-melnikov-lean",
+  "published": "2026-10-08",
+  "category": "math.DS",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.11879",
+  "title": "Coarse ellipticity and De Giorgi-Nash-Moser theory in the optimal range",
+  "repo": "https://github.com/scottnarmstrong/CoarseDeGiorgi",
+  "published": "2026-10-08",
+  "category": "math.AP"
+ },
+ {
+  "id": "2610.11823",
+  "title": "The rank of 3x3 matrix multiplication over F2 is 23",
+  "repo": "https://github.com/tejasvi/rank333-f2",
+  "published": "2026-10-08",
+  "category": "math.RA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.11324",
+  "title": "Universal Radial Laws for Random Polynomials: Erdős Problem #522 and Non-Universal Fluctuations",
+  "repo": "https://github.com/chreia/erdos-522",
+  "published": "2026-10-08",
+  "category": "math.PR",
+  "readme_lines": 0,
+  "lean_readme_lines": 1,
+  "lean_readme_examples": [
+   "| Theorem 3.4, logarithmic moments | [`LogMoments.uniform_logarithmic_moments`](Erdos522/Probability/LogMoments/UniformLogarithmicMoments.lean#L73) |"
+  ]
+ },
+ {
+  "id": "2610.11014",
+  "title": "A sharp minimum for cube-apex bodies in every dimension",
+  "repo": "https://github.com/Henry-Hanyue-Shen/A-sharp-minimum-for-cube-apex-bodies-in-every-dimension",
+  "published": "2026-10-07",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.10660",
+  "title": "Classification of the Orbits of Three Quadratic Collatz-type Maps",
+  "repo": "https://github.com/xuda-ye-math/Collatz",
+  "published": "2026-10-07",
+  "category": "math.NT",
+  "readme_lines": 1,
+  "readme_examples": [
+   "`Szalay.pdf` is L. Szalay, *The equations 2^N ± 2^M ± 2^L = z^2*, Indagationes Mathematicae (N.S.) 13 (2002), 131–142. It is the source of Lemma 4 of the paper and of the Lean library `Szalay`."
+  ]
+ },
+ {
+  "id": "2610.10511",
+  "title": "The Exact Overlaps Conjecture for Self-Similar Measures on the Real Line",
+  "repo": "https://github.com/ckkogler/exact-overlaps-one-dim-lean",
+  "published": "2026-10-07",
+  "category": "math.DS",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.10469",
+  "title": "Iterated Graph Systems (II): Bernoulli percolation and critical-exponent universality classes on hierarchical lattices",
+  "repo": "https://github.com/Nero-17/LEAN-Formalisation-IGS-Bernoulli-percolation-universality-class",
+  "published": "2026-10-07",
+  "category": "math-ph",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.10416",
+  "title": "The local dynamical structure of $Δ^*$ sets via a new Furstenberg family algebra",
+  "repo": "https://github.com/dglasscockUML/NSF_LEAPS",
+  "published": "2026-10-07",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.10397",
+  "title": "The regionally proximal relation for commutative semigroup actions",
+  "repo": "https://github.com/dglasscockUML/NSF_LEAPS",
+  "published": "2026-10-07",
+  "category": "math.DS",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.10243",
+  "title": "Local Factors in the BSD Conjecture: A Unified Statistical View",
+  "repo": "https://github.com/AxiomMath/BSDTamagawa",
+  "published": "2026-10-07",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.10162",
+  "title": "Limit shapes for centrally excited walks",
+  "repo": "https://github.com/nitromannitol/Centrally-Excited-Random-Walk",
+  "published": "2026-10-07",
+  "category": "math.PR",
+  "readme_lines": 32,
+  "readme_examples": [
+   "| Theorem 1.1 | `CERW.MainTheorems.limit_shape` |",
+   "| Theorem 1.2 | `CERW.MainTheorems.fluctuation_rates` |",
+   "| Theorem 1.3 (i) | `CERW.MainTheorems.sharp_radii` |"
+  ]
+ },
+ {
+  "id": "2610.09912",
+  "title": "Two Answers on Heavy-Ball Dynamics",
+  "repo": "https://github.com/dmivilensky/PolynomialRealizationsProgram",
+  "published": "2026-10-07",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.09258",
+  "title": "Occupation counts of rarely switching Markov chains: stratified local laws, support selection and the boundary layer",
+  "repo": "https://github.com/apemm/Kagey-Problems",
+  "published": "2026-10-07",
+  "category": "math.PR"
+ },
+ {
+  "id": "2610.14055",
+  "title": "Upper bounds for Jung constants of $\\ell_1^d$",
+  "repo": "https://github.com/lixiaoms/Jung",
+  "published": "2026-10-06",
+  "category": "math.MG"
+ },
+ {
+  "id": "2610.08980",
+  "title": "Sum of Squares and Non Sum of Squares Regimes for the Toeplitz Bottcher Wenzel Form",
+  "repo": "https://github.com/erenup/toeplitz-bw-not-sos",
+  "published": "2026-10-06",
+  "category": "math.NA",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2610.08965",
+  "title": "More than 83.9% of the zeros of the Riemann zeta function are distinct and more than 67.35% are simple and on the critical line",
+  "repo": "https://github.com/kristianmk/839",
+  "published": "2026-10-06",
+  "category": "math.NT",
+  "readme_lines": 0,
+  "lean_readme_lines": 1,
+  "lean_readme_examples": [
+   "| `Threshold.lean` | 179 | the threshold inequality with two levels (`threshold2_eig_phiC`: Lemma 6.1 of the paper), `seam_block2` |"
+  ]
+ },
+ {
+  "id": "2610.07943",
+  "title": "Unimodality of Forest Independence Polynomials",
+  "repo": "https://github.com/selfreferencing/erdos993-forest-unimodality-lean",
+  "published": "2026-10-06",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.06800",
+  "title": "On the asymptotic Makar-Limanov rank conjecture",
+  "repo": "https://github.com/MechMath/MakarLimanov-formalization",
+  "published": "2026-10-05",
+  "category": "math.RA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.05661",
+  "title": "Amicable numbers",
+  "repo": "https://github.com/twonth/amicable-numbers-lean",
+  "published": "2026-10-05",
+  "category": "math.NT",
+  "readme_lines": 1,
+  "readme_examples": [
+   "| Proposition 3 | StructuralReduction.lean: `AmicableManuscript.structuralReduction` |"
+  ]
+ },
+ {
+  "id": "2610.12504",
+  "title": "On the Five-Point Case of Mordell's Problem",
+  "repo": "https://github.com/dgjszy/mordell-five",
+  "published": "2026-10-04",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.05498",
+  "title": "Large deviations of the spectral radius of iid subgaussian random matrices",
+  "repo": "https://github.com/hanyi162013-Yihan/spectral-radius-upper-tail-lean",
+  "published": "2026-10-04",
+  "category": "math.PR",
+  "readme_lines": 1,
+  "readme_examples": [
+   "| Theorem 1.7, exterior-disk lower bound, exact rate, and small-disk limit | [`ComplexLocalDeviation.lean`](SpectralRadiusUpperTail/ComplexLocalDeviation.lean) |"
+  ]
+ },
+ {
+  "id": "2610.05291",
+  "title": "A Proof of the Linear Hadwiger Conjecture",
+  "repo": "https://github.com/snorin239/LinearHadwiger",
+  "published": "2026-10-04",
+  "category": "math.CO",
+  "readme_lines": 1,
+  "readme_examples": [
+   "`Classical.choice`, and `Quot.sound` for both forms of Theorem 1, Theorem 4,"
+  ]
+ },
+ {
+  "id": "2610.06935",
+  "title": "Uniform Bessel bounds for magnetization crossings in finite Ising chains",
+  "repo": "https://github.com/apemm/Kagey-Problems",
+  "published": "2026-10-03",
+  "category": "math.PR"
+ },
+ {
+  "id": "2610.02604",
+  "title": "Invariant Rings of Adjacent-Quadratic Triangular Derivations",
+  "repo": "https://github.com/AhmedMostafa16/adjquad",
+  "published": "2026-10-01",
+  "category": "math.AC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.02535",
+  "title": "Shuffle automata and the growth of 1324-avoiding permutations",
+  "repo": "https://github.com/rbrignall/1324-lookahead",
+  "published": "2026-10-01",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.02335",
+  "title": "A Lean~4 Framework for the Radii Polynomial Method",
+  "repo": "https://github.com/IlPreteRosso/RadiiPolynomial",
+  "published": "2026-10-01",
+  "category": "math.DS",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.02276",
+  "title": "Greedy Uniformity on Trees: Exact Obstruction and Near-Uniform Spiders",
+  "repo": "https://github.com/jfairfaxball-348/Greedy-Uniformity-on-Trees",
+  "published": "2026-10-01",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.02042",
+  "title": "Dimension subrings of Lie rings",
+  "repo": "https://github.com/TimmPeterson/lie-algebras",
+  "published": "2026-10-01",
+  "category": "math.GR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.02035",
+  "title": "Borcea's 2-variance conjecture",
+  "repo": "https://github.com/zhangteng2000/Borcea-2-variance-conjecture-Lean-4",
+  "published": "2026-10-01",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.02009",
+  "title": "Baernstein's quasi-norm monotonicity conjecture for polynomials with unimodular zero",
+  "repo": "https://github.com/zhangteng2000/baernstein-lean4",
+  "published": "2026-10-01",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.01852",
+  "title": "A limit law for the cover time of the two-dimensional discrete torus",
+  "repo": "https://github.com/zyc111-234/torus-cover-time-lean",
+  "published": "2026-10-01",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.00364",
+  "title": "On extensive amenability of algebras",
+  "repo": "https://github.com/laurentbartholdi/hopfamenability",
+  "published": "2026-09-30",
+  "category": "math.RA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.40076",
+  "title": "Cutoff for the Adjacent Transposition Shuffle on a Cycle",
+  "repo": "https://github.com/AxiomMath/CycleCutoff",
+  "published": "2026-09-30",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.39872",
+  "title": "Lattice of 456 semigroup varieties from equations of order up to 4",
+  "repo": "https://github.com/blefloch/associative_theories",
+  "published": "2026-09-30",
+  "category": "math.LO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.39762",
+  "title": "Dynamical $\\mathrm C^*$-algebras and coarse geometry",
+  "repo": "https://github.com/demendoncabraga/dynamical-cstar-algebras",
+  "published": "2026-09-30",
+  "category": "math.OA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.39633",
+  "title": "A Fixed-Offset Transition for Random Stackability on Paths",
+  "repo": "https://github.com/jfairfaxball-348/ProbStack-Random-Stacking-on-Trees",
+  "published": "2026-09-30",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.38726",
+  "title": "Local decisions, diffusive influence, and lower bounds for graphical balanced allocation",
+  "repo": "https://github.com/obinnaokechukwu/cycle-gap-lowerbound-lean",
+  "published": "2026-09-30",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.38286",
+  "title": "The Burr-Erdős-Graham-Sós conjecture for the seven-cycle",
+  "repo": "https://github.com/Asad-Shahab/erdos-809-lean",
+  "published": "2026-09-29",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.37754",
+  "title": "Restricted Binomial GCDs at Primes Congruent to -1",
+  "repo": "https://github.com/jfairfaxball-348/pascal-minus-one",
+  "published": "2026-09-29",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.37695",
+  "title": "Codimension-one holomorphic Anosov diffeomorphisms",
+  "repo": "https://github.com/frenzymath/HolomorphicAnosov",
+  "published": "2026-09-29",
+  "category": "math.DS",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.37471",
+  "title": "A negative answer to Erdős Problem #786",
+  "repo": "https://github.com/daizisheng/erdos-786",
+  "published": "2026-09-28",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.35632",
+  "title": "Uniqueness of four-body convex central configurations for all masses",
+  "repo": "https://github.com/tejasvi/lean4body",
+  "published": "2026-09-28",
+  "category": "math.DS",
+  "readme_lines": 1,
+  "readme_examples": [
+   "`corner_G0.py` does the computer algebra in the proof of Proposition 7.2 and compares its limits"
+  ]
+ },
+ {
+  "id": "2609.35187",
+  "title": "Moments of random multiplicative functions with polynomial coefficients",
+  "repo": "https://github.com/cutedonkeyhhh/RMF_repo",
+  "published": "2026-09-28",
+  "category": "math.NT",
+  "readme_lines": 1,
+  "readme_examples": [
+   "- `RMFLean.MomentDichotomy` formalizes Theorem 1 of the paper."
+  ]
+ },
+ {
+  "id": "2609.33842",
+  "title": "A Lean Formalization of the Hamilton--Perelman Proof of the Three-Dimensional Poincaré Conjecture",
+  "repo": "https://github.com/qinz1yang/differential-geometry",
+  "published": "2026-09-27",
+  "category": "math.DG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.33421",
+  "title": "A Padovan-automatic description of a nested recurrence",
+  "repo": "https://github.com/the-omega-institute/a076502-padovan",
+  "published": "2026-09-27",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.33033",
+  "title": "Formalization of the Galerkin Construction for the Two-Dimensional Navier--Stokes Equations in Lean",
+  "repo": "https://github.com/wwang-math/FluidGalerkinLean",
+  "published": "2026-09-27",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.32651",
+  "title": "Semifields in prime dimensions and counterexamples to Kaplansky's conjecture",
+  "repo": "https://github.com/nagygp/Kaplansky-conjecture",
+  "published": "2026-09-26",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.32561",
+  "title": "Formalising Linear Elliptic PDE Theory in Lean 4",
+  "repo": "https://github.com/alejandro-soto-franco/EllipticPDE",
+  "published": "2026-09-26",
+  "category": "math.AP",
+  "readme_lines": 13,
+  "readme_examples": [
+   "`EllipticPdes.Extension.exists_extLinear` in the form Evans states §5.4 Theorem 1: one",
+   "`EllipticPdes.Extension.exists_extW12` in the form of Evans §5.4 Theorem 1 at",
+   "`EllipticPdes.Extension.exists_smooth_tendsto_of_hasWeakGradOn` (§5.3.3 Theorem 3 of"
+  ]
+ },
+ {
+  "id": "2609.31811",
+  "title": "The stacking number of a tree",
+  "repo": "https://github.com/jfairfaxball-348/TreeStack-Structural-Certificates-for-Stacking-on-Trees",
+  "published": "2026-09-25",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.31336",
+  "title": "Greedy queens and the golden ratio",
+  "repo": "https://github.com/boonsuan/queens",
+  "published": "2026-09-25",
+  "category": "math.CO",
+  "readme_lines": 1,
+  "readme_examples": [
+   "Section 6.6 behind Theorem 2; `verify_bitmasks.py` and"
+  ]
+ },
+ {
+  "id": "2609.31334",
+  "title": "Formalizing Carleson's Theorem in Lean",
+  "repo": "https://github.com/fpvandoorn/carleson",
+  "published": "2026-09-25",
+  "category": "math.CA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.31096",
+  "title": "Rigidity of unit spheres in finite-dimensional real normed spaces",
+  "repo": "https://github.com/r-tanaka-math/mathlib-annex",
+  "published": "2026-09-25",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.35842",
+  "title": "Crown graphs maximise the representation number of bipartite graphs",
+  "repo": "https://github.com/miinadietrich/crown_graphs_maximise",
+  "published": "2026-09-24",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.29894",
+  "title": "A Computer-Assisted Proof of Speed Monotonicity for the Biased Random Walk on a Galton-Watson Tree Beyond the Known Range",
+  "repo": "https://github.com/samyama-ai/gw-speed-certificate",
+  "published": "2026-09-24",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.30310",
+  "title": "The maximum area of the convex hull of a polyhex",
+  "repo": "https://github.com/pragyaangaur/Polyhex-Hull",
+  "published": "2026-09-23",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.28465",
+  "title": "Constructing Rational Curves via Jets on Projective Varieties with Non-Nef Canonical Bundle",
+  "repo": "https://github.com/frenzymath/MiyaokaMori-CharZero",
+  "published": "2026-09-23",
+  "category": "math.AG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.28452",
+  "title": "Stochastic Domination of Gaussian Maxima by the Regular Simplex",
+  "repo": "https://github.com/abhmul/full-simplex-conjecture-lean",
+  "published": "2026-09-23",
+  "category": "math.PR",
+  "readme_lines": 3,
+  "readme_examples": [
+   "| Theorem 1.1, (1.4): $F_G(t)\\ge D_n(t)$ for every integer $n\\ge2$, every $G\\in\\mathcal{E}_n$, and every $t\\in\\mathbb{R}$ | `FSC.cdf_simplex_le` |",
+   "| Theorem 1.1, (1.5): for each fixed $t>0$, $F_G(t)=D_n(t)$ if and only if $G=\\Delta_n$ | `FSC.cdf_eq_simplex_iff` |",
+   "| $M_G\\le_{\\mathrm{st}}M_{\\Delta_n}$, stated after Theorem 1.1 | `FSC.coordinateMax_tail_le_simplex` (in upper-tail form) |"
+  ]
+ },
+ {
+  "id": "2609.28447",
+  "title": "A Spectral Proof of Khachiyan's Ellipsoid Conjecture",
+  "repo": "https://github.com/DrZhouKarl/KhachiyanEllipsoidConjecture",
+  "published": "2026-09-23",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.28341",
+  "title": "Phase retrieval from a uniformly discrete point set",
+  "repo": "https://github.com/josefgreilhuber/DiscretePhaseRetrieval",
+  "published": "2026-09-23",
+  "category": "math.CA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.28279",
+  "title": "Absence of bounded-orbit wandering domains",
+  "repo": "https://github.com/LR-UK/Bounded-orbit-wandering-domains",
+  "published": "2026-09-23",
+  "category": "math.DS",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.27495",
+  "title": "A New Upper Bound for the Turán Density of the Tetrahedron",
+  "repo": "https://github.com/taeyool/tetrahedron-turan",
+  "published": "2026-09-23",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.27023",
+  "title": "A Szemerédi-Trotter Theorem in Arbitrary Fields",
+  "repo": "https://github.com/mrklwk/szemeredi-trotter-lean",
+  "published": "2026-09-22",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.26930",
+  "title": "A separably representable counterexample to Naimark's problem in ZFC",
+  "repo": "https://github.com/r-tanaka-math/mathlib-annex",
+  "published": "2026-09-22",
+  "category": "math.OA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.26776",
+  "title": "Birnbaum's principles in Venn diagrams: Extended version with Lean verification",
+  "repo": "https://github.com/AGPatriota/Birnbaum_Theorem_VennDiagrams",
+  "published": "2026-09-22",
+  "category": "math.ST",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.26771",
+  "title": "The Odlyzko-Poonen Conjecture on Irreducibility of Random Polynomials",
+  "repo": "https://github.com/ckkogler/odlyzko-poonen-lean",
+  "published": "2026-09-22",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.26546",
+  "title": "Simple symmetric Venn diagrams with 17, 19 and 23 curves",
+  "repo": "https://github.com/dzoba/venn17",
+  "published": "2026-09-22",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.24739",
+  "title": "Counterexamples to Grad's conjecture",
+  "repo": "https://github.com/lukasliehr/Grad-Conjecture",
+  "published": "2026-09-21",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.40660",
+  "title": "Adversarial Wronskians: A proof of the Kung--Traub conjecture",
+  "repo": "https://github.com/MColbrook/Kung-Traub_conjecture",
+  "published": "2026-09-20",
+  "category": "math.NA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.30301",
+  "title": "Formalization of Langlands's Second Main Lemma for Local Epsilon Factors",
+  "repo": "https://github.com/fukubillueda-web/epsilon_SML",
+  "published": "2026-09-20",
+  "category": "math.GM",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.23895",
+  "title": "The Zygmund conjecture and Rey's exponential integrability conjecture",
+  "repo": "https://github.com/hjmartik/ZygmundConjecture",
+  "published": "2026-09-20",
+  "category": "math.CA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.23882",
+  "title": "The quasi-isometry classes of Galton--Watson trees",
+  "repo": "https://github.com/sascha2718/qi-trees-and-matching-lean",
+  "published": "2026-09-20",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.23802",
+  "title": "Distance and resistance on random series-parallel graphs: logarithmic speeds and near-critical asymptotics",
+  "repo": "https://github.com/iyalice/Series-Parallel_lean",
+  "published": "2026-09-20",
+  "category": "math.PR",
+  "readme_lines": 3,
+  "readme_examples": [
+   "| Theorem 1.1 | `SeriesParallel.MainText.logarithmicSpeeds` |",
+   "| Theorem 1.2 | `SeriesParallel.MainText.firstMomentLogarithmicRates` |",
+   "| Theorem 1.3 (joint coverage) | `SeriesParallel.MainText.resistanceSpeedNearCritical`; `SeriesParallel.MainText.mainAdmissible_eq_Ici_lambdaStar` |"
+  ]
+ },
+ {
+  "id": "2609.23674",
+  "title": "The modified Cartan conjecture",
+  "repo": "https://github.com/zhangteng2000/modified-cartan-lean",
+  "published": "2026-09-20",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.23605",
+  "title": "Hilbert functions over the exterior algebra and f-vectors in higher rank I: Amata-Crupi monomial modules, Kozlov polytopes, and r-vectors of simplicial complexes",
+  "repo": "https://github.com/JaTaSn/exterior-convex",
+  "published": "2026-09-20",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "lean_readme_lines": 1,
+  "lean_readme_examples": [
+   "| `lean/ExteriorConvex/AllOnes/Hall.lean` | Corollary C of the all-ones note via Hall: `exists_choice_of_le_cover`, `le_cover_iff_exists_choice` (arbitrary finite windows), `lattice_points_eq_sumset` "
+  ]
+ },
+ {
+  "id": "2609.23143",
+  "title": "CIC + EM $\\vdash$ Con(ZF): the consistency of ZF in type theory with excluded middle and no choice",
+  "repo": "https://github.com/digama0/ConZF",
+  "published": "2026-09-19",
+  "category": "math.LO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.22772",
+  "title": "A new type of deterministic Salem sets and its spectrality",
+  "repo": "https://github.com/123yhxie-a11y/moran-lean",
+  "published": "2026-09-19",
+  "category": "math.CA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.22499",
+  "title": "Conditional Stable Laws and Rare-Event Limits for Absorbing Markov Chains",
+  "repo": "https://github.com/Manzatto/conditional-stable-laws",
+  "published": "2026-09-18",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.22416",
+  "title": "Expanders prevent Property (H)",
+  "repo": "https://github.com/demendoncabraga/propertyH_lean",
+  "published": "2026-09-18",
+  "category": "math.FA",
+  "readme_lines": 5,
+  "readme_examples": [
+   "| Theorem 1: eventual degree zero | `CoarseMain.lean` |",
+   "| Corollary 2: ordinary and rational Property (H) obstruction | `CoarseMain.lean` |",
+   "| Corollary 3: one group excluded from every Property (H) space | `CoarseGroupCorollary.lean` |"
+  ]
+ },
+ {
+  "id": "2609.22077",
+  "title": "Energy minimization for eight points on the sphere",
+  "repo": "https://github.com/lukasliehr/Energy-Minimization-8-Points",
+  "published": "2026-09-18",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.21968",
+  "title": "Improved bounds for universal convex covers of unit arcs",
+  "repo": "https://github.com/ethan-keller/moser-worm-improved-bounds",
+  "published": "2026-09-18",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.22380",
+  "title": "A Machine-Checked Proof that Gardam's $\\tilde{A}_2$ Lattice Does Not Have Unique Products",
+  "repo": "https://github.com/ibrahimmian36/Karanos",
+  "published": "2026-09-17",
+  "category": "math.GR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.20805",
+  "title": "Universal completeness of exponentials",
+  "repo": "https://github.com/EnricFloritMath/UniversalCompleteness",
+  "published": "2026-09-17",
+  "category": "math.CA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.20690",
+  "title": "A counterexample to the quantum Hedetniemi conjecture",
+  "repo": "https://github.com/JuliusAZeiss/Lean-Verification-and-More-Quantum-Hedetniemi-conjecture",
+  "published": "2026-09-17",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2609.20567",
+  "title": "Rogers--Ramanujan identities from the geometry of $X^a=Y^b$",
+  "repo": "https://github.com/AxiomMath/HJO",
+  "published": "2026-09-17",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.20492",
+  "title": "Nonexistence of a Leech Tree of Order 18: A Computer-Assisted Proof",
+  "repo": "https://github.com/chesshippo/leech18-lean-artifact",
+  "published": "2026-09-17",
+  "category": "math.CO"
+ },
+ {
+  "id": "2609.19728",
+  "title": "Paths maximize the expected range of graph-indexed random walks",
+  "repo": "https://github.com/yinfengzhu7-oss/graph-indexed-random-walk-lean",
+  "published": "2026-09-17",
+  "category": "math.CO",
+  "readme_lines": 2,
+  "readme_examples": [
+   "| BHM, Theorem 1.1 | `GIRW.BHMExpectationStatement` | `GIRW.bhm_verified` |",
+   "| LNR, Corollary 1.2 | `GIRW.LNRExpectationStatement` | `GIRW.lnr_verified` |"
+  ]
+ },
+ {
+  "id": "2609.19214",
+  "title": "A Strongly Aperiodic Monotile in Three Dimensions",
+  "repo": "https://github.com/ioannist/six-birds-tiles",
+  "published": "2026-09-16",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.19126",
+  "title": "Beyond Sendov's conjecture: the quadratic Tang--Zhang inequality",
+  "repo": "https://github.com/zhangteng2000/quadratic-tang-zhang-lean4",
+  "published": "2026-09-16",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.18879",
+  "title": "On a conjecture of Browning and Sawin on random hypersurfaces with sign coefficients",
+  "repo": "https://github.com/AxiomMath/BrowningSawin",
+  "published": "2026-09-16",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.19195",
+  "title": "Lean-Certified Infinite Counterexamples to Written on the Wall II Conjecture 194",
+  "repo": "https://github.com/anagnorisis2peripeteia/formal-conjectures",
+  "published": "2026-09-15",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.16801",
+  "title": "Formalization of Landau damping in the Vlasov--Poisson equations in Lean",
+  "repo": "https://github.com/Jacob24876/LandauDamping-Public",
+  "published": "2026-09-15",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.16735",
+  "title": "Subspaces of $L^1$ spanned by the even and odd levels of the Haar system",
+  "repo": "https://github.com/speckhofer/even-odd-haar-levels-lean",
+  "published": "2026-09-15",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.22298",
+  "title": "Kernel-Checked Frontier Certificates for Erdős Problem 414",
+  "repo": "https://github.com/ibrahimmian36/hastatus",
+  "published": "2026-09-14",
+  "category": "math.GM",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.16318",
+  "title": "Transfinite contractive propagation and the ball fixed point property in \\texorpdfstring{$C(K)$}{C(K)}",
+  "repo": "https://github.com/Cleon-SB/ball-fixed-point-property-ck-spaces",
+  "published": "2026-09-14",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.15642",
+  "title": "Protected tails and polynomial-time enumeration of permutations avoiding a direct sum of an increasing pattern and 231",
+  "repo": "https://github.com/ulfarsson/public-12453",
+  "published": "2026-09-14",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.15554",
+  "title": "Greedy Packing of Nested Rings: Placement Rules, a Golden Counterexample, and a Tribonacci Floor",
+  "repo": "https://github.com/JaviMaligno/calamares",
+  "published": "2026-09-14",
+  "category": "math.MG",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2609.15330",
+  "title": "On Erdős Problem 767: Cycles with Chords",
+  "repo": "https://github.com/xzchen-math/Erdos767lean",
+  "published": "2026-09-14",
+  "category": "math.CO",
+  "readme_lines": 1,
+  "readme_examples": [
+   "`FinalArithmetic.lean` also proves Claim 5.1(i) for signed split terms on the"
+  ]
+ },
+ {
+  "id": "2609.15222",
+  "title": "Bipodal optimizers in the upper-tail variational problem for regular subgraph densities",
+  "repo": "https://github.com/Lim-Sangho/upper-tail-optimizers-lean",
+  "published": "2026-09-14",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.14981",
+  "title": "Variational properties of Perron's extremal solutions in the Bernoulli one-phase problem",
+  "repo": "https://github.com/willmfeldman/bernoulli-perron-variational",
+  "published": "2026-09-14",
+  "category": "math.AP",
+  "readme_lines": 1,
+  "readme_examples": [
+   "vocabulary in `Vocabulary.lean`: Theorem 1.1, Corollary 1.2, and the necklace example (Figure 1 of"
+  ]
+ },
+ {
+  "id": "2609.14525",
+  "title": "Retained-Set Descent for Diagonal Ramsey Numbers",
+  "repo": "https://github.com/sichen-wang/diagonal-ramsey-numbers",
+  "published": "2026-09-13",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.14202",
+  "title": "Mahler's Problem on Liouville Numbers I. Analytic Rigidity",
+  "repo": "https://github.com/DiegoMarquesMath/MahlerLean",
+  "published": "2026-09-13",
+  "category": "math.NT",
+  "readme_lines": 9,
+  "readme_examples": [
+   "| Theorem 5.1 | `MahlerLean.proposition_5_1` | [TwoHeightCounting.lean](MahlerLean/TwoHeightCounting.lean) | Verified |",
+   "| Theorem 1.1 — binary successor | `MahlerLean.exists_binary_fusion_transition` | [CantorFusion.lean](MahlerLean/CantorFusion.lean) | Verified |",
+   "| Theorem 1.1 — compact binary limit set | `MahlerLean.cantorLimitSet` | [CantorTree.lean](MahlerLean/CantorTree.lean) | Verified |"
+  ]
+ },
+ {
+  "id": "2609.22280",
+  "title": "Coven-Meyerowitz T2 necessity through coprime stripe collapse",
+  "repo": "https://github.com/infinityscroll/coven-meyerowitz-t2",
+  "published": "2026-09-12",
+  "category": "math.GM",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.14188",
+  "title": "Golden-ratio growth of Conway's subprime closure",
+  "repo": "https://github.com/Renriviera/conway-subprime-golden",
+  "published": "2026-09-12",
+  "category": "math.NT",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2609.14102",
+  "title": "On the Number of Distinct Topological Bases of a Finite Set of Size $N$",
+  "repo": "https://github.com/catskillsresearch/cardb",
+  "published": "2026-09-12",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.13958",
+  "title": "The Shubin--Vakilian--Wolff Uncertainty Principle at Half Density",
+  "repo": "https://github.com/Yunlei-Wang/svw-half-density",
+  "published": "2026-09-12",
+  "category": "math.AP",
+  "readme_lines": 0,
+  "blueprint_lean": 0,
+  "blueprint_labels": 0
+ },
+ {
+  "id": "2609.13946",
+  "title": "Subspace embeddings with the rerandomized SRHT",
+  "repo": "https://github.com/yuningyang19/OpenProblemsInNLA_TR-01",
+  "published": "2026-09-12",
+  "category": "math.NA",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2609.13331",
+  "title": "Spectral extremes under exact cycle conditioning",
+  "repo": "https://github.com/Lzp88/conditional-spectral-extremes",
+  "published": "2026-09-11",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.12483",
+  "title": "The affine Tverberg theorem revisited",
+  "repo": "https://github.com/savvakumov/AffineTverberg",
+  "published": "2026-09-11",
+  "category": "math.CO"
+ },
+ {
+  "id": "2609.16027",
+  "title": "Formalization of Sullivan's No Wandering Domains Theorem in Lean",
+  "repo": "https://github.com/will1491/no-wandering-domains",
+  "published": "2026-09-10",
+  "category": "math.HO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.11788",
+  "title": "Optimal Recursive Composition and Dyadic Phase Laws for Gradient Descent with Predetermined Stepsizes",
+  "repo": "https://github.com/ck14527/gd-stepsize-lean",
+  "published": "2026-09-10",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.10867",
+  "title": "Self-Similar Singularity of the Euler Equations on $\\mathbb{R}^3$",
+  "repo": "https://github.com/lean-dojo/Euler",
+  "published": "2026-09-09",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.10461",
+  "title": "Small undecidable groups and unrecognizable 4-manifolds",
+  "repo": "https://github.com/32805433/Adian-Rabin",
+  "published": "2026-09-09",
+  "category": "math.GR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.10444",
+  "title": "The bounds $\\hbar_{p,X}\\lesssim(β_{p,X})^2$ and $β_{p,X}\\lesssim(\\hbar_{p,X})^2$ are sharp",
+  "repo": "https://github.com/elorist/UMD_Hilberttransform",
+  "published": "2026-09-09",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.10373",
+  "title": "Amenability of Lie, Group and Hopf algebras",
+  "repo": "https://github.com/laurentbartholdi/hopfamenability",
+  "published": "2026-09-09",
+  "category": "math.RA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.09938",
+  "title": "A Dimension-Independent Commutator Bound",
+  "repo": "https://github.com/WuProver/lean-commutator",
+  "published": "2026-09-09",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.09872",
+  "title": "Initialization-dependent BFGS trial rates for tilted absolute values",
+  "repo": "https://github.com/canghaimeng/lewis-overton-bfgs-rate",
+  "published": "2026-09-09",
+  "category": "math.NA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.09653",
+  "title": "The three Kanade-Russell identities modulo nine",
+  "repo": "https://github.com/yuma-mizuno/kanade-russell-mod9",
+  "published": "2026-09-09",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.08537",
+  "title": "The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives",
+  "repo": "https://github.com/Su-Zi-Zhan/Time-Uniform-SGD-Formalization",
+  "published": "2026-09-08",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.08431",
+  "title": "Second derivatives of $p$-adic $L$-functions and the Shafarevich--Tate group of rank-two CM elliptic curves",
+  "repo": "https://github.com/BarinderBanwait/rank2sha",
+  "published": "2026-09-08",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.08319",
+  "title": "Nonexistence of a Strongly Regular Graph with Parameters (266,45,0,9): A Certificate-Free Lean Proof",
+  "repo": "https://github.com/kay-akiyama/srg266-nonexistence-lean",
+  "published": "2026-09-08",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.08251",
+  "title": "A Fourier approach to Gromov's filling area conjecture",
+  "repo": "https://github.com/lowrank/gromov-filling-lower-bound",
+  "published": "2026-09-08",
+  "category": "math.DG",
+  "readme_lines": 1,
+  "readme_examples": [
+   "The [current manuscript ledger](docs/current-manuscript.md) covers all 18 numbered statements; the [Section 4 map](docs/section4.md) gives the revised nonlinear proof details. Proposition 8.1, Lemma 1"
+  ]
+ },
+ {
+  "id": "2609.08066",
+  "title": "Finite-Precision Symmetric Krylov Methods: Exact Rounding Examples, Block Paige Identities,and a Variable-Block Lanczos Model",
+  "repo": "https://github.com/math-experiments/finite-precision-krylov-lean",
+  "published": "2026-09-08",
+  "category": "math.NA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.00091",
+  "title": "The Borowiecki-Broere Generalized Total Coloring Conjecture for Planar Graphs",
+  "repo": "https://github.com/jamesschreib/borowiecki-broere-conjecture",
+  "published": "2026-09-07",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2610.00090",
+  "title": "Once-reinforced random walk on $\\mathbb{Z}^d$ has range exponent at least $d/(d+1)$",
+  "repo": "https://github.com/nitromannitol/ORRW-Lower-Bound",
+  "published": "2026-09-07",
+  "category": "math.PR",
+  "readme_lines": 23,
+  "readme_examples": [
+   "| Theorem 1.1 | `ORRW.range_lower_bound` |",
+   "| Theorem 1.2 | `ORRW.range_tail` |",
+   "| Almost-sure bound after Theorem 1.2 | `ORRW.range_ae` |"
+  ]
+ },
+ {
+  "id": "2610.00086",
+  "title": "A Counterexample to Wormald's Conjecture",
+  "repo": "https://github.com/jamesschreib/wormald-conjecture",
+  "published": "2026-09-07",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.08007",
+  "title": "Maximal Hamiltonicity of realization graphs of degree sequences",
+  "repo": "https://github.com/jbaggett/realization_graphs_lean",
+  "published": "2026-09-07",
+  "category": "math.CO",
+  "readme_lines": 3,
+  "readme_examples": [
+   "| A5 | `SBPlusOrd.invariantPosition_forces_block` | Brualdi 2006, Theorem 3.4.1 |",
+   "| A6 | `Ledger.flipGraph_connected` | Ryser 1957, Theorem 3.1 |",
+   "| A7 | `Ledger.invariantFree_nonbip_has_triangle` | Brualdi 2006, Theorem 6.3.4 |"
+  ]
+ },
+ {
+  "id": "2609.07996",
+  "title": "A counterexample to Köthe's conjecture and a question of Rowen",
+  "repo": "https://github.com/tadamcz/koethe",
+  "published": "2026-09-07",
+  "category": "math.RA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.07745",
+  "title": "A construction of F-irregular graphs",
+  "repo": "https://github.com/jamesschreib/f-irregular-graph-conjecture",
+  "published": "2026-09-07",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.07238",
+  "title": "A Proof of Bala's Congruence Conjectures for A158690",
+  "repo": "https://github.com/ahaankallat/a158690-lean",
+  "published": "2026-09-07",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.06730",
+  "title": "A dot-product bound from separate growth-minimizing bases",
+  "repo": "https://github.com/Lzp88/dot-product-multibase-improvement",
+  "published": "2026-09-06",
+  "category": "math.CO"
+ },
+ {
+  "id": "2609.06689",
+  "title": "Order closure, order adherence and Fatou norms",
+  "repo": "https://github.com/pedrotradacete/OrderClosures",
+  "published": "2026-09-06",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.06526",
+  "title": "Shifted Anticoncentration for Real Gram Hafnians and Symmetric Gaussian Hafnians",
+  "repo": "https://github.com/HongruZhao/RealGramHafnians",
+  "published": "2026-09-06",
+  "category": "math.PR",
+  "readme_lines": 2,
+  "readme_examples": [
+   "| Theorem 2.1 | [`RealGramHafnians.theorem2_1`](RealGramHafnians.lean) |",
+   "| Theorem 2.3 | [`RealGramHafnians.theorem2_3`](RealGramHafnians.lean) |"
+  ]
+ },
+ {
+  "id": "2609.06477",
+  "title": "A Solution to Iima--Yoshino Problem 2.3",
+  "repo": "https://github.com/WuProver/IimaYoshinoProblem23",
+  "published": "2026-09-06",
+  "category": "math.AC"
+ },
+ {
+  "id": "2609.06461",
+  "title": "From $\\log 2$ to $π/2$: the sharp asymptotic inradius of polynomial lemniscates",
+  "repo": "https://github.com/xyzjpkkk-max/erdos1039-lean",
+  "published": "2026-09-06",
+  "category": "math.CV",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2609.06425",
+  "title": "A complete classification of left-invariant Einstein metrics on $S^3\\times S^3$",
+  "repo": "https://github.com/wqirocks/S3xS3-LI-Einstein",
+  "published": "2026-09-06",
+  "category": "math.DG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.10579",
+  "title": "A machine-checked proof of the Dong-Yang classification of optimal (n,4) binary codes for BSCs",
+  "repo": "https://github.com/shhyang/n4code_lean",
+  "published": "2026-09-05",
+  "category": "math.HO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.06309",
+  "title": "Density one for lattice point visibility along polynomials with at least two distinct roots",
+  "repo": "https://github.com/abelobsenz/polynomial-visibility-lean",
+  "published": "2026-09-05",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.06175",
+  "title": "Sunflower-Free Uniform Families: Recursive Constructions and Explicit Bounds",
+  "repo": "https://github.com/bogdan27182/sunflower-paper",
+  "published": "2026-09-05",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "lean_readme_lines": 6,
+  "lean_readme_examples": [
+   "| `Split.lean` | star and split (Lemma 3.3) |",
+   "| `Product.lean` | product construction (Lemma 2.4) |",
+   "| `Blocks.lean`, `BlockRec.lean` | the block construction and Theorem 3.1, Corollary 3.2 |"
+  ]
+ },
+ {
+  "id": "2609.05847",
+  "title": "A global spectral gap for Metropolis-adjusted Langevin algorithm with a uniformly randomized step size",
+  "repo": "https://github.com/qianqin11/spectral-gap-randomized-step-MALA",
+  "published": "2026-09-05",
+  "category": "math.ST",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.04659",
+  "title": "A Complete Resolution of Forsythe's Conjecture for Restarted Conjugate Gradients",
+  "repo": "https://github.com/sgstepaniants/Forsythe",
+  "published": "2026-09-04",
+  "category": "math.NA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.04279",
+  "title": "A Counterexample to a Problem of Pommerenke on Convex Functions in the Class $Σ$",
+  "repo": "https://github.com/Theophilus1030/Pommerenke",
+  "published": "2026-09-03",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.02882",
+  "title": "A new proof that more than $2/3$ of the zeros of the Riemann zeta function are simple and on the critical line",
+  "repo": "https://github.com/AxiomMath/ZetaZerosV2",
+  "published": "2026-09-02",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.05530",
+  "title": "Tensor constructions for Euler magic matrices and proper examples of orders 9, 27, 81 and 243",
+  "repo": "https://github.com/Bome2017/run004-euler-magic-verification",
+  "published": "2026-09-01",
+  "category": "math.GM",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.01570",
+  "title": "A Proof of Fraenkel's Conjecture",
+  "repo": "https://github.com/TanHu1999/fraenkel-conjecture-verification",
+  "published": "2026-09-01",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.01513",
+  "title": "Orthodox queen domination: finite constructions and an asymptotic density gap",
+  "repo": "https://github.com/YixiangKong/q221-queen-domination",
+  "published": "2026-09-01",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2609.01295",
+  "title": "The circular law for non-Hermitian random band matrices: optimal bandwidth, periodic profile and discrete law",
+  "repo": "https://github.com/hanyi162013-Yihan/random-band-circular-law-lean",
+  "published": "2026-09-01",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.00101",
+  "title": "Colombo's Determinant Problem",
+  "repo": "https://github.com/hkjtsgmc79-boop/colombo-odd-lean",
+  "published": "2026-08-31",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.30604",
+  "title": "A Full-Sequence Quantitative Gap Between the Chromatic and Cochromatic Numbers of a Random Graph",
+  "repo": "https://github.com/SamPetkov/Erdos",
+  "published": "2026-08-31",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.30221",
+  "title": "Cubic-Root Gaussian Approximation under Unrestricted Covariance",
+  "repo": "https://github.com/WeihanZhang2001/cubic-root-gaussian-approximation-under-unrestricted-covariance",
+  "published": "2026-08-31",
+  "category": "math.ST",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.27846",
+  "title": "Derivatives of Theta Functions and a Problem of Lyubarskii and Nes",
+  "repo": "https://github.com/lukasliehr/h1_frames",
+  "published": "2026-08-27",
+  "category": "math.CA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.09181",
+  "title": "Spacetime closedness theorem for homogeneous Lorentzian foliations",
+  "repo": "https://github.com/robertmonjo/BigBangTheorem",
+  "published": "2026-08-27",
+  "category": "math.DG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.27718",
+  "title": "Zero-free columns in character tables of symmetric groups",
+  "repo": "https://github.com/AxiomMath/ZeroFree",
+  "published": "2026-08-27",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.27708",
+  "title": "Proof of the Lyons--White Conjecture",
+  "repo": "https://github.com/AxiomMath/LyonsWhite",
+  "published": "2026-08-27",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.27321",
+  "title": "A blueprint for the formalization of norm-variation of multiple ergodic averages for commuting transformations",
+  "repo": "https://github.com/roos-j/lean-nct",
+  "published": "2026-08-27",
+  "category": "math.DS"
+ },
+ {
+  "id": "2608.26365",
+  "title": "A complex-analytic proof of square-restricted stable phase retrieval in Fock space",
+  "repo": "https://github.com/cynthiabort/SPR-near-Gaussian",
+  "published": "2026-08-26",
+  "category": "math.CV"
+ },
+ {
+  "id": "2608.26062",
+  "title": "Three omitted values and non-Blaschke point divisors in half-planes",
+  "repo": "https://github.com/QuanyuTang/three-omitted-values-palomar",
+  "published": "2026-08-26",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.25385",
+  "title": "A proof of the 3-Decomposition Conjecture",
+  "repo": "https://github.com/mjc191812/The-3-Decomposition-Conjecture",
+  "published": "2026-08-26",
+  "category": "math.CO",
+  "readme_lines": 1,
+  "readme_examples": [
+   "| Theorem 2.2 (Borse–Waphare) | `ProtectedCycleTheorem` (`Interfaces.lean`) | `protectedCycleTheorem` |"
+  ]
+ },
+ {
+  "id": "2608.25057",
+  "title": "The Kernel Deficit Dominates Twice the Hull Deficit: A Sharp Strengthening of Nakano's Inequality",
+  "repo": "https://github.com/SilverAsh7/p5-kernel-deficit-lean",
+  "published": "2026-08-25",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.24863",
+  "title": "Uniform logarithmic Sobolev inequalities for the 2D Coulomb gas at the diffusive temperature scale",
+  "repo": "https://github.com/matthewrosenzweigwork-max/LSI-2D-Diffusive-Coulomb-Gas-Lean-Public",
+  "published": "2026-08-25",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.29498",
+  "title": "Aliprantis's questions on locally solid topologies",
+  "repo": "https://github.com/davidmunozlahoz/Aliprantis",
+  "published": "2026-08-24",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.23413",
+  "title": "A quantitative replica-symmetric bound for Sherrington--Kirkpatrick model in the entire de Almeida--Thouless region",
+  "repo": "https://github.com/njimaMath/research_public",
+  "published": "2026-08-24",
+  "category": "math.PR"
+ },
+ {
+  "id": "2609.27952",
+  "title": "A Lean 4 Verification Report for Completing the Arakawa--Moreau Conjecture on Maximal Ideals of Affine Vertex Algebras",
+  "repo": "https://github.com/jshemail12345-debug/ArakawaMoreauFormalAudit",
+  "published": "2026-08-23",
+  "category": "math.QA"
+ },
+ {
+  "id": "2610.03728",
+  "title": "The Riemann-Siegel remainder as a fractional summand",
+  "repo": "https://github.com/paul-stahura/zest",
+  "published": "2026-08-22",
+  "category": "math.NT"
+ },
+ {
+  "id": "2609.26114",
+  "title": "The Missing Zigzag: Cycles of Semitone Trichords and a Conservation Law in Equal Temperament",
+  "repo": "https://github.com/DavidVFeldman/missing-zigzag-new",
+  "published": "2026-08-21",
+  "category": "math.GM",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.21502",
+  "title": "A Lean Formalization of Hamilton's Three-Manifold Theorem",
+  "repo": "https://github.com/qinz1yang/differential-geometry",
+  "published": "2026-08-21",
+  "category": "math.DG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.20793",
+  "title": "A Lean 4 Verification Report for Subregular Affine Cells and the Level $-1$ Vertex Algebra of Type $D$",
+  "repo": "https://github.com/jshemail12345-debug/SubregularAffineCells-Lean",
+  "published": "2026-08-21",
+  "category": "math.QA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.19847",
+  "title": "A Fixed-Penalty Linearized Augmented Lagrangian Method with Classical Multiplier Updates",
+  "repo": "https://github.com/bqliu815/NR-LALM",
+  "published": "2026-08-20",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.18584",
+  "title": "On a conjecture on the Kasami APN function: reductions, structure theorems, a proof for $k\\bmod n\\in\\{1,2,n{-}2,n{-}1\\}$, and exhaustive verification for $n\\le 13$",
+  "repo": "https://github.com/nagygp/conjecture-on-kasami",
+  "published": "2026-08-19",
+  "category": "math.CO"
+ },
+ {
+  "id": "2608.18405",
+  "title": "The solution to Kadison's problem on orthonormal bases of unitaries for type $\\mathrm{II}_1$ factors",
+  "repo": "https://github.com/zhangteng2000/kadison-lean4",
+  "published": "2026-08-19",
+  "category": "math.OA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.16584",
+  "title": "Polynomial growth of complex polynomial Bohnenblust--Hille constants",
+  "repo": "https://github.com/teixeiramath-maker/PolynomialGrowth-BH-ComplexPol",
+  "published": "2026-08-17",
+  "category": "math.FA"
+ },
+ {
+  "id": "2608.16205",
+  "title": "Transpose Symmetry of Injectivity over Commutative Semirings",
+  "repo": "https://github.com/wqirocks/transpose-injectivity",
+  "published": "2026-08-17",
+  "category": "math.RA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.15914",
+  "title": "Absorption cutoff and stationary singularities for rounded Gaussian random dynamical systems",
+  "repo": "https://github.com/BennyAvelin/AbsorptionCutoff",
+  "published": "2026-08-16",
+  "category": "math.PR",
+  "readme_lines": 0,
+  "blueprint_lean": 42,
+  "blueprint_labels": 42
+ },
+ {
+  "id": "2608.15415",
+  "title": "Positive quasimodular forms and the sign uncertainty principle",
+  "repo": "https://github.com/seewoo5/posqmf",
+  "published": "2026-08-15",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.15219",
+  "title": "Algebraic geometric framework of Rogers--Ramanujan identities",
+  "repo": "https://github.com/AxiomMath/HJOa3Small",
+  "published": "2026-08-15",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.14836",
+  "title": "Leaving the Hall: explicit formulas for Negut operators",
+  "repo": "https://github.com/SashaIr/leaving-the-hall",
+  "published": "2026-08-14",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.13637",
+  "title": "More than two thirds of the zeta zeros are simple and on the critical line",
+  "repo": "https://github.com/anthropics/formal-math",
+  "published": "2026-08-13",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.13501",
+  "title": "The transversal achievement game on a square grid",
+  "repo": "https://github.com/keverage-guan/transversal",
+  "published": "2026-08-13",
+  "category": "math.CO",
+  "readme_lines": 4,
+  "readme_examples": [
+   "| `Threat.lean` | Lemma 1 (threat structure) and Corollary 2 (tempo) — via a Hall-type argument in place of the paper's alternating path |",
+   "| `Rectangle.lean` | Lemma 3 (growth of the threat rectangle), cases (a)–(d), and the following remark |",
+   "| `Phase1.lean` | The open-block invariant, the tie-break, and Lemma 8 (structure of $F$ when $w = 0$) |"
+  ]
+ },
+ {
+  "id": "2608.12280",
+  "title": "Grothendieck's theorem for Bessel sequences",
+  "repo": "https://github.com/lukasliehr/GrothendieckBessel",
+  "published": "2026-08-12",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.12242",
+  "title": "Sharp Berry-Esseen Bounds for the Log Determinant of a Gaussian Sample Correlation Matrix",
+  "repo": "https://github.com/HongruZhao/LogDetBerryEsseen",
+  "published": "2026-08-12",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.10418",
+  "title": "A lower bound for stepsize-based acceleration of gradient descent",
+  "repo": "https://github.com/jianhaoma/gd-lower-bound-lean",
+  "published": "2026-08-11",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.07407",
+  "title": "A Domain-Specific Harness for End-to-End Automation of Optimization Research",
+  "repo": "https://github.com/Shuvomoy/AutoOPT",
+  "published": "2026-08-07",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.07396",
+  "title": "Banach lattices and phase retrieval: A case study for the use of AI in mathematics",
+  "repo": "https://github.com/davidmunozlahoz/veclat",
+  "published": "2026-08-07",
+  "category": "math.FA"
+ },
+ {
+  "id": "2608.07360",
+  "title": "Maximizing Algebraic Connectivity with $2(n-2)$ Edges: The Large Vertex Number Case",
+  "repo": "https://github.com/MerLeanProver/ACMaxConjecture",
+  "published": "2026-08-07",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.26129",
+  "title": "Qualitative convexity and universal cross-sections",
+  "repo": "https://github.com/DavidVFeldman/qualitative-convexity",
+  "published": "2026-08-06",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.06531",
+  "title": "A constructive two-parameter Ramsey increment",
+  "repo": "https://github.com/milostatarevic/ramsey-increment-theorem",
+  "published": "2026-08-06",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.06440",
+  "title": "An infinite family of doubly saturated $R(3,t)$-good graphs",
+  "repo": "https://github.com/prog529007/ramsey",
+  "published": "2026-08-06",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.06272",
+  "title": "A solution to the inverse generator problem and related questions",
+  "repo": "https://github.com/zoowirt/inverse-generator-lean",
+  "published": "2026-08-06",
+  "category": "math.FA",
+  "readme_lines": 5,
+  "readme_examples": [
+   "| [`Rotation.lean`](InverseGenerator/Rotation.lean) | **Proposition 2.1, Step 1**: the rotated basis `eq:rotated-basis` and the block form of `Δ_±` |",
+   "| [`BVMultiplier.lean`](InverseGenerator/BVMultiplier.lean) | **Proposition 2.1, Step 3**: summation by parts |",
+   "| [`RotatedPrefix.lean`](InverseGenerator/RotatedPrefix.lean) | **Proposition 2.1, Step 2**: `eq:evenindices`, the odd-index estimate, and the multiplier bound |"
+  ]
+ },
+ {
+  "id": "2608.05142",
+  "title": "A bijective proof of a partition theorem of Berkovich and Uncu",
+  "repo": "https://github.com/AxiomMath/BerkovichUncu",
+  "published": "2026-08-05",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.05114",
+  "title": "Counterexamples to Schiffer's Conjecture",
+  "repo": "https://github.com/jaumededios/Schiffer",
+  "published": "2026-08-05",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.04992",
+  "title": "Gabor Frames of Totally Positive Functions: A Complete Characterization",
+  "repo": "https://github.com/lukasliehr/TotallyPositive",
+  "published": "2026-08-05",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.04516",
+  "title": "Arranging convex bodies for maximum intersection volume: the sharp efficiency of centroid alignment",
+  "repo": "https://github.com/DavidVFeldman/arranging-convex-bodies",
+  "published": "2026-08-05",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.03965",
+  "title": "Asymptotically attaining the Moore bound",
+  "repo": "https://github.com/woutercvb/wewantmoore",
+  "published": "2026-08-04",
+  "category": "math.CO",
+  "readme_lines": 4,
+  "readme_examples": [
+   "2. `DegreeDiameter.alternating_route`, Lemma 2.1;",
+   "- `CommonBasis.lean`, `OddEvenRoute.lean`, and `Lemma21.lean` contain the",
+   "- `Symmetry.lean`, `ExactDiameter.lean`, and `Proposition31.lean` establish"
+  ]
+ },
+ {
+  "id": "2608.02970",
+  "title": "Finite groups that are the product of every pair of non-conjugate maximal subgroups are soluble",
+  "repo": "https://github.com/RichieSater/kourovka-10-34",
+  "published": "2026-08-04",
+  "category": "math.GR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.02586",
+  "title": "A fast dynamo with zero topological entropy",
+  "repo": "https://github.com/lukasniebel/fast_dynamo_lean",
+  "published": "2026-08-03",
+  "category": "math.AP",
+  "readme_lines": 3,
+  "readme_examples": [
+   "- **The Challenge statement.** [`Challenge.lean`](Challenge.lean) states Theorem 1.2 with",
+   "[`Challenge.lean`](Challenge.lean) is a short, self-contained statement of Theorem 1.2 that uses",
+   "**How it differs from Theorem 1.2 as printed** (in full: [`DEVIATIONS.md`](DEVIATIONS.md), B14)."
+  ],
+  "blueprint_lean": 0,
+  "blueprint_labels": 0
+ },
+ {
+  "id": "2608.02115",
+  "title": "A finite forbidden family with superlinear surplus and non-join extremal graphs",
+  "repo": "https://github.com/Yazum/o6-counterexample-lean",
+  "published": "2026-08-03",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.01671",
+  "title": "The Godsil--McKay Asymptotic for Latin Rectangles in the Sublinear Range of Erdős Problem 725",
+  "repo": "https://github.com/ericlisg/erdos725partial-lean",
+  "published": "2026-08-03",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.01396",
+  "title": "Three Graffiti.pc Conjectures on Largest Induced Trees: Proofs of Conjectures 141, 142, and 143",
+  "repo": "https://github.com/AlperTheKing/formal-conjectures",
+  "published": "2026-08-02",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.01277",
+  "title": "Discriminant Varieties for Stick Knots and Links",
+  "repo": "https://github.com/sashakolpakov/StickNumbers",
+  "published": "2026-08-02",
+  "category": "math.GT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.00983",
+  "title": "Plücker coordinates of finite-dimensional subspaces of $\\ell^p$ and its direct sums: summability, reconstruction, stratification",
+  "repo": "https://github.com/DavidVFeldman/plucker-lp",
+  "published": "2026-08-02",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.00323",
+  "title": "On a conjecture of Han and Xiong for fractional Gaussian binomial coefficients",
+  "repo": "https://github.com/AxiomMath/QBinomialTrace",
+  "published": "2026-07-31",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.29681",
+  "title": "Lean-verified lower bounds for the Shannon capacity of odd cycles",
+  "repo": "https://github.com/spectra-research/shannon-capacity-lean",
+  "published": "2026-07-31",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.29111",
+  "title": "Fitting's Theorem and Semirings of Normal Subgroups",
+  "repo": "https://github.com/adomani/FittingsTheorem",
+  "published": "2026-07-31",
+  "category": "math.GR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.00095",
+  "title": "Internal Algebraic Type Theory",
+  "repo": "https://github.com/sinhp/HoTTLean",
+  "published": "2026-07-30",
+  "category": "math.CT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.25011",
+  "title": "A Kernel-Certified Verification of the Erdős-Mollin-Walsh Conjecture below $10^{14}$",
+  "repo": "https://github.com/ibrahimmian36/Optio",
+  "published": "2026-07-29",
+  "category": "math.GM",
+  "readme_lines": 0
+ },
+ {
+  "id": "2608.00081",
+  "title": "Value distributions for read-once polynomials on finite fields",
+  "repo": "https://github.com/Iluvmagick/rronce",
+  "published": "2026-07-29",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.27452",
+  "title": "Counterexamples, Spectral Obstructions, and Deletion Stability for WOW-284",
+  "repo": "https://github.com/SamPetkov/wow284",
+  "published": "2026-07-29",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2607.27199",
+  "title": "Settling the Optimal Exponent Relating Sumsets and Difference Sets",
+  "repo": "https://github.com/linhaowei1/sum-diff-proof",
+  "published": "2026-07-29",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.27198",
+  "title": "Mixed partition functions are exactly the graph parameters of exponentially bounded edge-connection rank",
+  "repo": "https://github.com/WillWhistler/Regts-Sevenster",
+  "published": "2026-07-29",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.27246",
+  "title": "The 2-Domination Number and the Upper Median Degree: A Proof of Graffiti.pc Conjecture 387",
+  "repo": "https://github.com/qscqesze/graffiti-pc-conjecture-387",
+  "published": "2026-07-28",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.26331",
+  "title": "Quantum Turing Patterns",
+  "repo": "https://github.com/IKEDAKAZUKI/Quantum-Turing-Pattern",
+  "published": "2026-07-28",
+  "category": "math-ph",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.25064",
+  "title": "Elementary equivalence of convex bodies in affine and projective languages",
+  "repo": "https://github.com/DavidVFeldman/convex-elementary-equivalence",
+  "published": "2026-07-27",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.24483",
+  "title": "The exact solution of Bellman's lost-in-a-forest problem for the golden gnomon",
+  "repo": "https://github.com/atemerev/gnomon",
+  "published": "2026-07-27",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.23828",
+  "title": "Powers of the Vandermonde determinant are eventually non-SNP",
+  "repo": "https://github.com/steven-le-thien/vandermonde-snp",
+  "published": "2026-07-26",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2607.23453",
+  "title": "Tiling a triangle into a prime number of congruent triangles",
+  "repo": "https://github.com/mjbeeson/TriangleTilingPrimeLean",
+  "published": "2026-07-26",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.23427",
+  "title": "A note on Lata\\la's argument in SK model",
+  "repo": "https://github.com/njimaMath/research_public",
+  "published": "2026-07-26",
+  "category": "math.PR"
+ },
+ {
+  "id": "2609.20202",
+  "title": "Compactly supported real scalar potentials realizing the Hardy uncertainty endpoint for Schrödinger evolutions",
+  "repo": "https://github.com/Shealizon/hardy-compact-support-counterexample",
+  "published": "2026-07-25",
+  "category": "math.AP",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.23302",
+  "title": "Optimality of Wouter van Doorn's Upper Bound for the Mayer-Erdős Farey Problem",
+  "repo": "https://github.com/Woett/Lean-files",
+  "published": "2026-07-25",
+  "category": "math.NT"
+ },
+ {
+  "id": "2607.22017",
+  "title": "Exterior power sums",
+  "repo": "https://github.com/miracleqihe/Erdos-973_solution_check-by-Lean",
+  "published": "2026-07-24",
+  "category": "math.CO",
+  "readme_lines": 1,
+  "readme_examples": [
+   "Lemma 3.2.  Those steps were audited mathematically in `PROOF_AUDIT.md`."
+  ]
+ },
+ {
+  "id": "2607.20816",
+  "title": "Cofinite Zeros of High Derivatives",
+  "repo": "https://github.com/erichou1/cofinite-derivative-zeros",
+  "published": "2026-07-23",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.19423",
+  "title": "Correction: N-free posets and orthomodularity",
+  "repo": "https://github.com/gjenca/n-free-posets-and-orthomodularity",
+  "published": "2026-07-20",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.18031",
+  "title": "The positive and negative square-energy conjecture",
+  "repo": "https://github.com/ShengtongZhang-alt/Sq",
+  "published": "2026-07-20",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.17477",
+  "title": "On Some Problems from the Kourovka Notebook",
+  "repo": "https://github.com/pitmonticone/Kourovka",
+  "published": "2026-07-20",
+  "category": "math.GR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.17421",
+  "title": "Strong edge-colouring via local flag algebras",
+  "repo": "https://github.com/rossjkang/localflagalgebras",
+  "published": "2026-07-19",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2609.19007",
+  "title": "Transcendence criteria for the minimal word of the rational base $3/2$",
+  "repo": "https://github.com/rwst/Transcendence-Criteria",
+  "published": "2026-07-18",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.18313",
+  "title": "A Proof of Bala's Congruence Conjecture for A028342",
+  "repo": "https://github.com/ahaankallat/bala-a028342-lean",
+  "published": "2026-07-17",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.16171",
+  "title": "A Globally Asymptotically Stable Planar Homogeneous Polynomial Vector Field With No Polynomial Lyapunov Function",
+  "repo": "https://github.com/j49liu/homogeneous-lyapunov-counterexample-lean",
+  "published": "2026-07-17",
+  "category": "math.DS",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.14774",
+  "title": "Aperiodicity and subword complexity in the binary expansion of powers of three",
+  "repo": "https://github.com/rwst/Aperiodicity-and-Subword-Complexity",
+  "published": "2026-07-16",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.14087",
+  "title": "Stochastic Domination of Gaussian Maxima: A Resolution of the Weak Simplex Conjecture",
+  "repo": "https://github.com/abhmul/weak-simplex-conjecture-lean",
+  "published": "2026-07-15",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.13225",
+  "title": "Graph Puzzles III.1: A Proof of Sabidussi's Compatibility Conjecture",
+  "repo": "https://github.com/gexahedron/sabidussi-lean",
+  "published": "2026-07-14",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.13165",
+  "title": "Interchange graphs of (0,1)-matrices are maximally Hamiltonian",
+  "repo": "https://github.com/jbaggett/brualdi-interchange-lean",
+  "published": "2026-07-14",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.13159",
+  "title": "Beyond Mock Modularity: Elliptic Corrections for Higher Dyson Ranks",
+  "repo": "https://github.com/AxiomMath/HigherDyson",
+  "published": "2026-07-14",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.12873",
+  "title": "Record compositions of alternating permutations and noncommutative symmetric functions",
+  "repo": "https://github.com/AxiomMath/record-compositions",
+  "published": "2026-07-14",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.12461",
+  "title": "Local flag algebras",
+  "repo": "https://github.com/rossjkang/localflagalgebras",
+  "published": "2026-07-14",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.11648",
+  "title": "Superlinear complexity of the $(3/2)^n$ steering word",
+  "repo": "https://github.com/rwst/Superlinear-Complexity",
+  "published": "2026-07-13",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.10105",
+  "title": "The four-dimensional Anderson model: a case study for critical SPDEs",
+  "repo": "https://github.com/sairmath/anderson4d_lean",
+  "published": "2026-07-11",
+  "category": "math.PR",
+  "readme_lines": 0,
+  "blueprint_lean": 0,
+  "blueprint_labels": 0
+ },
+ {
+  "id": "2607.09014",
+  "title": "New bounds for double covers of the discrete box {0,1,2}^d",
+  "repo": "https://github.com/pw/box-double-covers",
+  "published": "2026-07-10",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.08656",
+  "title": "Cantor measures with odd base do not admit Fourier frames",
+  "repo": "https://github.com/jaumededios/Cantor_Measure_Frames",
+  "published": "2026-07-09",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.08366",
+  "title": "Minimum modulus for the unique multiset-sum problem",
+  "repo": "https://github.com/jarfo/min-modulus",
+  "published": "2026-07-09",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.06944",
+  "title": "$p$-adic Hahn series with sparse support",
+  "repo": "https://github.com/YijunYuan/FormalizedSparse",
+  "published": "2026-07-08",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.06693",
+  "title": "Stable Phase Retrieval for Spans of Independent Random Variables",
+  "repo": "https://github.com/jaumededios/RandomVarSPR",
+  "published": "2026-07-07",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.06627",
+  "title": "On the polynomial values represented by binary quadratic forms",
+  "repo": "https://github.com/JAgbanwa/PolynomialDiophantineEquations",
+  "published": "2026-07-07",
+  "category": "math.GM",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.06089",
+  "title": "Closed-form fractional radial links for elliptical Mahalanobis discriminant analysis",
+  "repo": "https://github.com/SZabolotnii/DSGE-MV_Elliptical_LLR-code-supplement",
+  "published": "2026-07-07",
+  "category": "math.ST"
+ },
+ {
+  "id": "2607.05874",
+  "title": "A Unified Framework for Formalizing Matrix Decomposition Proofs",
+  "repo": "https://github.com/wl-ma/MatDecompFormal",
+  "published": "2026-07-07",
+  "category": "math.NA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.05739",
+  "title": "Integer values of $\\tan(\\arctan 1+\\arctan 2+\\cdots+\\arctan n)$ are rare",
+  "repo": "https://github.com/AxiomMath/TanArctan",
+  "published": "2026-07-07",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.01544",
+  "title": "Formalized $q$-series: The Rogers-Ramanujan Identities and Beyond",
+  "repo": "https://github.com/AxiomMath/RogersRamanujan-artifacts",
+  "published": "2026-07-01",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.00091",
+  "title": "A Priori Integral Persistent Excitation in Conservative Polynomial ODEs with Higher-Order Interactions",
+  "repo": "https://github.com/Sashkasem/IPE_proof_lean",
+  "published": "2026-06-30",
+  "category": "math.OC"
+ },
+ {
+  "id": "2606.29361",
+  "title": "A sharp 5/8 bound for an Erdős-Sós pairwise-sums problem",
+  "repo": "https://github.com/mrricky22/erdos-865-lean",
+  "published": "2026-06-28",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.29062",
+  "title": "A Resolution of Erdős Problem 731 under Dyadic Regularity",
+  "repo": "https://github.com/ericlisg/erdos731",
+  "published": "2026-06-27",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.28989",
+  "title": "Point counts of abelian varieties over finite fields determining their zeta function",
+  "repo": "https://github.com/TimoKellerMath/PointCountsAbelianVarieties",
+  "published": "2026-06-27",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.26070",
+  "title": "Polynomiality of the Generalized Verschiebung Degree",
+  "repo": "https://github.com/szqzs/verschiebung-lean",
+  "published": "2026-06-24",
+  "category": "math.AG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.26052",
+  "title": "On the existence problem of regular Gabor frames",
+  "repo": "https://github.com/jaumededios/Schwartz_Gabor_Frames",
+  "published": "2026-06-24",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.26035",
+  "title": "Every Nonnegative Integer Is a Sum of a Triangular, a Pentagonal, and a Heptagonal Number",
+  "repo": "https://github.com/MechMath/integer-sum",
+  "published": "2026-06-24",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.25412",
+  "title": "Formalization of Line Search Methods by Lean",
+  "repo": "https://github.com/AquilaCheung/LEAN-formalization-lineSearchMethods",
+  "published": "2026-06-24",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.24972",
+  "title": "Sparse Polynomial-Weighted Expansions",
+  "repo": "https://github.com/Hanziwww/erdos260",
+  "published": "2026-06-23",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.24882",
+  "title": "A Resolution of Erdős Problems 593 and 1177: Obligatory Triple Systems and Exact Spectra",
+  "repo": "https://github.com/ericlisg/erdos-593-1177-lean",
+  "published": "2026-06-23",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.24872",
+  "title": "A Resolution of Erdős Problem 768: the Sylow Divisor Condition",
+  "repo": "https://github.com/ericlisg/erdos768-lean",
+  "published": "2026-06-23",
+  "category": "math.NT",
+  "readme_lines": 1,
+  "readme_examples": [
+   "subset-product second moment (Lemma 3.1), used by `Analytic.lean`."
+  ]
+ },
+ {
+  "id": "2606.23681",
+  "title": "Rank Amplification for Shifted Equal Values of Euler's Totient Function",
+  "repo": "https://github.com/ericlisg/RankAmplificationTotient",
+  "published": "2026-06-22",
+  "category": "math.NT"
+ },
+ {
+  "id": "2606.23659",
+  "title": "A Resolution of Erdős Problem 550 on Tree versus Complete Multipartite Ramsey Numbers",
+  "repo": "https://github.com/ericlisg/erdos550-lean",
+  "published": "2026-06-22",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.23513",
+  "title": "Hyperplane anti-Bertini embeddings over finite fields",
+  "repo": "https://github.com/anetigone/lean-research-formalizations",
+  "published": "2026-06-22",
+  "category": "math.AG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.22997",
+  "title": "A Greatest Common Divisor Criterion of Certain Binomial Coefficients",
+  "repo": "https://github.com/guodk/formal-conjectures",
+  "published": "2026-06-22",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.22636",
+  "title": "Spectral Gap for the Binary Fixed-Margin Swap Chain",
+  "repo": "https://github.com/guanyangwang/ktv-swap-lean",
+  "published": "2026-06-21",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.26141",
+  "title": "Classifying the Groups of Order $p^3$ in Lean",
+  "repo": "https://github.com/lixiang90/p3group",
+  "published": "2026-06-20",
+  "category": "math.HO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.21583",
+  "title": "Short Second Proof of the Odd-Modulus Directed Torus Hamilton Decomposition Theorem",
+  "repo": "https://github.com/aria1th/Torus-Hamilton-Decomposition-Program",
+  "published": "2026-06-19",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.27215",
+  "title": "Finite and Urysohn obstructions to Sabok's S-prime simplex questions",
+  "repo": "https://github.com/anetigone/sabok-sprime-obstructions-lean",
+  "published": "2026-06-18",
+  "category": "math.MG"
+ },
+ {
+  "id": "2606.20439",
+  "title": "Four-digit Kaprekar dynamics in odd bases",
+  "repo": "https://github.com/AxiomMath/kaprekar4",
+  "published": "2026-06-18",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.20358",
+  "title": "Formalizing Extended Complex Numbers, Mobius Transformations, and Cross Ratio in Lean 4",
+  "repo": "https://github.com/fubinyan/ComplexVariables",
+  "published": "2026-06-18",
+  "category": "math.CV",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.17955",
+  "title": "An Average-Order Theorem for a Shifted Pairwise-Coprime Extremal Problem",
+  "repo": "https://github.com/ericlisg/erdos1210partial-lean",
+  "published": "2026-06-16",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.16679",
+  "title": "Formalizing chip-firing and Riemann--Roch for graphs in Lean 4",
+  "repo": "https://github.com/DhyeyMavani2003/chip-firing-with-lean",
+  "published": "2026-06-15",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.16239",
+  "title": "Thakur's hypotheses on power sums of $\\mathbb{F}_q[t]$",
+  "repo": "https://github.com/AxiomMath/zeta-h123",
+  "published": "2026-06-15",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2607.22580",
+  "title": "Optimality of a Threshold Policy for a Queueing System with One Fast Server and Two Identical Slow Servers",
+  "repo": "https://github.com/JoshuaAN/one-fast-two-slow-conjecture",
+  "published": "2026-06-08",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.09045",
+  "title": "Embedding Finite Functions into Low-Degree Polynomial Functions over Commutative Rings",
+  "repo": "https://github.com/roman3017/FinBin",
+  "published": "2026-06-08",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "blueprint_lean": 14,
+  "blueprint_labels": 20
+ },
+ {
+  "id": "2606.06807",
+  "title": "Halving the original Kalton--Roberts upper bound for nearly additive set functions",
+  "repo": "https://github.com/boonsuan/KaltonRoberts",
+  "published": "2026-06-05",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.05953",
+  "title": "A Proof in Coq that Core Logic is not Paraconsistent",
+  "repo": "https://github.com/joseph-vidal-rosset/core_logic_is_not_paraconsistent",
+  "published": "2026-06-04",
+  "category": "math.LO"
+ },
+ {
+  "id": "2606.05629",
+  "title": "An automated proof that R(B_8,B_10)=37",
+  "repo": "https://github.com/BLL4/RamseyB8B10",
+  "published": "2026-06-04",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2606.05117",
+  "title": "A problem of Andrews and Dhar on partitions",
+  "repo": "https://github.com/AxiomMath/andrews_dhar_problem",
+  "published": "2026-06-03",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2605.25259",
+  "title": "On some open problems in commutative algebra resolved by Rethlas",
+  "repo": "https://github.com/frenzymath/Rethlas_results",
+  "published": "2026-05-24",
+  "category": "math.AC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2605.20769",
+  "title": "Very weak subintuitionistic logics",
+  "repo": "https://github.com/FormalizedFormalLogic/VeryWeakSubintuitionistic",
+  "published": "2026-05-20",
+  "category": "math.LO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2605.17645",
+  "title": "Algebraic Spectral Curves of Two-Channel Operator Pencils with Power-Law Response",
+  "repo": "https://github.com/KejunLiuGitHub/causality-open-quantum-systems-lean",
+  "published": "2026-05-17",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2605.04734",
+  "title": "Hamilton decompositions of equal-side directed tori",
+  "repo": "https://github.com/aria1th/Torus-Hamilton-Decomposition-Program",
+  "published": "2026-05-06",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2605.03274",
+  "title": "Formalizing Singer Sidon Constructions and Sidon Set Infrastructure in Lean 4",
+  "repo": "https://github.com/d0d1/singer-theorem-lean",
+  "published": "2026-05-05",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2605.00660",
+  "title": "Hamilton decompositions of the directed 7-torus at odd modulus via root-flat certificates and a prefix-count construction",
+  "repo": "https://github.com/aria1th/Torus-Hamilton-Decomposition-Program",
+  "published": "2026-05-01",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2605.00301",
+  "title": "Primitive sets and von Mangoldt chains: Erdős Problem #1196 and beyond",
+  "repo": "https://github.com/plby/lean-proofs",
+  "published": "2026-05-01",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2604.27140",
+  "title": "Hamilton decompositions of the directed 5-torus for odd modulus",
+  "repo": "https://github.com/aria1th/Torus-Hamilton-Decomposition-Program",
+  "published": "2026-04-29",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2604.23784",
+  "title": "Unbounded logarithmic limsup in Erdős Problem 684 via shifted carry scheduling",
+  "repo": "https://github.com/jidodat/erdos684-lean",
+  "published": "2026-04-26",
+  "category": "math.NT",
+  "readme_lines": 7,
+  "readme_examples": [
+   "| `Kummer.lean` | Lemma 2.1, four-range split |",
+   "| `Anchor.lean` | Lemma 5.1 |",
+   "| `Code.lean` | Lemma 3.2, (45), (49)–(50) |"
+  ]
+ },
+ {
+  "id": "2604.23468",
+  "title": "Progress in Formalizing Sphere Packing in Dimension 8",
+  "repo": "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean",
+  "published": "2026-04-25",
+  "category": "math.MG",
+  "readme_lines": 0,
+  "blueprint_lean": 0,
+  "blueprint_labels": 3
+ },
+ {
+  "id": "2604.23211",
+  "title": "Formalizing $A_1^{(1)}$ Curve Neighborhoods in Lean 4",
+  "repo": "https://github.com/Hilda-Hyh/lean-affine-curve-neighborhoods",
+  "published": "2026-04-25",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "blueprint_lean": 21,
+  "blueprint_labels": 22
+ },
+ {
+  "id": "2604.22991",
+  "title": "Optimal strategies in the all-heads coin game",
+  "repo": "https://github.com/pfaffelh/coins",
+  "published": "2026-04-24",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2604.21143",
+  "title": "Quantitative homogenization for the critical long-range random conductance model",
+  "repo": "https://github.com/nitromannitol/critical-long-range-conductance",
+  "published": "2026-04-22",
+  "category": "math.PR",
+  "readme_lines": 5,
+  "readme_examples": [
+   "| Second version, Theorem 1.1 | `LongRangeHeat.Statements.main_theorem` |",
+   "| Second version, Theorem 1.2 | `LongRangeHeat.Statements.annealed_invariance_principle_unconditional` |",
+   "| Second version, Theorem 1.2 in the original scaling | `LongRangeHeat.Statements.unscaled_invariance_principle_unconditional` |"
+  ]
+ },
+ {
+  "id": "2604.20778",
+  "title": "Modularity, Extensions and Connectivity in Infinite Matroids",
+  "repo": "https://github.com/apnelson1/Matroid",
+  "published": "2026-04-22",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2604.17703",
+  "title": "Classification and deontic explosion for contrary-to-duty obligations",
+  "repo": "https://github.com/bjoernkjoshanssen/deontic",
+  "published": "2026-04-20",
+  "category": "math.LO",
+  "blueprint_lean": 55,
+  "blueprint_labels": 58
+ },
+ {
+  "id": "2604.15305",
+  "title": "Erdős's diameter conjecture for separated distances fails in high dimensions",
+  "repo": "https://github.com/boonsuan/erdos670",
+  "published": "2026-04-16",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2604.14697",
+  "title": "Wickstead's conjecture on positive projections and non-representable Banach lattice algebras",
+  "repo": "https://github.com/davidmunozlahoz/Wickstead",
+  "published": "2026-04-16",
+  "category": "math.FA",
+  "readme_lines": 2,
+  "readme_examples": [
+   "- [`Wickstead.main_CK`](Wickstead/FinalAssembly.lean#L90) (Theorem 2.1):",
+   "- [`Wickstead.main`](Wickstead/CorollaryThreeOne.lean#L1149) (Corollary 3.1): if `P` is a positive"
+  ]
+ },
+ {
+  "id": "2604.09808",
+  "title": "A formal proof of the Ramanujan--Nagell theorem in Lean 4",
+  "repo": "https://github.com/BarinderBanwait/ramanujan_nagell",
+  "published": "2026-04-10",
+  "category": "math.NT",
+  "readme_lines": 0,
+  "blueprint_lean": 57,
+  "blueprint_labels": 57
+ },
+ {
+  "id": "2604.07541",
+  "title": "Density of reliability roots of simple graphs in the unit disk",
+  "repo": "https://github.com/Pjotr5/ReliabilityRoots",
+  "published": "2026-04-08",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2604.05984",
+  "title": "Formalization of De Giorgi--Nash--Moser Theory in Lean",
+  "repo": "https://github.com/scottnarmstrong/DeGiorgi",
+  "published": "2026-04-07",
+  "category": "math.AP"
+ },
+ {
+  "id": "2604.05252",
+  "title": "On the triviality of inhomogeneous deformations of $\\mathfrak{osp}(1|2n)$",
+  "repo": "https://github.com/ritsumei-aoi/osp-triviality",
+  "published": "2026-04-06",
+  "category": "math.RT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2604.05238",
+  "title": "A Prime-Generated Formalization of Nagata's Factoriality Theorem in Lean 4",
+  "repo": "https://github.com/Arthur742Ramos/NagataFactoriality",
+  "published": "2026-04-06",
+  "category": "math.AC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2603.28636",
+  "title": "Optimal bounds for an Erdős problem on matching integers to distinct multiples",
+  "repo": "https://github.com/Woett/Lean-files",
+  "published": "2026-03-30",
+  "category": "math.CO"
+ },
+ {
+  "id": "2603.24708",
+  "title": "Hamilton decompositions of the directed 3-torus: a return-map and odometer view",
+  "repo": "https://github.com/aria1th/Torus-Hamilton-Decomposition",
+  "published": "2026-03-25",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2603.24330",
+  "title": "On the Quartic Invariant of Odd Degree Binary Forms",
+  "repo": "https://github.com/ashvin-swaminathan/quartic-invariant",
+  "published": "2026-03-25",
+  "category": "math.NT"
+ },
+ {
+  "id": "2603.23328",
+  "title": "Graph Puzzles II.1: Counterexamples to Jain's Second Unit Vector Flows Conjecture",
+  "repo": "https://github.com/gexahedron/unit-vector-flows",
+  "published": "2026-03-24",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2603.23095",
+  "title": "Formalizing Pick's Theorem, efficiently",
+  "repo": "https://github.com/Palamedez314/PicksTheorem2025",
+  "published": "2026-03-24",
+  "category": "math.GT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2603.17997",
+  "title": "The Ferrers bound for spanning trees in bipartite graphs",
+  "repo": "https://github.com/boonsuan/FerrersBound",
+  "published": "2026-03-18",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2603.14663",
+  "title": "Formalizing the Classical Isoperimetric Inequality in the Two-Dimensional Case",
+  "repo": "https://github.com/mirajcs/IsoperimetricInequality",
+  "published": "2026-03-15",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2603.13798",
+  "title": "Iterated Graph Systems (I): random walks and diffusion limits",
+  "repo": "https://github.com/Nero-17/IGS-RWDL-LEAN",
+  "published": "2026-03-14",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2603.09198",
+  "title": "On the extension of inner derivations from dense ideals in Banach algebras",
+  "repo": "https://github.com/tavakkoliamirmohammad/inner-deriv-dense-lean",
+  "published": "2026-03-10",
+  "category": "math.FA",
+  "readme_lines": 0
+ },
+ {
+  "id": "2603.05609",
+  "title": "Joint Linnik problems",
+  "repo": "https://github.com/maksym-radziwill/BBR",
+  "published": "2026-03-05",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2602.17064",
+  "title": "Formalization of Two Fixed-Point Algorithms in Hilbert Spaces",
+  "repo": "https://github.com/TTony2019/fixed-point-iterations-in-lean",
+  "published": "2026-02-19",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2602.12772",
+  "title": "Formalizing Gröbner Basis Theory in Lean",
+  "repo": "https://github.com/WuProver/groebner_proj",
+  "published": "2026-02-13",
+  "category": "math.AC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2602.05689",
+  "title": "Polynomial functors in π-clans for the semantics of type theory",
+  "repo": "https://github.com/sinhp/HoTTLean",
+  "published": "2026-02-05",
+  "category": "math.CT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2602.05090",
+  "title": "Almost all primes are partially regular",
+  "repo": "https://github.com/AxiomMath/partial-regularity",
+  "published": "2026-02-04",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2602.03722",
+  "title": "Parity of $k$-differentials in genus zero and one",
+  "repo": "https://github.com/AxiomMath/parity-differential",
+  "published": "2026-02-03",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2602.02450",
+  "title": "Lower bounds for multivariate independence polynomials and their generalisations",
+  "repo": "https://github.com/thegreatseo/multivar-indep-formalize",
+  "published": "2026-02-02",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2602.01372",
+  "title": "Robust Sublinear Convergence Rates for Iterative Bregman Projections",
+  "repo": "https://github.com/gpeyre/flow-sinkhorn",
+  "published": "2026-02-01",
+  "category": "math.OC",
+  "readme_lines": 0,
+  "lean_readme_lines": 0
+ },
+ {
+  "id": "2601.22142",
+  "title": "Superdiffusion and anomalous regularization in self-similar random incompressible flows",
+  "repo": "https://github.com/scottnarmstrong/Superdiffusion",
+  "published": "2026-01-29",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2601.21734",
+  "title": "Formalization of non-Archimedean functional analysis 1: spherically complete spaces",
+  "repo": "https://github.com/YijunYuan/SphericalCompleteness",
+  "published": "2026-01-29",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2601.19327",
+  "title": "A generalization of Boppana's entropy inequality",
+  "repo": "https://github.com/boonsuan/entropy-inequality",
+  "published": "2026-01-27",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2601.01255",
+  "title": "A Blueprint for the Formalization of Seymour's Matroid Decomposition Theorem",
+  "repo": "https://github.com/Ivan-Sergeyev/seymour",
+  "published": "2026-01-03",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "blueprint_lean": 0,
+  "blueprint_labels": 0
+ },
+ {
+  "id": "2512.19487",
+  "title": "Open Quantum Systems as Regular Holonomic $\\mathcal{D}$-Modules: The Mixed Hodge Structure of Spectral Singularities",
+  "repo": "https://github.com/prasoon-s/LEAN-formalization-for-CMP",
+  "published": "2025-12-22",
+  "category": "math-ph",
+  "readme_lines": 0
+ },
+ {
+  "id": "2512.07087",
+  "title": "The Equational Theories Project: Advancing Collaborative Mathematical Research at Scale",
+  "repo": "https://github.com/teorth/equational_theories",
+  "published": "2025-12-08",
+  "category": "math.RA",
+  "readme_lines": 0,
+  "blueprint_lean": 0,
+  "blueprint_labels": 0
+ },
+ {
+  "id": "2511.20118",
+  "title": "Formalization of Brownian motion in Lean",
+  "repo": "https://github.com/RemyDegenne/brownian-motion",
+  "published": "2025-11-25",
+  "category": "math.PR",
+  "readme_lines": 0,
+  "blueprint_lean": 0,
+  "blueprint_labels": 0
+ },
+ {
+  "id": "2511.19833",
+  "title": "Average-Rare Order Ideals in Functional Preorders",
+  "repo": "https://github.com/kashiwabarakenji/avg-rare",
+  "published": "2025-11-25",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2510.26123",
+  "title": "Directed distances in bipolar-oriented triangulations: exact exponents and scaling limits",
+  "repo": "https://github.com/jacopoborga/DLQG1-bipolar-triangulations-Lean",
+  "published": "2025-10-30",
+  "category": "math.PR",
+  "readme_lines": 0
+ },
+ {
+  "id": "2510.24818",
+  "title": "Formalization of Auslander--Buchsbaum--Serre criterion in Lean4",
+  "repo": "https://github.com/Thmoas-Guan/mathlib4_fork",
+  "published": "2025-10-28",
+  "category": "math.AC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2510.11673",
+  "title": "Integral Matrices of Fixed Rank over Number Fields",
+  "repo": "https://github.com/nihargargava/IntegralMatrices",
+  "published": "2025-10-13",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2510.06993",
+  "title": "A remark on weighted average multiplicities in prime factorisation",
+  "repo": "https://github.com/mirjanic/wam_lean",
+  "published": "2025-10-08",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2509.20539",
+  "title": "Composition Direction of Seymour's Theorem for Regular Matroids -- Formally Verified",
+  "repo": "https://github.com/Ivan-Sergeyev/seymour",
+  "published": "2025-09-24",
+  "category": "math.CO",
+  "readme_lines": 0,
+  "blueprint_lean": 0,
+  "blueprint_labels": 0
+ },
+ {
+  "id": "2509.16370",
+  "title": "Dual-Regularized Riccati Recursions for Interior-Point Optimal Control",
+  "repo": "https://github.com/joaospinto/regularized_lqr_lean",
+  "published": "2025-09-19",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2509.09553",
+  "title": "Parity of the partition function in quadratic progressions",
+  "repo": "https://github.com/AxiomMath/PartitionParity",
+  "published": "2025-09-11",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2509.04274",
+  "title": "Algebraic magnetism, formally verified and extended: a survey",
+  "repo": "https://github.com/rndmx/Mag",
+  "published": "2025-09-04",
+  "category": "math.AG"
+ },
+ {
+  "id": "2508.09608",
+  "title": "The partition function and elliptic curves",
+  "repo": "https://github.com/AxiomMath/PartitionElliptic",
+  "published": "2025-08-13",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2508.06651",
+  "title": "Complete characterization of $2$-near perfect numbers with exactly 2 prime factors",
+  "repo": "https://github.com/0xCUB3/Near-Perfect-Tester",
+  "published": "2025-08-08",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2506.23251",
+  "title": "Rational structures on quivers and a generalization of Gelfand's equivalence",
+  "repo": "https://github.com/drjanosch42/rational_quivers",
+  "published": "2025-06-29",
+  "category": "math.RT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2506.15503",
+  "title": "Conditioned stochastic stability of equilibrium states on uniformly hyperbolic sets",
+  "repo": "https://github.com/Manzatto/conditioned-stochastic-stability-hyperbolic",
+  "published": "2025-06-18",
+  "category": "math.DS",
+  "readme_lines": 2,
+  "readme_examples": [
+   "| III: Local anisotropic compact embedding — Theorem 3.15 | [`CompactChallenge.lean`](CompactChallenge.lean) | [`comparator-compact.json`](comparator-compact.json) | [`palomar/compact/formalization.ya",
+   "| IV: Axiom A filtrations and selected equilibrium limits — Theorem 6.5 | [`FiltrationChallenge.lean`](FiltrationChallenge.lean) | [`comparator-filtration.json`](comparator-filtration.json) | [`paloma"
+  ]
+ },
+ {
+  "id": "2505.21802",
+  "title": "The Minimum Number of Generators of Symmetric Ideals",
+  "repo": "https://github.com/NoahW314/KostkaNumbers",
+  "published": "2025-05-27",
+  "category": "math.AC",
+  "readme_lines": 1,
+  "readme_examples": [
+   "- `/Inequality` brings all the pieces together.  Each file proves a different case of the term by term inequality (Lemma 4.3 in the paper).  Finally, `Sum.lean` proves the main inequality, `kostka_ine"
+  ]
+ },
+ {
+  "id": "2505.12933",
+  "title": "Formalising the Bruhat-Tits Tree",
+  "repo": "https://github.com/chrisflav/bruhat-tits",
+  "published": "2025-05-19",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2504.16265",
+  "title": "One Unit Separates Polynomial Time from Undecidability in Term Coding",
+  "repo": "https://github.com/SR123/term-coding-disequality-lean",
+  "published": "2025-04-22",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2504.13454",
+  "title": "On the Averaging Problem of Ideal Families Related to Frankl's Conjecture with Formal Proof by Lean 4",
+  "repo": "https://github.com/kashiwabarakenji/frankl_lean",
+  "published": "2025-04-18",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2503.18821",
+  "title": "Formalization of Optimality Conditions for Smooth Constrained Optimization Problems",
+  "repo": "https://github.com/optsuite/optlib",
+  "published": "2025-03-24",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2503.18806",
+  "title": "Formalization of Algorithms for Optimization with Block Structures",
+  "repo": "https://github.com/optsuite/optlib",
+  "published": "2025-03-24",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2503.07625",
+  "title": "A Formal Proof of the Irrationality of $ζ(3)$ in Lean 4",
+  "repo": "https://github.com/ahhwuhu/zeta_3_irrational",
+  "published": "2025-02-28",
+  "category": "math.NT",
+  "readme_lines": 0,
+  "blueprint_lean": 30,
+  "blueprint_labels": 63
+ },
+ {
+  "id": "2502.03432",
+  "title": "A formalization of Borel determinacy in Lean",
+  "repo": "https://github.com/sven-manthe/A-formalization-of-Borel-determinacy-in-Lean",
+  "published": "2025-02-05",
+  "category": "math.LO"
+ },
+ {
+  "id": "2501.06733",
+  "title": "Notes on Laver Tables",
+  "repo": "https://github.com/QiRenrui/basic-laver-pattern",
+  "published": "2025-01-12",
+  "category": "math.LO"
+ },
+ {
+  "id": "2501.03352",
+  "title": "Teaching \"Foundations of Mathematics\" with the Lean Theorem Prover",
+  "repo": "https://github.com/MattiaBottoni/Lean-meetings",
+  "published": "2025-01-06",
+  "category": "math.HO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2411.16844",
+  "title": "The Aharoni--Korman conjecture is false",
+  "repo": "https://github.com/b-mehta/AharoniKorman",
+  "published": "2024-11-25",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2410.01025",
+  "title": "Dipole Formation in the Two-Component Plasma",
+  "repo": "https://github.com/serfatysylvia/two-component-coulomb-dipoles-dev",
+  "published": "2024-10-01",
+  "category": "math-ph",
+  "readme_lines": 6,
+  "readme_examples": [
+   "| Theorem 1 | 220–266 | `TwoComponentCoulomb.theorem_1` | `TwoComponentCoulomb/Frozen/Theorem1.lean` |",
+   "| Theorem 2 | 294–302 | `TwoComponentCoulomb.theorem_2` | `TwoComponentCoulomb/Frozen/Theorem2.lean` |",
+   "| Proposition 2.2 | 440–449 | `TwoComponentCoulomb.proposition_2_2` | `TwoComponentCoulomb/Frozen/Proposition22.lean` |"
+  ]
+ },
+ {
+  "id": "2409.14492",
+  "title": "Completely regular growth of solutions to linear differential equations with exponential polynomial coefficients",
+  "repo": "https://github.com/xyli9596/crg-growth-and-zero-distribution",
+  "published": "2024-09-22",
+  "category": "math.CA",
+  "readme_lines": 9,
+  "readme_examples": [
+   "| Manuscript Theorem 1.1 | [`CRGTheorem11.theorem_1_1`](CRGTheorem11.lean) |",
+   "| Theorem 3.2: full exponential-sum statement, including group-specific vertex-ray phases | [`CRGSection3Alignment.theorem_3_2`](CRGSection3Alignment.lean) |",
+   "| Theorem 3.5: full exponential-polynomial statement, including fixed phases and an explicit null set | [`CRGSection3Alignment.theorem_3_5`](CRGSection3Alignment.lean) |"
+  ]
+ },
+ {
+  "id": "2410.03677",
+  "title": "No new Goormaghtigh primes up to $10^{700}$",
+  "repo": "https://github.com/31and8191/goor1",
+  "published": "2024-09-19",
+  "category": "math.NT",
+  "readme_lines": 0
+ },
+ {
+  "id": "2409.08119",
+  "title": "Duality theory in linear optimization and its extensions -- formally verified",
+  "repo": "https://github.com/madvorak/duality",
+  "published": "2024-09-12",
+  "category": "math.OC",
+  "readme_lines": 0
+ },
+ {
+  "id": "2211.02478",
+  "title": "Concentration inequalities for leave-one-out cross validation",
+  "repo": "https://github.com/BennyAvelin/leave-one-out-concentration",
+  "published": "2022-11-04",
+  "category": "math.ST",
+  "readme_lines": 0
+ },
+ {
+  "id": "2206.14227",
+  "title": "An extended Demazure product on integer permutations via min-plus matrix multiplication",
+  "repo": "https://github.com/npflueger/demazure",
+  "published": "2022-06-28",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "2112.05881",
+  "title": "Optimal local laws and CLT for the circular Riesz gas",
+  "repo": "https://github.com/jboursier/circular-riesz-gas-lean",
+  "published": "2021-12-11",
+  "category": "math.PR",
+  "readme_lines": 5,
+  "readme_examples": [
+   "| Theorem 1 | `Riesz1.almost_optimal_rigidity` | Near-optimal rigidity of gaps and of interval counts, with stretched-exponential tails. |",
+   "| Theorem 2 | `Riesz1.quantitative_variance` | Variance expansion of singular linear statistics at every scale `ℓ_N ≥ 1/N`. |",
+   "| Theorem 3 | `Riesz1.central_limit_theorem` | CLT for singular linear statistics, with a rate in the bounded-Lipschitz distance. |"
+  ]
+ },
+ {
+  "id": "2102.02901",
+  "title": "A Formal Proof of the Independence of the Continuum Hypothesis",
+  "repo": "https://github.com/flypitch/flypitch",
+  "published": "2021-02-04",
+  "category": "math.LO"
+ },
+ {
+  "id": "2101.02602",
+  "title": "Schemes in Lean",
+  "repo": "https://github.com/ramonfmir/lean-scheme",
+  "published": "2021-01-07",
+  "category": "math.AG",
+  "readme_lines": 0
+ },
+ {
+  "id": "2004.09260",
+  "title": "Balancing non-rectangular tables",
+  "repo": "https://github.com/gournay/Wobbly-tables",
+  "published": "2020-04-02",
+  "category": "math.HO",
+  "readme_lines": 4,
+  "readme_examples": [
+   "| `always_wobbles.py` | the computer-assisted part of the proofs of Theorem 5.7 and Proposition 5.8 (tables which wobble at every angle), with interval arithmetic; `--nonlinear` also computes the wobb",
+   "| `physical.py` | physical size of the effect, and what happens when the rotation axis is moved (Remark 5.9(f)); `--optimise` re-optimises the terrain for a prescribed maximal slope |",
+   "| `orbit_slopes.py` | the largest Lipschitz constants allowed by Theorem 5.11 (Remark 5.13(c)) |"
+  ],
+  "lean_readme_lines": 31,
+  "lean_readme_examples": [
+   "| Theorem 2.2 (idealised model of Remark 2.3) | `Table.idealised_balance` |",
+   "| Lemma 4.1: `S_q ∈ SO(3)`, `S_0 = Id` | `Wobbly.S_mem`, `Wobbly.S_zero` |",
+   "| Lemma 4.1: `S_q` is the rotation around the horizontal axis orthogonal to `q`, by the angle `arcsin ‖q‖`, which lifts `q` | `Wobbly.S_axis`, `Wobbly.S_dir`, and uniqueness: `Wobbly.S_unique` |"
+  ]
+ },
+ {
+  "id": "1812.07014",
+  "title": "Tiling an Equilateral Triangle",
+  "repo": "https://github.com/mjbeeson/TriangleTilingEquilateralLean",
+  "published": "2018-12-17",
+  "category": "math.CO",
+  "readme_lines": 0
+ },
+ {
+  "id": "1512.02274",
+  "title": "Constructing the Propositional Truncation using Non-recursive HITs",
+  "repo": "https://github.com/fpvandoorn/leansnippets",
+  "published": "2015-12-07",
+  "category": "math.LO",
+  "readme_lines": 0
+ },
+ {
+  "id": "1206.1974",
+  "title": "Tilings of an Isosceles Triangle",
+  "repo": "https://github.com/mjbeeson/IsoscelesTilingsLean",
+  "published": "2012-06-09",
+  "category": "math.MG",
+  "readme_lines": 0
+ },
+ {
+  "id": "1206.2229",
+  "title": "Triangle Tiling: The case $3α+ 2β= π$",
+  "repo": "https://github.com/mjbeeson/TriangleTiling3Lean",
+  "published": "2012-06-05",
+  "category": "math.MG",
+  "readme_lines": 0
+ }
+]

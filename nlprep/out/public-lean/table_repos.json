@@ -1,0 +1,190 @@
+[
+ {
+  "id": "2611.13479",
+  "title": "Log-Concavity in Narayana Transforms and Stack-Sorting Fibers",
+  "repo": "https://github.com/AxiomMath/LogNarayana",
+  "published": "2026-11-10",
+  "category": "math.CO",
+  "readme_lines": 38,
+  "readme_examples": [
+   "| Theorem 1.1 | `List.isUltraLogConcave_fiberDescentPolynomial`, `List.isLogConcave_fiberDescentPolynomial` |",
+   "| Theorem 1.2 | `List.exists_isLaminar_basisGeneratingPolynomial_eq_fiberTopPolynomial`, `List.isLorentzian_fiberTopPolynomial` |",
+   "| Theorem 1.3 | `List.isLorentzian_fiberPeakPolynomial` |"
+  ]
+ },
+ {
+  "id": "2004.09260",
+  "title": "Balancing non-rectangular tables",
+  "repo": "https://github.com/gournay/Wobbly-tables",
+  "published": "2020-04-02",
+  "category": "math.HO",
+  "readme_lines": 4,
+  "readme_examples": [
+   "| `always_wobbles.py` | the computer-assisted part of the proofs of Theorem 5.7 and Proposition 5.8 (tables which wobble at every angle), with interval arithmetic; `--nonlinear` also computes the wobb",
+   "| `physical.py` | physical size of the effect, and what happens when the rotation axis is moved (Remark 5.9(f)); `--optimise` re-optimises the terrain for a prescribed maximal slope |",
+   "| `orbit_slopes.py` | the largest Lipschitz constants allowed by Theorem 5.11 (Remark 5.13(c)) |"
+  ],
+  "lean_readme_lines": 31,
+  "lean_readme_examples": [
+   "| Theorem 2.2 (idealised model of Remark 2.3) | `Table.idealised_balance` |",
+   "| Lemma 4.1: `S_q ∈ SO(3)`, `S_0 = Id` | `Wobbly.S_mem`, `Wobbly.S_zero` |",
+   "| Lemma 4.1: `S_q` is the rotation around the horizontal axis orthogonal to `q`, by the angle `arcsin ‖q‖`, which lifts `q` | `Wobbly.S_axis`, `Wobbly.S_dir`, and uniqueness: `Wobbly.S_unique` |"
+  ]
+ },
+ {
+  "id": "2610.10162",
+  "title": "Limit shapes for centrally excited walks",
+  "repo": "https://github.com/nitromannitol/Centrally-Excited-Random-Walk",
+  "published": "2026-10-07",
+  "category": "math.PR",
+  "readme_lines": 32,
+  "readme_examples": [
+   "| Theorem 1.1 | `CERW.MainTheorems.limit_shape` |",
+   "| Theorem 1.2 | `CERW.MainTheorems.fluctuation_rates` |",
+   "| Theorem 1.3 (i) | `CERW.MainTheorems.sharp_radii` |"
+  ]
+ },
+ {
+  "id": "2611.19610",
+  "title": "On the number of elite primes",
+  "repo": "https://github.com/tali7965/Elite-prime-LEAN",
+  "published": "2026-11-14",
+  "category": "math.NT",
+  "readme_lines": 24,
+  "readme_examples": [
+   "| Lemma 2.1 (F1): Fermat numbers pairwise coprime, $\\prod_{i<n}F_i = 2^{2^n}-1$ | `F_coprime`, `prod_F_range` | `Basic.lean` |",
+   "| Lemma 2.1 (F2): $r \\mid F_n \\Rightarrow \\mathrm{ord}_r(2) = 2^{n+1}$, hence $e_r \\ge n+1$ | `ord_eq_of_dvd_F`, `ev_ge_of_dvd_F` | `Structure.lean` |",
+   "| Lemma 2.2: $p \\nmid F_n$ for $n \\ge e_p$ | `elite_not_dvd_F` | `Structure.lean` |"
+  ]
+ },
+ {
+  "id": "2610.00090",
+  "title": "Once-reinforced random walk on $\\mathbb{Z}^d$ has range exponent at least $d/(d+1)$",
+  "repo": "https://github.com/nitromannitol/ORRW-Lower-Bound",
+  "published": "2026-09-07",
+  "category": "math.PR",
+  "readme_lines": 23,
+  "readme_examples": [
+   "| Theorem 1.1 | `ORRW.range_lower_bound` |",
+   "| Theorem 1.2 | `ORRW.range_tail` |",
+   "| Almost-sure bound after Theorem 1.2 | `ORRW.range_ae` |"
+  ]
+ },
+ {
+  "id": "2610.36964",
+  "title": "Counting the Fixed Points of Binary Belief Propagation: Generic Degree, Syzygies, and Real Solutions",
+  "repo": "https://github.com/ywatanabex/bp-degree-syzygies-lean",
+  "published": "2026-10-27",
+  "category": "math.AC",
+  "readme_lines": 21,
+  "readme_examples": [
+   "| Theorem 1.1: N(G) = Q(G) | `Paper.thm_structure_N_eq_Q`, `Paper.thm_degree`; counting form of the generic degree (`HasGenericDegree`): on the nonvanishing locus of a nonzero integer polynomial in th",
+   "| Theorem 1.1: 𝒰_G is a normal domain, finite over S_G, of dimension d_G = 3m + n − τ | `Paper.alg_normal_domain`, `Multigraph.incidenceRing_finite`, `Multigraph.ringKrullDim_incidenceRing`; proved fo",
+   "| Theorem 1.1: minimal free resolution, Betti table (`intro:betti`), projective dimension ρ | `Multigraph.projectiveDimension_incidenceRing`, `Paper.thm_structure_betti`; a finite free resolution with"
+  ]
+ },
+ {
+  "id": "2610.13940",
+  "title": "Sandpile avalanches in two dimensions are finite",
+  "repo": "https://github.com/nitromannitol/finite-avalanche",
+  "published": "2026-10-09",
+  "category": "math.PR",
+  "readme_lines": 19,
+  "readme_examples": [
+   "Theorem 1.1 is `FiniteAvalanchesCurrent.RegisteredPast.Main.finite_avalanches_origin`, in",
+   "| Theorem 1.1 | `FiniteAvalanchesCurrent.RegisteredPast.Main.finite_avalanches_origin` | Avalanches are finite, and the radius has a logarithmic tail. |",
+   "| Lemma 2.1 | `FiniteAvalanchesCurrent.HeldBurning.held_burning` | Burning with held vertices, and the pasts in the uniform spanning tree. |"
+  ]
+ },
+ {
+  "id": "2610.35006",
+  "title": "Non-liftability of the field of norms of the $p$-adic false Tate curve extension",
+  "repo": "https://github.com/YijunYuan/FalseTateNonliftability",
+  "published": "2026-10-26",
+  "category": "math.NT",
+  "readme_lines": 17,
+  "readme_examples": [
+   "**Proposition 1.4** (`FalseTateNonliftability.not_finiteLiftable_falseTate`). Let `F/ℚ_p` be finite",
+   "| Definition 1.1 (Berger) | `IsLiftable` (`Liftability/IsLiftable`); `CoordinateFamily.Lift`, `CoordinateFamily.Liftable` (`Liftability/Defs`); the ring `A_K`: `CoefficientRing O`, a complete DVR with",
+   "| Lemma 1.3 (3) | `tameGenerator`, notation `δ`; `orderOf_tameGenerator`, `padicCyclotomicCharacter_tameGenerator`, `orderOf_map_toZMod_padicCyclotomicCharacter_tameGenerator`; the relation `δ τ = τ^{"
+  ]
+ },
+ {
+  "id": "2610.36534",
+  "title": "Resolvent Components of Completely Normal Elements and the Morgan-Mullen Conjecture",
+  "repo": "https://github.com/florian-hellwig/morgan-mullen",
+  "published": "2026-10-27",
+  "category": "math.NT",
+  "readme_lines": 15,
+  "readme_examples": [
+   "(the same for `hachenberger_eq_iff`). Its proofs evaluate 6 of the 25 checkers, those of Theorem 7.8; `AuditDeep.lean`",
+   "of Proposition 6.5); `AuditDeep.lean` lists them and checks that they are among the checkers of the main theorem.",
+   "| Lemma 6.1 | `Model.numM_eq_sum_rho` ($M = \\sum_\\eta \\rho(\\eta)$), `Model.sumS_eq_sum_sEta` ($S = \\sum_\\eta s(\\eta)$) | `Sec6NumberOfConditions` |"
+  ]
+ },
+ {
+  "id": "2611.17885",
+  "title": "Goodman-type lower bounds for graph homomorphism densities",
+  "repo": "https://github.com/mekty2012/GoodmanTypeBound",
+  "published": "2026-11-13",
+  "category": "math.CO",
+  "readme_lines": 14,
+  "readme_examples": [
+   "| Theorem 1.1 | A connected chordal graph whose maximal cliques all have the same size $k\\ge3$ satisfies the bound. | `Goodman.Methods.PureChordal.pureChordal_satisfiesLowerBound` | [Methods/PureChord",
+   "| Lemma 1.2 | The clique-tree criterion $b_1\\le b_2\\le\\cdots\\le b_k$. | `Goodman.Paper.Profile.chordal_satisfiesLowerBound_of_profile` | [Paper/Profile/Main.lean](lean/Goodman/Paper/Profile/Main.lean)",
+   "| Proposition 2.1 | The entropy gluing inequality along a clique tree. | `Goodman.Paper.Profile.gluing_inequality` | [Paper/Profile/Main.lean](lean/Goodman/Paper/Profile/Main.lean) |"
+  ]
+ },
+ {
+  "id": "2611.33504",
+  "title": "The Whitney sphere and tori as self-shrinkers",
+  "repo": "https://github.com/micah541/HSLflow-Whitney",
+  "published": "2026-11-24",
+  "category": "math.DG",
+  "readme_lines": 13,
+  "readme_examples": [
+   "| Lemma 1 (shrinker criterion) | `Whitney.shrinker_iff` |",
+   "| Theorem 1 (Whitney sphere, `c = 2n(n+2)`) | `Whitney.whitney_sphere_self_shrinker`; on `Sⁿ`: `WhitneyFlow.isShrinker_Wsph`; angle: `Whitney.Sphere.meanCurv_eq_J_tgrad_angle`, `lap_angle`, `det_frame",
+   "| Corollary 1 (products) | `Whitney.whitney_product_shrinker_iff`, `whitney_product_lagrangian_immersion`, `ne_card_zero_set`; flow: `WhitneyFlow.whitney_product_flow` |"
+  ]
+ },
+ {
+  "id": "2611.04599",
+  "title": "Kaplansky's conjectures fail for torsion-free hyperbolic groups in positive characteristic",
+  "repo": "https://github.com/Apsiape/kaplansky-conjectures-hyperbolic-groups",
+  "published": "2026-11-03",
+  "category": "math.GR",
+  "readme_lines": 13,
+  "readme_examples": [
+   "Corollary 7.13, Section 8 and Theorem D. Appendix C of the paper and `DEPENDENCIES.md` list what is formalized.",
+   "| `bicyclic_algebra_check.py` | every identity of Lemma 2.1 in the bicyclic monoid ring over Z and F_2 (universal for ab = 1); the computations behind Lemmas 2.2 and 2.3 | Section 2 |",
+   "| `constants_check.py` | the inequalities (3) for the constants (2); the bookkeeping of Proposition 4.4; the arithmetic of Lemmas 3.5 and 3.6; the constant of Corollary 5.4 | Sections 3-5 |"
+  ]
+ },
+ {
+  "id": "2609.32561",
+  "title": "Formalising Linear Elliptic PDE Theory in Lean 4",
+  "repo": "https://github.com/alejandro-soto-franco/EllipticPDE",
+  "published": "2026-09-26",
+  "category": "math.AP",
+  "readme_lines": 13,
+  "readme_examples": [
+   "`EllipticPdes.Extension.exists_extLinear` in the form Evans states §5.4 Theorem 1: one",
+   "`EllipticPdes.Extension.exists_extW12` in the form of Evans §5.4 Theorem 1 at",
+   "`EllipticPdes.Extension.exists_smooth_tendsto_of_hasWeakGradOn` (§5.3.3 Theorem 3 of"
+  ]
+ },
+ {
+  "id": "2611.14506",
+  "title": "Annular Obstructions and Skew-Shape Block Identities",
+  "repo": "https://github.com/adamtilepe/Annular_Obstructions_and_Skew-Shape_Block_Identities",
+  "published": "2026-11-10",
+  "category": "math.CO",
+  "readme_lines": 10,
+  "readme_examples": [
+   "| Theorem 3.2: non-unimodality (algebraic) | `AnnularFirstMutation.firstPolynomial_not_unimodal` |",
+   "| Proposition 3.4: log-concavity obstruction (algebraic) | `AnnularFourthMutation.D_not_logConcave` |",
+   "| Lemma 4.3: corrected valid block partition | `CanonicalBlocks.correctedKahaneBlocks_exists_unique` |"
+  ]
+ }
+]

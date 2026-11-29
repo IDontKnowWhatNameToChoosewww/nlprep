@@ -21,6 +21,40 @@ arXiv LaTeX 源码 + 作者的 Lean 仓库快照）。
 
 第 2 步的结论决定第 3 步走哪几层：哪类线索几乎没有，就不为它写配对规则。
 
+## 1.5 匹配的产出（先定死）
+
+匹配这一步只做一件事：**说清"这条 Lean 声明在形式化论文里的哪一条命题（或其中的哪个情形）"**。
+它不判保真度、不改选句、不建树。产出四个文件：
+
+| 文件 | 一行是什么 | 关键字段 |
+|:--|:--|:--|
+| `decls.jsonl` | 一条 Lean 声明 | `paper`、`decl`（含命名空间的全名）、`kind`、`file`、`line`、`role`（`main`/`auxiliary`/`unknown`）、`role_evidence`、`paired`、`unpaired_reason` |
+| `pairs.jsonl` | 一条配对 | `paper`、`group`（多对多用同一个组号）、`decl`、`nl_unit`、`nl_target`、`scope`、`nl_sids`、`by`、`layer`、`signals`、`confidence`、`checked_by`、`verdict`、`note` |
+| `nl_side.jsonl` | 匹配用的 NL 端 | `paper`、`unit`、`kind`、`printed_number`、`section`、`objects`、`items`（条目/情形的清单）、`sids` |
+| `pairing.json` | 指标 | §4.3 的六项 |
+
+`nl_target` 与 `scope` 是这次实测逼出来的两个字段（§6.3）：
+
+| 字段 | 取值 | 为什么必须有 |
+|:--|:--|:--|
+| `nl_unit` | 我们的单元 id（如 `thm:main`） | 定位到论文里的哪条**定理** |
+| `nl_target` | 单元 id 本身，或某个条目/情形的 id（如 `thm:main/item2`），或 `sid` 列表 | Lean 声明经常只形式化定理的一个方向或一个情形，"整条定理"这个粒度根本对不上 |
+| `scope` | `full` / `partial` / `case` | `full` = 声明覆盖整条命题；`partial` = 只覆盖一个方向或一部分；`case` = 只覆盖 (i)/(ii) 这类编号情形。**没有这个字段，严格配对的准确率会被算成 0** |
+
+四条硬规矩：
+
+1. **不配对也是产出**。每条 `main`/`unknown` 声明在 `decls.jsonl` 里都要有一行；`paired: false` 时必须写
+   `unpaired_reason`（`auxiliary`、`no candidate`、`ambiguous`、`abstain`）。辅助声明要被**明确判为不配**，
+   不能悄悄消失。
+2. **每对必须带 `by` 和 `layer`**。没有来源的配对不写进 `pairs.jsonl`，否则无法审计、无法收紧规则。
+3. **只有 `checked_by: "person"` 的行进指标**。`confidence: model` 的行必须先人工核对；`verdict` 空的
+   不能算进精确率。
+4. **`verdict` 只判"配得对不对"，不判"形式化忠实不忠实"**。`wrong`（对上的是别的命题）与
+   `partial`（对上了目标，但只覆盖一部分）分开记；忠实与否是比对阶段的事，混在一起会让两种错互相掩盖。
+
+对下游的意义：配上的声明如果 `nl_unit` 在 `selection.jsonl` 里不存在，记 `nl_missing: true` ——
+那是选句漏选（`TREE-PLAN.md` §0.5.1 的"形式化有、NL 无"），不是配对错误。
+
 ## 2. 第 1 步：NL 侧准备
 
 | 项 | 做法 | 已知风险 |
@@ -46,7 +80,7 @@ Lean 侧的每一条**声明**：`theorem`、`lemma`、`def`、`abbrev`、`struc
 | 印出来的编号 | 注释/docstring/声明名里有 `Theorem 2.3`、`Lemma 4.1`、`Prop. 3`、`Cor`、`Def`、`(3.2)`，或名字形如 `theorem_2_3`、`lem_4_1`、`thm23` | `labels.json` 的编号 → 标签 → `unit` |
 | 标签原文 | 注释里出现 `thm:main`、`lem:foo` 这类 `\label` 值 | 直接对 `unit` |
 | blueprint | 仓库里有 `blueprint/`，`content.tex` 带 `\lean{声明名}`、`\label{…}`、`\uses{…}` | blueprint 的 `\label` → **再对一次原论文**（blueprint 是改写过的 LaTeX，不是原文） |
-| README 对照表 | README 里有"论文第几条 ↔ 哪个声明"的表或列表 | 同"印出来的编号" |
+| README 对照表 | README 里有"论文第几条 ↔ 哪个声明"的表或列表 | 同"印出来的编号"。**644 个候选仓库里 81 个有，对照行 ≥10 的只有 14 个**（`out/public-lean/table_repos.json`） |
 | 抄写的原文 | docstring 里有成句的英文数学陈述 | 与 NL 命题做文本相似度（只生成候选） |
 | 文件或命名空间按节组织 | `Section3.lean`、`namespace Sec4` | 只能缩小候选范围 |
 | 论文标题或 arXiv id | 文件头注释 | 只确认是哪篇论文，不定位到命题 |
@@ -71,13 +105,17 @@ Lean 侧的每一条**声明**：`theorem`、`lemma`、`def`、`abbrev`、`struc
 
 ### 4.1 逐层，从可靠到不可靠
 
-| 层 | 线索 | 规则 |
-|--:|:--|:--|
-| 1 | blueprint 的 `\lean{}` + `\label`，或注释里的标签原文 | 直接配；blueprint 的标签先对到原论文 |
-| 2 | 印出来的编号 | 编号 → `labels.json` → 标签；**注释必须紧贴声明**、**按声明种类消歧**（`PAIRING-TEST.md` 里试出来的两条规则） |
-| 3 | README 对照表 | 同第 2 层 |
-| 4 | 抄写的原文 | 文本相似度只给候选，**不自动定** |
-| 5 | 都没有 | 模型在本篇候选命题里选一个或 `abstain`；只作兜底 |
+| 层 | 线索 | 规则 | 实测可得性 |
+|--:|:--|:--|:--|
+| 1 | blueprint 的 `\lean{}` + `\label`，或注释里的标签原文 | 直接配；blueprint 的标签先对到原论文 | blueprint：644 个仓库里 8 个；5 篇样本里 0 个 |
+| 2 | 印出来的编号 | 编号 → `labels.json` → 标签；**注释必须紧贴声明**、**按声明种类消歧**（`PAIRING-TEST.md` 试出来的两条规则） | 5 篇里只有 1 篇编出了 `labels.json`（3 篇缺 TeX 包） |
+| 3 | README 对照表 | 同第 2 层，格式按篇适配（表 / 段落 / 子目录 README） | 5 篇里 1 篇有（`2611.28952`），正是那 14 对配对的来源 |
+| 4 | 声明的身份信号：涉及哪些论文自定义概念、名字关键词、位置、依赖关系 | 生成 3–5 个候选，**不自动定**；这一层刻意不用"陈述内容像不像" | 全部可用，但 `nl_side.jsonl` 的 `objects` 还没实现 |
+| 5 | 抄写的原文 / 模型 | 文本相似度或模型在候选里选一个或 `abstain`；必须人工核对 | 全部可用，最不可靠 |
+
+**为什么第 4 层不用"内容像不像"**：我们最终要检验的就是"形式化是否忠实"。按相似度配对时，越忠实越像、
+越容易配上；**有失真的形式化反而配不上**，于是从评测里消失，失真检测的召回被系统性高估。所以配对要尽量
+靠与失真无关的身份信号，并且单独统计"配不上的是不是恰好是不忠实的那批"。
 
 每对配对记 `by: blueprint | label | number | readme | text | model`，以及它在第几层定下。
 
@@ -97,6 +135,8 @@ Lean 侧的每一条**声明**：`theorem`、`lemma`、`def`、`abbrev`、`struc
 | 兜底占比 | 需要第 4–5 层才配上的比例 |
 | 辅助声明误配 | 被判为辅助、却配上了某条命题的个数。**目标 0** |
 | NL 侧漏选 | 配上了的声明，其目标命题却不在 `selection.jsonl` 里的个数（`TREE-PLAN.md` §0.5.1 的"形式化有、NL 无"） |
+| **粒度命中率** | 配上的行里，`nl_target` 精确到条目/情形的比例（其余只到整条单元）。§6.3 实测：到单元 92.9%、到整条 0% |
+| **`scope` 分布** | `full` / `partial` / `case` 各多少。这一项比"精确率"更能说明真实产物的形态 |
 
 ## 5. 事先定好的取舍
 
