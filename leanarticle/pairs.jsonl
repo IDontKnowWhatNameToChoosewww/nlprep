@@ -1,0 +1,14 @@
+{"paper": "2611.28952", "decl": "descent_odd", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Classification.lean", "is_main": "yes", "target": "thm:mod4", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "mod_four_odd_iff", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Classification.lean", "is_main": "yes", "target": "thm:mod4", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "mod_four_even_iff", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Classification.lean", "is_main": "yes", "target": "thm:mod4", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "nil_odd_iff", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Classification.lean", "is_main": "yes", "target": "thm:main", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "nil_even_iff", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Classification.lean", "is_main": "yes", "target": "thm:main", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "nil_of_congr", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Classification.lean", "is_main": "yes", "target": "cor:power", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "isNilpotent_iff_folded", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Main.lean", "is_main": "yes", "target": "thm:main", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "nilPairs_one", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Main.lean", "is_main": "yes", "target": "thm:main", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "nilPairs_nonempty_iff", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Main.lean", "is_main": "yes", "target": "cor:sizes", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "nilPairs_ncard", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Main.lean", "is_main": "yes", "target": "cor:sizes", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "folded_iff", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Pairs.lean", "is_main": "yes", "target": "thm:main", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "InC", "kind": "def", "file": "lean/NilpotentTridiagonal/Rigidity.lean", "is_main": "yes", "target": "thm:mod4", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "rigid_odd", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Rigidity.lean", "is_main": "yes", "target": "thm:mod4", "layer": 2, "by": "number", "checked_by": null}
+{"paper": "2611.28952", "decl": "rigid_even", "kind": "theorem", "file": "lean/NilpotentTridiagonal/Rigidity.lean", "is_main": "yes", "target": "thm:mod4", "layer": 2, "by": "number", "checked_by": null}

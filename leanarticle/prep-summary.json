@@ -1,0 +1,82 @@
+{
+ "2611.27001": {
+  "normalize": 0,
+  "latex2nl": 0,
+  "selection": 0,
+  "meta": {
+   "paper": "2611.27001",
+   "sentences": 8,
+   "propositions": 0,
+   "items": 0,
+   "roles_pending": 0,
+   "llm_pending": 0,
+   "skipped": "paper-pending"
+  },
+  "labels": 0,
+  "labels_note": null
+ },
+ "2611.28952": {
+  "normalize": 0,
+  "latex2nl": 0,
+  "selection": 0,
+  "meta": {
+   "paper": "2611.28952",
+   "sentences": 352,
+   "propositions": 13,
+   "items": 7,
+   "roles_pending": 16,
+   "llm_pending": 88,
+   "skipped": null
+  },
+  "labels": 48,
+  "labels_note": null
+ },
+ "2611.29848": {
+  "normalize": 0,
+  "latex2nl": 0,
+  "selection": 0,
+  "meta": {
+   "paper": "2611.29848",
+   "sentences": 278,
+   "propositions": 20,
+   "items": 3,
+   "roles_pending": 29,
+   "llm_pending": 86,
+   "skipped": null
+  },
+  "labels": 0,
+  "labels_note": "pdflatex failed (1)"
+ },
+ "2611.32796": {
+  "normalize": 0,
+  "latex2nl": 0,
+  "selection": 0,
+  "meta": {
+   "paper": "2611.32796",
+   "sentences": 458,
+   "propositions": 25,
+   "items": 0,
+   "roles_pending": 30,
+   "llm_pending": 111,
+   "skipped": null
+  },
+  "labels": 0,
+  "labels_note": "pdflatex failed (1)"
+ },
+ "2611.33504": {
+  "normalize": 0,
+  "latex2nl": 0,
+  "selection": 0,
+  "meta": {
+   "paper": "2611.33504",
+   "sentences": 310,
+   "propositions": 9,
+   "items": 11,
+   "roles_pending": 14,
+   "llm_pending": 59,
+   "skipped": null
+  },
+  "labels": 0,
+  "labels_note": "pdflatex failed (1)"
+ }
+}

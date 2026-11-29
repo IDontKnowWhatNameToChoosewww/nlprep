@@ -1,0 +1,62 @@
+{
+ "2611.27001": {
+  "declarations": 321,
+  "main": 6,
+  "layer1": 0,
+  "layer2": 0,
+  "layer3": 0,
+  "candidate": 0,
+  "unpaired_number": 0,
+  "aux_paired": 0,
+  "mechanical_pairs": 0,
+  "mechanical_rate": 0.0
+ },
+ "2611.28952": {
+  "declarations": 204,
+  "main": 32,
+  "layer1": 0,
+  "layer2": 14,
+  "layer3": 0,
+  "candidate": 0,
+  "unpaired_number": 0,
+  "aux_paired": 0,
+  "mechanical_pairs": 14,
+  "mechanical_rate": 43.8
+ },
+ "2611.29848": {
+  "declarations": 103,
+  "main": 14,
+  "layer1": 0,
+  "layer2": 0,
+  "layer3": 0,
+  "candidate": 0,
+  "unpaired_number": 5,
+  "aux_paired": 0,
+  "mechanical_pairs": 0,
+  "mechanical_rate": 0.0
+ },
+ "2611.32796": {
+  "declarations": 877,
+  "main": 20,
+  "layer1": 0,
+  "layer2": 0,
+  "layer3": 0,
+  "candidate": 0,
+  "unpaired_number": 5,
+  "aux_paired": 0,
+  "mechanical_pairs": 0,
+  "mechanical_rate": 0.0
+ },
+ "2611.33504": {
+  "declarations": 2232,
+  "main": 116,
+  "layer1": 0,
+  "layer2": 0,
+  "layer3": 0,
+  "candidate": 0,
+  "unpaired_number": 73,
+  "aux_paired": 0,
+  "mechanical_pairs": 0,
+  "mechanical_rate": 0.0
+ }
+}

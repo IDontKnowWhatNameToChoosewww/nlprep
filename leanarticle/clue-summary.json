@@ -1,0 +1,81 @@
+{
+ "2611.27001": {
+  "declarations": 321,
+  "number_clues": 0,
+  "label_clues": 0,
+  "section_clue": 0,
+  "readme_mention": 4,
+  "is_main_yes": 6,
+  "is_main_unknown": 235,
+  "sorry": 0,
+  "kinds": {
+   "theorem": 238,
+   "def": 62,
+   "abbrev": 19,
+   "structure": 2
+  }
+ },
+ "2611.28952": {
+  "declarations": 204,
+  "number_clues": 0,
+  "label_clues": 0,
+  "section_clue": 0,
+  "readme_mention": 32,
+  "is_main_yes": 32,
+  "is_main_unknown": 159,
+  "sorry": 0,
+  "kinds": {
+   "lemma": 144,
+   "theorem": 35,
+   "def": 25
+  }
+ },
+ "2611.29848": {
+  "declarations": 103,
+  "number_clues": 5,
+  "label_clues": 0,
+  "section_clue": 0,
+  "readme_mention": 9,
+  "is_main_yes": 14,
+  "is_main_unknown": 37,
+  "sorry": 0,
+  "kinds": {
+   "def": 62,
+   "theorem": 41
+  }
+ },
+ "2611.32796": {
+  "declarations": 877,
+  "number_clues": 0,
+  "label_clues": 14,
+  "section_clue": 0,
+  "readme_mention": 6,
+  "is_main_yes": 20,
+  "is_main_unknown": 654,
+  "sorry": 0,
+  "kinds": {
+   "theorem": 665,
+   "def": 191,
+   "structure": 12,
+   "abbrev": 9
+  }
+ },
+ "2611.33504": {
+  "declarations": 2232,
+  "number_clues": 73,
+  "label_clues": 0,
+  "section_clue": 0,
+  "readme_mention": 58,
+  "is_main_yes": 116,
+  "is_main_unknown": 1729,
+  "sorry": 0,
+  "kinds": {
+   "def": 384,
+   "theorem": 1772,
+   "abbrev": 22,
+   "structure": 6,
+   "lemma": 43,
+   "instance": 5
+  }
+ }
+}

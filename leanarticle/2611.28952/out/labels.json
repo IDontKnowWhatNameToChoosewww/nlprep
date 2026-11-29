@@ -1,0 +1,181 @@
+{
+ "labels": {
+  "eq:M": "1",
+  "eq:odd": "2",
+  "eq:even": "3",
+  "eq:fold": "4",
+  "thm:main": "1.1",
+  "cor:sizes": "1.2",
+  "ex:small": "1.3",
+  "cor:count": "1.4",
+  "thm:mod4": "1.5",
+  "eq:descent": "5",
+  "cor:power": "1.6",
+  "rem:full": "1.7",
+  "sec:overview": "1.3",
+  "sec:prelim": "2",
+  "sec:continuants": "2.1",
+  "eq:edge": "6",
+  "eq:vertex": "7",
+  "eq:three": "8",
+  "eq:derivatives": "9",
+  "eq:continuant": "10",
+  "lem:fold": "2.1",
+  "rem:cf": "2.2",
+  "lem:mod2": "2.3",
+  "eq:nu": "11",
+  "eq:riccati": "12",
+  "eq:moments": "13",
+  "lem:rank": "2.4",
+  "sec:proofs": "3",
+  "eq:parentodd": "14",
+  "eq:parenteven": "15",
+  "eq:PQ": "16",
+  "rem:algo": "3.1",
+  "prop:resolvent": "3.2",
+  "rem:population": "3.3",
+  "sec:liu": "4",
+  "sec:ep": "4.2",
+  "prop:ep": "4.1",
+  "sec:mult": "5",
+  "prop:bound": "5.1",
+  "prop:deg1": "5.2",
+  "eq:antifold": "17",
+  "eq:rho": "18",
+  "eq:central": "19",
+  "tab:deg": "1",
+  "conj:deg3": "5.3",
+  "rem:twists": "5.4",
+  "sec:lean": "6",
+  "sec:questions": "7"
+ },
+ "by_number": {
+  "1": [
+   "eq:M",
+   "tab:deg"
+  ],
+  "2": [
+   "eq:odd",
+   "sec:prelim"
+  ],
+  "3": [
+   "eq:even",
+   "sec:proofs"
+  ],
+  "4": [
+   "eq:fold",
+   "sec:liu"
+  ],
+  "1.1": [
+   "thm:main"
+  ],
+  "1.2": [
+   "cor:sizes"
+  ],
+  "1.3": [
+   "ex:small",
+   "sec:overview"
+  ],
+  "1.4": [
+   "cor:count"
+  ],
+  "1.5": [
+   "thm:mod4"
+  ],
+  "5": [
+   "eq:descent",
+   "sec:mult"
+  ],
+  "1.6": [
+   "cor:power"
+  ],
+  "1.7": [
+   "rem:full"
+  ],
+  "2.1": [
+   "sec:continuants",
+   "lem:fold"
+  ],
+  "6": [
+   "eq:edge",
+   "sec:lean"
+  ],
+  "7": [
+   "eq:vertex",
+   "sec:questions"
+  ],
+  "8": [
+   "eq:three"
+  ],
+  "9": [
+   "eq:derivatives"
+  ],
+  "10": [
+   "eq:continuant"
+  ],
+  "2.2": [
+   "rem:cf"
+  ],
+  "2.3": [
+   "lem:mod2"
+  ],
+  "11": [
+   "eq:nu"
+  ],
+  "12": [
+   "eq:riccati"
+  ],
+  "13": [
+   "eq:moments"
+  ],
+  "2.4": [
+   "lem:rank"
+  ],
+  "14": [
+   "eq:parentodd"
+  ],
+  "15": [
+   "eq:parenteven"
+  ],
+  "16": [
+   "eq:PQ"
+  ],
+  "3.1": [
+   "rem:algo"
+  ],
+  "3.2": [
+   "prop:resolvent"
+  ],
+  "3.3": [
+   "rem:population"
+  ],
+  "4.2": [
+   "sec:ep"
+  ],
+  "4.1": [
+   "prop:ep"
+  ],
+  "5.1": [
+   "prop:bound"
+  ],
+  "5.2": [
+   "prop:deg1"
+  ],
+  "17": [
+   "eq:antifold"
+  ],
+  "18": [
+   "eq:rho"
+  ],
+  "19": [
+   "eq:central"
+  ],
+  "5.3": [
+   "conj:deg3"
+  ],
+  "5.4": [
+   "rem:twists"
+  ]
+ },
+ "pdflatex_rc": 0
+}

@@ -62,3 +62,8 @@ nlprep/out/autoformalize/lean/lake-manifest.json
 
 # Papers With Lean 原始导出（4 MB，可由 intersect.py 的说明重新下载）
 nlprep/out/public-lean/site_papers.json
+
+# leanarticle: keep only the pairing outputs, not the split intermediates
+/leanarticle/*/out/*
+!/leanarticle/*/out/selection.jsonl
+!/leanarticle/*/out/labels.json
