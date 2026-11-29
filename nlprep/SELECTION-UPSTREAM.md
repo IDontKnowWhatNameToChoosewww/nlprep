@@ -25,8 +25,8 @@
 | 关键词表 | `nlprep/data/selection_markers.json`（48 KB） | `data/selection_markers.json` | `selection.py` 按 `../data/` 相对路径读，位置不用改 |
 | 账本种类 | `nlprep/data/issue_kinds.json` 里的 7 个 `select:*` | `data/issue_kinds.json` | 作者远端**一个都没有**；本地那 6 个来自未推的旁路提交，不能当作已在上游 |
 | 提问与回填 | `nlprep/scripts/ask_select.py` | `pipeline/scripts/ask_select.py` | 调模型的脚本在作者仓库都放 `pipeline/scripts/`（与 `ask_roles.py` 同层） |
-| 探针 | `nlprep/tests/probe_select.py`、`probe_tail_roles.py` | `tests/` | 要去掉写死的路径（§3），并登记进 `tests/run_all.py` |
-| 说明 | 新写，**不是** `SELECTION-PLAN.md` | `SELECTION.md` | 见 §4 |
+| 探针 | `nlprep/tests/probe_select.py` | `tests/` | 要去掉写死的路径（§3），并登记进 `tests/run_all.py`。`probe_tail_roles.py` **不属于选句**（它测的是 `roles.py` 的公式角色），本次不带 |
+| 说明 | `nlprep/upstream/SELECTION.md`（已写，2026-11-29） | `SELECTION.md` | 见 §4；按作者仓库的路径写命令，作者文档的风格（中文、表格为主） |
 
 | 不推 | 原因 |
 |:--|:--|
@@ -44,9 +44,11 @@
 | 2 | `ask_select.py` | `import pending_names` 改为用作者仓库 `pipeline/scripts/pending_names.py`，**不带我们那份过去** | 作者那份更新（1,015 行 vs 965 行，多一个 `positive_count`）；`ask_select` 只用 `backend_config`、`call_model`、`_json_from`，两边都有 |
 | 3 | `selection.py` | 不用改；核对它读的切分字段（`section_scope`、`enclosing_units`、`content_kind`、公式 `role`、`split_status.json`）在作者的切分产物里都有 | 切分层 18/18 同步，预期都在；要在干净克隆里实测一次 |
 | 4 | `probe_select.py` | `GTED = "/home/roger/gted"` 换成按 `__file__` 推出的仓库根；`/tmp/probe_select` 换成 `tempfile.mkdtemp()` | 写死的绝对路径在别人机器上必坏，也不该出现在公开仓库 |
-| 5 | `probe_tail_roles.py` | 同上，有 1 处写死路径 | 同上 |
+| 5 | `ask_select.py` 文件头 | "Answers are checkpointed after every batch" 改成每 5 批落盘（代码就是这么做的），或改代码 | 说明与实现不一致 |
 | 6 | 作者的 `tests/run_all.py` | 加上两个探针 | 否则作者跑全套时不会测到选句 |
-| 7 | `data/issue_kinds.json` | 加 7 个 `select:*`（含 `select:paragraph-pending`），`gate` 与说明照 gted | 选句写的账本种类不登记会被作者的校验当成未知种类 |
+| 7 | `data/issue_kinds.json` | 加 7 个 `select:*`（含 `select:paragraph-pending`），`gate` 与说明照 gted；其中 `select:role-pending` 的说明还写着已不存在的 `selection_role_todo.json`，改成 `selection_llm_todo.json` | 选句写的账本种类不登记会被作者的校验当成未知种类 |
+| 8 | `selection.py` 规则 6 | **写说明时发现的错误**：`from_here` 用 `qid("convention_scope", …, "How far does this convention apply?")` 去查答案，但出题时的问题原文更长、还带了 `extra=low`，两个 id 永远不相等，所以 `from-here` 的答案一律被当成 `section`（整节都生效，包括约定之前的命题）。要改成用出题时返回的 id 查。探针第 20 条只测了 `paper`，没测出来，要补一条 `from-here` | 选句结果错误（约定被挂到它之前的命题上） |
+| 9 | `selection.py` `certain_role` | 结论词"紧接条目前不判"的检查写了两遍，删一份 | 重复代码 |
 
 可选、不建议这次做：在作者的 `run.sh` 里加一步选句。`run.sh` 现在只做切分，选句要不要进默认流程应由作者决定，
 先作为独立命令提供。
@@ -57,7 +59,7 @@
 - 不调模型：问答部分只测"出题、合并、缓存按题目 id 失效"，答案用夹具里写好的；
 - 在作者仓库根目录 `python3 tests/run_all.py` 能直接跑，不需要环境变量。
 
-## 4. 给作者的说明 `SELECTION.md`（新写，控制在 150 行内）
+## 4. 给作者的说明 `SELECTION.md`（已写：`nlprep/upstream/SELECTION.md`，99 行）
 
 | 节 | 内容 |
 |:--|:--|
@@ -69,7 +71,9 @@
 | 账本 | 7 个 `select:*` 的含义 |
 | 已知限制 | 机械角色的语义精确率只有模型判，没有人工抽检；`paragraph` 题模型保留率低于人工 |
 
-数字只写规则本身的（比如关键词表 41 条 certain），**不写我们 100 篇语料上的统计**——作者没有那批论文，没法复核。
+数字只写规则本身的，**不写我们 100 篇语料上的统计**——作者没有那批论文，没法复核。
+已写好的版本按"推上去之后"的路径写（`scripts/selection.py`、`pipeline/scripts/ask_select.py`），
+§2 的改动做完之前，这些命令在 gted 里还不能照抄。§2 第 8 条修好之前，说明里约定范围那一行描述的是**应有**行为。
 
 ## 5. 推之前的验收
 
