@@ -1,0 +1,1145 @@
+[
+ {
+  "sid": "s1304",
+  "unit": "prose#594",
+  "text": "where the action MATH2324 is induced by the point MATH2325.",
+  "spans": {
+   "subject": [
+    1,
+    4
+   ],
+   "predicate": [
+    4,
+    10
+   ],
+   "object": null,
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[qem]",
+  "log_prob": -9.380752563476562
+ },
+ {
+  "sid": "s1293",
+  "unit": "prose#587",
+  "text": "The assumption that the monodromies are quasi-unipotent forces MATH2307 to have finite order; that is, MATH2308 is trivial for some MATH2309.",
+  "spans": {
+   "subject": [
+    3,
+    5
+   ],
+   "predicate": [
+    5,
+    13
+   ],
+   "object": [
+    6,
+    13
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "NP",
+  "log_prob": -17.26868438720703
+ },
+ {
+  "sid": "s151",
+  "unit": "prose#68",
+  "text": "where the action MATH239 is induced by the point MATH240.",
+  "spans": {
+   "subject": [
+    1,
+    4
+   ],
+   "predicate": [
+    4,
+    10
+   ],
+   "object": null,
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[qem]",
+  "log_prob": -5.8051252365112305
+ },
+ {
+  "sid": "s674",
+  "unit": "prose#322",
+  "text": "We may identify MATH1232 with the moduli stack of MATH1233-bundles on the formal disk at MATH1234 equipped with a reduction to MATH1235 at the point MATH1236.",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    26
+   ],
+   "object": [
+    3,
+    4
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -5.527016639709473
+ },
+ {
+  "sid": "s1286",
+  "unit": "prose#584",
+  "text": "Thus, we conclude by Lemma REF382.",
+  "spans": {
+   "subject": [
+    2,
+    3
+   ],
+   "predicate": [
+    3,
+    7
+   ],
+   "object": null,
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.11381646245718002
+ },
+ {
+  "sid": "s1156",
+  "unit": "prose#562",
+  "text": "For such an algebraic stack MATH2055, we let MATH2056 be the category consisting of MATH2057 such that for any smooth surjective map from a variety MATH2058, MATH2059 lies in MATH2060.",
+  "spans": {
+   "subject": [
+    7,
+    8
+   ],
+   "predicate": [
+    8,
+    32
+   ],
+   "object": [
+    11,
+    32
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -2.5884714126586914
+ },
+ {
+  "sid": "s1032",
+  "unit": "prose#514",
+  "text": "This follows from Step 1 and 2 above using the combinatorical description of MATH1816 appearing in REF324, which glues the category from its restriction to MATH1817 and MATH1818.",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    29
+   ],
+   "object": [
+    9,
+    29
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -2.993675470352173
+ },
+ {
+  "sid": "s881",
+  "unit": "prose#439",
+  "text": "Let MATH1581 be the ind-scheme of monodromy-free opers on the punctured disk.",
+  "spans": {
+   "subject": null,
+   "predicate": [
+    0,
+    13
+   ],
+   "object": null,
+   "fragment": false,
+   "imperative": true,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -31.721538543701172
+ },
+ {
+  "sid": "s458",
+  "unit": "prose#193",
+  "text": "Recall (e.g. REF151) that the Mellin transform provides a symmetric monoidal equivalence MATH802.",
+  "spans": {
+   "subject": [
+    6,
+    9
+   ],
+   "predicate": [
+    9,
+    15
+   ],
+   "object": [
+    10,
+    15
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "NP",
+  "log_prob": -12.446895599365234
+ },
+ {
+  "sid": "s653",
+  "unit": "prose#308",
+  "text": "We have a localization functor MATH1181.",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    6
+   ],
+   "object": [
+    2,
+    6
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.04186991602182388
+ },
+ {
+  "sid": "s859",
+  "unit": "prose#425",
+  "text": "We denote by MATH1549 the functor MATH1550 that inserts the vacuum module away from MATH1551 as in REF263 (see also REF264).",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    23
+   ],
+   "object": [
+    4,
+    23
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -6.502686977386475
+ },
+ {
+  "sid": "s992",
+  "unit": "prose#504",
+  "text": "Before the proof, we need a preliminary lemma:",
+  "spans": {
+   "subject": [
+    4,
+    5
+   ],
+   "predicate": [
+    5,
+    10
+   ],
+   "object": [
+    6,
+    9
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.0024940622970461845
+ },
+ {
+  "sid": "s854",
+  "unit": "prose#421",
+  "text": "As such, for MATH1532, we have a localization functor MATH1533.",
+  "spans": {
+   "subject": [
+    6,
+    7
+   ],
+   "predicate": [
+    7,
+    12
+   ],
+   "object": [
+    8,
+    12
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -2.7020838260650635
+ },
+ {
+  "sid": "s768",
+  "unit": "prose#377",
+  "text": "In this section, we prove the existence of Hecke eigensheaves associated to irreducible MATH1378-local system with regular singularities.",
+  "spans": {
+   "subject": [
+    4,
+    5
+   ],
+   "predicate": [
+    5,
+    19
+   ],
+   "object": [
+    6,
+    19
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.9762800335884094
+ },
+ {
+  "sid": "s528",
+  "unit": "prose#238",
+  "text": "We denote the above monoidal operation by MATH945.",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    8
+   ],
+   "object": [
+    2,
+    6
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.20134466886520386
+ },
+ {
+  "sid": "s2",
+  "unit": "prose#1",
+  "text": "We do so by showing that the Hecke eigensheaf corresponding to such a local system is itself motivic.",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    18
+   ],
+   "object": [
+    16,
+    18
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -7.019825458526611
+ },
+ {
+  "sid": "s517",
+  "unit": "prose#232",
+  "text": "For MATH917, write MATH918 for its fiber over MATH919.",
+  "spans": {
+   "subject": null,
+   "predicate": [
+    0,
+    11
+   ],
+   "object": null,
+   "fragment": true,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "NP",
+  "log_prob": -9.257867813110352
+ },
+ {
+  "sid": "s867",
+  "unit": "prose#430",
+  "text": "We have a canonical map MATH1562.",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    6
+   ],
+   "object": [
+    2,
+    6
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.24240487813949585
+ },
+ {
+  "sid": "s850",
+  "unit": "prose#420",
+  "text": "By construction, the Whittaker functional is such that the composition MATH1521 coincides with the canonical lift of MATH1522 (see §REF261) to MATH1523.",
+  "spans": {
+   "subject": [
+    3,
+    6
+   ],
+   "predicate": [
+    6,
+    26
+   ],
+   "object": [
+    21,
+    23
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -4.4404072761535645
+ },
+ {
+  "sid": "s219",
+  "unit": "prose#99",
+  "text": "Moreover, when we talk about the category of quasi-coherent sheaves, D-modules etc.",
+  "spans": {
+   "subject": [
+    3,
+    4
+   ],
+   "predicate": [
+    4,
+    14
+   ],
+   "object": null,
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[qem]",
+  "log_prob": -7.724125862121582
+ },
+ {
+  "sid": "s246",
+  "unit": "prose#108",
+  "text": "Let MATH372 be its affinization REF19.",
+  "spans": {
+   "subject": null,
+   "predicate": [
+    0,
+    7
+   ],
+   "object": null,
+   "fragment": false,
+   "imperative": true,
+   "expletive": false
+  },
+  "root": "NP",
+  "log_prob": -31.346637725830078
+ },
+ {
+  "sid": "s1363",
+  "unit": "prose#619",
+  "text": "We will consider the corresponding adic disk with punctures along MATH2431: MATH2432.",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    13
+   ],
+   "object": [
+    3,
+    7
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -1.2376832962036133
+ },
+ {
+  "sid": "s880",
+  "unit": "prose#437",
+  "text": "Henceforth, we also write MATH1579 for the composition MATH1580.",
+  "spans": {
+   "subject": [
+    2,
+    3
+   ],
+   "predicate": [
+    3,
+    10
+   ],
+   "object": [
+    5,
+    6
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.6665034294128418
+ },
+ {
+  "sid": "s532",
+  "unit": "prose#240",
+  "text": "If MATH960 is a unital category over MATH961, we similarly define MATH962.",
+  "spans": {
+   "subject": [
+    1,
+    2
+   ],
+   "predicate": [
+    2,
+    8
+   ],
+   "object": [
+    3,
+    8
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.5003398060798645
+ },
+ {
+  "sid": "s1336",
+  "unit": "prose#605",
+  "text": "In this section, we recall Gaitsgory's description of the moduli stack of local systems on the punctured disk as a mapping stack, cf. REF400.",
+  "spans": {
+   "subject": [
+    4,
+    5
+   ],
+   "predicate": [
+    5,
+    27
+   ],
+   "object": [
+    6,
+    20
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -2.8987081050872803
+ },
+ {
+  "sid": "s187",
+  "unit": "prose#83",
+  "text": "Second, we employ techniques in the categorical geometric Langlands program over the complex numbers.",
+  "spans": {
+   "subject": [
+    2,
+    3
+   ],
+   "predicate": [
+    3,
+    15
+   ],
+   "object": [
+    4,
+    15
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.7395326495170593
+ },
+ {
+  "sid": "s785",
+  "unit": "prose#385",
+  "text": "For an oper of the form MATH1395 with MATH1396, the above map attaches the image of the element MATH1397 under MATH1398.",
+  "spans": {
+   "subject": [
+    10,
+    13
+   ],
+   "predicate": [
+    13,
+    22
+   ],
+   "object": [
+    14,
+    20
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -4.927051544189453
+ },
+ {
+  "sid": "s119",
+  "unit": "prose#50",
+  "text": "The general case of arbitrary residues is current work in progress by the author and Gurbir Dhillon (see Conjecture REF79).",
+  "spans": {
+   "subject": [
+    0,
+    6
+   ],
+   "predicate": [
+    6,
+    22
+   ],
+   "object": [
+    7,
+    22
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -2.0803327560424805
+ },
+ {
+  "sid": "s955",
+  "unit": "prose#488",
+  "text": "The case of an arbitrary connected reductive group reduces to the adjoint case as argued in §REF303.",
+  "spans": {
+   "subject": [
+    0,
+    8
+   ],
+   "predicate": [
+    8,
+    18
+   ],
+   "object": null,
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.5358496308326721
+ },
+ {
+  "sid": "s148",
+  "unit": "prose#65",
+  "text": "Here, MATH235 denotes the automorphism group of MATH236 in MATH237.",
+  "spans": {
+   "subject": [
+    2,
+    3
+   ],
+   "predicate": [
+    3,
+    11
+   ],
+   "object": [
+    4,
+    11
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.9561302661895752
+ },
+ {
+  "sid": "s608",
+  "unit": "prose#277",
+  "text": "As such, MATH1096 acts on MATH1097 at each MATH1098, and we have an equivalence MATH1099, where the latter denotes the category of MATH1100-equivariant D-modules on MATH1101.",
+  "spans": {
+   "subject": [
+    3,
+    4
+   ],
+   "predicate": [
+    4,
+    10
+   ],
+   "object": null,
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -7.769123077392578
+ },
+ {
+  "sid": "s464",
+  "unit": "prose#196",
+  "text": "Thus, the above monoidal functor yields a comonoidal functor MATH813.",
+  "spans": {
+   "subject": [
+    2,
+    6
+   ],
+   "predicate": [
+    6,
+    11
+   ],
+   "object": [
+    7,
+    11
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.25859761238098145
+ },
+ {
+  "sid": "s678",
+  "unit": "prose#326",
+  "text": "For a quasi-compact open substack MATH1244, we may consider the composition MATH1245.",
+  "spans": {
+   "subject": [
+    7,
+    8
+   ],
+   "predicate": [
+    8,
+    13
+   ],
+   "object": [
+    10,
+    13
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -2.087660312652588
+ },
+ {
+  "sid": "s716",
+  "unit": "prose#346",
+  "text": "Similarly, we have a natural induction functor MATH1298, which is left adjoint to MATH1299.",
+  "spans": {
+   "subject": [
+    2,
+    3
+   ],
+   "predicate": [
+    3,
+    16
+   ],
+   "object": [
+    4,
+    16
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -3.466167688369751
+ },
+ {
+  "sid": "s1141",
+  "unit": "prose#553",
+  "text": "Recall the usual notion of an irreducible local system on a smooth variety being motivic.",
+  "spans": {
+   "subject": null,
+   "predicate": [
+    0,
+    16
+   ],
+   "object": null,
+   "fragment": false,
+   "imperative": true,
+   "expletive": false
+  },
+  "root": "NP",
+  "log_prob": -12.724397659301758
+ },
+ {
+  "sid": "s510",
+  "unit": "prose#229",
+  "text": "MATH900 also carries a module structure for MATH901 equipped with its MATH902-monoidal operation induced by the forgetful map MATH903.",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    19
+   ],
+   "object": [
+    3,
+    19
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.9767575263977051
+ },
+ {
+  "sid": "s1366",
+  "unit": "prose#622",
+  "text": "For MATH2436, we may consider the mapping prestack MATH2437.",
+  "spans": {
+   "subject": [
+    3,
+    4
+   ],
+   "predicate": [
+    4,
+    10
+   ],
+   "object": [
+    6,
+    10
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.4438846707344055
+ },
+ {
+  "sid": "s616",
+  "unit": "prose#282",
+  "text": "Similarly, we define MATH1118 by MATH1119.",
+  "spans": {
+   "subject": [
+    2,
+    3
+   ],
+   "predicate": [
+    3,
+    7
+   ],
+   "object": [
+    4,
+    5
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.5860380530357361
+ },
+ {
+  "sid": "s784",
+  "unit": "prose#384",
+  "text": "There is a natural residue map (see REF237 and REF238): MATH1394.",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    14
+   ],
+   "object": [
+    2,
+    14
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": true
+  },
+  "root": "S[dcl]",
+  "log_prob": -5.570746898651123
+ },
+ {
+  "sid": "s820",
+  "unit": "prose#405",
+  "text": "For MATH1464, we consider the exact functor MATH1465.",
+  "spans": {
+   "subject": [
+    3,
+    4
+   ],
+   "predicate": [
+    4,
+    9
+   ],
+   "object": [
+    5,
+    9
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -2.172492742538452
+ },
+ {
+  "sid": "s840",
+  "unit": "prose#411",
+  "text": "In general, the conjecture is expected to follow from similar methods as those employed in REF258 and is currently work in progress joint with Gurbir Dhillon.",
+  "spans": {
+   "subject": [
+    3,
+    5
+   ],
+   "predicate": [
+    5,
+    27
+   ],
+   "object": null,
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -11.085772514343262
+ },
+ {
+  "sid": "s1298",
+  "unit": "prose#589",
+  "text": "By definition of rigidity (see Section REF385), there exist MATH2318 such that MATH2319 defines an isolated point in the stack MATH2320.",
+  "spans": {
+   "subject": [
+    10,
+    11
+   ],
+   "predicate": [
+    11,
+    24
+   ],
+   "object": [
+    12,
+    24
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": true
+  },
+  "root": "S[dcl]",
+  "log_prob": -3.6213910579681396
+ },
+ {
+  "sid": "s984",
+  "unit": "prose#497",
+  "text": "We similarly obtain an action",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    5
+   ],
+   "object": [
+    3,
+    5
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.00015651079593226314
+ },
+ {
+  "sid": "s11",
+  "unit": "prose#5",
+  "text": "In more detail, given a smooth quasi-projective complex variety MATH6, a natural problem is to identify the local systems of MATH7 that appear in the cohomology of a family of varieties over MATH8.",
+  "spans": {
+   "subject": [
+    12,
+    15
+   ],
+   "predicate": [
+    15,
+    35
+   ],
+   "object": [
+    18,
+    35
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -7.395444869995117
+ },
+ {
+  "sid": "s602",
+  "unit": "prose#274",
+  "text": "We consider the category MATH1078 of MATH1079-equivariant D-modules on MATH1080.",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    10
+   ],
+   "object": [
+    2,
+    8
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -6.9598846435546875
+ },
+ {
+  "sid": "s562",
+  "unit": "prose#256",
+  "text": "Namely, when MATH1017 with its embedding into MATH1018.",
+  "spans": {
+   "subject": null,
+   "predicate": [
+    0,
+    10
+   ],
+   "object": null,
+   "fragment": true,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "NP",
+  "log_prob": -7.1359639167785645
+ },
+ {
+  "sid": "s942",
+  "unit": "prose#482/item",
+  "text": "This is evident from the arguments in REF294.",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    8
+   ],
+   "object": null,
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.12494519352912903
+ },
+ {
+  "sid": "s98",
+  "unit": "prose#44",
+  "text": "In particular, we obtain a simplified proof of the spectral decomposition in the unramified setting that avoids Eisenstein series.",
+  "spans": {
+   "subject": [
+    3,
+    4
+   ],
+   "predicate": [
+    4,
+    20
+   ],
+   "object": [
+    5,
+    20
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.5844958424568176
+ },
+ {
+  "sid": "s973",
+  "unit": "prose#493",
+  "text": "This concludes the proof of Theorem REF309 in the adjoint case.",
+  "spans": {
+   "subject": [
+    0,
+    1
+   ],
+   "predicate": [
+    1,
+    11
+   ],
+   "object": [
+    2,
+    11
+   ],
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -0.3370475172996521
+ },
+ {
+  "sid": "s224",
+  "unit": "prose#102",
+  "text": "In this paper, all algebraic stacks will be locally almost of finite type and locally QCA in the sense of REF103.",
+  "spans": {
+   "subject": [
+    4,
+    7
+   ],
+   "predicate": [
+    7,
+    22
+   ],
+   "object": null,
+   "fragment": false,
+   "imperative": false,
+   "expletive": false
+  },
+  "root": "S[dcl]",
+  "log_prob": -5.222412586212158
+ }
+]
