@@ -31,28 +31,31 @@ leanarticle/
 
 | 桶 | 收哪些 | 允许怎么用 |
 |:--|:--|:--|
-| `test/` | 有"论文编号 ↔ 声明名"对照表的 | **只做测试**。设计方法、调规则、看案例时**不许读** |
-| `dev/` | 没有对照表的 | 开发用：试方法、量线索覆盖、造人工答案 |
+| `test/` | 有"论文编号 ↔ 声明名"对照表，**且从没用来调过规则** | **只做测试**。设计方法、调规则、看案例时**不许读** |
+| `dev/` | 没有对照表的，以及**用过后被污染的** | 开发用：试方法、量线索覆盖、造人工答案 |
 
 原因：有对照表的论文自带答案，用它调规则就等于提前看答案，最后在它身上量出来的数字没有意义。
 
-**已知问题**：`test/2611.28952` 虽然属于 test，但 2026-11-29 那次 14 对配对已经用它做过规则收紧
-（"只有 theorem/lemma/proposition/corollary/claim 参与编号配对"这条就是看它的结果得出的），
-所以它是**已被污染**的测试样本。真正干净的只有 `test/2611.33504`，而它目前还没编出 `labels.json`。
-要一个有统计意义的测试集，得从 `nlprep/out/public-lean/table_repos.json` 里再取几篇有表的进来。
+**`2611.28952` 已从 test 移到 dev**（2026-11-29）：它的 `lean/README.md` 有对照表，但 11-29 那次 14 对配对
+就是用它做的，并据此定下了"只有 theorem/lemma/proposition/corollary/claim 参与编号配对"。也就是说它的答案
+已经被读过、规则已经按它调过，再拿它当测试样本，量出来的分数是开发分数。
+
+现在的 `test/` 只有 **`2611.33504`**，而它还没编出 `labels.json`（缺 `newtx.sty`），
+**等于目前没有可用的测试样本**。要补，得从 `nlprep/out/public-lean/table_repos.json`（14 个对照行 ≥10 的仓库）
+里再取几篇进来，**在方法冻结之前不要读它们的对照表**。
 
 ## 收进来的五篇
 
 | 桶 | arXiv | 标题 | 仓库 | 许可证 | 源码 | `.lean` 文件 |
 |:--|:--|:--|:--|:--|--:|--:|
 | `dev` | [2611.29848](https://arxiv.org/abs/2611.29848) | Circle-Pattern Linear Systems for the Twenty Trivalent Delaunay Types | [armandorodado/weierstrass-delaunay](https://github.com/armandorodado/weierstrass-delaunay) | MIT | 1 个 .tex | 2 |
-| `test` | [2611.28952](https://arxiv.org/abs/2611.28952) | Nilpotent tridiagonal matrices with entries in {-1,0,1} | [marcelbtec/nilpotent-tridiagonal](https://github.com/marcelbtec/nilpotent-tridiagonal) | Apache-2.0 | 1 个 .tex | 16 |
+| `dev`（污染） | [2611.28952](https://arxiv.org/abs/2611.28952) | Nilpotent tridiagonal matrices with entries in {-1,0,1} | [marcelbtec/nilpotent-tridiagonal](https://github.com/marcelbtec/nilpotent-tridiagonal) | Apache-2.0 | 1 个 .tex | 16 |
 | `dev` | [2611.32796](https://arxiv.org/abs/2611.32796) | Higher Order Unfitted Discontinuous Galerkin Methods in Space and Time | [fabianheimann/st_dgdg_release](https://github.com/fabianheimann/st_dgdg_release) | MIT | 12 个文件 | 24 |
 | `test` | [2611.33504](https://arxiv.org/abs/2611.33504) | The Whitney sphere and tori as self-shrinkers | [micah541/HSLflow-Whitney](https://github.com/micah541/HSLflow-Whitney) | MIT | 1 个 .tex | 144 |
 | `dev` | [2611.27001](https://arxiv.org/abs/2611.27001) | Moonshine Conjecture Formalized | [jcguu95/moonshine-conjecture](https://github.com/jcguu95/moonshine-conjecture) | 见仓库 | 7 个 .tex | 45 |
 
 选这五篇的条件：论文里有 Lean 形式化、仓库在 GitHub、仓库体积小（45–468 KB；`2611.27001` 的体积没能查到）、
-许可证明确。下表按 `split` 分桶：`test` 有对照表、只做测试；`dev` 无对照表、开发用。
+许可证明确。下表按 `split` 分桶：`test` 有对照表且未用于调规则、只做测试；`dev` 无对照表或已被污染、开发用。
 
 **`2611.27001` 是补进来的**：它在选材阶段的富化数据（`repo_meta.json`，含体积和许可证）里被 GitHub 的
 60 次/小时限额截断了，而下载脚本当时只读那份文件，于是被跳过。现在脚本在缺条目时**回落到 644 篇清单里

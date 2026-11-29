@@ -82,9 +82,9 @@
     ".cff": 1
    }
   },
-  "split": "test",
-  "split_note": "有 lean/README.md 对照表，只做测试；但 2026-11-29 的 14 对配对已用它做过规则收紧，所以它是**已被污染**的测试样本，不能再当干净回答键",
-  "path": "leanarticle/test/2611.28952"
+  "split": "dev",
+  "split_note": "有 lean/README.md 对照表，但 2026-11-29 的 14 对配对已用它定下“只有 theorem/lemma/proposition/corollary/claim 参与编号配对”这条规则，属已污染的样本，只能算开发分数",
+  "path": "leanarticle/dev/2611.28952"
  },
  {
   "arxiv_id": "2611.33504",
