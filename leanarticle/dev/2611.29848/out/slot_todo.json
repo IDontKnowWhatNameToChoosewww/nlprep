@@ -1,0 +1,54 @@
+{
+  "instructions": "Each item is one phrase that a paper wrote inside \\text{...} in a formula. Decide what it does in that formula: 'condition' when it is the condition of {x | ...}, 'proposition' when it is a whole statement such as one side of an \\iff, 'predicate' for a verb or relation such as 'has rank' or 'is mapped to', 'guard'/'consequent' for the two halves of an if-then, 'scope' for a quantifier, 'connective' for and/or, 'restriction' for 'where', 'default' for 'otherwise', 'label' for a name used inside a subscript, 'text' for running words that carry no structure. 'sig' is the normalised phrase. Answer each occurrence by its own id and anchor.",
+  "allowed_answers": [
+    "condition",
+    "proposition",
+    "predicate",
+    "predicate_part",
+    "guard",
+    "consequent",
+    "scope",
+    "connective",
+    "restriction",
+    "default",
+    "label",
+    "text",
+    "operator"
+  ],
+  "answer_meaning": {
+    "condition": "the condition in {x | ...}",
+    "proposition": "a whole statement",
+    "predicate": "a verb or relation",
+    "predicate_part": "the preposition of one",
+    "guard": "the 'if' of an implication",
+    "consequent": "the 'then' of an implication",
+    "scope": "a quantifier",
+    "connective": "and / or",
+    "restriction": "'where'",
+    "default": "'otherwise'",
+    "label": "a name inside a subscript",
+    "text": "running words, no structure",
+    "operator": "an upright name that is a function"
+  },
+  "meta": {
+    "items": 1,
+    "occurrences": 1
+  },
+  "items": [
+    {
+      "id": "MATH425.t1",
+      "anchor": "44c058378f1650a2b641a315bcca4d9ad2f86a984dfd05daf36d959c0e225f97",
+      "paper": "2611.29848",
+      "sig": "incidence",
+      "formula": "MATH425",
+      "source_formula": "MATH425",
+      "latex": "\\{y\\geq0 : \\text{incidence}(T_i\\smallsetminus e)y=\\mathbf 1\\}",
+      "offset": 11,
+      "raw": "incidence",
+      "count": 1,
+      "answer": null,
+      "sid": "s175",
+      "sentence": "On $F_e$ the column of $e$ is multiplied by $0$, so dropping the coordinate $e$ maps $F_e$ bijectively onto $\\{y\\geq0 : \\text{incidence}(T_i\\smallsetminus e)y=\\mathbf 1\\}$, and likewise for $F_{e'}$."
+    }
+  ]
+}

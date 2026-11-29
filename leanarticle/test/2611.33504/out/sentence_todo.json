@@ -1,0 +1,72 @@
+{
+  "instructions": "Each item is one full stop that the splitter treated as the end of a sentence, although the next word does not start with a capital letter. Answer 'split' when it really is the end of a sentence (a short last sentence, an abbreviation, a symbol), 'join' when the two halves are one sentence (the stop belongs to an abbreviation the list does not know, or the author broke the sentence). 'before' and 'after' are the two halves; 'sig' is how the pipeline recognises the same stop next time.",
+  "allowed_answers": [
+    "split",
+    "join"
+  ],
+  "answer_meaning": {
+    "split": "the full stop ends a sentence",
+    "join": "it does not; the two halves are one sentence"
+  },
+  "meta": {
+    "items": 5,
+    "sentences": 5
+  },
+  "items": [
+    {
+      "sig": "nt of MATH254 for fixed MATH255. ‖ (ii) We use the construction MAT",
+      "unit": "proof#40",
+      "before": "H252, MATH253, so the collapse time is independent of MATH254 for fixed MATH255.",
+      "after": "(ii) We use the construction MATH256 in REF73.",
+      "count": 1,
+      "default": "split",
+      "answer": null,
+      "sid_before": "s139",
+      "sid_after": "s140"
+    },
+    {
+      "sig": "n be seen directly from MATH318. ‖ (iii) Parametrize MATH319 by arc",
+      "unit": "proof#40",
+      "before": "In this case the double points can be seen directly from MATH318.",
+      "after": "(iii) Parametrize MATH319 by arclength MATH320, and let MATH321 denote its lengt",
+      "count": 1,
+      "default": "split",
+      "answer": null,
+      "sid_before": "s170",
+      "sid_after": "s171"
+    },
+    {
+      "sig": "Taking real parts gives REF92. ‖ (i) Integrating the real part of",
+      "unit": "proof#47",
+      "before": "Taking real parts gives REF92.",
+      "after": "(i) Integrating the real part of the first identity in REF93 over MATH395 and us",
+      "count": 1,
+      "default": "split",
+      "answer": null,
+      "sid_before": "s204",
+      "sid_after": "s205"
+    },
+    {
+      "sig": "strictly increases with MATH564. ‖ (ii) Let MATH565 be an exact Lag",
+      "unit": "proof#58",
+      "before": "For MATH562, this invariant is MATH563 and strictly increases with MATH564.",
+      "after": "(ii) Let MATH565 be an exact Lagrangian deformation with MATH566.",
+      "count": 1,
+      "default": "split",
+      "answer": null,
+      "sid_before": "s290",
+      "sid_after": "s291"
+    },
+    {
+      "sig": "proves the remaining assertions. ‖ (iii) Recall that MATH574, with ",
+      "unit": "proof#58",
+      "before": "Invariance of the Maslov class proves the remaining assertions.",
+      "after": "(iii) Recall that MATH574, with MATH575.",
+      "count": 1,
+      "default": "split",
+      "answer": null,
+      "sid_before": "s296",
+      "sid_after": "s297"
+    }
+  ]
+}

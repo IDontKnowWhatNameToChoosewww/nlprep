@@ -1,0 +1,99 @@
+{
+  "instructions": "Each item is one phrase that a paper wrote inside \\text{...} in a formula. Decide what it does in that formula: 'condition' when it is the condition of {x | ...}, 'proposition' when it is a whole statement such as one side of an \\iff, 'predicate' for a verb or relation such as 'has rank' or 'is mapped to', 'guard'/'consequent' for the two halves of an if-then, 'scope' for a quantifier, 'connective' for and/or, 'restriction' for 'where', 'default' for 'otherwise', 'label' for a name used inside a subscript, 'text' for running words that carry no structure. 'sig' is the normalised phrase. Answer each occurrence by its own id and anchor.",
+  "allowed_answers": [
+    "condition",
+    "proposition",
+    "predicate",
+    "predicate_part",
+    "guard",
+    "consequent",
+    "scope",
+    "connective",
+    "restriction",
+    "default",
+    "label",
+    "text",
+    "operator"
+  ],
+  "answer_meaning": {
+    "condition": "the condition in {x | ...}",
+    "proposition": "a whole statement",
+    "predicate": "a verb or relation",
+    "predicate_part": "the preposition of one",
+    "guard": "the 'if' of an implication",
+    "consequent": "the 'then' of an implication",
+    "scope": "a quantifier",
+    "connective": "and / or",
+    "restriction": "'where'",
+    "default": "'otherwise'",
+    "label": "a name inside a subscript",
+    "text": "running words, no structure",
+    "operator": "an upright name that is a function"
+  },
+  "meta": {
+    "items": 4,
+    "occurrences": 4
+  },
+  "items": [
+    {
+      "id": "MATH77.t1",
+      "anchor": "eb62e9463bdfcdf23e1c8a39b3f16b7e2100c53701cb9cfe57d6dd2b06156849",
+      "paper": "2611.28952",
+      "sig": "with last diagonal entry",
+      "formula": "MATH77",
+      "source_formula": "MATH77",
+      "latex": "\\mathcal{N}_{2h+1}&=\\{\\Phi_\\varepsilon(p):p\\in\\mathcal{N}_h,\\varepsilon\\in\\{-1,1\\}\\},\\\\\n\\mathcal{N}_{2h}&=\\{\\Psi_\\delta(p):p\\in\\mathcal{N}_h\\text{ with last diagonal entry }0,\\delta\\in\\{-1,1\\}\\}.",
+      "offset": 140,
+      "raw": " with last diagonal entry ",
+      "count": 1,
+      "answer": null,
+      "sid": "s34",
+      "sentence": "We have $\\mathcal{N}_1=\\{o\\}$, where $o:=((0),())$, and for every $h\\geq1$, $\\mathcal{N}_{2h+1}&=\\{\\Phi_\\varepsilon(p):p\\in\\mathcal{N}_h,\\varepsilon\\in\\{-1,1\\}\\},\\\\\n\\mathcal{N}_{2h}&=\\{\\Psi_\\delta(p):p\\in\\mathcal{N}_h\\text{ with last diagonal entry }0,\\delta\\in\\{-1,1\\}\\}.$."
+    },
+    {
+      "id": "MATH478.t1",
+      "anchor": "44a29ed18e762623145ddd40c53b67e21afd01b3e60b091836844b6254d8e767",
+      "paper": "2611.28952",
+      "sig": "if n is odd",
+      "formula": "MATH478",
+      "source_formula": "MATH478",
+      "latex": "p&=((d_1,…,d_h),(b_1,…,b_{h-1})),&\\varepsilon&=b_h&&\\text{if n is odd}, \\\\\np&=((d_1,…,d_{h-1},0),(b_1,…,b_{h-1})),&\\delta&=d_{h+1}&&\\text{if n is even}.",
+      "offset": 52,
+      "raw": "if n is odd",
+      "count": 1,
+      "answer": null,
+      "sid": "s164",
+      "sentence": "The uniqueness of $p$ and of the sign is clear, as both can be read off from a fold $P=(d,b)\\in\\mathcal{C}_n$ of a pair $p\\in\\mathcal{C}_h$: $p&=((d_1,…,d_h),(b_1,…,b_{h-1})),&\\varepsilon&=b_h&&\\text{if n is odd}, \\\\\np&=((d_1,…,d_{h-1},0),(b_1,…,b_{h-1})),&\\delta&=d_{h+1}&&\\text{if n is even}.$."
+    },
+    {
+      "id": "MATH478.t2",
+      "anchor": "5013323369b1885012a93057557830e6ec6890bd2da288514e9d52fab2f53d03",
+      "paper": "2611.28952",
+      "sig": "if n is even",
+      "formula": "MATH478",
+      "source_formula": "MATH478",
+      "latex": "p&=((d_1,…,d_h),(b_1,…,b_{h-1})),&\\varepsilon&=b_h&&\\text{if n is odd}, \\\\\np&=((d_1,…,d_{h-1},0),(b_1,…,b_{h-1})),&\\delta&=d_{h+1}&&\\text{if n is even}.",
+      "offset": 132,
+      "raw": "if n is even",
+      "count": 1,
+      "answer": null,
+      "sid": "s164",
+      "sentence": "The uniqueness of $p$ and of the sign is clear, as both can be read off from a fold $P=(d,b)\\in\\mathcal{C}_n$ of a pair $p\\in\\mathcal{C}_h$: $p&=((d_1,…,d_h),(b_1,…,b_{h-1})),&\\varepsilon&=b_h&&\\text{if n is odd}, \\\\\np&=((d_1,…,d_{h-1},0),(b_1,…,b_{h-1})),&\\delta&=d_{h+1}&&\\text{if n is even}.$."
+    },
+    {
+      "id": "MATH492.t2",
+      "anchor": "9d74b564fe453f9318c37c18a36e4778c75bb2a03e8a4354d057f917d334a19c",
+      "paper": "2611.28952",
+      "sig": "with",
+      "formula": "MATH492",
+      "source_formula": "MATH492",
+      "latex": "p:=((d_1,…,d_h),(b_1,…,b_{h-1})) \\text{and} Q:=\\Phi_\\varepsilon(p) \\text{with }\\varepsilon:=b_h.",
+      "offset": 67,
+      "raw": "with ",
+      "count": 1,
+      "answer": null,
+      "sid": "s170",
+      "sentence": "If $n=2h+1$, let $p:=((d_1,…,d_h),(b_1,…,b_{h-1})) \\text{and} Q:=\\Phi_\\varepsilon(p) \\text{with }\\varepsilon:=b_h.$."
+    }
+  ]
+}

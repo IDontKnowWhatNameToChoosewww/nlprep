@@ -1,0 +1,39 @@
+{
+  "instructions": "Each item is one full stop that the splitter treated as the end of a sentence, although the next word does not start with a capital letter. Answer 'split' when it really is the end of a sentence (a short last sentence, an abbreviation, a symbol), 'join' when the two halves are one sentence (the stop belongs to an abbreviation the list does not know, or the author broke the sentence). 'before' and 'after' are the two halves; 'sig' is how the pipeline recognises the same stop next time.",
+  "allowed_answers": [
+    "split",
+    "join"
+  ],
+  "answer_meaning": {
+    "split": "the full stop ends a sentence",
+    "join": "it does not; the two halves are one sentence"
+  },
+  "meta": {
+    "items": 2,
+    "sentences": 2
+  },
+  "items": [
+    {
+      "sig": " the independent check of REF77. ‖ (b) A Delaunay triangulation of ",
+      "unit": "proof#47",
+      "before": "the same ten have strictly positive solutions in the independent check of REF77.",
+      "after": "(b) A Delaunay triangulation of type MATH236 gives MATH237, and the edges of its",
+      "count": 1,
+      "default": "split",
+      "answer": null,
+      "sid_before": "s109",
+      "sid_after": "s110"
+    },
+    {
+      "sig": "Type MATH243 is Corollary REF80. ‖ (c) Deleting the edges MATH244 f",
+      "unit": "proof#47",
+      "before": "Type MATH243 is Corollary REF80.",
+      "after": "(c) Deleting the edges MATH244 from MATH245 is dual to contracting them in MATH2",
+      "count": 1,
+      "default": "split",
+      "answer": null,
+      "sid_before": "s113",
+      "sid_after": "s114"
+    }
+  ]
+}

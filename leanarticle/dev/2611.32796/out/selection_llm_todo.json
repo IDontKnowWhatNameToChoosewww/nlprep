@@ -1,0 +1,3094 @@
+{
+ "items": [
+  {
+   "id": "7a8b2f70cb608feb",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "assumption#46",
+   "sid": "s140",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s140",
+     "s141"
+    ],
+    "item_sids": [],
+    "purpose": "setup",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "94202e50b3bc408e",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_superapprox",
+   "sid": "s159",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s158",
+     "s159"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "65a8475b24100a59",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_gp_E_IpGP",
+   "sid": "s178",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s178"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "885175b0333b65bc",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_bound_tn_ag_temporal_vol",
+   "sid": "s182",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s182"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "87829f978a6949e1",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_temporal_and_spatial_inverse_ineq_gp",
+   "sid": "s183",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s183"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "2e63575607b4b61e",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "gp_inv_ineq",
+   "sid": "s186",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s186"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "f42bb5f493766099",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_gp_facet_jumps",
+   "sid": "s191",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s191"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "6606b714e7993734",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_Lapp",
+   "sid": "s197",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s197"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "eaaa3e8f8e4f43e4",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_Lapp_tripplenorm",
+   "sid": "s205",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s205"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "e277a57e844ea2fa",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_w_jumps",
+   "sid": "s218",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s218"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "099b1b97441bd5f4",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_y_jumps",
+   "sid": "s223",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s223"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "9a2515c1b9a304bb",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_B_Bmc",
+   "sid": "s235",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s235",
+     "s236"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "4e295fa0f36ad110",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_B_Bmc",
+   "sid": "s236",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s235",
+     "s236"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "8fa8eeedc16d0d14",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_IP_coercivity",
+   "sid": "s246",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s245",
+     "s246"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "70421cee7ab4b6a8",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "prop_symm_testing",
+   "sid": "s255",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s255"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "4f91c38b812d2472",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_weighted_symm_testing",
+   "sid": "s262",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s261",
+     "s262"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "16f233d260308a5a",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_derivative_testing",
+   "sid": "s278",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s278"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "b161ff3f0a5062e5",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_test_fun_bnd",
+   "sid": "s300",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s300"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "d5e56534f3182a90",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "thm_stability",
+   "sid": "s311",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s310",
+     "s311",
+     "s312",
+     "s313",
+     "s314",
+     "s315"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "667fb4e4b85c583d",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "thm_stability",
+   "sid": "s312",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s310",
+     "s311",
+     "s312",
+     "s313",
+     "s314",
+     "s315"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "04b7e89f9b0302c5",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "thm_stability",
+   "sid": "s314",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s310",
+     "s311",
+     "s312",
+     "s313",
+     "s314",
+     "s315"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "18518a0c407a0575",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "thm_stability",
+   "sid": "s315",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s310",
+     "s311",
+     "s312",
+     "s313",
+     "s314",
+     "s315"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "37d78090309c7f5d",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_continuity",
+   "sid": "s325",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s325"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "ff96043bb5377cc9",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_consistency",
+   "sid": "s335",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s334",
+     "s335"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "2abfa0943565e520",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "prop_strang",
+   "sid": "s343",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s342",
+     "s343"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "cbae077482dd5edb",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "assumption#114",
+   "sid": "s351",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s351"
+    ],
+    "item_sids": [],
+    "purpose": "setup",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "070412cb388b7aee",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "lemma_approx",
+   "sid": "s363",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s362",
+     "s363"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "b6272ecbc4c20727",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "thm_apriori",
+   "sid": "s376",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s375",
+     "s376",
+     "s377"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "93619d3bb9b0080e",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "thm_apriori",
+   "sid": "s377",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s375",
+     "s376",
+     "s377"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "4967fa122ff2aac9",
+   "kind": "role",
+   "paper": "2611.32796",
+   "unit": "cor_final_bound",
+   "sid": "s384",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s384"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "346394071984f110",
+   "kind": "context",
+   "paper": "2611.32796",
+   "unit": "assumption#46",
+   "sid": "s119",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s140",
+     "s141"
+    ],
+    "candidate": "s119"
+   },
+   "answer": null
+  },
+  {
+   "id": "75e7ed9f76f48d5f",
+   "kind": "context",
+   "paper": "2611.32796",
+   "unit": "lemma_superapprox",
+   "sid": "s119",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s158",
+     "s159"
+    ],
+    "candidate": "s119"
+   },
+   "answer": null
+  },
+  {
+   "id": "72059cf93ad39a16",
+   "kind": "context",
+   "paper": "2611.32796",
+   "unit": "prop_symm_testing",
+   "sid": "s253",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s255"
+    ],
+    "candidate": "s253"
+   },
+   "answer": null
+  },
+  {
+   "id": "2a38784471028dc2",
+   "kind": "context",
+   "paper": "2611.32796",
+   "unit": "lemma_weighted_symm_testing",
+   "sid": "s253",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s261",
+     "s262"
+    ],
+    "candidate": "s253"
+   },
+   "answer": null
+  },
+  {
+   "id": "668cbaa21f241f75",
+   "kind": "convention_scope",
+   "paper": "2611.32796",
+   "unit": "prose#36",
+   "sid": "s119",
+   "question": "How far does this convention apply? from-here means the rest of this section, not the whole paper.",
+   "options": [
+    "paper",
+    "section",
+    "from-here",
+    "abstain"
+   ],
+   "evidence": {
+    "sentence": "s119"
+   },
+   "answer": null
+  },
+  {
+   "id": "e010dc2ecaa67a36",
+   "kind": "convention_scope",
+   "paper": "2611.32796",
+   "unit": "prose#87",
+   "sid": "s253",
+   "question": "How far does this convention apply? from-here means the rest of this section, not the whole paper.",
+   "options": [
+    "paper",
+    "section",
+    "from-here",
+    "abstain"
+   ],
+   "evidence": {
+    "sentence": "s253"
+   },
+   "answer": null
+  },
+  {
+   "id": "86d672d6810a5557",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#1",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s5"
+    ],
+    "section": "",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "2d815374e61619ca",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#2",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s6"
+    ],
+    "section": "",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "f3a0e9b157024112",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#3",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s7"
+    ],
+    "section": "",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "c34431883f32b559",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#4",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s8",
+     "s9",
+     "s10"
+    ],
+    "section": "Introduction",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "6965f0e86566cfaa",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#5",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s11",
+     "s12",
+     "s13",
+     "s14",
+     "s15"
+    ],
+    "section": "Introduction",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "70b91a0ca44e0cde",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#6",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s16",
+     "s17",
+     "s18",
+     "s19"
+    ],
+    "section": "Introduction",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "8c9ad42643a596ac",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#7",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s20",
+     "s21",
+     "s22",
+     "s23",
+     "s24",
+     "s25",
+     "s26"
+    ],
+    "section": "Introduction",
+    "n_sentences": 7
+   },
+   "answer": null
+  },
+  {
+   "id": "1a56fdd44c769012",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#8",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s27",
+     "s28"
+    ],
+    "section": "Introduction",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "3e45305e0c15b846",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#9",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s29",
+     "s30",
+     "s31"
+    ],
+    "section": "Introduction",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "d8ebbf414bb1090e",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#10",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s32",
+     "s33",
+     "s34",
+     "s35"
+    ],
+    "section": "Introduction",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "ac429da18831d22c",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#11",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s36",
+     "s37"
+    ],
+    "section": "Introduction",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "c78b020179360bfe",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#12",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s38",
+     "s39",
+     "s40",
+     "s41",
+     "s42"
+    ],
+    "section": "Introduction > Structure of the paper",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "683ae200404f694b",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#13",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s43"
+    ],
+    "section": "Model problem",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "55254632a9bdecbf",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#15",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s45",
+     "s46",
+     "s47",
+     "s48"
+    ],
+    "section": "Model problem",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "7ce5f75d62e4d9cf",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#17",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s49",
+     "s50"
+    ],
+    "section": "Unfitted space-time DG formulation > Preliminaries and notation > Domains and meshes",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "bf57a724d61a9851",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#18",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s51",
+     "s52",
+     "s53"
+    ],
+    "section": "Unfitted space-time DG formulation > Preliminaries and notation > Domains and meshes",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "ebde4f9859cd3eb0",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#19",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s54",
+     "s55"
+    ],
+    "section": "Unfitted space-time DG formulation > Preliminaries and notation > Domains and meshes",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "91ff84c1c8150616",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#20",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s56",
+     "s57"
+    ],
+    "section": "Unfitted space-time DG formulation > Preliminaries and notation > Domains and meshes",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "2192460346df6f30",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#21",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s58",
+     "s59",
+     "s60"
+    ],
+    "section": "Unfitted space-time DG formulation > Preliminaries and notation > Discrete spaces",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "25290ea0fcb6e2b2",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#22",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s61",
+     "s62",
+     "s63",
+     "s64",
+     "s65",
+     "s66",
+     "s67",
+     "s68"
+    ],
+    "section": "Unfitted space-time DG formulation > Preliminaries and notation > Inner products",
+    "n_sentences": 8
+   },
+   "answer": null
+  },
+  {
+   "id": "177b65e490607b0b",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#23",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s69"
+    ],
+    "section": "Unfitted space-time DG formulation > Preliminaries and notation > Space-time normals, jumps and averages",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "4fa6aea4ab48a948",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#24",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s70",
+     "s71",
+     "s72",
+     "s73",
+     "s74"
+    ],
+    "section": "Unfitted space-time DG formulation > Preliminaries and notation > Space-time normals, jumps and averages",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "17276674064f3743",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#25",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s75",
+     "s76",
+     "s77"
+    ],
+    "section": "Unfitted space-time DG formulation > Preliminaries and notation > Space-time normals, jumps and averages",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "2e7db6cd307f59e2",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#26",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s78",
+     "s79"
+    ],
+    "section": "Unfitted space-time DG formulation > Discrete formulation",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "6983d370290ff2e9",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#27",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s80",
+     "s81",
+     "s82",
+     "s83"
+    ],
+    "section": "Unfitted space-time DG formulation > Discrete formulation > Global discrete formulation",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "8313cd15df7d6a87",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#29",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s86"
+    ],
+    "section": "Unfitted space-time DG formulation > Discrete formulation > Global discrete formulation",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "c8cfaf2bb52b19f3",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#30",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s87",
+     "s88",
+     "s89",
+     "s90",
+     "s91",
+     "s92",
+     "s93",
+     "s94",
+     "s95",
+     "s96",
+     "s97",
+     "s98",
+     "s99",
+     "s100",
+     "s101",
+     "s102",
+     "s103"
+    ],
+    "section": "Unfitted space-time DG formulation > Discrete formulation > Global discrete formulation",
+    "n_sentences": 17
+   },
+   "answer": null
+  },
+  {
+   "id": "201f8170906d8a51",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#35",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s113",
+     "s114",
+     "s115",
+     "s116",
+     "s117",
+     "s118"
+    ],
+    "section": "Discrete stability and continuity analysis",
+    "n_sentences": 6
+   },
+   "answer": null
+  },
+  {
+   "id": "d22442c39598f785",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#37",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s124"
+    ],
+    "section": "Discrete stability and continuity analysis > Preliminaries and assumptions",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "4cbc68d952e0f0e6",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#39",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s126",
+     "s127",
+     "s128"
+    ],
+    "section": "Discrete stability and continuity analysis > Preliminaries and assumptions",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "68a28dfb51cc2261",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#40",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s129"
+    ],
+    "section": "Discrete stability and continuity analysis > Preliminaries and assumptions > Two regimes",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "dff1abec6420c2ea",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#43",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s133",
+     "s134",
+     "s135",
+     "s136",
+     "s137"
+    ],
+    "section": "Discrete stability and continuity analysis > Preliminaries and assumptions > Two regimes",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "9e13f4758a0326b4",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#45",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s139"
+    ],
+    "section": "Discrete stability and continuity analysis > Preliminaries and assumptions > Ghost penalty assumption",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "6c580515ea62a066",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#47",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s142",
+     "s143",
+     "s144",
+     "s145",
+     "s146",
+     "s147",
+     "s148",
+     "s149"
+    ],
+    "section": "Discrete stability and continuity analysis > Preliminaries and assumptions > Ghost penalty assumption",
+    "n_sentences": 8
+   },
+   "answer": null
+  },
+  {
+   "id": "60c60b1753d4d174",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#48",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s150",
+     "s151",
+     "s152",
+     "s153"
+    ],
+    "section": "Discrete stability and continuity analysis > Preliminaries and assumptions > Discrete convection field",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "464cc8e63ed60f65",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#49",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s154",
+     "s155",
+     "s156",
+     "s157"
+    ],
+    "section": "Discrete stability and continuity analysis > Preliminaries and assumptions > Temporal projection",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "a880a4974f70d4bf",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#51",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s160",
+     "s161",
+     "s162",
+     "s163",
+     "s164"
+    ],
+    "section": "Discrete stability and continuity analysis > Preliminaries and assumptions > Temporal projection",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "939e003c414af007",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#53",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s166"
+    ],
+    "section": "Discrete stability and continuity analysis > Discrete norms",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "8f7ec5e6e5f3df2c",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#55",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s168",
+     "s169",
+     "s170",
+     "s171"
+    ],
+    "section": "Discrete stability and continuity analysis > Discrete norms",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "dded8496c2118897",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#56",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s172",
+     "s173"
+    ],
+    "section": "Discrete stability and continuity analysis > Discrete norms",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "90582f8095b7f101",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#57",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s174",
+     "s175",
+     "s176",
+     "s177"
+    ],
+    "section": "Discrete stability and continuity analysis > Ghost penalty related estimates",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "df4da3fc72ff16d0",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#65",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s189",
+     "s190"
+    ],
+    "section": "Discrete stability and continuity analysis > Ghost penalty related estimates",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "456695543e9fceba",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#68",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s196"
+    ],
+    "section": "Discrete stability and continuity analysis > Ghost penalty related estimates",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "1e88a1f1772b95a4",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#71",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s204"
+    ],
+    "section": "Discrete stability and continuity analysis > Ghost penalty related estimates",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "2d32c6f7a41052e3",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#74",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s214",
+     "s215"
+    ],
+    "section": "Discrete stability and continuity analysis > Ghost penalty related estimates",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "25fc22f08ff16efe",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#75",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s216",
+     "s217"
+    ],
+    "section": "Discrete stability and continuity analysis > Ghost penalty related estimates",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "bce0dc535ee45d03",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#78",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s221",
+     "s222"
+    ],
+    "section": "Discrete stability and continuity analysis > Ghost penalty related estimates",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "b3d706c227db3f00",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#81",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s233",
+     "s234"
+    ],
+    "section": "Discrete stability and continuity analysis > Partial integration and symmetric testing",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "6034fe700e8f648d",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#84",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s244"
+    ],
+    "section": "Discrete stability and continuity analysis > Partial integration and symmetric testing",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "ab66c644225cd99a",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#90",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s257"
+    ],
+    "section": "Discrete stability and continuity analysis > Partial integration and symmetric testing",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "a43319fff8a03506",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#91",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s258",
+     "s259",
+     "s260"
+    ],
+    "section": "Discrete stability and continuity analysis > Partial integration and symmetric testing",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "e4f5d981c609a44e",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#94",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s276",
+     "s277"
+    ],
+    "section": "Discrete stability and continuity analysis > Control of the derivative and inf-sup stability",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "f43601cee30de5f9",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#97",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s299"
+    ],
+    "section": "Discrete stability and continuity analysis > Control of the derivative and inf-sup stability",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "ca4faf4d71507725",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#100",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s309"
+    ],
+    "section": "Discrete stability and continuity analysis > Control of the derivative and inf-sup stability",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "a7a9639b42e3e6be",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#110",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s341"
+    ],
+    "section": "A priori error analysis > Abstract error bound",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "219778086e47a8b2",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#113",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s348",
+     "s349",
+     "s350"
+    ],
+    "section": "A priori error analysis > Interpolation",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "951280b1bda9b4c6",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#115",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s352",
+     "s353"
+    ],
+    "section": "A priori error analysis > Interpolation",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "5d73af382564f484",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#116",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s354",
+     "s355",
+     "s356"
+    ],
+    "section": "A priori error analysis > Interpolation",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "b045ef56025e8087",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#117",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s357"
+    ],
+    "section": "A priori error analysis > Interpolation",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "d1281971c933ce52",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#118",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s358",
+     "s359",
+     "s360",
+     "s361"
+    ],
+    "section": "A priori error analysis > Interpolation",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "6751b93f15b36bcf",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#124",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s383"
+    ],
+    "section": "A priori error analysis > A priori error bound",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "a32b39c309b3e08b",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#127",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s385"
+    ],
+    "section": "Numerical examples",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "1c9952f2b4b93dfa",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#128",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s386",
+     "s387",
+     "s388",
+     "s389",
+     "s390",
+     "s391",
+     "s392"
+    ],
+    "section": "Numerical examples",
+    "n_sentences": 7
+   },
+   "answer": null
+  },
+  {
+   "id": "acebb44513457421",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#129",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s393",
+     "s394",
+     "s395",
+     "s396"
+    ],
+    "section": "Numerical examples",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "8a15406c53287617",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#130",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s397",
+     "s398",
+     "s399",
+     "s400",
+     "s401",
+     "s402"
+    ],
+    "section": "Numerical examples",
+    "n_sentences": 6
+   },
+   "answer": null
+  },
+  {
+   "id": "16e30b68172e40ef",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#132",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s404",
+     "s405",
+     "s406",
+     "s407"
+    ],
+    "section": "Numerical examples > Convergence",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "419a738e30c91ad2",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#133",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s408",
+     "s409",
+     "s410",
+     "s411"
+    ],
+    "section": "Numerical examples > Convergence > Dependence on the diffusion coefficient",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "c980dc640222d988",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#134",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s412",
+     "s413"
+    ],
+    "section": "Numerical examples > Convergence > Stabilisation parameters",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "01dcf3a988f4d01d",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#135",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s414",
+     "s415",
+     "s416"
+    ],
+    "section": "Numerical examples > Convergence > Comparison with the continuous-in-space method",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "1f2d3b71468dbb72",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#138",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s419",
+     "s420",
+     "s421",
+     "s422"
+    ],
+    "section": "Numerical examples > Three space dimensions",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "d8ca96d37cbc7ba7",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#140",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s424",
+     "s425"
+    ],
+    "section": "Numerical examples > Transport of a steep layer",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "140adecf6e091648",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#141",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s426",
+     "s427",
+     "s428",
+     "s429",
+     "s430"
+    ],
+    "section": "Numerical examples > Transport of a steep layer",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "97be27615b48096c",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#143",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s432",
+     "s433"
+    ],
+    "section": "Numerical examples > Transport of a steep layer > Acknowledgments",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "c61ca2acbd372439",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#144",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s434",
+     "s435",
+     "s436",
+     "s437"
+    ],
+    "section": "Numerical examples > Transport of a steep layer > Statement on the use of AI",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "d2e2b089cbab18da",
+   "kind": "paragraph",
+   "paper": "2611.32796",
+   "unit": "prose#145",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s438",
+     "s439",
+     "s440",
+     "s441",
+     "s442"
+    ],
+    "section": "Numerical examples > Transport of a steep layer > Statement on the use of AI",
+    "n_sentences": 5
+   },
+   "answer": null
+  }
+ ]
+}

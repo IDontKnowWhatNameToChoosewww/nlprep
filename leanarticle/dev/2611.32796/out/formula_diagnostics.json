@@ -1,0 +1,326 @@
+{
+  "scope": "downstream",
+  "blocks_splitting": false,
+  "items": [
+    {
+      "formula": "MATH11",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH11.t1='in', MATH11.t3='in'"
+    },
+    {
+      "formula": "MATH78",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH78.t1='st'"
+    },
+    {
+      "formula": "MATH79",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH79.t1='st'"
+    },
+    {
+      "formula": "MATH127",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH127.t1='st'"
+    },
+    {
+      "formula": "MATH136",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH136.t1='gp'"
+    },
+    {
+      "formula": "MATH144",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH144.t1='gp'"
+    },
+    {
+      "formula": "MATH145",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH145.t1='int'"
+    },
+    {
+      "formula": "MATH149",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH149.t1='gp', MATH149.t2='int'"
+    },
+    {
+      "formula": "MATH150",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH150.t1='int'"
+    },
+    {
+      "formula": "MATH151",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH151.t1='gp'"
+    },
+    {
+      "formula": "MATH246",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH246.t1='i.e.', MATH246.t2='(CFL-type condition) and'"
+    },
+    {
+      "formula": "MATH283",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH283.t1='w'"
+    },
+    {
+      "formula": "MATH286",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH286.t1='w'"
+    },
+    {
+      "formula": "MATH288",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH288.t1='w', MATH288.t2='w', MATH288.t3='w', MATH288.t4='w', MATH288.t5='w'"
+    },
+    {
+      "formula": "MATH291",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH291.t1='w'"
+    },
+    {
+      "formula": "MATH295",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH295.t1='L', MATH295.t2='in Case D', MATH295.t3='w', MATH295.t4='in Case C', MATH295.t5='L'"
+    },
+    {
+      "formula": "MATH295",
+      "kind": "formula_structure",
+      "detail": "piecewise definition; needs a cases node"
+    },
+    {
+      "formula": "MATH337",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH337.t1='st', MATH337.t2='with', MATH337.t3='with'"
+    },
+    {
+      "formula": "MATH374",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH374.t1='and hence'"
+    },
+    {
+      "formula": "MATH388",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH388.t1='gp', MATH388.t2='gp'"
+    },
+    {
+      "formula": "MATH396",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH396.t1='L'"
+    },
+    {
+      "formula": "MATH398",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH398.t1='L', MATH398.t2='(Case D)', MATH398.t3='L', MATH398.t4='(Case C)', MATH398.t5='L', MATH398.t6='L', MATH398.t7='L', MATH398.t8='L'"
+    },
+    {
+      "formula": "MATH399",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH399.t1='L'"
+    },
+    {
+      "formula": "MATH400",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH400.t1='L', MATH400.t2='w'"
+    },
+    {
+      "formula": "MATH402",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH402.t1='w'"
+    },
+    {
+      "formula": "MATH403",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH403.t1='w', MATH403.t2='w'"
+    },
+    {
+      "formula": "MATH406",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH406.t1='w', MATH406.t2='w', MATH406.t3='w', MATH406.t4='w'"
+    },
+    {
+      "formula": "MATH410",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH410.t1='L'"
+    },
+    {
+      "formula": "MATH412",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH412.t1='L', MATH412.t2='L', MATH412.t3='L'"
+    },
+    {
+      "formula": "MATH413",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH413.t1='L', MATH413.t2='L', MATH413.t3='L', MATH413.t4='L', MATH413.t5='L'"
+    },
+    {
+      "formula": "MATH417",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH417.t1='L'"
+    },
+    {
+      "formula": "MATH418",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH418.t1='L', MATH418.t2='L', MATH418.t3='L'"
+    },
+    {
+      "formula": "MATH425",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH425.t1='L'"
+    },
+    {
+      "formula": "MATH438",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH438.t1='(Case D)', MATH438.t2='(Case C)'"
+    },
+    {
+      "formula": "MATH442",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH442.t1='L'"
+    },
+    {
+      "formula": "MATH445",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH445.t1='L'"
+    },
+    {
+      "formula": "MATH447",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH447.t1='L'"
+    },
+    {
+      "formula": "MATH448",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH448.t1='gp', MATH448.t2='int'"
+    },
+    {
+      "formula": "MATH449",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH449.t1='gp'"
+    },
+    {
+      "formula": "MATH461",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH461.t1='w'"
+    },
+    {
+      "formula": "MATH463",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH463.t1='w'"
+    },
+    {
+      "formula": "MATH464",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH464.t1='int'"
+    },
+    {
+      "formula": "MATH475",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH475.t1='st'"
+    },
+    {
+      "formula": "MATH508",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH508.t1='st'"
+    },
+    {
+      "formula": "MATH593",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH593.t1='gp', MATH593.t2='int'"
+    },
+    {
+      "formula": "MATH611",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH611.t1='L'"
+    },
+    {
+      "formula": "MATH617",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH617.t1='L'"
+    },
+    {
+      "formula": "MATH618",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH618.t1='L'"
+    },
+    {
+      "formula": "MATH635",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH635.t1='L'"
+    },
+    {
+      "formula": "MATH638",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH638.t1='L'"
+    },
+    {
+      "formula": "MATH639",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH639.t1='L', MATH639.t2='L', MATH639.t3='L'"
+    },
+    {
+      "formula": "MATH640",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH640.t1='L'"
+    },
+    {
+      "formula": "MATH644",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH644.t1='L', MATH644.t2='L', MATH644.t3='L', MATH644.t4='L'"
+    },
+    {
+      "formula": "MATH645",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH645.t1='L', MATH645.t2='L'"
+    },
+    {
+      "formula": "MATH646",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH646.t1='L', MATH646.t2='L', MATH646.t3='L'"
+    },
+    {
+      "formula": "MATH648",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH648.t1='L'"
+    },
+    {
+      "formula": "MATH676",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH676.t1='L'"
+    },
+    {
+      "formula": "MATH678",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH678.t1='L'"
+    },
+    {
+      "formula": "MATH679",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH679.t1='L', MATH679.t2='L'"
+    },
+    {
+      "formula": "MATH681",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH681.t1='L'"
+    },
+    {
+      "formula": "MATH683",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH683.t1='L'"
+    },
+    {
+      "formula": "MATH686",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH686.t1='L'"
+    },
+    {
+      "formula": "MATH733",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH733.t1='L'"
+    },
+    {
+      "formula": "MATH754",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH754.t1='w'"
+    }
+  ]
+}

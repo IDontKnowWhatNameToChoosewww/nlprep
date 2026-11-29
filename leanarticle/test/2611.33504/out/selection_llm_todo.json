@@ -1,0 +1,1617 @@
+{
+ "items": [
+  {
+   "id": "05e3b75deaea3ba2",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "cor:product-spheres",
+   "sid": "s25",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s24",
+     "s25",
+     "s26"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "a41e0dc531fbc29b",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "cor:product-spheres",
+   "sid": "s26",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s24",
+     "s25",
+     "s26"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "482d3d57363e21b5",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "thm:circle-tori",
+   "sid": "s30",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s30",
+     "s31",
+     "s32",
+     "s33",
+     "s34",
+     "s35",
+     "s36",
+     "s37",
+     "s38"
+    ],
+    "item_sids": [
+     "s31",
+     "s32",
+     "s33",
+     "s34",
+     "s35",
+     "s36",
+     "s37",
+     "s38"
+    ],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "8a55c7d9e28225b9",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "thm:exactness",
+   "sid": "s41",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s41",
+     "s42"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "ba69a169f454faca",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "thm:exactness",
+   "sid": "s42",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s41",
+     "s42"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "e08027fb46e2a1e5",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "thm:koranyi-rigidity",
+   "sid": "s48",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s46",
+     "s47",
+     "s48",
+     "s49",
+     "s50",
+     "s51"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "0ae6ce54d8fbcaa6",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "thm:koranyi-rigidity",
+   "sid": "s49",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s46",
+     "s47",
+     "s48",
+     "s49",
+     "s50",
+     "s51"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "826ea246ab60bfe5",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "thm:koranyi-rigidity",
+   "sid": "s50",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s46",
+     "s47",
+     "s48",
+     "s49",
+     "s50",
+     "s51"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "221c8af234fd2d6a",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "thm:koranyi-rigidity",
+   "sid": "s51",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s46",
+     "s47",
+     "s48",
+     "s49",
+     "s50",
+     "s51"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "bbabd420b8cf94fc",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "lem:criterion",
+   "sid": "s68",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s67",
+     "s68",
+     "s69"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "4e7ef3eca8fcc5be",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "lem:criterion",
+   "sid": "s69",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s67",
+     "s68",
+     "s69"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "25e220f9bb1b5f59",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "prop:heisenberg",
+   "sid": "s192",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s191",
+     "s192",
+     "s193",
+     "s194",
+     "s195",
+     "s196"
+    ],
+    "item_sids": [
+     "s193",
+     "s194",
+     "s195",
+     "s196"
+    ],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "513f957b70072256",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "prop:deformation-obstructions",
+   "sid": "s274",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s273",
+     "s274",
+     "s275",
+     "s276",
+     "s277",
+     "s278",
+     "s279",
+     "s280",
+     "s281",
+     "s282",
+     "s283"
+    ],
+    "item_sids": [
+     "s276",
+     "s277",
+     "s278",
+     "s279",
+     "s280",
+     "s281",
+     "s282",
+     "s283"
+    ],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "5ab43bcf49a2ad8c",
+   "kind": "role",
+   "paper": "2611.33504",
+   "unit": "prop:deformation-obstructions",
+   "sid": "s275",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s273",
+     "s274",
+     "s275",
+     "s276",
+     "s277",
+     "s278",
+     "s279",
+     "s280",
+     "s281",
+     "s282",
+     "s283"
+    ],
+    "item_sids": [
+     "s276",
+     "s277",
+     "s278",
+     "s279",
+     "s280",
+     "s281",
+     "s282",
+     "s283"
+    ],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "4b88b91abbb10ef4",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "thm:main",
+   "sid": "s9",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s22"
+    ],
+    "candidate": "s9"
+   },
+   "answer": null
+  },
+  {
+   "id": "d7f2f5e3014d2c3c",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "thm:main",
+   "sid": "s21",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s22"
+    ],
+    "candidate": "s21"
+   },
+   "answer": null
+  },
+  {
+   "id": "8fcedaddc0d82bfa",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "cor:product-spheres",
+   "sid": "s9",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s24",
+     "s25",
+     "s26"
+    ],
+    "candidate": "s9"
+   },
+   "answer": null
+  },
+  {
+   "id": "4401ff40132160da",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "cor:product-spheres",
+   "sid": "s21",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s24",
+     "s25",
+     "s26"
+    ],
+    "candidate": "s21"
+   },
+   "answer": null
+  },
+  {
+   "id": "229b61d03b49258f",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "thm:circle-tori",
+   "sid": "s9",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s30"
+    ],
+    "candidate": "s9"
+   },
+   "answer": null
+  },
+  {
+   "id": "d975e557599724dc",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "thm:circle-tori",
+   "sid": "s21",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s30"
+    ],
+    "candidate": "s21"
+   },
+   "answer": null
+  },
+  {
+   "id": "c40469cd863c03b7",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "thm:exactness",
+   "sid": "s9",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s41",
+     "s42"
+    ],
+    "candidate": "s9"
+   },
+   "answer": null
+  },
+  {
+   "id": "4d174abffa69a862",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "thm:exactness",
+   "sid": "s21",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s41",
+     "s42"
+    ],
+    "candidate": "s21"
+   },
+   "answer": null
+  },
+  {
+   "id": "567772eb88f053a2",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "thm:koranyi-rigidity",
+   "sid": "s9",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s46",
+     "s47",
+     "s48",
+     "s49",
+     "s50",
+     "s51"
+    ],
+    "candidate": "s9"
+   },
+   "answer": null
+  },
+  {
+   "id": "8dc44c8effe2593c",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "thm:koranyi-rigidity",
+   "sid": "s21",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s46",
+     "s47",
+     "s48",
+     "s49",
+     "s50",
+     "s51"
+    ],
+    "candidate": "s21"
+   },
+   "answer": null
+  },
+  {
+   "id": "016674a28a3797be",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "conjecture#17",
+   "sid": "s9",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s54"
+    ],
+    "candidate": "s9"
+   },
+   "answer": null
+  },
+  {
+   "id": "f094c4698167401b",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "conjecture#17",
+   "sid": "s21",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s54"
+    ],
+    "candidate": "s21"
+   },
+   "answer": null
+  },
+  {
+   "id": "7abf9b727f57b2c5",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "lem:criterion",
+   "sid": "s64",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s67",
+     "s68",
+     "s69"
+    ],
+    "candidate": "s64"
+   },
+   "answer": null
+  },
+  {
+   "id": "f0c5599a65343160",
+   "kind": "context",
+   "paper": "2611.33504",
+   "unit": "prop:heisenberg",
+   "sid": "s64",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s191",
+     "s192"
+    ],
+    "candidate": "s64"
+   },
+   "answer": null
+  },
+  {
+   "id": "6b35ea92ae097c08",
+   "kind": "convention_scope",
+   "paper": "2611.33504",
+   "unit": "prose#22",
+   "sid": "s64",
+   "question": "How far does this convention apply? from-here means the rest of this section, not the whole paper.",
+   "options": [
+    "paper",
+    "section",
+    "from-here",
+    "abstain"
+   ],
+   "evidence": {
+    "sentence": "s64"
+   },
+   "answer": null
+  },
+  {
+   "id": "0d2f57d08800dc1b",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#1",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "section": "",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "b878609be10b115b",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#3",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s11",
+     "s12",
+     "s13",
+     "s14",
+     "s15"
+    ],
+    "section": "Introduction",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "c6b9d5522b35cbeb",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#4",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s16",
+     "s17"
+    ],
+    "section": "Introduction",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "b98fd2dea3b950b9",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#5",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s18",
+     "s19"
+    ],
+    "section": "Introduction",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "1330c3c2391956fd",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#8",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s23"
+    ],
+    "section": "Introduction",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "875dd171e2e2532e",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#10",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s27",
+     "s28",
+     "s29"
+    ],
+    "section": "Introduction",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "3f5eb4cb3b8590ae",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#12",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s39",
+     "s40"
+    ],
+    "section": "Introduction",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "635f25eecaa6b477",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#14",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s43",
+     "s44",
+     "s45"
+    ],
+    "section": "Introduction",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "9abeee36e8a04364",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#16",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s52",
+     "s53"
+    ],
+    "section": "Introduction",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "73cf3ae888d457fa",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#18",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s55",
+     "s56"
+    ],
+    "section": "Introduction",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "20d4d500f6a76e35",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#19",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s57",
+     "s58",
+     "s59"
+    ],
+    "section": "Introduction",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "826fed0ba8698f52",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#20",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s60",
+     "s61",
+     "s62",
+     "s63"
+    ],
+    "section": "Introduction",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "c0a60144255d57f8",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#23",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s66"
+    ],
+    "section": "Proofs and geometric consequences",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "4c15ae44e9531f1a",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#26",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s76",
+     "s77"
+    ],
+    "section": "Proofs and geometric consequences",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "a71dc11f12b23831",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#30",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s101",
+     "s102"
+    ],
+    "section": "Proofs and geometric consequences > The Whitney sphere",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "cc47f4f8ea56d843",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#31",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s103",
+     "s104",
+     "s105"
+    ],
+    "section": "Proofs and geometric consequences > The Whitney sphere",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "6b4ad325413b8974",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#32",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s106",
+     "s107",
+     "s108",
+     "s109",
+     "s110"
+    ],
+    "section": "Proofs and geometric consequences > The Whitney sphere",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "bb969735ea1cb8d5",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#33",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s111",
+     "s112"
+    ],
+    "section": "Proofs and geometric consequences > The Whitney sphere",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "2fcb1af73159621e",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#34",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s113"
+    ],
+    "section": "Proofs and geometric consequences > The Whitney sphere",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "bd74978c3d537d92",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#35",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s114"
+    ],
+    "section": "Proofs and geometric consequences > The Whitney sphere",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "a931d90a3778d762",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#38",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s133",
+     "s134",
+     "s135"
+    ],
+    "section": "Proofs and geometric consequences > Products of Whitney spheres",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "9e578cf133368fd2",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#39",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s136",
+     "s137"
+    ],
+    "section": "Proofs and geometric consequences > Products of Whitney spheres",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "d10d7e2b8baa4c35",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#44",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s189"
+    ],
+    "section": "Proofs and geometric consequences > Legendrian lifts, integral identities and rigidity",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "aff728592d68fd2f",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#45",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s190"
+    ],
+    "section": "Proofs and geometric consequences > Legendrian lifts, integral identities and rigidity",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "8ccfcea15e825090",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#49",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s253"
+    ],
+    "section": "Proofs and geometric consequences > Legendrian lifts, integral identities and rigidity",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "39f171b8011f1ba9",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#50",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s254",
+     "s255",
+     "s256"
+    ],
+    "section": "Proofs and geometric consequences > Legendrian lifts, integral identities and rigidity",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "3e228833f223c043",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#51",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s257"
+    ],
+    "section": "Proofs and geometric consequences > Legendrian lifts, integral identities and rigidity",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "53e08796f1c2b48b",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#52",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s258",
+     "s259",
+     "s260",
+     "s261"
+    ],
+    "section": "Proofs and geometric consequences > Legendrian lifts, integral identities and rigidity",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "20821f3e665eec53",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#55",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s267",
+     "s268"
+    ],
+    "section": "Exact deformations and Hamiltonian isotopy",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "102780e216341618",
+   "kind": "paragraph",
+   "paper": "2611.33504",
+   "unit": "prose#56",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s269",
+     "s270",
+     "s271",
+     "s272"
+    ],
+    "section": "Exact deformations and Hamiltonian isotopy",
+    "n_sentences": 4
+   },
+   "answer": null
+  }
+ ]
+}

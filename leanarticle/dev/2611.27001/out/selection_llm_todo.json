@@ -1,0 +1,1354 @@
+{
+ "items": [
+  {
+   "id": "57cd4c14c4a4d332",
+   "kind": "role",
+   "paper": "2611.27001",
+   "unit": "theorem#30",
+   "sid": "s66",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s66"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "3f4ecbd321836400",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#1",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s1"
+    ],
+    "section": "",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "c5091a4d09bfffdc",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#2",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s2"
+    ],
+    "section": "",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "68d08b26d10863da",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#3",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s3"
+    ],
+    "section": "",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "cac5db033fe4d57e",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#4",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "section": "",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "f706975628c26c91",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#5",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s7"
+    ],
+    "section": "",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "172d21780dadfbee",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#6",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s8",
+     "s9",
+     "s10",
+     "s11"
+    ],
+    "section": "",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "0d377119466ea717",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#7",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s12",
+     "s13",
+     "s14"
+    ],
+    "section": "",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "02c6456cc68af442",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#8",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s15",
+     "s16"
+    ],
+    "section": "",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "8154534fa624ba04",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#9",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s17",
+     "s18"
+    ],
+    "section": "Background and Aim",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "bd5a4aff34772db5",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#10",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s19",
+     "s20",
+     "s21",
+     "s22",
+     "s23"
+    ],
+    "section": "Background and Aim",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "2331b7742cdafc45",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#11",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s24",
+     "s25",
+     "s26"
+    ],
+    "section": "Background and Aim",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "690c8ed85451402e",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#12",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s27",
+     "s28",
+     "s29"
+    ],
+    "section": "Background and Aim",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "a6ff940fb375d43d",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#13",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s30",
+     "s31"
+    ],
+    "section": "Background and Aim",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "68e786a6b60bbbb7",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#15",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s32"
+    ],
+    "section": "Semantic Gap: What Did We Formalize?",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "96368a111314f149",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#16",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s33",
+     "s34"
+    ],
+    "section": "Semantic Gap: What Did We Formalize?",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "2ee25683938bea22",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#17",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s35",
+     "s36",
+     "s37",
+     "s38",
+     "s39"
+    ],
+    "section": "Semantic Gap: What Did We Formalize?",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "38b7aaa2b5d7a7a6",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#18",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s40",
+     "s41",
+     "s42"
+    ],
+    "section": "Semantic Gap: What Did We Formalize?",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "05c3d7de4808ef66",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#19",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s43"
+    ],
+    "section": "Semantic Gap: What Did We Formalize?",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "ae29265e8118675c",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#21",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s44"
+    ],
+    "section": "Versioning: Maintaining Trust",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "0733a5caac0fb7d4",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#22",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s45",
+     "s46",
+     "s47",
+     "s48"
+    ],
+    "section": "Versioning: Maintaining Trust",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "eb5b0abdf2d40df2",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#23",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s49",
+     "s50",
+     "s51"
+    ],
+    "section": "Versioning: Maintaining Trust",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "08909bd05726ed1a",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#24",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s52",
+     "s53"
+    ],
+    "section": "Versioning: Maintaining Trust",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "3553c859c59616f0",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#25/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s54",
+     "s55",
+     "s56"
+    ],
+    "section": "Versioning: Maintaining Trust",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "feaf06e690d727b9",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#26/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s57",
+     "s58"
+    ],
+    "section": "Versioning: Maintaining Trust",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "2fbdec7b9b601700",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#27",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s59",
+     "s60",
+     "s61",
+     "s62"
+    ],
+    "section": "Versioning: Maintaining Trust",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "8773f788a0b37ec4",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#29",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s63",
+     "s64",
+     "s65"
+    ],
+    "section": "Moonshine: A Case Study",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "7d9cce8fd446ff7b",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#31",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s67"
+    ],
+    "section": "Moonshine: A Case Study",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "b9f52d9b5a0c0aa5",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#32",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s68",
+     "s69"
+    ],
+    "section": "Moonshine: A Case Study",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "576dec4cd9879e1c",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#33",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s70",
+     "s71"
+    ],
+    "section": "Moonshine: A Case Study",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "92d2fc796a3a097b",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#34",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s72"
+    ],
+    "section": "Moonshine: A Case Study",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "9d98f8a070cdbc08",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#35",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s73",
+     "s74",
+     "s75",
+     "s76",
+     "s77",
+     "s78"
+    ],
+    "section": "Moonshine: A Case Study > Semantic Gap: What Did We Formalize?",
+    "n_sentences": 6
+   },
+   "answer": null
+  },
+  {
+   "id": "ebf2f451b1a319e7",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#36",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s79",
+     "s80",
+     "s81",
+     "s82",
+     "s83"
+    ],
+    "section": "Moonshine: A Case Study > Semantic Gap: What Did We Formalize?",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "cf3667a98c824bff",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#37",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s84",
+     "s85",
+     "s86",
+     "s87"
+    ],
+    "section": "Moonshine: A Case Study > Building a Bridge Between Repositories",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "2b6748cc45bcf4de",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#38",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s88",
+     "s89"
+    ],
+    "section": "Moonshine: A Case Study > Building a Bridge Between Repositories",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "a7573c7620aa2b9e",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#39",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s90",
+     "s91"
+    ],
+    "section": "Moonshine: A Case Study > Versioning: Maintaining Trust",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "bda2b54bb8fcc6cd",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#40/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s92",
+     "s93",
+     "s94",
+     "s95"
+    ],
+    "section": "Moonshine: A Case Study > Versioning: Maintaining Trust",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "0b25241f03a03ce9",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#41/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s96",
+     "s97"
+    ],
+    "section": "Moonshine: A Case Study > Versioning: Maintaining Trust",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "22fe729e6434e682",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#42",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s98",
+     "s99",
+     "s100",
+     "s101"
+    ],
+    "section": "Moonshine: A Case Study > Versioning: Maintaining Trust",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "38d4a6982000a945",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#44",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s102",
+     "s103",
+     "s104"
+    ],
+    "section": "Conclusions: What Remains After Proof Abundance",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "2f1b0b47e217edd8",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#45",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s105",
+     "s106",
+     "s107",
+     "s108"
+    ],
+    "section": "Conclusions: What Remains After Proof Abundance",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "fbf9ab97b6e75055",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#46",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s109"
+    ],
+    "section": "Conclusions: What Remains After Proof Abundance",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "f8bc3d2eaa2204a2",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#48",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s110",
+     "s111",
+     "s112",
+     "s113",
+     "s114",
+     "s115",
+     "s116",
+     "s117",
+     "s118"
+    ],
+    "section": "Conclusions: What Remains After Proof Abundance > The Bottleneck Is the Maintainer, Not the Prover",
+    "n_sentences": 9
+   },
+   "answer": null
+  },
+  {
+   "id": "c644828143741b68",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#49",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s119"
+    ],
+    "section": "Conclusions: What Remains After Proof Abundance > The Bottleneck Is the Maintainer, Not the Prover",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "b882c2c7f6c8b7fe",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#51",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s120",
+     "s121",
+     "s122",
+     "s123",
+     "s124",
+     "s125"
+    ],
+    "section": "Conclusions: What Remains After Proof Abundance > A Version Bump Is Not a Semantic Repair",
+    "n_sentences": 6
+   },
+   "answer": null
+  },
+  {
+   "id": "434ad5b4c990d5e7",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#53",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s126",
+     "s127",
+     "s128"
+    ],
+    "section": "Conclusions: What Remains After Proof Abundance > Reliable Reuse Comes Before Public Mathematics",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "613309419436fe40",
+   "kind": "paragraph",
+   "paper": "2611.27001",
+   "unit": "prose#54",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s129",
+     "s130"
+    ],
+    "section": "Acknowledgements",
+    "n_sentences": 2
+   },
+   "answer": null
+  }
+ ]
+}

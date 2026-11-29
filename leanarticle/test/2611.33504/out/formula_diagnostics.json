@@ -1,0 +1,21 @@
+{
+  "scope": "downstream",
+  "blocks_splitting": false,
+  "items": [
+    {
+      "formula": "MATH119",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH119.t1='for every tangent vector'"
+    },
+    {
+      "formula": "MATH137",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH137.t1='equivalently'"
+    },
+    {
+      "formula": "MATH243",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH243.t1='as'"
+    }
+  ]
+}

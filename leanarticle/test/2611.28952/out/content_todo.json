@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "environment": "table",
+      "kind": "float",
+      "offset": 51554,
+      "previews": [
+        "The number of sequences $s\\in\\{-1,1\\}^{m-1}$ with $\\deg D_s=k$, for $k\\le7$. The eigenvalue zero of $T_m(u)$ then has multiplicity $m-2k$."
+      ],
+      "raw": "\\begin{table}[H]\n\\centering\n\\small\n\\begin{tabular}{rrrrrrrrr}\n\\toprule\n$\\deg D_s$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\\\n\\midrule\n$m=15$ & 8 & 8 & 24 & 0 & 126 & 520 & 3794 & 11904\\\\\n$m=31$ & 16 & 16 & 48 & 0 & 128 & 16 & 48 & 32\\\\\n$m=63$ & 32 & 32 & 96 & 0 & & & & \\\\\n\\bottomrule\n\\end{tabular}\n\\caption{The number of sequences $s\\in\\{-1,1\\}^{m-1}$ with $\\deg D_s=k$, for $k\\le7$. The eigenvalue zero of $T_m(u)$ then has multiplicity $m-2k$.}\\label{tab:deg}\n\\end{table}",
+      "reason": "layout_not_parsed",
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content1",
+      "anchor_ref": "REF1",
+      "anchor_sids": [
+        "s303"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#85"
+      ],
+      "preview_sentence_ids": [
+        "s351",
+        "s352"
+      ]
+    }
+  ]
+}

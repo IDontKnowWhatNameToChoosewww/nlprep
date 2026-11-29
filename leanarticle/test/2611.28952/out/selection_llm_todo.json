@@ -1,0 +1,2477 @@
+{
+ "items": [
+  {
+   "id": "4d7895f47f63ae8f",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "thm:main",
+   "sid": "s34",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s34",
+     "s35"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "02bad570eac5674a",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "cor:sizes",
+   "sid": "s40",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s40",
+     "s41"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "a65551d1050647a4",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "cor:sizes",
+   "sid": "s41",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s40",
+     "s41"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "c529b5ac3ef8b8a3",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "cor:count",
+   "sid": "s51",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s50",
+     "s51",
+     "s52"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "7a501da6cc2f76a5",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "cor:count",
+   "sid": "s52",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s50",
+     "s51",
+     "s52"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "1419d53bb5d3c82c",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "thm:mod4",
+   "sid": "s57",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s56",
+     "s57",
+     "s58"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "b1e1b218b3c6178b",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "thm:mod4",
+   "sid": "s58",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s56",
+     "s57",
+     "s58"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "63083f763b6e6b46",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "lem:fold",
+   "sid": "s108",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s107",
+     "s108"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "864a5d50ca50622c",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "lem:mod2",
+   "sid": "s119",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s118",
+     "s119",
+     "s120"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "2d6b479e2be144b6",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "lem:mod2",
+   "sid": "s120",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s118",
+     "s119",
+     "s120"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "94cf6eeb2fe70e1a",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "prop:bound",
+   "sid": "s272",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s271",
+     "s272"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "cfa788d00920ad77",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "prop:deg1",
+   "sid": "s284",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s283",
+     "s284",
+     "s285",
+     "s286"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "abdf7d65492a2ad9",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "prop:deg1",
+   "sid": "s285",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s283",
+     "s284",
+     "s285",
+     "s286"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "5136bc5735e10af6",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "prop:deg1",
+   "sid": "s286",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s283",
+     "s284",
+     "s285",
+     "s286"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "bd238c295382b813",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "conj:deg3",
+   "sid": "s309",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s308",
+     "s309",
+     "s310"
+    ],
+    "item_sids": [],
+    "purpose": "open",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "0bc4918aa4534603",
+   "kind": "role",
+   "paper": "2611.28952",
+   "unit": "conj:deg3",
+   "sid": "s310",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s308",
+     "s309",
+     "s310"
+    ],
+    "item_sids": [],
+    "purpose": "open",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "987b66bcc7238b22",
+   "kind": "context",
+   "paper": "2611.28952",
+   "unit": "thm:main",
+   "sid": "s12",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s34",
+     "s35"
+    ],
+    "candidate": "s12"
+   },
+   "answer": null
+  },
+  {
+   "id": "35d7c68f56a11216",
+   "kind": "context",
+   "paper": "2611.28952",
+   "unit": "thm:main",
+   "sid": "s27",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s34",
+     "s35"
+    ],
+    "candidate": "s27"
+   },
+   "answer": null
+  },
+  {
+   "id": "b72d9c64659cd1c8",
+   "kind": "context",
+   "paper": "2611.28952",
+   "unit": "cor:sizes",
+   "sid": "s12",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s40",
+     "s41"
+    ],
+    "candidate": "s12"
+   },
+   "answer": null
+  },
+  {
+   "id": "25e9131eba49c3eb",
+   "kind": "context",
+   "paper": "2611.28952",
+   "unit": "cor:sizes",
+   "sid": "s27",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s40",
+     "s41"
+    ],
+    "candidate": "s27"
+   },
+   "answer": null
+  },
+  {
+   "id": "1cec13592c8f5a7a",
+   "kind": "context",
+   "paper": "2611.28952",
+   "unit": "cor:count",
+   "sid": "s12",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s50",
+     "s51",
+     "s52"
+    ],
+    "candidate": "s12"
+   },
+   "answer": null
+  },
+  {
+   "id": "481133e3324cbaac",
+   "kind": "context",
+   "paper": "2611.28952",
+   "unit": "cor:count",
+   "sid": "s27",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s50",
+     "s51",
+     "s52"
+    ],
+    "candidate": "s27"
+   },
+   "answer": null
+  },
+  {
+   "id": "0c83752e91697678",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#1",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s1"
+    ],
+    "section": "",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "337c44322915fb53",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#2",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s2",
+     "s3",
+     "s4",
+     "s5",
+     "s6",
+     "s7",
+     "s8",
+     "s9",
+     "s10",
+     "s11"
+    ],
+    "section": "",
+    "n_sentences": 10
+   },
+   "answer": null
+  },
+  {
+   "id": "3c75a52b75e2605c",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#4",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s15",
+     "s16",
+     "s17",
+     "s18",
+     "s19",
+     "s20"
+    ],
+    "section": "Introduction > The classification",
+    "n_sentences": 6
+   },
+   "answer": null
+  },
+  {
+   "id": "ec9e74d99c8ee263",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#5",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s21",
+     "s22",
+     "s23"
+    ],
+    "section": "Introduction > The classification",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "92ad8045b7f5fd45",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#6",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s24",
+     "s25"
+    ],
+    "section": "Introduction > The classification",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "346beefe83438df7",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#8",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s33"
+    ],
+    "section": "Introduction > The classification",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "25d2c28900b792b3",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#10",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s36",
+     "s37",
+     "s38",
+     "s39"
+    ],
+    "section": "Introduction > The classification",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "1413b530141ab0d1",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#12",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s42",
+     "s43"
+    ],
+    "section": "Introduction > The classification",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "b21bb51d299c372b",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#14",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s46",
+     "s47"
+    ],
+    "section": "Introduction > The classification",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "52b078de61057a3c",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#15",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s48",
+     "s49"
+    ],
+    "section": "Introduction > The classification",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "802b1645ae7c4852",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#17",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s53"
+    ],
+    "section": "Introduction > The classification",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "25bc5a09bf82428a",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#18",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s54",
+     "s55"
+    ],
+    "section": "Introduction > Rigidity modulo powers of two",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "368d27cfeb240aef",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#20",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s59",
+     "s60"
+    ],
+    "section": "Introduction > Rigidity modulo powers of two",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "5f8fb4ad6c523a96",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#22",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s66"
+    ],
+    "section": "Introduction > Rigidity modulo powers of two",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "f9ee0ddcc41e20d2",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#24",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s73",
+     "s74",
+     "s75"
+    ],
+    "section": "Introduction > Overview of the proof",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "22897877788fdcbd",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#25",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s76",
+     "s77",
+     "s78",
+     "s79"
+    ],
+    "section": "Introduction > Overview of the proof",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "7061a200c514f9a8",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#26",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s80",
+     "s81",
+     "s82",
+     "s83"
+    ],
+    "section": "Introduction > Overview of the proof",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "88651afb7e6eb2fc",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#27",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s84",
+     "s85"
+    ],
+    "section": "Introduction > Overview of the proof",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "15a20aabd2e4566e",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#28",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s86"
+    ],
+    "section": "Introduction > Overview of the proof",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "0bfccab820e047cb",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#29",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s87",
+     "s88",
+     "s89",
+     "s90",
+     "s91",
+     "s92"
+    ],
+    "section": "Introduction > Relation to previous work",
+    "n_sentences": 6
+   },
+   "answer": null
+  },
+  {
+   "id": "9021391698721ab7",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#30",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s93",
+     "s94"
+    ],
+    "section": "Introduction > Relation to previous work",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "708bfcddc17f9d8c",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#31",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s95",
+     "s96",
+     "s97",
+     "s98"
+    ],
+    "section": "Introduction > The eigenvalue zero in Corless's family",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "ca548c07aa018511",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#33",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s99",
+     "s100",
+     "s101",
+     "s102",
+     "s103",
+     "s104"
+    ],
+    "section": "Preliminaries > Continuants",
+    "n_sentences": 6
+   },
+   "answer": null
+  },
+  {
+   "id": "eb3fc03ed26978b7",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#34",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s105"
+    ],
+    "section": "Preliminaries > Continuants",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "98d6784dc9b9d518",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#35",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s106"
+    ],
+    "section": "Preliminaries > Folding",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "68b1978d1f39e0e1",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#39",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s117"
+    ],
+    "section": "Preliminaries > The situation modulo 2",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "c53d93f8c71de002",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#41",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s121",
+     "s122",
+     "s123"
+    ],
+    "section": "Preliminaries > The situation modulo 2",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "e26faf44a64b9542",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#43",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s138"
+    ],
+    "section": "Preliminaries > Transversality",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "8172e41958757532",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#46",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s155",
+     "s156",
+     "s157"
+    ],
+    "section": "Preliminaries > Transversality",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "d99b78422afbff50",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#48",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s158",
+     "s159",
+     "s160"
+    ],
+    "section": "Proofs of the main results > Proof of Theorem thm:mod4",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "c582829603fdb161",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#49",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s161",
+     "s162",
+     "s163",
+     "s164"
+    ],
+    "section": "Proofs of the main results > Proof of Theorem thm:mod4",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "59a0ca27b7dd1936",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#50",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s165"
+    ],
+    "section": "Proofs of the main results > Proof of Theorem thm:mod4",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "10aa3fe87dd9a80f",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#51",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s166",
+     "s167"
+    ],
+    "section": "Proofs of the main results > Proof of Theorem thm:mod4",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "cb46cd75cbf6197d",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#52",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s168",
+     "s169",
+     "s170"
+    ],
+    "section": "Proofs of the main results > Proof of Theorem thm:mod4",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "d7ad8311755a724b",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#53",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s171"
+    ],
+    "section": "Proofs of the main results > Proof of Theorem thm:mod4",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "548fddd4ecc8c1ca",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#54",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s172",
+     "s173",
+     "s174"
+    ],
+    "section": "Proofs of the main results > Proof of Theorem thm:mod4",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "7b0fa14b5319fb74",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#55",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s175",
+     "s176",
+     "s177",
+     "s178",
+     "s179",
+     "s180",
+     "s181",
+     "s182",
+     "s183"
+    ],
+    "section": "Proofs of the main results > Proof of Theorem thm:mod4",
+    "n_sentences": 9
+   },
+   "answer": null
+  },
+  {
+   "id": "b809bee82852438d",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#56",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s184",
+     "s185",
+     "s186",
+     "s187",
+     "s188",
+     "s189",
+     "s190"
+    ],
+    "section": "Proofs of the main results > Proof of Theorem thm:mod4",
+    "n_sentences": 7
+   },
+   "answer": null
+  },
+  {
+   "id": "b2f10089dae9e4ec",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#61",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s208",
+     "s209",
+     "s210",
+     "s211"
+    ],
+    "section": "Proofs of the main results > Proof of Corollary cor:power",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "b9903734c024e2f1",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#62",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s212",
+     "s213",
+     "s214",
+     "s215",
+     "s216"
+    ],
+    "section": "Proofs of the main results > Proof of Corollary cor:power",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "5da503777d72bd57",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#63",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s217",
+     "s218",
+     "s219",
+     "s220",
+     "s221",
+     "s222",
+     "s223",
+     "s224",
+     "s225"
+    ],
+    "section": "Proofs of the main results > Proof of Corollary cor:power",
+    "n_sentences": 9
+   },
+   "answer": null
+  },
+  {
+   "id": "8845561e8f766f29",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#64",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s226",
+     "s227"
+    ],
+    "section": "Proofs of the main results > The resolvent, and the role of the population",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "920269f881343841",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#69",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s239",
+     "s240",
+     "s241",
+     "s242",
+     "s243"
+    ],
+    "section": "Two appearances of folds in the literature > The test matrices of Liu",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "81d20d66051eeffd",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#70",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s244"
+    ],
+    "section": "Two appearances of folds in the literature > The test matrices of Liu",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "d8c5a32b8797d163",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#71",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s245",
+     "s246",
+     "s247",
+     "s248",
+     "s249"
+    ],
+    "section": "Two appearances of folds in the literature > Exceptional points",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "128965a9006f33b2",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#74",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s256",
+     "s257",
+     "s258",
+     "s259"
+    ],
+    "section": "Two appearances of folds in the literature > Exceptional points",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "fccb0285b728d56d",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#75",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s260",
+     "s261",
+     "s262",
+     "s263"
+    ],
+    "section": "Two appearances of folds in the literature > Exceptional points",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "dabe2c049cadd288",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#77",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s264",
+     "s265",
+     "s266",
+     "s267"
+    ],
+    "section": "The eigenvalue zero in Corless's family",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "5fcf6ad9a2a92018",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#78",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s268",
+     "s269",
+     "s270"
+    ],
+    "section": "The eigenvalue zero in Corless's family",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "a995bc3d96705887",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#81",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s280",
+     "s281",
+     "s282"
+    ],
+    "section": "The eigenvalue zero in Corless's family",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "9797f01189dbe252",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#84",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s301",
+     "s302"
+    ],
+    "section": "The eigenvalue zero in Corless's family",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "3fcf1da887988edf",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#86",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s304",
+     "s305",
+     "s306",
+     "s307"
+    ],
+    "section": "The eigenvalue zero in Corless's family",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "3fa527f73c1e9fbe",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#89",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s321"
+    ],
+    "section": "The eigenvalue zero in Corless's family",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "7c3f0e76cea96963",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#91",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s322",
+     "s323",
+     "s324",
+     "s325"
+    ],
+    "section": "Formal verification and computations",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "249ebeec83e0e1ed",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#92",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s326",
+     "s327"
+    ],
+    "section": "Formal verification and computations",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "277b204c020235d3",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#93",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s328",
+     "s329"
+    ],
+    "section": "Formal verification and computations",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "d8967a2299439d34",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#94",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s330",
+     "s331"
+    ],
+    "section": "Formal verification and computations",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "c2bd0113b0118fd5",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#95",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s332"
+    ],
+    "section": "Formal verification and computations",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "b0ee189bf2555274",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#96",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s333",
+     "s334",
+     "s335"
+    ],
+    "section": "Formal verification and computations",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "2b8274f346ff236b",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#97",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s336",
+     "s337",
+     "s338"
+    ],
+    "section": "Formal verification and computations",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "05cad74bb391f411",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#98",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s339"
+    ],
+    "section": "Some questions",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "bbfd4632b2bd1963",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#99/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s340",
+     "s341"
+    ],
+    "section": "Some questions",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "80bf8681460789e7",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#100/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s342",
+     "s343"
+    ],
+    "section": "Some questions",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "47740ea26a841662",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#101/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s344",
+     "s345"
+    ],
+    "section": "Some questions",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "d8caaafe7300312e",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#102",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s346"
+    ],
+    "section": "Some questions > Acknowledgements",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "ec64fac2559b4ed2",
+   "kind": "paragraph",
+   "paper": "2611.28952",
+   "unit": "prose#103",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s347",
+     "s348",
+     "s349",
+     "s350"
+    ],
+    "section": "Some questions > Collaboration with an AI system",
+    "n_sentences": 4
+   },
+   "answer": null
+  }
+ ]
+}

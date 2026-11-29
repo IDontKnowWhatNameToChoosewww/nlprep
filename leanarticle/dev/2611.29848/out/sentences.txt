@@ -1,0 +1,278 @@
+REF1
+The hyperelliptic quotient of a closed genus-two Riemann surface is a hyperbolic sphere with six cone points of angle MATH1.
+Its Delaunay triangulation MATH2 is dual to a trivalent Voronoi graph MATH3 of one of twenty combinatorial types.
+For each type we study the angle system MATH4, MATH5, where MATH6 is the vertex-edge incidence matrix of MATH7 and MATH8 is the angle subtended at a cone point by the Voronoi edge dual to MATH9, equivalently the intersection angle of the two circumcircles adjacent across MATH10.
+We prove that MATH11 for all twenty types, including the six whose triangulation has a loop, so the affine solution space always has the dimension of Teichmüller space.
+The polytope MATH12 behaves differently.
+It is six-dimensional for exactly ten types, the ten Delaunay-realizable ones.
+For nine types it has dimension one, two or three, because non-negativity forces some wedge angles to vanish, and for the type of signature MATH13 it is empty.
+We show that five of the nine and the empty type never occur as Delaunay triangulations, and that the other four occur only as triangulations of non-trivalent Delaunay decompositions.
+Every vertex of every MATH14 is half-integral, as for fractional perfect matching polytopes.
+For the ten full-dimensional types every facet MATH15 lies at an edge where the Whitehead move is admissible, though not conversely, and the move identifies the facets of the two polytopes; these identifications pair the facet orbits of the ten cells under their automorphism groups.
+The free unfolding of the gluing grows at rate about MATH16.
+All finite statements are checked by an independent program, and the rank, infeasibility, forced coordinates, dimensions, vertices and facets are verified in Lean 4.
+genus two REF2 hyperelliptic surface REF3 Delaunay triangulation REF4 Voronoi graph REF5 circle pattern REF6 incidence matrix REF7 fractional perfect matching polytope REF8 Whitehead move REF9 formal verification REF10 30F60 REF11 32G15 REF12 52B05 REF13 05C10 REF14 52C26 REF15 90C05
+The companion paper REF23 classifies the trivalent Delaunay graphs arising from the six order-two cone points of the hyperelliptic quotient MATH17 of a closed genus-two Riemann surface MATH18.
+Up to embedded graph equivalence there are exactly two generic types (dual triangulation simple), connected by a Whitehead-move orbit, and exactly twenty types once bigons are permitted at the trivalent level REF24.
+For the two generic types, REF25 attaches to the Delaunay triangulation MATH19 a linear system MATH20 in one variable per edge, the normalized angle subtended at a cone point by the dual Voronoi edge, and proves that it has rank six REF26, the real dimension of Teichmüller space MATH21.
+The present paper extends this construction to all twenty trivalent types and asks what the rank computation does and does not tell us.
+Rank is a statement about the affine subspace MATH22 alone.
+The geometrically meaningful object is the polytope obtained by intersecting this subspace with the orthant MATH23, which is where the wedge angles of an actual Delaunay triangulation lie.
+Our main finding is that the two questions have different answers: the affine rank is six for all twenty types without exception, while the polytope dimension varies sharply and, for one type, the polytope is empty.
+Section REF27 sets up the angle system for a general trivalent type, including the six types whose triangulation has a loop (an edge of MATH24 bordering the same face on both sides, Remark REF28).
+Section REF29 proves that MATH25 for all twenty types (Theorem REF30).
+Section REF31 determines the dimension of each polytope MATH26: ten types have dimension six, nine have dimension one, two or three, and one is infeasible (Theorem REF32); Section REF33 works out one example of each regime, and Section REF34 gives the full table and its geometric meaning (Proposition REF35): the ten full-dimensional types are exactly the ten Delaunay-realizable types of REF37, six types never occur as Delaunay triangulations at all, and four occur only as triangulations refining a non-trivalent Delaunay decomposition.
+Section REF36 shows that every vertex of every MATH27 is half-integral (Theorem REF38) and describes the vertices combinatorially.
+Section REF39 determines the facets of the ten full-dimensional polytopes, proves that every facet lies at a Whitehead-admissible edge (Theorem REF40), and shows that a Whitehead move identifies the corresponding facets of the two polytopes (Theorem REF41); vertices transfer along these identifications, and all but eight vertices are generated from the cube's (Theorem REF42).
+Section REF43 shows that these identifications are compatible with the automorphism groups, so the ten cells glue into a finite complex with orbifold cells, and computes the growth rate of its free tree-like unfolding.
+Section REF44 describes the independent computational check and the Lean 4 formalization, and Section REF45 discusses open questions.
+The twenty types are numbered MATH28 as in Table REF46.
+This numbering extends the labels MATH29 (the cube, dual to the octahedron), MATH30 (the stacked type) and MATH31 (the two types sharing the signature MATH32) of REF47.
+The signature of a type is the sorted list of face degrees of MATH33, equivalently the vertex degrees of MATH34, a loop counting twice.
+Let MATH35 be one of the twenty trivalent types and MATH36 its dual: a triangulation of the sphere with six vertices (the cone points, one per face of MATH37), twelve edges (one per edge of MATH38) and eight triangular faces (one per vertex of MATH39).
+For the generic types MATH40 is simple; in general it may have multiple edges and loops.
+Let MATH41 be an edge of MATH42 with endpoints MATH43 (possibly MATH44), bordering the triangles MATH45 with circumcenters MATH46, which are the endpoints of the Voronoi edge MATH47 of MATH48 dual to MATH49.
+Set MATH50, the signed angle at MATH51 subtended by MATH52.
+Since the two circumcircles of MATH53 and MATH54 pass through MATH55 with centers MATH56, MATH57 is also their intersection angle at MATH58, and Springborn's interior angle is MATH59 REF48.
+The angle system of the type is MATH60, where MATH61 is the MATH62 vertex-edge incidence matrix of MATH63, a loop contributing MATH64 to its vertex's row.
+The geometric content is that of REF49.
+The Voronoi cell of a cone point MATH65 is star-shaped with respect to MATH66, and the geodesics from MATH67 to the endpoints of its boundary edges cut it into wedges, one for each end of an edge of MATH68 at MATH69; these wedges fill the cone angle MATH70 of REF50, which is the row equation MATH71.
+For the Delaunay triangulation every wedge angle is non-negative, and by REF51 MATH72 exactly when MATH73, that is, when the four vertices of MATH74 are concyclic and the Voronoi edge MATH75 has length zero.
+So the wedge angles of a Delaunay triangulation lie in the polytope MATH76, which is the polytope MATH77 of REF52; the bound MATH78 used there is implied by the row equations.
+If the Voronoi graph is trivalent, no four cone points of adjacent triangles are concyclic, so MATH79 lies in the relative interior MATH80.
+A Delaunay triangulation of a non-trivalent Delaunay decomposition (one obtained by adding diagonals to its non-triangular cells) still gives a point of MATH81, with MATH82 exactly at the added diagonals.
+For each type we fix the labeling of Table REF53: the vertices MATH83 of MATH84, its edges MATH85 in lexicographic order of their endpoints (parallel edges in a fixed order), and the cone points MATH86.
+All labeled statements below (forced coordinates, vertex lists, worked examples) refer to this labeling.
+The edge list of MATH87 alone does not determine the type: three pairs of types, MATH88, MATH89 and MATH90, have isomorphic underlying abstract graphs with different embeddings, as recorded in REF54 and REF55 (types MATH91 and MATH92 even have literally the same edge list in our labeling).
+For this reason Table REF56 also lists, for each edge MATH93, the two cone points it joins, which is column MATH94 of MATH95.
+REF16
+If two faces of MATH96 share two edges, MATH97 has two edges with the same endpoints and MATH98 has two equal columns.
+Each edge has its own Voronoi edge, kite and wedge angle, so the two variables are independent.
+A cone point of degree two (a two-sided face of MATH99, bounded by two parallel edges of MATH100) always comes with such a pair: its two triangles share both of its edges and have two distinct third edges with the same endpoints.
+An edge MATH101 of MATH102 can border the same face on both sides (a bridge of MATH103), giving MATH104 a loop MATH105 at the corresponding cone point MATH106.
+Both ends of MATH107 are at MATH108, so the Voronoi cell of MATH109 meets MATH110 from both sides and contains two wedges subtended by it.
+They have the same angle MATH111, because the kite of MATH112 is symmetric under the reflection in MATH113, the perpendicular bisector of MATH114.
+The coefficient MATH115 in MATH116 records exactly these two wedges.
+Six of the twenty types have loops (Table REF57).
+Let MATH117 be a connected graph, possibly with loops and multiple edges, with unsigned vertex-edge incidence matrix MATH118, a loop contributing MATH119 to its vertex's row.
+If MATH120 has a loop or an odd cycle, then MATH121; if MATH122 is loopless and bipartite, MATH123.
+A left null vector MATH124 satisfies MATH125 for every edge MATH126 with MATH127, and MATH128 for every loop at MATH129.
+If MATH130 has a loop at MATH131, then MATH132, and connectedness propagates MATH133 along the edges, so MATH134 has full row rank.
+If MATH135 is loopless, this is REF58, whose proof does not use simplicity.
+For each of the twenty trivalent types, MATH136, so the affine solution space MATH137 has dimension MATH138.
+MATH139 is connected, and the boundary of any of its faces is a closed walk of length three.
+A closed walk of odd length contains a loop or an odd cycle, whether or not MATH140 is simple.
+Apply Lemma REF59 with MATH141.
+This extends REF61 from the two generic types to all twenty.
+We also verified it by exact rational computation of each of the twenty ranks, and in Lean (Section REF60).
+Theorem REF62 determines the dimension of the affine subspace MATH142, but MATH143 can be strictly smaller if non-negativity forces some coordinates to a constant value on all of MATH144, and MATH145 can be empty.
+Both happen.
+A coordinate MATH146 is forced (to MATH147) if MATH148 for every MATH149.
+The forced values that occur are MATH150 and MATH151.
+If MATH152 and MATH153 is the set of forced coordinates, then MATH154, where MATH155 is the MATH156-th standard basis row vector.
+The affine hull of a polyhedron MATH157 is cut out by the equations MATH158 together with the inequalities that hold with equality on the whole polyhedron (its implicit equalities) REF63.
+Here these are the equations MATH159 for the coordinates forced to MATH160; a coordinate forced to MATH161 at a cone point MATH162 forces every other coordinate at MATH163 to MATH164, so adding MATH165 as well does not change the affine space.
+The displayed formula is its dimension.
+We determined MATH166 for each type by linear programming (maximizing and minimizing each MATH167 over MATH168) and confirmed it by exact rational arithmetic and in Lean, where each forced value is a theorem (Section REF64).
+Of the twenty types, ten have MATH169; nine have MATH170, with the forced coordinates and values of Table REF65; and the type of signature MATH171 has MATH172.
+The proof is Sections REF66-REF67: three worked derivations, one for each regime, and the full table obtained by the same method.
+We write MATH173 for the row equation MATH174 of the cone point MATH175, in the labeling of Table REF68.
+For MATH176, MATH177 is the octahedron and every cone point has degree four, so the point MATH178 for all twelve MATH179 satisfies MATH180.
+It is strictly positive, so no coordinate is forced and MATH181 by Theorem REF69.
+It is the wedge vector of the explicit octahedral configuration of REF70.
+Consider type MATH182, of signature MATH183.
+Its cone point MATH184 has degree two, with edges MATH185 (the parallel edges MATH186 of MATH187 bound the corresponding two-sided face).
+Adding the row equations of the cone points MATH188 and subtracting those of MATH189 gives MATH190.
+Since all four terms are non-negative, MATH191 on all of MATH192.
+These are three independent equalities beyond MATH193 (the fourth follows from them and the row equations), so MATH194 by Proposition REF71.
+A point in the relative interior is MATH195, which satisfies MATH196 and is positive off the forced coordinates.
+Consider type MATH197, of signature MATH198.
+Its cone points MATH199 have degree two, and the remaining eight edge-ends at the cone points MATH200 and MATH201 include the four parallel edges MATH202 joining them.
+Adding the row equations of MATH203 and MATH204 and subtracting those of MATH205 gives MATH206.
+The left side is non-negative on the orthant, so MATH207.
+In words: the four degree-two cone points use up four of the twelve edges entirely, and the cone angles at MATH208 and MATH209 cannot then be filled by non-negative wedges.
+No hyperbolic sphere with six cone points of angle MATH210 has a Delaunay triangulation of type MATH211, even allowing concyclic quadruples (a triangulation refining a non-trivalent Delaunay decomposition).
+The wedge angles of such a triangulation would be a point of MATH212 (Section REF72).
+REF17
+Ten types have MATH213; the remaining nine feasible types have MATH214 (five of dimension MATH215, two of dimension MATH216, two of dimension MATH217); one type is infeasible.
+Every entry was obtained twice, by exact rational elimination and by floating-point linear programming, and is verified in Lean (Section REF73).
+The table has a direct geometric reading.
+Write MATH218 for the set of coordinates forced to MATH219.
+REF18
+(a) The ten full-dimensional types MATH220 are exactly the types with a strictly positive solution of MATH221, and exactly the ten Delaunay-realizable trivalent types of REF74.
+For each of the other ten types, no hyperbolic sphere with six cone points of angle MATH222 has a trivalent Voronoi graph of that type.
+(b) For the types MATH223, which have a coordinate forced to MATH224, and for the infeasible type MATH225, no such sphere has a Delaunay triangulation of that type at all, even one refining a non-trivalent Delaunay decomposition.
+(c) For the types MATH226, the graph MATH227 is connected, with all vertex degrees at least two, and MATH228 is the polytope of the contracted graph MATH229, which has a strictly positive solution.
+Every Delaunay triangulation of one of these types refines a Delaunay decomposition whose MATH230-skeleton is contained in MATH231; it has MATH232 edges.
+(a) MATH233 holds exactly when no coordinate is forced, and then the average of points of MATH234 maximizing each coordinate in turn is strictly positive; conversely a strictly positive solution forces nothing.
+A trivalent Voronoi graph gives a strictly positive point of MATH235 (Section REF75), which rules out the ten lower-dimensional or empty types.
+The ten full-dimensional types are the ten types found Delaunay realizable in REF76 by Springborn's closing conditions, and the same ten have strictly positive solutions in the independent check of REF77.
+(b) A Delaunay triangulation of type MATH236 gives MATH237, and the edges of its Delaunay decomposition are the edges with MATH238.
+For the five types with a coordinate forced to MATH239, the graph MATH240 is disconnected and has vertices of degree one (checked directly from Table REF78).
+But the MATH241-skeleton of the Delaunay decomposition contains all six cone points and is connected, and by REF79 the Voronoi graph has no monogon, that is, MATH242 minus the zero edges has no vertex of degree one.
+Type MATH243 is Corollary REF80.
+(c) Deleting the edges MATH244 from MATH245 is dual to contracting them in MATH246, and MATH247 lies in MATH248, so dropping these coordinates identifies MATH249 with the polytope of MATH250.
+Its relative interior is positive off MATH251.
+The edges of the Delaunay decomposition are those with MATH252, a subset of the complement of MATH253.
+So the nine lower-dimensional polytopes are not new cells: four of them are the closed polytopes of realizable types with fewer edges, one of which, for type MATH254, is the six-cycle dual to the graph MATH255 at the bottom of the contraction hierarchy REF81, and the other five correspond to no configuration at all.
+The extreme points of the polytopes MATH256 have a common structure, which is that of the fractional perfect matching polytope of a graph, here for the triangulation MATH257 and extended to graphs with loops.
+For every one of the twenty types, every vertex of MATH258 has all twelve coordinates in MATH259.
+For simple graphs this is Balinski's theorem on the fractional matching polytope REF82; see also REF83.
+We give the proof, which needs only a small change for loops.
+Let MATH260 be a vertex of MATH261, let MATH262 be its fractional support, and let MATH263 be the set of cone points incident to MATH264.
+At each MATH265 the integral coordinates in the row equation sum to an integer, so the fractional terms MATH266 (a loop counted twice) sum to an integer, which is MATH267 since they lie strictly between MATH268 and MATH269 and are positive.
+In particular no MATH270 meets MATH271 in a single non-loop edge, so every component of the graph MATH272 has at least as many edges as vertices.
+Since MATH273 is a vertex, the columns of MATH274 indexed by MATH275 are linearly independent: otherwise MATH276 could be moved in both directions along a kernel vector supported on MATH277.
+Restricted to the rows MATH278 (the other rows vanish on these columns), this is the incidence matrix of MATH279, so by Lemma REF84, applied to each component, every component has at most as many edges as vertices, with equality only if it has a loop or an odd cycle.
+Hence every component has exactly as many edges as vertices and minimum degree two, so it is a single cycle (a single loop being a cycle of length one), and it is not bipartite, so the cycle is odd.
+On an odd cycle with fractional values MATH280 in cyclic order, the equations MATH281 (indices mod MATH282) have the unique solution MATH283; on a loop, MATH284.
+Hence every fractional coordinate equals MATH285.
+The vertices of MATH286 correspond bijectively to the spanning subgraphs of MATH287 each of whose components is a single edge, an odd cycle of length at least three, or a single loop: the vertex is MATH288 on the single-edge components, MATH289 on the edges of the other components, and MATH290 elsewhere.
+If such a subgraph has MATH291 single-edge components and its other components cover MATH292 cone points, the vertex has MATH293 coordinates equal to MATH294 and MATH295 equal to MATH296, and MATH297.
+The proof of Theorem REF85 shows that the support of a vertex is such a subgraph.
+Conversely, the vector described is in MATH298, and its support has linearly independent columns by Lemma REF86 (each component is an edge, or has a loop or an odd cycle and as many edges as vertices), so it is a basic feasible solution, hence a vertex.
+Different subgraphs give different supports, hence different vertices.
+Each odd component covers an odd number of cone points and MATH299 is even, so the number of odd components is even and MATH300.
+For the fourteen loop-free types the odd components are cycles of length at least three, so MATH301, with MATH302 only for two disjoint triangles.
+Table REF87 lists the results.
+REF19
+For the two generic types the vertices are as follows.
+MATH303, of order MATH304, acts on the twelve vertices of MATH305 with two orbits: the eight perfect matchings of the octahedron, with stabilizers of order MATH306, and the four pairs of opposite faces, with stabilizers of order MATH307.
+In the labeling of Table REF88, the twelve vertices are MATH308
+Their average is MATH309, the symmetric point of the octahedral configuration REF89, as it must be: the average is fixed by MATH310, which acts transitively on the edges.
+In the same way, the nine vertices of MATH311 are MATH312
+Eight of the twelve vertices of MATH313 and eight of the nine vertices of MATH314 lie on the hyperplane MATH315.
+These are the vertices of the common facet along which the two polytopes are glued (Example REF90), and the identification of Theorem REF91 carries the first eight onto the second.
+Ten of the twenty types have MATH316: types MATH317.
+For these, MATH318 is a MATH319-dimensional polytope in the affine space MATH320 whose facets lie in the hyperplanes MATH321.
+We ask whether its facets correspond to the Whitehead moves available at MATH322, and whether two polytopes related by a Whitehead move meet along a common facet.
+A hyperplane MATH323 cuts MATH324 in a facet (a face of dimension MATH325) only if no further coordinate is forced on it; otherwise MATH326 is a face of dimension at most MATH327, whose dimension we compute as in Proposition REF92, applied to the system MATH328.
+For type MATH329, the row equation of the cone point MATH330 is MATH331, and half of the combination MATH332 of the row equations is MATH333.
+On MATH334 the first equation gives MATH335, and the second then gives MATH336, so MATH337.
+The face MATH338 has dimension MATH339, not MATH340, although the Whitehead move at MATH341 is admissible (Table REF93).
+REF20
+A Whitehead move at the edge MATH342 of MATH343 is the diagonal flip at the dual edge MATH344 of MATH345: delete MATH346 from the quadrilateral formed by its two triangles and insert the other diagonal.
+Following REF94 it is admissible when the resulting graph is again a CE-graph, bigons allowed: connected and without a monogon.
+The flip lowers the degrees of the two endpoints of MATH347 by one each (by two for a loop), raises the degrees of the two opposite corners and changes nothing else, so it is admissible exactly when both endpoints of MATH348 have degree at least three, or, for a loop, its vertex has degree at least four.
+Every loop of the twenty types is at a vertex of degree at least seven, so only edges at cone points of degree two are inadmissible.
+Let MATH349 be full-dimensional and let MATH350 be an edge of MATH351 with an endpoint MATH352 of degree two.
+Then MATH353 is not a facet of MATH354.
+Let MATH355 be the other edge at MATH356, and write MATH357, MATH358 (possibly MATH359); neither is a loop, since a loop at MATH360 would be its only edge.
+The two triangles at MATH361 both have sides MATH362 and MATH363, so their third sides MATH364 both join MATH365 and MATH366, and MATH367, since otherwise the two triangles would close up into a sphere with three vertices.
+The columns of MATH368 and MATH369 in MATH370 are equal, and MATH371.
+On MATH372 the row equation of MATH373 gives MATH374, and the row equation of MATH375 then forces every other coordinate at MATH376 to vanish, including MATH377.
+If MATH378 were a facet, its affine hull would be MATH379.
+This affine space contains, with any of its points MATH380, the points MATH381 for all MATH382, because MATH383 and the MATH384-th coordinate is unchanged.
+On these points MATH385 is not constant, contradicting MATH386 on MATH387.
+For each of the ten full-dimensional types, every facet MATH388 of MATH389 occurs at an edge MATH390 at which the Whitehead move is admissible.
+The converse fails at MATH391 of the MATH392 admissible edges.
+By the admissibility criterion above, an inadmissible edge has an endpoint of degree two, and Lemma REF95 applies.
+The counts are those of Table REF96, computed for all MATH393 edges of the ten types; at the MATH394 admissible edges that are not facets, MATH395 has dimension MATH396, MATH397 or MATH398.
+Let MATH399 be full-dimensional, let the Whitehead move at MATH400 be admissible, and let it produce the type MATH401, with MATH402 the new edge of MATH403.
+Then MATH404, dually the contracted graphs MATH405 and MATH406 are isomorphic, and dropping the coordinates MATH407 and MATH408 identifies the faces MATH409 and MATH410 with the same polytope, that of MATH411.
+In particular MATH412 is a facet of MATH413 if and only if MATH414 is a facet of MATH415.
+The flip deletes MATH416 and inserts MATH417, so the two triangulations agree after deleting these edges; deleting an edge of MATH418 is dual to contracting the corresponding edge of MATH419, the operation of the contraction hierarchy REF97.
+On MATH420 the column of MATH421 is multiplied by MATH422, so dropping the coordinate MATH423 maps MATH424 bijectively onto MATH425, and likewise for MATH426.
+If MATH427 is a facet, this polytope has dimension MATH428, so MATH429 has dimension MATH430 as well, and it is a facet of MATH431 provided MATH432 is full-dimensional; that it is, for every facet, is Proposition REF98 below.
+We also checked Theorem REF99 computationally, by performing each of the MATH433 flips at the dart level, identifying the target type by a canonical form, and confirming that the facet of the source and the face of the target agree, and that the inverse flip returns the source.
+Contracting MATH434 along MATH435 gives the seven-vertex graph MATH436 with degree sequence MATH437, face signature MATH438 and edge list MATH439
+The Whitehead move at MATH440 sends MATH441 to MATH442, and the new edge is the edge MATH443 of MATH444 in the labeling of Table REF100; contracting MATH445 along it gives the same MATH446.
+The facets MATH447 and MATH448 are both, after dropping the zero coordinate, the polytope of MATH449, and MATH450 and MATH451 are glued along it (compare Examples REF101-REF102).
+For every facet of every one of the ten full-dimensional types, the Whitehead move at that edge leads to one of the same ten types; none leads to a lower-dimensional or infeasible type.
+All MATH452 targets lie in MATH453 (Figure REF103).
+By Theorems REF104 and REF105 and Proposition REF106, every facet of every full-dimensional cell is identified with a facet of a full-dimensional cell, and the identifications are recorded by the graph of Figure REF107.
+This is the top-dimensional part of the structure suggested in REF109 by the contraction hierarchy, in which the walls between top cells are the level-one graphs.
+The "admissible only" edges of Table REF108 show that this gluing is a proper part of the full Whitehead move orbit of REF110: combinatorial adjacency in the orbit does not always come with a common wall, because degenerating the edge MATH454 forces other edges to degenerate with it (Example REF111).
+Section REF112 shows that the identifications are compatible with the automorphism groups of the cells.
+REF21
+The identification of Theorem REF113 carries vertices across, and iterating it over the graph of Figure REF114 generates almost every vertex of every full-dimensional type from the twelve vertices of MATH455 (Example REF115).
+Let the Whitehead move at MATH456 send MATH457 to MATH458 with new edge MATH459, and let MATH460 be the resulting bijection from the edges of MATH461 other than MATH462 to the edges of MATH463 other than MATH464, composed with the relabeling of MATH465 into the labeling of Table REF116 (defined up to MATH466).
+For MATH467 with MATH468 define MATH469 and MATH470 for every other edge MATH471.
+If MATH472 is a vertex of MATH473 with MATH474, then MATH475 is a vertex of MATH476.
+By Theorem REF117, MATH477 restricts to an affine isomorphism from the face MATH478 of MATH479 onto the face MATH480 of MATH481.
+It maps vertices of MATH482 to vertices of MATH483, and a vertex of a face of a polytope is a vertex of the polytope.
+Starting from the twelve vertices of MATH484 and applying all transfers along the MATH485 facet identifications, in either direction and for every choice of MATH486, until nothing new appears, generates every vertex of MATH487 (the seven full-dimensional types whose MATH488 has no loop), all but one of the seven vertices of MATH489, all but two of the nine of MATH490, and all but five of the eleven of MATH491.
+The eight vertices never generated are exactly the vertices at which some loop of MATH492 has the value MATH493.
+Allowing transfers through the lower-dimensional types as well does not change this.
+The positive statements are a finite computation, which we carried out.
+For the negative one, a flip changes the endpoints of no edge other than MATH494, so a loop of MATH495 other than the new edge MATH496 is, under MATH497, a loop of MATH498 with the same coordinate, while MATH499.
+The cube has no loops, so by induction every generated vertex is MATH500 on every loop.
+So the transfer can only carry structure present in the seed; the vertices of the triangulations with loops that use a loop are the only ones it cannot reach.
+Each of the ten full-dimensional types appears in Figure REF118 as a single polytope, but a type can have several facets glued to the same neighbour: all twelve facets of the cube MATH501 lead to type MATH502, while only one facet of MATH503 leads back to type MATH504.
+This is accounted for by symmetry.
+The group MATH505 of orientation-preserving automorphisms of the triangulation acts on MATH506 by permuting coordinates and permutes its facets; for the cube it acts transitively on all twelve.
+For each of the MATH507 facets, the identification of Theorem REF119 maps the MATH508-orbit of the facet onto a single MATH509-orbit of facets of the target, and the resulting map on orbits is a fixed-point-free involution.
+The ten cells have MATH510 facet orbits (for the types MATH511), MATH512 in all, which are paired into MATH513 walls.
+We computed MATH514 as the set of dart permutations realizing the minimal canonical code, of orders MATH515, and checked the statement directly.
+Consequently the quotients MATH516 of the ten full-dimensional cells, glued along the MATH517 walls, form a finite complex with orbifold cells.
+This is the combinatorial model of the top-dimensional part of the Delaunay decomposition of the moduli space of six unordered cone points, and hence of genus-two surfaces via the hyperelliptic correspondence REF120.
+Whether the wedge-angle coordinates identify each top cell of that decomposition with MATH518 is the realizability question left open in REF121.
+Passing from the quotient to Teichmüller space requires one copy of each cell for each marked Delaunay triangulation.
+A naive way to build such copies is the free unfolding: start from one copy of MATH519 and attach a fresh copy of the target cell to every open facet, recursively, never identifying two copies.
+Its combinatorics is a tree on arcs: an arc is a pair MATH520 of a type and one of its MATH521 facets, and a copy of type MATH522 entered through the facet MATH523 has one child for each other facet of MATH524.
+REF22
+The number of copies at depth MATH525 in the free unfolding grows like MATH526, where MATH527 is the spectral radius of the MATH528 arc transition matrix; the next eigenvalue has modulus MATH529.
+The ratios of Table REF122 approach MATH530 slowly; the ratio at depth MATH531 is MATH532.
+The free unfolding is not a cell decomposition of Teichmüller space, and its growth rate is not that of the mapping class group.
+In the Delaunay decomposition of MATH533, an instance of the canonical decompositions of REF124, the cells are indexed by marked Delaunay triangulations, and the cells around a face of codimension two close up: if the two degenerate edges lie in disjoint quadrilaterals there are four cells around it, and if they lie in a common pentagon there are five.
+The free unfolding never identifies copies, so its dual graph is a tree; each codimension-two face lies in only two cells, and the unfolding is not a manifold.
+The dual graph of the true decomposition is the realizable part of the flip graph of the six-punctured sphere, on which the mapping class group acts with finite quotient, namely the graph of Figure REF123 modulo the automorphisms.
+It too grows exponentially, since the mapping class group of the six-punctured sphere contains free subgroups, but at a rate we have not computed.
+What the computation does show is consistent with the classical picture: MATH534 is homeomorphic to MATH535, for instance by Fenchel-Nielsen coordinates REF125, and a locally finite cell decomposition of it by MATH536-dimensional cells must be infinite, with every wall shared by exactly two cells.
+Theorems REF126 and REF127 and Propositions REF128 and REF129 are the finite combinatorial shadow of that structure.
+The script paper2_verification.py recomputes every finite statement of this paper from scratch, without using the tables: it enumerates the triangulations of the sphere with six vertices and no vertex of degree one as dart systems (rotation systems), recovering the twenty trivalent types and their signatures, and matches them to the reference labeling of Table REF130 by an explicit isomorphism.
+It then checks the ranks (Theorem REF131); the forced coordinates, dimensions and infeasibility (Table REF132), by linear programming and exact rational arithmetic; the row combinations of Sections REF133-REF134 and Example REF135; the structure of MATH537 in Proposition REF136; the vertices, their half-integrality and the subgraph count of Corollary REF137 (Table REF138 and Examples REF139-REF140); the facets, admissible edges, flip targets and the admissibility criterion (Table REF141 and Figure REF142); the contraction of Example REF143; vertex generation (Theorem REF144); the orbit pairing (Proposition REF145); and the growth of the free unfolding (Table REF146 and Proposition REF147).
+It uses Python 3 with numpy, scipy and networkx, runs in under a minute, and ends with ALL CHECKS PASSED.
+The file Paper2CirclePatterns.lean formalizes the finite linear algebra in Lean 4 REF149 (version 4.15.0, core library only).
+From the cone-point lists of Table REF148 it builds the twenty incidence matrices and proves:
+(i) MATH538 for all twenty types (Theorem REF150);
+(ii) that MATH539 with MATH540 forces MATH541, so MATH542 has no rational point and is empty (Section REF151);
+(iii) for each of the nine lower-dimensional types, that every MATH543 with MATH544 has the forced values of Table REF152 (times MATH545), which by clearing denominators is the statement for rational points;
+(iv) the dimensions of Theorem REF153, as an upper bound from the rank of MATH546 and a matching lower bound from the affine rank of the vertices;
+(v) that every basic feasible solution of every type is half-integral and that the vertices are exactly those of Table REF154, with the stated counts and MATH547-distributions (Theorem REF155);
+(vi) the facet counts and admissible-edge counts of Table REF156, and that every facet is at an admissible edge (Theorem REF157).
+The forced coordinates and the infeasibility are proved by the decision procedure omega and checked by the Lean kernel; the other statements are finite computations checked with native_decide, which also trusts the Lean compiler.
+The formalization uses, without proving them, the standard facts that the vertices of MATH548 are its basic feasible solutions and that MATH549 is their convex hull.
+The general statements, Lemma REF158, Theorem REF159 for arbitrary graphs and Lemma REF160, are proved in the text; formalizing them would need a library of graph theory and polyhedral geometry such as Mathlib.
+The flip computations (Theorem REF161, Propositions REF162 and REF163, and the unfolding) are checked by the Python script only.
+The full-dimensional types do not coincide with the generic ones (simple MATH550, types MATH551 and MATH552 only): eight non-generic types (MATH553) are also full-dimensional, and among the six types with loops, three (MATH554) are full-dimensional and three (MATH555) are not.
+By Proposition REF164(a) the relevant dichotomy is realizability itself.
+Whether it can be read off from a simple invariant of MATH556, without solving the system, is open.
+A necessary condition is visible in Lemma REF165 and Section REF166: degree-two cone points force equalities, and four of them, as in type MATH557, leave no room at all.
+A forced coordinate MATH558 means that every Delaunay triangulation of the type has the four cone points around MATH559 concyclic, so that the Voronoi edge MATH560 has length zero and MATH561 is not an edge of the Delaunay decomposition REF167.
+A forced coordinate MATH562 means that a single wedge fills the whole cone angle at an endpoint of MATH563, so that the Voronoi cell of that cone point would be a monogon, which REF169 excludes.
+Proposition REF168 turns these two observations into statements about which types occur.
+Since every Delaunay triangulation gives a point of MATH564, the conclusions for the infeasible type and for the types with a coordinate forced to MATH565 are proved by the linear system alone, without the nonlinear circle-pattern theory of REF170.
+The three full-dimensional types with loops (MATH566) show that a bridge of MATH567 does not by itself obstruct a full-dimensional solution space: once MATH568 (Lemma REF171), the loop's column behaves like any other.
+In the three lower-dimensional types with loops (MATH569) every loop coordinate is forced to MATH570, and each of these types also has a coordinate forced to MATH571, so by Proposition REF172(b) it does not occur.
+Two questions remain.
+First, the gluing of Section REF173 concerns the top cells only; extending it to the faces of all codimensions, and to the realizable types of the contraction hierarchy that appear as the polytopes of types MATH572 (Proposition REF174(c)), would give the full combinatorial cell structure.
+Its Euler characteristic can then be compared with MATH573.
+Second, whether the wedge-angle map identifies MATH574 with the corresponding cell of Teichmüller space is the nonlinear realizability question of REF175; the polytopes computed here are its linear necessary conditions.
+The rank-six phenomenon of REF176, proved there for the two generic Delaunay types, holds for all twenty trivalent types, including the six whose triangulation has a loop.
+This uniformity hides a sharp dichotomy at the level of the polytope of wedge angles: exactly the ten realizable types have a six-dimensional polytope, nine have lower-dimensional ones, and one type has none.
+The lower dimensions have a geometric meaning: four of these polytopes belong to realizable types with fewer edges, and the other six types occur as no Delaunay triangulation at all.
+The vertices of all twenty polytopes are half-integral.
+For the ten full-dimensional types, facets occur only at Whitehead-admissible edges, a Whitehead move identifies the facets of the two adjacent polytopes, and these identifications are compatible with the automorphism groups, giving a finite complex of ten orbifold cells glued along MATH575 walls.
+Its free unfolding grows at rate about MATH576; the true cell decomposition of Teichmüller space is a quotient of this unfolding in which the cells around codimension-two faces close up.
+The verification script and the Lean 4 formalization of Section REF177 are in the repository https://github.com/armandorodado/weierstrass-delaunay, folder paper2- circle- pattern- systems, archived at Zenodo REF178.
+Software.
+The computations of Section REF179 were carried out in Python 3 with numpy, scipy (the HiGHS linear-programming solver) and networkx, and the formal proofs were checked with Lean 4 (version 4.15.0, core library only).
+The paper was typeset in \LaTeX and the figure drawn with TikZ.
+Artificial intelligence.
+The AI assistant Claude (Anthropic) was used in preparing this version of the paper, as follows: to review the draft for mathematical correctness and consistency with the companion paper REF184, which led to the corrections and the added proofs of Lemma REF180, Theorem REF181 and Proposition REF182; to write the independent verification script and the Lean 4 formalization of Section REF183; and to edit the text for language, structure and \LaTeX typesetting.
+All mathematical content, code and output were checked by the author, who takes full responsibility for the paper.
+The reference labeling (Definition REF185).
+For the edge MATH577, the entry MATH578 means that MATH579 joins the vertices MATH580 of MATH581 and separates the faces MATH582 of MATH583, so that column MATH584 of MATH585 has its nonzero entries in rows MATH586 and MATH587 (a single entry MATH588 when MATH589, a loop of MATH590).
+Types MATH591 and MATH592 share a signature, and types MATH593 and MATH594 share an edge list; the cone points distinguish them.
+The angle system of each of the twenty types, in the labeling of Table REF186: rank, polytope dimension, the loops of MATH595, and the coordinates that take the same value at every point of MATH596 (Proposition REF187).
+Vertex counts and MATH597-distributions, computed by enumerating all MATH598 choices of six basic columns and keeping the feasible basic solutions, and cross-checked for all twenty types against the count of subgraphs in Corollary REF188.
+The entries MATH599, at types MATH600, come from a loop together with a disjoint triangle, and the entry MATH601, at type MATH602, from two loops.
+For each of the ten full-dimensional types: the number of facets (MATH603 cutting a MATH604-dimensional face), the number of edges at which the Whitehead move is admissible, and their overlap.
+"Facet only" is zero in every case (Theorem REF189); "admissible only" counts edges where the move is combinatorially valid but MATH605 has dimension less than MATH606, as in Example REF190.
+The facet-gluing graph of Theorem REF191.
+One node per full-dimensional type, drawn as its Voronoi graph MATH607; an edge joins two types when a facet of one is glued to a facet of the other, labeled by the number of glued facets counted from both sides (so the MATH608 between MATH609 and MATH610 counts the twelve facets of MATH611 and the one facet of MATH612 that lead to each other), and a loop at MATH613 counts the facets of MATH614 glued to MATH615 itself.
+The labels sum to MATH616, the number of facets.
+Node positions are a Kamada-Kawai layout and carry no meaning.
+Growth of the free unfolding, starting from one copy of the cube.
+All counts from depth one on are divisible by MATH617, as they must be, since MATH618 permutes the twelve facets of the root transitively.

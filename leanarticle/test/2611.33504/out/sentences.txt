@@ -1,0 +1,310 @@
+We prove that the Whitney sphere in MATH1 is a self-shrinker for the Hamiltonian gradient flow of volume.
+We construct an explicit family of Lagrangian self-shrinking tori in MATH2 containing infinitely many pairwise noncongruent examples.
+We also characterize closed connected Lagrangian immersions whose Legendrian lifts lie in a Korányi sphere by showing that, up to scaling and a unitary transformation, they factor through the Whitney immersion via a diffeomorphism for MATH3 and a finite covering for MATH4.
+In this note, we prove that the Whitney sphere is a self-shrinker for the Hamiltonian gradient flow of volume.
+We also construct explicit self-shrinking tori and prove a rigidity theorem characterizing the Whitney immersion.
+The flow, studied recently by the authors in REF4, is given by MATH5.
+We work in MATH6 with the standard complex structure MATH7.
+All differential operators are taken in the induced metric MATH8, with volume form MATH9, and MATH10.
+We denote the tangential and normal components of a vector along the immersion by MATH11 and MATH12.
+For Lagrangian immersions MATH13 from a closed MATH14-dimensional manifold MATH15, REF5 satisfies MATH16.
+This is the negative gradient flow of volume for the MATH17 metric on Hamiltonian potentials.
+Its stationary solutions are the Hamiltonian stationary immersions of Oh REF6, characterized by a locally harmonic Lagrangian angle REF7.
+For a locally defined Lagrangian angle MATH18, the mean curvature is MATH19, so the velocity in REF8 is MATH20.
+Equation REF9 is a fourth-order geometric evolution system for MATH21, but is not strictly parabolic.
+Locally, writing the Lagrangian as the graph of MATH22, it reduces, up to reparametrization and normalization of MATH23, to the fourth-order strictly parabolic scalar equation MATH24; see REF10.
+A Lagrangian immersion MATH25 is a self-shrinker of REF11, centred at the origin, if MATH26 for some MATH27.
+Scaling and reparametrization then give a shrinking solution of REF12.
+Smoczyk proved that closed Lagrangian self-shrinkers for mean curvature flow have nontrivial Maslov class REF13; see also REF14; in particular, the Whitney sphere is not self-shrinking under mean curvature flow, since MATH28 for MATH29.
+For MATH30, the Bernoulli lemniscate is not a self-shrinker for curve shortening flow, by the classification of Abresch and Langer REF15.
+For MATH31, write MATH32 and define the Whitney immersion MATH33.
+We write MATH34 when no confusion arises.
+For every MATH35, the Whitney immersion REF16 is a self-shrinker for the flow REF17, with MATH36.
+The flow splits over Cartesian products, giving the following consequence.
+Let MATH37 and MATH38 for MATH39, and set MATH40 and MATH41.
+For MATH42, the product immersion MATH43 defined by MATH44 is an exact Lagrangian immersion, and it is not embedded.
+It is a self-shrinker for REF18 if and only if MATH45 for a common constant MATH46, that is, if and only if all factors have the same collapse time MATH47.
+Products of round circles, possibly with different radii, are Hamiltonian stationary and hence are not self-shrinkers.
+The following theorem gives both products of planar curves and tori that are not congruent to such products.
+The construction in part (ii) uses that of Castro and Lerma REF19.
+For the flow REF20, REF1 ( enumi)
+enumi
+For every MATH48, the Cartesian product of MATH49 copies of the Bernoulli lemniscate MATH50 is an exact, immersed self-shrinker MATH51.
+For every integer MATH52 and coprime positive integers MATH53, the explicit torus MATH54 defined in REF21-REF22 is an exact self-shrinker in MATH55, with constant MATH56.
+The torus has nonflat induced metric and is not congruent to a Cartesian product of planar curves.
+Tori with different MATH57 are not related by unitary transformations, dilations and reparametrizations.
+For each MATH58, the subfamily MATH59, MATH60, is pairwise noncongruent.
+Let MATH61 be a smooth regular curve, where MATH62 is an interval or a circle, and let MATH63 be a smooth closed regular Legendrian curve in MATH64.
+If MATH65 is a self-shrinker for REF23, then its image is invariant under a nontrivial circle subgroup of MATH66.
+The shrinker criterion in Lemma REF24 implies exactness.
+Gromov's theorem REF25 then rules out closed embedded self-shrinkers.
+Every self-shrinker for REF26 is exact.
+In particular, there are no closed embedded self-shrinkers in MATH67.
+By Theorem REF27, every self-shrinker admits a Legendrian lift to the Heisenberg group MATH68.
+Such a lift is a pair MATH69 satisfying MATH70; its Korányi norm is MATH71.
+The next theorem characterizes the Whitney immersion by requiring its Legendrian lift to lie in a Korányi sphere.
+Let MATH72, MATH73, be a smooth Lagrangian immersion of a closed connected manifold.
+Suppose MATH74 admits a Legendrian lift MATH75 contained in the Korányi sphere of radius MATH76 centered at the origin, MATH77.
+For MATH78, there exist MATH79 and a diffeomorphism MATH80 such that MATH81.
+For MATH82, the same factorization holds with MATH83 and a finite smooth covering MATH84.
+Thus MATH85 is a finite cover of a scaled and rotated Bernoulli lemniscate.
+In both cases, MATH86 is a self-shrinker for REF28 with constant MATH87.
+The Whitney sphere and the tori above provide examples in genus zero and one.
+We conjecture that such examples exist in every genus.
+For every integer MATH88, there exists a closed connected orientable surface MATH89 of genus MATH90 and a Lagrangian immersion MATH91 that is a self-shrinker for the flow REF29.
+Section REF30 derives integral identities for closed shrinkers from their normalized lifts, proves Theorem REF31, and describes the lifts of the Whitney sphere and the tori MATH92.
+The coordinates used there also appear in the monotonicity formulas for Hamiltonian stationary Legendrian surfaces of Schoen and Wolfson REF32 and Pigati and Rivière REF33.
+AI Usage Statement: The authors formulated the research questions and directed the development of this work, building on their earlier work REF34.
+AI tools assisted with mathematical exploration, computations, proof development, and manuscript revision.
+The authors have verified the proofs and take full responsibility for the content and conclusions of this paper.
+Formal verification: All results of this paper are verified in the Lean 4 proof assistant using the Mathlib library, with no axioms beyond those of Lean's core logic, except for the use of Gromov's theorem REF39 as an explicit hypothesis in the second sentence of Theorem REF35 and the exclusion of an embedded endpoint in Proposition REF36(ii).
+Gromov's theorem itself is not formalized.
+The verification includes the global results Theorem REF37 and Proposition REF38, and, through a formalization of REF40, the homothetic evolution and its uniqueness for the Whitney sphere, for products of two Whitney spheres with equal collapse times, and for the tori MATH93.
+The code is available at https://github.com/micah541/HSLflow-Whitney.
+Throughout, the domain manifold MATH94 is assumed connected.
+On MATH95, we use the Euclidean metric, the complex structure MATH96, and the symplectic structure MATH97.
+A Lagrangian immersion MATH98 is exact if MATH99 is an exact one-form on its domain.
+Let MATH100 be a Lagrangian immersion and MATH101.
+Then MATH102.
+If MATH103 and MATH104 is a local Lagrangian angle, these conditions are equivalent to MATH105 being locally constant.
+For MATH106 and MATH107, we have MATH108.
+Since MATH109 is Lagrangian, MATH110 maps the tangent space MATH111 isometrically onto the normal space and vice versa, so MATH112 for every MATH113.
+Set MATH114.
+Applying MATH115, the equation MATH116 is equivalent to MATH117.
+Taking inner products with MATH118, this is equivalent to MATH119.
+For the last statement, the expression MATH120 of REF41 gives MATH121, so MATH122.
+Even when the Maslov class is nonzero and MATH123 exists only locally, MATH124 and MATH125 are globally defined.
+All identities involving derivatives of MATH126 are understood in this sense.
+If MATH127, put MATH128.
+Then MATH129 is a Legendrian immersion into the Heisenberg group MATH130 with the contact form MATH131.
+For MATH132 this is the normalization of REF42.
+For fixed MATH133, the height MATH134 is unique up to an additive constant, corresponding to a vertical translation in the MATH135 direction.
+For a self-shrinker with constant MATH136, Lemma REF43 uniquely fixes this constant by requiring MATH137.
+Let MATH138 be the unit round metric on MATH139.
+We first verify that the Whitney immersion is Lagrangian and satisfies MATH140, where MATH141 is a globally defined real-valued Lagrangian angle.
+By smoothness, it suffices to verify these identities away from the north pole MATH142, using inverse stereographic projection MATH143, a diffeomorphism onto MATH144.
+Put MATH145, so that MATH146.
+In these coordinates, REF44 becomes MATH147.
+Let MATH148 be the Hermitian product on MATH149.
+Since MATH150 for MATH151, MATH152.
+This is real, so MATH153.
+Moreover MATH154 and MATH155, so the bracket vanishes and MATH156.
+Since MATH157 and MATH158, this is REF45.
+Since MATH159 and MATH160, MATH161, and MATH162.
+This proves REF46.
+The columns of MATH163 form the complex matrix MATH164, so MATH165.
+For a Lagrangian immersion MATH166, so the definition MATH167, with MATH168, gives MATH169.
+Since MATH170, this is REF47, whose right side is smooth on all of MATH171.
+Finally, for a conformal metric MATH172 on a domain in MATH173, MATH174.
+With MATH175 and MATH176, MATH177.
+By REF48, MATH178 with MATH179, so Lemma REF49 gives REF50.
+The north and south poles map by MATH180 to the unique transverse double point at the origin.
+Their primitive values are MATH181, so MATH182 does not descend to the image.
+For a self-shrinker MATH183 with MATH184 closed and constant MATH185, the velocity in REF51 scales by MATH186 under dilation by MATH187.
+Thus MATH188 satisfies the normal velocity equation when MATH189, where MATH190.
+To cancel the tangential velocity, let MATH191 and solve MATH192.
+Compactness of MATH193 gives MATH194 for all MATH195.
+Then MATH196 satisfies MATH197, hence REF52 with initial immersion MATH198.
+See REF53 for reparametrization and uniqueness.
+Since MATH199 uniformly as MATH200, the solution has no smooth extension through MATH201 as an immersion.
+Mean curvature scales by MATH202, so for MATH203, MATH204.
+After the rescaling in REF55, these homothetic solutions become independent of time up to reparametrization.
+This applies to the Whitney sphere, the tori below, and the products satisfying REF54.
+For MATH205, the scale and collapse time are MATH206.
+The one-dimensional Whitney immersion is the Bernoulli lemniscate MATH207.
+For MATH208, the Cartesian equation is MATH209.
+The transverse double point at the origin has preimages MATH210 and tangent lines MATH211.
+Let MATH212 denote arclength and MATH213 the signed curvature with respect to the unit normal MATH214.
+Then MATH215 and MATH216.
+Hence REF56 reduces to curve diffusion.
+A round circle has constant curvature and is stationary under this flow.
+For MATH217, REF57 becomes MATH218.
+Together with REF58, this is the shrinking figure eight of Edwards et al.REF59.
+Ogden and Warren REF60 also constructed a nontrivial properly immersed translator for this flow.
+Write MATH219 and MATH220.
+Equation REF61 gives MATH221, so MATH222 is exact Lagrangian.
+Choosing the north or south pole in each factor gives MATH223 preimages of the origin, so MATH224 is not embedded.
+The induced metric is MATH225, where MATH226 is the metric REF62 of MATH227.
+The complex volume form splits, so MATH228 with MATH229 as in REF63.
+Since MATH230, REF64 gives MATH231.
+The MATH232 are nonconstant functions on different factors, so this is locally constant exactly when REF65 holds, and Lemma REF66 proves the equivalence.
+The factor collapse times are MATH233, so MATH234.
+Thus REF67 is equivalent to MATH235 for every MATH236, and is realized by choosing MATH237.
+For arbitrary initial scales MATH238, the velocity in REF68 splits over the factors.
+Applying the scaling formula from Section REF69 to each factor gives the evolution, up to reparametrization, MATH239, for MATH240.
+For any MATH241 with MATH242, mean curvature scaling gives MATH243.
+Since MATH244 by REF70, MATH245 is the first singular time, with no smooth extension as an immersion of MATH246.
+If the collapse times differ, the uncollapsed factors define Lagrangian flows in lower-dimensional ambient spaces between successive collapse times, with final collapse at MATH247.
+(i) This follows from Corollary REF71 with MATH248 and MATH249.
+Writing MATH250 for this product immersion, the scaling formula in Section REF72 gives, for initial immersion MATH251 with MATH252, MATH253, so the collapse time is independent of MATH254 for fixed MATH255.
+(ii) We use the construction MATH256 in REF73.
+Fix an integer MATH257 and coprime positive integers MATH258, and set MATH259.
+The functions MATH260 and MATH261 are nonvanishing and have winding numbers MATH262 and MATH263, respectively.
+Hence MATH264 is a smooth nonzero closed curve with winding number MATH265 and phase change MATH266.
+Define the closed curve MATH267 by MATH268.
+Define MATH269 by MATH270.
+Write MATH271, MATH272 and MATH273.
+Since MATH274, we have MATH275.
+Taking absolute values and logarithmic derivatives in REF74 gives MATH276.
+In particular, MATH277 is regular.
+For MATH278, we compute MATH279.
+Hence MATH280 is a regular Legendrian curve, and MATH281 is a smooth exact Lagrangian immersion with MATH282.
+Its local Lagrangian angle satisfies MATH283.
+The metric is independent of MATH284 and MATH285, so MATH286.
+In particular, MATH287, so these tori are not Hamiltonian stationary.
+Lemma REF75 gives MATH288.
+The scaling formula in Section REF76 gives the solution, up to reparametrization, MATH289.
+The Gaussian curvature is MATH290, which excludes a Cartesian product of planar curves.
+The torus is not embedded by Theorem REF77.
+Its image is invariant under MATH291, MATH292, since MATH293.
+To distinguish the parameter MATH294, observe that MATH295.
+This ratio is invariant under unitary transformations, dilations and reparametrizations, and strictly increases with MATH296.
+The identity MATH297 also gives MATH298.
+For MATH299 this is strictly positive, whereas MATH300 where MATH301, a value in the range of MATH302 for every MATH303.
+Thus an unequal-weight torus is not congruent to the equal-weight torus with the same MATH304, even after dilation and reparametrization.
+For fixed MATH305 and MATH306, the coefficient MATH307 strictly increases with MATH308, so MATH309 does as well.
+This proves pairwise noncongruence for that subfamily.
+For MATH310, set MATH311 and MATH312; then MATH313 and MATH314.
+The equal-weight member is unitarily equivalent to the rotational torus MATH315, since MATH316 for the unitary matrix MATH317.
+This immersion is the rotational form of the twisted-torus construction REF78.
+In this case the double points can be seen directly from MATH318.
+(iii) Parametrize MATH319 by arclength MATH320, and let MATH321 denote its length.
+The Legendrian condition MATH322 implies that the matrix MATH323 is unitary.
+Consequently, MATH324.
+A local Lagrangian angle is MATH325.
+Since MATH326 has no MATH327 component, Lemma REF79 gives MATH328.
+On the other hand, MATH329.
+Thus MATH330 is constant.
+Periodicity of MATH331 gives MATH332 and MATH333.
+Differentiating MATH334 and MATH335 gives MATH336.
+Hence MATH337, and MATH338 gives MATH339.
+The periodic one-parameter subgroup MATH340 therefore satisfies MATH341.
+Since MATH342, this subgroup is nontrivial and its image is a circle.
+Up to the unitary map MATH343, the curve MATH344 is the curve REF80 with MATH345, whose cone is Hamiltonian stationary.
+The torus MATH346 replaces the generating ray of this cone by the closed curve REF81.
+In part (iii), the equation MATH347 is the system REF82 with MATH348, so by the classification of the Hamiltonian stationary cones REF83 the curve MATH349 is, after a unitary transformation and a reparametrization, some MATH350 with MATH351 coprime positive integers and MATH352.
+By Lemma REF84, a self-shrinker with constant MATH353 satisfies MATH354.
+For a shrinker centred at MATH355, apply the same argument to MATH356 and use MATH357.
+If the domain were closed and MATH358 embedded, exactness would contradict Gromov's theorem REF85.
+For a Legendrian lift MATH359, use the coordinates of REF86 (defined there for MATH360): MATH361.
+Here MATH362 is the Korányi norm of the lift, and MATH363 is smooth where MATH364; where MATH365 it equals MATH366, the angular function of REF87.
+Let MATH367 be a self-shrinker with constant MATH368 on a closed manifold MATH369, with Legendrian lift normalized by REF88.
+REF2 ( enumi)
+enumi
+The volume and the height satisfy MATH370.
+If MATH371, then MATH372 has finitely many zeros on MATH373, and MATH374, where MATH375 is the number of zeros of MATH376, that is, the number of points of MATH377 which the lift maps to the origin of the Heisenberg group.
+The integrand MATH378 is nonnegative.
+We first establish the coordinate identities MATH379, and, where MATH380, MATH381.
+These identities hold for any Legendrian lift, without the shrinker assumption, and will also be used in the proof of Theorem REF89.
+Here MATH382 is extended complex bilinearly, whereas MATH383.
+We have MATH384, and MATH385 gives MATH386.
+Hence MATH387.
+Taking divergences, using MATH388 and MATH389 for an orthonormal tangent frame, gives MATH390, which is the first identity in REF90.
+Where MATH391, a local branch MATH392 satisfies MATH393, and, by the second identity in REF91, MATH394.
+Taking real parts gives REF92.
+(i) Integrating the real part of the first identity in REF93 over MATH395 and using REF94, MATH396.
+(ii) Let MATH397, so that MATH398 and MATH399, and let MATH400 be normal coordinates centred at MATH401.
+Then MATH402.
+Since MATH403 and the image of MATH404 is a Lagrangian plane, MATH405, so MATH406.
+Hence MATH407 is an isolated zero of MATH408, the function MATH409 is Lipschitz near MATH410, and MATH411 has bounded gradient near MATH412.
+In particular, MATH413 has finitely many zeros.
+For MATH414, REF95 reads MATH415.
+We integrate this over the complement of the geodesic discs of radius MATH416 about the zeros of MATH417 and let MATH418.
+By the divergence theorem and the expansion above, the left-hand side tends to MATH419.
+Since MATH420 is bounded and Lipschitz near the zeros, MATH421 by REF96.
+This gives REF97.
+Finally, MATH422 has the sign of MATH423.
+The condition MATH424 gives MATH425.
+Since MATH426 never vanishes and has nonnegative real part, MATH427 is globally smooth.
+The second identity in REF98 gives MATH428.
+The function MATH429 is nonconstant, since otherwise this identity would force MATH430.
+Its extrema are therefore MATH431 and MATH432.
+Its critical set is MATH433, which is finite: the immersion MATH434 is locally an embedding, so MATH435 is discrete, and it is closed in the compact manifold MATH436.
+On MATH437, put MATH438, so MATH439.
+With MATH440, the identities MATH441 and MATH442 give MATH443.
+Consequently, MATH444.
+The flow of MATH445 exists between any two levels in MATH446, since their intervening level strip is compact.
+It identifies MATH447 with MATH448, where MATH449.
+Integrating the preceding equation gives MATH450.
+By REF99, MATH451, which is integrable at both endpoints.
+Thus the flow lines converge uniformly in MATH452 as MATH453, defining continuous endpoint maps MATH454.
+Fix a connected component MATH455 of MATH456.
+Its lower endpoint map is constant, since MATH457 is finite; denote this endpoint by MATH458.
+Smoothness of the immersion at MATH459 implies that every limiting unit direction of MATH460 lies in the Lagrangian plane MATH461.
+Equation REF100 therefore gives MATH462.
+In particular, MATH463 lies in the fixed Lagrangian plane MATH464.
+Define MATH465 and MATH466 on all of MATH467.
+These smooth functions satisfy MATH468.
+Hence MATH469 maps each component of MATH470 into a fixed Lagrangian plane.
+These planes agree across MATH471.
+Indeed, at any MATH472, MATH473 has rank MATH474.
+Taking limits of MATH475 from an adjacent component shows that its plane must equal MATH476.
+Since MATH477 is finite, the planes thus extend to a locally constant choice on MATH478.
+Connectedness gives a single Lagrangian plane MATH479 containing MATH480.
+The map MATH481 takes values in the unit sphere MATH482.
+It is an immersion, because MATH483 and MATH484 would imply MATH485.
+Choose MATH486 with MATH487 and set MATH488.
+Then MATH489 is a local diffeomorphism, and the displayed formula gives MATH490.
+By compactness, MATH491 is a finite smooth covering.
+For MATH492, connectedness of MATH493 and simple connectedness of MATH494 imply that MATH495 is a diffeomorphism.
+For MATH496, MATH497 is a finite cover of a scaled and rotated Bernoulli lemniscate.
+In both cases, the shrinker equation is preserved by unitary transformations and local reparametrizations.
+Theorem REF101 and scaling therefore give MATH498.
+For the Whitney immersion MATH499, equations REF102, REF103 and REF104 give MATH500.
+Thus the MATH501-image is the right semicircle of radius MATH502, and the lift lies in the Korányi sphere MATH503.
+The angle relation makes the last two terms of REF105 cancel pointwise.
+For MATH504, we have MATH505 and both sides of REF106 equal MATH506.
+For the tori MATH507, the formulas in the proof of Theorem REF107(ii) give MATH508.
+Since MATH509, each MATH510-image is a circle lying strictly in the right half-plane.
+In particular, MATH511 for every member of this family.
+Moreover, MATH512 gives MATH513, which verifies REF108 with MATH514 and MATH515.
+For the product of two lemniscates in Theorem REF109(i), exactly two of the four preimages of MATH516 also have MATH517, so MATH518 in REF110.
+In dimension two, the coordinates above and the identity REF111 are related to the monotonicity formulas for Hamiltonian stationary Legendrian surfaces REF113; see also REF114.
+The mixed term in REF112 is MATH519.
+On MATH520, MATH521.
+For a Hamiltonian stationary immersion, MATH522, so this term equals MATH523.
+For a self-shrinker, integration by parts using MATH524 produces the left-hand side of REF115.
+An ambient Hamiltonian isotopy is a family of symplectic diffeomorphisms MATH525, with MATH526, generated by a time-dependent Hamiltonian vector field.
+Such an isotopy preserves the pairs of coincident points: for MATH527, MATH528.
+A smooth family MATH529 of Lagrangian immersions is an exact Lagrangian deformation if the one-form MATH530 is exact on MATH531 for every MATH532.
+The flow REF116 has MATH533.
+Here the Hamiltonian potentials are functions on MATH534.
+An exact Lagrangian deformation need not arise from an ambient Hamiltonian isotopy; see REF117.
+Let MATH535 be a torus in REF118.
+All comparisons below allow reparametrization of the domain.
+REF3 ( enumi)
+enumi
+With the convention MATH536, its Maslov indices on the positively oriented coordinate circles are MATH537.
+The positive generator of MATH538 is MATH539.
+Two members with different MATH540 cannot be joined by a smooth family of Lagrangian immersions.
+In particular, the equal-weight tori MATH541 for different MATH542 lie in distinct deformation classes.
+The torus MATH543 cannot be joined to an embedded Lagrangian torus by an exact Lagrangian deformation, or to any torus with vanishing Maslov class by a smooth family of Lagrangian immersions.
+The latter excludes the product of two Bernoulli lemniscates.
+Positive dilations of MATH544 give exact Lagrangian deformations, but MATH545 and MATH546 are not ambient Hamiltonian isotopic for MATH547, MATH548.
+(i) Recall MATH549, MATH550 and MATH551 as in the proof of Theorem REF119(ii).
+Since MATH552, MATH553.
+The angle derivatives MATH554 and MATH555 therefore give MATH556.
+These identities give the stated Maslov indices and MATH557.
+In a smooth family of Lagrangian immersions, the periods of MATH558 vary continuously and are integer-valued, so the Maslov class is constant.
+Reparametrization acts by an automorphism of MATH559 and preserves the image of MATH560, hence MATH561.
+For MATH562, this invariant is MATH563 and strictly increases with MATH564.
+(ii) Let MATH565 be an exact Lagrangian deformation with MATH566.
+Cartan's formula gives MATH567, so MATH568 is independent of MATH569.
+Since MATH570 is exact, every MATH571 is exact.
+Gromov's theorem REF120 therefore rules out every embedded endpoint, including products of round circles and Chekanov tori.
+Part (i) gives MATH572 for every MATH573, whereas the product of two Bernoulli lemniscates has a globally defined real-valued angle by REF121.
+Invariance of the Maslov class proves the remaining assertions.
+(iii) Recall that MATH574, with MATH575.
+For MATH576 with MATH577, we have MATH578, so dilations give exact Lagrangian deformations.
+To distinguish MATH579 from its dilations under ambient Hamiltonian isotopy, we exhibit a self-intersection with nonzero primitive difference.
+Let MATH580 be the continuous argument of MATH581 on MATH582 with MATH583.
+By REF122, MATH584.
+Here the endpoint value follows by integrating, since MATH585.
+The function MATH586 is strictly increasing on MATH587 and strictly decreasing on MATH588, so it has a unique zero MATH589.
+Since MATH590, for every MATH591 the points MATH592 and MATH593 satisfy MATH594.
+Consequently the quantity MATH595 exists by compactness and is positive.
+An ambient Hamiltonian diffeomorphism MATH596 satisfies MATH597, so the primitive of MATH598 is MATH599.
+The map MATH600 preserves the coincident pairs, and MATH601 has equal values at each such pair.
+Hence MATH602 is invariant under ambient Hamiltonian diffeomorphisms.
+It is also unchanged by reparametrization, while MATH603.
+Since MATH604, an ambient Hamiltonian isotopy from MATH605 to MATH606 is impossible for MATH607.

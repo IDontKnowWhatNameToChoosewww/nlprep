@@ -37,7 +37,10 @@
     ".json": 1,
     ".cff": 1
    }
-  }
+  },
+  "split": "dev",
+  "split_note": "无对照表；README 点了 8 个编号、文件里 21 个 theorem，可人工标出小答案",
+  "path": "leanarticle/dev/2611.29848"
  },
  {
   "arxiv_id": "2611.28952",
@@ -78,7 +81,10 @@
     ".json": 2,
     ".cff": 1
    }
-  }
+  },
+  "split": "test",
+  "split_note": "有 lean/README.md 对照表，只做测试；但 2026-11-29 的 14 对配对已用它做过规则收紧，所以它是**已被污染**的测试样本，不能再当干净回答键",
+  "path": "leanarticle/test/2611.28952"
  },
  {
   "arxiv_id": "2611.33504",
@@ -116,7 +122,10 @@
     ".toml": 4,
     ".md": 1
    }
-  }
+  },
+  "split": "test",
+  "split_note": "有 README 对照表（13 行），只做测试；尚未用于配对，是干净的回答键",
+  "path": "leanarticle/test/2611.33504"
  },
  {
   "arxiv_id": "2611.32796",
@@ -170,7 +179,10 @@
     ".sh": 2,
     ".json": 1
    }
-  }
+  },
+  "split": "dev",
+  "split_note": "无对照表；651 个 theorem、0 条编号线索，作『零线索』对照，测 abstain",
+  "path": "leanarticle/dev/2611.32796"
  },
  {
   "arxiv_id": "2611.27001",
@@ -219,6 +231,9 @@
     ".shallow": 1,
     ".patch": 1
    }
-  }
+  },
+  "split": "dev",
+  "split_note": "无对照表；只给主定理一个名字，拼接已有形式化，形态特殊",
+  "path": "leanarticle/dev/2611.27001"
  }
 ]

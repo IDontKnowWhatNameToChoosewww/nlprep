@@ -1,0 +1,1358 @@
+{
+  "items": [
+    {
+      "command": "\\ead",
+      "kind": "prose_macro",
+      "offset": 198,
+      "raw": "\\ead{armando@rodadolab.com}",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 1,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 46
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content1",
+      "anchor_ref": "REF1",
+      "anchor_sids": [
+        "s1"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#1"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2257,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content2",
+      "anchor_ref": "REF2",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2284,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content3",
+      "anchor_ref": "REF3",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2312,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content4",
+      "anchor_ref": "REF4",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2331,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content5",
+      "anchor_ref": "REF5",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2351,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content6",
+      "anchor_ref": "REF6",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2373,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content7",
+      "anchor_ref": "REF7",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2415,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content8",
+      "anchor_ref": "REF8",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2435,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content9",
+      "anchor_ref": "REF9",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\MSC",
+      "kind": "prose_macro",
+      "offset": 2460,
+      "raw": "\\MSC[2020]",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 1,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content10",
+      "anchor_ref": "REF10",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2477,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content11",
+      "anchor_ref": "REF11",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2488,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content12",
+      "anchor_ref": "REF12",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2499,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content13",
+      "anchor_ref": "REF13",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2510,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content14",
+      "anchor_ref": "REF14",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "command": "\\sep",
+      "kind": "prose_macro",
+      "offset": 2521,
+      "raw": "\\sep",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 11,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 66,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 83
+        },
+        {
+          "column": 15,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 35,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 57,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 84
+        },
+        {
+          "column": 38,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 58,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 85
+        },
+        {
+          "column": 18,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 29,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 40,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 51,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        },
+        {
+          "column": 62,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 87
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content15",
+      "anchor_ref": "REF15",
+      "anchor_sids": [
+        "s14"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#3"
+      ]
+    },
+    {
+      "environment": "longtable",
+      "kind": "float",
+      "offset": 9762,
+      "previews": [
+        "The reference labeling (Definition~\\ref{def:canonlabel}).\nFor the edge $e_k$, the entry $uv/ab$ means that $e_k$ joins the\nvertices $u,v$ of $G$ and separates the faces $a,b$ of $G$, so that\ncolumn $k$ of $A_i$ has its nonzero entries in rows $a$ and $b$ (a\nsingle entry $2$ when $a=b$, a loop of $T$). Types $8$ and $19$ share\na signature, and types $18$ and $19$ share an edge list; the cone\npoints distinguish them."
+      ],
+      "raw": "\\begin{longtable}{@{}c c p{4.9in}@{}}\n\\toprule\ntype & signature & $e_k{=}uv/ab$: edge $uv$ of $G$, joining cone points $a,b$ of $T$ \\\\\n\\midrule\n\\endhead\n0 & $(4,4,4,4,4,4)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}14/23, e4{=}25/14, e5{=}26/24, e6{=}35/15, e7{=}37/35, e8{=}46/26, e9{=}47/36, e10{=}58/45, e11{=}68/46, e12{=}78/56}} \\\\\n1 & $(3,3,4,4,5,5)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/23, e3{=}14/13, e4{=}25/14, e5{=}26/24, e6{=}34/35, e7{=}37/25, e8{=}48/15, e9{=}56/46, e10{=}58/16, e11{=}67/26, e12{=}78/56}} \\\\\n2 & $(2,3,4,4,5,6)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}24/24, e5{=}25/14, e6{=}36/12, e7{=}47/25, e8{=}48/45, e9{=}56/16, e10{=}58/46, e11{=}67/26, e12{=}78/56}} \\\\\n3 & $(2,3,3,4,6,6)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}24/14, e5{=}25/24, e6{=}36/12, e7{=}45/45, e8{=}47/15, e9{=}58/25, e10{=}67/16, e11{=}68/26, e12{=}78/56}} \\\\\n4 & $(3,3,3,3,6,6)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/23, e3{=}14/13, e4{=}25/24, e5{=}26/14, e6{=}34/35, e7{=}37/25, e8{=}47/15, e9{=}56/46, e10{=}58/26, e11{=}68/16, e12{=}78/12}} \\\\\n5 & $(2,2,3,5,5,7)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}24/24, e5{=}25/14, e6{=}36/12, e7{=}47/25, e8{=}47/45, e9{=}56/16, e10{=}58/46, e11{=}68/26, e12{=}78/24}} \\\\\n6 & $(2,3,3,4,5,7)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}24/24, e5{=}25/14, e6{=}35/12, e7{=}46/25, e8{=}47/45, e9{=}58/24, e10{=}67/56, e11{=}68/26, e12{=}78/46}} \\\\\n7 & $(2,2,5,5,5,5)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}24/14, e5{=}25/24, e6{=}36/12, e7{=}46/15, e8{=}47/45, e9{=}56/25, e10{=}58/45, e11{=}78/56, e12{=}78/46}} \\\\\n8 & $(2,2,3,3,7,7)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}24/14, e5{=}24/24, e6{=}35/12, e7{=}46/12, e8{=}57/25, e9{=}58/15, e10{=}67/26, e11{=}68/16, e12{=}78/56}} \\\\\n9 & $(2,2,2,4,6,8)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/23, e3{=}13/13, e4{=}24/14, e5{=}25/24, e6{=}36/12, e7{=}47/45, e8{=}47/15, e9{=}57/14, e10{=}58/12, e11{=}68/16, e12{=}68/26}} \\\\\n10 & $(2,2,2,6,6,6)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}24/14, e5{=}25/24, e6{=}36/12, e7{=}47/15, e8{=}47/45, e9{=}58/26, e10{=}58/46, e11{=}67/14, e12{=}68/24}} \\\\\n11 & $(2,2,4,4,4,8)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}24/24, e5{=}25/14, e6{=}35/12, e7{=}46/25, e8{=}47/45, e9{=}57/24, e10{=}68/26, e11{=}68/56, e12{=}78/25}} \\\\\n12 & $(2,2,4,4,6,6)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}24/24, e5{=}25/14, e6{=}35/12, e7{=}46/25, e8{=}47/45, e9{=}56/24, e10{=}68/45, e11{=}78/46, e12{=}78/56}} \\\\\n13 & $(2,3,3,3,4,9)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}23/12, e5{=}24/11, e6{=}45/14, e7{=}46/14, e8{=}57/15, e9{=}58/45, e10{=}67/16, e11{=}68/46, e12{=}78/56}} \\\\\n14 & $(2,2,2,2,8,8)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}24/14, e5{=}24/24, e6{=}35/12, e7{=}46/12, e8{=}57/25, e9{=}57/15, e10{=}68/16, e11{=}68/26, e12{=}78/12}} \\\\\n15 & $(2,2,2,3,5,10)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}24/12, e5{=}25/11, e6{=}36/12, e7{=}46/14, e8{=}46/24, e9{=}57/15, e10{=}58/15, e11{=}78/56, e12{=}78/16}} \\\\\n16 & $(2,2,3,3,4,10)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}24/14, e5{=}25/24, e6{=}35/12, e7{=}45/14, e8{=}46/11, e9{=}67/15, e10{=}68/15, e11{=}78/56, e12{=}78/16}} \\\\\n17 & $(2,2,3,4,5,8)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/23, e3{=}13/13, e4{=}24/24, e5{=}25/14, e6{=}34/12, e7{=}45/14, e8{=}56/44, e9{=}67/45, e10{=}68/45, e11{=}78/46, e12{=}78/56}} \\\\\n18 & $(2,2,2,3,3,12)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/23, e3{=}13/13, e4{=}23/12, e5{=}24/11, e6{=}45/14, e7{=}45/14, e8{=}56/11, e9{=}67/15, e10{=}68/15, e11{=}78/56, e12{=}78/16}} \\\\\n19 & $(2,2,3,3,7,7)$ & {\\scriptsize \\texttt{e1{=}12/12, e2{=}13/13, e3{=}13/23, e4{=}23/12, e5{=}24/11, e6{=}45/14, e7{=}45/14, e8{=}56/44, e9{=}67/45, e10{=}68/45, e11{=}78/46, e12{=}78/56}} \\\\\n\\bottomrule\n\\caption{The reference labeling (Definition~\\ref{def:canonlabel}).\nFor the edge $e_k$, the entry $uv/ab$ means that $e_k$ joins the\nvertices $u,v$ of $G$ and separates the faces $a,b$ of $G$, so that\ncolumn $k$ of $A_i$ has its nonzero entries in rows $a$ and $b$ (a\nsingle entry $2$ when $a=b$, a loop of $T$). Types $8$ and $19$ share\na signature, and types $18$ and $19$ share an edge list; the cone\npoints distinguish them.}\n\\label{tab:edgelists}\n\\end{longtable}",
+      "reason": "layout_not_parsed",
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content16",
+      "anchor_ref": "REF16",
+      "anchor_sids": [
+        "s48"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#14"
+      ],
+      "preview_sentence_ids": [
+        "s265",
+        "s266",
+        "s267"
+      ]
+    },
+    {
+      "environment": "longtable",
+      "kind": "float",
+      "offset": 21593,
+      "previews": [
+        "The angle system of each of the twenty types, in the labeling\nof Table~\\ref{tab:edgelists}: rank, polytope dimension, the loops of\n$T$, and the coordinates that take the same value at every point of\n$P_i$ (Proposition~\\ref{prop:dimformula})."
+      ],
+      "raw": "\\begin{longtable}{@{}c c c c c l@{}}\n\\toprule\ntype & signature & $\\operatorname{rank}(A_i)$ & $\\dim P_i$ & loops & forced coordinates \\\\\n\\midrule\n\\endhead\n0  & $(4,4,4,4,4,4)$   & 6 & 6 & ---  & --- \\\\\n1  & $(3,3,4,4,5,5)$   & 6 & 6 & ---  & --- \\\\\n2  & $(2,3,4,4,5,6)$   & 6 & 6 & ---  & --- \\\\\n3  & $(2,3,3,4,6,6)$   & 6 & 3 & ---  & $e_1,e_6,e_8,e_9=0$ \\\\\n4  & $(3,3,3,3,6,6)$   & 6 & 6 & ---  & --- \\\\\n5  & $(2,2,3,5,5,7)$   & 6 & 2 & ---  & $e_1,e_4,e_5,e_6,e_{12}=0$ \\\\\n6  & $(2,3,3,4,5,7)$   & 6 & 6 & ---  & --- \\\\\n7  & $(2,2,5,5,5,5)$   & 6 & 6 & ---  & --- \\\\\n8  & $(2,2,3,3,7,7)$   & 6 & 1 & ---  & $e_1,e_6,e_7,e_8,e_9,e_{10},e_{11}=0$; $e_{12}=1$ \\\\\n9  & $(2,2,2,4,6,8)$   & 6 & 1 & ---  & $e_1,e_4,e_5,e_6,e_8,e_9,e_{10}=0$; $e_7=1$ \\\\\n10 & $(2,2,2,6,6,6)$   & 6 & 1 & ---  & $e_1,e_4,e_5,e_6,e_{11},e_{12}=0$ \\\\\n11 & $(2,2,4,4,4,8)$   & 6 & 3 & ---  & $e_1,e_6,e_7,e_{12}=0$ \\\\\n12 & $(2,2,4,4,6,6)$   & 6 & 6 & ---  & --- \\\\\n13 & $(2,3,3,3,4,9)$   & 6 & 6 & $e_5$ & --- \\\\\n14 & $(2,2,2,2,8,8)$   & 6 & --- & --- & \\textbf{infeasible} \\\\\n15 & $(2,2,2,3,5,10)$  & 6 & 1 & $e_5$ & $e_1,e_4,e_5,e_6,e_9,e_{10},e_{12}=0$; $e_{11}=1$ \\\\\n16 & $(2,2,3,3,4,10)$  & 6 & 2 & $e_8$    & $e_1,e_6,e_8,e_9,e_{10},e_{12}=0$; $e_{11}=1$ \\\\\n17 & $(2,2,3,4,5,8)$   & 6 & 6 & $e_8$    & --- \\\\\n18 & $(2,2,2,3,3,12)$  & 6 & 1 & $e_5,e_8$ & $e_1,e_3,e_4,e_5,e_8,e_9,e_{10},e_{12}=0$; $e_2,e_{11}=1$ \\\\\n19 & $(2,2,3,3,7,7)$   & 6 & 6 & $e_5,e_8$ & --- \\\\\n\\bottomrule\n\\caption{The angle system of each of the twenty types, in the labeling\nof Table~\\ref{tab:edgelists}: rank, polytope dimension, the loops of\n$T$, and the coordinates that take the same value at every point of\n$P_i$ (Proposition~\\ref{prop:dimformula}).}\n\\label{tab:results}\n\\end{longtable}",
+      "reason": "layout_not_parsed",
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content17",
+      "anchor_ref": "REF17",
+      "anchor_sids": [
+        "s96"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#43"
+      ],
+      "preview_sentence_ids": [
+        "s268"
+      ]
+    },
+    {
+      "command": "\\leavevmode",
+      "kind": "prose_macro",
+      "offset": 32709,
+      "raw": "\\leavevmode",
+      "reason": "missing_definition",
+      "source_matches": [
+        {
+          "column": 1,
+          "file": "/home/roger/gted/leanarticle/2611.29848/tex/paper2-arxiv.tex",
+          "line": 502
+        }
+      ],
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content18",
+      "anchor_ref": "REF18",
+      "anchor_sids": [
+        "s101"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prop:degenerate/item1"
+      ]
+    },
+    {
+      "environment": "table",
+      "kind": "float",
+      "offset": 30390,
+      "previews": [
+        "Vertex counts and $(m,h)$-distributions, computed by\nenumerating all $\\binom{12}{6}=924$ choices of six basic columns and\nkeeping the feasible basic solutions, and cross-checked for all twenty\ntypes against the count of subgraphs in\nCorollary~\\ref{cor:vertexdescription}. The entries $(1,4)$, at types\n$13,17,19$, come from a loop together with a disjoint triangle, and\nthe entry $(2,2)$, at type $19$, from two loops."
+      ],
+      "raw": "\\begin{table}[htbp]\n\\centering\n\\small\n\\begin{tabular}{@{}c c r l@{}}\n\\toprule\ntype & signature & $|V(P_i)|$ & $(m,h)$-distribution \\\\\n\\midrule\n0  & $(4,4,4,4,4,4)$   & 12 & $(3,0){:}\\,8$,\\ \\ $(0,6){:}\\,4$ \\\\\n1  & $(3,3,4,4,5,5)$   & 9  & $(3,0){:}\\,7$,\\ \\ $(0,6){:}\\,2$ \\\\\n2  & $(2,3,4,4,5,6)$   & 7  & $(3,0){:}\\,5$,\\ \\ $(0,6){:}\\,2$ \\\\\n3  & $(2,3,3,4,6,6)$   & 4  & $(3,0){:}\\,4$ \\\\\n4  & $(3,3,3,3,6,6)$   & 8  & $(3,0){:}\\,6$,\\ \\ $(0,6){:}\\,2$ \\\\\n5  & $(2,2,3,5,5,7)$   & 3  & $(3,0){:}\\,3$ \\\\\n6  & $(2,3,3,4,5,7)$   & 7  & $(3,0){:}\\,5$,\\ \\ $(0,6){:}\\,2$ \\\\\n7  & $(2,2,5,5,5,5)$   & 8  & $(3,0){:}\\,4$,\\ \\ $(0,6){:}\\,4$ \\\\\n8  & $(2,2,3,3,7,7)$   & 2  & $(3,0){:}\\,2$ \\\\\n9  & $(2,2,2,4,6,8)$   & 2  & $(3,0){:}\\,2$ \\\\\n10 & $(2,2,2,6,6,6)$   & 2  & $(3,0){:}\\,2$ \\\\\n11 & $(2,2,4,4,4,8)$   & 4  & $(3,0){:}\\,4$ \\\\\n12 & $(2,2,4,4,6,6)$   & 8  & $(3,0){:}\\,4$,\\ \\ $(0,6){:}\\,4$ \\\\\n13 & $(2,3,3,3,4,9)$   & 7  & $(3,0){:}\\,4$,\\ \\ $(1,4){:}\\,1$,\\ \\ $(0,6){:}\\,2$ \\\\\n14 & $(2,2,2,2,8,8)$   & 0  & --- \\\\\n15 & $(2,2,2,3,5,10)$  & 2  & $(3,0){:}\\,2$ \\\\\n16 & $(2,2,3,3,4,10)$  & 3  & $(3,0){:}\\,3$ \\\\\n17 & $(2,2,3,4,5,8)$   & 9  & $(3,0){:}\\,3$,\\ \\ $(1,4){:}\\,2$,\\ \\ $(0,6){:}\\,4$ \\\\\n18 & $(2,2,2,3,3,12)$  & 2  & $(3,0){:}\\,2$ \\\\\n19 & $(2,2,3,3,7,7)$   & 11 & $(3,0){:}\\,2$,\\ \\ $(1,4){:}\\,4$,\\ \\ $(2,2){:}\\,1$,\\ \\ $(0,6){:}\\,4$ \\\\\n\\bottomrule\n\\end{tabular}\n\\caption{Vertex counts and $(m,h)$-distributions, computed by\nenumerating all $\\binom{12}{6}=924$ choices of six basic columns and\nkeeping the feasible basic solutions, and cross-checked for all twenty\ntypes against the count of subgraphs in\nCorollary~\\ref{cor:vertexdescription}. The entries $(1,4)$, at types\n$13,17,19$, come from a loop together with a disjoint triangle, and\nthe entry $(2,2)$, at type $19$, from two loops.}\n\\label{tab:vertices}\n\\end{table}",
+      "reason": "layout_not_parsed",
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content19",
+      "anchor_ref": "REF19",
+      "anchor_sids": [
+        "s138"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#57"
+      ],
+      "preview_sentence_ids": [
+        "s269",
+        "s270"
+      ]
+    },
+    {
+      "environment": "table",
+      "kind": "float",
+      "offset": 36443,
+      "previews": [
+        "For each of the ten full-dimensional types: the number of\nfacets ($x_e=0$ cutting a $5$-dimensional face), the number of\nedges at which the Whitehead move{} is admissible, and their overlap. ``Facet\nonly'' is zero in every case (Theorem~\\ref{thm:facetsubset});\n``admissible only'' counts edges where the move is combinatorially\nvalid but $F_e$ has dimension less than $5$, as in\nExample~\\ref{ex:notfacet}."
+      ],
+      "raw": "\\begin{table}[htbp]\n\\centering\n\\begin{tabular}{@{}c c c c c c@{}}\n\\toprule\ntype & \\#facets & \\#admissible edges & facet and admissible & facet only & admissible only \\\\\n\\midrule\n0  & 12 & 12 & 12 & 0 & 0 \\\\\n1  & 10 & 12 & 10 & 0 & 2 \\\\\n2  & 7  & 10 & 7  & 0 & 3 \\\\\n4  & 10 & 12 & 10 & 0 & 2 \\\\\n6  & 7  & 10 & 7  & 0 & 3 \\\\\n7  & 8  & 8  & 8  & 0 & 0 \\\\\n12 & 8  & 8  & 8  & 0 & 0 \\\\\n13 & 7  & 10 & 7  & 0 & 3 \\\\\n17 & 8  & 8  & 8  & 0 & 0 \\\\\n19 & 8  & 8  & 8  & 0 & 0 \\\\\n\\bottomrule\n\\end{tabular}\n\\caption{For each of the ten full-dimensional types: the number of\nfacets ($x_e=0$ cutting a $5$-dimensional face), the number of\nedges at which the Whitehead move{} is admissible, and their overlap. ``Facet\nonly'' is zero in every case (Theorem~\\ref{thm:facetsubset});\n``admissible only'' counts edges where the move is combinatorially\nvalid but $F_e$ has dimension less than $5$, as in\nExample~\\ref{ex:notfacet}.}\n\\label{tab:facetadm}\n\\end{table}",
+      "reason": "layout_not_parsed",
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content20",
+      "anchor_ref": "REF20",
+      "anchor_sids": [
+        "s153"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#65"
+      ],
+      "preview_sentence_ids": [
+        "s271",
+        "s272"
+      ]
+    },
+    {
+      "environment": "figure",
+      "kind": "float",
+      "offset": 43759,
+      "previews": [
+        "The facet-gluing graph of Theorem~\\ref{thm:gluing}. One node\nper full-dimensional type, drawn as its Voronoi graph $G_i$; an edge\njoins two types when a facet of one is glued to a facet of the other,\nlabeled by the number of glued facets counted from both sides (so the\n$13$ between $G_0$ and $G_1$ counts the twelve facets of $P_0$ and the\none facet of $P_1$ that lead to each other), and a loop at $G_i$\ncounts the facets of $P_i$ glued to $P_i$ itself. The labels sum to\n$85$, the number of facets. Node positions are a Kamada--Kawai layout\nand carry no meaning."
+      ],
+      "raw": "\\begin{figure}[p]\n\\centering\n\\begin{tikzpicture}[vtx/.style={circle,fill=black,inner sep=1.3pt}]\n  \\draw[gray] (2.587,6.500) -- (1.858,4.000);\n  \\node[fill=white,inner sep=0.5pt,font=\\scriptsize] at (2.222,5.250) {13};\n  \\draw[gray] (1.858,4.000) -- (-0.795,2.227);\n  \\node[fill=white,inner sep=0.5pt,font=\\scriptsize] at (0.531,3.114) {6};\n  \\draw[gray] (1.858,4.000) -- (3.684,1.634);\n  \\node[fill=white,inner sep=0.5pt,font=\\scriptsize] at (2.771,2.817) {3};\n  \\draw[gray] (-0.795,2.227) -- (1.052,-0.248);\n  \\node[fill=white,inner sep=0.5pt,font=\\scriptsize] at (0.128,0.990) {4};\n  \\draw[gray] (-0.795,2.227) -- (-3.871,0.913);\n  \\node[fill=white,inner sep=0.5pt,font=\\scriptsize] at (-2.333,1.570) {5};\n  \\draw[gray] (3.684,1.634) -- (1.052,-0.248);\n  \\node[fill=white,inner sep=0.5pt,font=\\scriptsize] at (2.368,0.693) {10};\n  \\draw[gray] (1.052,-0.248) -- (-2.297,-1.498);\n  \\node[fill=white,inner sep=0.5pt,font=\\scriptsize] at (-0.623,-0.873) {6};\n  \\draw[gray] (1.052,-0.248) -- (1.841,-2.937);\n  \\node[fill=white,inner sep=0.5pt,font=\\scriptsize] at (1.446,-1.593) {2};\n  \\draw[gray] (-3.871,0.913) -- (-2.297,-1.498);\n  \\node[fill=white,inner sep=0.5pt,font=\\scriptsize] at (-3.084,-0.293) {6};\n  \\draw[gray] (-2.297,-1.498) -- (-1.410,-4.105);\n  \\node[fill=white,inner sep=0.5pt,font=\\scriptsize] at (-1.854,-2.802) {3};\n  \\draw[gray] (1.841,-2.937) -- (-1.410,-4.105);\n  \\node[fill=white,inner sep=0.5pt,font=\\scriptsize] at (0.216,-3.521) {4};\n  \\draw[gray] (-1.410,-4.105) -- (-2.649,-6.485);\n  \\node[fill=white,inner sep=0.5pt,font=\\scriptsize] at (-2.029,-5.295) {3};\n  \\begin{scope}[shift={(2.587,6.500)}]\n    \\fill[white] (0,0) circle (0.95);\n    \\draw[black!40] (0,0) circle (0.95);\n    \\begin{scope}[scale=0.5]\n  \\draw (0.000,1.000) -- (0.707,0.707);\n  \\draw (0.707,0.707) -- (1.000,0.000);\n  \\draw (0.707,-0.707) -- (1.000,0.000);\n  \\draw (0.000,1.000) -- (0.707,-0.707);\n  \\draw (0.000,-1.000) -- (-0.707,-0.707);\n  \\draw (-0.707,-0.707) -- (-1.000,-0.000);\n  \\draw (-0.707,0.707) -- (-1.000,-0.000);\n  \\draw (0.000,-1.000) -- (-0.707,0.707);\n  \\draw (0.000,1.000) -- (0.000,-1.000);\n  \\draw (0.707,0.707) -- (-0.707,-0.707);\n  \\draw (1.000,0.000) -- (-1.000,-0.000);\n  \\draw (0.707,-0.707) -- (-0.707,0.707);\n  \\node[vtx] at (0.000,1.000) {};\n  \\node[vtx] at (0.707,0.707) {};\n  \\node[vtx] at (1.000,0.000) {};\n  \\node[vtx] at (0.707,-0.707) {};\n  \\node[vtx] at (0.000,-1.000) {};\n  \\node[vtx] at (-0.707,-0.707) {};\n  \\node[vtx] at (-1.000,-0.000) {};\n  \\node[vtx] at (-0.707,0.707) {};\n    \\end{scope}\n    \\node[font=\\bfseries\\small] at (0,-0.77) {$G_{0}$};\n  \\end{scope}\n  \\begin{scope}[shift={(1.858,4.000)}]\n    \\fill[white] (0,0) circle (0.95);\n    \\draw[black!40] (0,0) circle (0.95);\n    \\begin{scope}[scale=0.5]\n  \\draw (0.000,1.000) -- (0.707,0.707);\n  \\draw (0.707,0.707) -- (1.000,0.000);\n  \\draw (0.000,1.000) -- (1.000,0.000);\n  \\draw (0.707,-0.707) -- (0.000,-1.000);\n  \\draw (0.000,-1.000) -- (-0.707,-0.707);\n  \\draw (-0.707,-0.707) -- (-1.000,-0.000);\n  \\draw (0.707,-0.707) -- (-1.000,-0.000);\n  \\draw (-0.707,0.707) -- (0.707,-0.707);\n  \\draw (-0.707,0.707) -- (0.000,-1.000);\n  \\draw (0.707,0.707) -- (-0.707,-0.707);\n  \\draw (1.000,0.000) -- (-1.000,-0.000);\n  \\draw (0.000,1.000) -- (-0.707,0.707);\n  \\node[vtx] at (0.000,1.000) {};\n  \\node[vtx] at (0.707,0.707) {};\n  \\node[vtx] at (1.000,0.000) {};\n  \\node[vtx] at (0.707,-0.707) {};\n  \\node[vtx] at (0.000,-1.000) {};\n  \\node[vtx] at (-0.707,-0.707) {};\n  \\node[vtx] at (-1.000,-0.000) {};\n  \\node[vtx] at (-0.707,0.707) {};\n    \\end{scope}\n    \\node[font=\\bfseries\\small] at (0,-0.77) {$G_{1}$};\n  \\end{scope}\n  \\begin{scope}[shift={(-0.795,2.227)}]\n    \\fill[white] (0,0) circle (0.95);\n    \\draw[black!40] (0,0) circle (0.95);\n    \\begin{scope}[scale=0.5]\n  \\draw (0.000,1.000) to[bend left=-6] (0.707,0.707);\n  \\draw (0.000,1.000) to[bend left=6] (0.707,0.707);\n  \\draw (1.000,0.000) -- (0.707,-0.707);\n  \\draw (0.000,-1.000) -- (0.707,-0.707);\n  \\draw (0.000,-1.000) -- (-0.707,-0.707);\n  \\draw (-0.707,-0.707) -- (1.000,0.000);\n  \\draw (-1.000,-0.000) -- (1.000,0.000);\n  \\draw (-1.000,-0.000) -- (0.707,-0.707);\n  \\draw (-0.707,0.707) -- (0.000,-1.000);\n  \\draw (0.707,0.707) -- (-0.707,-0.707);\n  \\draw (-0.707,0.707) -- (-1.000,-0.000);\n  \\draw (0.000,1.000) -- (-0.707,0.707);\n  \\node[vtx] at (0.000,1.000) {};\n  \\node[vtx] at (0.707,0.707) {};\n  \\node[vtx] at (1.000,0.000) {};\n  \\node[vtx] at (0.707,-0.707) {};\n  \\node[vtx] at (0.000,-1.000) {};\n  \\node[vtx] at (-0.707,-0.707) {};\n  \\node[vtx] at (-1.000,-0.000) {};\n  \\node[vtx] at (-0.707,0.707) {};\n    \\end{scope}\n    \\node[font=\\bfseries\\small] at (0,-0.77) {$G_{2}$};\n  \\end{scope}\n  \\begin{scope}[shift={(3.684,1.634)}]\n    \\fill[white] (0,0) circle (0.95);\n    \\draw[black!40] (0,0) circle (0.95);\n    \\begin{scope}[scale=0.5]\n  \\draw (0.000,1.000) -- (0.707,0.707);\n  \\draw (0.707,0.707) -- (1.000,0.000);\n  \\draw (0.000,1.000) -- (1.000,0.000);\n  \\draw (0.707,-0.707) -- (0.000,-1.000);\n  \\draw (0.000,-1.000) -- (-0.707,-0.707);\n  \\draw (0.707,-0.707) -- (-0.707,-0.707);\n  \\draw (-1.000,-0.000) -- (0.707,-0.707);\n  \\draw (-1.000,-0.000) -- (0.000,-1.000);\n  \\draw (0.707,0.707) -- (-0.707,0.707);\n  \\draw (1.000,0.000) -- (-0.707,0.707);\n  \\draw (0.000,1.000) -- (-1.000,-0.000);\n  \\draw (-0.707,0.707) -- (-0.707,-0.707);\n  \\node[vtx] at (0.000,1.000) {};\n  \\node[vtx] at (0.707,0.707) {};\n  \\node[vtx] at (1.000,0.000) {};\n  \\node[vtx] at (0.707,-0.707) {};\n  \\node[vtx] at (0.000,-1.000) {};\n  \\node[vtx] at (-0.707,-0.707) {};\n  \\node[vtx] at (-1.000,-0.000) {};\n  \\node[vtx] at (-0.707,0.707) {};\n    \\end{scope}\n    \\node[font=\\bfseries\\small] at (0,-0.77) {$G_{4}$};\n  \\end{scope}\n  \\begin{scope}[shift={(1.052,-0.248)}]\n    \\fill[white] (0,0) circle (0.95);\n    \\draw[black!40] (0,0) circle (0.95);\n    \\begin{scope}[scale=0.5]\n  \\draw (0.000,1.000) to[bend left=-6] (0.707,0.707);\n  \\draw (0.000,1.000) to[bend left=6] (0.707,0.707);\n  \\draw (1.000,0.000) -- (0.707,-0.707);\n  \\draw (0.707,-0.707) -- (0.000,-1.000);\n  \\draw (1.000,0.000) -- (0.000,-1.000);\n  \\draw (-0.707,-0.707) -- (1.000,0.000);\n  \\draw (-0.707,-0.707) -- (0.707,-0.707);\n  \\draw (-1.000,-0.000) -- (-0.707,0.707);\n  \\draw (0.707,0.707) -- (-0.707,0.707);\n  \\draw (-1.000,-0.000) -- (-0.707,-0.707);\n  \\draw (0.000,1.000) -- (-1.000,-0.000);\n  \\draw (-0.707,0.707) -- (0.000,-1.000);\n  \\node[vtx] at (0.000,1.000) {};\n  \\node[vtx] at (0.707,0.707) {};\n  \\node[vtx] at (1.000,0.000) {};\n  \\node[vtx] at (0.707,-0.707) {};\n  \\node[vtx] at (0.000,-1.000) {};\n  \\node[vtx] at (-0.707,-0.707) {};\n  \\node[vtx] at (-1.000,-0.000) {};\n  \\node[vtx] at (-0.707,0.707) {};\n    \\end{scope}\n    \\node[font=\\bfseries\\small] at (0,-0.77) {$G_{6}$};\n  \\end{scope}\n  \\begin{scope}[shift={(-3.871,0.913)}]\n    \\fill[white] (0,0) circle (0.95);\n    \\draw[black!40] (0,0) circle (0.95);\n    \\begin{scope}[scale=0.5]\n  \\draw (0.000,1.000) to[bend left=-6] (0.707,0.707);\n  \\draw (0.000,1.000) to[bend left=6] (0.707,0.707);\n  \\draw (1.000,0.000) to[bend left=-6] (0.707,-0.707);\n  \\draw (1.000,0.000) to[bend left=6] (0.707,-0.707);\n  \\draw (0.000,-1.000) -- (0.707,-0.707);\n  \\draw (0.000,-1.000) -- (-0.707,-0.707);\n  \\draw (-1.000,-0.000) -- (-0.707,-0.707);\n  \\draw (-0.707,0.707) -- (0.000,-1.000);\n  \\draw (0.707,0.707) -- (-0.707,-0.707);\n  \\draw (-0.707,0.707) -- (-1.000,-0.000);\n  \\draw (0.000,1.000) -- (-0.707,0.707);\n  \\draw (-1.000,-0.000) -- (1.000,0.000);\n  \\node[vtx] at (0.000,1.000) {};\n  \\node[vtx] at (0.707,0.707) {};\n  \\node[vtx] at (1.000,0.000) {};\n  \\node[vtx] at (0.707,-0.707) {};\n  \\node[vtx] at (0.000,-1.000) {};\n  \\node[vtx] at (-0.707,-0.707) {};\n  \\node[vtx] at (-1.000,-0.000) {};\n  \\node[vtx] at (-0.707,0.707) {};\n    \\end{scope}\n    \\node[font=\\bfseries\\small] at (0,-0.77) {$G_{7}$};\n  \\end{scope}\n  \\begin{scope}[shift={(-2.297,-1.498)}]\n    \\fill[white] (0,0) circle (0.95);\n    \\draw[black!40] (0,0) circle (0.95);\n    \\begin{scope}[scale=0.5]\n  \\draw (0.000,1.000) to[bend left=-6] (0.707,0.707);\n  \\draw (0.000,1.000) to[bend left=6] (0.707,0.707);\n  \\draw (0.707,-0.707) to[bend left=-6] (1.000,0.000);\n  \\draw (0.707,-0.707) to[bend left=6] (1.000,0.000);\n  \\draw (0.000,-1.000) -- (-0.707,-0.707);\n  \\draw (0.000,-1.000) -- (0.707,-0.707);\n  \\draw (-1.000,-0.000) -- (-0.707,0.707);\n  \\draw (0.707,0.707) -- (-0.707,0.707);\n  \\draw (-1.000,-0.000) -- (0.000,-1.000);\n  \\draw (0.000,1.000) -- (-1.000,-0.000);\n  \\draw (-0.707,0.707) -- (-0.707,-0.707);\n  \\draw (-0.707,-0.707) -- (1.000,0.000);\n  \\node[vtx] at (0.000,1.000) {};\n  \\node[vtx] at (0.707,0.707) {};\n  \\node[vtx] at (1.000,0.000) {};\n  \\node[vtx] at (0.707,-0.707) {};\n  \\node[vtx] at (0.000,-1.000) {};\n  \\node[vtx] at (-0.707,-0.707) {};\n  \\node[vtx] at (-1.000,-0.000) {};\n  \\node[vtx] at (-0.707,0.707) {};\n    \\end{scope}\n    \\node[font=\\bfseries\\small] at (0,-0.77) {$G_{12}$};\n  \\end{scope}\n  \\begin{scope}[shift={(1.841,-2.937)}]\n    \\fill[white] (0,0) circle (0.95);\n    \\draw[black!40] (0,0) circle (0.95);\n    \\begin{scope}[scale=0.5]\n  \\draw (0.000,1.000) to[bend left=-6] (0.707,0.707);\n  \\draw (0.000,1.000) to[bend left=6] (0.707,0.707);\n  \\draw (1.000,0.000) -- (0.707,-0.707);\n  \\draw (0.000,-1.000) -- (0.707,-0.707);\n  \\draw (0.000,-1.000) -- (1.000,0.000);\n  \\draw (-0.707,-0.707) -- (1.000,0.000);\n  \\draw (-0.707,-0.707) -- (0.707,-0.707);\n  \\draw (-1.000,-0.000) -- (0.707,0.707);\n  \\draw (-0.707,0.707) -- (-0.707,-0.707);\n  \\draw (0.000,1.000) -- (-1.000,-0.000);\n  \\draw (-0.707,0.707) -- (0.000,-1.000);\n  \\draw (-1.000,-0.000) -- (-0.707,0.707);\n  \\node[vtx] at (0.000,1.000) {};\n  \\node[vtx] at (0.707,0.707) {};\n  \\node[vtx] at (1.000,0.000) {};\n  \\node[vtx] at (0.707,-0.707) {};\n  \\node[vtx] at (0.000,-1.000) {};\n  \\node[vtx] at (-0.707,-0.707) {};\n  \\node[vtx] at (-1.000,-0.000) {};\n  \\node[vtx] at (-0.707,0.707) {};\n    \\end{scope}\n    \\node[font=\\bfseries\\small] at (0,-0.77) {$G_{13}$};\n  \\end{scope}\n  \\begin{scope}[shift={(-1.410,-4.105)}]\n    \\fill[white] (0,0) circle (0.95);\n    \\draw[black!40] (0,0) circle (0.95);\n    \\begin{scope}[scale=0.5]\n  \\draw (0.000,1.000) to[bend left=-6] (0.707,0.707);\n  \\draw (0.000,1.000) to[bend left=6] (0.707,0.707);\n  \\draw (1.000,0.000) to[bend left=-6] (0.707,-0.707);\n  \\draw (1.000,0.000) to[bend left=6] (0.707,-0.707);\n  \\draw (0.000,-1.000) -- (0.707,-0.707);\n  \\draw (-0.707,-0.707) -- (-1.000,-0.000);\n  \\draw (0.707,0.707) -- (-1.000,-0.000);\n  \\draw (-0.707,-0.707) -- (-0.707,0.707);\n  \\draw (0.000,1.000) -- (-0.707,-0.707);\n  \\draw (-1.000,-0.000) -- (-0.707,0.707);\n  \\draw (0.000,-1.000) -- (1.000,0.000);\n  \\draw (-0.707,0.707) -- (0.000,-1.000);\n  \\node[vtx] at (0.000,1.000) {};\n  \\node[vtx] at (0.707,0.707) {};\n  \\node[vtx] at (1.000,0.000) {};\n  \\node[vtx] at (0.707,-0.707) {};\n  \\node[vtx] at (0.000,-1.000) {};\n  \\node[vtx] at (-0.707,-0.707) {};\n  \\node[vtx] at (-1.000,-0.000) {};\n  \\node[vtx] at (-0.707,0.707) {};\n    \\end{scope}\n    \\node[font=\\bfseries\\small] at (0,-0.77) {$G_{17}$};\n  \\end{scope}\n  \\begin{scope}[shift={(-2.649,-6.485)}]\n    \\fill[white] (0,0) circle (0.95);\n    \\draw[black!40] (0,0) circle (0.95);\n    \\begin{scope}[scale=0.5]\n  \\draw (0.000,1.000) to[bend left=-6] (0.707,0.707);\n  \\draw (0.000,1.000) to[bend left=6] (0.707,0.707);\n  \\draw (1.000,0.000) to[bend left=-6] (0.707,-0.707);\n  \\draw (1.000,0.000) to[bend left=6] (0.707,-0.707);\n  \\draw (0.000,-1.000) -- (0.707,-0.707);\n  \\draw (-0.707,-0.707) -- (0.707,0.707);\n  \\draw (-1.000,-0.000) to[bend left=-6] (-0.707,0.707);\n  \\draw (-1.000,-0.000) to[bend left=6] (-0.707,0.707);\n  \\draw (0.000,1.000) -- (-0.707,-0.707);\n  \\draw (0.000,-1.000) -- (1.000,0.000);\n  \\draw (-0.707,0.707) -- (0.000,-1.000);\n  \\draw (-0.707,-0.707) -- (-1.000,-0.000);\n  \\node[vtx] at (0.000,1.000) {};\n  \\node[vtx] at (0.707,0.707) {};\n  \\node[vtx] at (1.000,0.000) {};\n  \\node[vtx] at (0.707,-0.707) {};\n  \\node[vtx] at (0.000,-1.000) {};\n  \\node[vtx] at (-0.707,-0.707) {};\n  \\node[vtx] at (-1.000,-0.000) {};\n  \\node[vtx] at (-0.707,0.707) {};\n    \\end{scope}\n    \\node[font=\\bfseries\\small] at (0,-0.77) {$G_{19}$};\n  \\end{scope}\n  \\draw[gray] (1.858,4.950) to[loop above,looseness=10,min distance=1.3cm] node[font=\\scriptsize,fill=white,inner sep=0.5pt] {4} (1.858,4.950);\n  \\draw[gray] (-0.795,3.177) to[loop above,looseness=10,min distance=1.3cm] node[font=\\scriptsize,fill=white,inner sep=0.5pt] {2} (-0.795,3.177);\n  \\draw[gray] (1.841,-3.887) to[loop below,looseness=10,min distance=1.3cm] node[font=\\scriptsize,fill=white,inner sep=0.5pt] {4} (1.841,-3.887);\n  \\draw[gray] (-1.410,-5.055) to[loop below,looseness=10,min distance=1.3cm] node[font=\\scriptsize,fill=white,inner sep=0.5pt] {4} (-1.410,-5.055);\n  \\draw[gray] (-2.649,-7.435) to[loop below,looseness=10,min distance=1.3cm] node[font=\\scriptsize,fill=white,inner sep=0.5pt] {6} (-2.649,-7.435);\n\\end{tikzpicture}\n\\caption{The facet-gluing graph of Theorem~\\ref{thm:gluing}. One node\nper full-dimensional type, drawn as its Voronoi graph $G_i$; an edge\njoins two types when a facet of one is glued to a facet of the other,\nlabeled by the number of glued facets counted from both sides (so the\n$13$ between $G_0$ and $G_1$ counts the twelve facets of $P_0$ and the\none facet of $P_1$ that lead to each other), and a loop at $G_i$\ncounts the facets of $P_i$ glued to $P_i$ itself. The labels sum to\n$85$, the number of facets. Node positions are a Kamada--Kawai layout\nand carry no meaning.}\n\\label{fig:gluingmeta}\n\\end{figure}",
+      "reason": "layout_not_parsed",
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content21",
+      "anchor_ref": "REF21",
+      "anchor_sids": [
+        "s187"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#78"
+      ],
+      "preview_sentence_ids": [
+        "s273",
+        "s274",
+        "s275",
+        "s276"
+      ]
+    },
+    {
+      "environment": "table",
+      "kind": "float",
+      "offset": 62300,
+      "previews": [
+        "Growth of the free unfolding, starting from one copy of the\ncube. All counts from depth one on are divisible by $12$, as they must\nbe, since $\\operatorname{Aut}^+(T_0)$ permutes the twelve facets of the root\ntransitively."
+      ],
+      "raw": "\\begin{table}[htbp]\n\\centering\n\\begin{tabular}{@{}c r r c@{}}\n\\toprule\ndepth & new copies & cumulative total & ratio to previous depth\\\\\n\\midrule\n0 & 1         & 1         & --- \\\\\n1 & 12        & 13        & 12.00 \\\\\n2 & 108       & 121       & 9.00 \\\\\n3 & 828       & 949       & 7.67 \\\\\n4 & 6012      & 6961      & 7.26 \\\\\n5 & 44292     & 51253     & 7.37 \\\\\n6 & 322116    & 373369    & 7.27 \\\\\n7 & 2327988   & 2701357   & 7.23 \\\\\n\\bottomrule\n\\end{tabular}\n\\caption{Growth of the free unfolding, starting from one copy of the\ncube. All counts from depth one on are divisible by $12$, as they must\nbe, since $\\operatorname{Aut}^+(T_0)$ permutes the twelve facets of the root\ntransitively.}\n\\label{tab:growth}\n\\end{table}",
+      "reason": "layout_not_parsed",
+      "source_stage": "expanded_body",
+      "status": "pending",
+      "version": 1,
+      "id": "content22",
+      "anchor_ref": "REF22",
+      "anchor_sids": [
+        "s213"
+      ],
+      "sentence_ids": [],
+      "parent_units": [
+        "prose#94"
+      ],
+      "preview_sentence_ids": [
+        "s277",
+        "s278"
+      ]
+    }
+  ]
+}

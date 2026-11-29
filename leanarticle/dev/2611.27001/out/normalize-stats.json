@@ -1,0 +1,34 @@
+{
+  "kept_macros": {},
+  "input": "/tmp/leanflat/2611.27001/main.tex",
+  "paper_id": "2611.27001",
+  "manual_names": {},
+  "input_chars": 22777,
+  "output_chars": 22071,
+  "stats": {
+    "content_preserved:footnote": 4,
+    "display_bracket": 1,
+    "env_dropped:thebibliography": 1,
+    "env_list:enumerate": 1,
+    "env_list:itemize": 1,
+    "env_statement:theorem": 1,
+    "env_unknown:lstlisting": 1,
+    "env_unwrapped:abstract": 1,
+    "env_unwrapped:center": 1,
+    "layout_removed:par": 6,
+    "name_ignore:begingroup": 2,
+    "name_ignore:endgroup": 2,
+    "name_ignore:fontsize": 7,
+    "name_ignore:widowpenalty": 1,
+    "unwrap:emph": 1
+  },
+  "unknown_envs": {
+    "lstlisting": 1
+  },
+  "outside_vocabulary": {},
+  "outside_math_vocabulary": {},
+  "vocabulary_scope_version": 2,
+  "labels_unrendered": {},
+  "source_evidence": "source_evidence.json",
+  "source_evidence_sha256": "51c11bce747bd1b50b8a2eec240aa3452b7b68ed5262f478e989b9426ae40635"
+}

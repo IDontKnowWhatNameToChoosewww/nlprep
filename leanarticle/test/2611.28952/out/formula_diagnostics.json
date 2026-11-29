@@ -1,0 +1,21 @@
+{
+  "scope": "downstream",
+  "blocks_splitting": false,
+  "items": [
+    {
+      "formula": "MATH77",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH77.t1='with last diagonal entry'"
+    },
+    {
+      "formula": "MATH478",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH478.t1='if n is odd', MATH478.t2='if n is even'"
+    },
+    {
+      "formula": "MATH492",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH492.t2='with'"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "command": "\\leavevmode",
+    "kind": "prose_macro",
+    "offset": 4809,
+    "raw": "\\leavevmode",
+    "reason": "missing_definition",
+    "source_matches": [
+      {
+        "column": 3,
+        "file": "/home/roger/gted/leanarticle/2611.33504/tex/CW-Whitney-2026-11-18b__2_.tex",
+        "line": 36
+      }
+    ],
+    "source_stage": "expanded_body",
+    "status": "pending",
+    "version": 1,
+    "id": "content1",
+    "anchor_ref": "REF1",
+    "anchor_sids": [
+      "s30"
+    ],
+    "sentence_ids": [],
+    "parent_units": [
+      "thm:circle-tori/item1"
+    ]
+  },
+  {
+    "command": "\\leavevmode",
+    "kind": "prose_macro",
+    "offset": 29071,
+    "raw": "\\leavevmode",
+    "reason": "missing_definition",
+    "source_matches": [
+      {
+        "column": 3,
+        "file": "/home/roger/gted/leanarticle/2611.33504/tex/CW-Whitney-2026-11-18b__2_.tex",
+        "line": 36
+      }
+    ],
+    "source_stage": "expanded_body",
+    "status": "pending",
+    "version": 1,
+    "id": "content2",
+    "anchor_ref": "REF2",
+    "anchor_sids": [
+      "s192"
+    ],
+    "sentence_ids": [],
+    "parent_units": [
+      "prop:heisenberg/item1"
+    ]
+  },
+  {
+    "command": "\\leavevmode",
+    "kind": "prose_macro",
+    "offset": 40721,
+    "raw": "\\leavevmode",
+    "reason": "missing_definition",
+    "source_matches": [
+      {
+        "column": 3,
+        "file": "/home/roger/gted/leanarticle/2611.33504/tex/CW-Whitney-2026-11-18b__2_.tex",
+        "line": 36
+      }
+    ],
+    "source_stage": "expanded_body",
+    "status": "pending",
+    "version": 1,
+    "id": "content3",
+    "anchor_ref": "REF3",
+    "anchor_sids": [
+      "s275"
+    ],
+    "sentence_ids": [],
+    "parent_units": [
+      "prop:deformation-obstructions/item1"
+    ]
+  }
+]

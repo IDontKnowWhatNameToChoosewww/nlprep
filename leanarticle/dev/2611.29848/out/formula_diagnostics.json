@@ -1,0 +1,11 @@
+{
+  "scope": "downstream",
+  "blocks_splitting": false,
+  "items": [
+    {
+      "formula": "MATH425",
+      "kind": "unclassified_text_slot",
+      "detail": "text slot(s) with no role hint: MATH425.t1='incidence'"
+    }
+  ]
+}

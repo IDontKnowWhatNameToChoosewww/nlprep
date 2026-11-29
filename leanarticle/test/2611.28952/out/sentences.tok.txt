@@ -1,0 +1,352 @@
+https : / / orcid. org / 0009 - 0001 - 7188 - 673 X
+We determine all nilpotent tridiagonal matrices with entries in MATH1 .
+The problem reduces to describing the set MATH2 of pairs MATH3 for which the tridiagonal matrices with diagonal MATH4 and with products MATH5 of opposite off-diagonal entries have characteristic polynomial MATH6 .
+We show that MATH7 is obtained from MATH8 by one of two explicit " folding " operations , according to the parity of MATH9 .
+As a consequence , MATH10 is non-empty precisely when MATH11 or MATH12 for some MATH13 , in which case it has MATH14 elements .
+This yields a formula for the number of nilpotent MATH15 tridiagonal matrices with entries in MATH16 , which begins MATH17 .
+The case MATH18 is a conjecture of Corless , established in an earlier paper .
+The main new ingredient is a rigidity phenomenon : a pair as above , of size MATH19 , whose characteristic polynomial is congruent to MATH20 modulo MATH21 is necessarily a fold of a smaller pair .
+It follows that such a pair is nilpotent as soon as its characteristic polynomial is congruent to MATH22 modulo MATH23 .
+Finally we show that the eigenvalue zero of an MATH24 matrix in Corless 's skew-symmetric family has multiplicity at most MATH25 , with equality attained .
+The classification , the rigidity statement , the cardinality of the sets MATH26 and the criterion modulo MATH27 have been formalised in Lean 4 .
+Let MATH28 .
+This paper is concerned with the MATH29 tridiagonal matrices MATH30 , and with the question of which of them are nilpotent .
+Families of matrices whose entries are drawn from a fixed finite set , the population , are known as Bohemian matrices , and have been studied intensively in recent years , largely by experiment ; see REF2 and the references therein , where in particular the problem of understanding the number of nilpotent matrices in such a family is raised .
+Our starting point is the work of Corless REF3 on the skew-symmetric tridiagonal matrices with superdiagonal entries in MATH31 .
+He showed that such a matrix can be nilpotent only when its dimension is of the form MATH32 , gave a recursive construction of MATH33 nilpotent matrices in that dimension , and conjectured that there are no others .
+This conjecture was established in REF5 , with a formalisation in Lean REF6 , and independently by Shen REF7 .
+Corless 's matrices have the same characteristic polynomials as the matrices REF4 with MATH34 and all MATH35 , and it is natural to ask what happens when the diagonal is permitted to be non-zero .
+It turns out that the answer has the same recursive flavour , but that a second construction now enters , which doubles the dimension MATH36 rather than sending it to MATH37 .
+As a result , the dimensions in which unreduced nilpotent matrices exist , that is to say nilpotent matrices REF8 none of whose off-diagonal entries vanishes , are governed by the binary expansion of MATH38 , in a way that is perhaps not obvious at first sight ( Corollary REF9 ) .
+We begin with some routine reductions .
+The characteristic polynomial MATH39 of REF10 depends on the off-diagonal entries only through the products MATH40 , and it factors into the characteristic polynomials of two smaller matrices of the same type whenever some MATH41 vanishes .
+It therefore suffices to understand the case in which all the MATH42 are non-zero , and then the question of whether MATH43 is nilpotent depends only on the pair MATH44 .
+More generally , for a pair MATH45 over a commutative ring MATH46 we write MATH47 for the characteristic polynomial of the tridiagonal matrices with diagonal MATH48 and with MATH49 ; we call MATH50 the size of MATH51 , and we call MATH52 nilpotent if MATH53 .
+Our task is thus to describe the sets MATH54 .
+There are two ways to produce a nilpotent pair from a smaller one .
+Write MATH55 for the reversal of a finite sequence MATH56 .
+Given a pair MATH57 of size MATH58 and signs MATH59 , we define the odd fold MATH60 and the even fold MATH61 of MATH62 , of sizes MATH63 and MATH64 respectively , by MATH65 .
+A short computation ( Lemma REF11 ) shows that MATH66 , so that the folds of a nilpotent pair are again nilpotent .
+The odd fold maps MATH67 into MATH68 .
+The even fold of a pair MATH69 lies in MATH70 precisely when the last diagonal entry MATH71 of MATH72 vanishes .
+Corless 's construction is the odd fold , restricted to MATH73 .
+Our main result asserts that there are no further nilpotent pairs .
+We have MATH74 , where MATH75 , and for every MATH76 , MATH77 .
+Moreover , each element of MATH78 and of MATH79 arises in this way from exactly one MATH80 and one sign .
+In other words , the nilpotent pairs of size MATH81 are obtained from the MATH82 zero matrix by applying one fold for each binary digit of MATH83 after the leading one , an odd fold for each digit MATH84 and an even fold for each digit MATH85 , subject to the proviso that an even fold may only be applied to a pair whose last diagonal entry vanishes .
+For instance , for MATH86 the sizes of the successive pairs are MATH87 , and no obstruction arises .
+For MATH88 they are MATH89 ; but the pairs in MATH90 end in MATH91 ( see Example REF12 ) , so the last fold is not available and MATH92 is empty .
+It is not difficult to keep track of the proviso in general , and one obtains the following .
+The set MATH93 is non-empty if and only if the binary expansion of MATH94 is MATH95 , or begins with MATH96 , or consists of MATH97 followed by a ( possibly empty ) string of ones ; equivalently , if and only if MATH98 or MATH99 for some MATH100 .
+In this case MATH101 .
+Thus nilpotent pairs exist for MATH102 , MATH103 , MATH104 , MATH105 , and so forth , that is , for MATH106 and for the upper half of each dyadic block MATH107 together with the integer immediately below it , but not for MATH108 , MATH109 or MATH110 .
+Since a tridiagonal matrix with non-vanishing off-diagonal entries has rank at least MATH111 , every matrix REF13 whose pair lies in MATH112 is similar to a single Jordan block .
+The nilpotent pairs of size at most MATH113 are MATH114 and MATH115 , where MATH116 range over MATH117 .
+The pairs of size MATH118 cannot be folded evenly , which is why MATH119 is empty .
+An even fold always creates two non-zero diagonal entries .
+Hence a nilpotent pair with MATH120 is obtained from MATH121 by odd folds alone , and for such pairs Theorem REF14 reduces to the theorem of REF15 .
+Returning to the matrices REF16 , we note that each pair in MATH122 arises from MATH123 of them , and that a vanishing product MATH124 arises from MATH125 of the MATH126 possible values of MATH127 .
+Decomposing an arbitrary matrix REF17 into blocks at the positions where MATH128 , we obtain the following .
+Let MATH129 denote the number of nilpotent matrices of the form REF18 , and let MATH130 , where the sum is over those MATH131 for which MATH132 is non-empty .
+Then MATH133 .
+In particular , MATH134 for MATH135 .
+Since a pair in MATH136 is a fold precisely when its entries satisfy a few explicit equalities , Theorem REF19 also shows that the nilpotency of a matrix REF20 can be decided with MATH137 comparisons of its entries ( Remark REF21 ) .
+The proof of Theorem REF22 proceeds by a MATH138-adic analysis of the equation MATH139 , in the spirit of REF23 , and in fact gives the following more precise statement , which is the main technical result of the paper .
+For MATH140 we let MATH141 denote the largest integer MATH142 such that MATH143 divides every coefficient of MATH144 , with the convention MATH145 .
+Let MATH146 , let MATH147 , and let MATH148 .
+Then MATH149 if and only if MATH150 is a fold of a pair MATH151 with MATH152 , that is to say MATH153 if MATH154 is odd and MATH155 if MATH156 is even .
+In this case the pair MATH157 and the sign are uniquely determined by MATH158 , and MATH159 .
+Thus the congruence MATH160 already forces MATH161 to have the shape of a fold , and each fold accounts for exactly one power of two .
+Theorem REF24 follows at once ( see Section REF25 ) , and an induction on MATH162 gives the following .
+Let MATH163 and MATH164 .
+( i ) If MATH165 and MATH166 , then MATH167 .
+( ii ) If MATH168 and MATH169 is non-empty , then there exists MATH170 with MATH171 .
+Thus the modulus in ( i ) cannot be lowered .
+( iii ) If MATH172 is empty , then the largest value of MATH173 for MATH174 is MATH175 , where MATH176 is the number of consecutive digits MATH177 at the end of the binary expansion of MATH178 .
+For instance , there are pairs MATH179 with MATH180 , but none with MATH181 , and for even MATH182 with MATH183 empty the congruence MATH184 has no solutions in MATH185 at all .
+Corollary REF26 concerns pairs in MATH186 , that is to say matrices REF27 all of whose products MATH187 are non-zero .
+For a general matrix REF28 , part ( i ) may be applied to each of the blocks into which the matrix splits at its vanishing products , but not to the matrix as a whole .
+For instance , the direct sum of two matrices with pairs MATH188 has characteristic polynomial MATH189 , which is congruent to MATH190 modulo MATH191 .
+Let MATH192 denote the least integer MATH193 such that every matrix MATH194 of the form REF29 with MATH195 is nilpotent .
+A computation gives MATH196 for MATH197 and for MATH198 , but MATH199 and MATH200 for MATH201 .
+We do not know how MATH202 grows .
+We now sketch the proof of Theorem REF30 .
+The " if " direction and the identity REF31 are immediate from REF32 : if MATH203 , then MATH204 is divisible by MATH205 exactly once , so squaring MATH206 improves the approximation by exactly one power of two .
+The content of the theorem is the " only if " direction , and here we follow the strategy of REF33 , which is to study the equation MATH207 first modulo MATH208 and then modulo MATH209 .
+Modulo MATH210 a pair in MATH211 retains only the parities of its diagonal entries , and the congruence MATH212 turns out to determine these parities uniquely ( Lemma REF34 ) .
+As folds of nilpotent pairs are nilpotent , the solution modulo MATH213 of size MATH214 is then the fold of the solution of size MATH215 .
+Consequently the left half MATH216 of MATH217 is nilpotent modulo MATH218 , and its fold MATH219 satisfies MATH220 and agrees with MATH221 modulo MATH222 .
+( For even MATH223 the last diagonal entry of MATH224 has to be adjusted , and MATH225 need not have its entries in MATH226 ; this is the source of the gaps in Corollary REF35. )
+Modulo MATH227 one can then linearise .
+Since MATH228 is an affine function of each entry of the pair and MATH229 is divisible by MATH230 , the difference MATH231 is congruent modulo MATH232 to the first-order term of its Taylor expansion around MATH233 .
+As MATH234 is symmetric modulo MATH235 under reversal , the partial derivatives of MATH236 at mirror positions agree modulo MATH237 ; the key point is that there are no further linear relations among them ( Lemma REF36 ) .
+Since MATH238 and MATH239 agree on the left half , the congruence MATH240 therefore forces MATH241 in every entry .
+It is only at this stage that the restriction of the diagonal entries to MATH242 is used , in the form that two such numbers which are congruent modulo MATH243 are equal ; the hypothesis MATH244 enters already in the first two steps .
+The examples in Remark REF37 show that the classification does break down for slightly larger populations .
+The proofs of Theorems REF38 and REF39 , of Corollary REF40 and of Corollary REF41 ( i ) have been formalised in Lean 4 ; see Section REF42 .
+As the above sketch indicates , the tools used in the proof are not new .
+The identities REF43 are a form of the folding lemma of Mendès France REF44 ( see also REF45 ) , under the familiar dictionary between tridiagonal matrices and continued fractions .
+The uniqueness statement modulo MATH245 is , in different language , part of the theory of binary sequences with a perfect linear complexity profile REF46 .
+The linear independence used modulo MATH246 is a statement of the kind for which Garnett and Shader introduced the nilpotent-centralizer method REF47 in the study of spectrally arbitrary sign patterns ; in that literature one finds nilpotent tridiagonal matrices with prescribed sign patterns and with real entries of unrestricted magnitude REF48 , whereas here all magnitudes are equal to MATH247 .
+The contribution of the present paper is the observation that these tools combine to give a complete description of the sets MATH248 .
+We are not aware of an earlier appearance of Theorem REF49 or of its corollaries ; in particular , the sequence in Corollary REF50 was not in the OEIS at the time of writing , the analogous sequence for unrestricted matrices with entries in MATH249 being REF51 .
+Matrices with pairs in MATH250 have nevertheless appeared in the literature in two other contexts : as the test matrices of Liu for nonsymmetric tridiagonal eigensolvers , and in a recent design of exceptional points of high order in photonics REF53 .
+We discuss these connections in Section REF52 .
+In Section REF54 we return to the skew-symmetric matrices of Corless , and to a question left open in REF55 : which multiplicities of the eigenvalue zero occur in dimension MATH251 ?
+The MATH252-adic method shows that the multiplicity is at most MATH253 , where MATH254 denotes the MATH255-adic valuation , and that this bound is attained for every MATH256 ( Proposition REF56 ) .
+When MATH257 it also identifies the matrices with exactly two non-zero eigenvalues , counted with algebraic multiplicity , which arise from the nilpotent ones by an " anti-fold " ( Proposition REF57 ) .
+Computations for MATH258 suggest that for MATH259 the multiplicity MATH260 is absent , although MATH261 occurs ( Conjecture REF58 ) .
+Let MATH262 be a pair of size MATH263 over a commutative ring .
+For MATH264 let MATH265 denote the characteristic polynomial of the pair formed by the entries MATH266 and MATH267 , with the conventions MATH268 and MATH269 .
+We write MATH270 for the characteristic polynomials of the first MATH271 and of the last MATH272 positions ; thus MATH273 , while MATH274 and MATH275 .
+Laplace expansion gives MATH276 for MATH277 and MATH278 respectively , where terms involving MATH279 or MATH280 are to be omitted .
+Applied to the last MATH281 positions , the case MATH282 of REF59 is the three-term recurrence MATH283 .
+It follows from REF60 and REF61 that MATH284 is unchanged when MATH285 is reversed , and that it is an affine function of each MATH286 and of each MATH287 , with MATH288 , where MATH289 .
+We also record the identity MATH290 , which follows by induction on MATH291 from the case MATH292 of REF62 .
+We now verify REF63 .
+Let MATH293 be a pair of size MATH294 over a commutative ring .
+Then MATH295 and MATH296 for all MATH297 .
+Write MATH298 and MATH299 .
+For the odd fold we apply REF64 at the central position MATH300 .
+By reversal invariance , the two halves of MATH301 have characteristic polynomial MATH302 , and after deletion of the position adjacent to the centre they have characteristic polynomial MATH303 ; hence MATH304 .
+For the even fold we apply REF65 at the central edge .
+By REF66 , the two halves of MATH305 have characteristic polynomials MATH306 and MATH307 , and after deletion of the two central positions both have characteristic polynomial MATH308 ; hence MATH309 .
+If MATH310 is a tridiagonal matrix with pair MATH311 , then MATH312 is the finite continued fraction with partial quotients MATH313 and partial numerators MATH314 .
+In this language Lemma REF67 is the folding lemma REF68 : when the MATH315 are MATH316 , passing from MATH317 to MATH318 changes this quantity by MATH319 , and passing to MATH320 changes it by MATH321 .
+We return to this point in Proposition REF69 .
+Modulo MATH322 all the products MATH323 become equal to MATH324 , and we are led to consider the pairs MATH325 over MATH326 , where MATH327 ; these are the pairs of the symmetric tridiagonal matrices over MATH328 with unit off-diagonal entries .
+For every MATH329 there is exactly one MATH330 for which the pair MATH331 over MATH332 is nilpotent .
+We have MATH333 , and for every MATH334 , MATH335 , where MATH336 .
+In particular MATH337 is a palindrome , and its first entry is MATH338 if and only if the binary expansion of MATH339 begins with MATH340 .
+In the language of continued fractions , the lemma asserts that there is exactly one rational function over MATH341 with denominator MATH342 all of whose partial quotients are linear .
+In that form it is known : the identity REF70 below is a finite form of a criterion of Baum and Sweet REF72 , and the relations REF71 are a finite form of those of Wang and Massey REF73 ; see the introduction of REF74 for the history , and REF75 for a closely related count .
+As the argument is short , we include it .
+By Lemma REF76 , applied over MATH343 , if a pair MATH344 of size MATH345 is nilpotent , then so are the pairs of sizes MATH346 and MATH347 whose diagonals are obtained from MATH348 as in REF77 .
+This proves the existence of MATH349 , and it shows that REF78 follows from the uniqueness .
+The two final assertions follow from REF79 : both vectors there are palindromes , and for MATH350 the first entry of MATH351 is that of MATH352 , while MATH353 and MATH354 .
+It remains to prove the uniqueness .
+Let MATH355 be arbitrary , and let MATH356 be the polynomials of Section REF80 for the pair MATH357 , so that MATH358 by REF81 .
+We claim that MATH359 , for MATH360 .
+For MATH361 both sides vanish .
+If REF82 holds for MATH362 , we substitute the recurrence for MATH363 and find that the left-hand side for MATH364 exceeds the left-hand side for MATH365 by MATH366 ; since MATH367 and MATH368 , this gives REF83 for MATH369 .
+Now suppose that MATH370 is nilpotent , so that MATH371 , and write MATH372 , with MATH373 for MATH374 .
+We apply REF84 with MATH375 .
+In a polynomial of the form MATH376 over MATH377 , the coefficients of MATH378 and of MATH379 agree for every MATH380 .
+Comparing the coefficients of MATH381 and of MATH382 in MATH383 , we obtain MATH384 .
+These relations determine MATH385 in turn , so that MATH386 does not depend on MATH387 .
+On the other hand MATH388 and MATH389 determine MATH390 : by REF85 , the polynomials MATH391 and MATH392 are the quotient and the remainder in the division of MATH393 by MATH394 , for MATH395 in turn .
+Our final tool asserts that the characteristic polynomial map MATH396 is a submersion wherever the MATH397 do not vanish , and identifies the linear relations among its partial derivatives REF86 when MATH398 is a palindrome .
+Let MATH399 be a pair of size MATH400 over a field MATH401 , with all MATH402 non-zero .
+( i ) The polynomials MATH403 span the space of polynomials in MATH404 of degree less than MATH405 .
+( ii ) Suppose in addition that MATH406 and MATH407 .
+Then MATH408 and MATH409 for all MATH410 , and if MATH411 and MATH412 are such that MATH413 , then MATH414 and MATH415 .
+For odd MATH416 the central entry of MATH417 vanishes , and for even MATH418 the central entry of MATH419 vanishes .
+Let MATH420 be the span of the polynomials in ( i ) .
+We show by induction on MATH421 that MATH422 contains MATH423 for every polynomial MATH424 of degree less than MATH425 , for MATH426 .
+As MATH427 , the case MATH428 is the assertion of ( i ) .
+For MATH429 the claim holds because MATH430 .
+Now let MATH431 , and suppose that the claim holds up to MATH432 .
+Since MATH433 and MATH434 are monic of degrees MATH435 and MATH436 , every polynomial of degree at most MATH437 is of the form MATH438 with MATH439 and MATH440 .
+Here MATH441 and MATH442 lie in MATH443 , and by REF87 , MATH444 , where both terms on the right lie in MATH445 by the induction hypothesis ( for MATH446 we have MATH447 ) .
+As MATH448 , this proves the claim for MATH449 .
+In the situation of ( ii ) , reversal invariance gives MATH450 and MATH451 .
+By ( i ) , the MATH452 polynomials MATH453 with MATH454 and MATH455 with MATH456 span a space of dimension MATH457 , and hence are linearly independent .
+Collecting terms in the given relation , we obtain ( ii ) .
+Part ( i ) says that the Jacobian of the map MATH458 has full rank .
+Statements of this kind are the object of the nilpotent-centralizer method of Garnett and Shader REF88 , who applied it to a tridiagonal sign pattern with non-zero diagonal entries at the two ends only ; for tridiagonal matrices the three-term recurrence permits the direct argument above .
+When MATH459 and MATH460 is constant , the MATH461 correspond to the polynomials MATH462 of REF89 , and part ( ii ) recovers REF90 , in every dimension and over every field .
+We begin with a computation .
+Let MATH463 be a pair of size MATH464 with integer entries such that MATH465 , and let MATH466 be a fold of MATH467 , of size MATH468 .
+By Lemma REF91 , MATH469 .
+Since the coefficients of MATH470 are even , MATH471 is a monic polynomial with integer coefficients , and so MATH472 .
+As MATH473 is additive on products by Gauss 's lemma , we obtain REF92 , and in particular MATH474 .
+This proves the " if " direction of the theorem .
+The uniqueness of MATH475 and of the sign is clear , as both can be read off from a fold MATH476 of a pair MATH477 : MATH478 .
+Now suppose conversely that MATH479 satisfies MATH480 .
+Step 1 : reduction modulo MATH481 .
+The reduction of MATH482 modulo MATH483 is nilpotent , so MATH484 by Lemma REF93 .
+Step 2 : the fold of the left half .
+We define an auxiliary pair MATH485 of size MATH486 with integer entries , which for even MATH487 need not lie in MATH488 , and a fold MATH489 of MATH490 , as follows .
+If MATH491 , let MATH492 .
+If MATH493 , let MATH494 , so that MATH495 .
+In both cases Step 1 and the recursion REF94 show that the diagonal of MATH496 is congruent to MATH497 modulo MATH498 , and that the diagonal of MATH499 is congruent to MATH500 , and hence to MATH501 .
+Thus MATH502 , and therefore MATH503 by the computation above .
+By construction , MATH504 agrees with MATH505 in the entries MATH506 and MATH507 , and also in MATH508 if MATH509 is odd .
+Step 3 : linearisation modulo MATH510 .
+Write MATH511 .
+By Step 2 the differences MATH512 and MATH513 are all even .
+Since MATH514 is affine in each of its arguments , REF95 gives MATH515 , where MATH516 and MATH517 are evaluated at MATH518 .
+Both characteristic polynomials are congruent to MATH519 modulo MATH520 .
+Dividing by MATH521 and reducing modulo MATH522 , we obtain a relation MATH523 over MATH524 , in which MATH525 and MATH526 are the residues of MATH527 and MATH528 , and MATH529 , MATH530 are the polynomials MATH531 , MATH532 of the pair MATH533 , the reduction of MATH534 modulo MATH535 .
+This pair is a palindrome , so Lemma REF96 ( ii ) applies : we have MATH536 and MATH537 for all MATH538 , the central entry of MATH539 vanishes if MATH540 is odd , and the central entry of MATH541 vanishes if MATH542 is even .
+But MATH543 for MATH544 by Step 2 , and likewise MATH545 for MATH546 , and for MATH547 if MATH548 is odd .
+Hence MATH549 and MATH550 , that is to say MATH551 .
+Step 4 : the shape of MATH552 .
+Two elements of MATH553 which are congruent modulo MATH554 are equal .
+If MATH555 is odd , then MATH556 , so that REF97 gives MATH557 , as required .
+If MATH558 is even , then all entries of MATH559 other than MATH560 lie in MATH561 , and REF98 gives MATH562 and MATH563 for MATH564 , as well as MATH565 and MATH566 .
+The last congruence forces MATH567 .
+Hence MATH568 , where MATH569 and MATH570 .
+Finally MATH571 , so that MATH572 .
+The sets on the right-hand sides are contained in MATH573 and MATH574 by Lemma REF99 and the remarks following REF100 .
+Conversely , let MATH575 with MATH576 .
+By Theorem REF101 , MATH577 is a fold of a unique pair MATH578 , with a unique sign , and MATH579 forces MATH580 .
+If MATH581 is even , the last diagonal entry of MATH582 vanishes , since otherwise MATH583 would not lie in MATH584 .
+Theorem REF102 yields a test for nilpotency which avoids the computation of the characteristic polynomial .
+A pair MATH585 with MATH586 is a fold of a pair in MATH587 , where MATH588 , if and only if MATH589 and MATH590 for all MATH591 , and in addition MATH592 , according as MATH593 is odd or even .
+If these conditions fail , MATH594 is not nilpotent .
+If they hold , then MATH595 is nilpotent if and only if the pair MATH596 in REF103 or REF104 is , by REF105 , and one repeats the test with MATH597 in place of MATH598 .
+As the sizes at least halve at each step , this decides the nilpotency of MATH599 with MATH600 comparisons of entries , and after splitting at the vanishing products the same holds for an arbitrary matrix REF106 .
+When the test succeeds it also returns the signs of the successive folds , that is , the description of MATH601 furnished by Theorem REF107 .
+By Lemma REF108 , the last diagonal entry of a pair in MATH602 is odd if the binary expansion of MATH603 begins with MATH604 , and is even , hence zero , otherwise .
+Theorem REF109 therefore gives MATH605 for all MATH606 , while MATH607 if the expansion of MATH608 does not begin with MATH609 , and MATH610 if it does .
+Thus , along the sequence MATH611 of binary prefixes of MATH612 , the cardinality doubles at each step , unless at some step a digit MATH613 is appended to a prefix beginning with MATH614 , in which case MATH615 is empty .
+The latter happens precisely when the expansion of MATH616 begins with MATH617 and contains a further digit MATH618 .
+Let MATH619 be the sizes of the blocks into which a matrix REF110 is cut at the positions with MATH620 .
+By REF111 the matrix is nilpotent if and only if each block is .
+The number of nilpotent matrices with given block sizes is therefore MATH621 , and summing over all compositions of MATH622 we obtain MATH623 .
+We prove ( i ) by induction on MATH624 , the case MATH625 being trivial .
+Let MATH626 and suppose that MATH627 for some MATH628 .
+As MATH629 , Theorem REF112 applies and produces a pair MATH630 with MATH631 .
+By the induction hypothesis MATH632 , and hence MATH633 .
+For ( ii ) , we note that the sequence of binary prefixes of MATH634 passes through MATH635 or through MATH636 .
+The pairs MATH637 and MATH638 have characteristic polynomials MATH639 and MATH640 .
+The first has the same diagonal as one of the two elements of MATH641 ( the other has the reversed diagonal ) , and the second has the same diagonal as both elements of MATH642 .
+As the diagonal of a fold depends only on the diagonal of its parent and on the sign , the folds prescribed by the remaining MATH643 digits of MATH644 may be applied to these pairs without leaving the classes MATH645 , and by REF113 each of these folds increases MATH646 by exactly one .
+The resulting pair MATH647 has MATH648 .
+For ( iii ) , write MATH649 for the largest value of MATH650 over MATH651 , so that MATH652 precisely when MATH653 is non-empty .
+By Lemma REF114 , the pairs MATH654 with MATH655 are those whose diagonal is congruent to MATH656 modulo MATH657 .
+In particular MATH658 , and the last diagonal entry of such a pair is MATH659 if the binary expansion of MATH660 begins with MATH661 , and is MATH662 otherwise .
+Now let MATH663 and MATH664 .
+By Theorem REF115 , the pairs MATH665 with MATH666 are the folds , lying in MATH667 , of the pairs MATH668 with MATH669 , and REF116 holds for them .
+If MATH670 is odd , or if MATH671 is even and the expansion of MATH672 does not begin with MATH673 , every such MATH674 has a fold in MATH675 , and so MATH676 .
+If MATH677 is even and the expansion of MATH678 begins with MATH679 , no such MATH680 has a fold in MATH681 , and MATH682 .
+Finally , if MATH683 is empty , then the binary expansion of MATH684 begins with MATH685 and contains a further digit MATH686 .
+Deleting the MATH687 final digits MATH688 leaves an even number MATH689 such that the expansion of MATH690 begins with MATH691 , and we conclude that MATH692 .
+For a nilpotent pair the continued fraction of Remark REF117 can be evaluated in closed form .
+For MATH693 and MATH694 the following proposition is REF118 .
+Let MATH695 be such that MATH696 is non-empty , and let MATH697 .
+For every MATH698 and every tridiagonal matrix MATH699 with pair MATH700 , MATH701 for some signs MATH702 with MATH703 .
+Moreover , the map MATH704 is a bijection from MATH705 to MATH706 .
+For a pair MATH707 of size MATH708 put MATH709 and MATH710 .
+Arguing as in the proof of Lemma REF119 , with the first position removed and with REF120 in place of the cancellation there , one finds MATH711 .
+For MATH712 the two increments are MATH713 and MATH714 , and each sign occurs for exactly one value of MATH715 or of MATH716 .
+The claims now follow from Theorem REF121 by induction on MATH717 , starting from MATH718 .
+Iterated folds of MATH719 with integer entries exist in every dimension ; for instance MATH720 has MATH721 and MATH722 .
+Theorem REF122 asserts that , as long as the diagonal entries are confined to MATH723 and the products to MATH724 , these are the only nilpotent pairs .
+Neither restriction can be relaxed very far .
+The pair with MATH725 is nilpotent and is not a fold , and with MATH726 the pair with MATH727 has characteristic polynomial MATH728 , although all its products have modulus MATH729 and MATH730 is empty .
+Liu REF123 devised an algorithm which produces , in every dimension , tridiagonal matrices with non-vanishing off-diagonal entries whose only eigenvalue is MATH731 ( see REF124 ) .
+These " one-point spectrum " matrices consist of a single Jordan block , and have become standard test cases for nonsymmetric tridiagonal eigensolvers REF125 .
+Three of the instances in the literature have entries in MATH732 : one of size MATH733 in REF126 , one of size MATH734 in REF127 , and one of size MATH735 in REF129 .
+By Theorem REF128 their pairs , which we denote by MATH736 , must be iterated folds of MATH737 , and indeed one finds MATH738 ; thus for example MATH739 has MATH740 and MATH741 .
+Not all of Liu 's matrices are of this type : the instance of size MATH742 recorded in REF130 has MATH743 and MATH744 .
+Conversely , Theorem REF131 and Corollary REF132 describe all test matrices of this kind with entries in MATH745 : they exist precisely in the dimensions of Corollary REF133 , where there are MATH746 of them up to conjugation by diagonal matrices with entries MATH747 , and Proposition REF134 supplies an entry of the resolvent of each in closed form .
+In the physics literature , a matrix whose Jordan normal form has a block of size MATH748 is said to have an exceptional point of order MATH749 at the corresponding eigenvalue .
+Thus an MATH750 matrix has an exceptional point of order MATH751 at the eigenvalue zero precisely when it is nilpotent and consists of a single Jordan block .
+Takata , Mock , Notomi and Shinya REF135 recently proposed an inductive design of such matrices : starting from a complex symmetric MATH752 matrix MATH753 with an exceptional point of order MATH754 at the eigenvalue zero , they form the matrix in part ( ii ) of the proposition below and show , under an additional hypothesis on MATH755 , that it has an exceptional point of order MATH756 at the eigenvalue zero REF136 .
+For tridiagonal MATH757 this construction is the even fold REF137 , with the sign MATH758 replaced by the scalar MATH759 and the central product MATH760 by MATH761 .
+The odd fold provides a companion to it , and both rest on the following identities , which are valid for arbitrary square matrices .
+Let MATH762 be an MATH763 matrix over a commutative ring , with characteristic polynomial MATH764 , and let MATH765 be the MATH766 exchange matrix .
+( i ) If MATH767 , then the matrix MATH768 of size MATH769 has characteristic polynomial MATH770 .
+( ii ) If MATH771 , then the matrix MATH772 of size MATH773 has characteristic polynomial MATH774 .
+Let MATH775 denote the characteristic polynomial of MATH776 with its last row and column removed , which is also that of MATH777 with its first row and column removed .
+Expanding along the central row and column in ( i ) , one obtains MATH778 .
+In ( ii ) the two diagonal blocks have characteristic polynomials MATH779 and MATH780 , and the coupling contributes MATH781 , for a total of MATH782 .
+When MATH783 is a complex tridiagonal matrix with non-vanishing off-diagonal entries and MATH784 , the matrices in ( i ) and ( ii ) are again of this form , so that if MATH785 is nilpotent they are automatically single Jordan blocks .
+Starting from the MATH786 zero matrix and following the binary digits of MATH787 , one thus obtains for every MATH788 a complex symmetric tridiagonal MATH789 matrix with an exceptional point of order MATH790 at the eigenvalue zero , depending on MATH791 free non-zero parameters .
+Amusingly , one of the designs of REF138 has already appeared above : the six-site matrix MATH792 of REF139 has , for the values of its parameters singled out there , an exceptional point of order MATH793 at an eigenvalue MATH794 , and the matrix MATH795 then has MATH796 and MATH797 .
+It is therefore diagonally similar to Liu 's matrix of size MATH798 with its rows and columns in reverse order .
+Theorem REF140 may be read as a constraint on designs of this kind .
+Fix MATH799 , and consider the tridiagonal matrices whose diagonal entries lie in MATH800 and whose products MATH801 lie in MATH802 .
+Such a matrix has an exceptional point of order MATH803 at the eigenvalue zero only if MATH804 is as in Corollary REF141 , and then only if its pair , after division of the matrix by MATH805 , is one of the MATH806 elements of MATH807 .
+To reach the remaining orders , such as MATH808 , MATH809 , MATH810 , MATH811 or MATH812 , one must introduce a second magnitude on the diagonal or off it , or products with other phases as in Remark REF142 .
+We adopt the notation of REF143 .
+For MATH813 let MATH814 denote the MATH815 tridiagonal matrix with zero diagonal , superdiagonal MATH816 and subdiagonal MATH817 , and put MATH818 .
+Then MATH819 , where MATH820 is the matching polynomial of the path on MATH821 vertices with edge weights MATH822 ; explicitly , MATH823 , where MATH824 and MATH825 REF144 .
+In particular the eigenvalue zero of MATH826 has multiplicity MATH827 .
+In this notation , the main result of REF145 states that MATH828 precisely when MATH829 for some MATH830 and MATH831 belongs to the set MATH832 of the MATH833 sequences obtained from the empty sequence by MATH834 applications of the rule MATH835 REF146 .
+Corless observed that for MATH836 the multiplicity MATH837 does not occur REF147 .
+We begin with a sharp upper bound .
+For every MATH838 and every MATH839 we have MATH840 , where MATH841 denotes the MATH842-adic valuation , and for every MATH843 equality holds for some MATH844 .
+In particular , MATH845 is a simple eigenvalue of MATH846 whenever MATH847 .
+Let MATH848 .
+By REF148 we have MATH849 and MATH850 over MATH851 .
+Writing MATH852 with MATH853 odd , the latter is the MATH854-th power of MATH855 , and so has degree MATH856 in MATH857 .
+Thus the reduction of MATH858 modulo MATH859 has degree MATH860 , which gives MATH861 and hence the stated bound .
+To see that equality can hold we induct on MATH862 , the cases MATH863 and MATH864 being trivial .
+If MATH865 and MATH866 , then MATH867 , and by induction there is a sequence MATH868 of length MATH869 with MATH870 .
+For MATH871 we have MATH872 by REF150 ( see also Lemma REF149 ) , and therefore MATH873 .
+The bound shows in particular that MATH874 is possible only if MATH875 or MATH876 .
+Our second result describes the latter case completely .
+For a sequence MATH877 we write MATH878 for the matching polynomial of the path of MATH879 with its last vertex removed ; thus MATH880 if MATH881 in the recursion above .
+Let MATH882 with MATH883 , and let MATH884 .
+Then MATH885 if and only if MATH886 .
+In this case MATH887 .
+Thus there are exactly MATH888 such sequences , and the corresponding matrices MATH889 have the eigenvalue zero with multiplicity MATH890 , together with the two eigenvalues MATH891 .
+Let MATH892 , and let MATH893 for MATH894 , so that MATH895 .
+By REF151 we have MATH896 , where MATH897 .
+Comparing this with the same congruence for an element of MATH898 , for which MATH899 , we obtain MATH900 , where MATH901 records whether MATH902 deviates from the pattern of a fold at the mirror pair MATH903 : we set MATH904 if MATH905 and MATH906 , or if MATH907 and MATH908 , and MATH909 otherwise .
+For MATH910 this reads MATH911 , and from the formula for MATH912 one computes MATH913 .
+On the other hand , each matching with MATH914 edges is counted MATH915 times in MATH916 , so that MATH917 .
+Combining these facts , MATH918 .
+Since the MATH919 with MATH920 are linearly independent modulo MATH921 REF153 , we see from REF152 that MATH922 forces MATH923 or MATH924 .
+If MATH925 , then MATH926 and MATH927 has even degree , so that MATH928 .
+If MATH929 , then MATH930 for some MATH931 and MATH932 .
+As negating a sequence amounts to replacing MATH933 by MATH934 , expansion at the central vertex gives MATH935 .
+The first term on the right is the even part of MATH936 , and has degree MATH937 .
+Thus MATH938 forces MATH939 , that is , MATH940 .
+In that case MATH941 by REF154 applied to MATH942 ( see also Proposition REF155 ) , so that the even part of MATH943 is MATH944 and REF156 becomes MATH945 .
+Conversely , this computation shows that every sequence of the form REF157 has MATH946 .
+Table REF158 lists the number of sequences MATH947 with MATH948 for MATH949 .
+For MATH950 and MATH951 it was obtained by enumerating all sequences , and for MATH952 by enumerating the MATH953 sequences which REF159 permits when MATH954 .
+REF1
+The first two columns are explained by REF161 and by Proposition REF160 .
+The most striking feature of the table is the absence of the degree MATH955 .
+For MATH956 and MATH957 it is the only degree that does not occur , the degrees from MATH958 to MATH959 being present for MATH960 as well ; for MATH961 this is the observation of Corless mentioned above .
+We are led to the following conjecture .
+Let MATH962 with MATH963 .
+Then there are exactly MATH964 sequences MATH965 with MATH966 , and none with MATH967 .
+In particular , the eigenvalue zero of MATH968 never has multiplicity MATH969 .
+The argument of Proposition REF162 goes some way towards this conjecture .
+If MATH970 , then REF163 confines MATH971 to a three-dimensional subspace of MATH972 , which contains MATH973 .
+Two of its eight elements can be dealt with for all MATH974 .
+If MATH975 , then MATH976 with MATH977 , so that MATH978 or MATH979 by Proposition REF164 .
+If MATH980 , then the even part of REF165 again gives MATH981 .
+The case MATH982 leads to MATH983 as before , while the case MATH984 cannot occur .
+Indeed , in that case MATH985 with MATH986 by Proposition REF166 , and MATH987 has odd degree MATH988 and leading coefficient MATH989 , because the path of MATH990 with its last vertex removed has a unique perfect matching .
+Writing MATH991 and MATH992 for the even and odd parts of MATH993 , the odd part of REF167 is MATH994 , which has degree MATH995 .
+The six remaining elements have been settled only by computation , for MATH996 .
+For MATH997 the polynomials MATH998 of degree MATH999 are MATH1000 , MATH1001 and MATH1002 .
+\ enlargethispage 2
+We have formalised the proofs of Theorem REF168 , Corollary REF169 , Theorem REF170 and Corollary REF171 ( i ) in Lean 4 REF174 , version 4.36.0 , using the Mathlib library REF175 .
+The formalisation follows Sections REF172 and REF173 and has about MATH1003 lines .
+The characteristic polynomial of a pair is defined by its three-term recurrence .
+The tridiagonal matrix with diagonal MATH1004 , superdiagonal MATH1005 and subdiagonal MATH1006 , with rows and columns indexed from MATH1007 , is defined by
+and its characteristic polynomial is shown to be that of the pair MATH1008 .
+The pairs obtained from MATH1009 by folds are described by the inductive predicate
+in which the even fold is applied to the pairs whose last diagonal entry is MATH1010 .
+The formal statement of Theorem REF176 is
+where seqOf extends a list by zeros to a sequence ; the uniqueness assertion of the theorem is the injectivity of the two folds .
+With NilPairs n denoting the set MATH1011 , Corollary REF177 reads
+For a pair given by two sequences MATH1012 and MATH1013 of integers , with characteristic polynomial K d b n , and with InC d b n expressing that the pair lies in MATH1014 , Corollary REF178 ( i ) reads
+Theorem REF179 is stated in the same setting , with the property of being a fold expressed by equations between the entries , and with REF180 in the form that for every MATH1015 the polynomial MATH1016 is divisible by MATH1017 if and only if MATH1018 is divisible by MATH1019 .
+All these theorems depend only on the three standard axioms of Lean ( propext , Classical. choice and Quot. sound ) .
+Corollary REF181 , parts ( ii ) and ( iii ) of Corollary REF182 , Proposition REF183 and the results of Sections REF184 and REF185 have not been formalised .
+The results of this paper also lend themselves to verification by computer .
+We have confirmed Theorem REF186 by an exhaustive search for all MATH1020 , Theorem REF187 and Corollary REF188 for all pairs with MATH1021 , the values in Corollary REF189 ( ii ) and ( iii ) for MATH1022 , and Corollary REF190 by enumeration of all matrices for MATH1023 .
+The formalisation and the programs , which also produce Table REF191 and the values of MATH1024 in Remark REF192 , are available at https : / / github. com / marcelbtec / nilpotent-tridiagonal and are archived at REF193 .
+We close with some questions suggested by the above results .
+1. Remark REF194 shows that Theorem REF195 is sensitive to the population .
+Is there a similar description of the nilpotent pairs MATH1025 with MATH1026 and MATH1027 , or of those in which the MATH1028 are allowed to be arbitrary complex numbers of modulus MATH1029 ?
+2. Prove Conjecture REF196 .
+More generally , which degrees of MATH1030 occur for a given MATH1031 ?
+3. Liu 's matrices of sizes MATH1032 , MATH1033 and MATH1034 are folds , while the one of size MATH1035 is not .
+For which dimensions does Liu 's construction produce entries in MATH1036 ?
+The formulation of Theorem REF197 as a separate statement , parts ( i ) and ( ii ) of Corollary REF198 , the test of Remark REF199 , the example and the lower bound for MATH1037 in Remark REF200 , the second example in Remark REF201 , the reference to the instance of size MATH1038 in REF203 , and a gap in an earlier version of Remark REF202 were pointed out in reports on earlier drafts of this paper .
+This paper is the result of a collaboration between the author and the AI system Claude ( Anthropic ; Fable 5.2 ) .
+The system wrote the Lean formalisation and the programs of Section REF204 , carried out the literature search .
+The author posed the questions , worked out proof sketches , and directed the work .
+The author has checked all arguments and takes full responsibility for the paper .
+The number of sequences MATH1039 with MATH1040 , for MATH1041 .
+The eigenvalue zero of MATH1042 then has multiplicity MATH1043 .

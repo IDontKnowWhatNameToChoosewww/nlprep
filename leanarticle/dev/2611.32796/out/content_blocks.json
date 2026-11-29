@@ -1,0 +1,179 @@
+[
+  {
+    "environment": "figure",
+    "kind": "float",
+    "offset": 32566,
+    "previews": [
+      "Admissible $(h,\\Delta t)$ regimes for $\\Vert \\mathbf{w} \\Vert_\\infty \\simeq 1$, $\\alpha = 10^{-2}$ (constants set to one). Blue: Case D \\cref{eq:ass_caseD}, $h^2/\\alpha \\lesssim \\Delta t \\lesssim \\alpha$. Orange: Case C \\cref{eq:ass_caseC}, $\\Delta t \\simeq h$, any $\\alpha \\geq 0$. Dashed: lower bound on $\\Delta t$ from \\cref{eq:ass_gp_scaling}. Dash-dotted: boundary CFL condition of \\cref{ass:gp} for $v_\\partial = 10^{-1}$, which excludes the cross-hatched part."
+    ],
+    "raw": "\\begin{figure}\n \\tikzset{external/export next=false}\n \\begin{minipage}[c]{0.55\\textwidth}\n \\begin{tikzpicture}\n  \\begin{loglogaxis}[\n    scale only axis, width=0.78\\linewidth, height=0.6\\linewidth,\n    xmin=1e-4, xmax=1, ymin=1e-5, ymax=1,\n    xtick={1e-4,1e-3,1e-2,1e-1,1}, ytick={1e-5,1e-4,1e-3,1e-2,1e-1,1},\n    axis on top, clip=true, tick label style={font=\\scriptsize}, label style={font=\\small},\n   ]\n   \\addplot[fill=blue!25, draw=blue!70!black, thick] coordinates {(1e-4,1e-2) (1e-2,1e-2) (3.1623e-4,1e-5) (1e-4,1e-5)} --cycle;\n   \\addplot[fill=white, draw=none] coordinates {(1e-4,1e-3) (1e-3,1e-2) (1e-4,1e-2)} --cycle;\n   \\addplot[pattern=crosshatch, pattern color=red!60!black, draw=none] coordinates {(1e-4,1e-3) (1e-3,1e-2) (1e-4,1e-2)} --cycle;\n   \\addplot[fill=orange!45, draw=orange!80!black, thick, opacity=0.8] coordinates {(1e-4,0.5e-4) (1,0.5) (1,1) (0.5,1) (1e-4,2e-4)} --cycle;\n   \\addplot[black, dashed, thick] coordinates {(3.1623e-4,1e-5) (1e-2,1e-2) (1,1)};\n   \\draw[red!70!black, thick, dash dot] (axis cs:1e-4,1e-3) -- node[pos=0.8, sloped, below, font=\\scriptsize, inner sep=2pt] {$v_\\partial \\Delta t = h$} (axis cs:1e-1,1);\n   \\draw[-latex, red!70!black, thick] (axis cs:3e-3,3e-2) -- node[pos=1, left, font=\\scriptsize, inner sep=1pt, text=red!70!black] {$v_\\partial \\to 0$} (axis cs:1.5e-3,6e-2);\n   \\addplot[only marks, mark=*, mark size=1.6pt] coordinates {(1e-2,1e-2)};\n   \\node[font=\\scriptsize, anchor=north west] at (axis cs:1.1e-2,1e-2) {$(\\alpha,\\alpha)$};\n   \\draw[-latex, thick] (axis cs:6e-3,6e-3) -- node[pos=0.5, below right, font=\\scriptsize, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] {$\\alpha \\to 0$} (axis cs:1.2e-3,1.2e-3);\n   \\node[font=\\small] at (axis cs:1.8e-4,2.5e-5) {D};\n   \\node[font=\\small] at (axis cs:7e-4,2.5e-3) {D};\n   \\node[font=\\small] at (axis cs:3e-1,5e-2) {C};\n   \\node[font=\\scriptsize, align=center] at (axis cs:6e-4,3e-1) {not covered\\\\($\\Delta t > \\alpha$, $\\Delta t \\gg h$)};\n   \\node[font=\\scriptsize, align=center] at (axis cs:5e-2,1.5e-4) {not covered\\\\($\\Delta t \\ll \\min\\{h, h^2/\\alpha\\}$)};\n  \\end{loglogaxis}\n  \\node[anchor=west, font=\\small, inner sep=1pt] at ([xshift=10pt, yshift=-8pt]current axis.south east) {$h$};\n  \\node[anchor=south, font=\\small, inner sep=1pt] at ([xshift=-11pt, yshift=6pt]current axis.north west) {$\\Delta t$};\n \\end{tikzpicture}\n \\end{minipage}\\hfill\n \\begin{minipage}[c]{0.42\\textwidth}\n \\caption{Admissible $(h,\\Delta t)$ regimes for $\\Vert \\mathbf{w} \\Vert_\\infty \\simeq 1$, $\\alpha = 10^{-2}$ (constants set to one). Blue: Case D \\cref{eq:ass_caseD}, $h^2/\\alpha \\lesssim \\Delta t \\lesssim \\alpha$. Orange: Case C \\cref{eq:ass_caseC}, $\\Delta t \\simeq h$, any $\\alpha \\geq 0$. Dashed: lower bound on $\\Delta t$ from \\cref{eq:ass_gp_scaling}. Dash-dotted: boundary CFL condition of \\cref{ass:gp} for $v_\\partial = 10^{-1}$, which excludes the cross-hatched part.}\n \\label{fig:regimes}\n \\end{minipage}\n\\end{figure}",
+    "reason": "layout_not_parsed",
+    "source_stage": "expanded_body",
+    "status": "pending",
+    "version": 1,
+    "id": "content1",
+    "anchor_ref": "REF1",
+    "anchor_sids": [
+      "s138"
+    ],
+    "sentence_ids": [],
+    "parent_units": [
+      "prose#44"
+    ],
+    "preview_sentence_ids": [
+      "s443",
+      "s444",
+      "s445",
+      "s446",
+      "s447"
+    ]
+  },
+  {
+    "environment": "figure",
+    "kind": "float",
+    "offset": 115265,
+    "previews": [
+      "Kite example on the coarsest level $i = 1$ ($h = 0.45$, $8$ time slabs; time axis scaled). (a) Space-time domain $Q$ over the background mesh, with the time levels $t_n$ and the slab $Q^n$, $n = 6$, highlighted. (b), (c) Active prisms of this slab under the isoparametric mapping $\\Theta_h$ ($k = 2$, true scale) and the space-time facets $F \\times I_n$ with Ghost penalty (orange): $F \\in \\mathcal{F}^n_{\\text{gp}}$ for DG and CG$_\\Gamma$, cf.\\ \\cref{eq:def_gp_facets}, and all facets between active elements for CG."
+    ],
+    "raw": "\\begin{figure}\n \\centering\n \\tikzset{lab/.style={font=\\footnotesize, inner sep=1pt, text=black, fill=white, fill opacity=0.75, text opacity=1, rounded corners=1pt},\n          pin/.style={black!70, thin}, panel/.style={font=\\footnotesize\\bfseries, anchor=north west, inner sep=0pt},\n          ptitle/.style={font=\\footnotesize, anchor=north east, inner sep=0pt}}\n \\tikzset{external/export next=false}\n \\begin{tikzpicture}\n  \\node[anchor=south west, inner sep=0] (img) at (0,0) {\\includegraphics[height=3.0cm]{graphics/spacetime-kite-a-blender.png}};\n  \\begin{scope}[x={(img.south east)}, y={(img.north west)}]\n   \\nlprepcontent{7b226b696e64223a2022736f757263655f66696c65222c2022726177223a20225c5c696e7075747b67726170686963732f737061636574696d652d6b6974652d612e616e63686f72732e7465787d222c2022726561736f6e223a2022756e726561645f696e636c756465222c2022736f757263655f7374616765223a2022636f6e646974696f6e616c5f696e707574222c2022737461747573223a202270656e64696e67222c202276657273696f6e223a20317d}\n   \\node[panel] at (0,1) {(a)};\n   \\node[lab, anchor=west] at (a-x) {$x$};\n   \\node[lab, anchor=south east] at (a-y) {$y$};\n   \\node[lab, anchor=south] at (a-t) {$t$};\n   \\node[font=\\small, text=white] at (a-Q) {$Q$};\n   \\draw[pin] (a-In) -- ++(0.08,0.0) node[lab, anchor=west] {$Q^n$};\n  \\end{scope}\n \\end{tikzpicture}\\hfill\n \\tikzset{external/export next=false}\n \\begin{tikzpicture}\n  \\node[anchor=south west, inner sep=0] (img) at (0,0) {\\includegraphics[height=3.0cm]{graphics/spacetime-kite-c-blender.png}};\n  \\begin{scope}[x={(img.south east)}, y={(img.north west)}]\n   \\node[panel] at (0,1) {(b)};\n   \\node[ptitle] at (1,1) {DG, CG$_\\Gamma$};\n  \\end{scope}\n \\end{tikzpicture}\\hfill\n \\tikzset{external/export next=false}\n \\begin{tikzpicture}\n  \\node[anchor=south west, inner sep=0] (img) at (0,0) {\\includegraphics[height=3.0cm]{graphics/spacetime-kite-d-blender.png}};\n  \\begin{scope}[x={(img.south east)}, y={(img.north west)}]\n   \\node[panel] at (0,1) {(c)};\n   \\node[ptitle] at (1,1) {CG};\n  \\end{scope}\n \\end{tikzpicture}\n \\caption{Kite example on the coarsest level $i = 1$ ($h = 0.45$, $8$ time slabs; time axis scaled). (a) Space-time domain $Q$ over the background mesh, with the time levels $t_n$ and the slab $Q^n$, $n = 6$, highlighted. (b), (c) Active prisms of this slab under the isoparametric mapping $\\Theta_h$ ($k = 2$, true scale) and the space-time facets $F \\times I_n$ with Ghost penalty (orange): $F \\in \\mathcal{F}^n_{\\text{gp}}$ for DG and CG$_\\Gamma$, cf.\\ \\cref{eq:def_gp_facets}, and all facets between active elements for CG.}\n \\label{fig:spacetime_kite}\n\\end{figure}",
+    "reason": "layout_not_parsed",
+    "source_stage": "expanded_body",
+    "status": "pending",
+    "version": 1,
+    "id": "content2",
+    "anchor_ref": "REF2",
+    "anchor_sids": [
+      "s403"
+    ],
+    "sentence_ids": [],
+    "parent_units": [
+      "prose#131"
+    ],
+    "preview_sentence_ids": [
+      "s448",
+      "s449",
+      "s450"
+    ]
+  },
+  {
+    "environment": "figure",
+    "kind": "float",
+    "offset": 120167,
+    "previews": [
+      "DG method under simultaneous refinement in space and time. Top: $\\alpha = 1$, $k = 1, \\dots, 6$, $L^2$ error at final time (left, dotted: $\\mathcal{O}(h^{k+1})$) and broken $H^1$ seminorm error (right, dotted: $\\mathcal{O}(h^{k})$). Bottom: $\\alpha = 0$, $k = 1, \\dots, 6$, $L^2$ error at final time (left, dotted: $\\mathcal{O}(h^{k+1})$) and material derivative error (right, dotted: $\\mathcal{O}(h^{k})$)."
+    ],
+    "raw": "\\begin{figure}\n \\centering\n {\\footnotesize \\hypersetup{linkcolor=black}\\tikzset{external/export next=false}\\ref{numexlegconv}} \\\\[1ex]\n \\tikzset{external/export next=false}\n \\begin{tikzpicture}\n \\begin{semilogyaxis}[numex, width=0.45\\textwidth, height=0.42\\textwidth, xlabel={$i$}, ylabel={$\\Vert u - u_h \\Vert_{\\Omega(T)}$}, legend to name=numexlegconv, legend columns=6, legend style={/tikz/every even column/.append style={column sep=6pt}}, xtick={1,...,7}, ymin=1e-10]\n \\addplot+[numexk6, mark=o, forget plot] table[x=i,y=l2final] {num_exp/out/conv_kite_DG_ks6_kt6_a1_g0.05_c1.dat}; \n \\addplot+[Set1-A, mark=*] table[x=i,y=l2final] {num_exp/out/conv_kite_DG_ks1_kt1_a1_g0.05_c1.dat}; \\addlegendentry{$k=1$}\n \\addplot+[Set1-B, mark=square*] table[x=i,y=l2final] {num_exp/out/conv_kite_DG_ks2_kt2_a1_g0.05_c1.dat}; \\addlegendentry{$k=2$}\n \\addplot+[Set1-C, mark=triangle*] table[x=i,y=l2final] {num_exp/out/conv_kite_DG_ks3_kt3_a1_g0.05_c1.dat}; \\addlegendentry{$k=3$}\n \\addplot+[Set1-D, mark=diamond*] table[x=i,y=l2final] {num_exp/out/conv_kite_DG_ks4_kt4_a1_g0.05_c1.dat}; \\addlegendentry{$k=4$}\n \\addplot+[Set1-E, mark=pentagon*] table[x=i,y=l2final] {num_exp/out/conv_kite_DG_ks5_kt5_a1_g0.05_c1.dat}; \\addlegendentry{$k=5$}\n \\addlegendimage{numexk6, mark=o} \\addlegendentry{$k=6$}\n \\addplot[gray, dotted, domain=1:7, forget plot] {0.05*2^(-2*x)};\n \\addplot[gray, dotted, domain=1:6, forget plot] {0.02*2^(-3*x)};\n \\addplot[gray, dotted, domain=1:5, forget plot] {0.03*2^(-4*x)};\n \\addplot[gray, dotted, domain=1:4, forget plot] {0.01*2^(-5*x)};\n \\addplot[gray, dotted, domain=1:4, forget plot] {0.006*2^(-6*x)};\n \\addplot[gray, dotted, domain=1:3, forget plot] {0.003*2^(-7*x)};\n \\end{semilogyaxis}\n \\end{tikzpicture}\n \\tikzset{external/export next=false}\n \\begin{tikzpicture}\n \\begin{semilogyaxis}[numex, width=0.45\\textwidth, height=0.42\\textwidth, xlabel={$i$}, ylabel={$|u - u_h|_{1,h,Q}$}, xtick={1,...,7}, ymin=1e-9]\n \\addplot+[numexk6, mark=o, forget plot] table[x=i,y=h1] {num_exp/out/conv_kite_DG_ks6_kt6_a1_g0.05_c1.dat}; \n \\addplot+[Set1-A, mark=*] table[x=i,y=h1] {num_exp/out/conv_kite_DG_ks1_kt1_a1_g0.05_c1.dat}; \\addlegendentry{$k=1$}\n \\addplot+[Set1-B, mark=square*] table[x=i,y=h1] {num_exp/out/conv_kite_DG_ks2_kt2_a1_g0.05_c1.dat}; \\addlegendentry{$k=2$}\n \\addplot+[Set1-C, mark=triangle*] table[x=i,y=h1] {num_exp/out/conv_kite_DG_ks3_kt3_a1_g0.05_c1.dat}; \\addlegendentry{$k=3$}\n \\addplot+[Set1-D, mark=diamond*] table[x=i,y=h1] {num_exp/out/conv_kite_DG_ks4_kt4_a1_g0.05_c1.dat}; \\addlegendentry{$k=4$}\n \\addplot+[Set1-E, mark=pentagon*] table[x=i,y=h1] {num_exp/out/conv_kite_DG_ks5_kt5_a1_g0.05_c1.dat}; \\addlegendentry{$k=5$}\n \\legend{}\n \\addplot[gray, dotted, domain=1:7, forget plot] {0.8*2^(-x)};\n \\addplot[gray, dotted, domain=1:6, forget plot] {0.5*2^(-2*x)};\n \\addplot[gray, dotted, domain=1:5, forget plot] {0.2*2^(-3*x)};\n \\addplot[gray, dotted, domain=1:4, forget plot] {0.1*2^(-4*x)};\n \\addplot[gray, dotted, domain=1:4, forget plot] {0.05*2^(-5*x)};\n \\addplot[gray, dotted, domain=1:3, forget plot] {0.03*2^(-6*x)};\n \\end{semilogyaxis}\n \\end{tikzpicture}\n \\\\[1ex]\n \\tikzset{external/export next=false}\n \\begin{tikzpicture}\n \\begin{semilogyaxis}[numex, width=0.45\\textwidth, height=0.42\\textwidth, xlabel={$i$}, ylabel={$\\Vert u - u_h \\Vert_{\\Omega(T)}$}, xtick={1,...,6}, xmin=0.7, xmax=6.3, ymin=1e-10]\n \\addplot+[numexk6, mark=o, forget plot] table[x=i,y=l2final] {num_exp/out/conv_kite_DG_ks6_kt6_a0_g0.05_c1.dat};\n \\addplot+[Set1-A, mark=*, forget plot] table[x=i,y=l2final] {num_exp/out/conv_kite_DG_ks1_kt1_a0_g0.05_c1.dat};\n \\addplot+[Set1-B, mark=square*, forget plot] table[x=i,y=l2final] {num_exp/out/conv_kite_DG_ks2_kt2_a0_g0.05_c1.dat};\n \\addplot+[Set1-C, mark=triangle*, forget plot] table[x=i,y=l2final] {num_exp/out/conv_kite_DG_ks3_kt3_a0_g0.05_c1.dat};\n \\addplot+[Set1-D, mark=diamond*, forget plot] table[x=i,y=l2final] {num_exp/out/conv_kite_DG_ks4_kt4_a0_g0.05_c1.dat};\n \\addplot+[Set1-E, mark=pentagon*, forget plot] table[x=i,y=l2final] {num_exp/out/conv_kite_DG_ks5_kt5_a0_g0.05_c1.dat};\n \\addplot[gray, dotted, domain=1:6] {0.15*2^(-2*x)};\n \\addplot[gray, dotted, domain=1:4] {0.006*2^(-6*x)};\n \\addplot[gray, dotted, domain=1:3] {0.003*2^(-7*x)};\n \\addplot[gray, dotted, domain=1:5, forget plot] {0.02*2^(-3*x)};\n \\addplot[gray, dotted, domain=1:5, forget plot] {0.03*2^(-4*x)};\n \\addplot[gray, dotted, domain=1:4, forget plot] {0.01*2^(-5*x)};\n \\end{semilogyaxis}\n \\end{tikzpicture}\n \\tikzset{external/export next=false}\n \\begin{tikzpicture}\n \\begin{semilogyaxis}[numex, width=0.45\\textwidth, height=0.42\\textwidth, xlabel={$i$}, ylabel={$\\Vert \\mathbf{w}^\\ast \\!\\cdot\\! \\nabla^\\ast (u - u_h) \\Vert_{Q}$}, xtick={1,...,6}, xmin=0.7, xmax=6.3, ymin=1e-9]\n \\addplot+[numexk6, mark=o, forget plot] table[x=i,y=mat] {num_exp/out/conv_kite_DG_ks6_kt6_a0_g0.05_c1.dat};\n \\addplot+[Set1-A, mark=*, forget plot] table[x=i,y=mat] {num_exp/out/conv_kite_DG_ks1_kt1_a0_g0.05_c1.dat};\n \\addplot+[Set1-B, mark=square*, forget plot] table[x=i,y=mat] {num_exp/out/conv_kite_DG_ks2_kt2_a0_g0.05_c1.dat};\n \\addplot+[Set1-C, mark=triangle*, forget plot] table[x=i,y=mat] {num_exp/out/conv_kite_DG_ks3_kt3_a0_g0.05_c1.dat};\n \\addplot+[Set1-D, mark=diamond*, forget plot] table[x=i,y=mat] {num_exp/out/conv_kite_DG_ks4_kt4_a0_g0.05_c1.dat};\n \\addplot+[Set1-E, mark=pentagon*, forget plot] table[x=i,y=mat] {num_exp/out/conv_kite_DG_ks5_kt5_a0_g0.05_c1.dat};\n \\addplot[gray, dotted, domain=1:6] {0.5*2^(-x)};\n \\addplot[gray, dotted, domain=1:4] {0.006*2^(-5*x)};\n \\addplot[gray, dotted, domain=1:3] {0.004*2^(-6*x)};\n \\addplot[gray, dotted, domain=1:5, forget plot] {0.2*2^(-2*x)};\n \\addplot[gray, dotted, domain=1:5, forget plot] {0.05*2^(-3*x)};\n \\addplot[gray, dotted, domain=1:4, forget plot] {0.015*2^(-4*x)};\n \\end{semilogyaxis}\n \\end{tikzpicture}\n \\caption{DG method under simultaneous refinement in space and time. Top: $\\alpha = 1$, $k = 1, \\dots, 6$, $L^2$ error at final time (left, dotted: $\\mathcal{O}(h^{k+1})$) and broken $H^1$ seminorm error (right, dotted: $\\mathcal{O}(h^{k})$). Bottom: $\\alpha = 0$, $k = 1, \\dots, 6$, $L^2$ error at final time (left, dotted: $\\mathcal{O}(h^{k+1})$) and material derivative error (right, dotted: $\\mathcal{O}(h^{k})$).}\n \\label{fig:conv}\n\\end{figure}",
+    "reason": "layout_not_parsed",
+    "source_stage": "expanded_body",
+    "status": "pending",
+    "version": 1,
+    "id": "content3",
+    "anchor_ref": "REF3",
+    "anchor_sids": [
+      "s417"
+    ],
+    "sentence_ids": [],
+    "parent_units": [
+      "prose#136"
+    ],
+    "preview_sentence_ids": [
+      "s451",
+      "s452",
+      "s453"
+    ]
+  },
+  {
+    "environment": "figure",
+    "kind": "float",
+    "offset": 125005,
+    "previews": [
+      "Dependence on the diffusion coefficient on the fixed level $i = 4$: $L^2$ error at final time of the DG method, the CG method (Ghost penalty on all facets) and the variant CG$_\\Gamma$ (Ghost penalty on the facets of cut elements only) for $\\alpha \\in \\{1, 10^{-1}, \\dots, 10^{-6}, 0\\}$; all panels span two decades. For $k = 2$ and $\\alpha = 0$, the observed order of CG$_\\Gamma$ under refinement drops to two."
+    ],
+    "raw": "\\begin{figure}\n \\centering\n \n \n \\tikzset{external/export next=false}\n \\begin{tikzpicture}\n \\begin{loglogaxis}[numex, width=0.315\\textwidth, height=0.33\\textwidth, xlabel={$\\alpha$}, title={$k = 2$}, title style={at={(0.04,0.96)}, anchor=north west, font=\\footnotesize, fill=white, inner sep=1.5pt}, x dir=reverse, xtick={1,1e-3,1e-6,1e-8}, xticklabels={$1$,$10^{-3}$,$10^{-6}$,$0$}, xminorticks=false, ymin=1e-5, ymax=1e-3, ylabel={$\\Vert u - u_h \\Vert_{\\Omega(T)}$}, legend to name=numexlegpeclet, legend columns=3, legend style={/tikz/every even column/.append style={column sep=6pt}}]\n \\nlprepcontent{7b22636f6e646974696f6e616c223a20225c5c496646696c65457869737473222c20226b696e64223a2022636f6e646974696f6e616c222c2022726177223a20225c5c496646696c654578697374737b6e756d5f6578702f6f75742f7065636c65745f6b325f69342e6461747d7b5c6e205c5c616464706c6f745b536574312d412c206d61726b3d2a5d207461626c655b783d616c7068612c20793d44475d207b6e756d5f6578702f6f75742f7065636c65745f6b325f69342e6461747d3b205c5c6164646c6567656e64656e7472797b44477d5c6e205c5c616464706c6f745b536574312d422c206d61726b3d7371756172652a2c206461736865645d207461626c655b783d616c7068612c20793d4347616c6c5d207b6e756d5f6578702f6f75742f7065636c65745f6b325f69342e6461747d3b205c5c6164646c6567656e64656e7472797b43477d5c6e205c5c616464706c6f745b536574312d432c206d61726b3d747269616e676c652a2c20646f747465645d207461626c655b783d616c7068612c20793d43475d207b6e756d5f6578702f6f75742f7065636c65745f6b325f69342e6461747d3b205c5c6164646c6567656e64656e7472797b4347245f5c5c47616d6d61247d7d7b7d222c2022726561736f6e223a2022756e6f627365727665645f66696c655f6c6f6f6b7570222c2022737461747573223a202270656e64696e67222c202276657273696f6e223a20317d}\n \\end{loglogaxis}\n \\end{tikzpicture}\n \\tikzset{external/export next=false}\n \\begin{tikzpicture}\n \\begin{loglogaxis}[numex, width=0.315\\textwidth, height=0.33\\textwidth, xlabel={$\\alpha$}, title={$k = 3$}, title style={at={(0.04,0.96)}, anchor=north west, font=\\footnotesize, fill=white, inner sep=1.5pt}, x dir=reverse, xtick={1,1e-3,1e-6,1e-8}, xticklabels={$1$,$10^{-3}$,$10^{-6}$,$0$}, xminorticks=false, ymin=1e-7, ymax=1e-5, legend to name=numexlegpecletunusedb]\n \\nlprepcontent{7b22636f6e646974696f6e616c223a20225c5c496646696c65457869737473222c20226b696e64223a2022636f6e646974696f6e616c222c2022726177223a20225c5c496646696c654578697374737b6e756d5f6578702f6f75742f7065636c65745f6b335f69342e6461747d7b5c6e205c5c616464706c6f745b536574312d412c206d61726b3d2a5d207461626c655b783d616c7068612c20793d44475d207b6e756d5f6578702f6f75742f7065636c65745f6b335f69342e6461747d3b205c5c6164646c6567656e64656e7472797b44477d5c6e205c5c616464706c6f745b536574312d422c206d61726b3d7371756172652a2c206461736865645d207461626c655b783d616c7068612c20793d4347616c6c5d207b6e756d5f6578702f6f75742f7065636c65745f6b335f69342e6461747d3b205c5c6164646c6567656e64656e7472797b43477d5c6e205c5c616464706c6f745b536574312d432c206d61726b3d747269616e676c652a2c20646f747465645d207461626c655b783d616c7068612c20793d43475d207b6e756d5f6578702f6f75742f7065636c65745f6b335f69342e6461747d3b205c5c6164646c6567656e64656e7472797b4347245f5c5c47616d6d61247d7d7b7d222c2022726561736f6e223a2022756e6f627365727665645f66696c655f6c6f6f6b7570222c2022737461747573223a202270656e64696e67222c202276657273696f6e223a20317d}\n \\end{loglogaxis}\n \\end{tikzpicture}\n \\tikzset{external/export next=false}\n \\begin{tikzpicture}\n \\begin{loglogaxis}[numex, width=0.315\\textwidth, height=0.33\\textwidth, xlabel={$\\alpha$}, title={$k = 4$}, title style={at={(0.04,0.96)}, anchor=north west, font=\\footnotesize, fill=white, inner sep=1.5pt}, x dir=reverse, xtick={1,1e-3,1e-6,1e-8}, xticklabels={$1$,$10^{-3}$,$10^{-6}$,$0$}, xminorticks=false, ymin=1e-9, ymax=1e-7, legend to name=numexlegpecletunusedc]\n \\nlprepcontent{7b22636f6e646974696f6e616c223a20225c5c496646696c65457869737473222c20226b696e64223a2022636f6e646974696f6e616c222c2022726177223a20225c5c496646696c654578697374737b6e756d5f6578702f6f75742f7065636c65745f6b345f69342e6461747d7b5c6e205c5c616464706c6f745b536574312d412c206d61726b3d2a5d207461626c655b783d616c7068612c20793d44475d207b6e756d5f6578702f6f75742f7065636c65745f6b345f69342e6461747d3b205c5c6164646c6567656e64656e7472797b44477d5c6e205c5c616464706c6f745b536574312d422c206d61726b3d7371756172652a2c206461736865645d207461626c655b783d616c7068612c20793d4347616c6c5d207b6e756d5f6578702f6f75742f7065636c65745f6b345f69342e6461747d3b205c5c6164646c6567656e64656e7472797b43477d5c6e205c5c616464706c6f745b536574312d432c206d61726b3d747269616e676c652a2c20646f747465645d207461626c655b783d616c7068612c20793d43475d207b6e756d5f6578702f6f75742f7065636c65745f6b345f69342e6461747d3b205c5c6164646c6567656e64656e7472797b4347245f5c5c47616d6d61247d7d7b7d222c2022726561736f6e223a2022756e6f627365727665645f66696c655f6c6f6f6b7570222c2022737461747573223a202270656e64696e67222c202276657273696f6e223a20317d}\n \\end{loglogaxis}\n \\end{tikzpicture}\n \\\\[1ex] {\\footnotesize \\hypersetup{linkcolor=black}\\tikzset{external/export next=false}\\ref{numexlegpeclet}}\n \\caption{Dependence on the diffusion coefficient on the fixed level $i = 4$: $L^2$ error at final time of the DG method, the CG method (Ghost penalty on all facets) and the variant CG$_\\Gamma$ (Ghost penalty on the facets of cut elements only) for $\\alpha \\in \\{1, 10^{-1}, \\dots, 10^{-6}, 0\\}$; all panels span two decades. For $k = 2$ and $\\alpha = 0$, the observed order of CG$_\\Gamma$ under refinement drops to two.}\n \\label{fig:peclet}\n\\end{figure}",
+    "reason": "layout_not_parsed",
+    "source_stage": "expanded_body",
+    "status": "pending",
+    "version": 1,
+    "id": "content4",
+    "anchor_ref": "REF4",
+    "anchor_sids": [
+      "s418"
+    ],
+    "sentence_ids": [],
+    "parent_units": [
+      "prose#137"
+    ],
+    "preview_sentence_ids": [
+      "s454",
+      "s455"
+    ]
+  },
+  {
+    "environment": "table",
+    "kind": "float",
+    "offset": 131415,
+    "previews": [
+      "DG method in three space dimensions (moving sphere): active degrees of freedom per time slab, $L^2$ error at final time and observed order (eoc) for $\\alpha = 1$ and $\\alpha = 0$."
+    ],
+    "raw": "\\begin{table}\n \\centering \\footnotesize\n \\caption{DG method in three space dimensions (moving sphere): active degrees of freedom per time slab, $L^2$ error at final time and observed order (eoc) for $\\alpha = 1$ and $\\alpha = 0$.}\n \\label{tab:3d}\n \\begin{tabular}{ccr cc cc}\n \\toprule\n & & & \\multicolumn{2}{c}{$\\alpha = 1$} & \\multicolumn{2}{c}{$\\alpha = 0$} \\\\\n \\cmidrule(lr){4-5} \\cmidrule(lr){6-7}\n $k$ & $i$ & dofs & $\\Vert u - u_h \\Vert_{\\Omega(T)}$ & eoc & $\\Vert u - u_h \\Vert_{\\Omega(T)}$ & eoc \\\\\n \\midrule\n 2 & 0 & 1770 & $7.44\\cdot 10^{-1}$ & -- & $1.06\\cdot 10^{-1}$ & -- \\\\\n  & 1 & 14220 & $5.57\\cdot 10^{-2}$ & 3.7 & $1.16\\cdot 10^{-2}$ & 3.2 \\\\\n  & 2 & 82680 & $3.99\\cdot 10^{-3}$ & 3.8 & $1.63\\cdot 10^{-3}$ & 2.8 \\\\\n  & 3 & 506940 & $3.02\\cdot 10^{-4}$ & 3.7 & $2.27\\cdot 10^{-4}$ & 2.8 \\\\\n \\midrule\n 3 & 0 & 4720 & $7.07\\cdot 10^{-1}$ & -- & $1.44\\cdot 10^{-1}$ & -- \\\\\n  & 1 & 37920 & $2.70\\cdot 10^{-2}$ & 4.7 & $4.18\\cdot 10^{-3}$ & 5.1 \\\\\n  & 2 & 220480 & $1.11\\cdot 10^{-3}$ & 4.6 & $1.12\\cdot 10^{-4}$ & 5.2 \\\\\n  & 3 & 1351840 & $9.98\\cdot 10^{-5}$ & 3.5 & $8.50\\cdot 10^{-6}$ & 3.7 \\\\\n \\bottomrule\n \\end{tabular}\n\\end{table}",
+    "reason": "layout_not_parsed",
+    "source_stage": "expanded_body",
+    "status": "pending",
+    "version": 1,
+    "id": "content5",
+    "anchor_ref": "REF5",
+    "anchor_sids": [
+      "s423"
+    ],
+    "sentence_ids": [],
+    "parent_units": [
+      "prose#139"
+    ],
+    "preview_sentence_ids": [
+      "s456"
+    ]
+  },
+  {
+    "environment": "figure",
+    "kind": "float",
+    "offset": 134427,
+    "previews": [
+      "Steep layer, $\\delta = 0.03$, $\\alpha = 0$, $k = 4$, along the line $y = 0$ at final time, for equal numbers of degrees of freedom (DG: level $i = 4$; CG: $h \\approx 0.041$, $87$ time steps): discrete solutions, zoomed to the plateau $u \\approx 0$ (left; the layers are at $x \\approx 0$ and $x \\approx 1$, where $u$ rises to $1$), and pointwise errors (right, same legend). CG is shown for $\\gamma_J = 0.05$ (dashed) and $\\gamma_J = 0.005$ (dotted)."
+    ],
+    "raw": "\\begin{figure}\n \\centering \\tikzset{external/export next=false}\n \\begin{tikzpicture}\n \\begin{axis}[numex, width=0.42\\textwidth, height=0.32\\textwidth, xlabel={$x$}, ylabel={$u_h(x, 0, T)$}, xmin=-0.4, xmax=1.4, ymin=-0.0002, ymax=0.0002, ytick={-0.0002,-0.0001,0,0.0001,0.0002}, yticklabels={$-2 \\cdot 10^{-4}$,$-10^{-4}$,$0$,$10^{-4}$,$2 \\cdot 10^{-4}$}, scaled y ticks=false, legend style={at={(0.5,0.5)}, anchor=center}, restrict y to domain*=-0.0004:0.0004]\n \\nlprepcontent{7b22636f6e646974696f6e616c223a20225c5c496646696c65457869737473222c20226b696e64223a2022636f6e646974696f6e616c222c2022726177223a20225c5c496646696c654578697374737b6e756d5f6578702f6f75742f72696e675f70726f66696c655f44472e6461747d7b5c5c616464706c6f745b626c61636b2c207468696e5d207461626c655b783d782c20793d755d207b6e756d5f6578702f6f75742f72696e675f70726f66696c655f44472e6461747d3b205c5c6164646c6567656e64656e7472797b65786163747d5c6e205c5c616464706c6f745b536574312d412c20746869636b5d207461626c655b783d782c20793d75685d207b6e756d5f6578702f6f75742f72696e675f70726f66696c655f44472e6461747d3b205c5c6164646c6567656e64656e7472797b44477d7d7b7d222c2022726561736f6e223a2022756e6f627365727665645f66696c655f6c6f6f6b7570222c2022737461747573223a202270656e64696e67222c202276657273696f6e223a20317d}\n \\nlprepcontent{7b22636f6e646974696f6e616c223a20225c5c496646696c65457869737473222c20226b696e64223a2022636f6e646974696f6e616c222c2022726177223a20225c5c496646696c654578697374737b6e756d5f6578702f6f75742f72696e675f70726f66696c655f4347616c6c2e6461747d7b5c5c616464706c6f745b536574312d422c20746869636b2c206461736865645d207461626c655b783d782c20793d75685d207b6e756d5f6578702f6f75742f72696e675f70726f66696c655f4347616c6c2e6461747d3b205c5c6164646c6567656e64656e7472797b43472c20245c5c67616d6d615f4a203d20302e3035247d7d7b7d222c2022726561736f6e223a2022756e6f627365727665645f66696c655f6c6f6f6b7570222c2022737461747573223a202270656e64696e67222c202276657273696f6e223a20317d}\n \\nlprepcontent{7b22636f6e646974696f6e616c223a20225c5c496646696c65457869737473222c20226b696e64223a2022636f6e646974696f6e616c222c2022726177223a20225c5c496646696c654578697374737b6e756d5f6578702f6f75742f72696e675f70726f66696c655f4347616c6c5f67302e3030352e6461747d7b5c5c616464706c6f745b536574312d432c207468696e2c2064656e73656c7920646f747465645d207461626c655b783d782c20793d75685d207b6e756d5f6578702f6f75742f72696e675f70726f66696c655f4347616c6c5f67302e3030352e6461747d3b205c5c6164646c6567656e64656e7472797b43472c20245c5c67616d6d615f4a203d20302e303035247d7d7b7d222c2022726561736f6e223a2022756e6f627365727665645f66696c655f6c6f6f6b7570222c2022737461747573223a202270656e64696e67222c202276657273696f6e223a20317d}\n \\end{axis}\n \\end{tikzpicture}\n \\tikzset{external/export next=false}\n \\begin{tikzpicture}\n \\begin{semilogyaxis}[numex, width=0.42\\textwidth, height=0.32\\textwidth, xlabel={$x$}, ylabel={$\\vert u - u_h \\vert (x, 0, T)$}, xmin=-0.4, xmax=1.4, ymin=1e-12, ymax=1]\n \\nlprepcontent{7b22636f6e646974696f6e616c223a20225c5c496646696c65457869737473222c20226b696e64223a2022636f6e646974696f6e616c222c2022726177223a20225c5c496646696c654578697374737b6e756d5f6578702f6f75742f72696e675f70726f66696c655f4347616c6c5f67302e3030352e6461747d7b5c5c616464706c6f745b536574312d432c207468696e2c2064656e73656c7920646f747465645d207461626c655b783d782c20793d6572725d207b6e756d5f6578702f6f75742f72696e675f70726f66696c655f4347616c6c5f67302e3030352e6461747d3b7d7b7d222c2022726561736f6e223a2022756e6f627365727665645f66696c655f6c6f6f6b7570222c2022737461747573223a202270656e64696e67222c202276657273696f6e223a20317d}\n \\nlprepcontent{7b22636f6e646974696f6e616c223a20225c5c496646696c65457869737473222c20226b696e64223a2022636f6e646974696f6e616c222c2022726177223a20225c5c496646696c654578697374737b6e756d5f6578702f6f75742f72696e675f70726f66696c655f4347616c6c2e6461747d7b5c5c616464706c6f745b536574312d422c207468696e2c206461736865645d207461626c655b783d782c20793d6572725d207b6e756d5f6578702f6f75742f72696e675f70726f66696c655f4347616c6c2e6461747d3b7d7b7d222c2022726561736f6e223a2022756e6f627365727665645f66696c655f6c6f6f6b7570222c2022737461747573223a202270656e64696e67222c202276657273696f6e223a20317d}\n \\nlprepcontent{7b22636f6e646974696f6e616c223a20225c5c496646696c65457869737473222c20226b696e64223a2022636f6e646974696f6e616c222c2022726177223a20225c5c496646696c654578697374737b6e756d5f6578702f6f75742f72696e675f70726f66696c655f44472e6461747d7b5c5c616464706c6f745b536574312d412c207468696e5d207461626c655b783d782c20793d6572725d207b6e756d5f6578702f6f75742f72696e675f70726f66696c655f44472e6461747d3b7d7b7d222c2022726561736f6e223a2022756e6f627365727665645f66696c655f6c6f6f6b7570222c2022737461747573223a202270656e64696e67222c202276657273696f6e223a20317d}\n \\end{semilogyaxis}\n \\end{tikzpicture}\n \\caption{Steep layer, $\\delta = 0.03$, $\\alpha = 0$, $k = 4$, along the line $y = 0$ at final time, for equal numbers of degrees of freedom (DG: level $i = 4$; CG: $h \\approx 0.041$, $87$ time steps): discrete solutions, zoomed to the plateau $u \\approx 0$ (left; the layers are at $x \\approx 0$ and $x \\approx 1$, where $u$ rises to $1$), and pointwise errors (right, same legend). CG is shown for $\\gamma_J = 0.05$ (dashed) and $\\gamma_J = 0.005$ (dotted).}\n \\label{fig:ring_profile}\n\\end{figure}",
+    "reason": "layout_not_parsed",
+    "source_stage": "expanded_body",
+    "status": "pending",
+    "version": 1,
+    "id": "content6",
+    "anchor_ref": "REF6",
+    "anchor_sids": [
+      "s431"
+    ],
+    "sentence_ids": [],
+    "parent_units": [
+      "prose#142"
+    ],
+    "preview_sentence_ids": [
+      "s457",
+      "s458"
+    ]
+  },
+  {
+    "kind": "source_file",
+    "raw": "\\input{st_article.bbl}",
+    "reason": "unread_include",
+    "source_stage": "conditional_input",
+    "status": "pending",
+    "version": 1,
+    "id": "content7",
+    "anchor_ref": "REF7",
+    "anchor_sids": [
+      "s442"
+    ],
+    "sentence_ids": [],
+    "parent_units": [
+      "prose#145"
+    ]
+  }
+]

@@ -1,0 +1,308 @@
+Moonshine Conjecture Formalized
+
+Toward an Agentic Era of Lean Formalization
+
+Jin-Cheng Guu\nlprepcontent{7b22626f6479223a2022556e6976657273697479206f6620416c62657274612e205c5c687265667b6d61696c746f3a6775754075616c62657274612e63617d7b6775754075616c62657274612e63617d222c20226b696e64223a2022666f6f746e6f7465222c20226f6666736574223a203137372c2022726177223a20225c5c666f6f746e6f74657b556e6976657273697479206f6620416c62657274612e205c5c687265667b6d61696c746f3a6775754075616c62657274612e63617d7b6775754075616c62657274612e63617d7d222c2022736f757263655f7374616765223a2022657870616e6465645f626f6479222c2022737461747573223a20227265616479222c202276657273696f6e223a20317d}
+
+The celebrated and intimidating Moonshine Conjecture has now been formalized
+in Lean \cite{MoonshineMinimal2026,VOARepo1062026}. This achievement might suggest
+that, once a sufficiently large library compiles, the principal mathematical
+work is complete. This paper tells a less optimistic story.
+
+During our formalization project, we repeatedly encountered two problems that
+a formally checked proof alone does not settle: (1) whether the formal
+statements actually express the mathematics we humans expect, and (2) how
+that meaning survives as the repositories and their dependencies evolve.
+
+We argue that there is no magic pill that turns a large agent-produced library
+into mathematics a community can trust. Even after the proofs are checked by the
+Lean kernel, someone must judge whether the definitions and statements express
+the intended mathematics and whether future updates preserve that meaning. This
+work, even when done, can only be trusted. We must therefore return to the usual
+trust model: relying on the mathematical judgment of maintainers and expert
+communities.
+
+But semantic review is expensive, making it tempting to keep producing code and
+take successful kernel checks as sufficient grounds for trust. This shortcut
+accumulates semantic debt: definitions and results with unchecked mathematical
+interpretations are reused as foundations for further work. A library may keep
+compiling and produce the desired formal theorem while users lose track of which
+mathematical claims they can responsibly rely on.
+
+Reliable reuse is also a prerequisite for Terence Tao’s vision of formal
+mathematics as something people can navigate, explain, learn from, and build
+with \cite{Tao2026}.
+This paper takes our work connecting the VOA
+and CFSG repositories for the Moonshine Conjecture as a case study of the
+challenges of reliable reuse as formal developments scale.
+
+\section{Background and Aim}
+
+Mathematical proofs are important not only because they guarantee correctness.
+They also turn observed patterns into general principles, expose the
+conditions on which conclusions depend, and create abstraction layers that let
+us reason from completely new points of view.
+
+Reading and checking proofs, however, are extremely expensive. Most
+proofs omit steps that trained readers can supply; for long arguments spanning
+hundreds of papers and several fields, the details may only be accessible to a
+few experts in the world. Given the nature of proofs, and because results are
+reused, a single uncorrected error in a foundational argument can propagate
+through later work and undermine an entire body of results. For this reason,
+historically and today, human mathematicians do their best to check all
+details manually. Fortunately, any proof can be broken down into many minute
+steps, each of which is routine enough for a computer to check.
+
+This pressure, together with the possibility of mechanical checking, led to the
+development of formal verifiers like Lean. Once a proof is written in Lean, the
+kernel mechanically checks every formal inference step against the given
+definitions and assumptions. Programs like this have been developed for decades,
+but writing and understanding fully detailed formal proofs have often been even
+harder than writing ordinary mathematical proofs.
+
+Fortunately, in 2026, agentic LLMs have become powerful enough to effectively
+assist with these tasks. Initial large-scale successes include the formalization
+of the Classification of the Finite Simple Groups, the Stacks Project, and
+Fermat's Last Theorem \cite{AxiomCFSG2026,AxiomStacks2026,AnthropicFLT2026}.
+These projects demonstrate both the scale agents can now reach and the review
+burden that follows: their formal artifacts are too large for any one person to
+read, understand, and check end to end without substantial collective effort.
+
+This opportunity is exciting, but proof production alone does not give us formal
+mathematics that a community can trust and reuse. This paper examines the limits
+of current success claims and the responsibilities that follow for the
+community.
+\section{Semantic Gap: What Did We Formalize?}\label{sec:semantic-gap}
+
+ \textit{Are we proving the intended theorem?}
+
+Lean's kernel can reliably check an enormous number of formal inference steps,
+but it does so only relative to the definitions and assumptions it is given.
+We still have to verify that the symbols and statements carry the meanings we intend.
+
+For example, suppose a hypothetical library defines { {10}{12} IsPrime(p)} to mean
+that \(p\) is prime in the usual sense and \(p>3\). It can then correctly prove
+that every { {10}{12} IsPrime} is congruent to \(1\) or \(5\) modulo \(6\). A reader
+who interprets the name as ordinary primality overlooks the counterexamples
+\(2\) and \(3\). And this misunderstanding can propagate silently in the ocean
+of lean codes. While this is just a toy example, in a large network of formal
+libraries, similar restrictions can be harder to notice and can affect much
+less familiar mathematical objects.
+
+A naive response is to inspect every symbol in each statement one cares about.
+But as one cares about more statements and more of their proofs, the burden
+grows rapidly. Eventually one relies on libraries too large to read end to end;
+even a complete semantic review of one version would not remove the need to
+review later updates.
+
+Recent large public releases of AI-generated mathematical
+results make this scaling problem immediate: even when many arguments are
+accompanied by Lean formalizations, readers cannot reasonably be expected to
+independently reconstruct every definition, dependency, and intended scope
+\cite{OpenAIMathRelease2026}.
+\section{Versioning: Maintaining Trust}\label{sec:versioning}
+
+ \textit{Can meaning survive independent updates?}
+
+Reviewing one version of a library does not settle whether later versions still
+express the intended mathematics. An update may change definitions, theorem
+statements, or dependencies, including those used by downstream projects. So the
+users have to rely on trusted maintainers to review these changes and explain
+their consequences; they cannot continually re-audit the entire ecosystem
+themselves. An error correction requires more than a successful rebuild:
+downstream users must know which results it affects.
+
+This problem is familiar in software engineering but easy for mathematicians
+to underestimate. A library may appear stable as a mathematical object, yet its
+code and interfaces are embedded in an evolving dependency graph. Our
+case in Section~\ref{sec:moonshine-case} provides a concrete example
+involving incompatible Lean and Mathlib versions.
+
+When a widely used and trusted library releases a new version, projects that
+depend on it face a choice: upgrade or remain pinned to an older release. Neither
+choice is costless.
+
+\begin{list}{itemize}
+\item Upgrading can require compatibility repairs and new bridge proofs.
+ Moreover, a large upstream change can impose a costly review burden on
+ downstream projects. Their maintainers must determine not only whether their
+ code still compiles, but whether the changed definitions and interfaces
+ preserve the meanings on which their own claims depend.
+\item Remaining pinned carries a different cost: If the newer release corrects
+ an error, downstream artifacts that stay on the old version do not
+ automatically inherit the trust claim. Even when this poses no immediate
+ danger, it creates a growing burden of explanation: the project's trust claim
+ may gradually erode, and catching up becomes increasingly difficult once
+ versions have diverged too far.
+\end{list}
+
+Versioning concerns not only which definitions and dependencies a result uses,
+\textbf{but also whether a community can still trust their mathematical meaning
+ as those versions change}. Successful checks by Lean's kernel alone cannot
+settle this issue, because they do not establish that the formal statements
+express the intended mathematics. Therefore maintaining that trust across
+updates takes continuing work. Maintainers need enough expertise and reputation
+to review changes, explain their mathematical consequences, and take
+responsibility for the versions they support.
+\section{Moonshine: A Case Study}\label{sec:moonshine-case}
+
+The Moonshine Conjecture begins with an unexpected
+connection between the \(j\)-invariant, which classifies complex elliptic
+curves (equivalently, complex tori), and the Monster, the largest sporadic
+finite simple group. Moonshine has several formulations and extensions. In
+this paper we formalize one of its most famous and illuminating
+statements:
+\begin{statement}{theorem}
+The vertex operator algebra \(V^\natural\) has graded character
+\(j(\tau)-744\), and its full automorphism group is isomorphic to the Monster.
+\end{statement}
+This explains in particular the famous equation:
+
+\begin{display}196884 = 196883 + 1.\end{display}
+
+Frenkel, Lepowsky, and Meurman constructed \(V^\natural\), giving this
+correspondence an algebraic foundation. Building on their work, Borcherds
+proved the Conway--Norton moonshine conjecture in 1992 using methods inspired
+by string theory, an achievement recognized by a Fields Medal in 1998
+\cite{GannonMoonshine2004,QuantaMoonshine2015}.
+
+Formalizing this result required connecting two large
+formal worlds: the VOA repository \cite{VOARepo2026} and AxiomMath's CFSG
+repository \cite{CFSGRepo2026}\nlprepcontent{7b22626f6479223a20224d6f7374206f6620746865206865617679206c696674696e672077617320646f6e6520696e2074686573652074776f207265706f7369746f726965732e222c20226b696e64223a2022666f6f746e6f7465222c20226f6666736574223a20393930362c2022726177223a20225c5c666f6f746e6f74657b4d6f7374206f6620746865206865617679206c696674696e672077617320646f6e6520696e2074686573652074776f207265706f7369746f726965732e7d222c2022736f757263655f7374616765223a2022657870616e6465645f626f6479222c2022737461747573223a20227265616479222c202276657273696f6e223a20317d}. Our
+formalization \cite{MoonshineMinimal2026} proves the following
+theorem\nlprepcontent{7b22626f6479223a2022447572696e67207468652077726974696e67206f6620746869732070617065722c2074686520564f41207265706f7369746f72792072656c65617365645c6e76312e30362c20696e646570656e64656e746c7920666f726d616c697a696e672074686520726573756c7420646973706c61796564206865726520616e642061207175616c697461746976655c6e436f6e7761792d2d4e6f72746f6e2073746174656d656e74205c5c636974657b564f415265706f313036323032367d2e20546865206c61747465722070726f766573207468617420656163685c6e4d634b61792d2d54686f6d70736f6e207365726965732073617469736669657320656967687420616e616c7974696320636f6e646974696f6e7320646566696e696e672061206e6f726d616c697a65645c6e48617570746d6f64756c2e20436861707465727e3136206f66207468656972206163636f6d70616e79696e672074657874626f6f6b2070726f76657320746865206571756976616c656e63655c6e776974682074686520757375616c2067656f6d657472696320646566696e6974696f6e206f6e2070617065723b2074686973206571756976616c656e6365206973206e6f745c6e666f726d616c697a656420696e204c65616e2e5c6e54686520666f726d616c2073746174656d656e74206173736572747320746861745c6e7375697461626c652067726f7570732065786973743b20697420646f6573206e6f74206964656e74696679207468656d2077697468207468652067726f757073207370656369666965642062795c6e436f6e77617920616e64204e6f72746f6e20666f722065616368204d6f6e7374657220636f6e6a756761637920636c6173732c206f722065737461626c6973682074686520707265736372696265645c6e72656c6174696f6e206265747765656e206c6576656c20616e6420656c656d656e74206f726465722e222c20226b696e64223a2022666f6f746e6f7465222c20226f6666736574223a2031303035332c2022726177223a20225c5c666f6f746e6f74657b447572696e67207468652077726974696e67206f6620746869732070617065722c2074686520564f41207265706f7369746f72792072656c65617365645c6e76312e30362c20696e646570656e64656e746c7920666f726d616c697a696e672074686520726573756c7420646973706c61796564206865726520616e642061207175616c697461746976655c6e436f6e7761792d2d4e6f72746f6e2073746174656d656e74205c5c636974657b564f415265706f313036323032367d2e20546865206c61747465722070726f766573207468617420656163685c6e4d634b61792d2d54686f6d70736f6e207365726965732073617469736669657320656967687420616e616c7974696320636f6e646974696f6e7320646566696e696e672061206e6f726d616c697a65645c6e48617570746d6f64756c2e20436861707465727e3136206f66207468656972206163636f6d70616e79696e672074657874626f6f6b2070726f76657320746865206571756976616c656e63655c6e776974682074686520757375616c2067656f6d657472696320646566696e6974696f6e206f6e2070617065723b2074686973206571756976616c656e6365206973206e6f745c6e666f726d616c697a656420696e204c65616e2e5c6e54686520666f726d616c2073746174656d656e74206173736572747320746861745c6e7375697461626c652067726f7570732065786973743b20697420646f6573206e6f74206964656e74696679207468656d2077697468207468652067726f757073207370656369666965642062795c6e436f6e77617920616e64204e6f72746f6e20666f722065616368204d6f6e7374657220636f6e6a756761637920636c6173732c206f722065737461626c6973682074686520707265736372696265645c6e72656c6174696f6e206265747765656e206c6576656c20616e6420656c656d656e74206f726465722e7d222c2022736f757263655f7374616765223a2022657870616e6465645f626f6479222c2022737461747573223a20227265616479222c202276657273696f6e223a20317d}:
+
+\begin{lstlisting}[style=leanCode]
+theorem moonshineConjecture :
+ ∃ e : VOA.Aut Vnat ≃* MonsterGroup,
+ char Vnat = fun τ => VOA.jInvariant τ - 744
+\end{lstlisting}
+
+\subsection*{Semantic Gap: What Did We Formalize?}
+
+At first sight, this looks like a faithful translation of the mathematical
+statement. But what, exactly, do its symbols mean? What is { {10}{12} Vnat}?
+What is { {10}{12} jInvariant}, and is it defined as the
+intended \(j\)-function in the mathematical literature? What is { {10}{12} VOA.Aut};
+does it use the usual notion of a VOA automorphism, and does each automorphism
+respect the conformal vector? What is { {10}{12} MonsterGroup}, and does it denote
+the intended Monster group\nlprepcontent{7b22626f6479223a2022546865204c65616e20666f726d616c697a6174696f6e206f66204665726d61742773204c6173745c6e5468656f72656d205c5c636974657b416e7468726f706963464c54323032367d20697320612075736566756c20636f6e74726173742e204974732073746174656d656e74206f6e6c795c6e696e766f6c76657320706f73697469766520696e7465676572732c206164646974696f6e2c20657175616c6974792c20616e64206578706f6e656e74696174696f6e2c20616c6c206f662077686963685c6e63616e20626520696e7370656374656420717569636b6c792e222c20226b696e64223a2022666f6f746e6f7465222c20226f6666736574223a2031313538332c2022726177223a20225c5c666f6f746e6f74657b546865204c65616e20666f726d616c697a6174696f6e206f66204665726d61742773204c6173745c6e5468656f72656d205c5c636974657b416e7468726f706963464c54323032367d20697320612075736566756c20636f6e74726173742e204974732073746174656d656e74206f6e6c795c6e696e766f6c76657320706f73697469766520696e7465676572732c206164646974696f6e2c20657175616c6974792c20616e64206578706f6e656e74696174696f6e2c20616c6c206f662077686963685c6e63616e20626520696e7370656374656420717569636b6c792e7d222c2022736f757263655f7374616765223a2022657870616e6465645f626f6479222c2022737461747573223a20227265616479222c202276657273696f6e223a20317d}?
+
+Indeed, these symbols come from the VOA repository and the CFSG repository. One
+must inspect those repositories to check their meanings. But their dependency
+graphs are too large to inspect quickly. Once one also wants to understand the
+proof and its intermediate lemmas, the same questions arise for the terms
+appearing there. The burden
+of semantic checking can quickly grow.
+
+\subsection*{Building a Bridge Between Repositories}
+
+To finalize our formalization of the
+Moonshine Conjecture, we had to connect the relevant VOA and CFSG results.
+This required a careful bridge between the two repositories. But the CFSG
+repository was developed against newer Lean and Mathlib versions than those
+used by the VOA repository, so we first migrated the VOA development to
+compatible dependency versions. Only after that could we construct the
+required bridge.
+
+The two repositories represented one of the key objects (the Griess algebra)
+by different Lean objects, using different coordinates, bases,
+quotient types, and representatives. We had to construct and verify a
+coordinate equivalence, prove that it preserved the product and bilinear form,
+and transport the relevant generated-subgroup statement across it.
+
+\subsection*{Versioning: Maintaining Trust}
+
+We could resolve these issues in our project. Our concern is how they will
+scale as more independently maintained repositories are connected:
+
+\begin{list}{enumerate}
+\item[1.] Different repositories may use different versions of Lean, Mathlib,
+ and shared libraries. Connecting them can require migrations and
+ renewed semantic review. (A successful kernel check is not enough:
+ maintainers must also check that the migrated definitions and
+ statements preserve the intended mathematical meaning.) As more
+ repositories are linked, a change in one dependency can create work
+ across several projects.
+\item[2.] Our proof uses a pinned fork of the VOA repository. Lean's kernel
+ checks the proof against that fork, but this does not settle who will
+ maintain it, follow upstream changes, or review the versions that
+ later users rely on.
+\end{list}
+
+A platform that brings together mathematical repositories must also check the
+meaning of the connections between them. Different formal objects may
+represent the same mathematical structure, but proving an isomorphism between
+them does not by itself establish that the bridge expresses the intended
+mathematical identification. Its meaning depends on the objects being
+connected and on what downstream results require it to preserve. That
+interpretation must also survive changes on either side.
+\section{Conclusions: What Remains After Proof Abundance}\label{sec:repo-obligations}
+
+The Moonshine Conjecture has been formalized. So what? Why do we still feel
+that there are gaps everywhere, and that there are endlessly many gaps to
+fill?
+
+These are not gaps in the Lean proof itself. They are all the things that
+remain hard to know after the proof compiles: whether the definitions mean what
+we think they mean, whether an intermediate lemma is using the right object,
+whether a bridge really connects the two mathematical structures that it claims
+to connect, and whether any of this remains true after the surrounding
+repositories change. Once someone points to one of these questions, it may be
+possible to check. The problem is that there are too many of them, spread
+across too many definitions, lemmas, repositories, and versions.
+
+This leaves us with the following lessons for building durable, reusable, and
+trusted public mathematical repositories in the agentic era.
+
+\subsection{The Bottleneck Is the Maintainer, Not the Prover}\label{sec:semantic-maintainers}
+
+We now have more proofs, and proofs are becoming cheap. What is the next
+bottleneck? As we have argued, whether semantic work has been done well cannot
+itself be cheaply checked or reproduced by every later user. We are therefore
+pushed back toward a familiar trust model: each repository will need a trusted
+group of maintainers, and the community will have to trust that they have done
+the hard work of guarding its semantics. As we explained in Section~\ref{sec:versioning},
+this is not a once-and-for-all task. It requires ongoing work. This also
+challenges the view that the answer is simply to collect large numbers of
+contributions. A quick inspection reveals quality problems in some (if not many) existing
+repositories. If repositories with high quality
+standards already require sustained expert maintenance, it is unclear what a
+community can responsibly do with artifacts produced without it.
+
+There may be platforms
+that collect and curate trusted combinations, but they will not make the
+underlying work disappear: updates, forks, and new bridges can introduce new
+semantic review obligations.
+
+\subsection{A Version Bump Is Not a Semantic Repair}\label{sec:semantic-versioning}
+
+ =10000
+Versioning invites a false but tempting picture: find a problem, bump a
+dependency, repair the errors reported by Lean, release a new version, and move on. For
+a small and isolated bug, this may be enough. Whether it is enough depends on
+the scope of the change. Each
+correction can change definitions, interfaces, or bridges, and can therefore
+change what downstream results are really using.
+No package manager or successful build can
+decide whether these changes still preserve the mathematical meaning that users
+relied on. Maintainers earn trust not by keeping proofs accepted by Lean's kernel, but by
+doing the harder work of understanding these changes, explaining their
+consequences, and deciding what their community should still stand behind.
+
+\subsection{Reliable Reuse Comes Before Public Mathematics}\label{sec:tao-horizon}
+
+Terence Tao has articulated a larger and attractive vision: formal mathematics
+should not merely certify proofs, but become something that people can
+navigate, explain, learn from, and build with \cite{Tao2026}. We share this
+ambition. Before a formal artifact can serve as trusted public mathematics, it must first
+be something that a community can reliably reuse: its meanings must be
+understood well enough, and its versions maintained carefully enough, that
+later readers have something stable to explain, teach, or extend.
+
+\section*{Acknowledgements}
+
+We thank Fedor Popov, Adam Topaz, and Terry Gannon for discussions.
+{ {8}{10}
+
+}

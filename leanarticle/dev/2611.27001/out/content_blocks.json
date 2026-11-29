@@ -1,0 +1,87 @@
+[
+  {
+    "body": "University of Alberta. \\href{mailto:guu@ualberta.ca}{guu@ualberta.ca}",
+    "kind": "footnote",
+    "offset": 177,
+    "raw": "\\footnote{University of Alberta. \\href{mailto:guu@ualberta.ca}{guu@ualberta.ca}}",
+    "source_stage": "expanded_body",
+    "status": "parsed",
+    "version": 1,
+    "id": "content1",
+    "anchor_ref": "REF1",
+    "anchor_sids": [
+      "s3"
+    ],
+    "sentence_ids": [
+      "s131",
+      "s132"
+    ],
+    "parent_units": [
+      "prose#3"
+    ]
+  },
+  {
+    "body": "Most of the heavy lifting was done in these two repositories.",
+    "kind": "footnote",
+    "offset": 9906,
+    "raw": "\\footnote{Most of the heavy lifting was done in these two repositories.}",
+    "source_stage": "expanded_body",
+    "status": "parsed",
+    "version": 1,
+    "id": "content2",
+    "anchor_ref": "REF2",
+    "anchor_sids": [
+      "s70"
+    ],
+    "sentence_ids": [
+      "s133"
+    ],
+    "parent_units": [
+      "prose#33"
+    ]
+  },
+  {
+    "body": "During the writing of this paper, the VOA repository released\nv1.06, independently formalizing the result displayed here and a qualitative\nConway--Norton statement \\cite{VOARepo1062026}. The latter proves that each\nMcKay--Thompson series satisfies eight analytic conditions defining a normalized\nHauptmodul. Chapter~16 of their accompanying textbook proves the equivalence\nwith the usual geometric definition on paper; this equivalence is not\nformalized in Lean.\nThe formal statement asserts that\nsuitable groups exist; it does not identify them with the groups specified by\nConway and Norton for each Monster conjugacy class, or establish the prescribed\nrelation between level and element order.",
+    "kind": "footnote",
+    "offset": 10053,
+    "raw": "\\footnote{During the writing of this paper, the VOA repository released\nv1.06, independently formalizing the result displayed here and a qualitative\nConway--Norton statement \\cite{VOARepo1062026}. The latter proves that each\nMcKay--Thompson series satisfies eight analytic conditions defining a normalized\nHauptmodul. Chapter~16 of their accompanying textbook proves the equivalence\nwith the usual geometric definition on paper; this equivalence is not\nformalized in Lean.\nThe formal statement asserts that\nsuitable groups exist; it does not identify them with the groups specified by\nConway and Norton for each Monster conjugacy class, or establish the prescribed\nrelation between level and element order.}",
+    "source_stage": "expanded_body",
+    "status": "parsed",
+    "version": 1,
+    "id": "content3",
+    "anchor_ref": "REF3",
+    "anchor_sids": [
+      "s71"
+    ],
+    "sentence_ids": [
+      "s134",
+      "s135",
+      "s136",
+      "s137"
+    ],
+    "parent_units": [
+      "prose#33"
+    ]
+  },
+  {
+    "body": "The Lean formalization of Fermat's Last\nTheorem \\cite{AnthropicFLT2026} is a useful contrast. Its statement only\ninvolves positive integers, addition, equality, and exponentiation, all of which\ncan be inspected quickly.",
+    "kind": "footnote",
+    "offset": 11583,
+    "raw": "\\footnote{The Lean formalization of Fermat's Last\nTheorem \\cite{AnthropicFLT2026} is a useful contrast. Its statement only\ninvolves positive integers, addition, equality, and exponentiation, all of which\ncan be inspected quickly.}",
+    "source_stage": "expanded_body",
+    "status": "parsed",
+    "version": 1,
+    "id": "content4",
+    "anchor_ref": "REF4",
+    "anchor_sids": [
+      "s78"
+    ],
+    "sentence_ids": [
+      "s138",
+      "s139"
+    ],
+    "parent_units": [
+      "prose#35"
+    ]
+  }
+]

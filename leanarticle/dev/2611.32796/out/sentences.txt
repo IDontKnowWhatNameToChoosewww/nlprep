@@ -1,0 +1,458 @@
+We present and analyse an unfitted space-time discontinuous Galerkin (DG) method of arbitrary order for convection-diffusion problems on moving domains in up to three space dimensions.
+The method is discontinuous in space and time and uses upwind fluxes, so that convection is stabilised without additional terms and a Ghost penalty is needed only in the vicinity of the moving boundary.
+We prove inf-sup stability in a problem-specific norm, which in addition to the coercive part controls the time derivative in the diffusion-dominated regime and the material derivative in the convection-dominated regime.
+From this we derive a priori error estimates of high order in space and time for both regimes, including vanishing diffusion.
+Numerical experiments confirm the convergence rates and the robustness with respect to the diffusion coefficient.
+moving domains, unfitted FEM, space-time FEM, higher order FEM, transport problems, discontinuous Galerkin, convection-diffusion, convection robustness
+65M60, 65M85, 65D30
+Partial differential equations (PDEs) on moving domains arise in many applications throughout the natural sciences and engineering, for instance in the transport of dissolved species or surfactants in two-phase flows REF8.
+Fitted discretisations require the mesh to follow the domain, by mesh deformation or remeshing, which becomes difficult for large deformations or topology changes.
+Geometrically unfitted finite element methods avoid this: the computational mesh is fixed and independent of the geometry, which is described separately, for instance by a level set function REF9; see REF10 for overviews.
+For unfitted methods on moving domains, the set of active degrees of freedom changes from one time step to the next, so that a method of lines is not directly applicable.
+Two structurally different approaches have been established.
+Eulerian time stepping schemes combine finite differences in time with a discrete extension of the solution to a neighbourhood of the current domain REF11.
+Space-time formulations discretise the problem variationally on the space-time domain REF12; they need no such extension, allow for arbitrary order in space and time, and remain applicable in the limit of pure transport REF13.
+We follow the second approach.
+Within space-time formulations, a further choice is whether the discrete functions are continuous or discontinuous, in time and in space.
+In time, both options have been studied computationally REF14, and the numerical analysis has so far been developed for the discontinuous one, combined with continuous functions in space REF15.
+For this combination, the size of the diffusion coefficient has turned out to matter: the diffusion-dominated regime REF16 and the transport limit REF17 have been analysed separately, and with different stabilisations.
+Discontinuous functions in space lead to discontinuous Galerkin (DG) methods, for which upwind fluxes are an established means to treat convection robustly REF18.
+In this paper we combine the two: the discrete functions are discontinuous in both time and space.
+The guiding idea is a uniform treatment of the two kinds of discontinuities: a DG discretisation in time amounts to an upwind flux across the time levels, and combining it with upwind fluxes across the spatial facets yields the upwind DG method for the space-time transport operator MATH1, supplemented by a symmetric interior penalty term for the diffusion.
+Convection is thus stabilised by a single mechanism, and the Ghost penalty stabilisation REF19, which is common in unfitted methods, is only needed to control small cuts at the moving boundary.
+The uniformity carries over to the analysis: inf-sup stability is obtained by one argument for the diffusion-dominated and the convection-dominated regime, in which only the test function differs, the time derivative in the former and the material derivative in the latter.
+The resulting a priori error bounds are of high order in space and time in both regimes.
+In the diffusion-dominated regime they are optimal in a norm that contains the diffusion-weighted MATH2 seminorm, as for the continuous-in-space method REF20.
+In the convection-dominated regime they are of order MATH3 in the MATH4 norm and of order MATH5 for the material derivative, with constants independent of the diffusion coefficient, as is typical for upwind DG methods REF21 and as obtained in REF22 for pure transport.
+The analysis assumes that the integrals on the cut space-time domains are evaluated exactly.
+For the practical realisation by an isoparametric mapping and the analysis of the resulting geometry errors for continuous-in-space methods we refer to REF23.
+The works closest to the present one stem from the space-time cut finite element method of REF24, which is continuous in space and discontinuous in time and has been extended to high order with discrete mass conservation in REF25.
+A method of the same type, based on cell aggregation instead of a Ghost penalty, is analysed for the diffusion problem in REF26, where it is remarked that discontinuous functions in space can be treated as well.
+Discontinuous functions in both space and time on a cut mesh have been used in REF27 for linear advection with a moving interface in one space dimension, where conservation and stability of the method are shown.
+Both ingredients of our method have counterparts in settings without cut elements in time.
+On stationary cut meshes, symmetric interior penalty DG methods REF28 and upwind DG methods REF29 have been analysed with Ghost penalty stabilisation; for hyperbolic problems with explicit time stepping, small cut cells are treated by Ghost penalties on macro-elements REF30 or by the domain-of-dependence stabilisation REF31.
+On fitted meshes that move with the domain, space-time DG methods that are discontinuous in space and time have been analysed for advection-diffusion problems in REF32 and, in hybridised form, in REF33, the latter for the advection-dominated regime.
+In comparison to these works, we consider convection-diffusion problems on moving domains with an unfitted mesh in up to three space dimensions and provide an a priori error analysis in both regimes.
+Beyond the scalar model problem considered here, the fully discontinuous setting is of interest as a starting point for problems for which DG discretisations are a standard choice, such as hyperbolic systems and nonlinear conservation laws on moving domains, where local conservation and upwind-type numerical fluxes play a central role.
+These extensions are left for future work.
+The remainder of the paper is structured as follows.
+In REF34 we introduce the model problem.
+REF35 introduces the unfitted space-time DG method including the Ghost penalty stabilisation.
+The stability analysis, which distinguishes a diffusion dominated and a convection dominated regime, is carried out in REF36, and the a priori error analysis in REF37.
+Numerical examples are presented in REF38.
+We consider the convection-diffusion equation on a moving domain MATH6, MATH7, which is smooth and bounded for all MATH8, MATH9: Find MATH10 such that
+MATH11.
+Here, MATH12 is an unknown scalar field, e.g. a chemical concentration, MATH13 is the constant diffusion coefficient (which is allowed to vanish), MATH14 is a source term, MATH15 are the initial data and MATH16 is a given convection velocity.
+We assume that MATH17 is given on a fixed background domain MATH18, MATH19, with MATH20, is divergence-free, MATH21, and governs the motion of the domain: the normal velocity MATH22 of the boundary satisfies MATH23, where MATH24 denotes the outer unit normal of MATH25.
+Together with REF39, the boundary condition REF40 ensures that there is no flux across the moving boundary.
+In the case of vanishing diffusion, MATH26, the problem is complete without a boundary condition, as the domain moves with the same velocity MATH27 as the concentration field.
+With the background domain MATH28 from REF41, which contains MATH29 for all MATH30, let MATH31 be a level set function describing the moving domain, MATH32.
+The space-time domain is MATH33.
+Let MATH34 be a shape-regular and quasi-uniform simplicial mesh of MATH35, i.e. consisting of intervals, triangles or tetrahedra for MATH36, with mesh size MATH37, MATH38, and set of facets MATH39.
+The time interval MATH40 is divided into uniform steps of size MATH41 with MATH42, MATH43, MATH44, MATH45.
+The tensor product of MATH46 with a time interval yields the space-time mesh MATH47 of the time slab MATH48, consisting of the space-time prisms MATH49, and MATH50.
+In the discretisation only the space-time elements that contribute to the space-time domain MATH51 are used.
+With the physical part of each time slab, MATH52, we define the active space-time triangulation and the corresponding (staircase) domain slab by slab as MATH53, and globally as MATH54 and MATH55.
+On each time slab we define the set of active facets as those that intersect MATH56 and the corresponding space-time facets, MATH57, and MATH58 and MATH59 as the respective unions over all time slabs.
+Finally, we set MATH60, MATH61, for the physical domain at the time levels.
+With the spatial and temporal polynomial orders MATH62 and MATH63 we define the spatial DG space and the fully discontinuous space-time spaces on the background mesh, MATH64.
+The discrete spaces of the method are their restrictions to the active elements, MATH65.
+Note that discrete functions in MATH66 are allowed to be discontinuous across the time slab boundaries.
+With MATH67 we denote the MATH68 inner product on a domain MATH69 and with MATH70 the corresponding norm.
+For sets of elements and facets, inner products are understood as sums.
+On each time slab we define MATH71 and MATH72, and for the space-time facets within each time slab MATH73 and MATH74.
+Omitting the index MATH75 denotes the sum over all time slabs, e.g. MATH76 or MATH77.
+For the union of all space-time facets, i.e. the spatial facets within the time slabs and the time slab boundaries, we use the notation MATH78 and MATH79 (the time slab boundaries MATH80 are physical domains already).
+The final time level MATH81, on which no (upwind) jump is defined, is excluded here and will always be treated separately.
+With MATH82 we denote the spatial part of a boundary.
+All bilinear forms of the discretisation below are formulated on the physical domain and the physical parts of the facets, i.e. on MATH83 and MATH84, whereas the full elements MATH85 and facets MATH86 only enter through the Ghost penalty stabilisation and in the analysis.
+We define MATH87 as the space-time velocity and MATH88 as the space-time gradient so that the material derivative also reads as MATH89.
+On and across space-time facets, i.e. spatial facets and time slab boundaries we will introduce further notation for the upcoming DG operators.
+On each space-time facet we define the unit space-time normal MATH90 so that MATH91.
+The spatial facet normals will accordingly be defined so that MATH92.
+Note that this means that the normal always points in the direction of the spatial velocity on spatial facets and in positive time direction on time slab boundaries.
+We then define the space-time downwind and upwind values, their jump and average as MATH93.
+Note that the orientation of MATH94 is defined pointwise, so that on a spatial facet MATH95 the upwind side may change in space and time.
+To be precise, fix an orientation MATH96 of MATH97, pointing from MATH98 to MATH99, and set MATH100 where MATH101 and MATH102 where MATH103; then MATH104 (so that where the normal velocity vanishes, the fixed orientation is used) and, with the fixed-orientation jump MATH105, we have MATH106, in particular MATH107 pointwise.
+The latter will be used in the analysis whenever an operator acting in time (and hence not commuting with the pointwise orientation) is applied to a jump.
+We use a symmetric interior penalty discretisation for the (spatial) diffusion and upwind fluxes for the space-time convection, i.e. for the convective and the time derivative alike.
+We first formulate the problem with global bilinear and linear forms MATH108, MATH109, which is the form used in the analysis, and extract the corresponding time stepping formulation in REF42 below.
+We divide the bilinear form MATH110 into several contributions, each of which is the sum of its slab-wise counterparts, MATH111, MATH112, where we set MATH113 (i.e. MATH114) on MATH115 and denote MATH116 as the interior penalty parameter.
+Note that with the convention MATH117, MATH118 pointing from the upwind to the downwind side, the consistency terms in MATH119 carry a positive sign, cf. the proof of REF43 below.
+Here, MATH120 and MATH121 are the volume and facet parts of the space-time convection (the material derivative), and MATH122 and MATH123 those of the spatial diffusion.
+The Ghost penalty stabilisation bilinear form MATH124 is defined in REF44 below with the same slab-wise structure.
+Note that we can also rewrite MATH125 and MATH126 in a more direct way in the sense of space-time operators: MATH127.
+This illustrates that the upwind mechanism to handle the convection in space is the same as the transfer of information in the time stepping scheme.
+The right-hand side MATH128 is given as MATH129.
+The discretisation is complemented by a Ghost penalty stabilisation bilinear form.
+We use a space-time version of the direct Ghost penalty as in REF45.
+It operates on interior facets of the background mesh.
+Fix any such MATH130 and let MATH131 be the two elements such that MATH132.
+We denote the union of those elements as the facet patch MATH133.
+On this facet patch, we define a (volumetric) jump operator for elementwise polynomials as MATH134, where MATH135 denotes the canonical polynomial extension (in space).
+In the pure transport case REF46 the Ghost penalty acts on all facets between active elements, as it also serves as the stabilisation of the convection (in the spirit of continuous interior penalty methods).
+Here, the upwind fluxes take over this role and the Ghost penalty is only needed to handle the cut elements.
+Accordingly, the stabilisation operates only on the facets of the cut region within one time slab, i.e. on facets between active elements of which at least one is not contained in the physical space-time domain, MATH136.
+Note that an element with MATH137 is not necessarily cut at a fixed time, but may also be an element that is swept by the moving boundary during the time slab.
+We assume throughout that MATH138 has a positive distance to MATH139, so that all active facets are interior facets, and we split the active facets into the stabilised ones and the remaining interior facets, MATH140, where the last property holds as both elements adjacent to MATH141 are contained in MATH142.
+In other words, every active facet that is cut by the lateral boundary of MATH143 within the time slab is stabilised, whereas the interior facets are not.
+Correspondingly, we write MATH144 and MATH145 for the union over all time slabs of the space-time facets MATH146 with MATH147 and MATH148, respectively, so that MATH149 and MATH150.
+Based on this notation, we define the stabilisation bilinear forms MATH151, where MATH152 denotes a scalar valued stabilisation parameter.
+The scaling MATH153 combines the scaling MATH154 that is typical for the diffusion operator, cf. REF47, with the scaling MATH155 that has been used for the pure transport problem in REF48.
+Note that MATH156 is - up to the constant MATH157 - the natural scaling of the bilinear form MATH158 itself w.r.t. MATH159.
+Here and in the following MATH160.
+We can now pose the discrete problem: Find MATH161 such that for all MATH162 MATH163.
+By partial integration (in space and time) one can also formulate the convective part of MATH164 in a mass conserving form: testing with MATH165 on one time slab yields MATH166 for the discrete solution (with MATH167 read as MATH168 on MATH169).
+We will make use of this form in the analysis, see REF49, as it is the key for the symmetric testing.
+As we consider exact geometry handling in this paper, the two forms coincide.
+For discrete geometries this is no longer the case, see REF50 for the resulting (consistency) errors.
+As discrete functions are discontinuous across the time slab boundaries and all bilinear forms are sums of slab-wise contributions, the only coupling between the time slabs in REF51 is through the temporal upwind term MATH170 in MATH171, in which MATH172 is the trace of the solution on the previous time slab.
+Testing REF52 with functions MATH173 (extended by zero to the other time slabs) hence shows that it is equivalent to the following time stepping scheme: Set MATH174 and for MATH175 find MATH176 such that for all MATH177 MATH178, where MATH179 with the convention MATH180 on MATH181 in MATH182 (as for MATH183 above), i.e. the upwind value from the previous time slab is moved to the right hand side, and MATH184 denotes the trace of MATH185 on MATH186 for MATH187.
+The solution of REF53 is then given by MATH188.
+Note that the active mesh changes from one time slab to the next; MATH189 is only needed on MATH190, which is covered by both MATH191 and MATH192.
+As part of the a priori error analysis we treat the stability in this section.
+The stability analysis splits into two steps: First, in a coercivity-based approach we obtain control on a (semi-)norm by symmetric testing, i.e. by testing with (a temporally weighted version of) MATH193 itself.
+However, especially in the case of vanishing diffusion this semi-norm is too weak to obtain reasonable error bounds.
+Hence, in a second step we consider testing with a properly scaled derivative as usual in the analysis of upwind DG methods, cf. REF54 for the space-time context.
+This yields control in a stronger, but discrete, norm.
+Combining both test functions yields inf-sup stability.
+Throughout, we write MATH194 (MATH195) to indicate inequalities up to a constant independent of MATH196, MATH197, MATH198, MATH199, or the location of the cut within elements, and MATH200 if MATH201 and MATH202.
+Constants may depend on the shape regularity of MATH203, the polynomial degrees MATH204, the final time MATH205, the weighting parameter MATH206 introduced in REF55, the interior penalty parameter MATH207, the Ghost penalty parameter MATH208 and the constants in REF56 below.
+Moreover, we assume MATH209 throughout, which allows us to bound powers of MATH210 by lower powers; this is no restriction if MATH211 and a mild one otherwise.
+Likewise, we assume MATH212 throughout (which holds as MATH213 is bounded), so that powers of MATH214 can be bounded by lower powers.
+To keep the presentation readable, we tacitly assume MATH215 in the sense that we do not track the dependence of constants on MATH216; we do, however, keep track of the dependence on MATH217, as the regime MATH218 is of particular interest.
+We will frequently make use of the following standard discrete inequalities for MATH219, MATH220, MATH221:
+MATH222, and for MATH223, MATH224 denoting the traces at MATH225 and MATH226, respectively, MATH227.
+Note that all these inequalities are formulated on the full (uncut) space-time prisms MATH228 and facets MATH229.
+The role of the Ghost penalty stabilisation is to transfer control from the physical domain MATH230 to the full active mesh region MATH231 so that the inequalities become applicable.
+Moreover, the spatial inequalities in REF57 and REF58 only use that MATH232 is a polynomial on MATH233 for each MATH234; they hence also hold for functions that are piecewise polynomial in space without being polynomial in time, such as MATH235 and MATH236 for MATH237 and MATH238.
+In the stability analysis we distinguish two regimes, which differ in the derivative that is controlled in the discrete norm and in the assumptions on the relation between MATH239, MATH240 and the problem parameters MATH241 and MATH242:
+Case D (diffusion dominated) We choose MATH243 and assume MATH244.
+Case C (convection dominated) We choose MATH245 and assume MATH246.
+No assumption on MATH247 is made; in particular MATH248 is allowed.
+The first assumption in REF59 is the (inverse CFL-type) assumption that has also been used in REF60 for MATH249; the second one states that the convection does not dominate the problem on the scale of one time step.
+The assumption REF61 is the one of REF62 and expresses that space and time are refined simultaneously.
+In both cases, the Ghost penalty scaling satisfies MATH250, which is the property that is needed to control temporal derivatives in the Ghost penalty norm.
+Moreover, in Case D the assumptions REF63 imply MATH251, so that MATH252 in this case.
+The two regimes are sketched in REF64.
+REF1
+The discrete inequalities facilitated by the Ghost penalty rely on the following assumption which expresses that every active element can be reached from an element with a sufficiently large intersection with the physical domain by a chain of a bounded number of stabilised facets.
+For each MATH253 and each active element MATH254 there is an element MATH255 with MATH256 such that MATH257 and MATH258 are connected by a path of at most MATH259 facets in MATH260, with MATH261 independent of MATH262, MATH263 and MATH264.
+Moreover, each element MATH265 is the end of at most MATH266 such paths with MATH267 independent of MATH268, MATH269 and MATH270.
+This assumption is standard in the analysis of Ghost penalty methods, cf. REF66; in the space-time setting it has been discussed in detail in REF67 and REF68 (for the case of discrete geometries), see also REF69.
+With the choice REF65, the constant MATH271 is essentially the number of element layers that are swept by the boundary MATH272 within one time slab, i.e. MATH273, where MATH274 denotes the maximal normal velocity of the boundary.
+Hence, REF70 is a CFL-type condition on the motion of the boundary, MATH275, and not on the velocity in the interior of the domain.
+In Case C it is implied by REF71.
+In Case D it is an additional restriction only for fast moving boundaries; for a stationary or slowly moving boundary the space-time anisotropy MATH276 allowed by REF72 is not affected.
+Note that the restriction of MATH277 to the cut region in REF73 is no restriction for the assumption: Elements with MATH278 satisfy it trivially (with MATH279), and for the remaining elements the paths can be chosen within the cut region, where all facets are stabilised.
+The analysis below only uses REF74 and the fact that all cut active facets are stabilised, so that all results remain valid for any larger set of stabilised facets MATH280 for which REF75 holds, e.g. all facets between active elements as in REF76.
+For stabilisation strategies for boundaries that sweep many element layers within one time slab we refer to REF77, REF78.
+In Case C the test function will involve the discrete material derivative.
+As MATH281 in general, we replace MATH282 by an approximation MATH283 which is - on each active prism MATH284 - affine in space and constant in time, e.g. the nodal interpolation of MATH285.
+Then MATH286 for MATH287 and MATH288, for all facet patches MATH289, where the first estimate uses MATH290 from REF79 (recall that MATH291 is only used in Case C), the second estimate is the MATH292-stability of the nodal interpolation and the last estimate follows from the fact that both functions are first order approximations of MATH293 on MATH294.
+We define the discrete directional derivative MATH295.
+Finally, we denote by MATH296 the MATH297-orthogonal projection onto MATH298, applied pointwise in space, i.e. for MATH299, MATH300 and MATH301 for all MATH302.
+MATH303 is MATH304-stable, commutes with spatial operations such as MATH305, the fixed-orientation facet jump MATH306 and the Ghost penalty jump MATH307 (but not with the upwind jump MATH308, whose orientation may change in time; as MATH309 pointwise, all norm estimates for MATH310 below are obtained via MATH311), and for MATH312, MATH313 we have MATH314.
+We will need the following superapproximation result for products of a discrete function with a smooth function MATH315, which is known as the discrete commutator property, cf. REF80.
+Exploiting the tensor-product structure of the active prisms, it can be applied for a fixed point in space on the respective time element, cf. REF81.
+Let MATH316 and MATH317.
+Then for MATH318, and MATH319 in REF82, MATH320, where the last inequality is the inverse inequality REF83 and MATH321.
+For the proof we refer to REF84.
+For MATH322 the right hand side bound MATH323, which is all we use below, follows directly from MATH324.
+As the estimates are obtained pointwise in space, they hold with the norms over MATH325 replaced on both sides by norms over MATH326 for any set MATH327 on which MATH328 is a polynomial in time.
+In particular, this applies on the full facets MATH329 to the facet jump with a fixed orientation, MATH330, and on the facet patches MATH331 to the Ghost penalty jump MATH332; both are polynomials in time and commute with MATH333 and MATH334.
+As MATH335 pointwise, we obtain for the facet jump and the Ghost penalty jump
+MATH336.
+We introduce the following discretisation related norms
+MATH337.
+The norm MATH338 will be controlled by symmetric testing, cf. REF85.
+It consists of the space-time upwind (semi-)norm MATH339, the interior penalty norm of the diffusion and the MATH340 norm, which is obtained by testing with a temporally weighted version of MATH341; MATH342 adds the control of the Ghost penalty.
+As MATH343 no longer controls any derivative of MATH344 for MATH345, the norm MATH346 adds the directional derivative MATH347, i.e. MATH348 in Case D and the material derivative MATH349 in Case C.
+This control is obtained in REF86.
+For the continuity estimate, cf. REF87, we will need the following stronger norm MATH350, which is well-defined for MATH351.
+Note that only the upwind traces MATH352 enter; in the interpolation estimates of REF88 we will simply bound them by the direction-independent quantities involving both one-sided traces MATH353.
+The numerical analysis relies on discrete inequalities, which in the cut case are facilitated by the Ghost penalty stabilisation REF90.
+As it relates to the time-dependent direct Ghost penalty, in the works REF91 such discrete inequalities were established.
+We recall them here in our notation.
+All of them rely on REF89.
+It holds for every MATH354, MATH355, MATH356.
+We refer the reader to REF92 and note that in contrast to these works no scaling in MATH357 is contained in MATH358 here.
+The key observation is that for a facet patch MATH359 and a polynomial MATH360 on MATH361 we have MATH362 and MATH363 if MATH364, by norm equivalences for polynomials (the latter being a norm equivalence between a subset of comparable measure and the full prism, cf. REF94).
+Following the paths of REF93 yields the claim.
+For any MATH365, MATH366, it holds MATH367.
+For any MATH368, MATH369, it holds MATH370.
+Both lemmas follow from the respective discrete trace and inverse inequalities on the full prisms, REF95 and REF96, summation over all active elements and an application of REF97.
+For REF98 we note that MATH371 is covered by the active elements of MATH372.
+For any MATH373, it holds MATH374.
+As MATH375 commutes with MATH376 and MATH377, we have MATH378 and MATH379 on each MATH380, where MATH381 is a polynomial.
+The inverse inequalities REF99 yield the claim.
+A new ingredient of the DG-in-space setting is that the Ghost penalty also controls the DG jumps across the full stabilised facets MATH382, MATH383, which is not the case for the jump terms MATH384 that appear in the bilinear form.
+On the interior facets MATH385 no such control is available, but none is needed either, as MATH386 there, cf. REF100.
+For any MATH387 it holds MATH388.
+Let MATH389 be a stabilised active facet.
+As MATH390 on MATH391, we have MATH392, where MATH393 is a polynomial on MATH394.
+The discrete trace inequality REF101 yields MATH395.
+Summation over all stabilised facets and time slabs yields the claim.
+Next, we collect the properties of the discrete directional derivative MATH396, cf. REF102.
+For any MATH397 it holds (in both cases) MATH398, where in Case D the last term in REF103 can be dropped.
+In Case D, MATH399 by definition and REF104, REF105 are the inverse inequalities REF106 and REF107.
+In Case C, REF108 follows from MATH400 and REF109.
+For REF110 we use REF111, REF112 and the CFL-type condition MATH401 from REF113: MATH402 and MATH403.
+For REF114 we note that the polynomial extension of a product is the product of the extensions, so that on MATH404, MATH405, MATH406.
+The first term is bounded by MATH407 by REF115, the second one by MATH408 by REF116 and the stability of the polynomial extension on shape regular patches.
+Together with REF117 for the MATH409 part and summation over the facets (each element belongs to a bounded number of patches) this yields REF118.
+The following consequence is the central estimate for the derivative test function MATH410 in the inf-sup analysis.
+For any MATH411 it holds (in both cases) MATH412.
+We start with the first term.
+By REF119, REF120 and REF121 MATH413.
+By REF122, MATH414.
+Further, by the inverse inequality REF123 on the full prisms, REF124, REF125 and MATH415, MATH416.
+The difference term vanishes in Case D, and in Case C we have MATH417 as before.
+For the Ghost penalty term we have by REF126 MATH418, where the second term only arises in Case C, cf. REF127.
+By the definition of MATH419, REF128 applied to MATH420, REF129 and REF130, MATH421, where for the second term we used MATH422 by REF131 and the CFL-type condition of Case C, and MATH423 for the first term.
+Finally, REF132 follows from REF133, REF134 applied to MATH424 and REF135: MATH425.
+Note that REF136, in particular MATH426, will be used repeatedly below.
+It is the reason for the scaling MATH427 in MATH428.
+We close this section with two estimates for DG jumps that do not rely on the Ghost penalty on the interior facets.
+The first one shows that jumps weighted with MATH429 (rather than with MATH430 as in MATH431) are always controlled by other quantities.
+For any MATH432 that is a piecewise polynomial in space on the active mesh, i.e. MATH433 for all MATH434 (in particular for MATH435 and for MATH436 with MATH437), it holds MATH438.
+In Case D we have MATH439 by REF137.
+In Case C, the discrete trace inequality REF138 in space (applied pointwise in time) gives MATH440 for every active facet, and MATH441 by the CFL-type condition REF139.
+The second one is the jump estimate for the derivative test function MATH442.
+On the stabilised facets it follows from the Ghost penalty, on the interior facets we exploit that MATH443 is a tensor-product domain.
+For any MATH444 and MATH445 it holds (in both cases) MATH446.
+By REF140 the second term is bounded by the first one in Case D and by MATH447 in Case C, cf. REF141.
+For the first term we split MATH448.
+On the stabilised facets, REF142 and REF143 yield MATH449.
+Now let MATH450 be an interior facet.
+Then MATH451, so that MATH452 is controlled by MATH453, and MATH454 is a polynomial in time on the tensor-product domain MATH455.
+In Case D we have MATH456 (as MATH457 commutes with MATH458) and the inverse inequality in time, applied for each fixed MATH459, yields MATH460.
+In Case C, MATH461, where the first part is treated as in Case D.
+For the second part, the trace inequality REF144 applied to both sides of MATH462, REF145 and the CFL-type condition REF146 give MATH463.
+Summation over the interior facets and time slabs (each element belongs to a bounded number of facet patches) and REF147 yield MATH464.
+In this section, we investigate the contribution from considering MATH465 and MATH466, MATH467, in the stability argument.
+We start with the partial integration identity for the convective part, which is the discrete analogue of the fact that the material derivative is skew-symmetric for a divergence free convection field and a domain that moves with the flow.
+For all MATH468 with MATH469 for every active prism MATH470 (in particular for MATH471 and for MATH472 with MATH473 and MATH474) it holds MATH475, with the convention MATH476 on MATH477.
+In particular, the right hand side does not involve derivatives of MATH478, and MATH479.
+We apply partial integration in space-time on each cut space-time prism MATH480, MATH481, and use MATH482: MATH483, with MATH484 the outer unit normal.
+The boundary MATH485 consists of parts of the lateral boundary of MATH486, where MATH487 as the domain moves with the velocity MATH488, cf. REF148, the top and bottom parts MATH489 and MATH490, where MATH491, and parts of the spatial facets MATH492.
+Summing over all elements, each interior facet appears twice, with MATH493 from the upwind element (with values MATH494) and MATH495 from the downwind element (with values MATH496).
+Hence, MATH497.
+Adding MATH498 and using MATH499 pointwise on the spatial facets and on MATH500, we obtain MATH501.
+Summation over MATH502 and rearranging MATH503 (recall MATH504 on MATH505) yields REF149.
+For REF150 we add the definition and REF151 for MATH506 and use MATH507 pointwise on MATH508 (on MATH509 this reads MATH510).
+For the diffusive part we have the following standard interior penalty coercivity result, which we state in a slightly more general, temporally weighted form.
+Let MATH511, MATH512, with MATH513 for MATH514.
+There is MATH515 depending on MATH516, MATH517, the shape regularity, the polynomial degrees and the constants in REF152 such that for all MATH518 and all MATH519 there holds MATH520.
+As MATH521 depends on MATH522 only, it commutes with all spatial operations, MATH523, MATH524, so that MATH525.
+With Cauchy-Schwarz and Young's inequality with MATH526 the mixed term is bounded by MATH527.
+For the first term, we set MATH528 and MATH529 and apply, slab by slab, the discrete trace inequality REF153, REF154 applied to MATH530 and REF155: MATH531.
+As MATH532 enters the Ghost penalty as a positive weight in the time integral, MATH533, so that MATH534 by the definition of MATH535.
+Choosing MATH536 and MATH537 yields the claim: the gradient term keeps the factor MATH538, the jump term the factor MATH539, and the Ghost penalty term has the factor MATH540.
+For the weights MATH541 and MATH542 with MATH543 used below, we have MATH544.
+From now on, we assume MATH545, where MATH546 is chosen for MATH547.
+Combining the two previous lemmas yields the following result for the symmetric testing.
+For all MATH548, it holds MATH549.
+Apply REF156 and REF157 with MATH550.
+Unlike in the continuous-in-space case REF158, the Ghost penalty is thus needed already for coercivity, namely to bound the normal derivatives in the interior penalty consistency terms on cut elements.
+The estimate REF159 does not yield control on the MATH551-norm of MATH552 (as MATH553).
+To obtain this control we follow REF160 and test with a discrete version of MATH554 for some fixed MATH555.
+In order to keep the dependence on the final time transparent we will keep MATH556 as a parameter in the following; the natural choice is MATH557 (or MATH558).
+Let MATH559 with MATH560 and MATH561 for MATH562.
+There are constants MATH563, MATH564, independent of MATH565, MATH566, MATH567, such that for all MATH568 MATH569.
+We split MATH570 with MATH571 and MATH572.
+Main part: By REF161 applied to MATH573, noting MATH574 and MATH575, and adding the definition of MATH576 we obtain as in the proof of REF162 MATH577.
+Moreover, by REF163 and MATH578 (as MATH579 acts pointwise in time, MATH580, so that the weight enters the Ghost penalty as a positive weight in the time integral), MATH581.
+Remainder: We collect the properties of MATH582 that follow from REF164 and REF165 (applied to MATH583, MATH584, MATH585 and MATH586, as MATH587 commutes with these spatial operations, and MATH588 pointwise), the inverse inequality REF166 and the trace inequalities REF167 (in space; MATH589 is a polynomial in space) and REF168 (in time): MATH590.
+Here, the constants depend on MATH591 through MATH592.
+Moreover, as the first estimate in REF169 holds facet by facet, we may split MATH593, apply REF170 on the stabilised facets and use MATH594 on the interior facets to obtain MATH595.
+We now estimate the five contributions to MATH596.
+For the volume convection term we obtain with Young's inequality (with weight MATH597) and REF171 MATH598, where MATH599 in Case C and MATH600 in Case D by REF172.
+For the upwind terms we obtain with REF173 MATH601, and MATH602 in Case C by the CFL-type condition.
+In Case D we estimate instead, using MATH603, MATH604.
+In both cases we arrive at MATH605.
+For the diffusion terms we have with REF174, REF175, the trace inequality REF176 and REF177 (applied to MATH606 and to MATH607) MATH608.
+Collecting the estimates for the main part and the remainder yields the claim with MATH609.
+To obtain control in the stronger norm MATH610 we consider the test function MATH611, cf. REF178.
+In Case D this is the (scaled) time derivative as in REF179, in Case C the (scaled) discrete material derivative as in REF180.
+There is a constant MATH612, independent of MATH613, MATH614 and MATH615, such that for all MATH616 (in both cases) MATH617.
+With MATH618, we treat the five contributions MATH619, MATH620, MATH621, MATH622 and MATH623 of MATH624 separately, bounding each of them by its own constant MATH625, MATH626, MATH627, MATH628, MATH629, independent of MATH630, MATH631, MATH632 and MATH633, where MATH634 is chosen at the end.
+Throughout, we use MATH635 from REF181 and MATH636 from REF182.
+(C): By definition of MATH637 and MATH638, Cauchy-Schwarz and Young's inequality MATH639.
+In Case C the last term vanishes and MATH640 by REF183 and the proof of REF184.
+In Case D the second term vanishes and MATH641 by REF185.
+Hence, in both cases MATH642.
+(U): By Cauchy-Schwarz and the definition of MATH643, MATH644.
+In both cases, REF186 (first inequality) gives MATH645.
+In Case C, REF187 and the CFL-type condition moreover give MATH646.
+In Case D no CFL-type condition is available; here we apply the above splitting only to the contributions on MATH647 and bound the facet contribution directly, using MATH648 and MATH649, MATH650.
+With REF188 we obtain in both cases MATH651.
+(A): With Cauchy-Schwarz, Young's inequality and REF189, MATH652.
+(N): We apply Cauchy-Schwarz to each of the three contributions of MATH653, MATH654.
+The arising factors are bounded as follows: By REF190 and REF191, MATH655 and similarly MATH656.
+By REF192, MATH657.
+Finally, MATH658.
+Hence, MATH659 and MATH660, so that, using MATH661 for MATH662, MATH663.
+(J): By Cauchy-Schwarz, Young's inequality and REF193, MATH664.
+Putting it all together: Summing the five bounds, using MATH665 and MATH666, cf. REF194, we obtain MATH667 with MATH668, where we may assume MATH669 (enlarging MATH670 if necessary).
+Choosing MATH671 yields the claim with MATH672.
+In the stability proof, we will exploit the compatibility of the MATH673 norms between a function MATH674 and the specially tailored test functions.
+For all MATH675 it holds MATH676, where the constant in the second estimate depends on MATH677.
+We bound the summands of the squared norms individually.
+For MATH678, the inverse inequalities REF195 and, in Case C, the CFL-type condition yield MATH679, where the term with MATH680 is absent in Case D, and MATH681.
+The temporal traces in MATH682 are bounded by MATH683 by REF196, the spatial jumps in MATH684 and in MATH685 by REF197, and MATH686, MATH687 and MATH688 by REF198.
+For MATH689 with, as in the proof of REF199, MATH690 and MATH691, the norms of MATH692 are bounded by those of MATH693, where MATH694.
+For MATH695, the estimates REF200, REF201 and REF202 bound the MATH696, trace, diffusion and Ghost penalty parts by MATH697.
+The spatial part of MATH698 is bounded by REF203: in Case D by MATH699 and in Case C by MATH700.
+For the derivative term, MATH701, and in Case C additionally MATH702 by the CFL-type condition.
+Finally, MATH703 by REF204 and REF205.
+We are now in the position to prove the main stability result.
+Let the assumptions of REF206 hold (Case D or Case C), MATH704, and let MATH705 be sufficiently small, i.e. MATH706 with MATH707 depending on MATH708, MATH709 and the constants of REF207, but not on MATH710 or MATH711.
+Then, the bilinear form MATH712 is inf-sup stable on MATH713 w.r.t. the norm MATH714, i.e. there is MATH715 such that for all MATH716 there exists MATH717 with MATH718.
+In particular, MATH719 for MATH720, and with MATH721 we have MATH722, i.e.
+MATH723.
+MATH724 depends on MATH725 and MATH726 through MATH727, but is independent of MATH728, MATH729 and MATH730.
+In particular, the discrete problem REF208 has a unique solution MATH731.
+Fix MATH732 and set MATH733 with MATH734.
+By REF209 and REF210 MATH735 for MATH736, where MATH737 is needed for REF211 and the second restriction ensures MATH738.
+By REF212, MATH739, which is the first estimate in REF213 with MATH740.
+Now recall that MATH741 is a norm on MATH742 (note that MATH743 is a norm on MATH744 by REF214).
+Hence, for MATH745 the second estimate in REF215 gives MATH746, so that MATH747, and combining both estimates yields REF216.
+Unique solvability follows as MATH748 is finite dimensional.
+In Case D, the weighting with MATH749 and the MATH750 contribution in MATH751 could be avoided by using the supremiser MATH752; MATH753 control then has to be recovered separately, cf. REF217.
+In Case C, the terms stemming from the approximation MATH754 of MATH755 cannot be absorbed without MATH756 control, so that the weighting is essential, cf. REF218.
+For a unified presentation we use the weighted test function in both cases.
+For all MATH757 and MATH758 it holds MATH759.
+The second claim is Cauchy-Schwarz.
+For the first claim we write the convective part in the form of REF219 and apply Cauchy-Schwarz to each term: MATH760.
+By Cauchy-Schwarz in MATH761, the temporal terms are bounded by MATH762.
+In Case C, MATH763 and MATH764, so that MATH765.
+In Case D, we use MATH766 and MATH767, cf. REF220, in MATH768.
+In both cases all factors involving MATH769 are bounded by MATH770 and all factors involving MATH771 by MATH772.
+For the diffusive part we have MATH773, where MATH774 by REF221 and REF222.
+This is the only place where the Ghost penalty part of MATH775 is needed.
+Let MATH776 be the solution of REF223.
+Then, for all MATH777 it holds MATH778.
+As MATH779 is continuous in time and across spatial facets, all jump terms of MATH780 vanish, except for the term on MATH781 where MATH782 by convention.
+Hence, MATH783, and MATH784.
+Elementwise partial integration in space on MATH785 yields, with the outer normal MATH786 of the element MATH787 and MATH788 the outer normal of MATH789, MATH790, where MATH791 denotes the lateral boundary of MATH792, as for each interior facet the upwind element has outer normal MATH793 (with trace MATH794) and the downwind element has outer normal MATH795 (with trace MATH796), so that MATH797.
+The boundary term vanishes due to REF224 (and is absent for MATH798).
+Hence, MATH799 by REF225 and REF226.
+Combining stability, continuity and consistency in the usual way for nonconforming methods, cf. e.g. REF227, we obtain the following Strang-type result.
+Let the assumptions of REF228 hold, let MATH800 be the solution of REF229 and MATH801 the solution of REF230.
+Then, MATH802.
+Fix MATH803 and set MATH804.
+By REF231 and REF232, MATH805 for all MATH806.
+Hence, by REF233 and REF234 MATH807.
+The triangle inequality MATH808 and MATH809 yield the claim.
+It remains to bound the right hand side of REF235 for a suitable choice MATH810.
+As the active mesh region MATH811 is larger than the physical domain, we need an extension of the solution.
+We use the degree-independent Sobolev extension operator of REF236 (in space-time), and assume the following regularity.
+The solution MATH812 of REF237 admits an extension MATH813, MATH814, with MATH815 for the regularity index MATH816, MATH817, cf. REF238 below.
+To distinguish spatial and temporal regularity one could use MATH818-anisotropic Sobolev spaces as in REF239.
+For ease of presentation we assume maximal regularity when compared to the discrete orders.
+As interpolation operator we choose MATH819, the tensor product of a spatial and a temporal interpolation, where MATH820 denotes the interpolation into MATH821 on each time slab (acting pointwise in space, e.g. the MATH822-projection MATH823) and MATH824 the elementwise MATH825-projection into MATH826 (acting pointwise in time), restricted to the active elements.
+We assume MATH827 (for MATH828 the estimates involving the spatial Hessian below have to be modified).
+By construction MATH829, and the following estimates are standard, cf. REF240, REF241: For MATH830 as in REF242, and with MATH831,
+MATH832, and, for the spatial facet jumps and the Ghost penalty jumps, exploiting that MATH833 is continuous in space, MATH834.
+Here MATH835 denotes the spatial Hessian.
+For the second order term in REF243 we use the splitting MATH836: the first part is a standard spatial interpolation error, and for the second part the inverse inequality, the local MATH837-stability of the MATH838-projection on shape regular elements and MATH839 give MATH840.
+For REF244 we refer to the proof of REF245: on each facet patch MATH841, the two polynomials MATH842, MATH843, and their extensions MATH844 are both approximations of MATH845 of order MATH846 in MATH847, so that MATH848 by the MATH849-stability of MATH850 (applied to the spatial derivatives).
+For the facet jumps we write MATH851 as in the proof of REF246 and apply the trace inequality REF247 to this polynomial.
+Let MATH852 satisfy REF248 and MATH853.
+Then, under the assumptions of Case D, MATH854, and under the assumptions of Case C, MATH855.
+Let MATH856 and note that MATH857 only involves MATH858 on MATH859 and the physical parts of the facets, so that we may bound all terms by the respective norms on MATH860.
+We abbreviate MATH861 and go through the summands of MATH862, cf. REF249, REF250.
+Volume terms: By REF251, MATH863.
+By REF252, REF253, MATH864, where the last two terms only appear in Case C and are bounded by MATH865 and MATH866 there, by MATH867.
+By REF254 and REF255, MATH868.
+Trace terms: By REF256, REF257 and REF258, we have MATH869, which bounds the temporal parts of MATH870 and MATH871.
+For the spatial facet terms we have by REF259 and REF260 MATH872.
+Ghost penalty term: By REF261 and the definition of MATH873, MATH874.
+Collecting the terms: In Case D we use MATH875, MATH876 and MATH877 (so that MATH878 and MATH879), which yields MATH880.
+In Case C we use MATH881 together with MATH882 (so that MATH883) and MATH884, cf. REF262, so that all terms are bounded by MATH885.
+Note that the diffusion-weighted temporal error MATH886 cannot be dropped in general: it is dominated by MATH887 only if MATH888, and (in Case C) by MATH889 if MATH890.
+Let the assumptions of REF263 and REF264 hold, MATH891, let MATH892 be the solution of REF265 and MATH893 the solution of REF266.
+Then, in Case D (diffusion dominated, REF267), MATH894, and in Case C (convection dominated, REF268), with MATH895, MATH896.
+In particular, if MATH897 in Case C, we have MATH898, and if MATH899 (e.g. MATH900) in Case D, we have MATH901.
+Combine REF269 with MATH902 and REF270.
+In Case D, the bound REF271 coincides (for MATH903, where MATH904) with the one obtained in REF272 for the continuous-in-space method (with exact geometry handling) and is optimal in the norm MATH905, which contains the diffusion-scaled MATH906-type seminorm MATH907, the MATH908 norm and the upwind jumps.
+In Case C, the bound REF273 coincides with the one obtained in REF274 for the transport problem (MATH909) and is the typical estimate for upwind DG methods for convection dominated problems, cf. REF275: it is of order MATH910 in the MATH911 norm, which is half an order suboptimal, but optimal for the material derivative error MATH912, i.e. MATH913.
+The bound is robust in the sense that all constants in Case C are independent of MATH914; the restriction MATH915 is only needed to simplify the rate to MATH916.
+For MATH917 under REF276, the assumptions of Case D hold as well, and REF277 is the sharper bound, as it does not contain the contribution MATH918 of the spatial upwind jumps.
+We finally note that by virtue of the problem specific norm the following bounds follow directly from REF278.
+Under the assumptions of REF279, in Case C with MATH919, MATH920, and in Case D MATH921.
+\colorlet numexk6Set1-H
+In this section we illustrate the performance of the unfitted space-time DG method and compare it with its continuous-in-space counterpart.
+All experiments are implemented in ngsxfem REF280, with equal polynomial orders in space and time, MATH922, and the parameters MATH923 and MATH924.
+Unlike the analyses of the continuous-in-space methods in REF281, the analysis in this paper assumes exact geometry handling.
+In the computations we realise this approximately by the same construction as in these works, the space-time isoparametric mapping MATH925 of order MATH926 in space and time from REF282, for which the geometry error is of the same asymptotic order as the discretisation error; high-order quadrature on implicitly defined domains as in REF283 would be an alternative.
+The upwind fluxes then involve the velocity relative to the mesh deformation, MATH927.
+The linear systems on each time slab are solved with the sparse direct solver pardiso (Intel MKL), on the finest level in REF284 with MUMPS REF285 on 16 MPI processes via PETSc REF286.
+The scripts and the data underlying the figures and tables of this section are available at https://github.com/fabianheimann/st_dgdg_release.
+As a reference we use the method with the same DG-in-time discretisation, geometry handling and Ghost penalty scaling MATH928, but continuous finite elements of order MATH929 in space and the Ghost penalty acting on all facets between active elements, as in REF288, where it also stabilises the convection in the spirit of continuous interior penalty methods.
+We denote it by CG.
+For comparison in REF287, we also consider the variant CG MATH930, in which, as for the DG method, the Ghost penalty acts only on the facets of cut elements.
+It stabilises the cut configurations, but not the convection, cf.REF289.
+We use the kite geometry from REF290: a circle that is deformed by a shear flow into a kite-shaped domain, MATH931, MATH932, in the background domain MATH933.
+As MATH934 transports MATH935, the domain moves with MATH936 as assumed in REF291.
+On refinement level MATH937 we use unstructured simplicial meshes with MATH938 and MATH939, i.e.space and time are refined simultaneously and REF292 holds.
+The data MATH940, MATH941 are chosen such that MATH942, MATH943, is the exact solution.
+REF293 illustrates the space-time domain, the active space-time mesh and the facets with Ghost penalty on the coarsest level.
+We report the errors MATH944 and the broken MATH945 seminorm error MATH946 (volume contributions only).
+REF2
+REF294 shows the errors of the DG method under refinement.
+For MATH947 and MATH948, we observe the optimal orders MATH949 in the MATH950 norm and MATH951 in the broken MATH952 seminorm, the latter as predicted by REF295 (Case D).
+For MATH953, the material derivative error converges with order MATH954, as predicted by REF296 (Case C), and the MATH955 error with order MATH956, half an order better than the bound.
+For MATH957 the coarsest levels are not yet in the asymptotic regime, so that the observed orders on the available levels are higher.
+REF297 shows the errors on the fixed level MATH958 for MATH959 from MATH960 down to MATH961 and MATH962.
+The errors of the DG method change by at most a factor of about two over the whole range of MATH963.
+The errors of the variant CG MATH964, which does not stabilise the convection, increase once convection dominates, whereas the CG method remains robust for MATH965, but is for MATH966 less accurate than the DG method by a factor of up to four.
+Hence, the DG method is uniformly accurate over the whole range of MATH967 with one fixed set of parameters.
+As known for the continuous-in-space method REF298, the Ghost penalty parameter can be chosen from a wide range: for MATH968 and MATH969 we observe optimal convergence for both MATH970 and MATH971, with errors on the finest level within a factor of about four (not shown).
+For the interior penalty, we found MATH972 to be sufficient, with practically identical errors up to MATH973 (not shown).
+On the same mesh, the DG method has more active degrees of freedom than the CG method, asymptotically by the factor MATH974 for simplicial meshes in 2D.
+We observe these ratios (not shown), from about MATH975 for MATH976 down to MATH977 for MATH978, and practically the same ones for the numbers of non-zero entries of the system matrices.
+Hence, the relative overhead of the DG method decreases for higher polynomial degree.
+REF3
+REF4
+The method and its implementation carry over to three space dimensions without changes.
+To demonstrate this, REF299 shows the errors of the DG method for a moving sphere: MATH979, MATH980, MATH981, MATH982, in the background domain MATH983, with MATH984, MATH985 and the exact solution MATH986, MATH987.
+For MATH988, the observed orders on the coarser levels exceed MATH989; the best approximation of MATH990 on these meshes shows the same pre-asymptotic behaviour, and on the finest level the orders drop to values between MATH991 and MATH992.
+For corresponding computations with continuous-in-space methods we refer to REF300 (MATH993) and REF301 (MATH994).
+REF5
+Upwind DG methods are known to perform particularly well for convection dominated problems with steep, barely resolved layers, where they keep spurious oscillations small and local to the layer, cf.e.g.REF302.
+To examine this in the unfitted space-time setting, we keep the kite geometry and the velocity field MATH995 from REF303 and choose MATH996, MATH997 and MATH998, MATH999, so that the exact solution MATH1000 is a ring-shaped layer of width MATH1001 which is transported by MATH1002.
+REF304 compares the DG and the CG method for MATH1003 and MATH1004 at equal numbers of degrees of freedom: the DG method is used on level MATH1005, where MATH1006 is comparable to the layer width, and the CG method on a finer mesh, MATH1007 with MATH1008 time steps, so that these agree up to MATH1009.
+With MATH1010 as before, the CG solution shows over- and undershoots of size MATH1011 next to the layer, about MATH1012 times larger than those of the DG solution, and its MATH1013 error at final time is larger by a factor of about three.
+A smaller Ghost penalty parameter, MATH1014, brings the MATH1015 error of the CG method close to that of the DG method, but increases its over- and undershoots and its error away from the layer by a further factor of MATH1016 to MATH1017.
+A larger parameter, MATH1018, in turn smears the layer and yields a larger MATH1019 error, by a factor of about three compared to MATH1020.
+Hence, for the CG method the choice of MATH1021 is a compromise between the accuracy in the layer and the suppression of spurious oscillations, whereas the DG method yields a small and localised error without such a trade-off.
+REF6
+The authors were supported by the Swedish Research Council under grant no. 2021-06594 while in residence at Institut Mittag-Leffler in Djursholm, Sweden during the fall semester of 2025, whilst conceptualising the method.
+FH acknowledges support by EPSRC under grant EP/X042650/1.
+The authors conceptualised the method in autumn 2025 and developed a draft analysis without AI assistance.
+Later, the completion of this proof scaffolding was executed by Anthropic Claude Fable, which also contributed as a coding assistant to the section on numerical examples under close supervision of the authors.
+Later, OpenAI ChatGPT Astra and Claude Opus were used for reviewing.
+The authors manually reviewed the analysis with particular attention to the most novel core estimates regarding the upwind in space terms in the inf-sup stability argument, and take full responsibility for all parts of analysis and numerical examples.
+Finally, Claude Fable was used to formalise the analysis of REF305 in Lean 4 with Mathlib (folder StDgdg of the repository https://github.com/fabianheimann/st_dgdg_release).
+There, the stability, well-posedness and a priori error results are derived from an explicit list of discrete inequalities and identities (Setting.lean), and these derivations are checked by the Lean kernel.
+The list itself is assumed; within Lean it is verified only for three model problems: an ordinary differential equation, and a stationary and a moving unfitted interval with piecewise linear functions.
+The authors have checked that the assumptions and main theorems in Lean match those of the paper.
+REF7
+Admissible MATH1022 regimes for MATH1023, MATH1024 (constants set to one).
+Blue: Case D REF306, MATH1025.
+Orange: Case C REF307, MATH1026, any MATH1027.
+Dashed: lower bound on MATH1028 from REF308.
+Dash-dotted: boundary CFL condition of REF309 for MATH1029, which excludes the cross-hatched part.
+Kite example on the coarsest level MATH1030 (MATH1031, MATH1032 time slabs; time axis scaled).
+(a) Space-time domain MATH1033 over the background mesh, with the time levels MATH1034 and the slab MATH1035, MATH1036, highlighted.
+(b), (c) Active prisms of this slab under the isoparametric mapping MATH1037 (MATH1038, true scale) and the space-time facets MATH1039 with Ghost penalty (orange): MATH1040 for DG and CG MATH1041, cf.REF310, and all facets between active elements for CG.
+DG method under simultaneous refinement in space and time.
+Top: MATH1042, MATH1043, MATH1044 error at final time (left, dotted: MATH1045) and broken MATH1046 seminorm error (right, dotted: MATH1047).
+Bottom: MATH1048, MATH1049, MATH1050 error at final time (left, dotted: MATH1051) and material derivative error (right, dotted: MATH1052).
+Dependence on the diffusion coefficient on the fixed level MATH1053: MATH1054 error at final time of the DG method, the CG method (Ghost penalty on all facets) and the variant CG MATH1055 (Ghost penalty on the facets of cut elements only) for MATH1056; all panels span two decades.
+For MATH1057 and MATH1058, the observed order of CG MATH1059 under refinement drops to two.
+DG method in three space dimensions (moving sphere): active degrees of freedom per time slab, MATH1060 error at final time and observed order (eoc) for MATH1061 and MATH1062.
+Steep layer, MATH1063, MATH1064, MATH1065, along the line MATH1066 at final time, for equal numbers of degrees of freedom (DG: level MATH1067; CG: MATH1068, MATH1069 time steps): discrete solutions, zoomed to the plateau MATH1070 (left; the layers are at MATH1071 and MATH1072, where MATH1073 rises to MATH1074), and pointwise errors (right, same legend).
+CG is shown for MATH1075 (dashed) and MATH1076 (dotted).
