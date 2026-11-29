@@ -1,0 +1,96 @@
+{
+ "rows": 14,
+ "filled": 14,
+ "yes": 0,
+ "partial": 13,
+ "no": 1,
+ "precision_yes": 0.0,
+ "precision_yes_partial": 0.929,
+ "unfilled": [],
+ "problems": [
+  {
+   "decl": "descent_odd",
+   "target": "thm:mod4",
+   "human_ok": "partial",
+   "note": "在已知奇数阶折叠的前提下，两侧整除指数相差一级，对应定理 1.5 式 (5) 的奇数阶情形。"
+  },
+  {
+   "decl": "mod_four_odd_iff",
+   "target": "thm:mod4",
+   "human_ok": "partial",
+   "note": "给出奇数阶时模 4 同余与折叠条件、半阶模 2 同余之间的充要关系，未覆盖偶数阶及式 (5)。"
+  },
+  {
+   "decl": "mod_four_even_iff",
+   "target": "thm:mod4",
+   "human_ok": "partial",
+   "note": "给出偶数阶时模 4 同余的充要条件，其中半阶对的末个对角元还原为零，未覆盖奇数阶及式 (5)。"
+  },
+  {
+   "decl": "nil_odd_iff",
+   "target": "thm:main",
+   "human_ok": "partial",
+   "note": "给出定理 1.1 的奇数阶递推判据，未给出偶数阶递推或折叠表示的唯一性。"
+  },
+  {
+   "decl": "nil_even_iff",
+   "target": "thm:main",
+   "human_ok": "partial",
+   "note": "给出定理 1.1 的偶数阶递推判据，要求还原后的半阶对幂零，未给出奇数阶递推或表示的唯一性。"
+  },
+  {
+   "decl": "nil_of_congr",
+   "target": "cor:power",
+   "human_ok": "partial",
+   "note": "仅对应推论 1.6(i) 的充分条件，未涉及 (ii) 的模数最优性及 (iii) 在幂零对集合为空时的最大赋值。"
+  },
+  {
+   "decl": "isNilpotent_iff_folded",
+   "target": "thm:main",
+   "human_ok": "partial",
+   "note": "以矩阵形式刻画幂零性与关联对可由折叠生成的等价关系，未陈述定理 1.1 的原像和符号唯一性。"
+  },
+  {
+   "decl": "nilPairs_one",
+   "target": "thm:main",
+   "human_ok": "partial",
+   "note": "恰好给出定理 1.1 的一阶初值，即唯一的幂零对为 ([0], [])。"
+  },
+  {
+   "decl": "nilPairs_nonempty_iff",
+   "target": "cor:sizes",
+   "human_ok": "partial",
+   "note": "给出推论 1.2 中集合非空的等价区间判据，未给出非空时的元素个数。"
+  },
+  {
+   "decl": "nilPairs_ncard",
+   "target": "cor:sizes",
+   "human_ok": "partial",
+   "note": "在已知集合非空的条件下给出推论 1.2 的基数公式，未判定哪些阶数使集合非空。"
+  },
+  {
+   "decl": "folded_iff",
+   "target": "thm:main",
+   "human_ok": "partial",
+   "note": "刻画可由折叠生成的对恰为特征多项式等于相应单项式的合法对，未陈述每一步折叠表示的唯一性。"
+  },
+  {
+   "decl": "InC",
+   "target": "thm:mod4",
+   "human_ok": "no",
+   "note": "仅定义定理 1.5 的假设中所用的合法对集合，声明中没有模 4 同余与折叠之间的结论。"
+  },
+  {
+   "decl": "rigid_odd",
+   "target": "thm:mod4",
+   "human_ok": "partial",
+   "note": "只给出定理 1.5 奇数阶的必要性方向，即由模 4 同余推出折叠条件及半阶模 2 同余。"
+  },
+  {
+   "decl": "rigid_even",
+   "target": "thm:mod4",
+   "human_ok": "partial",
+   "note": "只给出定理 1.5 偶数阶的必要性方向，即由模 4 同余推出折叠条件及还原后的半阶模 2 同余。"
+  }
+ ]
+}
