@@ -1,0 +1,20 @@
+name = "WhitneyFlow"
+version = "0.1.0"
+keywords = ["math", "lagrangian", "self-shrinker", "hamiltonian-gradient-flow"]
+defaultTargets = ["WhitneyFlow"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+# The explicit self-shrinkers of ../Whitney as solutions of the flow, via the short-time theory of ../CWFlow.
+[[require]]
+name = "CWFlow"
+path = "../CWFlow"
+
+[[require]]
+name = "Whitney"
+path = "../Whitney"
+
+[[lean_lib]]
+name = "WhitneyFlow"

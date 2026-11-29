@@ -1,0 +1,215 @@
+\usepackage{lipsum}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{graphicx}
+\usepackage[caption=false]{subfig}
+\usepackage{epstopdf}
+\usepackage{algorithmic}
+\ifpdf
+  \DeclareGraphicsExtensions{.eps,.pdf,.png,.jpg}
+\else
+  \DeclareGraphicsExtensions{.eps}
+\fi
+
+\usepackage[normalem]{ulem}
+\providecommand{\removed}[1]{{\color{purple}\sout{#1}}}
+
+\providecommand{\creflastconjunction}{, and~}
+
+\newsiamremark{remark}{Remark}
+\crefname{remark}{Remark}{Remarks}
+\newsiamremark{assumption}{Assumption}
+\crefname{assumption}{Assumption}{Assumptions}
+\newsiamremark{hypothesis}{Hypothesis}
+\crefname{hypothesis}{Hypothesis}{Hypotheses}
+\newsiamthm{claim}{Claim}
+\newsiamthm{conjecture}{Conjecture}
+\crefname{claim}{Claim}{Claims}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\newsiamthm{attempt}{Attempt}
+
+\usepackage{amsopn}
+\DeclareMathOperator{\diag}{diag}
+
+\usepackage[]{hyperref}
+\usepackage[capitalize]{cleveref}
+
+\providecommand{\vertiii}[1]{{\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert #1
+\right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert}}
+
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{fpu,positioning,shapes,arrows,calc, arrows.meta, patterns, intersections, decorations.pathreplacing,calligraphy}
+\usetikzlibrary{shapes,arrows,positioning,fit,calc,spy, colorbrewer}
+
+\usepackage{pgfplots}
+\usepgfplotslibrary{colorbrewer,groupplots}
+
+\pgfplotsset{
+cycle list/Set1-5,
+cycle multiindex* list={
+mark list*\nextlist
+Set1-5\nextlist
+},
+}
+
+\newcommand{\externaldirectory}{external/}
+\usepackage{shellesc}
+\usetikzlibrary{external}
+
+\usepackage{booktabs}
+
+\usepackage{graphics}
+
+\usepackage{rotating}
+\usepackage{mathtools}
+
+\providecommand{\todo}[1]{{\color{blue}ToDo:\textbf{#1}}}
+
+\providecommand{\cl}[1]{\newline {\color{teal} \hspace*{-0.5cm} $\rightsquigarrow$ \underline{\textbf{CL:}} \textit{#1} \newline}}
+
+\providecommand{\clafterarXiv}[1]{\newline {\color{teal} \hspace*{-0.5cm} $\rightsquigarrow$ \underline{\textbf{CL (todo after arXiv submission):}} \textit{#1} \newline}}
+
+\providecommand{\fh}[1]{\newline {\color{purple!50!gray} \hspace*{-0.5cm} $\rightsquigarrow$ \underline{\textbf{FH:}} \textit{#1} \newline}}
+\providecommand{\jp}[1]{\newline {\color{cyan} \hspace*{-0.5cm} $\rightsquigarrow$ \underline{\textbf{JP:}} \textit{#1} \newline}}
+
+\providecommand{\id}{{\operatorname{id}}}
+\providecommand{\idx}{\hyperlink{def:idx}{\operatorname{id}_{{x}}}}
+\providecommand{\idxt}{\hyperlink{def:idx}{\operatorname{id}_{{x},t}}}
+\providecommand{\Idx}{\hyperlink{def:Idx}{\operatorname{Id}_{{x}}}}
+\providecommand{\Idxt}{\hyperlink{def:Idxt}{\operatorname{Id}_{{x},t}}}
+
+\providecommand{\In}[1]{\hyperlink{def:In}{I_{#1}}}
+\providecommand{\Qn}[1]{\hyperlink{def:Qn}{Q^{#1}}}
+
+\providecommand{\Gh}{\hyperlink{def:Gh}{G_h}}
+\providecommand{\GH}{\hyperlink{def:GH}{G_H}}
+\providecommand{\Ghi}[1]{\hyperlink{def:Ghi}{G_{h,#1}}}
+\providecommand{\PhG}{\hyperlink{def:PhG}{P_h^\Gamma}}
+
+\providecommand{\ppi}{\hyperlink{def:pi}{\pi}}
+\providecommand{\phix}{\hyperlink{def:phi}{\phi}}
+
+\providecommand{\philin}{\hyperlink{def:philin}{\phi^{\text{lin}}}}
+\providecommand{\philini}[1]{\hyperlink{def:philini}{\phi^{\text{lin}}_{#1}}}
+
+\providecommand{\dU}{\hyperlink{def:dU}{d_U}}
+\providecommand{\lphi}{\hyperlink{def:lphi}{\ell_{\!\phi}}}
+
+\providecommand{\Sinf}[2]{C^{#1}(#2)}
+
+\providecommand{\FE}{\hyperlink{def:FE}{FE}}
+\providecommand{\FEs}{\hyperlink{def:FE}{FEs}}
+\providecommand{\phih}{\hyperlink{def:phih}{\phi_h}}
+\providecommand{\phihi}[1]{\hyperlink{def:phihi}{\phi_{h,#1}}}
+\providecommand{\Olins}{\hyperlink{def:Olins}{\Omega^{\text{lin}}}}
+\providecommand{\partials}{\hyperlink{def:partials}{\partial^s}}
+\providecommand{\Piu}{\hyperlink{def:Piu}{\Pi_u}}
+\providecommand{\PsiG}{\hyperlink{def:PsiG}{\Psi^\Gamma}}
+\providecommand{\PsiGi}[1]{\hyperlink{def:PsiGi}{\Psi^\Gamma_{#1}}}
+\providecommand{\QGn}{\hyperlink{def:QGn}{Q_h^\Gamma}}
+\providecommand{\QGnp}{\hyperlink{def:QGnp}{Q_{h,+}^\Gamma}}
+\providecommand{\Dxt}{\hyperlink{def:Dxt}{D_{\mathbf{x},t}}}
+
+\providecommand{\tOmega}{\hyperlink{def:tOmega}{\tilde{\Omega}}}
+\providecommand{\Th}{\hyperlink{def:Th}{\mathcal{T}_h}}
+\providecommand{\ThU}{\hyperlink{def:ThU}{\mathcal{T}_h^U}}
+\providecommand{\QhU}{\hyperlink{def:QhU}{\mathcal{Q}_h^U}}
+\providecommand{\QU}{\hyperlink{def:QU}{Q_h^U}}
+\providecommand{\Wh}[1]{\hyperlink{def:Wh}{{W}_h^{#1}}}
+\providecommand{\Vh}[1]{\hyperlink{def:Vh}{{V}_h^{#1}}}
+\providecommand{\U}{\hyperlink{def:U}{U}}
+\providecommand{\Ust}[1]{\hyperlink{def:Ust}{U_s(#1)}}
+\providecommand{\Ubar}{\hyperlink{def:Ubar}{\bar{U}}}
+\providecommand{\phii}[1]{\hyperlink{def:phii}{\phi_{#1}}}
+\providecommand{\ti}[1]{\hyperlink{def:ti}{t_{#1}}}
+\providecommand{\phidt}{\hyperlink{def:phidt}{\phi_{\Delta t}}}
+\providecommand{\phiH}{\hyperlink{def:phiH}{\phi_{H}}}
+\providecommand{\phiqt}{\hyperlink{def:phiqt}{\phi_{q_t}}}
+\providecommand{\phidti}[1]{\hyperlink{def:phidti}{\phi_{\Delta t, #1}}}
+\providecommand{\Qlin}{\hyperlink{def:Qlinn}{Q^{\text{lin}}}}
+\providecommand{\EQlin}{\hyperlink{def:EQlinn}{Q^{\text{lin}}_{\mathcal{E}}}}
+\providecommand{\Qlinn}[1]{\hyperlink{def:Qlinn}{Q^{\text{lin},#1}}}
+\providecommand{\Omlin}[1]{\hyperlink{def:Omlin}{\Omega^{\text{lin}}(#1)}}
+\providecommand{\Omlinb}{\hyperlink{def:Omlin}{\Omega^{\text{lin}}}}
+\providecommand{\EOmlin}{\hyperlink{def:EOmlin}{\Omega^{\text{lin}}_{\mathcal{E}}}}
+\providecommand{\cnphi}[1]{\hyperlink{def:cnphi}{c_{\nabla\!\phi}^{#1}}}
+\providecommand{\Cnphi}[1]{\hyperlink{def:Cnphi}{C_{\nabla\!\phi}^{#1}}}
+\providecommand{\tQn}{\hyperlink{def:tQn}{\tilde{Q}^n}}
+\providecommand{\red}[1]{{\color{red}#1}}
+\providecommand{\gray}[1]{{\color{gray}#1}}
+\providecommand{\Hrs}[2]{H_{\scalebox{0.5}[0.35]{$\square$}}^{#1,#2}}
+\providecommand{\Htrs}[2]{H_{\scalebox{0.45}[0.45]{$\vert$}\scalebox{0.5}[0.5]{$\!\underline{~~~\!}$}\scalebox{0.85}{\!}\!\!\scalebox{1.2}[0.4]{$\backslash$}}^{#1,#2}}
+
+\renewcommand{\b}{\hyperlink{def:b}{b}}
+\renewcommand{\d}{\hyperlink{def:d}{d}}
+\providecommand{\bOne}{\hyperlink{def:b1}{b_1}}
+\providecommand{\bTwo}{\hyperlink{def:b2}{b_2}}
+\providecommand{\di}[1]{\hyperlink{def:di}{d_{#1}}}
+\providecommand{\G}{\hyperlink{def:G}{G}}
+\providecommand{\Gi}[1]{\hyperlink{def:Gi}{G_{#1}}}
+\providecommand{\dOmega}{\hyperlink{def:dOmega}{d_{\Omega}}}
+
+\providecommand{\Verts}{\hyperlink{def:verts}{\mathcal{V}}}
+\providecommand{\Facets}{\hyperlink{def:facets}{\mathcal{F}}}
+
+\providecommand{\ThQ}{\hyperlink{def:ThQ}{\mathcal{Q}_h^n}}
+\providecommand{\ThGQ}{\hyperlink{def:ThGQ}{\mathcal{Q}_h^\Gamma}}
+\providecommand{\ThGQp}{\hyperlink{def:ThGQp}{\mathcal{Q}_{h,\!+}^\Gamma}}
+\providecommand{\ThGQS}{\ThGQp\!\!\setminus\ThGQ}
+
+\providecommand{\ThG}{\hyperlink{def:ThG}{\mathcal{T}_h^\Gamma}}
+\providecommand{\ThGp}{\hyperlink{def:ThGp}{\mathcal{T}_{h,+}^\Gamma}}
+\providecommand{\ThbOne}{\hyperlink{def:Thb1}{\mathcal{T}^\Gamma_{b1}}}
+\providecommand{\ThbTwo}{\hyperlink{def:Thb2}{\mathcal{T}^\Gamma_{b2}}}
+
+\providecommand{\Thest}{\hyperlink{def:Thest}{\Theta_h^{\text{st}}}}
+\providecommand{\Theh}{\hyperlink{def:Theh}{\Theta_h}}
+\providecommand{\Psist}{\hyperlink{def:Psist}{\Psi^{\text{st}}}}
+\providecommand{\Psii}{\hyperlink{def:Psi}{\Psi}}
+
+\providecommand{\OG}{\hyperlink{def:OG}{\Omega^\Gamma}}
+\providecommand{\OGp}{\hyperlink{def:OGp}{\Omega_{+}^\Gamma}}
+\providecommand{\Ohi}[1]{\hyperlink{def:Oh}{\Omega_h(#1)}}
+\providecommand{\Oh}{\hyperlink{def:Oh}{\Omega_h}}
+\providecommand{\OGbOne}{\hyperlink{def:OGbOne}{\Omega^\Gamma_{b1}}}
+\providecommand{\OGbTwo}{\hyperlink{def:OGbTwo}{\Omega^\Gamma_{b2}}}
+
+\providecommand{\PsihG}{\hyperlink{def:PsihG}{\Psi^\Gamma_{h}}}
+\providecommand{\PsihGi}[1]{\hyperlink{def:PsihGi}{\Psi^\Gamma_{h,#1}}}
+\providecommand{\PsidtG}{\hyperlink{def:PsidtG}{\Psi^\Gamma_{\Delta t}}}
+\providecommand{\PsiHG}{\hyperlink{def:PsiHG}{\Psi^\Gamma_{H}}}
+\providecommand{\PsidtGi}[1]{\hyperlink{def:PsidtGi}{\Psi^\Gamma_{\Delta t,#1}}}
+\providecommand{\Phihst}{\hyperlink{def:Phihst}{\Phi^{\text{st}}_{h}}}
+\providecommand{\ddt}{\hyperlink{def:ddt}{d_{\Delta t}}}
+\providecommand{\ddti}[1]{\hyperlink{def:ddti}{d_{\Delta t,#1}}}
+\providecommand{\ddh}{\hyperlink{def:dh}{d_{h}}}
+\providecommand{\dH}{\hyperlink{def:dH}{d_{H}}}
+\providecommand{\dhi}[1]{\hyperlink{def:dhi}{d_{h,#1}}}
+\providecommand{\Gdti}[1]{\hyperlink{def:Gdti}{G_{\Delta t,#1}}}
+\providecommand{\ET}{\hyperlink{def:ET}{\mathcal{E}_T}}
+\providecommand{\elli}[1]{\hyperlink{def:elli}{\ell_{#1}}}
+\providecommand{\psielli}[1]{\hyperlink{def:psielli}{\psi^{\ell}_{#1}}}
+\providecommand{\bdt}{\hyperlink{def:bdt}{b_{\Delta t}}}
+\providecommand{\bi}[1]{\hyperlink{def:bi}{b_{i}}}
+
+\providecommand{\It}[1]{\hyperlink{def:It}{I^t_{#1}}}
+\providecommand{\Is}[1]{\hyperlink{def:Is}{I^s_{#1}}}
+
+\providecommand{\Vhks}[1]{\hyperlink{def:Vhks}{V_h^{#1}}}
+\providecommand{\ThnG}[1]{\hyperref[eq:new_st_isoparam_regions]{\mathcal{T}_{h,#1}^{\Gamma}}}
+
+\providecommand{\Osnp}[1]{\hyperlink{def:Osnp}{\Omega_{{\mysquare+}}^{#1}}}
+\providecommand{\EOmn}{\hyperlink{def:EOmn}{\mathcal{E}(\Omega^{\text{lin}, n})}}
+\providecommand{\EQlinn}{\hyperlink{def:EQlinn}{\mathcal{E}(Q^{\text{lin}, n})}}
+\providecommand{\IOmn}{\hyperlink{def:IOmn}{\mathcal{I}(\Omega^{\text{lin}, n})}}
+\providecommand{\IQlinn}{\hyperlink{def:IQlinn}{\mathcal{I}(Q^{\text{lin}, n})}}
+
+\providecommand{\EplOmn}{\hyperlink{def:EplOmn}{\mathcal{E}^{+}(\Omega^{\text{lin}, n})}}
+\providecommand{\ThehG}{\hyperlink{def:ThehG}{\Theta_h^\Gamma}}
+\providecommand{\Thehst}{\hyperlink{def:Thehst}{\Theta_h^{\text{st}}}}
+\providecommand{\Qhn}{\hyperlink{def:Oh}{Q_{h}^n}}
+
+\providecommand{\ext}{\hyperlink{def:ext}{\mathcal{E}}}

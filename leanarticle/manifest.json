@@ -1,0 +1,175 @@
+[
+ {
+  "arxiv_id": "2611.29848",
+  "title": "Circle-Pattern Linear Systems for the Twenty Trivalent Delaunay Types of a Genus-Two Surface: Rank, Feasibility and Polytope Dimension",
+  "published": "2026-11-23",
+  "category": "math.GT",
+  "arxiv_url": "https://arxiv.org/abs/2611.29848",
+  "repo": "https://github.com/armandorodado/weierstrass-delaunay",
+  "repo_ref": "main",
+  "repo_archive_sha256": "d7dc6fcd152c398d475b8fd5bb4907b9efb5ddf1b0ee005115633f877dd6b228",
+  "license": "MIT",
+  "repo_size_kb": 45,
+  "lean_note": "A Lean 4 file (core library only) verifies ranks, infeasibility, forced coordinates, dimensions, vertices and facets of twenty angle-system polytopes using omega and native_decide.",
+  "tex_format": "already present",
+  "tex_log": [],
+  "tex": {
+   "files": 2,
+   "bytes": 99572,
+   "by_ext": {
+    ".tex": 1,
+    "(none)": 1
+   }
+  },
+  "tex_files": [
+   "_source",
+   "paper2-arxiv.tex"
+  ],
+  "lean": {
+   "files": 14,
+   "bytes": 110175,
+   "by_ext": {
+    "(none)": 4,
+    ".py": 3,
+    ".txt": 2,
+    ".lean": 2,
+    ".md": 1,
+    ".json": 1,
+    ".cff": 1
+   }
+  }
+ },
+ {
+  "arxiv_id": "2611.28952",
+  "title": "Nilpotent tridiagonal matrices with entries in {-1,0,1}",
+  "published": "2026-11-21",
+  "category": "math.CO",
+  "arxiv_url": "https://arxiv.org/abs/2611.28952",
+  "repo": "https://github.com/marcelbtec/nilpotent-tridiagonal",
+  "repo_ref": "main",
+  "repo_archive_sha256": "ace0ddf32dbe2998bdfdc34003941e0b247cf5737136487d0f7ac25d83a709dc",
+  "license": "Apache-2.0",
+  "repo_size_kb": 97,
+  "lean_note": "Main classification, rigidity theorem, cardinality and modular criterion are formalised in Lean 4 with Mathlib (~3,000 lines), with a Zenodo artifact.",
+  "tex_format": "already present",
+  "tex_log": [],
+  "tex": {
+   "files": 2,
+   "bytes": 86468,
+   "by_ext": {
+    ".tex": 1,
+    "(none)": 1
+   }
+  },
+  "tex_files": [
+   "_source",
+   "nilpotent_tridiagonal.tex"
+  ],
+  "lean": {
+   "files": 53,
+   "bytes": 305630,
+   "by_ext": {
+    ".lean": 16,
+    ".txt": 12,
+    ".py": 8,
+    ".md": 4,
+    "(none)": 4,
+    ".c": 3,
+    ".json": 2,
+    ".cff": 1
+   }
+  }
+ },
+ {
+  "arxiv_id": "2611.33504",
+  "title": "The Whitney sphere and tori as self-shrinkers",
+  "published": "2026-11-24",
+  "category": "math.DG",
+  "arxiv_url": "https://arxiv.org/abs/2611.33504",
+  "repo": "https://github.com/micah541/HSLflow-Whitney",
+  "repo_ref": "main",
+  "repo_archive_sha256": "7e566fafc3a6e76cc0c07b6b102607ed489df9c3436fd0e2b29d1f111114f329",
+  "license": "MIT",
+  "repo_size_kb": 468,
+  "lean_note": "All results are verified in Lean 4 with Mathlib, taking Gromov's theorem as an explicit hypothesis where it is needed.",
+  "tex_format": "already present",
+  "tex_log": [],
+  "tex": {
+   "files": 2,
+   "bytes": 67463,
+   "by_ext": {
+    ".tex": 1,
+    "(none)": 1
+   }
+  },
+  "tex_files": [
+   "CW-Whitney-2026-11-18b__2_.tex",
+   "_source"
+  ],
+  "lean": {
+   "files": 159,
+   "bytes": 1694527,
+   "by_ext": {
+    ".lean": 144,
+    "(none)": 6,
+    ".json": 4,
+    ".toml": 4,
+    ".md": 1
+   }
+  }
+ },
+ {
+  "arxiv_id": "2611.32796",
+  "title": "Higher Order Unfitted Discontinuous Galerkin Methods in Space and Time",
+  "published": "2026-11-24",
+  "category": "math.NA",
+  "arxiv_url": "https://arxiv.org/abs/2611.32796",
+  "repo": "https://github.com/fabianheimann/st_dgdg_release",
+  "repo_ref": "main",
+  "repo_archive_sha256": "de41641fbe7b2d6c59fea58d068ebd94db99f803cac896b4370a6eb974dfb6a3",
+  "license": "MIT",
+  "repo_size_kb": 371,
+  "lean_note": "Stability, well-posedness and a priori error derivations from an assumed list of discrete inequalities are formalised in Lean 4 with Mathlib, with an AI assistant.",
+  "tex_format": "tar",
+  "tex_log": [],
+  "tex": {
+   "files": 12,
+   "bytes": 4221423,
+   "by_ext": {
+    ".tex": 6,
+    ".png": 3,
+    ".cls": 1,
+    ".bbl": 1,
+    "(none)": 1
+   }
+  },
+  "tex_files": [
+   "_source",
+   "sec_numex.tex",
+   "siamart250211.cls",
+   "spacetime-kite-a-blender.png",
+   "spacetime-kite-a.anchors.tex",
+   "spacetime-kite-c-blender.png",
+   "spacetime-kite-c.anchors.tex",
+   "spacetime-kite-d-blender.png",
+   "spacetime-kite-d.anchors.tex",
+   "st_article.bbl",
+   "st_article.tex",
+   "st_shared_siam.tex"
+  ],
+  "lean": {
+   "files": 149,
+   "bytes": 1224241,
+   "by_ext": {
+    ".dat": 95,
+    ".lean": 24,
+    ".py": 11,
+    ".txt": 6,
+    "(none)": 5,
+    ".md": 4,
+    ".sh": 2,
+    ".json": 1
+   }
+  }
+ }
+]

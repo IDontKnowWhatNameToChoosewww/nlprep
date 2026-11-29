@@ -1,0 +1,214 @@
+\begin{thebibliography}{10}
+
+\bibitem{mumps01}
+{\sc P.~R. Amestoy, I.~S. Duff, J.-Y. L'Excellent, and J.~Koster}, {\em A fully
+  asynchronous multifrontal solver using distributed dynamic scheduling}, SIAM
+  J. Matrix Anal. Appl., 23 (2001), pp.~15--41,
+  \url{https://doi.org/10.1137/S0895479899358194}.
+
+\bibitem{BADIA202360}
+{\sc S.~Badia, H.~Dilip, and F.~Verdugo}, {\em Space-time unfitted finite
+  element methods for time-dependent problems on moving domains}, Computers \&
+  Mathematics with Applications, 135 (2023), pp.~60--76,
+  \url{https://doi.org/10.1016/j.camwa.2023.01.032},
+  \url{https://www.sciencedirect.com/science/article/pii/S089812212300038X}.
+
+\bibitem{petsc-user-ref}
+{\sc S.~Balay, S.~Abhyankar, M.~F. Adams, et~al.}, {\em {PETSc/TAO} users
+  manual}, Tech. Report ANL-21/39 -- Revision 3.25, Argonne National
+  Laboratory, 2026.
+
+\bibitem{BERTOLUZZA19991097}
+{\sc S.~Bertoluzza}, {\em The discrete commutator property of approximation
+  spaces}, Comptes Rendus de l'Acad{\'e}mie des Sciences, S{\'e}rie I,
+  Math{\'e}matique, 329 (1999), pp.~1097--1102,
+  \url{https://doi.org/10.1016/S0764-4442(00)88481-5}.
+
+\bibitem{burman2010ghost}
+{\sc E.~Burman}, {\em Ghost penalty}, Comptes Rendus. Mathématique, 348
+  (2010), pp.~1217--1220, \url{https://doi.org/10.1016/j.crma.2010.10.006}.
+
+\bibitem{burman15}
+{\sc E.~Burman, S.~Claus, P.~Hansbo, M.~G. Larson, and A.~Massing}, {\em
+  {CutFEM}: discretizing geometry and partial differential equations},
+  International Journal for Numerical Methods in Engineering, 104 (2015),
+  pp.~472--501, \url{https://doi.org/10.1002/nme.4823}.
+
+\bibitem{Burman_Hansbo_Larson_Zahedi_2025}
+{\sc E.~Burman, P.~Hansbo, M.~G. Larson, and S.~Zahedi}, {\em Cut finite
+  element methods}, Acta Numerica, 34 (2025), pp.~1--121,
+  \url{https://doi.org/10.1017/S0962492925000017}.
+
+\bibitem{burman2025transport}
+{\sc E.~Burman and F.~Heimann}, {\em Higher order unfitted space-time methods
+  for transport problems}, arXiv preprint arXiv:2509.02253,  (2025),
+  \url{https://arxiv.org/abs/2509.02253}.
+
+\bibitem{burman_preuss_25}
+{\sc E.~Burman and J.~Preu{\ss}}, {\em Unique continuation for the wave
+  equation based on a discontinuous {G}alerkin time discretization}, IMA
+  Journal of Numerical Analysis,  (2025), p.~draf036,
+  \url{https://doi.org/10.1093/imanum/draf036}.
+
+\bibitem{di2011mathematical}
+{\sc D.~A. Di~Pietro and A.~Ern}, {\em Mathematical Aspects of Discontinuous
+  {G}alerkin Methods}, vol.~69 of Math{\'e}matiques et Applications, Springer,
+  Berlin, Heidelberg, 2012, \url{https://doi.org/10.1007/978-3-642-22980-0}.
+
+\bibitem{EngwerMayNuessingStreitbuerger2020}
+{\sc C.~Engwer, S.~May, A.~N{\"u}{\ss}ing, and F.~Streitb{\"u}rger}, {\em A
+  stabilized {DG} cut cell method for discretizing the linear transport
+  equation}, SIAM Journal on Scientific Computing, 42 (2020), pp.~A3677--A3703,
+  \url{https://doi.org/10.1137/19M1268318}.
+
+\bibitem{ern2021finite3}
+{\sc A.~Ern and J.-L. Guermond}, {\em Finite Elements {III}: First-Order and
+  Time-Dependent {PDEs}}, vol.~74 of Texts in Applied Mathematics, Springer,
+  Cham, 2021, \url{https://doi.org/10.1007/978-3-030-57348-5}.
+
+\bibitem{FRACHON2023111734}
+{\sc T.~Frachon and S.~Zahedi}, {\em A cut finite element method for two-phase
+  flows with insoluble surfactants}, Journal of Computational Physics, 473
+  (2023), p.~111734, \url{https://doi.org/10.1016/j.jcp.2022.111734},
+  \url{https://www.sciencedirect.com/science/article/pii/S0021999122007975}.
+
+\bibitem{FuFrachonKreissZahedi2022}
+{\sc P.~Fu, T.~Frachon, G.~Kreiss, and S.~Zahedi}, {\em High order
+  discontinuous cut finite element methods for linear hyperbolic conservation
+  laws with an interface}, Journal of Scientific Computing, 90 (2022), p.~84,
+  \url{https://doi.org/10.1007/s10915-021-01756-w}.
+
+\bibitem{FuKreissXinZahedi2026}
+{\sc P.~Fu, G.~Kreiss, Z.~Xin, and S.~Zahedi}, {\em High-order discontinuous
+  cut finite element methods for scalar hyperbolic conservation laws}, arXiv
+  preprint arXiv:2609.08880,  (2026), \url{https://arxiv.org/abs/2609.08880}.
+
+\bibitem{FuKreissZahedi2024}
+{\sc P.~Fu, G.~Kreiss, and S.~Zahedi}, {\em A bound preserving cut
+  discontinuous {G}alerkin method for one dimensional hyperbolic conservation
+  laws}, ESAIM: Mathematical Modelling and Numerical Analysis, 58 (2024),
+  pp.~1651--1680, \url{https://doi.org/10.1051/m2an/2024042}.
+
+\bibitem{grossreusken11}
+{\sc S.~{Gro{\ss}} and A.~Reusken}, {\em Numerical Methods for Two-phase
+  Incompressible Flows}, Springer, Berlin, 2011,
+  \url{https://doi.org/10.1007/978-3-642-19686-7}.
+
+\bibitem{GuerkanMassing2019}
+{\sc C.~G{\"u}rkan and A.~Massing}, {\em A stabilized cut discontinuous
+  {G}alerkin framework for elliptic boundary value and interface problems},
+  Computer Methods in Applied Mechanics and Engineering, 348 (2019),
+  pp.~466--499, \url{https://doi.org/10.1016/j.cma.2018.12.041}.
+
+\bibitem{GuerkanStickoMassing2020}
+{\sc C.~G{\"u}rkan, S.~Sticko, and A.~Massing}, {\em Stabilized cut
+  discontinuous {G}alerkin methods for advection-reaction problems}, SIAM
+  Journal on Scientific Computing, 42 (2020), pp.~A2620--A2654,
+  \url{https://doi.org/10.1137/18M1206461}.
+
+\bibitem{HLZ16}
+{\sc P.~Hansbo, M.~G. Larson, and S.~Zahedi}, {\em A cut finite element method
+  for coupled bulk-surface problems on time-dependent domains}, Computer
+  Methods in Applied Mechanics and Engineering, 307 (2016), pp.~96--116,
+  \url{https://doi.org/10.1016/j.cma.2016.04.012}.
+
+\bibitem{heimann20}
+{\sc F.~Heimann}, {\em On discontinuous- and continuous-in-time unfitted
+  space-time methods for {PDEs} on moving domains}, {Master's} thesis,
+  University of G{\"o}ttingen, 2020, \url{https://doi.org/10.25625/CDCMYT}.
+
+\bibitem{FH_PHD_2025}
+{\sc F.~Heimann}, {\em Higher order unfitted space-time finite element methods
+  for moving domain problems}, PhD thesis, University of G{\"o}ttingen, 2025,
+  \url{https://doi.org/10.53846/goediss-11003}.
+
+\bibitem{heimann2024geometrically}
+{\sc F.~Heimann and C.~Lehrenfeld}, {\em Geometry error analysis of a
+  parametric mapping for higher order unfitted space-time methods}, IMA Journal
+  of Numerical Analysis,  (2025), \url{https://doi.org/10.1093/imanum/drae098}.
+
+\bibitem{HLP2022}
+{\sc F.~Heimann, C.~Lehrenfeld, and J.~Preu{\ss}}, {\em Geometrically higher
+  order unfitted space-time methods for {PDEs} on moving domains}, SIAM Journal
+  on Scientific Computing, 45 (2023), pp.~B139--B165,
+  \url{https://doi.org/10.1137/22M1476034}.
+
+\bibitem{heimann2025discretizationerroranalysishigh}
+{\sc F.~Heimann, C.~Lehrenfeld, and J.~Preu{\ss}}, {\em Discretization error
+  analysis of a high order unfitted space-time method for moving domain
+  problems}, arXiv preprint arXiv:2504.08608,  (2025),
+  \url{https://arxiv.org/abs/2504.08608}.
+
+\bibitem{KirkHorvathCesmeliogluRhebergen2019}
+{\sc K.~L.~A. Kirk, T.~L. Horvath, A.~Cesmelioglu, and S.~Rhebergen}, {\em
+  Analysis of a space-time hybridizable discontinuous {G}alerkin method for the
+  advection-diffusion problem on time-dependent domains}, SIAM Journal on
+  Numerical Analysis, 57 (2019), pp.~1677--1696,
+  \url{https://doi.org/10.1137/18M1202049}.
+
+\bibitem{L_PHD_2015}
+{\sc C.~Lehrenfeld}, {\em On a Space-Time Extended Finite Element Method for
+  the Solution of a Class of Two-Phase Mass Transport Problems}, PhD thesis,
+  RWTH Aachen University, 02 2015, \url{urn:nbn:de:hbz:82-rwth-2015-006739}.
+
+\bibitem{xfem_joss}
+{\sc C.~Lehrenfeld, F.~Heimann, J.~Preu{\ss}, and H.~von Wahl}, {\em
+  {\texttt{ngsxfem}}: {A}dd-on to {NGSolve} for geometrically unfitted finite
+  element discretizations}, Journal of Open Source Software, 6 (2021), p.~3237,
+  \url{https://doi.org/10.21105/joss.03237}.
+
+\bibitem{LO_ESAIM_2019}
+{\sc C.~Lehrenfeld and M.~A. Olshanskii}, {\em An {Eulerian} finite element
+  method for {PDE}s in time-dependent domains}, ESAIM: M2AN, 53 (2019),
+  pp.~585--614, \url{https://doi.org/10.1051/m2an/2018068}.
+
+\bibitem{MYRBACK2024117245}
+{\sc S.~Myrbäck and S.~Zahedi}, {\em A high-order conservative cut finite
+  element method for problems in time-dependent domains}, Computer Methods in
+  Applied Mechanics and Engineering, 431 (2024), p.~117245,
+  \url{https://doi.org/10.1016/j.cma.2024.117245},
+  \url{https://www.sciencedirect.com/science/article/pii/S0045782524005012}.
+
+\bibitem{preuss18}
+{\sc J.~Preu{\ss}}, {\em Higher order unfitted isoparametric space-time {FEM}
+  on moving domains}, {Master's} thesis, University of G{\"o}ttingen, 2018,
+  \url{https://doi.org/10.25625/UACWXS}.
+
+\bibitem{saye15}
+{\sc R.~I. Saye}, {\em High-order quadrature methods for implicitly defined
+  surfaces and volumes in hyperrectangles}, SIAM Journal on Scientific
+  Computing, 37 (2015), pp.~pp. A993--A1019,
+  \url{https://doi.org/10.1137/140966290},
+  \url{https://doi.org/10.1137/140966290},
+  \url{https://arxiv.org/abs/https://doi.org/10.1137/140966290}.
+
+\bibitem{sethian1999level}
+{\sc J.~A. Sethian}, {\em Level Set Methods and Fast Marching Methods}, vol.~3
+  of Cambridge Monographs on Applied and Computational Mathematics, Cambridge
+  University Press, Cambridge, 2nd~ed., 1999.
+
+\bibitem{S70}
+{\sc E.~M. Stein}, {\em Singular Integrals and Differentiability Properties of
+  Functions}, vol.~30 of Princeton Mathematical Series, Princeton University
+  Press, Princeton, NJ, 1970, \url{https://doi.org/10.1515/9781400883882}.
+
+\bibitem{SudirhamVegtDamme2006}
+{\sc J.~J. Sudirham, J.~J.~W. van~der Vegt, and R.~M.~J. van Damme}, {\em
+  Space--time discontinuous {G}alerkin method for advection--diffusion problems
+  on time-dependent domains}, Applied Numerical Mathematics, 56 (2006),
+  pp.~1491--1518, \url{https://doi.org/10.1016/j.apnum.2005.11.003}.
+
+\bibitem{WangRhebergen2025}
+{\sc Y.~Wang and S.~Rhebergen}, {\em Space-time hybridizable discontinuous
+  {G}alerkin method for advection-diffusion: the advection-dominated regime},
+  IMA Journal of Numerical Analysis, 46 (2025), pp.~838--872,
+  \url{https://doi.org/10.1093/imanum/draf013}.
+
+\bibitem{Z18}
+{\sc S.~Zahedi}, {\em A space-time cut finite element method with quadrature in
+  time}, in Geometrically Unfitted Finite Element Methods and Applications,
+  S.~P. Bordas, E.~Burman, M.~G. Larson, and M.~A. Olshanskii, eds., Cham,
+  2017, Springer International Publishing, pp.~281--306,
+  \url{https://doi.org/10.1007/978-3-319-71431-8_9}.
+
+\end{thebibliography}

@@ -1,0 +1,18 @@
+name = "CWFlow"
+version = "0.1.0"
+keywords = ["math", "lagrangian", "geometric-flow", "short-time-existence"]
+defaultTargets = ["CWFlow"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+# Short-time existence for higher-order parabolic equations on closed manifolds
+# (github.com/micah541/parabolic-short-time-lean), pinned; it pins DifferentialGeometry v0.1.3 and Mathlib v4.33.1.
+[[require]]
+name = "ShortTime"
+git = "https://github.com/micah541/parabolic-short-time-lean"
+rev = "7b15b01b2d957ffa977396b3d555ad37b27cb515"
+
+[[lean_lib]]
+name = "CWFlow"
