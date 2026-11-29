@@ -1,0 +1,44 @@
+\section{Versioning: Maintaining Trust}\label{sec:versioning}
+
+\noindent\textit{Can meaning survive independent updates?}\par
+
+Reviewing one version of a library does not settle whether later versions still
+express the intended mathematics. An update may change definitions, theorem
+statements, or dependencies, including those used by downstream projects. So the
+users have to rely on trusted maintainers to review these changes and explain
+their consequences; they cannot continually re-audit the entire ecosystem
+themselves. An error correction requires more than a successful rebuild:
+downstream users must know which results it affects.
+
+This problem is familiar in software engineering but easy for mathematicians
+to underestimate. A library may appear stable as a mathematical object, yet its
+code and interfaces are embedded in an evolving dependency graph. Our
+case in Section~\ref{sec:moonshine-case} provides a concrete example
+involving incompatible Lean and Mathlib versions.
+
+When a widely used and trusted library releases a new version, projects that
+depend on it face a choice: upgrade or remain pinned to an older release. Neither
+choice is costless.
+
+\begin{itemize}
+\item Upgrading can require compatibility repairs and new bridge proofs.
+  Moreover, a large upstream change can impose a costly review burden on
+  downstream projects. Their maintainers must determine not only whether their
+  code still compiles, but whether the changed definitions and interfaces
+  preserve the meanings on which their own claims depend.
+\item Remaining pinned carries a different cost: If the newer release corrects
+  an error, downstream artifacts that stay on the old version do not
+  automatically inherit the trust claim. Even when this poses no immediate
+  danger, it creates a growing burden of explanation: the project's trust claim
+  may gradually erode, and catching up becomes increasingly difficult once
+  versions have diverged too far.
+\end{itemize}
+
+Versioning concerns not only which definitions and dependencies a result uses,
+\textbf{but also whether a community can still trust their mathematical meaning
+  as those versions change}. Successful checks by Lean's kernel alone cannot
+settle this issue, because they do not establish that the formal statements
+express the intended mathematics. Therefore maintaining that trust across
+updates takes continuing work. Maintainers need enough expertise and reputation
+to review changes, explain their mathematical consequences, and take
+responsibility for the versions they support.

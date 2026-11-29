@@ -1,25 +1,22 @@
 {
  "labels": {
-  "sec:semantic-gap": "2",
-  "sec:versioning": "3",
   "sec:moonshine-case": "4",
   "sec:repo-obligations": "5",
+  "sec:semantic-gap": "2",
   "sec:semantic-maintainers": "5.1",
   "sec:semantic-versioning": "5.2",
-  "sec:tao-horizon": "5.3"
+  "sec:tao-horizon": "5.3",
+  "sec:versioning": "3"
  },
  "by_number": {
-  "2": [
-   "sec:semantic-gap"
-  ],
-  "3": [
-   "sec:versioning"
-  ],
   "4": [
    "sec:moonshine-case"
   ],
   "5": [
    "sec:repo-obligations"
+  ],
+  "2": [
+   "sec:semantic-gap"
   ],
   "5.1": [
    "sec:semantic-maintainers"
@@ -29,7 +26,10 @@
   ],
   "5.3": [
    "sec:tao-horizon"
+  ],
+  "3": [
+   "sec:versioning"
   ]
  },
- "pdflatex_rc": 0
+ "note": "compiled as is"
 }

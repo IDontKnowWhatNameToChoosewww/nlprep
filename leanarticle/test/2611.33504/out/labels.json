@@ -1,5 +1,115 @@
 {
- "labels": {},
- "by_number": {},
- "note": "pdflatex failed (1)"
+ "labels": {
+  "cor:product-spheres": "1",
+  "eq:N-profile-identities": "14",
+  "eq:angle": "7",
+  "eq:constant-gauge-angle": "19",
+  "eq:constant-gauge-profile": "20",
+  "eq:flow": "1",
+  "eq:lap-angle": "9",
+  "eq:legendrian-shrinker": "5",
+  "eq:lemniscate": "11",
+  "eq:log-zeta": "18",
+  "eq:metric": "6",
+  "eq:nonproduct-curve": "12",
+  "eq:primitive": "8",
+  "eq:product-balance": "4",
+  "eq:radius": "10",
+  "eq:shrinker-angular": "16",
+  "eq:shrinker-volume": "15",
+  "eq:soliton": "3",
+  "eq:weighted-torus": "13",
+  "eq:whitney": "2",
+  "eq:zeta": "17",
+  "lem:criterion": "1",
+  "prop:deformation-obstructions": "2",
+  "prop:heisenberg": "1",
+  "sec:hamiltonian": "3",
+  "sec:proof": "2",
+  "subsec:heisenberg": "2.5",
+  "subsec:whitney": "2.1",
+  "thm:circle-tori": "2",
+  "thm:exactness": "3",
+  "thm:koranyi-rigidity": "4",
+  "thm:main": "1"
+ },
+ "by_number": {
+  "1": [
+   "cor:product-spheres",
+   "eq:flow",
+   "lem:criterion",
+   "prop:heisenberg",
+   "thm:main"
+  ],
+  "14": [
+   "eq:N-profile-identities"
+  ],
+  "7": [
+   "eq:angle"
+  ],
+  "19": [
+   "eq:constant-gauge-angle"
+  ],
+  "20": [
+   "eq:constant-gauge-profile"
+  ],
+  "9": [
+   "eq:lap-angle"
+  ],
+  "5": [
+   "eq:legendrian-shrinker"
+  ],
+  "11": [
+   "eq:lemniscate"
+  ],
+  "18": [
+   "eq:log-zeta"
+  ],
+  "6": [
+   "eq:metric"
+  ],
+  "12": [
+   "eq:nonproduct-curve"
+  ],
+  "8": [
+   "eq:primitive"
+  ],
+  "4": [
+   "eq:product-balance",
+   "thm:koranyi-rigidity"
+  ],
+  "10": [
+   "eq:radius"
+  ],
+  "16": [
+   "eq:shrinker-angular"
+  ],
+  "15": [
+   "eq:shrinker-volume"
+  ],
+  "3": [
+   "eq:soliton",
+   "sec:hamiltonian",
+   "thm:exactness"
+  ],
+  "13": [
+   "eq:weighted-torus"
+  ],
+  "2": [
+   "eq:whitney",
+   "prop:deformation-obstructions",
+   "sec:proof",
+   "thm:circle-tori"
+  ],
+  "17": [
+   "eq:zeta"
+  ],
+  "2.5": [
+   "subsec:heisenberg"
+  ],
+  "2.1": [
+   "subsec:whitney"
+  ]
+ },
+ "note": "removed font packages: \\usepackage{newtx}; read from a copy with font packages removed"
 }

@@ -1,5 +1,173 @@
 {
- "labels": {},
- "by_number": {},
- "note": "pdflatex failed (1)"
+ "labels": {
+  "cor:norealiz": "5.1",
+  "cor:vertexdescription": "7.2",
+  "def:canonlabel": "2.2",
+  "def:circlepattern": "2.1",
+  "def:transfer": "8.7",
+  "ex:cubevertices": "7.3",
+  "ex:glue": "8.5",
+  "ex:notfacet": "8.1",
+  "ex:stackedvertices": "7.4",
+  "fig:gluingmeta": "1",
+  "lem:degreetwo": "8.2",
+  "lem:rankwithloops": "3.1",
+  "prop:closure": "8.6",
+  "prop:degenerate": "6.1",
+  "prop:dimformula": "4.2",
+  "prop:growth": "9.2",
+  "prop:orbitpairing": "9.1",
+  "prop:vertextransfer": "8.8",
+  "rem:bigon": "2.3",
+  "rem:loop": "2.4",
+  "sec:construction": "2",
+  "sec:discussion": "11",
+  "sec:examples": "5",
+  "sec:facets": "8",
+  "sec:polytope": "4",
+  "sec:rank": "3",
+  "sec:table": "6",
+  "sec:unfolding": "9",
+  "sec:unfoldnevercloses": "9.2",
+  "sec:verification": "10",
+  "sec:vertexgen": "8.4",
+  "sec:vertices": "7",
+  "subsec:example14": "5.3",
+  "subsec:example3": "5.2",
+  "tab:edgelists": "1",
+  "tab:facetadm": "4",
+  "tab:growth": "5",
+  "tab:results": "2",
+  "tab:vertices": "3",
+  "thm:dimtable": "4.3",
+  "thm:facetsubset": "8.3",
+  "thm:gluing": "8.4",
+  "thm:halfintegral": "7.1",
+  "thm:rankalways6": "3.2",
+  "thm:vertexgen": "8.9"
+ },
+ "by_number": {
+  "5.1": [
+   "cor:norealiz"
+  ],
+  "7.2": [
+   "cor:vertexdescription"
+  ],
+  "2.2": [
+   "def:canonlabel"
+  ],
+  "2.1": [
+   "def:circlepattern"
+  ],
+  "8.7": [
+   "def:transfer"
+  ],
+  "7.3": [
+   "ex:cubevertices"
+  ],
+  "8.5": [
+   "ex:glue"
+  ],
+  "8.1": [
+   "ex:notfacet"
+  ],
+  "7.4": [
+   "ex:stackedvertices"
+  ],
+  "1": [
+   "fig:gluingmeta",
+   "tab:edgelists"
+  ],
+  "8.2": [
+   "lem:degreetwo"
+  ],
+  "3.1": [
+   "lem:rankwithloops"
+  ],
+  "8.6": [
+   "prop:closure"
+  ],
+  "6.1": [
+   "prop:degenerate"
+  ],
+  "4.2": [
+   "prop:dimformula"
+  ],
+  "9.2": [
+   "prop:growth",
+   "sec:unfoldnevercloses"
+  ],
+  "9.1": [
+   "prop:orbitpairing"
+  ],
+  "8.8": [
+   "prop:vertextransfer"
+  ],
+  "2.3": [
+   "rem:bigon"
+  ],
+  "2.4": [
+   "rem:loop"
+  ],
+  "2": [
+   "sec:construction",
+   "tab:results"
+  ],
+  "11": [
+   "sec:discussion"
+  ],
+  "5": [
+   "sec:examples",
+   "tab:growth"
+  ],
+  "8": [
+   "sec:facets"
+  ],
+  "4": [
+   "sec:polytope",
+   "tab:facetadm"
+  ],
+  "3": [
+   "sec:rank",
+   "tab:vertices"
+  ],
+  "6": [
+   "sec:table"
+  ],
+  "9": [
+   "sec:unfolding"
+  ],
+  "10": [
+   "sec:verification"
+  ],
+  "8.4": [
+   "sec:vertexgen",
+   "thm:gluing"
+  ],
+  "7": [
+   "sec:vertices"
+  ],
+  "5.3": [
+   "subsec:example14"
+  ],
+  "5.2": [
+   "subsec:example3"
+  ],
+  "4.3": [
+   "thm:dimtable"
+  ],
+  "8.3": [
+   "thm:facetsubset"
+  ],
+  "7.1": [
+   "thm:halfintegral"
+  ],
+  "3.2": [
+   "thm:rankalways6"
+  ],
+  "8.9": [
+   "thm:vertexgen"
+  ]
+ },
+ "note": "compiled as is"
 }

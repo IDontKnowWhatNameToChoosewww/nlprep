@@ -16,6 +16,7 @@
 | `pairs-review.csv` | 同一批 14 条的人工核对表：Lean 注释、完整语句、证明开头、NL 原文、`human_ok`、备注 | 20 KB | 是 | 人工部分不可重跑 |
 | `<id>/clues.jsonl` | 该篇每条 Lean 声明的线索盘点（5 篇各一份） | 20–110 KB | 是 | 是 |
 | `<id>/out/` | 该篇的切分与选句产物（`selection.jsonl`、`sentences.jsonl`、`labels.json` 等 18–21 个文件） | 0.3–2.9 MB | 只跟踪 2 个 | 是（秒级） |
+| `<id>/out/labels.json` | 标签 → 印出来的编号（由 `nlprep/out/public-lean/aux_labels.py` 从 `.aux` 抽取），配对要用的就是它 | 1–6 KB | 是 | 是（每篇 1–2 分钟） |
 | `<id>/tex/`、`<id>/lean/` | 原料：arXiv 源码与作者仓库快照 | 共 19 MB | 是 | 可重新下载 |
 
 ## 2. 五篇分别有什么（决定"留谁"）

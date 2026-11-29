@@ -1,0 +1,28 @@
+\section{Semantic Gap: What Did We Formalize?}\label{sec:semantic-gap}
+
+\noindent\textit{Are we proving the intended theorem?}\par
+
+Lean's kernel can reliably check an enormous number of formal inference steps,
+but it does so only relative to the definitions and assumptions it is given.
+We still have to verify that the symbols and statements carry the meanings we intend.
+
+For example, suppose a hypothetical library defines \code{IsPrime(p)} to mean
+that \(p\) is prime in the usual sense and \(p>3\). It can then correctly prove
+that every \code{IsPrime} is congruent to \(1\) or \(5\) modulo \(6\). A reader
+who interprets the name as ordinary primality overlooks the counterexamples
+\(2\) and \(3\). And this misunderstanding can propagate silently in the ocean
+of lean codes. While this is just a toy example, in a large network of formal
+libraries, similar restrictions can be harder to notice and can affect much
+less familiar mathematical objects.
+
+A naive response is to inspect every symbol in each statement one cares about.
+But as one cares about more statements and more of their proofs, the burden
+grows rapidly. Eventually one relies on libraries too large to read end to end;
+even a complete semantic review of one version would not remove the need to
+review later updates.
+
+Recent large public releases of AI-generated mathematical
+results make this scaling problem immediate: even when many arguments are
+accompanied by Lean formalizations, readers cannot reasonably be expected to
+independently reconstruct every definition, dependency, and intended scope
+\cite{OpenAIMathRelease2026}.

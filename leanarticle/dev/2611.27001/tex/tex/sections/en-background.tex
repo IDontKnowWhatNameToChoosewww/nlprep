@@ -1,0 +1,36 @@
+\section{Background and Aim}
+
+Mathematical proofs are important not only because they guarantee correctness.
+They also turn observed patterns into general principles, expose the
+conditions on which conclusions depend, and create abstraction layers that let
+us reason from completely new points of view.
+
+\emph{Reading and checking} proofs, however, are extremely expensive. Most
+proofs omit steps that trained readers can supply; for long arguments spanning
+hundreds of papers and several fields, the details may only be accessible to a
+few experts in the world. Given the nature of proofs, and because results are
+reused, a single uncorrected error in a foundational argument can propagate
+through later work and undermine an entire body of results. For this reason,
+historically and today, human mathematicians do their best to check all
+details manually. Fortunately, any proof can be broken down into many minute
+steps, each of which is routine enough for a computer to check.
+
+This pressure, together with the possibility of mechanical checking, led to the
+development of formal verifiers like Lean. Once a proof is written in Lean, the
+kernel mechanically checks every formal inference step against the given
+definitions and assumptions. Programs like this have been developed for decades,
+but writing and understanding fully detailed formal proofs have often been even
+harder than writing ordinary mathematical proofs.
+
+Fortunately, in 2026, agentic LLMs have become powerful enough to effectively
+assist with these tasks. Initial large-scale successes include the formalization
+of the Classification of the Finite Simple Groups, the Stacks Project, and
+Fermat's Last Theorem \cite{AxiomCFSG2026,AxiomStacks2026,AnthropicFLT2026}.
+These projects demonstrate both the scale agents can now reach and the review
+burden that follows: their formal artifacts are too large for any one person to
+read, understand, and check end to end without substantial collective effort.
+
+This opportunity is exciting, but proof production alone does not give us formal
+mathematics that a community can trust and reuse. This paper examines the limits
+of current success claims and the responsibilities that follow for the
+community.

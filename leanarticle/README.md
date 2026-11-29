@@ -40,9 +40,10 @@ leanarticle/
 就是用它做的，并据此定下了"只有 theorem/lemma/proposition/corollary/claim 参与编号配对"。也就是说它的答案
 已经被读过、规则已经按它调过，再拿它当测试样本，量出来的分数是开发分数。
 
-现在的 `test/` 只有 **`2611.33504`**，而它还没编出 `labels.json`（缺 `newtx.sty`），
-**等于目前没有可用的测试样本**。要补，得从 `nlprep/out/public-lean/table_repos.json`（14 个对照行 ≥10 的仓库）
-里再取几篇进来，**在方法冻结之前不要读它们的对照表**。
+现在的 `test/` 只有 **`2611.33504`**。它的 `labels.json` 已经做出来了（见下面的"编译与标签表"），
+**32 个标签、其中 8 个是定理类**，所以它现在是可用的测试样本；只是样本量太小，说明不了统计意义，
+要补得从 `nlprep/out/public-lean/table_repos.json`（14 个对照行 ≥10 的仓库）里再取几篇进来，
+**在方法冻结之前不要读它们的对照表**。
 
 ## 收进来的五篇
 
@@ -64,6 +65,31 @@ leanarticle/
 
 这一篇的形态和其它四篇不同：它的说明是"连接 VOA 与 CFSG 两个仓库、迁移 Lean/Mathlib 版本、搭 Griess 代数桥"，
 **更像把已有形式化拼起来**，不是从零形式化这篇论文；仓库里还有若干 `*Audit.lean`。当样本用时要单独看。
+
+## 编译与标签表
+
+配对要用到"印出来的编号 → 标签"，它来自 LaTeX 编译产物 `.aux` 里的 `\newlabel`：
+
+```
+\newlabel{thm:main}{{1}{3}{}{}{}}      % 标签 thm:main 印出来是 1
+```
+
+`nlprep/out/public-lean/aux_labels.py` 为每篇生成 `out/labels.json`（`labels`：标签→编号；
+`by_number`：编号→标签，一个编号常同时属于命题和公式，要按环境种类消歧）。它的做法是复制整棵 `tex/` 到临时目录、
+编译两遍、读 `.aux`；**不改 `tex/` 原件**。
+
+| 论文 | 标签 | 定理类 | 说明 |
+|:--|--:|--:|:--|
+| `dev/2611.27001` | 7 | 0 | 只有节标签；`main.tex` 用 `\input{tex/sections/...}`，解包时必须保留目录 |
+| `dev/2611.28952` | 48 | 12 | 直接编译通过 |
+| `dev/2611.29848` | 45 | 19 | 缺 `elsarticle.cls`；从 CTAN 取源码包后用 `latex elsarticle.ins` 生成 |
+| `dev/2611.32796` | 216 | 0 | 缺 `ulem.sty`；从 CTAN 直接取该文件（216 个多是公式与节标签） |
+| `test/2611.33504` | 32 | 8 | 缺 `newtx.sty`；**去掉 `\usepackage{newtx}` 后编译成功**，字体不影响编号 |
+
+装宏包的做法：本机是 Debian 的 TeX Live 2023、没有 sudo，`tlmgr` 因跨版本被拒，所以把包放进用户树
+`~/texmf/tex/latex/<包名>/` 再 `mktexlsr ~/texmf`。`newtx` 是个例外：它 `\input{binhex}`，而 CTAN 的新版和
+TeX Live 2023 版**都不带这个文件**，装不完整；但这一篇同时装了 `lmodern`，去掉 `newtx` 只改字体、不改编号，
+所以直接去掉更省事——`aux_labels.py` 就是这么做的（把去掉的宏包记在 `note` 里）。
 
 ## 怎么取的
 

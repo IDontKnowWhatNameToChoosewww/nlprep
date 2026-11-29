@@ -33,9 +33,14 @@ arXiv LaTeX 源码 + 作者的 Lean 仓库快照）。
 `2611.28952` 就是这样处理的：11-29 用它定下了"只有 theorem/lemma/proposition/corollary/claim
 参与编号配对"，因此已移出 test。
 
-**当前没有可用的测试样本**：`test/` 只剩 `2611.33504`，而它还没编出 `labels.json`（缺 `newtx.sty`）。
-补的办法是从 `nlprep/out/public-lean/table_repos.json`（14 个对照行 ≥10 的仓库）里再取 3–5 篇进 `test/`，
-加进去之前**不要**读它们的对照表内容；装齐 TeX 包让 `2611.33504` 编出 `labels.json` 也要做。
+**测试样本现在可用了，但只有 1 篇**：`test/2611.33504` 的 `labels.json` 已生成（32 个标签、8 个定理类），
+做法是去掉 `\usepackage{newtx}` 再编译（`newtx` 依赖的 `binhex.tex` 两边都缺，而字体不影响编号）。
+这一篇的 README 对照表（Theorem 1–4、Lemma 1、Corollary 1、Proposition 1–2）正好可以对上
+`thm:main`/`thm:circle-tori`/`thm:exactness`/`thm:koranyi-rigidity`/`lem:criterion`/`cor:product-spheres`/
+`prop:heisenberg`/`prop:deformation-obstructions`。
+
+量够之前的办法：从 `nlprep/out/public-lean/table_repos.json`（14 个对照行 ≥10 的仓库）里再取 3–5 篇进 `test/`，
+加进去之前**不要**读它们的对照表内容。
 
 ## 1. 三步，按顺序
 
