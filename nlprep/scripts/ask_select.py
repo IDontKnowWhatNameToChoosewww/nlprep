@@ -12,8 +12,8 @@ empty places (answers are keyed by the question's id).
 
 The evidence in a question is a list of sentence ids; the asker loads
 sentences.jsonl from the run and shows the model the actual text (a question without
-the sentence is unanswerable).  Answers are checkpointed after every batch, so a
-killed run loses at most one batch.
+the sentence is unanswerable).  Answers are checkpointed every fifth batch, so a
+killed run loses at most five batches.
 """
 from __future__ import annotations
 

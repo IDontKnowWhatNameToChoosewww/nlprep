@@ -145,8 +145,6 @@ def certain_role(sent, purpose_name, nxt_is_item, is_first):
         if mkind == "continuation" and is_first:
             continue
         if mkind == "conclusion" and nxt_is_item:
-            continue
-        if mkind == "conclusion" and nxt_is_item:
             # the table's condition: "后面不是紧跟条目"; an announcement ending
             # in a colon was already taken as a leadin above, anything else is
             # ambiguous and becomes a question
@@ -423,7 +421,7 @@ def select(out, paper, answers=None):
         if not CONV_RE.search(low):
             continue
         meta["conventions"] += 1
-        scope, by = None, None
+        scope, by, from_here = None, None, False
         if re.search(r"\b(?:in|throughout|for)\s+(?:this|the)\s+"
                      r"(?:paper|article|note|thesis|monograph)\b", low, re.I):
             scope, by = [], "rule"
@@ -438,18 +436,18 @@ def select(out, paper, answers=None):
                 "this section, not the whole paper.", SCOPE_OPTIONS,
                 {"sentence": s["sid"]}, answers, questions, extra=low)
             meta["convention_scope_pending"] += 1
+            # the answer comes back from _question: looking it up again by a
+            # rebuilt id does not work, because the id was computed from the
+            # longer question above plus the sentence text
             if ans == "paper":
                 scope, by = [], "model"
             elif ans == "section":
                 scope, by = s.get("section_scope") or [], "model"
             elif ans == "from-here":
                 scope, by = s.get("section_scope") or [], "model"
+                from_here = True
         convs.append({"sid": s["sid"], "scope": scope, "by": by,
-                      "from_here": by == "model" and
-                      (answers.get(qid("convention_scope", paper,
-                                       s.get("unit") or "", s["sid"],
-                                       "How far does this convention apply?"))
-                       == "from-here")})
+                      "from_here": from_here})
     for p in props.values():
         scope = p.get("section_scope") or []
         first = order[p["sentences"][0]["sid"]] if p["sentences"] else 0

@@ -44,14 +44,26 @@
 | 2 | `ask_select.py` | `import pending_names` 改为用作者仓库 `pipeline/scripts/pending_names.py`，**不带我们那份过去** | 作者那份更新（1,015 行 vs 965 行，多一个 `positive_count`）；`ask_select` 只用 `backend_config`、`call_model`、`_json_from`，两边都有 |
 | 3 | `selection.py` | 不用改；核对它读的切分字段（`section_scope`、`enclosing_units`、`content_kind`、公式 `role`、`split_status.json`）在作者的切分产物里都有 | 切分层 18/18 同步，预期都在；要在干净克隆里实测一次 |
 | 4 | `probe_select.py` | `GTED = "/home/roger/gted"` 换成按 `__file__` 推出的仓库根；`/tmp/probe_select` 换成 `tempfile.mkdtemp()` | 写死的绝对路径在别人机器上必坏，也不该出现在公开仓库 |
-| 5 | `ask_select.py` 文件头 | "Answers are checkpointed after every batch" 改成每 5 批落盘（代码就是这么做的），或改代码 | 说明与实现不一致 |
+| 5 | `ask_select.py` 文件头 | **已修（11-29）**："Answers are checkpointed after every batch" 改成"every fifth batch"，与代码一致 | 说明与实现不一致 |
 | 6 | 作者的 `tests/run_all.py` | 加上两个探针 | 否则作者跑全套时不会测到选句 |
-| 7 | `data/issue_kinds.json` | 加 7 个 `select:*`（含 `select:paragraph-pending`），`gate` 与说明照 gted；其中 `select:role-pending` 的说明还写着已不存在的 `selection_role_todo.json`，改成 `selection_llm_todo.json` | 选句写的账本种类不登记会被作者的校验当成未知种类 |
-| 8 | `selection.py` 规则 6 | **写说明时发现的错误**：`from_here` 用 `qid("convention_scope", …, "How far does this convention apply?")` 去查答案，但出题时的问题原文更长、还带了 `extra=low`，两个 id 永远不相等，所以 `from-here` 的答案一律被当成 `section`（整节都生效，包括约定之前的命题）。要改成用出题时返回的 id 查。探针第 20 条只测了 `paper`，没测出来，要补一条 `from-here` | 选句结果错误（约定被挂到它之前的命题上） |
-| 9 | `selection.py` `certain_role` | 结论词"紧接条目前不判"的检查写了两遍，删一份 | 重复代码 |
+| 7 | `data/issue_kinds.json` | 加 7 个 `select:*`（含 `select:paragraph-pending`），`gate` 与说明照 gted。**gted 这边（11-29 已修）**：`select:role-pending` 的说明原来还写着已不存在的 `selection_role_todo.json`，已改成 `selection_llm_todo.json` | 选句写的账本种类不登记会被作者的校验当成未知种类 |
+| 8 | `selection.py` 规则 6 | **已修（11-29）**。`from_here` 原来用 `qid("convention_scope", …, "How far does this convention apply?")` 去查答案，但出题时的问题原文更长、还带了 `extra=low`，两个 id 永远不相等（实测 `ab9612c2…` vs `177fe60a…`），所以 `from-here` 一律被当成 `section`，约定被挂到它**之前**的命题上。现在直接用 `_question` 返回的答案 | 选句结果错误（约定作用域被放大） |
+| 9 | `selection.py` `certain_role` | **已修（11-29）**：结论词"紧接条目前不判"的检查写了两遍，删掉一份 | 重复代码 |
 
 可选、不建议这次做：在作者的 `run.sh` 里加一步选句。`run.sh` 现在只做切分，选句要不要进默认流程应由作者决定，
 先作为独立命令提供。
+
+### 2.1 第 8 条的验证（先红后绿）
+
+探针里加了两条夹具与两条检查：
+
+| 检查 | 内容 |
+|:--|:--|
+| 26 | 约定句 `s26` 夹在 `thm:before` 与 `thm:after` 之间、答 `from-here` 时，只挂到 `thm:after` |
+| 27 | 同一个问题答 `section` 时，两条命题都挂上——用来说明第 26 条不是恒真 |
+
+实测：把 `from_here` 退回旧写法，第 26 条 **RED**（`before` 和 `after` 都挂上了 `s26`）；
+恢复修复后 42 条全绿。`run_all` 30/30，切分层同步仍是"18 相同、1 不同（`issue_kinds.json`）"。
 
 ## 3. 探针要满足的条件
 

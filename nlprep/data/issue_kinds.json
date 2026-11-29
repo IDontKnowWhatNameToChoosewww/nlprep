@@ -220,7 +220,7 @@
   "select:role-pending": {
    "gate": "none",
    "route": "ledger",
-   "about": "a selected sentence whose wording does not settle its role; selection_role_todo.json asks a model or a person"
+   "about": "a selected sentence whose wording does not settle its role; selection_llm_todo.json asks a model or a person"
   },
   "select:llm-pending": {
    "gate": "none",

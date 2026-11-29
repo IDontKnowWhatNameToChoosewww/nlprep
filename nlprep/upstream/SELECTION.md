@@ -41,7 +41,7 @@ python3 pipeline/scripts/ask_select.py --run OUT --merge       # 带着答案重
 | 3 保留与断言 | 保留断言、定义、记号、设定、未断言五类；未断言的 `asserted: false` | — |
 | 4 句子角色 | 只公式的句子为 `formula`，只引用的为 `reference`；后面紧跟条目、内容为 `Then` 或以冒号结尾的 `Then … the following` 为 `leadin`；其余按 `data/selection_markers.json` 里 `certainty: certain` 的句首词判 | 其余句子 |
 | 5 上下文 | 只生成候选：命题之前、同节或上级节、句首为 `Let`、`Denote`、`Fix`、`We define` 等或含 `we say`、`is called` 的正文句 | 每个候选是否需要 |
-| 6 约定 | 句首为 `Throughout`、`Henceforth`、`From now on`、`Unless otherwise stated` 的是约定；句中写明 `this paper`、`the paper`、`this section` 等时直接定范围 | 没写明范围的：全文、本节，还是本节此后 |
+| 6 约定 | 句首为 `Throughout`、`Henceforth`、`From now on`、`Unless otherwise stated` 的是约定；句中写明 `this paper`、`the paper`、`this section` 等时直接定范围 | 没写明范围的：全文、本节，还是本节此后（答本节此后时，只挂到该句之后的命题） |
 | 7 引用闭包 | `\ref` 指向命题时带上它的句子和全部条目；指向条目、其他单元或公式标签时带上对应句子。只展开一层 | — |
 | 8 后置定义 | 句中 `, where` 之后有公式或引用时标 `has_where`，句子不拆 | — |
 | 9 引言重述 | 节标题含 `Introduction` 的命题标 `in_introduction`；与后文命题词重合度不低于 0.5 的生成候选对 | 候选对是否同一条命题 |

@@ -141,6 +141,15 @@ sents = [
     # ",where" without the space must not raise
     sent("s24", "The value MATH13 is the sum,where MATH14 is fixed.",
          "thm:w", "theorem", formulas=("MATH13", "MATH14")),
+    # from-here: a convention with no stated scope sits between two statements;
+    # only the later one may carry it, and only when the answer says from-here.
+    # Its content_kind is formula_only so that it is not also a prose paragraph.
+    sent("s25", "The value MATH15 is fixed.", "thm:before", "theorem",
+         formulas=("MATH15",), section="5 Later"),
+    sent("s26", "Henceforth, MATH16 is fixed.", "prose#6", "prose",
+         formulas=("MATH16",), kind="formula_only", section="5 Later"),
+    sent("s27", "Then MATH17 holds.", "thm:after", "theorem",
+         formulas=("MATH17",), section="5 Later"),
 ]
 forms = [
     formula("MATH1", "display", label="eq:1"),
@@ -156,6 +165,8 @@ forms = [
     formula("MATH9", "display"), formula("MATH10", "display"),
     formula("MATH11", "inline"), formula("MATH12", "display"),
     formula("MATH13", "inline"), formula("MATH14", "inline"),
+    formula("MATH15", "inline"), formula("MATH16", "inline"),
+    formula("MATH17", "inline"),
 ]
 blocks = [{"id": "content1", "kind": "footnote", "status": "parsed",
            "anchor_ref": "REF6", "raw": "\\footnote{a note}"}]
@@ -267,6 +278,8 @@ for it in todo:
         ans[it["id"]] = "need"
     elif it["kind"] == "convention_scope" and it["sid"] == "s3":
         ans[it["id"]] = "section"
+    elif it["kind"] == "convention_scope" and it["sid"] == "s26":
+        ans[it["id"]] = "from-here"
     elif it["kind"] == "nested" and it["unit"] == "thm:inner":
         ans[it["id"]] = "merge"
     elif it["kind"] == "restated":
@@ -310,6 +323,38 @@ check("24b. a kept paragraph goes to selection_prose.jsonl",
 
 check("24. a rule role is not overwritten",
       roles2.get("s4") == ("premise", "rule"), str(roles2.get("s4")))
+
+# ---- from-here: the answer must reach the right statements --------------
+def conv_sids(rows_by_id, pid):
+    return [c["sid"] for c in rows_by_id.get(pid, {}).get("conventions") or []]
+
+
+check("26. a from-here convention skips the statement before it",
+      "s26" in conv_sids(by2, "thm:after")
+      and "s26" not in conv_sids(by2, "thm:before"),
+      "after=%s before=%s" % (conv_sids(by2, "thm:after"),
+                              conv_sids(by2, "thm:before")))
+
+# the same question answered "section" must reach both, otherwise the check
+# above would pass even if from-here were ignored
+run3 = os.path.join(tmp, "section_scope")
+os.makedirs(run3)
+for name in ("sentences.jsonl", "formulas.json", "content_blocks.json",
+             "split_status.json"):
+    shutil.copy(os.path.join(run1, name), os.path.join(run3, name))
+ans3 = dict(ans)
+for it in todo:
+    if it["kind"] == "convention_scope" and it["sid"] == "s26":
+        ans3[it["id"]] = "section"
+ans3_path = os.path.join(run3, "selection_answers.json")
+json.dump({"answers": ans3}, open(ans3_path, "w"), ensure_ascii=False)
+r4, rows4, _todo4, _meta4 = run(run3, ans3_path)
+by4 = {p["id"]: p for p in rows4}
+check("27. the same convention answered 'section' reaches both statements",
+      "s26" in conv_sids(by4, "thm:before")
+      and "s26" in conv_sids(by4, "thm:after"),
+      "before=%s after=%s" % (conv_sids(by4, "thm:before"),
+                              conv_sids(by4, "thm:after")))
 
 # ---- a paper that must be skipped --------------------------------------
 run2 = os.path.join(tmp, "pending")
