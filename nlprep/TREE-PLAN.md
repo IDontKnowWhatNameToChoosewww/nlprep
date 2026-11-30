@@ -440,6 +440,10 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 | 多 LLM 比对（同 50 句、同一提示词、K=3） | 平均一致度 **0.877**、全一致 **39/50**、<0.5 只有 **6 句**、5 句无答案。比主谓宾版的 0.731 高得多——**整段 leaf 比切主谓宾稳**。 |
 | 分歧例 | `MATH2802 is an isomorphism … such that the induced automorphism … is the identity.`：两次切成两个 leaf，一次并成一个 leaf，一致度 0.444——正是 §6.2.1 未决的关系从句；另有一句 structure vs cannot（0.0）。 |
 | 用法 | 一致度仍然只作**人工排序**：39 句全一致可以直接进，6 句低分和 5 句无答案先给人看；不作自动接受门槛。 |
+| 人工判定（11 句，2026-11-30） | 结构对 **4**、不能对 **5**、错 **2**。有模型答案的 6 句里 **4 句对、2 句错**；5 句无答案的句子人工都判得出（结构对 2、不能对 3），说明这 5 句不是"无法判断"，是模型三次都没返回可用答案。 |
+| 一致度不是正确率的代理 | 一致度 0.0 的 5 句里：错 2、不能对 2、结构对 1——同样 0.0，对错各半；0.444 那句反而判对。所以一致度只能排序，不能当正确率用。 |
+| 错误类型（2 句） | ① `MATH2802 … such that …` 之外的 `When … is trivially …, the cohomology is called …`：第 1 次只复述整句、第 2 次判不能，都丢了条件与主句关系；② `Let MATH399 and MATH400 be … respectively …`：`respectively` 的配对关系被并进第一个主语。 |
+| 产物 | `out/structure-50/review-11-filled.csv`、`review-11-score.json`。 |
 | 接入 `selection.py` | **未做**。按本节决定，接入时要取消段落题的 `keep` 与角色题，改为逐句问结构/不能；在接入前，现有 9,498 段段落答案与角色答案仍是作废对象。 |
 | `ask_spans.py` | **已删除**（2026-11-30 晚定：建树不找主谓宾），连同 `ask_spans_ensemble.py`、`probe_spans.py`、`out/spans-100/`。 |
 

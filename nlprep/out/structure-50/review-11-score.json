@@ -1,0 +1,30 @@
+{
+ "rows": 11,
+ "verdicts": {
+  "结构对": 4,
+  "错": 2,
+  "不能对": 5
+ },
+ "answered_rows": 6,
+ "answered_correct": 4,
+ "answered_wrong": 2,
+ "no_answer_rows": 5,
+ "no_answer_verdicts": {
+  "结构对": 2,
+  "不能对": 3
+ },
+ "by_agreement": {
+  "0.444": {
+   "结构对": 1
+  },
+  "none": {
+   "结构对": 2,
+   "不能对": 3
+  },
+  "0.0": {
+   "错": 2,
+   "不能对": 2,
+   "结构对": 1
+  }
+ }
+}
