@@ -315,7 +315,9 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 | 机械检验 | 谓语与论元都是原句的连续子串、互不重叠；每个 `MATHn` 在树里恰好出现一次（检查点 3、6）；论元数与谓语形态不矛盾的检查待定 |
 | 已写（2026-11-30） | `scripts/ask_spans.py`。模型不数字符，返回**原句片段**（`predicate: "be a group"`、`arguments: [{role, text}]`），脚本用 `str.find` 转成字符区间，再按 `tokens` 转成词元区间；答案缓存 `OUT/spans_answers.json`（按 id+原文哈希）。 |
 | 检验 | `validate()`：片段必须原文可寻（大小写不敏感回退）、互不重叠、角色在 `subject/object/complement/adverbial/other` 内；`MATHn` 未被覆盖只记 `uncovered_placeholders`（告警，不拒答）。探针 `tests/probe_spans.py` **7 条**，已进 `run_all`（31/31）。 |
-| 首测 | 6 句：接受 5、拒 1（模型把 `We` 写成 `we`，已加大小写回退）；谓词给出的是单个动词（`show`/`give`），补语/宾语落在论元里——是否符合 `atom` 的"谓语 + 论元"口径要人工看几条再定。 |
+| 首测（100 段、281 句） | 接受 **260（92.5%）**、拒 21。拒因：谓词原文找不到 9、与论元重叠 8、论元找不到 2、论元互相重叠 2。论元角色：subject 200、object 137、complement 78、adverbial 48、other 4。谓词词数：1 词 140、2 词 35、3 词 27、**空 35**。 |
+| 两个已知缺口 | ① **97/260（37%）的答案有未覆盖的 `MATHn`**——模型只给主要论元，把公式留在外面；树检查点 3 会拦。② **一句只给一个 atom**：`… exists …, and hence we proved …` 这类并列句只切了第一段；`atom` 是"每个原子命题一个"，所以输出应是 **atoms 列表**，不是单个 predicate。下一版改多 atom + 强制覆盖公式。 |
+| 产物 | `out/spans-100/`：`items.jsonl`、`spans_answers.json`、`summary.json`。 |
 
 选句阶段**不用**主谓宾：角色题与段落题只给原句与上下文，不附 DepCCG 的字段——那里要的是"这句在命题里干什么"，
 主谓宾帮不上，附上反而可能把模型锚定到一个可能错的句法分析上。

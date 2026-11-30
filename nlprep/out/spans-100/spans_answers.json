@@ -1,0 +1,8291 @@
+{
+ "answers": {
+  "2e5bea2a458fa4e4": {
+   "predicate": "holds",
+   "predicate_span": [
+    59,
+    64
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH769",
+     "start": 65,
+     "end": 72,
+     "tokens": [
+      10,
+      11
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH768"
+   ],
+   "predicate_tokens": [
+    9,
+    10
+   ]
+  },
+  "e11883ed9b582e79": {
+   "predicate": "let",
+   "predicate_span": [
+    9,
+    12
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "MATH770",
+     "start": 13,
+     "end": 20,
+     "tokens": [
+      3,
+      4
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH771",
+    "MATH772"
+   ],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "245c8dfc55fad686": {
+   "predicate": "exists",
+   "predicate_span": [
+    22,
+    28
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the limit MATH777",
+     "start": 4,
+     "end": 21,
+     "tokens": [
+      1,
+      4
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF209",
+    "MATH778"
+   ],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "ae9339655668021c": {
+   "predicate": "implies",
+   "predicate_span": [
+    5,
+    12
+   ],
+   "arguments": [
+    {
+     "role": "complement",
+     "text": "that MATH779 for every MATH780",
+     "start": 38,
+     "end": 68,
+     "tokens": [
+      7,
+      12
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "4c77a9e7812bcc50": {
+   "predicate": "can be derived",
+   "predicate_span": [
+    21,
+    35
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Several consequences",
+     "start": 0,
+     "end": 20,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "by this fact",
+     "start": 36,
+     "end": 48,
+     "tokens": [
+      5,
+      8
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF210",
+    "MATH781",
+    "MATH782",
+    "MATH783"
+   ],
+   "predicate_tokens": [
+    2,
+    5
+   ]
+  },
+  "3272c78cda4e88dd": {
+   "predicate": "know",
+   "predicate_span": [
+    30,
+    34
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 27,
+     "end": 29,
+     "tokens": [
+      5,
+      6
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "that MATH2797 and that MATH2798 induces an isomorphism between the marked curves MATH2799",
+     "start": 35,
+     "end": 124,
+     "tokens": [
+      7,
+      20
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF120"
+   ],
+   "predicate_tokens": [
+    6,
+    7
+   ]
+  },
+  "288401836fef9480": {
+   "predicate": "induces",
+   "predicate_span": [
+    64,
+    71
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the map of quasi-parabolic vector bundles MATH2800",
+     "start": 13,
+     "end": 63,
+     "tokens": [
+      3,
+      10
+     ]
+    },
+    {
+     "role": "object",
+     "text": "an isomorphism MATH2801",
+     "start": 72,
+     "end": 95,
+     "tokens": [
+      11,
+      14
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    10,
+    11
+   ]
+  },
+  "9778e203ef9d9f19": {
+   "predicate": "is",
+   "predicate_span": [
+    20,
+    22
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH2802",
+     "start": 11,
+     "end": 19,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "an isomorphism between moduli spaces of parabolic vector bundles on MATH2803 such that the induced automorphism on the marked curve is the identity",
+     "start": 23,
+     "end": 170,
+     "tokens": [
+      4,
+      27
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "63cc9f958de3d902": {
+   "predicate": "assume",
+   "predicate_span": [
+    69,
+    75
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 3,
+     "end": 5,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "without loss of generality that MATH2804 induced the identity map on MATH2805",
+     "start": 76,
+     "end": 153,
+     "tokens": [
+      16,
+      28
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    15,
+    16
+   ]
+  },
+  "57023b3c0012d22e": {
+   "predicate": "act",
+   "predicate_span": [
+    85,
+    88
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the Hecke operators away from MATH114",
+     "start": 47,
+     "end": 84,
+     "tokens": [
+      8,
+      14
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "trivially on MATH115",
+     "start": 89,
+     "end": 109,
+     "tokens": [
+      15,
+      18
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH116",
+    "MATH117"
+   ],
+   "predicate_tokens": [
+    14,
+    15
+   ]
+  },
+  "9de6e80f4a12cd45": {
+   "predicate": "makes",
+   "predicate_span": [
+    5,
+    10
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "This",
+     "start": 0,
+     "end": 4,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "it",
+     "start": 11,
+     "end": 13,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "possible to use geometry on MATH118",
+     "start": 14,
+     "end": 49,
+     "tokens": [
+      3,
+      9
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "ef566d507252cfd1": {
+   "predicate": "constructs",
+   "predicate_span": [
+    64,
+    74
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Section 4.2 of loc. cit., (Case 2)",
+     "start": 28,
+     "end": 62,
+     "tokens": [
+      5,
+      17
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a MATH3886-transfer MATH3887 of MATH3888",
+     "start": 75,
+     "end": 115,
+     "tokens": [
+      19,
+      26
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH3885"
+   ],
+   "predicate_tokens": [
+    18,
+    19
+   ]
+  },
+  "e8c1b4f3dd422c45": {
+   "predicate": "check",
+   "predicate_span": [
+    75,
+    80
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "one",
+     "start": 67,
+     "end": 70,
+     "tokens": [
+      18,
+      19
+     ]
+    },
+    {
+     "role": "object",
+     "text": "directly that MATH3892 is surjective",
+     "start": 81,
+     "end": 117,
+     "tokens": [
+      21,
+      26
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH3889",
+    "MATH3890",
+    "MATH3891"
+   ],
+   "predicate_tokens": [
+    20,
+    21
+   ]
+  },
+  "3a0dfc3af6bdca55": {
+   "predicate": "define",
+   "predicate_span": [
+    23,
+    29
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "possible",
+     "start": 11,
+     "end": 19,
+     "tokens": [
+      3,
+      4
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a transfer MATH3893, as in Section 4 of loc. cit., making the obvious diagram commutative",
+     "start": 30,
+     "end": 119,
+     "tokens": [
+      6,
+      25
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "45e4f6ffb5c26218": {
+   "predicate": "is",
+   "predicate_span": [
+    14,
+    16
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the cohomology",
+     "start": 37,
+     "end": 51,
+     "tokens": [
+      6,
+      8
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "usually called the cohomology of the Lie algebra MATH1236, denoted simply by MATH1237",
+     "start": 55,
+     "end": 140,
+     "tokens": [
+      9,
+      23
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH1234",
+    "MATH1235"
+   ],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "5ebe92c57b0a3e3a": {
+   "predicate": "Let",
+   "predicate_span": [
+    0,
+    3
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "MATH282 be a marked bordered surface",
+     "start": 4,
+     "end": 40,
+     "tokens": [
+      1,
+      7
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    0,
+    1
+   ]
+  },
+  "35f12ed540caa0fd": {
+   "predicate": "mean",
+   "predicate_span": [
+    25,
+    29
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 22,
+     "end": 24,
+     "tokens": [
+      6,
+      7
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a smooth path MATH284 on MATH285 connecting points of MATH286 whose interior lies in the interior of MATH287 and which has no self-intersections in its interior",
+     "start": 30,
+     "end": 190,
+     "tokens": [
+      8,
+      34
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH283"
+   ],
+   "predicate_tokens": [
+    7,
+    8
+   ]
+  },
+  "6975efbae55465ed": {
+   "predicate": "forms",
+   "predicate_span": [
+    14,
+    19
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH418",
+     "start": 6,
+     "end": 13,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "an abelian normal subgroup of MATH419",
+     "start": 20,
+     "end": 57,
+     "tokens": [
+      4,
+      10
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH420",
+    "MATH421"
+   ],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "9bb93317b08ce039": {
+   "predicate": "know",
+   "predicate_span": [
+    13,
+    17
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 10,
+     "end": 12,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "from REF103 that MATH422",
+     "start": 18,
+     "end": 42,
+     "tokens": [
+      4,
+      8
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "4e526de62d6e1e53": {
+   "predicate": "did not make use of",
+   "predicate_span": [
+    36,
+    55
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the definition of MATH563",
+     "start": 10,
+     "end": 35,
+     "tokens": [
+      2,
+      6
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the Hodge filtration",
+     "start": 56,
+     "end": 76,
+     "tokens": [
+      11,
+      14
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    6,
+    11
+   ]
+  },
+  "ae5e06636ff861f8": {
+   "predicate": "is given by",
+   "predicate_span": [
+    40,
+    51
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The relation between these two lattices",
+     "start": 0,
+     "end": 39,
+     "tokens": [
+      0,
+      6
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the following proposition",
+     "start": 52,
+     "end": 77,
+     "tokens": [
+      9,
+      12
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    6,
+    9
+   ]
+  },
+  "4006c4050b2c73f6": {
+   "predicate": "implies",
+   "predicate_span": [
+    90,
+    97
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "it",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "role": "object",
+     "text": "the following",
+     "start": 98,
+     "end": 111,
+     "tokens": [
+      20,
+      22
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF39",
+    "MATH254"
+   ],
+   "predicate_tokens": [
+    19,
+    20
+   ]
+  },
+  "65a627c261c7bce5": {
+   "predicate": "is not homotopic, relative to its endpoints, to",
+   "predicate_span": [
+    29,
+    76
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH288",
+     "start": 21,
+     "end": 28,
+     "tokens": [
+      4,
+      5
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a single point or to a path in MATH289 whose interior contains no marked points",
+     "start": 77,
+     "end": 156,
+     "tokens": [
+      15,
+      30
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    15
+   ]
+  },
+  "dd07b1b1b0c5c23a": {
+   "predicate": "is called",
+   "predicate_span": [
+    136,
+    145
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "A segment of the boundary of MATH290 that connects two marked points (possibly coinciding) without passing through a third marked point",
+     "start": 0,
+     "end": 135,
+     "tokens": [
+      0,
+      23
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "a boundary segment",
+     "start": 146,
+     "end": 164,
+     "tokens": [
+      25,
+      28
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    23,
+    25
+   ]
+  },
+  "03ae4364e24f5bf1": {
+   "predicate": "get",
+   "predicate_span": [
+    3,
+    6
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the following analogue of Theorem REF413, which is proved in the same way",
+     "start": 7,
+     "end": 80,
+     "tokens": [
+      2,
+      16
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "529f50f408b9395d": {
+   "predicate": "be",
+   "predicate_span": [
+    24,
+    26
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH399 and MATH400",
+     "start": 4,
+     "end": 23,
+     "tokens": [
+      1,
+      4
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "the (finite) Weyl group of MATH401 and the (affine) Weyl group of MATH402, respectively, where MATH403 is the simple reflection with respect to MATH404 for MATH405",
+     "start": 27,
+     "end": 190,
+     "tokens": [
+      5,
+      37
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "1a4bdc208e13e0ad": {
+   "predicate": "denote by",
+   "predicate_span": [
+    3,
+    12
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH406",
+     "start": 13,
+     "end": 20,
+     "tokens": [
+      3,
+      4
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "the length function on MATH407, whose restriction to MATH408 agrees with the one on MATH409, by MATH410 the identity element, and by MATH411 the longest element",
+     "start": 21,
+     "end": 181,
+     "tokens": [
+      4,
+      33
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    3
+   ]
+  },
+  "2cb88dbc4e5a2d87": {
+   "predicate": "denote",
+   "predicate_span": [
+    30,
+    36
+   ],
+   "arguments": [
+    {
+     "role": "adverbial",
+     "text": "For each MATH412",
+     "start": 0,
+     "end": 16,
+     "tokens": [
+      0,
+      3
+     ]
+    },
+    {
+     "role": "subject",
+     "text": "MATH413",
+     "start": 22,
+     "end": 29,
+     "tokens": [
+      5,
+      6
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "the translation in MATH414 by MATH415 (see REF102)",
+     "start": 37,
+     "end": 87,
+     "tokens": [
+      7,
+      17
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH416",
+    "MATH417"
+   ],
+   "predicate_tokens": [
+    6,
+    7
+   ]
+  },
+  "39e1148095c7cc8f": {
+   "predicate": "will turn out to be",
+   "predicate_span": [
+    98,
+    117
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "(the localization at MATH119 of) MATH120",
+     "start": 57,
+     "end": 97,
+     "tokens": [
+      10,
+      18
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "perverse (up to shift)",
+     "start": 118,
+     "end": 140,
+     "tokens": [
+      23,
+      29
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    18,
+    23
+   ]
+  },
+  "b476d507f2a1806d": {
+   "predicate": "will be",
+   "predicate_span": [
+    55,
+    62
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "(the localization at MATH121 of) MATH122",
+     "start": 14,
+     "end": 54,
+     "tokens": [
+      4,
+      12
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "concentrated in one degree and flat",
+     "start": 63,
+     "end": 98,
+     "tokens": [
+      14,
+      20
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    12,
+    14
+   ]
+  },
+  "ae49cc3b2af7a13d": {
+   "predicate": "is lost",
+   "predicate_span": [
+    27,
+    34
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "not much information",
+     "start": 6,
+     "end": 26,
+     "tokens": [
+      2,
+      5
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "by passing to the alternating sum of the MATH123-cohomology groups",
+     "start": 35,
+     "end": 101,
+     "tokens": [
+      7,
+      19
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    7
+   ]
+  },
+  "1e7094af75da16e8": {
+   "predicate": "will use",
+   "predicate_span": [
+    17,
+    25
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 14,
+     "end": 16,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "this argument",
+     "start": 26,
+     "end": 39,
+     "tokens": [
+      5,
+      7
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "inductively",
+     "start": 40,
+     "end": 51,
+     "tokens": [
+      7,
+      8
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "to show that MATH124 is trivial on all strata except the MATH125-dimensional stratum, which will then give the desired bound",
+     "start": 52,
+     "end": 176,
+     "tokens": [
+      8,
+      31
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    5
+   ]
+  },
+  "4aadbfd15b1f9d9c": {
+   "predicate": "can define",
+   "predicate_span": [
+    3,
+    13
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a notion of MATH3878-transfer of functions",
+     "start": 14,
+     "end": 56,
+     "tokens": [
+      3,
+      11
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "as in Section 4 of REF349",
+     "start": 57,
+     "end": 82,
+     "tokens": [
+      11,
+      17
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    3
+   ]
+  },
+  "6a3ecd1d2dc86d73": {
+   "predicate": "defines",
+   "predicate_span": [
+    114,
+    121
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the dual map to the MATH3882-morphism MATH3883",
+     "start": 67,
+     "end": 113,
+     "tokens": [
+      13,
+      22
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the transfer MATH3884",
+     "start": 122,
+     "end": 143,
+     "tokens": [
+      23,
+      26
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "(Case 1) of Section 4.2 of REF350",
+     "start": 145,
+     "end": 178,
+     "tokens": [
+      27,
+      36
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH3879",
+    "MATH3880",
+    "MATH3881"
+   ],
+   "predicate_tokens": [
+    22,
+    23
+   ]
+  },
+  "489d9214e91088ca": {
+   "predicate": "are defined in",
+   "predicate_span": [
+    33,
+    47
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The following sheaves on MATH512",
+     "start": 0,
+     "end": 32,
+     "tokens": [
+      0,
+      5
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "REF84",
+     "start": 48,
+     "end": 53,
+     "tokens": [
+      8,
+      9
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH513",
+    "MATH514",
+    "MATH515",
+    "MATH516",
+    "MATH517",
+    "MATH518"
+   ],
+   "predicate_tokens": [
+    5,
+    8
+   ]
+  },
+  "2e597809f74e6bc8": {
+   "predicate": "is",
+   "predicate_span": [
+    81,
+    83
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the tilted integral structure sheaf MATH519",
+     "start": 37,
+     "end": 80,
+     "tokens": [
+      7,
+      13
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the (inverse) perfection of MATH520 (i.e., the inverse limit of MATH521 with respect to the Frobenius morphism)",
+     "start": 84,
+     "end": 195,
+     "tokens": [
+      14,
+      39
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    13,
+    14
+   ]
+  },
+  "0893c889792ca1cf": {
+   "predicate": "be",
+   "predicate_span": [
+    12,
+    14
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH373",
+     "start": 4,
+     "end": 11,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "a compact open subgroup",
+     "start": 15,
+     "end": 38,
+     "tokens": [
+      3,
+      7
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "bc701bfdd66f37fc": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH374"
+   ]
+  },
+  "381e1f64543b08cb": {
+   "predicate": "be",
+   "predicate_span": [
+    12,
+    14
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH613",
+     "start": 4,
+     "end": 11,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "the space of all unitary connections on MATH614",
+     "start": 15,
+     "end": 62,
+     "tokens": [
+      3,
+      11
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH615"
+   ],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "a9dd1a306b9f8cfd": {
+   "predicate": "is",
+   "predicate_span": [
+    73,
+    75
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH619",
+     "start": 65,
+     "end": 72,
+     "tokens": [
+      13,
+      14
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "the space of MATH620-sections of the bundle MATH621 (with the conjugate action MATH622)",
+     "start": 76,
+     "end": 163,
+     "tokens": [
+      15,
+      32
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH616",
+    "MATH617",
+    "MATH618"
+   ],
+   "predicate_tokens": [
+    14,
+    15
+   ]
+  },
+  "98f1f4b7bee6318f": {
+   "predicate": "was further generalized",
+   "predicate_span": [
+    13,
+    36
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The argument",
+     "start": 0,
+     "end": 12,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "to the moduli space of symplectic bundles",
+     "start": 37,
+     "end": 78,
+     "tokens": [
+      5,
+      12
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "in REF4",
+     "start": 79,
+     "end": 86,
+     "tokens": [
+      12,
+      14
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    5
+   ]
+  },
+  "0e48e7430bc680d6": {
+   "predicate": "will generalize",
+   "predicate_span": [
+    18,
+    33
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 15,
+     "end": 17,
+     "tokens": [
+      4,
+      5
+     ]
+    },
+    {
+     "role": "object",
+     "text": "this result",
+     "start": 34,
+     "end": 45,
+     "tokens": [
+      7,
+      9
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "to the parabolic scenario",
+     "start": 46,
+     "end": 71,
+     "tokens": [
+      9,
+      13
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    7
+   ]
+  },
+  "ca265a1d9958e06f": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH2167",
+    "MATH2168",
+    "MATH2169",
+    "MATH2170"
+   ]
+  },
+  "55cfdbb0442af4c1": {
+   "predicate": "give",
+   "predicate_span": [
+    21,
+    25
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 18,
+     "end": 20,
+     "tokens": [
+      3,
+      4
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the description of the nodal set",
+     "start": 26,
+     "end": 58,
+     "tokens": [
+      5,
+      11
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "in Section REF112",
+     "start": 0,
+     "end": 17,
+     "tokens": [
+      0,
+      3
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF113",
+    "REF114"
+   ],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "3e4769bbd6b57ace": {
+   "predicate": "can be used to give",
+   "predicate_span": [
+    12,
+    31
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Lemma REF74",
+     "start": 0,
+     "end": 11,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a presentation for Specht modules different from Fulton's presentation given in Proposition REF75",
+     "start": 32,
+     "end": 129,
+     "tokens": [
+      7,
+      20
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    7
+   ]
+  },
+  "fea6ba56827c38b7": {
+   "predicate": "exists",
+   "predicate_span": [
+    58,
+    64
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The orbit space MATH623 (with suitable Sobolev structure)",
+     "start": 0,
+     "end": 57,
+     "tokens": [
+      0,
+      10
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "as a metrizable topological space",
+     "start": 65,
+     "end": 98,
+     "tokens": [
+      11,
+      16
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF138"
+   ],
+   "predicate_tokens": [
+    10,
+    11
+   ]
+  },
+  "3dc38e3482ffa05b": {
+   "predicate": "fix",
+   "predicate_span": [
+    21,
+    24
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 18,
+     "end": 20,
+     "tokens": [
+      3,
+      4
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a base point MATH624",
+     "start": 25,
+     "end": 45,
+     "tokens": [
+      5,
+      9
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF139",
+    "MATH625"
+   ],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "67b09618bdb5a9a9": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH626",
+    "MATH627",
+    "MATH628"
+   ]
+  },
+  "d36f2d3023cafc2d": {
+   "predicate": "acts",
+   "predicate_span": [
+    11,
+    15
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH629",
+     "start": 3,
+     "end": 10,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "on MATH630 freely",
+     "start": 16,
+     "end": 33,
+     "tokens": [
+      3,
+      6
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH631",
+    "REF140"
+   ],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "a51948fef42fec4e": {
+   "predicate": "is obtained",
+   "predicate_span": [
+    74,
+    85
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "such an automorphism",
+     "start": 24,
+     "end": 44,
+     "tokens": [
+      6,
+      9
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "from MATH33 by one of the previously described transformations",
+     "start": 86,
+     "end": 148,
+     "tokens": [
+      17,
+      26
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH32"
+   ],
+   "predicate_tokens": [
+    15,
+    17
+   ]
+  },
+  "966478f7dd6cb5fc": {
+   "predicate": "infer",
+   "predicate_span": [
+    39,
+    44
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 36,
+     "end": 38,
+     "tokens": [
+      8,
+      9
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "that MATH784",
+     "start": 45,
+     "end": 57,
+     "tokens": [
+      10,
+      12
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF211"
+   ],
+   "predicate_tokens": [
+    9,
+    10
+   ]
+  },
+  "565faca0d91b1b48": {
+   "predicate": "is",
+   "predicate_span": [
+    44,
+    46
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the function MATH785",
+     "start": 23,
+     "end": 43,
+     "tokens": [
+      4,
+      7
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "monotone non-decreasing",
+     "start": 47,
+     "end": 70,
+     "tokens": [
+      8,
+      10
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF212",
+    "MATH786"
+   ],
+   "predicate_tokens": [
+    7,
+    8
+   ]
+  },
+  "87dae6dfb856d537": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH787",
+    "MATH788"
+   ]
+  },
+  "a9f52c62f21e18c2": {
+   "predicate": "was initially proved",
+   "predicate_span": [
+    12,
+    32
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "This result",
+     "start": 0,
+     "end": 11,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "other",
+     "text": "by Kouvidakis and Pantev REF1",
+     "start": 33,
+     "end": 62,
+     "tokens": [
+      5,
+      10
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "using an argument on the fibers of the Hitchin map defined on the moduli space of Higgs bundles",
+     "start": 63,
+     "end": 158,
+     "tokens": [
+      10,
+      28
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    5
+   ]
+  },
+  "776a14d5fac456cc": {
+   "predicate": "gave",
+   "predicate_span": [
+    23,
+    27
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Hwang and Ramanan REF2",
+     "start": 0,
+     "end": 22,
+     "tokens": [
+      0,
+      4
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a different proof",
+     "start": 28,
+     "end": 45,
+     "tokens": [
+      5,
+      8
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "based on the study of Hecke curves on the moduli space",
+     "start": 46,
+     "end": 100,
+     "tokens": [
+      8,
+      19
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "a591cb53981454d6": {
+   "predicate": "proved",
+   "predicate_span": [
+    5,
+    11
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "They",
+     "start": 0,
+     "end": 4,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "that the Hitchin discriminant was isomorphic to the union of the images of all possible Hecke curves",
+     "start": 12,
+     "end": 112,
+     "tokens": [
+      2,
+      19
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "a7bc158da69d63ba": {
+   "predicate": "define",
+   "predicate_span": [
+    25,
+    31
+   ],
+   "arguments": [
+    {
+     "role": "complement",
+     "text": "the new Garnir relation MATH334",
+     "start": 32,
+     "end": 63,
+     "tokens": [
+      6,
+      11
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "where MATH335 is the length of column MATH336 and the sum is over all tableaux MATH337 that can be obtained from MATH338 by switching any element of column MATH339 with any element of any previous column",
+     "start": 65,
+     "end": 268,
+     "tokens": [
+      12,
+      48
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH332",
+    "MATH333"
+   ],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "f85eccb750277adf": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH340"
+   ]
+  },
+  "65ecb31132e26acc": {
+   "predicate": "is parameterized",
+   "predicate_span": [
+    91,
+    107
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the complement of the open subset of MATH5385-stable locally free sheaves in MATH5386",
+     "start": 5,
+     "end": 90,
+     "tokens": [
+      1,
+      16
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "by two copies of MATH5387",
+     "start": 108,
+     "end": 133,
+     "tokens": [
+      18,
+      23
+     ]
+    },
+    {
+     "role": "other",
+     "text": "and this locus is not contracted by the morphism to the Uhlenbeck compactification",
+     "start": 135,
+     "end": 217,
+     "tokens": [
+      24,
+      37
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    16,
+    18
+   ]
+  },
+  "49fcd50c4a2770a8": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "cf0e0f5860bf2e6a": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH564"
+   ]
+  },
+  "e7ba98c4021bb3fd": {
+   "predicate": "are birationally equivalent",
+   "predicate_span": [
+    62,
+    89
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "two moduli spaces MATH4200 and MATH4201",
+     "start": 22,
+     "end": 61,
+     "tokens": [
+      5,
+      11
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "if and only if their dimension coincide",
+     "start": 90,
+     "end": 129,
+     "tokens": [
+      14,
+      21
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    11,
+    14
+   ]
+  },
+  "aadab25a643cd230": {
+   "predicate": "show",
+   "predicate_span": [
+    32,
+    36
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "that, in the present setting, the classical unique continuation principle holds",
+     "start": 37,
+     "end": 116,
+     "tokens": [
+      6,
+      19
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "b7dc8d795b75d986": {
+   "predicate": "Let",
+   "predicate_span": [
+    0,
+    3
+   ],
+   "arguments": [
+    {
+     "role": "complement",
+     "text": "MATH1316",
+     "start": 4,
+     "end": 12,
+     "tokens": [
+      1,
+      2
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH1317",
+    "MATH1318",
+    "MATH1319",
+    "REF207"
+   ],
+   "predicate_tokens": [
+    0,
+    1
+   ]
+  },
+  "2a93c1ae845ac902": {
+   "predicate": "define",
+   "predicate_span": [
+    3,
+    9
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "MATH1320",
+     "start": 10,
+     "end": 18,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "to be the set of MATH1321-tuples of partitions MATH1322 such that MATH1323 is a partition of length (strictly) less than MATH1324 for each MATH1325; a partition of length less than MATH1326 is understood to be the empty partition MATH1327",
+     "start": 19,
+     "end": 257,
+     "tokens": [
+      3,
+      47
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "ab1c875d2929d344": {
+   "predicate": "set",
+   "predicate_span": [
+    23,
+    26
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "MATH1329",
+     "start": 27,
+     "end": 35,
+     "tokens": [
+      7,
+      8
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "where for a partition MATH1330, we set MATH1331",
+     "start": 37,
+     "end": 84,
+     "tokens": [
+      9,
+      18
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH1328"
+   ],
+   "predicate_tokens": [
+    6,
+    7
+   ]
+  },
+  "b05e36271c49c24f": {
+   "predicate": "carry over",
+   "predicate_span": [
+    19,
+    29
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Many constructions",
+     "start": 0,
+     "end": 18,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "to this relative situation",
+     "start": 30,
+     "end": 56,
+     "tokens": [
+      4,
+      8
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    4
+   ]
+  },
+  "70649030895d8e8a": {
+   "predicate": "is",
+   "predicate_span": [
+    21,
+    23
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "there",
+     "start": 15,
+     "end": 20,
+     "tokens": [
+      3,
+      4
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "still a continuous map MATH1308 defined in the same way",
+     "start": 24,
+     "end": 79,
+     "tokens": [
+      5,
+      15
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "b40b8fc8b3c74f11": {
+   "predicate": "can apply",
+   "predicate_span": [
+    12,
+    21
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 9,
+     "end": 11,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the previous results",
+     "start": 22,
+     "end": 42,
+     "tokens": [
+      5,
+      8
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "to obtain the following versions of Theorem REF261 and Theorem REF262",
+     "start": 43,
+     "end": 112,
+     "tokens": [
+      8,
+      19
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    5
+   ]
+  },
+  "058ab4936f7ad0c7": {
+   "predicate": "are in a position to give",
+   "predicate_span": [
+    7,
+    32
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 4,
+     "end": 6,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the explicit expression of the set MATH1016",
+     "start": 33,
+     "end": 76,
+     "tokens": [
+      8,
+      15
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    8
+   ]
+  },
+  "5fc0bd050f08c5f0": {
+   "predicate": "is",
+   "predicate_span": [
+    37,
+    39
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "One interesting case of the identity",
+     "start": 0,
+     "end": 36,
+     "tokens": [
+      0,
+      6
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "when the surface has only cusp boundary and MATH1089",
+     "start": 40,
+     "end": 92,
+     "tokens": [
+      7,
+      16
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    6,
+    7
+   ]
+  },
+  "cf556e41edb27e80": {
+   "predicate": "counts",
+   "predicate_span": [
+    26,
+    32
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the identity",
+     "start": 13,
+     "end": 25,
+     "tokens": [
+      3,
+      5
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the number of cusps",
+     "start": 33,
+     "end": 52,
+     "tokens": [
+      6,
+      10
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "d994045c0bfefd88": {
+   "predicate": "applies to",
+   "predicate_span": [
+    14,
+    24
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Theorem REF91",
+     "start": 0,
+     "end": 13,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "all compact connected Lie groups that are direct products of simple groups and circles",
+     "start": 25,
+     "end": 111,
+     "tokens": [
+      4,
+      18
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    4
+   ]
+  },
+  "2ee4ed44cdb12454": {
+   "predicate": "shows",
+   "predicate_span": [
+    129,
+    134
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Theorem REF92",
+     "start": 115,
+     "end": 128,
+     "tokens": [
+      23,
+      25
+     ]
+    },
+    {
+     "role": "object",
+     "text": "that we are not far off",
+     "start": 135,
+     "end": 158,
+     "tokens": [
+      26,
+      32
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH1030"
+   ],
+   "predicate_tokens": [
+    25,
+    26
+   ]
+  },
+  "78bb7f6d60df7c87": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH874",
+    "MATH875",
+    "MATH876",
+    "MATH877"
+   ]
+  },
+  "1ea947f55f8be400": {
+   "predicate": "is identified with",
+   "predicate_span": [
+    75,
+    93
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the \"best MATH3-Sobolev inequality\" on an open set MATH4",
+     "start": 18,
+     "end": 74,
+     "tokens": [
+      5,
+      18
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a family MATH5 of variational problems with critical volume and trace constraints",
+     "start": 94,
+     "end": 175,
+     "tokens": [
+      21,
+      33
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH1",
+    "MATH2"
+   ],
+   "predicate_tokens": [
+    18,
+    21
+   ]
+  },
+  "0615e8b3afde99bb": {
+   "predicate": "prove",
+   "predicate_span": [
+    25,
+    30
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 22,
+     "end": 24,
+     "tokens": [
+      4,
+      5
+     ]
+    },
+    {
+     "role": "object",
+     "text": "(i) for every MATH7 and MATH8, the existence of generalized minimizers that have at most one boundary concentration point, and: (ii) for MATH9, the existence of (classical) minimizers",
+     "start": 32,
+     "end": 215,
+     "tokens": [
+      7,
+      45
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH6"
+   ],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "b070ead286d44a88": {
+   "predicate": "establish",
+   "predicate_span": [
+    8,
+    17
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "rigidity results for the comparison theorem \"balls have the worst best Sobolev inequalities\" by the first named author and Villani",
+     "start": 18,
+     "end": 148,
+     "tokens": [
+      3,
+      25
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF5"
+   ],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "1d1c0e0bb8fe39c6": {
+   "predicate": "are primarily interested in",
+   "predicate_span": [
+    18,
+    45
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 15,
+     "end": 17,
+     "tokens": [
+      4,
+      5
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the representation volume for Lie groups that contain closed and cocompact semisimple subgroups",
+     "start": 46,
+     "end": 141,
+     "tokens": [
+      9,
+      22
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    9
+   ]
+  },
+  "c0e612db2c0c1af5": {
+   "predicate": "formulate",
+   "predicate_span": [
+    3,
+    12
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "all the results",
+     "start": 13,
+     "end": 28,
+     "tokens": [
+      2,
+      5
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "in the smooth category to avoid technicalities",
+     "start": 29,
+     "end": 75,
+     "tokens": [
+      5,
+      12
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "aa9a5fae2a00c93a": {
+   "predicate": "is",
+   "predicate_span": [
+    20,
+    22
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the representation volume",
+     "start": 42,
+     "end": 67,
+     "tokens": [
+      9,
+      12
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "a finite and nontrivial invariant for closed orientable smooth manifolds of the applicable dimension",
+     "start": 71,
+     "end": 171,
+     "tokens": [
+      13,
+      27
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "1ae85232610df16f": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH3590"
+   ]
+  },
+  "532784f7be0ca375": {
+   "predicate": "follow",
+   "predicate_span": [
+    13,
+    19
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 10,
+     "end": 12,
+     "tokens": [
+      3,
+      4
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the orientation described in REF483 so that MATH3591",
+     "start": 20,
+     "end": 72,
+     "tokens": [
+      5,
+      13
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH3592",
+    "MATH3593",
+    "MATH3594",
+    "MATH3595",
+    "MATH3596"
+   ],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "6e3195ed21bc1bc5": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH3597",
+    "MATH3598"
+   ]
+  },
+  "df88d899c1115598": {
+   "predicate": "is",
+   "predicate_span": [
+    35,
+    37
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH3601",
+     "start": 26,
+     "end": 34,
+     "tokens": [
+      5,
+      6
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the full subcategory of MATH3602 generated by MATH3603-stable objects MATH3604 with MATH3605",
+     "start": 38,
+     "end": 130,
+     "tokens": [
+      7,
+      21
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH3599",
+    "MATH3600"
+   ],
+   "predicate_tokens": [
+    6,
+    7
+   ]
+  },
+  "baa4d8fbdc49c124": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH3613",
+    "MATH3614"
+   ]
+  },
+  "245f56f335f6e6c8": {
+   "predicate": "set",
+   "predicate_span": [
+    3,
+    6
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH3615, MATH3616 and MATH3617",
+     "start": 7,
+     "end": 38,
+     "tokens": [
+      2,
+      7
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "fb73d093f32d64ed": {
+   "predicate": "have",
+   "predicate_span": [
+    8,
+    12
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 5,
+     "end": 7,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "equivalences MATH3620",
+     "start": 13,
+     "end": 34,
+     "tokens": [
+      3,
+      5
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "31f1acb95f53cafa": {
+   "predicate": "will consider explicitly only",
+   "predicate_span": [
+    3,
+    32
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "Cases REF141 and REF142",
+     "start": 33,
+     "end": 56,
+     "tokens": [
+      5,
+      9
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "as Case REF143 is covered in detail in REF146",
+     "start": 58,
+     "end": 103,
+     "tokens": [
+      10,
+      19
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    5
+   ]
+  },
+  "c853b3958dfb87bb": {
+   "predicate": "is",
+   "predicate_span": [
+    89,
+    91
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the universal covering group MATH1595 of MATH1596",
+     "start": 39,
+     "end": 88,
+     "tokens": [
+      8,
+      15
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "a Lie-group semidirect product of its maximal connected solvable subgroup with a maximal simply-connected semisimple subgroup, as induced by the Lie-algebra decomposition as a semidirect product, (see REF101)",
+     "start": 92,
+     "end": 300,
+     "tokens": [
+      16,
+      48
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    15,
+    16
+   ]
+  },
+  "1677723feea7a65e": {
+   "predicate": "is",
+   "predicate_span": [
+    27,
+    29
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The kernel of the covering",
+     "start": 0,
+     "end": 26,
+     "tokens": [
+      0,
+      5
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "a discrete central subgroup of MATH1597 REF102",
+     "start": 30,
+     "end": 76,
+     "tokens": [
+      6,
+      13
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "12470e0d6667ae64": {
+   "predicate": "is",
+   "predicate_span": [
+    69,
+    71
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the maximal normal solvable subgroup MATH1598 of MATH1599",
+     "start": 11,
+     "end": 68,
+     "tokens": [
+      2,
+      10
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "closed, and possibly disconnected, and the quotient group MATH1600 is a connected semisimple real Lie group with trivial center",
+     "start": 72,
+     "end": 199,
+     "tokens": [
+      11,
+      32
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    10,
+    11
+   ]
+  },
+  "308abeddb75ddef0": {
+   "predicate": "suffices to consider",
+   "predicate_span": [
+    54,
+    74
+   ],
+   "arguments": [
+    {
+     "role": "adverbial",
+     "text": "for a discussion of the Mathieu conjecture",
+     "start": 8,
+     "end": 50,
+     "tokens": [
+      2,
+      9
+     ]
+    },
+    {
+     "role": "object",
+     "text": "groups of such product form",
+     "start": 75,
+     "end": 102,
+     "tokens": [
+      13,
+      18
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    10,
+    13
+   ]
+  },
+  "96b4845b9e90aaa4": {
+   "predicate": "is to match",
+   "predicate_span": [
+    9,
+    20
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The idea",
+     "start": 0,
+     "end": 8,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the inner error with the outer error up to leading order",
+     "start": 21,
+     "end": 77,
+     "tokens": [
+      5,
+      16
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    5
+   ]
+  },
+  "600cfc3664ba71c6": {
+   "predicate": "have",
+   "predicate_span": [
+    43,
+    47
+   ],
+   "arguments": [
+    {
+     "role": "adverbial",
+     "text": "Using standard trigonometry identities",
+     "start": 0,
+     "end": 38,
+     "tokens": [
+      0,
+      4
+     ]
+    },
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 40,
+     "end": 42,
+     "tokens": [
+      5,
+      6
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH926",
+     "start": 48,
+     "end": 55,
+     "tokens": [
+      7,
+      8
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH927",
+    "MATH928"
+   ],
+   "predicate_tokens": [
+    6,
+    7
+   ]
+  },
+  "2f289f0810e93297": {
+   "predicate": "is almost identical to",
+   "predicate_span": [
+    39,
+    61
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The proof of the existence of MATH1376",
+     "start": 0,
+     "end": 38,
+     "tokens": [
+      0,
+      7
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "that of REF140",
+     "start": 62,
+     "end": 76,
+     "tokens": [
+      11,
+      14
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    7,
+    11
+   ]
+  },
+  "8e3f7e7c9601f356": {
+   "predicate": "will explore",
+   "predicate_span": [
+    36,
+    48
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 33,
+     "end": 35,
+     "tokens": [
+      6,
+      7
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "In the remainder of this section",
+     "start": 0,
+     "end": 32,
+     "tokens": [
+      0,
+      6
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the action of MATH1377 more fully",
+     "start": 49,
+     "end": 82,
+     "tokens": [
+      9,
+      15
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    7,
+    9
+   ]
+  },
+  "2d5df9f9efa86ade": {
+   "predicate": "is identical to",
+   "predicate_span": [
+    10,
+    25
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The proof",
+     "start": 0,
+     "end": 9,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "that for the non-isotropic case",
+     "start": 26,
+     "end": 57,
+     "tokens": [
+      5,
+      10
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    5
+   ]
+  },
+  "041aa5d8308fed94": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH747",
+    "MATH748",
+    "REF87",
+    "REF88"
+   ]
+  },
+  "4c3fea4a25d552bb": {
+   "predicate": "is the same as",
+   "predicate_span": [
+    162,
+    176
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the notion of MATH1096-partition of MATH1097",
+     "start": 117,
+     "end": 161,
+     "tokens": [
+      23,
+      31
+     ]
+    },
+    {
+     "role": "object",
+     "text": "Stanley's MATH1098-partition of MATH1099",
+     "start": 177,
+     "end": 217,
+     "tokens": [
+      35,
+      41
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH1094",
+    "MATH1095",
+    "REF148"
+   ],
+   "predicate_tokens": [
+    31,
+    35
+   ]
+  },
+  "1a806b0aec334899": {
+   "predicate": "are the same as",
+   "predicate_span": [
+    112,
+    127
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the MATH1100-partitions when MATH1101 is a path (i.e., each internal node has exactly one child)",
+     "start": 15,
+     "end": 111,
+     "tokens": [
+      3,
+      26
+     ]
+    },
+    {
+     "role": "object",
+     "text": "ordinary partitions",
+     "start": 128,
+     "end": 147,
+     "tokens": [
+      30,
+      32
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    26,
+    30
+   ]
+  },
+  "26e169168e4feba1": {
+   "predicate": "consider",
+   "predicate_span": [
+    22,
+    30
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 19,
+     "end": 21,
+     "tokens": [
+      4,
+      5
+     ]
+    },
+    {
+     "role": "object",
+     "text": "pairs MATH110",
+     "start": 31,
+     "end": 44,
+     "tokens": [
+      6,
+      8
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH109",
+    "MATH111",
+    "MATH112",
+    "MATH113"
+   ],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "a117b05564c309c5": {
+   "predicate": "is",
+   "predicate_span": [
+    52,
+    54
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the base extension MATH123",
+     "start": 65,
+     "end": 91,
+     "tokens": [
+      12,
+      16
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "a MATH124-algebra over MATH125",
+     "start": 95,
+     "end": 125,
+     "tokens": [
+      17,
+      23
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH120",
+    "MATH121",
+    "MATH122"
+   ]
+  },
+  "cfa9562dc985e228": {
+   "predicate": "is",
+   "predicate_span": [
+    11,
+    13
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH127",
+     "start": 44,
+     "end": 51,
+     "tokens": [
+      11,
+      12
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "normal (resp.self-dual)",
+     "start": 14,
+     "end": 37,
+     "tokens": [
+      3,
+      9
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH126"
+   ],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "c9826f41b94e10ec": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "91724f6813ff8a1d": {
+   "predicate": "satisfies and we continue",
+   "predicate_span": [
+    67,
+    92
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "neither condition a nor condition b",
+     "start": 31,
+     "end": 66,
+     "tokens": [
+      6,
+      12
+     ]
+    },
+    {
+     "role": "other",
+     "text": "our inductive process",
+     "start": 93,
+     "end": 114,
+     "tokens": [
+      16,
+      19
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH1168",
+    "MATH1169"
+   ],
+   "predicate_tokens": [
+    12,
+    16
+   ]
+  },
+  "18bb5c1fdf0dc2b2": {
+   "predicate": "can write",
+   "predicate_span": [
+    112,
+    121
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "MATH549 where MATH550",
+     "start": 122,
+     "end": 143,
+     "tokens": [
+      24,
+      27
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH545",
+    "MATH546",
+    "MATH547",
+    "MATH548"
+   ],
+   "predicate_tokens": [
+    22,
+    24
+   ]
+  },
+  "8223e4a80553dcb6": {
+   "predicate": "are",
+   "predicate_span": [
+    13,
+    16
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH825",
+     "start": 5,
+     "end": 12,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "the Stirling numbers of the second kind",
+     "start": 17,
+     "end": 56,
+     "tokens": [
+      3,
+      10
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "9dea83d6d37894ce": {
+   "predicate": "generate",
+   "predicate_span": [
+    20,
+    28
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "These elements",
+     "start": 0,
+     "end": 14,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH826",
+     "start": 29,
+     "end": 36,
+     "tokens": [
+      4,
+      5
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "6fbf667580bd4456": {
+   "predicate": "write",
+   "predicate_span": [
+    63,
+    68
+   ],
+   "arguments": [
+    {
+     "role": "adverbial",
+     "text": "Using the reduction procedure from the proof of REF133",
+     "start": 0,
+     "end": 54,
+     "tokens": [
+      0,
+      9
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH827",
+     "start": 69,
+     "end": 76,
+     "tokens": [
+      12,
+      13
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "with some MATH828",
+     "start": 77,
+     "end": 94,
+     "tokens": [
+      13,
+      16
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    11,
+    12
+   ]
+  },
+  "7bbf3d478e434457": {
+   "predicate": "is",
+   "predicate_span": [
+    63,
+    65
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The study of MATH4227-birational maps instead of rational maps",
+     "start": 0,
+     "end": 62,
+     "tokens": [
+      0,
+      11
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "useful in many contexts",
+     "start": 66,
+     "end": 89,
+     "tokens": [
+      12,
+      16
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    11,
+    12
+   ]
+  },
+  "6bfe09dba68e2993": {
+   "predicate": "are",
+   "predicate_span": [
+    61,
+    64
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "some geometric invariants like the Picard group",
+     "start": 13,
+     "end": 60,
+     "tokens": [
+      3,
+      10
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "invariant under MATH4228-birational maps",
+     "start": 65,
+     "end": 105,
+     "tokens": [
+      11,
+      17
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH4229"
+   ],
+   "predicate_tokens": [
+    10,
+    11
+   ]
+  },
+  "b74bc503d1559f26": {
+   "predicate": "proves",
+   "predicate_span": [
+    17,
+    23
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Hartog's theorem",
+     "start": 0,
+     "end": 16,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "that if MATH4230 and MATH4231 are MATH4232-birationally equivalent normal algebraic varieties then MATH4233",
+     "start": 24,
+     "end": 131,
+     "tokens": [
+      3,
+      18
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "19772f514923d387": {
+   "predicate": "is",
+   "predicate_span": [
+    157,
+    159
+   ],
+   "arguments": [
+    {
+     "role": "adverbial",
+     "text": "In the context of the moduli space of vector bundles (and parabolic vector bundles)",
+     "start": 0,
+     "end": 83,
+     "tokens": [
+      0,
+      16
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "we know that for MATH4234",
+     "start": 85,
+     "end": 110,
+     "tokens": [
+      17,
+      22
+     ]
+    },
+    {
+     "role": "subject",
+     "text": "the moduli space of (parabolic) Higgs bundles",
+     "start": 111,
+     "end": 156,
+     "tokens": [
+      22,
+      31
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "MATH4235-birationally equivalent to the cotangent bundle of the moduli space of (parabolic) vector bundles",
+     "start": 160,
+     "end": 266,
+     "tokens": [
+      32,
+      50
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    31,
+    32
+   ]
+  },
+  "fe339f9bf92a2eca": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "21febf4e9ebc8278": {
+   "predicate": "has no factor defined over",
+   "predicate_span": [
+    8,
+    34
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH331",
+     "start": 0,
+     "end": 7,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH332",
+     "start": 35,
+     "end": 42,
+     "tokens": [
+      6,
+      7
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    6
+   ]
+  },
+  "2cfd56f474b0becd": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH1875"
+   ]
+  },
+  "fb42d43ee4a9cc0c": {
+   "predicate": "see",
+   "predicate_span": [
+    24,
+    27
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "REF18",
+     "start": 28,
+     "end": 33,
+     "tokens": [
+      5,
+      6
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "602eb1c33b4ad0fa": {
+   "predicate": "gives good discussions of",
+   "predicate_span": [
+    19,
+    44
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The same reference",
+     "start": 0,
+     "end": 18,
+     "tokens": [
+      0,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the Iwasawa (=KAN) and Bruhat decomposition for the reductive group MATH79 thus obtained",
+     "start": 45,
+     "end": 133,
+     "tokens": [
+      7,
+      23
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    7
+   ]
+  },
+  "cd93a3ccdfb5459a": {
+   "predicate": "is",
+   "predicate_span": [
+    6,
+    8
+   ],
+   "arguments": [
+    {
+     "role": "complement",
+     "text": "a natural map of locally ringed topological spaces MATH1223",
+     "start": 9,
+     "end": 68,
+     "tokens": [
+      2,
+      11
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "bee912c00b903745": {
+   "predicate": "was used",
+   "predicate_span": [
+    76,
+    84
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The fact that they are MATH4236-birational and not just MATH4237-birational",
+     "start": 0,
+     "end": 75,
+     "tokens": [
+      0,
+      14
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "in Section REF199",
+     "start": 85,
+     "end": 102,
+     "tokens": [
+      16,
+      19
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "in order to control the geometry of some special fibers of the Hitchin map",
+     "start": 103,
+     "end": 177,
+     "tokens": [
+      19,
+      33
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    14,
+    16
+   ]
+  },
+  "c55d23e17e78d99f": {
+   "predicate": "were allowed",
+   "predicate_span": [
+    180,
+    192
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the systems of weights",
+     "start": 157,
+     "end": 179,
+     "tokens": [
+      22,
+      26
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "to belong to different stability chambers",
+     "start": 193,
+     "end": 234,
+     "tokens": [
+      28,
+      34
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH4719"
+   ],
+   "predicate_tokens": [
+    26,
+    28
+   ]
+  },
+  "ac87d687963b7b5b": {
+   "predicate": "allowed",
+   "predicate_span": [
+    17,
+    24
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "This flexibility",
+     "start": 0,
+     "end": 16,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "us",
+     "start": 25,
+     "end": 27,
+     "tokens": [
+      3,
+      4
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "to describe transformations that transcended the limits of a stability chamber and relate moduli spaces for different choices of the stability and topological data of the bundles",
+     "start": 28,
+     "end": 206,
+     "tokens": [
+      4,
+      31
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "49cb6d1f35dc4a84": {
+   "predicate": "is written",
+   "predicate_span": [
+    26,
+    36
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the lemma",
+     "start": 16,
+     "end": 25,
+     "tokens": [
+      3,
+      5
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "in a slightly different form in REF302",
+     "start": 37,
+     "end": 75,
+     "tokens": [
+      7,
+      14
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH1174",
+    "MATH1175",
+    "MATH1176",
+    "MATH1177"
+   ],
+   "predicate_tokens": [
+    5,
+    7
+   ]
+  },
+  "278c3fa4804f512e": {
+   "predicate": "means",
+   "predicate_span": [
+    42,
+    47
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "this",
+     "start": 37,
+     "end": 41,
+     "tokens": [
+      6,
+      7
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "precisely that MATH1178 is a zero of MATH1179 with order at least MATH1180",
+     "start": 48,
+     "end": 122,
+     "tokens": [
+      8,
+      21
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    7,
+    8
+   ]
+  },
+  "252819baf24de691": {
+   "predicate": "is stated",
+   "predicate_span": [
+    20,
+    29
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the lemma",
+     "start": 10,
+     "end": 19,
+     "tokens": [
+      2,
+      4
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "in MATH1181",
+     "start": 30,
+     "end": 41,
+     "tokens": [
+      6,
+      8
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    4,
+    6
+   ]
+  },
+  "821024d90b3b1e9b": {
+   "predicate": "want to thank",
+   "predicate_span": [
+    13,
+    26
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 10,
+     "end": 12,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "F.",
+     "start": 27,
+     "end": 29
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    6
+   ]
+  },
+  "0f577d1da78cb058": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "a010ad1d2d18f9ae": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "d6de6cd79f8dab13": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "a7fd06b68044f6d1": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "ef9d1d9e7c593b64": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "1dca6d98a444999d": {
+   "predicate": "is",
+   "predicate_span": [
+    21,
+    23
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "there",
+     "start": 15,
+     "end": 20,
+     "tokens": [
+      3,
+      4
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "a natural functor from vector bundles on MATH1224 to vector bundles on MATH1225",
+     "start": 24,
+     "end": 103,
+     "tokens": [
+      5,
+      18
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "ce21b799a011c01c": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "REF135",
+    "REF136"
+   ]
+  },
+  "3d76fcc5d10fa87b": {
+   "predicate": "summarizes",
+   "predicate_span": [
+    22,
+    32
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The following theorem",
+     "start": 0,
+     "end": 21,
+     "tokens": [
+      0,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "some of the properties of MATH1226",
+     "start": 33,
+     "end": 67,
+     "tokens": [
+      4,
+      10
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "d777d1595e40f054": {
+   "predicate": "is",
+   "predicate_span": [
+    13,
+    15
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH314",
+     "start": 5,
+     "end": 12,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "a subset of the weights in MATH315",
+     "start": 16,
+     "end": 50,
+     "tokens": [
+      3,
+      10
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "98e6cd755d84e8cb": {
+   "predicate": "would be",
+   "predicate_span": [
+    11,
+    19
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "this",
+     "start": 6,
+     "end": 10,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "the \"canonical\" form of the parabolic structure of MATH316",
+     "start": 20,
+     "end": 78,
+     "tokens": [
+      4,
+      15
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH317"
+   ],
+   "predicate_tokens": [
+    2,
+    4
+   ]
+  },
+  "cb9baef6e972b9cb": {
+   "predicate": "is",
+   "predicate_span": [
+    34,
+    36
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The point of the above definition",
+     "start": 0,
+     "end": 33,
+     "tokens": [
+      0,
+      6
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "the existence of a set of special values of MATH67 for which all MATH68 belong to the specific ring MATH69",
+     "start": 37,
+     "end": 143,
+     "tokens": [
+      7,
+      27
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    6,
+    7
+   ]
+  },
+  "a334caea9ea71ff5": {
+   "predicate": "deduce",
+   "predicate_span": [
+    43,
+    49
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 40,
+     "end": 42,
+     "tokens": [
+      9,
+      10
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "from Lemma REF159",
+     "start": 50,
+     "end": 67,
+     "tokens": [
+      11,
+      14
+     ]
+    },
+    {
+     "role": "object",
+     "text": "that MATH1061 is an element of MATH1062",
+     "start": 68,
+     "end": 107,
+     "tokens": [
+      14,
+      21
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH1060",
+    "REF158",
+    "MATH1063",
+    "MATH1064"
+   ],
+   "predicate_tokens": [
+    10,
+    11
+   ]
+  },
+  "501d79c4434eb586": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "REF160"
+   ]
+  },
+  "e3639180a9eb9764": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH1065",
+    "MATH1066",
+    "MATH1067",
+    "MATH1068"
+   ]
+  },
+  "f44d9375b379701c": {
+   "predicate": "fix",
+   "predicate_span": [
+    3,
+    6
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a compact spin manifold MATH605 of even dimension and a Hermitian complex vector bundle MATH606",
+     "start": 7,
+     "end": 102,
+     "tokens": [
+      2,
+      17
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "722e348a452f6c46": {
+   "predicate": "define",
+   "predicate_span": [
+    55,
+    61
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 48,
+     "end": 50,
+     "tokens": [
+      8,
+      9
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the twisted Dirac operator MATH609",
+     "start": 62,
+     "end": 96,
+     "tokens": [
+      11,
+      16
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "following Theorem 13.10 of REF137",
+     "start": 97,
+     "end": 130,
+     "tokens": [
+      16,
+      21
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH607",
+    "MATH608"
+   ],
+   "predicate_tokens": [
+    10,
+    11
+   ]
+  },
+  "419b10a0ed2e7ad9": {
+   "predicate": "let us take",
+   "predicate_span": [
+    27,
+    38
+   ],
+   "arguments": [
+    {
+     "role": "adverbial",
+     "text": "instead",
+     "start": 39,
+     "end": 46,
+     "tokens": [
+      9,
+      10
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH319",
+     "start": 47,
+     "end": 54,
+     "tokens": [
+      10,
+      11
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "for MATH320",
+     "start": 55,
+     "end": 66,
+     "tokens": [
+      11,
+      13
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH318"
+   ],
+   "predicate_tokens": [
+    6,
+    9
+   ]
+  },
+  "7566f198ebd40192": {
+   "predicate": "do not constitute",
+   "predicate_span": [
+    74,
+    91
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "they",
+     "start": 69,
+     "end": 73,
+     "tokens": [
+      12,
+      13
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a parabolic structure in the canonical sense",
+     "start": 92,
+     "end": 136,
+     "tokens": [
+      16,
+      23
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH321",
+    "MATH322",
+    "MATH323",
+    "MATH324"
+   ],
+   "predicate_tokens": [
+    13,
+    16
+   ]
+  },
+  "9d9a6a4915cd88c0": {
+   "predicate": "can use",
+   "predicate_span": [
+    17,
+    24
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 14,
+     "end": 16,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "this other filtration",
+     "start": 25,
+     "end": 46,
+     "tokens": [
+      5,
+      8
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "to compute the parabolic degree of MATH325",
+     "start": 47,
+     "end": 89,
+     "tokens": [
+      8,
+      15
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    5
+   ]
+  },
+  "d4a10354b2e28ab5": {
+   "predicate": "let us define",
+   "predicate_span": [
+    15,
+    28
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "MATH326",
+     "start": 29,
+     "end": 36,
+     "tokens": [
+      6,
+      7
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "as follows MATH327",
+     "start": 37,
+     "end": 55
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    6
+   ]
+  },
+  "672927a0510bb2cb": {
+   "predicate": "allows us to express",
+   "predicate_span": [
+    41,
+    61
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "equation REF8",
+     "start": 27,
+     "end": 40,
+     "tokens": [
+      7,
+      9
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the coefficients MATH62",
+     "start": 62,
+     "end": 85,
+     "tokens": [
+      13,
+      16
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "in terms of the power series MATH63",
+     "start": 86,
+     "end": 121,
+     "tokens": [
+      16,
+      23
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH61"
+   ],
+   "predicate_tokens": [
+    9,
+    13
+   ]
+  },
+  "e3edb00772721d49": {
+   "predicate": "has",
+   "predicate_span": [
+    59,
+    62
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "one",
+     "start": 55,
+     "end": 58,
+     "tokens": [
+      11,
+      12
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a unique collection of power series MATH66",
+     "start": 63,
+     "end": 105,
+     "tokens": [
+      13,
+      20
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "for which equation REF9 holds",
+     "start": 106,
+     "end": 135,
+     "tokens": [
+      20,
+      25
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH64",
+    "MATH65"
+   ],
+   "predicate_tokens": [
+    12,
+    13
+   ]
+  },
+  "09133acadf794348": {
+   "predicate": "exists",
+   "predicate_span": [
+    8,
+    14
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH610",
+     "start": 0,
+     "end": 7,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "as an element in the MATH611-theory MATH612 of one point",
+     "start": 15,
+     "end": 71,
+     "tokens": [
+      2,
+      14
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "61177fa5bfb2afd1": {
+   "predicate": "enable",
+   "predicate_span": [
+    10,
+    16
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "This",
+     "start": 0,
+     "end": 4,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "us",
+     "start": 17,
+     "end": 19,
+     "tokens": [
+      3,
+      4
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "to show that MATH295 is generically small",
+     "start": 20,
+     "end": 61,
+     "tokens": [
+      4,
+      11
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH296",
+    "MATH297"
+   ],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "895c9f87459611e8": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "93ce96a36dbb472d": {
+   "predicate": "wish to thank",
+   "predicate_span": [
+    10,
+    23
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 7,
+     "end": 9,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "J.-F.",
+     "start": 24,
+     "end": 29
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    6
+   ]
+  },
+  "4c6704b958bfa13f": {
+   "predicate": "was first explained",
+   "predicate_span": [
+    36,
+    55
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The rough strategy of this argument",
+     "start": 0,
+     "end": 35,
+     "tokens": [
+      0,
+      6
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "during a workshop on Barbados in May 2014",
+     "start": 56,
+     "end": 97,
+     "tokens": [
+      9,
+      17
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    6,
+    9
+   ]
+  },
+  "0f6b25a032660d16": {
+   "predicate": "for sending",
+   "predicate_span": [
+    5,
+    16
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Chai",
+     "start": 0,
+     "end": 4,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "us a preliminary version of his work with F.",
+     "start": 17,
+     "end": 61
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    3
+   ]
+  },
+  "1bd06af15958f571": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH289"
+   ]
+  },
+  "b24752b67d3bec0a": {
+   "predicate": "was completed",
+   "predicate_span": [
+    18,
+    31
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Part of this work",
+     "start": 0,
+     "end": 17,
+     "tokens": [
+      0,
+      4
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "while both authors attended the special program on \"New geometric methods in number theory\" at MSRI in Fall 2014",
+     "start": 32,
+     "end": 144,
+     "tokens": [
+      6,
+      27
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    4,
+    6
+   ]
+  },
+  "9ead8b8fa196d905": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "3b7c8c16091fe02d": {
+   "predicate": "held",
+   "predicate_span": [
+    8,
+    12
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Scholze",
+     "start": 0,
+     "end": 7,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a Chancellor's Professorship at UC B",
+     "start": 13,
+     "end": 49
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "aff79a248be3a601": {
+   "predicate": "let us denote",
+   "predicate_span": [
+    28,
+    41
+   ],
+   "arguments": [
+    {
+     "role": "adverbial",
+     "text": "Given a bijection MATH2296",
+     "start": 0,
+     "end": 26,
+     "tokens": [
+      0,
+      4
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH2297",
+     "start": 42,
+     "end": 50
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    8
+   ]
+  },
+  "c7a545ab1c42aa81": {
+   "predicate": "act on",
+   "predicate_span": [
+    32,
+    38
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Permutations MATH180 in MATH181",
+     "start": 0,
+     "end": 31,
+     "tokens": [
+      0,
+      4
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a tableau MATH182",
+     "start": 39,
+     "end": 56,
+     "tokens": [
+      6,
+      9
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH183",
+    "MATH184"
+   ],
+   "predicate_tokens": [
+    4,
+    6
+   ]
+  },
+  "6be678c266ea2f3f": {
+   "predicate": "respects",
+   "predicate_span": [
+    22,
+    30
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "this action",
+     "start": 10,
+     "end": 21,
+     "tokens": [
+      2,
+      4
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the column relations and the Garnir relations",
+     "start": 31,
+     "end": 76,
+     "tokens": [
+      5,
+      12
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "f901c3d4f49ef09a": {
+   "predicate": "is",
+   "predicate_span": [
+    66,
+    68
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The final ingredient necessary for the argument as outlined above",
+     "start": 0,
+     "end": 65,
+     "tokens": [
+      0,
+      10
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "MATH264",
+     "start": 74,
+     "end": 81,
+     "tokens": [
+      12,
+      13
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    10,
+    11
+   ]
+  },
+  "ece52cc06b608952": {
+   "predicate": "should be",
+   "predicate_span": [
+    19,
+    28
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH265",
+     "start": 11,
+     "end": 18,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "constructible with respect to the stratification MATH266",
+     "start": 29,
+     "end": 85,
+     "tokens": [
+      5,
+      12
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    5
+   ]
+  },
+  "867e280ea8d474f5": {
+   "predicate": "is equipped with",
+   "predicate_span": [
+    30,
+    46
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The homogeneous space MATH969",
+     "start": 0,
+     "end": 29,
+     "tokens": [
+      0,
+      4
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a proper transitive action MATH970 defined by MATH971",
+     "start": 47,
+     "end": 100,
+     "tokens": [
+      7,
+      15
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    4,
+    7
+   ]
+  },
+  "700a20b63e4c64d7": {
+   "predicate": "has also been considered",
+   "predicate_span": [
+    109,
+    133
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The analogous inhomogeneous multiplicative approximation problem with uniformity in both MATH177 and MATH178",
+     "start": 0,
+     "end": 108,
+     "tokens": [
+      0,
+      13
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    13,
+    17
+   ]
+  },
+  "8da09330ba1337ca": {
+   "predicate": "was the first to obtain",
+   "predicate_span": [
+    14,
+    37
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Shapira REF37",
+     "start": 0,
+     "end": 13,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "such a result",
+     "start": 38,
+     "end": 51,
+     "tokens": [
+      7,
+      10
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    7
+   ]
+  },
+  "89c3ca186f406012": {
+   "predicate": "demonstrated",
+   "predicate_span": [
+    39,
+    51
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Gorodnik and Vishe REF38",
+     "start": 14,
+     "end": 38,
+     "tokens": [
+      2,
+      6
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the following quantitative refinement",
+     "start": 52,
+     "end": 89,
+     "tokens": [
+      7,
+      11
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    6,
+    7
+   ]
+  },
+  "2c5445e7739ced6c": {
+   "predicate": "assume",
+   "predicate_span": [
+    4,
+    10
+   ],
+   "arguments": [
+    {
+     "role": "complement",
+     "text": "(REF260) is true for MATH1095",
+     "start": 11,
+     "end": 40,
+     "tokens": [
+      2,
+      9
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF261",
+    "MATH1096"
+   ],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "80a1661c5d772531": {
+   "predicate": "show",
+   "predicate_span": [
+    9,
+    13
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 6,
+     "end": 8,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the following weaker estimate for MATH1097",
+     "start": 14,
+     "end": 56,
+     "tokens": [
+      3,
+      9
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH1098"
+   ],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "0eca8544518621d7": {
+   "predicate": "claim",
+   "predicate_span": [
+    3,
+    8
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH1099",
+     "start": 9,
+     "end": 17,
+     "tokens": [
+      2,
+      3
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "3df452ae55b474b9": {
+   "predicate": "set",
+   "predicate_span": [
+    18,
+    21
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 15,
+     "end": 17,
+     "tokens": [
+      3,
+      4
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH1100",
+     "start": 22,
+     "end": 30,
+     "tokens": [
+      5,
+      6
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH1101"
+   ],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "6fd258beb3803ca0": {
+   "predicate": "Take",
+   "predicate_span": [
+    0,
+    4
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "a cover MATH1102 by balls MATH1103",
+     "start": 5,
+     "end": 39,
+     "tokens": [
+      1,
+      7
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "such that MATH1104 are disjoint",
+     "start": 40,
+     "end": 71,
+     "tokens": [
+      7,
+      12
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    0,
+    1
+   ]
+  },
+  "5dd114f999096e64": {
+   "predicate": "are",
+   "predicate_span": [
+    6,
+    9
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "There",
+     "start": 0,
+     "end": 5,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "MATH1105 of such balls",
+     "start": 10,
+     "end": 32,
+     "tokens": [
+      2,
+      6
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "35c15698508ba5bf": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH1106"
+   ]
+  },
+  "4b1eddaa231f5e5d": {
+   "predicate": "have",
+   "predicate_span": [
+    16,
+    20
+   ],
+   "arguments": [
+    {
+     "role": "adverbial",
+     "text": "For MATH1107",
+     "start": 0,
+     "end": 12,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 13,
+     "end": 15,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH1108",
+     "start": 21,
+     "end": 29,
+     "tokens": [
+      4,
+      5
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "since our covering balls MATH1109 are MATH1110-away from each other",
+     "start": 30,
+     "end": 97,
+     "tokens": [
+      5,
+      17
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "c6c231c29720e5ad": {
+   "predicate": "have",
+   "predicate_span": [
+    13,
+    17
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 10,
+     "end": 12,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "(REF262)",
+     "start": 18,
+     "end": 26,
+     "tokens": [
+      3,
+      6
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "a87b9e7af9bbcd2c": {
+   "predicate": "Consider",
+   "predicate_span": [
+    0,
+    8
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "first the degenerate case where MATH265 on the boundary of the quadrant MATH266",
+     "start": 9,
+     "end": 88,
+     "tokens": [
+      1,
+      14
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    0,
+    1
+   ]
+  },
+  "2d2d697420e6dbda": {
+   "predicate": "exists",
+   "predicate_span": [
+    25,
+    31
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH259",
+     "start": 32,
+     "end": 39,
+     "tokens": [
+      6,
+      7
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "such that MATH260",
+     "start": 40,
+     "end": 57
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH258"
+   ],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "fa3651d6bcbb2589": {
+   "predicate": "give",
+   "predicate_span": [
+    8,
+    12
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "a proof of this corollary",
+     "start": 13,
+     "end": 38,
+     "tokens": [
+      3,
+      8
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "in §REF201",
+     "start": 39,
+     "end": 49,
+     "tokens": [
+      8,
+      11
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "544c8c12b488d79a": {
+   "predicate": "work with",
+   "predicate_span": [
+    3,
+    12
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "the Laurent polynomial MATH482",
+     "start": 13,
+     "end": 43,
+     "tokens": [
+      3,
+      7
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH483"
+   ],
+   "predicate_tokens": [
+    1,
+    3
+   ]
+  },
+  "996f79ff9a4e535c": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "REF86"
+   ]
+  },
+  "ade1ea0104602145": {
+   "predicate": "induces",
+   "predicate_span": [
+    33,
+    40
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The canonical projection MATH322",
+     "start": 0,
+     "end": 32,
+     "tokens": [
+      0,
+      4
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a surjective map from MATH323 onto MATH324",
+     "start": 41,
+     "end": 83,
+     "tokens": [
+      5,
+      12
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH325"
+   ],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "a3d8706974b01b48": {
+   "predicate": "reformulate",
+   "predicate_span": [
+    37,
+    48
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "this theorem",
+     "start": 49,
+     "end": 61,
+     "tokens": [
+      9,
+      11
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "in terms of the (parabolic) quantum Bruhat graph as follows",
+     "start": 62,
+     "end": 121,
+     "tokens": [
+      11,
+      23
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF70"
+   ],
+   "predicate_tokens": [
+    8,
+    9
+   ]
+  },
+  "948e4a5f4ccf67c8": {
+   "predicate": "will be easier",
+   "predicate_span": [
+    3,
+    17
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "for us",
+     "start": 18,
+     "end": 24,
+     "tokens": [
+      4,
+      6
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "to work in the MATH267 coordinate representation",
+     "start": 25,
+     "end": 73,
+     "tokens": [
+      6,
+      13
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    4
+   ]
+  },
+  "c7b4409d4d670611": {
+   "predicate": "goes",
+   "predicate_span": [
+    43,
+    47
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH1059",
+     "start": 34,
+     "end": 42,
+     "tokens": [
+      4,
+      5
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "to MATH1060 from the above",
+     "start": 48,
+     "end": 74,
+     "tokens": [
+      6,
+      11
+     ]
+    },
+    {
+     "role": "other",
+     "text": "we obtain: MATH1061",
+     "start": 75,
+     "end": 94,
+     "tokens": [
+      11,
+      15
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "15d3746dbb6d9690": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH40",
+    "MATH41",
+    "MATH42"
+   ]
+  },
+  "4292cb5857eb41f1": {
+   "predicate": "is given by",
+   "predicate_span": [
+    63,
+    74
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The other one, which is closely related to de Rham cohomology,",
+     "start": 0,
+     "end": 62,
+     "tokens": [
+      0,
+      13
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH562",
+     "start": 75,
+     "end": 82,
+     "tokens": [
+      16,
+      17
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    13,
+    16
+   ]
+  },
+  "a38434ab6070163d": {
+   "predicate": "is",
+   "predicate_span": [
+    39,
+    41
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH2298 and the matrix MATH2299",
+     "start": 6,
+     "end": 38,
+     "tokens": [
+      2,
+      7
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "the diagonal matrix MATH2300",
+     "start": 42,
+     "end": 70
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    7,
+    8
+   ]
+  },
+  "65e0bf3cf7031173": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "43410e621cfd69ca": {
+   "predicate": "get",
+   "predicate_span": [
+    10,
+    13
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 49,
+     "end": 51,
+     "tokens": [
+      8,
+      9
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a diagram with Cartesian squares (the right one when evaluated on perfectoid spaces) MATH3423",
+     "start": 56,
+     "end": 149,
+     "tokens": [
+      10,
+      26
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF289",
+    "REF290"
+   ]
+  },
+  "2a1d4107af916c0c": {
+   "predicate": "has",
+   "predicate_span": [
+    33,
+    36
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "one",
+     "start": 29,
+     "end": 32,
+     "tokens": [
+      5,
+      6
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a minuscule cocharacter MATH149",
+     "start": 37,
+     "end": 68,
+     "tokens": [
+      7,
+      11
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH148"
+   ],
+   "predicate_tokens": [
+    6,
+    7
+   ]
+  },
+  "990e9887bbba5b66": {
+   "predicate": "is",
+   "predicate_span": [
+    25,
+    27
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The reflex field MATH150",
+     "start": 0,
+     "end": 24,
+     "tokens": [
+      0,
+      4
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "the field of definition of the conjugacy class of MATH151",
+     "start": 28,
+     "end": 85,
+     "tokens": [
+      5,
+      15
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "2eba782419fbab90": {
+   "predicate": "can associate",
+   "predicate_span": [
+    34,
+    47
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "one",
+     "start": 30,
+     "end": 33,
+     "tokens": [
+      5,
+      6
+     ]
+    },
+    {
+     "role": "object",
+     "text": "two opposite parabolics MATH153 and MATH154",
+     "start": 48,
+     "end": 91,
+     "tokens": [
+      8,
+      14
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH152",
+    "MATH155",
+    "MATH156",
+    "MATH157"
+   ],
+   "predicate_tokens": [
+    6,
+    8
+   ]
+  },
+  "147688d61182242c": {
+   "predicate": "defines",
+   "predicate_span": [
+    24,
+    31
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The association MATH158",
+     "start": 0,
+     "end": 23,
+     "tokens": [
+      0,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the (holomorphic) Borel embedding MATH159",
+     "start": 32,
+     "end": 73,
+     "tokens": [
+      4,
+      11
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "d19680525d3af097": {
+   "predicate": "is",
+   "predicate_span": [
+    13,
+    15
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "one",
+     "start": 9,
+     "end": 12,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "the canonical lift of the other",
+     "start": 16,
+     "end": 47,
+     "tokens": [
+      4,
+      10
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "a7b4c46dc20c473b": {
+   "predicate": "gets",
+   "predicate_span": [
+    17,
+    21
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "one",
+     "start": 13,
+     "end": 16,
+     "tokens": [
+      4,
+      5
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the following cohomological consequence",
+     "start": 22,
+     "end": 61,
+     "tokens": [
+      6,
+      10
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "24a2134d4d5f7eeb": {
+   "predicate": "prove",
+   "predicate_span": [
+    48,
+    53
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 45,
+     "end": 47,
+     "tokens": [
+      8,
+      9
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the strong unique continuation principle, Theorem REF98",
+     "start": 54,
+     "end": 109,
+     "tokens": [
+      10,
+      18
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "in Section REF99",
+     "start": 111,
+     "end": 127,
+     "tokens": [
+      19,
+      22
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    9,
+    10
+   ]
+  },
+  "2ae58f0b6640b76f": {
+   "predicate": "mean",
+   "predicate_span": [
+    69,
+    73
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 66,
+     "end": 68,
+     "tokens": [
+      12,
+      13
+     ]
+    },
+    {
+     "role": "object",
+     "text": "that MATH274 if MATH275",
+     "start": 74,
+     "end": 97,
+     "tokens": [
+      14,
+      18
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH272",
+    "MATH273",
+    "MATH276",
+    "MATH277",
+    "MATH278",
+    "MATH279",
+    "MATH280"
+   ],
+   "predicate_tokens": [
+    13,
+    14
+   ]
+  },
+  "c2656f10c1e9e3eb": {
+   "predicate": "is",
+   "predicate_span": [
+    26,
+    28
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the first condition",
+     "start": 6,
+     "end": 25,
+     "tokens": [
+      1,
+      4
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "easily computable",
+     "start": 29,
+     "end": 46,
+     "tokens": [
+      5,
+      7
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH4725"
+   ],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "1e53806b71ce9e66": {
+   "predicate": "gives rise to",
+   "predicate_span": [
+    13,
+    26
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "This in turn",
+     "start": 0,
+     "end": 12,
+     "tokens": [
+      0,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a decomposition of the flag manifold MATH437 into a finite disjoint union MATH438 of submanifolds, or cells MATH439 known as Schubert cells.",
+     "start": 27,
+     "end": 167
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    6
+   ]
+  },
+  "d809709776e73271": {
+   "predicate": "form",
+   "predicate_span": [
+    32,
+    36
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "These MATH440-dimensional cells",
+     "start": 0,
+     "end": 31,
+     "tokens": [
+      0,
+      5
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "a CW-complex for MATH441 having a unique cell MATH442 of greatest (real) dimension MATH443.",
+     "start": 37,
+     "end": 128
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "4a45275d1c87366f": {
+   "predicate": "may write",
+   "predicate_span": [
+    13,
+    22
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 10,
+     "end": 12,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the Bruhat decomposition of MATH444 as a disjoint union MATH445 since MATH446.",
+     "start": 23,
+     "end": 101
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    5
+   ]
+  },
+  "f186e8093ce540ab": {
+   "predicate": "satisfies",
+   "predicate_span": [
+    16,
+    25
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH124",
+     "start": 8,
+     "end": 15,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "REF22 with a family of MATH125-interacting bubbles.",
+     "start": 26,
+     "end": 77
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "65b232892f004301": {
+   "predicate": "Consider",
+   "predicate_span": [
+    0,
+    8
+   ],
+   "arguments": [
+    {
+     "role": "object",
+     "text": "the following variational problem MATH126.",
+     "start": 9,
+     "end": 51
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    0,
+    1
+   ]
+  },
+  "af4cbf9a478828a2": {
+   "predicate": "prove",
+   "predicate_span": [
+    3,
+    8
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a Chevalley formula for anti-dominant weights in the torus-equivariant MATH1-group of semi-infinite flag manifolds, which is described explicitly in terms of semi-infinite Lakshmibai-Seshadri paths (or, equivalently, quantum Lakshmibai-Seshadri paths).",
+     "start": 9,
+     "end": 261
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "469a2bf56ff75450": {
+   "predicate": "fail to preserve",
+   "predicate_span": [
+    124,
+    140
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "certain basic generators of MATH4726 which preserve the determinant",
+     "start": 56,
+     "end": 123,
+     "tokens": [
+      10,
+      19
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the stability",
+     "start": 141,
+     "end": 154,
+     "tokens": [
+      22,
+      24
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    19,
+    22
+   ]
+  },
+  "467b449bfcba9602": {
+   "predicate": "fits into",
+   "predicate_span": [
+    51,
+    60
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "any MATH5178 fitting into REF680",
+     "start": 18,
+     "end": 50,
+     "tokens": [
+      4,
+      9
+     ]
+    },
+    {
+     "role": "object",
+     "text": "REF681",
+     "start": 61,
+     "end": 67,
+     "tokens": [
+      11,
+      12
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    9,
+    11
+   ]
+  },
+  "c899305ea8438ab3": {
+   "predicate": "holds",
+   "predicate_span": [
+    26,
+    31
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the converse",
+     "start": 13,
+     "end": 25,
+     "tokens": [
+      3,
+      5
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH5179"
+   ],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "9e32fc9fd181fc55": {
+   "predicate": "prove",
+   "predicate_span": [
+    7,
+    12
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "Lemma REF123",
+     "start": 13,
+     "end": 25,
+     "tokens": [
+      3,
+      5
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "304c4ae17ae22145": {
+   "predicate": "define",
+   "predicate_span": [
+    33,
+    39
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 30,
+     "end": 32,
+     "tokens": [
+      7,
+      8
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH1903",
+     "start": 40,
+     "end": 48
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH1902"
+   ],
+   "predicate_tokens": [
+    8,
+    9
+   ]
+  },
+  "eee62aa2ab17f65e": {
+   "predicate": "can be decomposed",
+   "predicate_span": [
+    18,
+    35
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The group MATH435",
+     "start": 0,
+     "end": 17,
+     "tokens": [
+      0,
+      3
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "into double cosets indexed by the Weyl group, a partition MATH436 known as the Bruhat decomposition",
+     "start": 36,
+     "end": 135,
+     "tokens": [
+      6,
+      23
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    6
+   ]
+  },
+  "2e559243e526d003": {
+   "predicate": "imposes",
+   "predicate_span": [
+    93,
+    100
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Restricting ourselves to parabolic vector bundles with a fixed determinant MATH125 naturally",
+     "start": 0,
+     "end": 92,
+     "tokens": [
+      0,
+      12
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a condition on the possible applicable basic transformations",
+     "start": 101,
+     "end": 161,
+     "tokens": [
+      13,
+      21
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH126"
+   ],
+   "predicate_tokens": [
+    12,
+    13
+   ]
+  },
+  "56d83fb40faeda75": {
+   "predicate": "does not coincide with",
+   "predicate_span": [
+    36,
+    58
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "this group",
+     "start": 25,
+     "end": 35,
+     "tokens": [
+      4,
+      6
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the group of automorphisms of the moduli space MATH127",
+     "start": 59,
+     "end": 113,
+     "tokens": [
+      10,
+      19
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH128"
+   ],
+   "predicate_tokens": [
+    6,
+    10
+   ]
+  },
+  "488f19dc9ffd0c79": {
+   "predicate": "induce",
+   "predicate_span": [
+    13,
+    19
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Some of them",
+     "start": 0,
+     "end": 12,
+     "tokens": [
+      0,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a wall crossing",
+     "start": 20,
+     "end": 35,
+     "tokens": [
+      4,
+      7
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "5ff62bcdd74b1e09": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "MATH129",
+    "MATH130"
+   ]
+  },
+  "e2e082ff6826804e": {
+   "predicate": "will often denote",
+   "predicate_span": [
+    21,
+    38
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 18,
+     "end": 20,
+     "tokens": [
+      4,
+      5
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH1278",
+     "start": 39,
+     "end": 47,
+     "tokens": [
+      8,
+      9
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "simply by MATH1279",
+     "start": 48,
+     "end": 66,
+     "tokens": [
+      9,
+      12
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    8
+   ]
+  },
+  "305b579a7e969dc0": {
+   "predicate": "require",
+   "predicate_span": [
+    3,
+    10
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a quantitative description of how dense a finite set of points is",
+     "start": 11,
+     "end": 76,
+     "tokens": [
+      2,
+      14
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "cc1db1b27fa61279": {
+   "predicate": "give",
+   "predicate_span": [
+    237,
+    241
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "these formulas",
+     "start": 222,
+     "end": 236,
+     "tokens": [
+      35,
+      37
+     ]
+    },
+    {
+     "role": "object",
+     "text": "an explicit description of the structure constants for the quantum multiplication in the quantum MATH4-group of finite-dimensional flag manifolds",
+     "start": 242,
+     "end": 387,
+     "tokens": [
+      38,
+      59
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH2",
+    "MATH3"
+   ],
+   "predicate_tokens": [
+    37,
+    38
+   ]
+  },
+  "9bd8bebaea09dfa0": {
+   "predicate": "is based on",
+   "predicate_span": [
+    28,
+    39
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Our proof of these formulas",
+     "start": 0,
+     "end": 27,
+     "tokens": [
+      0,
+      5
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "standard monomial theory for semi-infinite Lakshmibai-Seshadri paths, which is established in our previous work",
+     "start": 40,
+     "end": 151,
+     "tokens": [
+      8,
+      23
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    8
+   ]
+  },
+  "2f6a364edc5a252d": {
+   "predicate": "impose",
+   "predicate_span": [
+    24,
+    30
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 21,
+     "end": 23,
+     "tokens": [
+      5,
+      6
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a genericity assumption at some auxiliary prime",
+     "start": 31,
+     "end": 78,
+     "tokens": [
+      7,
+      14
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    6,
+    7
+   ]
+  },
+  "080af9ac7738378a": {
+   "predicate": "study",
+   "predicate_span": [
+    28,
+    33
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 17,
+     "end": 19,
+     "tokens": [
+      4,
+      5
+     ]
+    },
+    {
+     "role": "object",
+     "text": "this genericity condition",
+     "start": 34,
+     "end": 59,
+     "tokens": [
+      7,
+      10
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    6,
+    7
+   ]
+  },
+  "18d84183610f9838": {
+   "predicate": "observe",
+   "predicate_span": [
+    165,
+    172
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 3,
+     "end": 5,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a certain common underlying behavior for all moduli spaces of parabolic vector bundles",
+     "start": 173,
+     "end": 259,
+     "tokens": [
+      32,
+      45
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF21",
+    "REF22",
+    "REF23"
+   ],
+   "predicate_tokens": [
+    31,
+    32
+   ]
+  },
+  "118029434704dda2": {
+   "predicate": "induce",
+   "predicate_span": [
+    33,
+    39
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "Basic transformations in MATH124",
+     "start": 0,
+     "end": 32,
+     "tokens": [
+      0,
+      4
+     ]
+    },
+    {
+     "role": "object",
+     "text": "all possible isomorphisms between moduli spaces, even crossing stability walls",
+     "start": 40,
+     "end": 118,
+     "tokens": [
+      5,
+      16
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    4,
+    5
+   ]
+  },
+  "871b2c5607600fd5": {
+   "predicate": "use",
+   "predicate_span": [
+    30,
+    33
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 48,
+     "end": 50,
+     "tokens": [
+      7,
+      8
+     ]
+    },
+    {
+     "role": "object",
+     "text": "dispersion",
+     "start": 55,
+     "end": 65,
+     "tokens": [
+      9,
+      10
+     ]
+    }
+   ],
+   "uncovered_placeholders": []
+  },
+  "d1ad35bdd6977284": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": [
+    "REF46"
+   ]
+  },
+  "09692dcf43555d8d": {
+   "predicate": "is",
+   "predicate_span": [
+    173,
+    175
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH260",
+     "start": 93,
+     "end": 100,
+     "tokens": [
+      16,
+      17
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "with high probability",
+     "start": 101,
+     "end": 122,
+     "tokens": [
+      17,
+      20
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH258",
+    "MATH259",
+    "REF47"
+   ]
+  },
+  "9bf8417139fa7c64": {
+   "predicate": "is",
+   "predicate_span": [
+    36,
+    38
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH261",
+     "start": 66,
+     "end": 73,
+     "tokens": [
+      10,
+      11
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "a segment of a generically-dilated lacunary sequence",
+     "start": 77,
+     "end": 129,
+     "tokens": [
+      12,
+      19
+     ]
+    }
+   ],
+   "uncovered_placeholders": []
+  },
+  "c4d4946263b5798a": {
+   "predicate": "answers",
+   "predicate_span": [
+    30,
+    37
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "this",
+     "start": 25,
+     "end": 29,
+     "tokens": [
+      5,
+      6
+     ]
+    },
+    {
+     "role": "object",
+     "text": "an open question raised in REF57",
+     "start": 38,
+     "end": 70,
+     "tokens": [
+      7,
+      13
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH140",
+    "MATH141"
+   ],
+   "predicate_tokens": [
+    6,
+    7
+   ]
+  },
+  "7e5971df726f29b8": {
+   "predicate": "is defined as",
+   "predicate_span": [
+    76,
+    89
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "an ideal triangulation of a marked bordered surface MATH152",
+     "start": 16,
+     "end": 75,
+     "tokens": [
+      3,
+      12
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "a triangulation of MATH153, all of whose edges begin and end at points of MATH154",
+     "start": 90,
+     "end": 171,
+     "tokens": [
+      15,
+      31
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    12,
+    15
+   ]
+  },
+  "7439cb5141d93401": {
+   "predicate": "can construct",
+   "predicate_span": [
+    53,
+    66
+   ],
+   "arguments": [
+    {
+     "role": "adverbial",
+     "text": "Given an ideal triangulation MATH155 of MATH156",
+     "start": 0,
+     "end": 47,
+     "tokens": [
+      0,
+      7
+     ]
+    },
+    {
+     "role": "object",
+     "text": "an associated quiver MATH157",
+     "start": 67,
+     "end": 95,
+     "tokens": [
+      11,
+      15
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF261"
+   ],
+   "predicate_tokens": [
+    9,
+    11
+   ]
+  },
+  "53d7408596e2b8df": {
+   "predicate": "has",
+   "predicate_span": [
+    12,
+    15
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "This quiver",
+     "start": 0,
+     "end": 11,
+     "tokens": [
+      0,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a vertex on each internal edge of the triangulation",
+     "start": 16,
+     "end": 67,
+     "tokens": [
+      3,
+      12
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "0c1e229f7d0f1cad": {
+   "predicate": "will assume",
+   "predicate_span": [
+    36,
+    47
+   ],
+   "arguments": [
+    {
+     "role": "complement",
+     "text": "that the triangulation is regular, meaning that each interior marked point has valency at least three",
+     "start": 48,
+     "end": 149,
+     "tokens": [
+      9,
+      26
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    7,
+    9
+   ]
+  },
+  "6968113a7d860a0a": {
+   "predicate": "fits into",
+   "predicate_span": [
+    5,
+    14
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "This",
+     "start": 0,
+     "end": 4,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the work of Borisov and Joyce on the orientation of derived schemes with MATH280-shifted symplectic structure for even MATH281 (see Definition 2.11 of REF80)",
+     "start": 15,
+     "end": 172,
+     "tokens": [
+      3,
+      31
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    3
+   ]
+  },
+  "fb08ef0e4fa7f705": {
+   "predicate": "are expected to have",
+   "predicate_span": [
+    81,
+    101
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "derived moduli schemes of simple sheaves on Calabi-Yau MATH282-folds",
+     "start": 12,
+     "end": 80,
+     "tokens": [
+      3,
+      14
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH283-shifted symplectic structures in the sense of Pantev, Töen, Vaquié and Vezzosi REF81",
+     "start": 102,
+     "end": 194,
+     "tokens": [
+      18,
+      38
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    14,
+    18
+   ]
+  },
+  "8e4a8eab73131283": {
+   "predicate": "is",
+   "predicate_span": [
+    13,
+    15
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH284",
+     "start": 5,
+     "end": 12,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "even",
+     "start": 16,
+     "end": 20,
+     "tokens": [
+      3,
+      4
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "REF82"
+   ],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "a2b24991853af3c8": {
+   "predicate": "is picked",
+   "predicate_span": [
+    28,
+    37
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the genus condition",
+     "start": 8,
+     "end": 27,
+     "tokens": [
+      2,
+      5
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "so that it is valid for any couple of systems of weights MATH5105 and MATH5106",
+     "start": 38,
+     "end": 116,
+     "tokens": [
+      7,
+      22
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    7
+   ]
+  },
+  "c5bf1b36f6e121bf": {
+   "predicate": "are",
+   "predicate_span": [
+    6,
+    9
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "There",
+     "start": 0,
+     "end": 5,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "stability chambers which are more easily distinguished than others",
+     "start": 10,
+     "end": 76,
+     "tokens": [
+      2,
+      11
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "0f95136ac3a4c8c0": {
+   "predicate": "allow us to recover",
+   "predicate_span": [
+    19,
+    38
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The previous Lemma",
+     "start": 0,
+     "end": 18,
+     "tokens": [
+      0,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the Hitchin map canonically with the corresponding MATH1374 action up to an automorphism of the Hitchin space",
+     "start": 39,
+     "end": 148,
+     "tokens": [
+      7,
+      24
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    7
+   ]
+  },
+  "e6d0c4cefb519f9f": {
+   "predicate": "stratifies",
+   "predicate_span": [
+    20,
+    30
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The MATH1375 action",
+     "start": 0,
+     "end": 19,
+     "tokens": [
+      0,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the space MATH1376 in subspaces corresponding to the elements whose rate of decay is at least MATH1377 for each MATH1378",
+     "start": 31,
+     "end": 151,
+     "tokens": [
+      4,
+      24
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "facdec2f24f90f77": {
+   "predicate": "allows us to recover",
+   "predicate_span": [
+    49,
+    69
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the MATH1379 action",
+     "start": 24,
+     "end": 43,
+     "tokens": [
+      6,
+      9
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a filtration of MATH1380, but, in particular, we can recover uniquely the subspace of maximal decay MATH1381, which corresponds to MATH1382",
+     "start": 70,
+     "end": 209
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    10,
+    14
+   ]
+  },
+  "f637fd14c21c476d": {
+   "predicate": "have tried our best to make",
+   "predicate_span": [
+    3,
+    30
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "our signs internally consistent, although the reader may often feel the presence of unnecessarily many minus signs",
+     "start": 31,
+     "end": 145,
+     "tokens": [
+      7,
+      25
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    7
+   ]
+  },
+  "f13894e93aa64355": {
+   "predicate": "observe",
+   "predicate_span": [
+    22,
+    29
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 19,
+     "end": 21,
+     "tokens": [
+      4,
+      5
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the following",
+     "start": 30,
+     "end": 43,
+     "tokens": [
+      6,
+      8
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "3611bf009f2e787d": {
+   "predicate": "use",
+   "predicate_span": [
+    3,
+    6
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "covariant Dieudonné theory",
+     "start": 7,
+     "end": 33,
+     "tokens": [
+      2,
+      6
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  },
+  "441de59cdd5806eb": {
+   "predicate": "sends",
+   "predicate_span": [
+    14,
+    19
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "this",
+     "start": 9,
+     "end": 13,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "MATH298 to MATH299 and MATH300 to MATH301",
+     "start": 20,
+     "end": 61,
+     "tokens": [
+      4,
+      11
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "f90b788d3c3ae7fe": {
+   "predicate": "is",
+   "predicate_span": [
+    22,
+    24
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The underlying reason",
+     "start": 0,
+     "end": 21,
+     "tokens": [
+      0,
+      3
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "that in the duality between covariant and contravariant Dieudonné theory, there is an extra Tate twist; for this reason, we divide the usual Frobenius by MATH302, which gets rid of this Tate twist.",
+     "start": 25,
+     "end": 222
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "a3834b0a81ae84cc": {
+   "predicate": "will have",
+   "predicate_span": [
+    190,
+    199
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "the associated Dieudonné module",
+     "start": 158,
+     "end": 189,
+     "tokens": [
+      31,
+      36
+     ]
+    },
+    {
+     "role": "object",
+     "text": "slopes in MATH305",
+     "start": 200,
+     "end": 217,
+     "tokens": [
+      38,
+      41
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH303",
+    "MATH304"
+   ],
+   "predicate_tokens": [
+    36,
+    38
+   ]
+  },
+  "0ad395b05958b70c": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "8626f7463c07a98b": {
+   "predicate": "obtain",
+   "predicate_span": [
+    13,
+    19
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 10,
+     "end": 12,
+     "tokens": [
+      2,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "an analogue of Lemma REF221",
+     "start": 20,
+     "end": 47
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "6bb4e8e5a29209dd": {
+   "predicate": "have been defined",
+   "predicate_span": [
+    44,
+    61
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH599, MATH600 and MATH601",
+     "start": 15,
+     "end": 43,
+     "tokens": [
+      3,
+      8
+     ]
+    },
+    {
+     "role": "adverbial",
+     "text": "in REF166, REF167 and Definition REF168, respectively.",
+     "start": 62,
+     "end": 116
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    8,
+    11
+   ]
+  },
+  "0255cb465ad44ae8": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "6875e446b0f77093": {
+   "predicate": "is MATH603-stable as a parabolic vector bundle",
+   "predicate_span": [
+    8,
+    54
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH602",
+     "start": 0,
+     "end": 7,
+     "tokens": [
+      0,
+      1
+     ]
+    }
+   ],
+   "uncovered_placeholders": []
+  },
+  "48d0e4ef4578929b": {
+   "predicate": "will always be used to denote",
+   "predicate_span": [
+    22,
+    51
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "The notation MATH1444",
+     "start": 0,
+     "end": 21,
+     "tokens": [
+      0,
+      3
+     ]
+    },
+    {
+     "role": "object",
+     "text": "the derivative with respect to MATH1445",
+     "start": 52,
+     "end": 91,
+     "tokens": [
+      9,
+      15
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    9
+   ]
+  },
+  "4d92eb6f35762711": {
+   "predicate": null,
+   "predicate_span": null,
+   "arguments": [],
+   "uncovered_placeholders": []
+  },
+  "d3ea14c77a4aac9b": {
+   "predicate": "consider",
+   "predicate_span": [
+    11,
+    19
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "us",
+     "start": 4,
+     "end": 6,
+     "tokens": [
+      1,
+      2
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a compact, connected Riemann surface MATH68 and a meromorphic quadratic differential MATH69 on MATH70",
+     "start": 20,
+     "end": 121,
+     "tokens": [
+      4,
+      19
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    3,
+    4
+   ]
+  },
+  "465064b3567f1d52": {
+   "predicate": "is",
+   "predicate_span": [
+    23,
+    25
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "MATH71",
+     "start": 16,
+     "end": 22,
+     "tokens": [
+      4,
+      5
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "a meromorphic section of the line bundle MATH72",
+     "start": 26,
+     "end": 73,
+     "tokens": [
+      6,
+      14
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    5,
+    6
+   ]
+  },
+  "f51d432f2cbc38f4": {
+   "predicate": "will see",
+   "predicate_span": [
+    55,
+    63
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "we",
+     "start": 52,
+     "end": 54,
+     "tokens": [
+      12,
+      13
+     ]
+    },
+    {
+     "role": "object",
+     "text": "below that there are MATH76 distinguished tangent vectors at the point MATH77",
+     "start": 64,
+     "end": 141,
+     "tokens": [
+      15,
+      27
+     ]
+    }
+   ],
+   "uncovered_placeholders": [
+    "MATH73",
+    "MATH74",
+    "MATH75"
+   ],
+   "predicate_tokens": [
+    13,
+    15
+   ]
+  },
+  "65f69b19611eacbe": {
+   "predicate": "can define",
+   "predicate_span": [
+    3,
+    13
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a compact oriented surface MATH78 with boundary by taking the oriented real blow up of MATH79 at each of the poles of MATH80 order MATH81",
+     "start": 14,
+     "end": 151,
+     "tokens": [
+      3,
+      28
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    3
+   ]
+  },
+  "bf9398a06e3b815c": {
+   "predicate": "get",
+   "predicate_span": [
+    8,
+    11
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "We",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "object",
+     "text": "a finite set MATH82 of marked points on MATH83",
+     "start": 12,
+     "end": 58,
+     "tokens": [
+      3,
+      12
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    2,
+    3
+   ]
+  },
+  "85199350d4dd633e": {
+   "predicate": "consists",
+   "predicate_span": [
+    3,
+    11
+   ],
+   "arguments": [
+    {
+     "role": "subject",
+     "text": "It",
+     "start": 0,
+     "end": 2,
+     "tokens": [
+      0,
+      1
+     ]
+    },
+    {
+     "role": "complement",
+     "text": "of the points on the boundary of MATH84 corresponding to the distinguished tangent directions, together with the poles of MATH85 of order MATH86, regarded as marked points in the interior of MATH87",
+     "start": 12,
+     "end": 209,
+     "tokens": [
+      2,
+      36
+     ]
+    }
+   ],
+   "uncovered_placeholders": [],
+   "predicate_tokens": [
+    1,
+    2
+   ]
+  }
+ },
+ "invalid": {
+  "38c2c43a782c4192": [
+   "predicate not found verbatim: 'is bounded'"
+  ],
+  "81f99dc88217e0ac": [
+   "predicate and argument 0 overlap"
+  ],
+  "be7ec7f665d99ba0": [
+   "predicate not found verbatim: 'let ... be'"
+  ],
+  "5559bcd62dad0ef2": [
+   "predicate and argument 0 overlap"
+  ],
+  "92c81c9aa77bc691": [
+   "predicate not found verbatim: 'let ... denote'"
+  ],
+  "c43ebb5a6a180883": [
+   "predicate and argument 1 overlap"
+  ],
+  "def5460b5c126919": [
+   "predicate not found verbatim: 'let ... be'"
+  ],
+  "82ac87a9269e002d": [
+   "predicate not found verbatim: 'Let ... be'"
+  ],
+  "c7cb48a09ec873d1": [
+   "predicate and argument 0 overlap"
+  ],
+  "cdf897eaba6bca35": [
+   "argument 0 not found verbatim: 'we'"
+  ],
+  "8a5ed48d4bd584f6": [
+   "argument 0 and argument 1 overlap"
+  ],
+  "8504a97d06759269": [
+   "predicate and argument 0 overlap"
+  ],
+  "c706f2bca267313d": [
+   "predicate and argument 0 overlap"
+  ],
+  "09e0eccb526b5f69": [
+   "predicate not found verbatim: 'thank'",
+   "argument 0 not found verbatim: 'we'"
+  ],
+  "5421adce7298fecb": [
+   "predicate not found verbatim: 'is defined using'"
+  ],
+  "fcbf47d0ff40b0b4": [
+   "argument 0 and argument 1 overlap"
+  ],
+  "a1c930205a25ca0d": [
+   "predicate and argument 0 overlap"
+  ],
+  "2e2c1b8df09b8d64": [
+   "predicate and argument 0 overlap"
+  ],
+  "f2f4bf4af35d10d8": [
+   "predicate not found verbatim: 'can be lowered'"
+  ],
+  "06040bfacbd5c285": [
+   "predicate not found verbatim: 'can be extended'"
+  ],
+  "cb0947a762d0b931": [
+   "predicate and argument 0 overlap"
+  ]
+ }
+}
