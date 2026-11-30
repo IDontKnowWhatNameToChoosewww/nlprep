@@ -437,6 +437,9 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 | 50 句试跑（100 段人工样本的前 50 句） | 答 **42**（structure 16、cannot 26）、拒 **8**：公式未被用一次 8、leaf 原文找不到 3、节点不是对象 1。产物 `out/structure-50/`。 |
 | 观察 | `cannot` 占 62%（26/42），与"正文段落多是叙述/动机"一致，但也可能是模型过判；需要人工抽检 20 条 structure / 20 条 cannot 才能报准确率。 |
 | 结构例 | `{"type":"and","children":[{"type":"leaf","text":"By Torelli Theorem REF120, we know that MATH2797"},{"type":"leaf","text":"MATH2798 induces an isomorphism between the marked curves MATH2799."}]}` |
+| 多 LLM 比对（同 50 句、同一提示词、K=3） | 平均一致度 **0.877**、全一致 **39/50**、<0.5 只有 **6 句**、5 句无答案。比主谓宾版的 0.731 高得多——**整段 leaf 比切主谓宾稳**。 |
+| 分歧例 | `MATH2802 is an isomorphism … such that the induced automorphism … is the identity.`：两次切成两个 leaf，一次并成一个 leaf，一致度 0.444——正是 §6.2.1 未决的关系从句；另有一句 structure vs cannot（0.0）。 |
+| 用法 | 一致度仍然只作**人工排序**：39 句全一致可以直接进，6 句低分和 5 句无答案先给人看；不作自动接受门槛。 |
 | 接入 `selection.py` | **未做**。按本节决定，接入时要取消段落题的 `keep` 与角色题，改为逐句问结构/不能；在接入前，现有 9,498 段段落答案与角色答案仍是作废对象。 |
 | `ask_spans.py` | **已删除**（2026-11-30 晚定：建树不找主谓宾），连同 `ask_spans_ensemble.py`、`probe_spans.py`、`out/spans-100/`。 |
 
