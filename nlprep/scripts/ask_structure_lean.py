@@ -61,12 +61,22 @@ Attach such words to the atom they belong to, or leave them out; do not give the
 own atom.
 "and thus", "so", "hence", "therefore", "as a consequence" express an implication: put a
 → between the premise atom and the conclusion atom, not a ∧.
+Use "cannot" ONLY when the sentence states no mathematical content at all (outline,
+history, motivation, pure narration such as "now we prove MATH5 using REF2").  If a
+complete proposition can be extracted -- even when the sentence starts with Thus, In that
+case, Therefore or and thus -- you MUST return a structure; refusing a sentence that has
+mathematical content is an error.
+Examples:
+  "X is perverse, and thus is concentrated in one degree." ->
+    atoms A1="X is perverse", A2="X is concentrated in one degree"; formula "A1 → A2"
+  "In that case, X is concentrated in one degree and flat." ->
+    atoms A1="X is concentrated in one degree", A2="X is flat"; formula "A1 ∧ A2"
 Answer as {"answers":[...]} and nothing else.
 sentences:"""
 
 
 def key(ident, text):
-    return hashlib.sha1(("lean4|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha1(("lean5|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
 
 
 def lean_check(atoms, formula):

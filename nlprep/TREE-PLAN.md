@@ -627,6 +627,9 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 人工判定（v2，10 条） | **对 5、错 5（50%）**，比第一轮的 2/10 提升。按模型答案拆：**structure 5 对 1 错，cannot 0 对 4 错**——剩下的错主要在**过度拒答**（4 句本可抽出结构却答 cannot），不是切分错。 |
 | v2 的错误 | row4 `As …` 整句压成一个 A1（隐藏了理由→假设的推理）；rows7–10 全部 `cannot`，人工认为都可抽结构（`and thus` 的 P→Q、`In that case` 的 C→(P∧Q)、去 `Thus` 后的 A1、两步证明计划 P→Q）。 |
 | 结论 | 规则把"标记词原子"治好了，但模型学会了用 `cannot` 逃避难句；下一步要在提示词里说明"能抽出完整命题就必须给结构，只有确实没有数学内容才答 cannot"，并给 `and thus`/`In that case`/`Thus` 的正例。 |
+| 加 cannot 规则后重跑（v3） | 答 **7/10**（structure 5、cannot 2）、拒 **3**；cannot 从 4 降到 2。3 条拒答都是**原子不再逐字**：括号/空白被改写（`(the localization at MATH119 of) MATH120`）、原子在 `MA` 处截断。 |
+| v3 取舍 | 规则把"逃避式 cannot"压下去了，但代价是模型开始**改写原子文本**，触发逐字校验。下一步要么在提示词里再强调"原子必须原样复制（含括号、空白）"，要么在比较时做空白归一化（但会削弱可追溯性）。 |
+| 产物 | `out/structure-50/lean-10-v3.json`、`lean-review-10-v3.csv/.md`（含 3 条 rejected 行，供人工判它们本应是什么）。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 
