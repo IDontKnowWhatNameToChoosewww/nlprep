@@ -1,0 +1,61 @@
+{
+ "parsed_sentences": 5354,
+ "paragraphs_parsed": 2094,
+ "model": {
+  "compared": 2051,
+  "accuracy": 0.333,
+  "confusion": {
+   "argument->assertion": 273,
+   "argument->argument": 245,
+   "definition->assertion": 225,
+   "definition->definition": 185,
+   "assertion->assertion": 177,
+   "assertion->argument": 155,
+   "navigation->assertion": 97,
+   "setup->assertion": 86,
+   "other->assertion": 79,
+   "argument->definition": 78,
+   "navigation->argument": 72,
+   "navigation->navigation": 69,
+   "definition->argument": 64,
+   "setup->navigation": 46,
+   "argument->navigation": 40,
+   "setup->argument": 34,
+   "setup->definition": 30,
+   "assertion->navigation": 28,
+   "definition->navigation": 21,
+   "assertion->definition": 14,
+   "other->argument": 9,
+   "navigation->definition": 9,
+   "setup->setup": 7,
+   "other->navigation": 4,
+   "definition->setup": 2,
+   "argument->setup": 1,
+   "other->definition": 1
+  }
+ },
+ "human": {
+  "compared": 100,
+  "accuracy": 0.37,
+  "confusion": {
+   "definition->assertion": 17,
+   "assertion->assertion": 15,
+   "definition->definition": 9,
+   "assertion->argument": 9,
+   "navigation->argument": 9,
+   "navigation->navigation": 7,
+   "navigation->assertion": 6,
+   "argument->assertion": 5,
+   "argument->argument": 5,
+   "setup->argument": 3,
+   "argument->definition": 3,
+   "other->assertion": 3,
+   "definition->argument": 2,
+   "assertion->navigation": 2,
+   "setup->assertion": 2,
+   "setup->setup": 1,
+   "setup->definition": 1,
+   "definition->navigation": 1
+  }
+ }
+}
