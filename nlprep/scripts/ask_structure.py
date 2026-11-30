@@ -28,7 +28,6 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import pending_names as P  # noqa: E402
-from ask_spans import locate  # noqa: E402
 
 PLACEHOLDER = re.compile(r"(?:MATH|REF)\d+")
 NODE_TYPES = ("implies", "and", "or", "iff", "not", "forall", "exists", "leaf")
@@ -72,6 +71,18 @@ def load_items(a):
             rows.append({"id": rec.get("sid") or str(rec.get("id")),
                          "text": rec.get("text") or ""})
     return rows
+
+
+def locate(text, phrase):
+    """Character span of phrase in text, case-insensitive fallback, or None."""
+    if not phrase:
+        return None
+    pos = text.find(phrase)
+    if pos < 0:
+        pos = text.lower().find(phrase.lower())
+    if pos < 0:
+        return None
+    return (pos, pos + len(phrase))
 
 
 def check_node(text, node, spans, probs, binds):
