@@ -115,8 +115,16 @@ def to_token_span(text, tokens, char_span):
 
 
 def validate(text, rec):
-    """Return (parsed, problems).  parsed: atoms with character spans."""
+    """Return (parsed, problems).
+
+    Hard failures (unusable): the answer is not an object, atoms is not a list, an atom
+    is not an object, a predicate or argument phrase cannot be found verbatim in the
+    sentence.  Overlap, uncovered placeholders, a missing predicate and an unknown role
+    are recorded as warnings: they are settled by the multi-LLM agreement pass or by
+    the assembly step, not rejected here.
+    """
     probs = []
+    warnings = []
     if not isinstance(rec, dict):
         return None, ["not an object"]
     atoms_in = rec.get("atoms")
@@ -133,7 +141,7 @@ def validate(text, rec):
         pred = atom.get("predicate")
         pred_span = None
         if not isinstance(pred, str) or not pred.strip():
-            probs.append("atom %d has no predicate string" % i)
+            warnings.append("atom %d has no predicate string" % i)
         else:
             pred_span = locate(text, pred)
             if pred_span is None:
@@ -152,7 +160,8 @@ def validate(text, rec):
                 continue
             role = arg.get("role")
             if role not in ROLES:
-                probs.append("atom %d argument %d has role %r" % (i, j, role))
+                warnings.append("atom %d argument %d has role %r" % (i, j, role))
+                role = "other"
             phrase = arg.get("text")
             if not isinstance(phrase, str) or not phrase.strip():
                 probs.append("atom %d argument %d has no text" % (i, j))
@@ -172,18 +181,19 @@ def validate(text, rec):
             _, s1, e1 = spans[x]
             _, s2, e2 = spans[y]
             if s1 < e2 and s2 < e1:
-                probs.append("%s and %s overlap" % (spans[x][0], spans[y][0]))
+                warnings.append("%s and %s overlap" % (spans[x][0],
+                                                       spans[y][0]))
     uncovered = []
     for m in PLACEHOLDER.finditer(text):
         covered = sum(1 for _, s, e in spans if s <= m.start() and m.end() <= e)
         if covered != 1:
             uncovered.append(m.group(0))
     if uncovered:
-        probs.append("placeholders not covered exactly once: %s"
-                     % ", ".join(uncovered[:6]))
+        warnings.append("placeholders not covered exactly once: %s"
+                        % ", ".join(uncovered[:6]))
     if probs:
         return None, probs
-    return {"atoms": atoms}, []
+    return {"atoms": atoms, "warnings": warnings}, []
 
 
 def prompt_for(block):
