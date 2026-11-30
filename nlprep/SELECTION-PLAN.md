@@ -853,7 +853,8 @@ gted 目前没有形式化数据，所以现在只有第二行适用。
 
 正文段落仍然一段一题（`paragraph`，`kind` + `keep`），答案进 `selection_prose.jsonl`；
 全部语义判断由模型做，机械部分只负责表面结构与结果检验（`TREE-PLAN.md` §6.3）。
-DepCCG 不参与这一步，只作人工抽检的交叉线索（`DEPCCG-STATUS.md` §2.5.1）。
+DepCCG 不参与机械判定；若运行目录里有 `parses.jsonl`，`ask_select.py` 会把主谓宾作为
+**题面证据**附给模型（可选，不改变规则结论，见 `DEPCCG-STATUS.md` §2.5.1）。
 
 ## 7. 与其它文档的关系
 
