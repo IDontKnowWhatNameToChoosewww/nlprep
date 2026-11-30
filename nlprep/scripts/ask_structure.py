@@ -52,12 +52,19 @@ Every leaf text must be copied exactly from the sentence, and every MATHn / REFn
 sentence must appear in exactly one leaf or in a bind.
 If the sentence states no mathematics (outline, history, motivation, narration such as
 "now we prove MATH5 using REF2"), answer "cannot" with a reason.
+Two constructions must keep their relation instead of being flattened:
+- a leading condition ("When ...", "If ...", "Suppose ...", "For ...") and the main clause:
+  keep them in one leaf, or make the condition a premise of an "implies" node -- never drop
+  the condition and never reduce the whole sentence to the main clause alone;
+- "A and B ... , respectively, ..." or "respectively" pairs: keep the whole paired
+  construction in one leaf -- do not merge both subjects into the first item and do not
+  split one pair into two unrelated leaves.
 Return only the JSON object for each id, under {"answers":[...]}.
 sentences:"""
 
 
 def key(ident, text):
-    return hashlib.sha1(("structure|%s|%s" % (ident, text)).encode("utf-8")
+    return hashlib.sha1(("structure2|%s|%s" % (ident, text)).encode("utf-8")
                         ).hexdigest()[:16]
 
 

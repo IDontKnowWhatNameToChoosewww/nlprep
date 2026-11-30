@@ -444,6 +444,10 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 | 一致度不是正确率的代理 | 一致度 0.0 的 5 句里：错 2、不能对 2、结构对 1——同样 0.0，对错各半；0.444 那句反而判对。所以一致度只能排序，不能当正确率用。 |
 | 错误类型（2 句） | ① `MATH2802 … such that …` 之外的 `When … is trivially …, the cohomology is called …`：第 1 次只复述整句、第 2 次判不能，都丢了条件与主句关系；② `Let MATH399 and MATH400 be … respectively …`：`respectively` 的配对关系被并进第一个主语。 |
 | 产物 | `out/structure-50/review-11-filled.csv`、`review-11-score.json`。 |
+| 提示词补两条后重跑 50 句（2026-11-30） | 答 **45**（structure 29、cannot 16）、拒 **5**；改前是答 42（16 / 26）、拒 8。结构占比从 38% 升到 64%。 |
+| 两条已知错都改对 | `When MATH1234 is trivially MATH1235, …` 由"复述整句/cannot"变为 `implies(条件, 主句)`；`Let MATH399 and MATH400 be … respectively …` 变为**整段一个 leaf**，`respectively` 的配对留在叶子里。 |
+| 待查 | structure 增多可能只是提示词把模型往结构上推；这 45 条需要重新抽检（尤其原来判 cannot 的 10 句现在判 structure），才能说准确率真的升了。 |
+| 产物 | `out/structure-50/structure_answers-v2.json`。 |
 | 接入 `selection.py` | **未做**。按本节决定，接入时要取消段落题的 `keep` 与角色题，改为逐句问结构/不能；在接入前，现有 9,498 段段落答案与角色答案仍是作废对象。 |
 | `ask_spans.py` | **已删除**（2026-11-30 晚定：建树不找主谓宾），连同 `ask_spans_ensemble.py`、`probe_spans.py`、`out/spans-100/`。 |
 
