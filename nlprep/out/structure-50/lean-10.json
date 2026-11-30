@@ -1,0 +1,88 @@
+{
+ "answers": {
+  "f91769b5300c4a33": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "This makes it possible to use geometry on MATH118."
+   },
+   "formula": "A1"
+  },
+  "be1ec5404b0a1f00": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "More specifically, in the actual setup considered below,",
+    "A2": "(the localization at MATH119 of) MATH120 will turn out to be perverse (up to shift),",
+    "A3": "and thus is concentrated in one degree on the largest stratum where it is nonzero."
+   },
+   "formula": "A1 ∧ A2 ∧ A3"
+  },
+  "b206d8ba4a2bc1a4": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "In that case,",
+    "A2": "(the localization at MATH121 of) MATH122 will be concentrated in one degree and flat."
+   },
+   "formula": "A1 → A2"
+  },
+  "6a48297e07441ef7": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "Thus,",
+    "A2": "not much information is lost by passing to the alternating sum of the MATH123-cohomology groups."
+   },
+   "formula": "A1 → A2"
+  },
+  "58ddd3519b210da2": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "Specifically, we will use this argument inductively to show that",
+    "A2": "MATH124 is trivial on all strata except the MATH125-dimensional stratum,",
+    "A3": "which will then give the desired bound."
+   },
+   "formula": "A1 ∧ A2 ∧ A3"
+  },
+  "da8a241af943a6ed": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "By Torelli Theorem REF120",
+    "A2": "MATH2797",
+    "A3": "MATH2798 induces an isomorphism between the marked curves MATH2799"
+   },
+   "formula": "A1 → (A2 ∧ A3)"
+  },
+  "2d3129c0ac436693": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "the map of quasi-parabolic vector bundles MATH2800",
+    "A2": "induces an isomorphism MATH2801"
+   },
+   "formula": "A1 → A2"
+  },
+  "bc4fc702a1b2dfc1": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "MATH2802",
+    "A2": "is an isomorphism between moduli spaces of parabolic vector bundles on MATH2803",
+    "A3": "the induced automorphism on the marked curve is the identity"
+   },
+   "formula": "A1 → (A2 ∧ A3)"
+  },
+  "31469519038f24b1": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "we can do this for every automorphism of the marked curve",
+    "A2": "MATH2804 induced the identity map on MATH2805"
+   },
+   "formula": "A1 → A2"
+  },
+  "3abc9c2088538725": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "An important property of the situation is that the Hecke operators away from MATH114 act trivially on MATH115",
+    "A2": "the passage to the localization at MATH116 can already be done on the sheaf MATH117"
+   },
+   "formula": "A1 → A2"
+  }
+ },
+ "invalid": {}
+}

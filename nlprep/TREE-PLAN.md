@@ -608,6 +608,15 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 实测：`out/structure-50/structure_answers-v2.json` 的 29 个 structure 答案 → 42 个原子，
 `lean` rc=0。
 
+**让模型直接写 Lean（路径 A，2026-11-30）**：`scripts/ask_structure_lean.py`。
+
+| 项 | 内容 |
+|:--|:--|
+| 输出 | `{"kind":"structure","atoms":{"A1":"<原句片段>",...},"formula":"A1 → (A2 ∧ A3)"}` 或 `cannot` |
+| 检验 | 原子片段可定位、每个 `MATHn` 恰好用一次、`formula` 只用已声明原子、`lean #check` 通过 |
+| 三次提示词迭代 | ① 5/10 通过（模型写 `Isomorphism` 等未定义标识符）；② 0/10（改用描述性名字 `perverse`）；③ 加"只许 A1/A2/A3 + 示例"后 **10/10 通过**（`out/structure-50/lean-10.json`） |
+| 但它只保证形状 | 通过的例子里有 `A1="In that case,"`、`formula="A1 → A2"` —— Lean 接受，语义却把"在这种情况下"当成前提。说明**语法检查挡不住语义错误**，仍需片段/人工判。 |
+
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 
 ## 7. 验收口径
