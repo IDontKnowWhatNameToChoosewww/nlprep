@@ -1,0 +1,20 @@
+{
+ "rows": 10,
+ "right": 4,
+ "wrong": 6,
+ "right_rate": 0.4,
+ "no_output": 2,
+ "wrong_rows": [
+  "001f3310953f:s1",
+  "001f3310953f:s4",
+  "012ff637cdea:s1",
+  "012ff637cdea:s3",
+  "012ff637cdea:s4",
+  "012ff637cdea:s6"
+ ],
+ "rounds": {
+  "v1": "2/10",
+  "v2": "5/10",
+  "v5": "4/10"
+ }
+}
