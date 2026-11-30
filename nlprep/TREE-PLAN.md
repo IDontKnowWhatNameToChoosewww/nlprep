@@ -448,6 +448,9 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 | 两条已知错都改对 | `When MATH1234 is trivially MATH1235, …` 由"复述整句/cannot"变为 `implies(条件, 主句)`；`Let MATH399 and MATH400 be … respectively …` 变为**整段一个 leaf**，`respectively` 的配对留在叶子里。 |
 | 待查 | structure 增多可能只是提示词把模型往结构上推；这 45 条需要重新抽检（尤其原来判 cannot 的 10 句现在判 structure），才能说准确率真的升了。 |
 | 产物 | `out/structure-50/structure_answers-v2.json`。 |
+| 公式表进题面（2026-11-30） | `ask_structure.py` 在 `--run` 时读 `formulas.json`，把该句出现的每个 `MATHn` 的 LaTeX 作为 `formulas` 字段附进题面；**只作上下文**，叶子仍写 `MATHn`，检验不变。 |
+| 公式表的 A/B（4 句含 `where/which/such that`） | 有/无公式表**答案 4/4 相同**——这几句本来就是单句或已被判 `cannot`，没有暴露"从句靠公式定归属"的场景。另 6 句普通句的 A/B 里 4 同、1 异（丢了 `Using this`）、1 拒答，说明加公式也可能扰动切口。 |
+| 结论 | 机制已接上，但**还没有证据表明公式表解决了关系从句的归属**；要验证得用"从句归属确实取决于公式"的句子（如 §6.2.1 的 `MATH2802 … such that …`，配该篇真实 `formulas.json`）。 |
 | 接入 `selection.py` | **未做**。按本节决定，接入时要取消段落题的 `keep` 与角色题，改为逐句问结构/不能；在接入前，现有 9,498 段段落答案与角色答案仍是作废对象。 |
 | `ask_spans.py` | **已删除**（2026-11-30 晚定：建树不找主谓宾），连同 `ask_spans_ensemble.py`、`probe_spans.py`、`out/spans-100/`。 |
 

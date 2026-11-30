@@ -50,6 +50,9 @@ A node is {"type":..., "children":[...], ...}:
 Do NOT split a leaf into subject/predicate/object; the leaf is the clause itself.
 Every leaf text must be copied exactly from the sentence, and every MATHn / REFn in the
 sentence must appear in exactly one leaf or in a bind.
+Each item may carry "formulas": {MATHn: LaTeX}.  It is context only -- use it to see what
+the mathematical object is (which noun a relative clause modifies, what a condition depends
+on), but keep MATHn in the leaf text; never replace a placeholder with its LaTeX.
 If the sentence states no mathematics (outline, history, motivation, narration such as
 "now we prove MATH5 using REF2"), answer "cannot" with a reason.
 Two constructions must keep their relation instead of being flattened:
@@ -68,15 +71,35 @@ def key(ident, text):
                         ).hexdigest()[:16]
 
 
+def load_formulas(run):
+    path = os.path.join(run, "formulas.json")
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    for rec in json.load(open(path, encoding="utf-8")):
+        ident = rec.get("id")
+        if not ident:
+            continue
+        latex = rec.get("raw") or rec.get("expanded") or ""
+        if latex:
+            out[ident] = latex[:160]
+    return out
+
+
 def load_items(a):
     rows = []
     path = (os.path.join(a.run, "sentences.jsonl") if a.run
             else os.path.join(HERE, a.items))
+    formulas = load_formulas(a.run) if a.run else {}
     for line in open(path, encoding="utf-8"):
         if line.strip():
             rec = json.loads(line)
+            text = rec.get("text") or ""
+            mine = {m.group(0): formulas[m.group(0)]
+                    for m in PLACEHOLDER.finditer(text)
+                    if m.group(0) in formulas}
             rows.append({"id": rec.get("sid") or str(rec.get("id")),
-                         "text": rec.get("text") or ""})
+                         "text": text, "formulas": mine})
     return rows
 
 
@@ -150,8 +173,10 @@ def validate(text, rec):
 def prompt_for(block):
     lines = [PROMPT]
     for rec in block:
-        lines.append(json.dumps({"id": rec["id"], "text": rec["text"]},
-                                ensure_ascii=False))
+        row = {"id": rec["id"], "text": rec["text"]}
+        if rec.get("formulas"):
+            row["formulas"] = rec["formulas"]
+        lines.append(json.dumps(row, ensure_ascii=False))
     return "\n".join(lines)
 
 
