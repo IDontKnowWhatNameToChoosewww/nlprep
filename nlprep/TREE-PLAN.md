@@ -313,6 +313,9 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 | 不用 DepCCG 直接切的原因 | 它在数学句上的已知错误恰好是 `atom` 最常见的形态：系表补语当宾语（`is itself motivic`）、`that` 从句不拆、虚主语（`there is`）（`DEPCCG-STATUS.md` §2.3） |
 | DepCCG 的位置 | **对拍**：它的 `spans` 与模型的区间比对，一致的直接用，不一致的写进 `annotations`（`kind: svo-disagree`），由人抽检裁决 |
 | 机械检验 | 谓语与论元都是原句的连续子串、互不重叠；每个 `MATHn` 在树里恰好出现一次（检查点 3、6）；论元数与谓语形态不矛盾的检查待定 |
+| 已写（2026-11-30） | `scripts/ask_spans.py`。模型不数字符，返回**原句片段**（`predicate: "be a group"`、`arguments: [{role, text}]`），脚本用 `str.find` 转成字符区间，再按 `tokens` 转成词元区间；答案缓存 `OUT/spans_answers.json`（按 id+原文哈希）。 |
+| 检验 | `validate()`：片段必须原文可寻（大小写不敏感回退）、互不重叠、角色在 `subject/object/complement/adverbial/other` 内；`MATHn` 未被覆盖只记 `uncovered_placeholders`（告警，不拒答）。探针 `tests/probe_spans.py` **7 条**，已进 `run_all`（31/31）。 |
+| 首测 | 6 句：接受 5、拒 1（模型把 `We` 写成 `we`，已加大小写回退）；谓词给出的是单个动词（`show`/`give`），补语/宾语落在论元里——是否符合 `atom` 的"谓语 + 论元"口径要人工看几条再定。 |
 
 选句阶段**不用**主谓宾：角色题与段落题只给原句与上下文，不附 DepCCG 的字段——那里要的是"这句在命题里干什么"，
 主谓宾帮不上，附上反而可能把模型锚定到一个可能错的句法分析上。
