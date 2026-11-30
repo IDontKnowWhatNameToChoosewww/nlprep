@@ -182,6 +182,25 @@ s3  主语 we   谓语 work entirely over the complex numbers
 脚本与结果：`out/depccg-review/ask_sentkind.py`、`compare_llm.py`、
 `llm-vs-depccg-100.json`。
 
+**改成整段判、加标题与前后句（2026-11-30）**：按"只判正文段落"的方案，每段一题，
+题里给该段所在节的标题、它前面两段末尾两句、后面两段开头两句（同一篇里相邻的未碰到段落），
+让模型给整段一个 `kind`，与 100 段人工标签比：
+
+| 做法 | 段落一致率 |
+|:--|--:|
+| 逐句判 LLM、再按段汇总 | **59.0%** |
+| 整段判 + 标题 + 前后句 | **54.0%** |
+| DepCCG 形态 + 规则 | 37.0% |
+
+整段判反而低 5 个百分点：一段里常混着定义、断言和论证，整段一个标签必然丢信息；
+"前后句"来自相邻的未碰到段落，未必真是原文紧邻的句子。混淆里 `assertion→argument`（9）、
+`navigation→assertion`（6）、`navigation→argument`（4）、`setup→argument`（3）。
+
+结论：**逐句判再汇总**比整段判更接近人工；要再抬，得用原文真实的上下文（不是相邻段落），
+或者接受"段落 kind 本身有多解"、把人工标签也当作有噪声的目标。
+脚本与结果：`out/depccg-review/build_ppc.py`、`ask_ppc.py`、`cmp_ppc.py`、
+`paragraph-ctx-100.json`。
+
 先做第 1、2 步（不需要新标注）。第 3 步的清单已生成：`nlprep/out/depccg-review/depccg-review-50.md`
 （danmark 50 句正文；实测 3 句祈使、2 句虚主语、14 句宾语为空，其中 `where the action MATH239 is induced by
 the point MATH240` 把施动者并进了谓语）。

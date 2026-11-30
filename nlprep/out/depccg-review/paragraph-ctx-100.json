@@ -1,0 +1,261 @@
+{
+ "paragraphs": 100,
+ "accuracy": 0.54,
+ "confusion": {
+  "definition->definition": 24,
+  "assertion->assertion": 10,
+  "assertion->argument": 9,
+  "argument->argument": 9,
+  "navigation->navigation": 7,
+  "navigation->assertion": 6,
+  "assertion->definition": 4,
+  "setup->setup": 4,
+  "navigation->argument": 4,
+  "setup->argument": 3,
+  "definition->setup": 3,
+  "navigation->other": 2,
+  "argument->assertion": 2,
+  "navigation->setup": 2,
+  "assertion->setup": 2,
+  "other->definition": 2,
+  "argument->setup": 1,
+  "argument->definition": 1,
+  "other->navigation": 1,
+  "definition->assertion": 1,
+  "assertion->navigation": 1,
+  "definition->argument": 1,
+  "navigation->definition": 1
+ },
+ "disagreements": [
+  [
+   "edbbc499231e",
+   "assertion",
+   "argument"
+  ],
+  [
+   "e27bcf1af992",
+   "navigation",
+   "assertion"
+  ],
+  [
+   "156cf0b49b02",
+   "navigation",
+   "assertion"
+  ],
+  [
+   "6c17650d5616",
+   "navigation",
+   "other"
+  ],
+  [
+   "47dc3eaf8243",
+   "argument",
+   "assertion"
+  ],
+  [
+   "0580cb2fe454",
+   "navigation",
+   "assertion"
+  ],
+  [
+   "70abad62f395",
+   "argument",
+   "setup"
+  ],
+  [
+   "b7a5c16bd521",
+   "setup",
+   "argument"
+  ],
+  [
+   "fcff79e4f890",
+   "definition",
+   "setup"
+  ],
+  [
+   "633754bdb039",
+   "assertion",
+   "definition"
+  ],
+  [
+   "b44de4ae90e5",
+   "argument",
+   "definition"
+  ],
+  [
+   "9b1ac7b7d788",
+   "assertion",
+   "argument"
+  ],
+  [
+   "8622f9242e17",
+   "navigation",
+   "argument"
+  ],
+  [
+   "f6d27bcbb82e",
+   "navigation",
+   "setup"
+  ],
+  [
+   "db50d85a3cb0",
+   "setup",
+   "argument"
+  ],
+  [
+   "83f22f4b79b9",
+   "assertion",
+   "setup"
+  ],
+  [
+   "d04328d674cd",
+   "assertion",
+   "argument"
+  ],
+  [
+   "f32b076155c2",
+   "navigation",
+   "assertion"
+  ],
+  [
+   "78975599fd8f",
+   "other",
+   "definition"
+  ],
+  [
+   "470900d37d1b",
+   "navigation",
+   "assertion"
+  ],
+  [
+   "aced2ccb85a2",
+   "other",
+   "definition"
+  ],
+  [
+   "dcd9f7de1462",
+   "navigation",
+   "setup"
+  ],
+  [
+   "dbbd64d88f5a",
+   "assertion",
+   "definition"
+  ],
+  [
+   "8945b0aa2f0f",
+   "other",
+   "navigation"
+  ],
+  [
+   "b984cde3d36c",
+   "assertion",
+   "definition"
+  ],
+  [
+   "5173c6de6f44",
+   "navigation",
+   "argument"
+  ],
+  [
+   "0cc5c44e229e",
+   "navigation",
+   "assertion"
+  ],
+  [
+   "37c6448d8bd1",
+   "assertion",
+   "argument"
+  ],
+  [
+   "1ea6bd54960c",
+   "definition",
+   "setup"
+  ],
+  [
+   "3d372a633b38",
+   "definition",
+   "assertion"
+  ],
+  [
+   "d5ac32e7f935",
+   "navigation",
+   "argument"
+  ],
+  [
+   "dec33250ae7e",
+   "assertion",
+   "argument"
+  ],
+  [
+   "a6d15ed1d937",
+   "argument",
+   "assertion"
+  ],
+  [
+   "6b874e98bb63",
+   "navigation",
+   "other"
+  ],
+  [
+   "6a4dd555fecf",
+   "assertion",
+   "definition"
+  ],
+  [
+   "e97dfff03ee0",
+   "assertion",
+   "argument"
+  ],
+  [
+   "5ec73d4d6e86",
+   "assertion",
+   "navigation"
+  ],
+  [
+   "fe7fef394c64",
+   "assertion",
+   "argument"
+  ],
+  [
+   "b51896ed3dac",
+   "navigation",
+   "argument"
+  ],
+  [
+   "54ddd134cb8a",
+   "assertion",
+   "setup"
+  ],
+  [
+   "6114a953d156",
+   "definition",
+   "argument"
+  ],
+  [
+   "ce763a0f5b63",
+   "assertion",
+   "argument"
+  ],
+  [
+   "df86b65c7c26",
+   "definition",
+   "setup"
+  ],
+  [
+   "470d7efba14f",
+   "navigation",
+   "definition"
+  ],
+  [
+   "a317ce4deaaa",
+   "setup",
+   "argument"
+  ],
+  [
+   "67b0adcb765a",
+   "assertion",
+   "argument"
+  ]
+ ]
+}
