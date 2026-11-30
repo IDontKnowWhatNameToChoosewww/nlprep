@@ -80,6 +80,8 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=50)
     ap.add_argument("--k", type=int, default=3)
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--same", action="store_true",
+                    help="use the same prompt for every repeat (sampling noise)")
     a = ap.parse_args(argv)
     items = [json.loads(l) for l in open(os.path.join(HERE, a.items),
                                          encoding="utf-8") if l.strip()][:a.limit]
@@ -89,7 +91,8 @@ def main(argv=None):
     results = {}
 
     def ask(item, variant):
-        prompt = "\n".join([PROMPTS[variant]] + [json.dumps(
+        base = PROMPTS[0] if a.same else PROMPTS[variant]
+        prompt = "\n".join([base] + [json.dumps(
             {"id": item["id"], "text": item["text"]}, ensure_ascii=False)])
         try:
             raw = P.call_model(cfg, prompt, timeout=600)
