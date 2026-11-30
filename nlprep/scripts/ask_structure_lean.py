@@ -44,7 +44,9 @@ perverse; the description belongs in the atom text, not in the formula.
 or
 {"id":"<id>","kind":"cannot","reason":"navigation|motivation|argument|other"}
 Rules:
-- each atom text must be copied character for character from the sentence;
+- each atom text must be copied character for character from the sentence, exactly as it
+  appears: keep every parenthesis, comma, colon, hyphen and space; do not normalise the
+  spacing, do not drop or add punctuation, do not re-wrap the text;
 - every MATHn / REFn must appear in exactly one atom text;
 - the formula may contain ONLY the declared atom names (A1, A2, ...) and the symbols
   → ∧ ∨ ↔ ¬ ∀ ∃ ( ) , : and Nat; no other identifiers such as Isomorphism, Membership,
@@ -76,7 +78,7 @@ sentences:"""
 
 
 def key(ident, text):
-    return hashlib.sha1(("lean5|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha1(("lean6|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
 
 
 def lean_check(atoms, formula):

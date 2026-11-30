@@ -1,0 +1,63 @@
+{
+ "answers": {
+  "a76bdcbc2d9826c0": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "By Torelli Theorem REF120, we know that MATH2797",
+    "A2": "MATH2798 induces an isomorphism between the marked curves MATH2799"
+   },
+   "formula": "A1 ∧ A2"
+  },
+  "f201fe78fb94588c": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "the map of quasi-parabolic vector bundles MATH2800 induces an isomorphism MATH2801"
+   },
+   "formula": "A1"
+  },
+  "7b6531e1ed3a5e7a": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "MATH2802 is an isomorphism between moduli spaces of parabolic vector bundles on MATH2803 such that the induced automorphism on the marked curve is the identity"
+   },
+   "formula": "A1"
+  },
+  "7051ac2eb92de95b": {
+   "kind": "cannot",
+   "reason": "motivation"
+  },
+  "22dedf107bc1cdc4": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "the Hecke operators away from MATH114 act trivially on MATH115",
+    "A2": "the passage to the localization at MATH116 can already be done on the sheaf MATH117"
+   },
+   "formula": "A1 → A2"
+  },
+  "eff7b159b8f1bca6": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "This makes it possible to use geometry on MATH118."
+   },
+   "formula": "A1"
+  },
+  "d9038f2ff512ea92": {
+   "kind": "structure",
+   "atoms": {
+    "A1": "not much information is lost by passing to the alternating sum of the MATH123-cohomology groups."
+   },
+   "formula": "A1"
+  }
+ },
+ "invalid": {
+  "655a6715b0dca9d1": [
+   "atom A2 not found verbatim: '(the localization at MATH119 of) MATH120'"
+  ],
+  "4df8acd3d6463b2a": [
+   "atom A2 not found verbatim: '(the localization at MATH121 of) MATH122'"
+  ],
+  "37be812889e5afeb": [
+   "atom A2 not found verbatim: 'this will then give the desired bound'"
+  ]
+ }
+}
