@@ -182,6 +182,7 @@
 | `branch` | 内部 | `label`（`a`、`b`…）、`unit` | 分支结构一致 |
 | `slot` | 叶子 | `id`、`role`、`latex` | 公式槽内容等价 |
 | `atom` | 内部（子节点是论元） | `text`：**谓语**（去掉公式后的谓词文字）；子节点按顺序是**主语、宾语/补语**等论元（`slot`、`ref` 或嵌套 `atom`） | 结论形态、前提内部 |
+| `subject` | 内部 | `subject`：`slot` 或 `ref`（共享主语）；子节点是各条谓词（`leaf`，谓语片段） | 结论形态、前提内部 |
 | `ref` | 叶子 | `target`、`kind`（`unit`/`formula`/`cite`）、`resolved` | 前提召回（引用闭包） |
 
 每个节点都带 `src: {"sid": …, "span": [起, 止]}`，指回 `sentences.jsonl` 里的原句——这是"可追溯"的最小实现。
@@ -339,6 +340,39 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 3. 人工抽检 20 条含关系从句的句子，确认判据可执行。
 
 **同类结构**：`which`、`where`、`such that`、`with … such that`、`whose`。
+
+#### 6.2.2 共享主语的两条性质：`subject` 节点（2026-11-30 定）
+
+§6.2.1 那句的正确表示不是两个各写一遍 `MATH2802` 的 leaf，而是**一个主语、多条谓词**：
+
+```
+MATH2802 (Φ: A → B)
+ ├── is an isomorphism between moduli spaces … on MATH2803
+ └── the induced automorphism on the marked curve is the identity
+```
+
+```json
+{"type": "subject",
+ "subject": {"type": "slot", "id": "MATH2802", "latex": "\\Sigma_\\sigma\\circ\\Phi: A\\to B"},
+ "children": [
+   {"type": "leaf", "text": "is an isomorphism between moduli spaces … on MATH2803"},
+   {"type": "leaf", "text": "the induced automorphism on the marked curve is the identity"}
+ ]}
+```
+
+**为什么**：`such that` 在这里不是新命题，是给同一个 Φ 再加一条性质；主语只应出现一次，比较时才不会因为重复写 Φ 而把"同一条性质"算成两条。
+
+**代价与要改的地方**：
+
+| 项 | 变化 |
+|:--|:--|
+| 节点类型 | 新增 `subject`（`slot`/`ref` + 谓词 children） |
+| `leaf` 的校验 | 从"整段原子命题"放宽为"可定位的片段"（谓语片段仍在原句里，但不再是完整子句） |
+| 指代 | `its`、`the induced` 要能解析回主语；解析不了的进 `annotations` |
+| 装配与比较 | `tree.py` 要认 `subject` 节点；树编辑距离把它当内部节点 |
+| 与"不切主谓宾"的关系 | 只在**共享主语的协调谓词**这一种结构上分离主语；不是全句 S/P-O |
+
+**未决细节**：多个主语共享（`A and B … respectively`）、主语是 `ref` 还是 `slot`、谓词片段允许的边界（是否带介词短语）——等 `tree.py` 装配第一个真实例子时定。
 
 ### 6.3 判断与检验的分工：判断可以交给模型，检验必须机械
 
