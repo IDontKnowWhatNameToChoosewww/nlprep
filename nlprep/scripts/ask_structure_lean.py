@@ -76,9 +76,17 @@ Examples:
 Answer as {"answers":[...]} and nothing else.
 sentences:"""
 
+REPAIR = """Your previous answer for one sentence failed validation.  Fix ONLY the
+validation problem; keep the same atoms and formula otherwise.  Copy the atom text exactly
+from the sentence (parentheses, commas, spaces included).  Return one object:
+{"answers":[{"id":"<id>","kind":"structure","atoms":{...},"formula":"..."}]}
+sentence: %s
+previous answer: %s
+validation errors: %s"""
+
 
 def key(ident, text):
-    return hashlib.sha1(("lean6|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha1(("lean7|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
 
 
 def lean_check(atoms, formula):
@@ -225,7 +233,27 @@ def main(argv=None):
             if item is None:
                 continue
             parsed, probs = validate(item["text"], rec)
-            found[key(item["id"], item["text"])] = (parsed, probs)
+            tries = 0
+            while probs and tries < 3:
+                try:
+                    fix = P.call_model(
+                        cfg, REPAIR % (json.dumps({"id": item["id"],
+                                                   "text": item["text"]},
+                                                  ensure_ascii=False),
+                                       json.dumps(rec, ensure_ascii=False),
+                                       json.dumps(probs, ensure_ascii=False)),
+                        timeout=600)
+                except Exception:                    # noqa: BLE001
+                    break
+                fixed = P._json_from(fix) or {}
+                rec2 = next((x for x in fixed.get("answers") or []
+                             if str(x.get("id")) == item["id"]), None)
+                if rec2 is None:
+                    break
+                rec = rec2
+                parsed, probs = validate(item["text"], rec)
+                tries += 1
+            found[key(item["id"], item["text"])] = (parsed, probs, tries)
         return block, found
 
     blocks = [todo[i:i + BATCH] for i in range(0, len(todo), BATCH)]
@@ -237,10 +265,12 @@ def main(argv=None):
                 print("batch failed:", found, flush=True)
                 continue
             with lock:
-                for k, (parsed, probs) in found.items():
+                for k, (parsed, probs, tries) in found.items():
                     if probs:
                         invalid[k] = probs
                     else:
+                        if tries:
+                            parsed["repaired"] = tries
                         answers[k] = parsed
                         invalid.pop(k, None)
                 done += 1

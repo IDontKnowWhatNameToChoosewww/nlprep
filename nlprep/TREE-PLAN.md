@@ -632,6 +632,10 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 产物 | `out/structure-50/lean-10-v3.json`、`lean-review-10-v3.csv/.md`（含 3 条 rejected 行，供人工判它们本应是什么）。 |
 | 方案 A：提示词要求逐字复制（2026-11-30） | 加"保留每个括号、逗号、冒号、连字符和空格；不要重排、不要增删标点"后重跑 10 句：仍答 7、拒 3，拒因同前——模型把 `which` 改成 `this`、把 `(the localization …)` 片段写得不一致。**单靠提示词没有解决**。 |
 | 结论 | 逐字复制不是提示词能保证的；下一步要么 B（校验归一化），要么**失败重试**：把校验错误回传给模型，让它只修格式再答一次。 |
+| 方案 C：失败重试（2026-11-30） | 校验失败时把**具体错误**回传（"atom A2 not found verbatim" 等），要求只修格式、保持结构；最多 3 次。实现于 `ask_structure_lean.py`，缓存键 `lean7`。 |
+| 重跑 10 句 | 答 **10/10**（structure 8、cannot 2）、拒 **0**；其中只有 **1 条** 需要重试（`repaired: 1`）。对比：A 之后是 7 答 3 拒。 |
+| 产物 | `out/structure-50/lean-10-v5.json`、`lean-review-10-v5.csv`（含 `repaired` 列）。 |
+| 待人工判 | 这 10 条（尤其原来被拒的 3 条）现在都通过了，需再看结构本身对不对。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 
