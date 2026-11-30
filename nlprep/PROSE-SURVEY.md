@@ -182,6 +182,7 @@ python3 out/prose-survey/prose_survey.py report    # -> prose_survey.json
 |:--|:--|
 | 模型标注 | ✅ 2,051 段，`kind`+`keep` |
 | 人工 100 段 | ✅ 已标（`prose_human_sample100.csv`），与模型比：**keep 69.4%、kind 54.1%** |
+| 定义 | 一致率 = 两边标签完全相等的条目数 ÷ 两边都有答案的条目数；`abstain` 不进分母；参照是人工标签，不是独立真值 |
 | 一致率结论 | `keep` < 80% → **以人工 100 段为准**；结论数字改为人工的 **83.5%** |
 
 人工 40 段与模型的分歧不是随机的：

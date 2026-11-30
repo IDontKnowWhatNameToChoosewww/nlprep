@@ -201,6 +201,11 @@ s3  主语 we   谓语 work entirely over the complex numbers
 脚本与结果：`out/depccg-review/build_ppc.py`、`ask_ppc.py`、`cmp_ppc.py`、
 `paragraph-ctx-100.json`。
 
+**"一致率"在这里的定义**（三次实验共用）：两边标签**完全相等**的条目数 ÷ 两边都有答案的
+条目数。`abstain`/没答的不进分母；参照是**人工标签**，不是独立真值，所以 100% 不一定是天花板，
+人工标签本身也可能有多解。混淆矩阵按"人工→模型"计数，例如 `definition→assertion: 17`
+表示 17 段人工标 `definition`、模型判成 `assertion`。
+
 先做第 1、2 步（不需要新标注）。第 3 步的清单已生成：`nlprep/out/depccg-review/depccg-review-50.md`
 （danmark 50 句正文；实测 3 句祈使、2 句虚主语、14 句宾语为空，其中 `where the action MATH239 is induced by
 the point MATH240` 把施动者并进了谓语）。
