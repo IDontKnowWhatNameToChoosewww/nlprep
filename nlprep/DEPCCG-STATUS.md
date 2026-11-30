@@ -162,8 +162,8 @@ s3  主语 we   谓语 work entirely over the complex numbers
 实跑成本：5,354 句分 18 块（每块 ≤300 句，句子截到 80 词元）跑完，**约 28 分钟**（个别块
 5–9 分钟，长句多）；比按 danmark 句速估的 5–6 分钟慢，原因是这些正文句子比 danmark 平均长得多。
 
-结果：`out/depccg-review/kind-rules-2094.json`，规则：`out/depccg-review/kind_rules_all.py`
-（100 段版本 `kind-rules-100.json`、`kind_rules.py` 保留）。
+规则脚本与结果文件已按 §2.5.1 删除，数字保留在上表；仍要复现时按 `out/depccg-review/` 的
+LLM 实验脚本重跑同一批 100 段。
 
 **换 LLM 判句子、DepCCG 只做交叉核对（2026-11-30，100 段/281 句）**：按上面的替代方案，
 让模型给每句标 6 类 `kind`（固定选项、每批 12 句、8 路并发），再按"段内优先级最高的一句"
@@ -212,7 +212,7 @@ s3  主语 we   谓语 work entirely over the complex numbers
 
 | 做法 | 段落一致率 | 由谁判 |
 |:--|--:|:--|
-| DepCCG 形态 + 正则规则（`kind_rules.py`） | **37.0%** | 句法 + 规则，**没有模型** |
+| DepCCG 形态 + 正则规则（已删，脚本曾为 `kind_rules.py`） | **37.0%** | 句法 + 规则，**没有模型** |
 | 整段判 + 节标题 + 前后句（`ask_ppc.py`） | **54.0%** | 模型 |
 | 逐句判再由模型汇总（`ask_sentkind.py`） | **59.0%** | 模型 |
 
