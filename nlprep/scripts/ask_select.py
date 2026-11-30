@@ -74,50 +74,6 @@ def load(path, default):
     return json.load(open(path, encoding="utf-8"))
 
 
-PARSES = {}
-
-
-def load_parses(run):
-    path = os.path.join(run, "parses.jsonl")
-    if not os.path.exists(path):
-        return {}
-    out = {}
-    for line in open(path, encoding="utf-8"):
-        if not line.strip():
-            continue
-        rec = json.loads(line)
-        out[rec.get("sid")] = rec
-    return out
-
-
-def span_text(tokens, span):
-    if not span or len(span) != 2:
-        return ""
-    return " ".join(tokens[span[0]:span[1]])
-
-
-def spans_of(sid, by_sid=None):
-    rec = PARSES.get(sid)
-    if not rec:
-        return None
-    s = (by_sid or {}).get(sid) or {}
-    toks = s.get("tokens") or []
-    sp = rec.get("spans") or {}
-    out = {}
-    for key in ("subject", "predicate", "object"):
-        txt = span_text(toks, sp.get(key))
-        if txt:
-            out[key] = txt
-    if sp.get("imperative"):
-        out["imperative"] = True
-    if sp.get("expletive"):
-        out["expletive"] = True
-    root = (rec.get("tree") or {}).get("cat")
-    if root:
-        out["root"] = root
-    return out or None
-
-
 def load_sentences(run):
     by_sid, by_unit = {}, {}
     path = os.path.join(run, "sentences.jsonl")
@@ -160,9 +116,6 @@ def evidence_for(item, by_sid, by_unit):
         out["note"] = ("the statement, in order; \"target\" is the sentence to "
                        "classify and \"item\" marks the numbered items it may "
                        "announce")
-        sp = spans_of(item.get("sid"), by_sid)
-        if sp:
-            out["depccg_target"] = sp
     elif kind == "purpose":
         out["env"] = ev.get("env")
         out["unit"] = ev.get("unit")
@@ -190,13 +143,6 @@ def evidence_for(item, by_sid, by_unit):
             out["section"] = rec.get("section")
     elif kind == "paragraph":
         out["section"] = ev.get("section")
-        spans = []
-        for sid in (ev.get("sids") or [])[:3]:
-            sp = spans_of(sid, by_sid)
-            if sp:
-                spans.append(sp)
-        if spans:
-            out["depccg_first_sentences"] = spans
         out["n_sentences"] = ev.get("n_sentences")
         out["paragraph_sentences"] = [cut(by_sid[s].get("text"))
                                       for s in (ev.get("sids") or [])
@@ -246,8 +192,6 @@ def main(argv=None):
     ans_path = os.path.join(a.run, "selection_answers.json")
     answers = (load(ans_path, {}) or {}).get("answers") or {}
     by_sid, by_unit = load_sentences(a.run)
-    global PARSES
-    PARSES = load_parses(a.run)
 
     if not a.answer and not a.merge:
         counts = {}

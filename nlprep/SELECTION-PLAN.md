@@ -853,8 +853,9 @@ gted 目前没有形式化数据，所以现在只有第二行适用。
 
 正文段落仍然一段一题（`paragraph`，`kind` + `keep`），答案进 `selection_prose.jsonl`；
 全部语义判断由模型做，机械部分只负责表面结构与结果检验（`TREE-PLAN.md` §6.3）。
-DepCCG 不参与机械判定；若运行目录里有 `parses.jsonl`，`ask_select.py` 会把主谓宾作为
-**题面证据**附给模型（可选，不改变规则结论，见 `DEPCCG-STATUS.md` §2.5.1）。
+选句**不用主谓宾**：题面只给原句与上下文，不附 DepCCG 的字段（11-30 中午曾附上，已撤回）。
+主谓宾用在建树——`atom` 节点就是谓语加论元，由模型按区间切、DepCCG 对拍（`TREE-PLAN.md` §6.2 第 5 步、
+`DEPCCG-STATUS.md` §2.5.1）。
 
 ## 7. 与其它文档的关系
 
