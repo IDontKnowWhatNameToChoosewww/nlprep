@@ -328,6 +328,28 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 选句阶段**不用**主谓宾：角色题与段落题只给原句与上下文，不附 DepCCG 的字段——那里要的是"这句在命题里干什么"，
 主谓宾帮不上，附上反而可能把模型锚定到一个可能错的句法分析上。
 
+#### 6.2.1 未决：关系从句归谁（2026-11-30）
+
+同一提示词、同一句、跑三次，出现两种切法，一致度 0.167：
+
+> Therefore, MATH2802 is an isomorphism between moduli spaces of parabolic vector
+> bundles on MATH2803 such that the induced automorphism on the marked curve is the
+> identity.
+
+| 次 | 输出 |
+|--:|:--|
+| 1 | 两个 atom：① `is an isomorphism between`（主语 `MATH2802`，宾语 `moduli spaces … on MATH2803`）；② `is the identity`（主语 `the induced automorphism on the marked curve`） |
+| 2、3 | 一个 atom：`is`（主语 `MATH2802`，补语 `an isomorphism between … is the identity.`，含整个 `such that` 从句） |
+
+这不是采样噪声（2、3 逐字相同），是**句子本身的结构歧义**：`such that` 从句可以是宾语的限制性修饰，也可以是独立断言。
+
+| 选项 | 树里的样子 | 代价 |
+|:--|:--|:--|
+| A. 关系从句归**前一个 atom** | 一个 atom，从句进宾语/补语 | 若从句其实是独立结论，会被埋进论元里，比较时看不出来 |
+| B. 关系从句**独立成 atom** | 两个 atom，第二个断言单独成节点 | 若从句只是限制性修饰，会多出一个本不属于命题的节点 |
+
+**未决**：这条要等 `tree.py` 装配第一个真实例子时定；定了之后写进提示词（`ask_spans.py`）并重跑 50 句，比较一致度与人工判断。同类结构还有 `which`、`where`、`such that`、`with … such that`。
+
 ### 6.3 判断与检验的分工：判断可以交给模型，检验必须机械
 
 这一节的结论来自实测，不是设计偏好：100 篇上，命题内的句子只有 **36%**（3,063 / 8,577）
