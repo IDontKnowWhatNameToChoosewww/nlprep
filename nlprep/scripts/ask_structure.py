@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Ask one sentence for its logical structure, or for "cannot" (TREE-PLAN.md §6.4).
 
-One model call per sentence replaces the separate paragraph/role/atom questions.  The
-answer is either
+One model call per sentence.  The tree does NOT split subject/predicate/object: a leaf is
+the whole text of one atomic proposition, copied from the sentence.  The answer is
 
     {"id": "...", "kind": "structure", "structure": <node>}
     {"id": "...", "kind": "cannot", "reason": "navigation|motivation|argument|other"}
 
-A node is {"type": ..., "children": [...], ...} with the types of TREE-PLAN §4.2.  The
-predicate and arguments of an atom are fragments of the sentence; the validator checks
-that every fragment is locatable verbatim and that every MATHn/REFn is used exactly once.
+Node types: implies (children = [premises, conclusion]), and/or/iff (children),
+not (one child), forall/exists ("binds" = ["MATHn", ...], one child), leaf ("text" = an
+atomic proposition copied verbatim).  The validator checks the shape, that every text is
+locatable, and that every MATHn/REFn is used exactly once (in a leaf or a bind).
 """
 from __future__ import annotations
 
@@ -30,10 +31,8 @@ import pending_names as P  # noqa: E402
 from ask_spans import locate  # noqa: E402
 
 PLACEHOLDER = re.compile(r"(?:MATH|REF)\d+")
-NODE_TYPES = ("implies", "and", "or", "iff", "not", "forall", "exists", "atom",
-              "slot", "ref")
+NODE_TYPES = ("implies", "and", "or", "iff", "not", "forall", "exists", "leaf")
 CANNOT = ("navigation", "motivation", "argument", "other")
-KIND = ("subject", "object", "complement", "adverbial", "other")
 BATCH = 6
 
 PROMPT = """Write the logical structure of each sentence, or answer that it states no
@@ -47,11 +46,11 @@ A node is {"type":..., "children":[...], ...}:
 - "and" / "or" / "iff": children;
 - "not": one child;
 - "forall" / "exists": "binds" = ["MATHn", ...]; one child;
-- "atom": "predicate" = the verb phrase copied exactly from the sentence,
-  "arguments" = [{"role":"subject|object|complement|adverbial|other","text":"<exact substring>"}, ...];
-  children = [].
-Every predicate/argument text must be copied character for character from the sentence.
-Every MATHn / REFn must appear in exactly one atom argument or in a bind.
+- "leaf": "text" = the whole text of ONE atomic proposition, copied character for
+  character from the sentence; children = [].
+Do NOT split a leaf into subject/predicate/object; the leaf is the clause itself.
+Every leaf text must be copied exactly from the sentence, and every MATHn / REFn in the
+sentence must appear in exactly one leaf or in a bind.
 If the sentence states no mathematics (outline, history, motivation, narration such as
 "now we prove MATH5 using REF2"), answer "cannot" with a reason.
 Return only the JSON object for each id, under {"answers":[...]}.
@@ -65,10 +64,8 @@ def key(ident, text):
 
 def load_items(a):
     rows = []
-    if a.run:
-        path = os.path.join(a.run, "sentences.jsonl")
-    else:
-        path = os.path.join(HERE, a.items)
+    path = (os.path.join(a.run, "sentences.jsonl") if a.run
+            else os.path.join(HERE, a.items))
     for line in open(path, encoding="utf-8"):
         if line.strip():
             rec = json.loads(line)
@@ -85,31 +82,16 @@ def check_node(text, node, spans, probs, binds):
     if typ not in NODE_TYPES:
         probs.append("unknown node type %r" % (typ,))
         return
-    if typ == "atom":
-        pred = node.get("predicate")
-        if not isinstance(pred, str) or not pred.strip():
-            probs.append("atom has no predicate")
+    if typ == "leaf":
+        phrase = node.get("text")
+        if not isinstance(phrase, str) or not phrase.strip():
+            probs.append("leaf has no text")
+            return
+        sp = locate(text, phrase)
+        if sp is None:
+            probs.append("leaf text not found verbatim: %r" % phrase[:50])
         else:
-            sp = locate(text, pred)
-            if sp is None:
-                probs.append("atom predicate not found verbatim: %r" % pred[:40])
-            else:
-                spans.append(sp)
-        for arg in node.get("arguments") or []:
-            if not isinstance(arg, dict):
-                probs.append("argument is not an object")
-                continue
-            if arg.get("role") not in KIND:
-                probs.append("argument has role %r" % (arg.get("role"),))
-            phrase = arg.get("text")
-            if not isinstance(phrase, str) or not phrase.strip():
-                probs.append("argument has no text")
-                continue
-            sp = locate(text, phrase)
-            if sp is None:
-                probs.append("argument not found verbatim: %r" % phrase[:40])
-            else:
-                spans.append(sp)
+            spans.append(sp)
         return
     if typ in ("forall", "exists"):
         for b in node.get("binds") or []:
@@ -132,12 +114,6 @@ def validate(text, rec):
         return None, ["kind is %r" % (kind,)]
     spans, binds = [], set()
     check_node(text, rec.get("structure"), spans, probs, binds)
-    for x in range(len(spans)):
-        for y in range(x + 1, len(spans)):
-            s1, e1 = spans[x]
-            s2, e2 = spans[y]
-            if s1 < e2 and s2 < e1:
-                pass  # overlap is not one of the three mechanical checks
     uncovered = []
     for m in PLACEHOLDER.finditer(text):
         if m.group(0) in binds:
@@ -189,8 +165,8 @@ def main(argv=None):
         for v in answers.values():
             kinds[v.get("kind")] = kinds.get(v.get("kind"), 0) + 1
         print(json.dumps({"sentences": len(items), "answered": len(answers),
-                          "invalid": len(invalid),
-                          "kinds": kinds}, ensure_ascii=False))
+                          "invalid": len(invalid), "kinds": kinds},
+                         ensure_ascii=False))
         return 0
     todo = [it for it in items if key(it["id"], it["text"]) not in answers]
     if a.limit:
