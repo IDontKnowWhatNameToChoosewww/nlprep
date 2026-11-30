@@ -1,0 +1,50 @@
+{"id": "001f3310953f:s1", "text": "By Torelli Theorem REF120, we know that MATH2797 and that MATH2798 induces an isomorphism between the marked curves MATH2799."}
+{"id": "001f3310953f:s2", "text": "We know that the map of quasi-parabolic vector bundles MATH2800 induces an isomorphism MATH2801."}
+{"id": "001f3310953f:s3", "text": "Therefore, MATH2802 is an isomorphism between moduli spaces of parabolic vector bundles on MATH2803 such that the induced automorphism on the marked curve is the identity."}
+{"id": "001f3310953f:s4", "text": "As we can do this for every automorphism of the marked curve, we can assume without loss of generality that MATH2804 induced the identity map on MATH2805."}
+{"id": "012ff637cdea:s1", "text": "An important property of the situation is that the Hecke operators away from MATH114 act trivially on MATH115, so the passage to the localization at MATH116 can already be done on the sheaf MATH117."}
+{"id": "012ff637cdea:s2", "text": "This makes it possible to use geometry on MATH118."}
+{"id": "012ff637cdea:s3", "text": "More specifically, in the actual setup considered below, (the localization at MATH119 of) MATH120 will turn out to be perverse (up to shift), and thus is concentrated in one degree on the largest stratum where it is nonzero."}
+{"id": "012ff637cdea:s4", "text": "In that case, (the localization at MATH121 of) MATH122 will be concentrated in one degree and flat."}
+{"id": "012ff637cdea:s5", "text": "Thus, not much information is lost by passing to the alternating sum of the MATH123-cohomology groups."}
+{"id": "012ff637cdea:s6", "text": "Specifically, we will use this argument inductively to show that MATH124 is trivial on all strata except the MATH125-dimensional stratum, which will then give the desired bound."}
+{"id": "042718813287:s1", "text": "We can define a notion of MATH3878-transfer of functions as in Section 4 of REF349."}
+{"id": "042718813287:s2", "text": "If MATH3879 is a finite place of MATH3880 such that MATH3881, then the dual map to the MATH3882-morphism MATH3883 defines the transfer MATH3884, (Case 1) of Section 4.2 of REF350."}
+{"id": "042718813287:s3", "text": "Otherwise, if MATH3885 then Section 4.2 of loc. cit., (Case 2), constructs a MATH3886-transfer MATH3887 of MATH3888."}
+{"id": "042718813287:s4", "text": "We remark that, if MATH3889 splits in MATH3890 (e.g. if MATH3891), one can check directly that MATH3892 is surjective."}
+{"id": "042718813287:s5", "text": "It is also possible to define a transfer MATH3893, as in Section 4 of loc. cit., making the obvious diagram commutative."}
+{"id": "045b6185bb3e:s1", "text": "When MATH1234 is trivially MATH1235, the cohomology is usually called the cohomology of the Lie algebra MATH1236, denoted simply by MATH1237."}
+{"id": "04c45e74f5a0:s1", "text": "Let MATH282 be a marked bordered surface."}
+{"id": "04c45e74f5a0:s2", "text": "By an arc on MATH283, we mean a smooth path MATH284 on MATH285 connecting points of MATH286 whose interior lies in the interior of MATH287 and which has no self-intersections in its interior."}
+{"id": "04c45e74f5a0:s3", "text": "We also require that MATH288 is not homotopic, relative to its endpoints, to a single point or to a path in MATH289 whose interior contains no marked points."}
+{"id": "04c45e74f5a0:s4", "text": "A segment of the boundary of MATH290 that connects two marked points (possibly coinciding) without passing through a third marked point is called a boundary segment."}
+{"id": "0580cb2fe454:s1", "text": "We get the following analogue of Theorem REF413, which is proved in the same way."}
+{"id": "0762676102a9:s1", "text": "Let MATH399 and MATH400 be the (finite) Weyl group of MATH401 and the (affine) Weyl group of MATH402, respectively, where MATH403 is the simple reflection with respect to MATH404 for MATH405."}
+{"id": "0762676102a9:s2", "text": "We denote by MATH406 the length function on MATH407, whose restriction to MATH408 agrees with the one on MATH409, by MATH410 the identity element, and by MATH411 the longest element."}
+{"id": "0762676102a9:s3", "text": "For each MATH412, let MATH413 denote the translation in MATH414 by MATH415 (see REF102); for MATH416, we have MATH417."}
+{"id": "0762676102a9:s4", "text": "Then, MATH418 forms an abelian normal subgroup of MATH419, in which MATH420 holds for MATH421."}
+{"id": "0762676102a9:s5", "text": "Moreover, we know from REF103 that MATH422."}
+{"id": "0cc5c44e229e:s1", "text": "Note that the definition of MATH563 did not make use of the Hodge filtration."}
+{"id": "0cc5c44e229e:s2", "text": "The relation between these two lattices is given by the following proposition, which reformulates the condition of being associated."}
+{"id": "156cf0b49b02:s1", "text": "Our second main result of this paper is a Chevalley formula for anti-dominant weights in the torus-equivariant MATH250-group MATH251, which is obtained from MATH252 by the specialization MATH253 (of coefficients)."}
+{"id": "156cf0b49b02:s2", "text": "Since the equality in Theorem REF39 above is, in fact, the one in MATH254, it immediately implies the following:"}
+{"id": "17e1d42e50ba:s1", "text": "Suppose by contradiction that for a sequence MATH768 there holds MATH769."}
+{"id": "17e1d42e50ba:s2", "text": "We often let MATH770 for the sake of brevity and, for any MATH771, we define MATH772."}
+{"id": "17e1d42e50ba:s3", "text": "The family MATH773 is then bounded in MATH774, hence in MATH775, and in particular MATH776."}
+{"id": "17e1d42e50ba:s4", "text": "But the limit MATH777 exists by monotonicity, see Corollary REF209, and hence we proved that MATH778."}
+{"id": "17e1d42e50ba:s5", "text": "This implies, always by monotonicity, that MATH779 for every MATH780."}
+{"id": "17e1d42e50ba:s6", "text": "Several consequences can be derived by this fact, arguing as in the previous subsection: firstly, as in Lemma REF210, we have that MATH781 and MATH782 for every MATH783."}
+{"id": "17e1d42e50ba:s7", "text": "Thus, as observed in Remark REF211, we infer that MATH784."}
+{"id": "17e1d42e50ba:s8", "text": "Furthermore, by REF212 the function MATH785 is monotone non-decreasing, and has a limit as MATH786."}
+{"id": "17e1d42e50ba:s9", "text": "But MATH787, and hence MATH788."}
+{"id": "18b199551d52:s1", "text": "This result was initially proved by Kouvidakis and Pantev REF1 using an argument on the fibers of the Hitchin map defined on the moduli space of Higgs bundles."}
+{"id": "18b199551d52:s2", "text": "Hwang and Ramanan REF2 gave a different proof based on the study of Hecke curves on the moduli space."}
+{"id": "18b199551d52:s3", "text": "They proved that the Hitchin discriminant was isomorphic to the union of the images of all possible Hecke curves."}
+{"id": "1c89058a816d:s1", "text": "The following sheaves on MATH512 are defined in REF84: the completed structure sheaf MATH513, the tilted completed structure sheaf MATH514, the relative period sheaves MATH515 and MATH516 as well as the structural de Rham sheaves MATH517 and MATH518."}
+{"id": "1c89058a816d:s2", "text": "We recall some of their definitions: the tilted integral structure sheaf MATH519 is the (inverse) perfection of MATH520 (i.e., the inverse limit of MATH521 with respect to the Frobenius morphism)."}
+{"id": "1cb19d0494ac:s1", "text": "Let MATH373 be a compact open subgroup."}
+{"id": "1cb19d0494ac:s2", "text": "Let MATH374."}
+{"id": "1ea6bd54960c:s1", "text": "Let MATH613 be the space of all unitary connections on MATH614, and MATH615 be the group of unitary gauge transformations."}
+{"id": "1ea6bd54960c:s2", "text": "If we denote the MATH616-principal bundle of MATH617 by MATH618, MATH619 is the space of MATH620-sections of the bundle MATH621 (with the conjugate action MATH622)."}
+{"id": "1ea6bd54960c:s3", "text": "The orbit space MATH623 (with suitable Sobolev structure) exists as a metrizable topological space (Lemma 4.2.4 REF138)."}
+{"id": "1ea6bd54960c:s4", "text": "Following REF139, we fix a base point MATH624 and introduce the space MATH625 of equivalent classes of framed connections."}

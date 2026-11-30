@@ -1,0 +1,343 @@
+{
+ "answers": {
+  "8ab232373bb8e08d": {
+   "kind": "cannot",
+   "reason": "other"
+  },
+  "2bae89dffbd8ea1c": {
+   "kind": "cannot",
+   "reason": "motivation"
+  },
+  "e13d21a70af35996": {
+   "kind": "cannot",
+   "reason": "other"
+  },
+  "897747ad8a839020": {
+   "kind": "cannot",
+   "reason": "other"
+  },
+  "77d29d20b11ea55b": {
+   "kind": "cannot",
+   "reason": "other"
+  },
+  "395fe18ae99e22cd": {
+   "kind": "structure",
+   "structure": {
+    "type": "and",
+    "children": [
+     {
+      "type": "leaf",
+      "text": "By Torelli Theorem REF120, we know that MATH2797"
+     },
+     {
+      "type": "leaf",
+      "text": "MATH2798 induces an isomorphism between the marked curves MATH2799."
+     }
+    ]
+   }
+  },
+  "49bf02977a60ccae": {
+   "kind": "structure",
+   "structure": {
+    "type": "leaf",
+    "text": "We know that the map of quasi-parabolic vector bundles MATH2800 induces an isomorphism MATH2801."
+   }
+  },
+  "19f2d81b12bd3066": {
+   "kind": "structure",
+   "structure": {
+    "type": "leaf",
+    "text": "Therefore, MATH2802 is an isomorphism between moduli spaces of parabolic vector bundles on MATH2803 such that the induced automorphism on the marked curve is the identity."
+   }
+  },
+  "d8727158bce98ad1": {
+   "kind": "cannot",
+   "reason": "argument"
+  },
+  "49196479c359eb16": {
+   "kind": "structure",
+   "structure": {
+    "type": "and",
+    "children": [
+     {
+      "type": "leaf",
+      "text": "An important property of the situation is that the Hecke operators away from MATH114 act trivially on MATH115"
+     },
+     {
+      "type": "leaf",
+      "text": "the passage to the localization at MATH116 can already be done on the sheaf MATH117."
+     }
+    ]
+   }
+  },
+  "7f357ec53839c534": {
+   "kind": "structure",
+   "structure": {
+    "type": "leaf",
+    "text": "This makes it possible to use geometry on MATH118."
+   }
+  },
+  "d9fcede16184438f": {
+   "kind": "cannot",
+   "reason": "motivation"
+  },
+  "b845cf2e8b93797c": {
+   "kind": "cannot",
+   "reason": "motivation"
+  },
+  "7b1defbf48243a0f": {
+   "kind": "cannot",
+   "reason": "motivation"
+  },
+  "94b1be59706f5b2a": {
+   "kind": "cannot",
+   "reason": "navigation"
+  },
+  "45f94a88bc8bf8a7": {
+   "kind": "cannot",
+   "reason": "navigation"
+  },
+  "d77146a18baa2c49": {
+   "kind": "structure",
+   "structure": {
+    "type": "implies",
+    "children": [
+     {
+      "type": "and",
+      "children": [
+       {
+        "type": "leaf",
+        "text": "MATH3889 splits in MATH3890",
+        "children": []
+       },
+       {
+        "type": "leaf",
+        "text": "MATH3891",
+        "children": []
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "text": "one can check directly that MATH3892 is surjective",
+      "children": []
+     }
+    ]
+   }
+  },
+  "be58ef9830fbec2e": {
+   "kind": "cannot",
+   "reason": "navigation"
+  },
+  "ebdaec1cb329d79b": {
+   "kind": "cannot",
+   "reason": "other"
+  },
+  "a509e1851a9459cb": {
+   "kind": "structure",
+   "structure": {
+    "type": "leaf",
+    "text": "Let MATH282 be a marked bordered surface.",
+    "children": []
+   }
+  },
+  "64b3ffa278ca8450": {
+   "kind": "structure",
+   "structure": {
+    "type": "leaf",
+    "text": "By an arc on MATH283, we mean a smooth path MATH284 on MATH285 connecting points of MATH286 whose interior lies in the interior of MATH287 and which has no self-intersections in its interior.",
+    "children": []
+   }
+  },
+  "eddf026dab427e94": {
+   "kind": "structure",
+   "structure": {
+    "type": "and",
+    "children": [
+     {
+      "type": "leaf",
+      "text": "MATH418 forms an abelian normal subgroup of MATH419"
+     },
+     {
+      "type": "leaf",
+      "text": "MATH420 holds for MATH421"
+     }
+    ]
+   }
+  },
+  "62c7ddfee6f1783e": {
+   "kind": "cannot",
+   "reason": "navigation"
+  },
+  "0e3ef287a6f0c6b3": {
+   "kind": "cannot",
+   "reason": "motivation"
+  },
+  "53fa312f3cc9a785": {
+   "kind": "cannot",
+   "reason": "navigation"
+  },
+  "2490ff048450f590": {
+   "kind": "cannot",
+   "reason": "other"
+  },
+  "e07896dcc45639f2": {
+   "kind": "cannot",
+   "reason": "other"
+  },
+  "5ba305e513d3b9c5": {
+   "kind": "structure",
+   "structure": {
+    "type": "and",
+    "children": [
+     {
+      "type": "leaf",
+      "text": "The family MATH773 is then bounded in MATH774, hence in MATH775, and in particular MATH776."
+     }
+    ]
+   }
+  },
+  "2dd263bf90d8b8ba": {
+   "kind": "structure",
+   "structure": {
+    "type": "implies",
+    "children": [
+     {
+      "type": "and",
+      "children": [
+       {
+        "type": "leaf",
+        "text": "But the limit MATH777 exists by monotonicity, see Corollary REF209,"
+       }
+      ]
+     },
+     {
+      "type": "leaf",
+      "text": "and hence we proved that MATH778."
+     }
+    ]
+   }
+  },
+  "4eee10bcc041994a": {
+   "kind": "structure",
+   "structure": {
+    "type": "and",
+    "children": [
+     {
+      "type": "leaf",
+      "text": "Several consequences can be derived by this fact, arguing as in the previous subsection: firstly, as in Lemma REF210, we have that MATH781 and MATH782 for every MATH783."
+     }
+    ]
+   }
+  },
+  "ad22a3ebed443297": {
+   "kind": "cannot",
+   "reason": "motivation"
+  },
+  "91bf2b20660c9ddf": {
+   "kind": "cannot",
+   "reason": "navigation"
+  },
+  "57c5db7f17c6046c": {
+   "kind": "cannot",
+   "reason": "navigation"
+  },
+  "0614ea26c9f1094d": {
+   "kind": "cannot",
+   "reason": "other"
+  },
+  "b21bddd343529044": {
+   "kind": "cannot",
+   "reason": "motivation"
+  },
+  "1a5213a4805adb1e": {
+   "kind": "cannot",
+   "reason": "motivation"
+  },
+  "803e5e965fb64dc6": {
+   "kind": "structure",
+   "structure": {
+    "type": "leaf",
+    "text": "They proved that the Hitchin discriminant was isomorphic to the union of the images of all possible Hecke curves."
+   }
+  },
+  "33b5bdb892d8e3f6": {
+   "kind": "cannot",
+   "reason": "motivation"
+  },
+  "b719baa9ca6b6523": {
+   "kind": "structure",
+   "structure": {
+    "type": "leaf",
+    "text": "Let MATH373 be a compact open subgroup."
+   }
+  },
+  "aa404a53532a2abf": {
+   "kind": "cannot",
+   "reason": "other"
+  },
+  "1293dea1292c3701": {
+   "kind": "structure",
+   "structure": {
+    "type": "and",
+    "children": [
+     {
+      "type": "leaf",
+      "text": "Let MATH613 be the space of all unitary connections on MATH614"
+     },
+     {
+      "type": "leaf",
+      "text": "MATH615 be the group of unitary gauge transformations"
+     }
+    ]
+   }
+  },
+  "a6187173984ffc27": {
+   "kind": "structure",
+   "structure": {
+    "type": "implies",
+    "children": [
+     {
+      "type": "leaf",
+      "text": "we denote the MATH616-principal bundle of MATH617 by MATH618"
+     },
+     {
+      "type": "leaf",
+      "text": "MATH619 is the space of MATH620-sections of the bundle MATH621 (with the conjugate action MATH622)"
+     }
+    ],
+    "conclusion": null
+   }
+  }
+ },
+ "invalid": {
+  "bde76afd7f9edce5": [
+   "leaf text not found verbatim: 'MATH288 is homotopic, relative to its endpoints, t'",
+   "leaf text not found verbatim: 'MATH288 is homotopic, relative to its endpoints, t'",
+   "placeholders not used exactly once: MATH288, MATH289"
+  ],
+  "9b7471596f69e238": [
+   "placeholders not used exactly once: MATH124, MATH125"
+  ],
+  "eb38da0baac2543b": [
+   "placeholders not used exactly once: MATH3879, MATH3880, MATH3881"
+  ],
+  "19ba27f49840e7dc": [
+   "node is not an object",
+   "placeholders not used exactly once: REF39, MATH254"
+  ],
+  "9aaa35bed84956ce": [
+   "placeholders not used exactly once: MATH769"
+  ],
+  "0e0aae4b9180a3f6": [
+   "placeholders not used exactly once: MATH779, MATH780"
+  ],
+  "51e5def85685a36e": [
+   "placeholders not used exactly once: REF212"
+  ],
+  "24e762afb8bb8c99": [
+   "leaf text not found verbatim: 'MATH520 is the inverse limit of MATH521 with respe'",
+   "placeholders not used exactly once: MATH521"
+  ]
+ }
+}

@@ -434,6 +434,9 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 |:--|:--|
 | `scripts/ask_structure.py` | 已写：一句一题，返回 `structure`（节点 `implies/and/or/iff/not/forall/exists/leaf`；`leaf.text` 是一个原子命题的整段原句片段，**不切主谓宾**）或 `cannot` + 理由；机械检验只有三条——形状、片段可定位、每个 `MATHn` 恰好用一次。 |
 | 首测（12 句，leaf 版） | 答 **11**（structure 4、cannot 7）、拒 **1**（公式未被用一次）。比上一版 atom 版（5 答、7 拒）明显好，说明"整段叶子"比"切主谓宾"稳。 |
+| 50 句试跑（100 段人工样本的前 50 句） | 答 **42**（structure 16、cannot 26）、拒 **8**：公式未被用一次 8、leaf 原文找不到 3、节点不是对象 1。产物 `out/structure-50/`。 |
+| 观察 | `cannot` 占 62%（26/42），与"正文段落多是叙述/动机"一致，但也可能是模型过判；需要人工抽检 20 条 structure / 20 条 cannot 才能报准确率。 |
+| 结构例 | `{"type":"and","children":[{"type":"leaf","text":"By Torelli Theorem REF120, we know that MATH2797"},{"type":"leaf","text":"MATH2798 induces an isomorphism between the marked curves MATH2799."}]}` |
 | 接入 `selection.py` | **未做**。按本节决定，接入时要取消段落题的 `keep` 与角色题，改为逐句问结构/不能；在接入前，现有 9,498 段段落答案与角色答案仍是作废对象。 |
 | `ask_spans.py` | **已删除**（2026-11-30 晚定：建树不找主谓宾），连同 `ask_spans_ensemble.py`、`probe_spans.py`、`out/spans-100/`。 |
 
