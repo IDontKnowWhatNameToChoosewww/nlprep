@@ -22,37 +22,51 @@ def check(label, ok, detail=""):
 
 
 TEXT = "Let MATH1 be a group and let f be a map."
+TEXT2 = "MATH1 exists and hence MATH2 holds."
 
 
-def run(rec):
-    return S.validate(TEXT, rec)
+def run(text, rec):
+    return S.validate(text, rec)
 
 
-parsed, probs = run({"predicate": "be a group",
-                     "arguments": [{"role": "subject", "text": "MATH1"}]})
-check("a phrase answer is located and accepted", not probs and parsed, str(probs))
-check("the predicate span is the substring",
-      parsed and TEXT[parsed["predicate_span"][0]:parsed["predicate_span"][1]]
-      == "be a group", str(parsed and parsed["predicate_span"]))
+parsed, probs = run(TEXT, {"atoms": [
+    {"predicate": "be a group",
+     "arguments": [{"role": "subject", "text": "MATH1"}]}]})
+check("a single atom covering MATH1 is accepted", not probs and parsed, str(probs))
 
-_, probs = run({"predicate": "be a group",
-                "arguments": [{"role": "subject", "text": "be a"}]})
-check("overlapping spans are rejected", any("overlap" in p for p in probs), str(probs))
+parsed, probs = run(TEXT2, {"atoms": [
+    {"predicate": "exists",
+     "arguments": [{"role": "subject", "text": "MATH1"}]},
+    {"predicate": "holds",
+     "arguments": [{"role": "subject", "text": "MATH2"}]}]})
+check("two atoms covering both placeholders are accepted",
+      not probs and parsed and len(parsed["atoms"]) == 2, str(probs))
 
-_, probs = run({"predicate": "nonexistent phrase", "arguments": []})
-check("a phrase absent from the sentence is rejected",
+_, probs = run(TEXT2, {"atoms": [
+    {"predicate": "exists",
+     "arguments": [{"role": "subject", "text": "MATH1"}]}]})
+check("an uncovered placeholder is rejected",
+      any("not covered" in p for p in probs), str(probs))
+
+_, probs = run(TEXT, {"atoms": [
+    {"predicate": "be a group",
+     "arguments": [{"role": "subject", "text": "MATH1"}]},
+    {"predicate": "Let",
+     "arguments": [{"role": "subject", "text": "MATH1"}]}]})
+check("overlapping atoms are rejected", any("overlap" in p for p in probs), str(probs))
+
+_, probs = run(TEXT, {"atoms": [{"predicate": "nonexistent", "arguments": []}]})
+check("a predicate absent from the sentence is rejected",
       any("not found" in p for p in probs), str(probs))
 
-parsed, probs = run({"predicate": "be a group",
-                     "arguments": [{"role": "subject", "text": "math1"}]})
-check("a lowercase copy is still located", not probs and parsed, str(probs))
-
-parsed, probs = run({"predicate": None, "arguments": []})
-check("a bare formula sentence may have no predicate", not probs, str(probs))
-
-_, probs = run({"predicate": "be a group",
-                "arguments": [{"role": "topic", "text": "MATH1"}]})
+_, probs = run(TEXT, {"atoms": [
+    {"predicate": "be a group",
+     "arguments": [{"role": "topic", "text": "MATH1"}]}]})
 check("an unknown role is rejected", any("role" in p for p in probs), str(probs))
+
+parsed, probs = run("MATH1 .", {"atoms": []})
+check("an empty atom list is accepted only without placeholders",
+      bool(probs), str(probs))
 
 if FAILED:
     print("RED:", FAILED)

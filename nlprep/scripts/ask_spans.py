@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""Ask the model for a sentence's predicate and ordered arguments, then locate them in
-the original text (TREE-PLAN.md §6.2 step 5: the atom is the predicate plus ordered
-arguments; the model gives the phrases, rules turn them into spans and check them,
-DepCCG cross-checks).
+"""Ask the model for the atoms of a sentence: each atom is a predicate plus ordered
+arguments, given as exact phrases of the sentence (TREE-PLAN.md §6.2 step 5).
 
     python3 ask_spans.py --run OUT                 # what is open
     python3 ask_spans.py --run OUT --answer        # ask, validate, write answers
@@ -10,9 +8,10 @@ DepCCG cross-checks).
     python3 ask_spans.py --items FILE --answer     # items: {"id","text"} per line
 
 The model answers with exact substrings ("predicate": "...", arguments' "text": "...");
-this script turns them into character spans with str.find, so the model never has to
-count characters.  Accepted answers are cached by (id, text) hash in
-OUT/spans_answers.json; rejected ones stay open and are listed under "invalid".
+this script turns them into character spans with str.find, and rejects the answer
+unless every MATHn/REFn placeholder lies inside exactly one span and no two spans
+overlap.  Accepted answers are cached in OUT/spans_answers.json; rejected ones stay
+open and are listed under "invalid".
 """
 from __future__ import annotations
 
@@ -34,27 +33,31 @@ import pending_names as P  # noqa: E402
 ROLES = ("subject", "object", "complement", "adverbial", "other")
 PLACEHOLDER = re.compile(r"(?:MATH|REF)\d+")
 BATCH = 6
+VERSION = "v2"
 
-PROMPT = """For each sentence, give the predicate and its ordered arguments as exact substrings
-of that sentence (copy the words, do not paraphrase).
+PROMPT = """Split each sentence into its atomic propositions.  Each atom is a predicate plus its
+ordered arguments, copied as exact substrings of the sentence.
 Return one object per id:
 {"id":"<id>",
- "predicate":"<exact substring of the sentence>",
- "arguments":[{"role":"subject|object|complement|adverbial|other",
-               "text":"<exact substring>"}, ...]}
+ "atoms":[
+   {"predicate":"<exact substring>",
+    "arguments":[{"role":"subject|object|complement|adverbial|other",
+                  "text":"<exact substring>"}, ...]},
+   ...]}
 Rules:
-- every "text" and "predicate" must be copied character for character from the sentence;
-- they must not overlap each other;
-- every MATHn / REFn placeholder in the sentence must fall inside exactly one of them;
-- arguments are in the order they appear in the sentence;
-- if the sentence has no clear predicate (a bare formula, a fragment), return
-  {"id":"<id>","predicate":null,"arguments":[]}.
+- one atom per atomic proposition; a sentence with "and hence" or a semicolon usually has
+  more than one atom;
+- every "predicate" and every "text" must be copied character for character from the sentence;
+- all spans together must cover every MATHn / REFn placeholder exactly once;
+- spans of different atoms must not overlap; arguments are in sentence order;
+- if the sentence has no proposition (a bare formula, a fragment), return "atoms": [].
 Answer as {"answers":[...]} and nothing else.
 sentences:"""
 
 
 def key(ident, text):
-    return hashlib.sha1(("%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha1((VERSION + "|%s|%s" % (ident, text)).encode("utf-8")
+                        ).hexdigest()[:16]
 
 
 def load_items(a):
@@ -64,7 +67,7 @@ def load_items(a):
             if line.strip():
                 rec = json.loads(line)
                 rows.append({"id": rec["sid"], "text": rec.get("text") or "",
-                         "tokens": rec.get("tokens") or []})
+                             "tokens": rec.get("tokens") or []})
         return rows
     rows = []
     for line in open(os.path.join(HERE, a.items), encoding="utf-8"):
@@ -76,7 +79,6 @@ def load_items(a):
 
 
 def locate(text, phrase):
-    """Character span of phrase in text, or None.  Prefer the unique occurrence."""
     if not phrase:
         return None
     pos = text.find(phrase)
@@ -87,67 +89,7 @@ def locate(text, phrase):
     return (pos, pos + len(phrase))
 
 
-def validate(text, rec):
-    """Return (spans, problems).  spans: {predicate: [s,e], arguments: [...], roles}."""
-    probs = []
-    if not isinstance(rec, dict):
-        return None, ["not an object"]
-    pred = rec.get("predicate")
-    pred_span = None
-    if pred is not None:
-        if not isinstance(pred, str) or not pred.strip():
-            probs.append("predicate is not a non-empty string")
-        else:
-            pred_span = locate(text, pred)
-            if pred_span is None:
-                probs.append("predicate not found verbatim: %r" % pred[:40])
-    args = rec.get("arguments") or []
-    if not isinstance(args, list):
-        probs.append("arguments is not a list")
-        args = []
-    spans = []
-    if pred_span:
-        spans.append(("predicate", pred_span[0], pred_span[1]))
-    clean = []
-    for k, arg in enumerate(args):
-        if not isinstance(arg, dict):
-            probs.append("argument %d is not an object" % k)
-            continue
-        role = arg.get("role")
-        if role not in ROLES:
-            probs.append("argument %d has role %r" % (k, role))
-        phrase = arg.get("text")
-        if not isinstance(phrase, str) or not phrase.strip():
-            probs.append("argument %d has no non-empty text" % k)
-            continue
-        sp = locate(text, phrase)
-        if sp is None:
-            probs.append("argument %d not found verbatim: %r" % (k, phrase[:40]))
-            continue
-        spans.append(("argument %d" % k, sp[0], sp[1]))
-        clean.append({"role": role, "text": phrase, "start": sp[0], "end": sp[1]})
-    for i in range(len(spans)):
-        for j in range(i + 1, len(spans)):
-            _, s1, e1 = spans[i]
-            _, s2, e2 = spans[j]
-            if s1 < e2 and s2 < e1:
-                probs.append("%s and %s overlap" % (spans[i][0], spans[j][0]))
-    uncovered = []
-    for m in PLACEHOLDER.finditer(text):
-        covered = sum(1 for _, s, e in spans if s <= m.start() and m.end() <= e)
-        if covered != 1:
-            uncovered.append(m.group(0))
-    if pred is None and args:
-        probs.append("no predicate but arguments given")
-    if probs:
-        return None, probs
-    return {"predicate": pred, "predicate_span": pred_span,
-            "arguments": clean, "uncovered_placeholders": uncovered}, []
-
-
-
 def token_offsets(text, tokens):
-    """Character offsets of each token, or None if a token is not found in order."""
     out, pos = [], 0
     for t in tokens:
         p = text.find(t, pos)
@@ -170,6 +112,78 @@ def to_token_span(text, tokens, char_span):
     if lo is None or hi is None or hi <= lo:
         return None
     return [lo, hi]
+
+
+def validate(text, rec):
+    """Return (parsed, problems).  parsed: atoms with character spans."""
+    probs = []
+    if not isinstance(rec, dict):
+        return None, ["not an object"]
+    atoms_in = rec.get("atoms")
+    if atoms_in is None:
+        return None, ["no atoms field"]
+    if not isinstance(atoms_in, list):
+        return None, ["atoms is not a list"]
+    atoms = []
+    spans = []
+    for i, atom in enumerate(atoms_in):
+        if not isinstance(atom, dict):
+            probs.append("atom %d is not an object" % i)
+            continue
+        pred = atom.get("predicate")
+        pred_span = None
+        if not isinstance(pred, str) or not pred.strip():
+            probs.append("atom %d has no predicate string" % i)
+        else:
+            pred_span = locate(text, pred)
+            if pred_span is None:
+                probs.append("atom %d predicate not found verbatim: %r"
+                             % (i, pred[:40]))
+        args_in = atom.get("arguments") or []
+        if not isinstance(args_in, list):
+            probs.append("atom %d arguments is not a list" % i)
+            args_in = []
+        args = []
+        if pred_span:
+            spans.append(("atom %d predicate" % i, pred_span[0], pred_span[1]))
+        for j, arg in enumerate(args_in):
+            if not isinstance(arg, dict):
+                probs.append("atom %d argument %d is not an object" % (i, j))
+                continue
+            role = arg.get("role")
+            if role not in ROLES:
+                probs.append("atom %d argument %d has role %r" % (i, j, role))
+            phrase = arg.get("text")
+            if not isinstance(phrase, str) or not phrase.strip():
+                probs.append("atom %d argument %d has no text" % (i, j))
+                continue
+            sp = locate(text, phrase)
+            if sp is None:
+                probs.append("atom %d argument %d not found verbatim: %r"
+                             % (i, j, phrase[:40]))
+                continue
+            spans.append(("atom %d argument %d" % (i, j), sp[0], sp[1]))
+            args.append({"role": role, "text": phrase, "start": sp[0],
+                         "end": sp[1]})
+        atoms.append({"predicate": pred, "predicate_span": pred_span,
+                      "arguments": args})
+    for x in range(len(spans)):
+        for y in range(x + 1, len(spans)):
+            _, s1, e1 = spans[x]
+            _, s2, e2 = spans[y]
+            if s1 < e2 and s2 < e1:
+                probs.append("%s and %s overlap" % (spans[x][0], spans[y][0]))
+    uncovered = []
+    for m in PLACEHOLDER.finditer(text):
+        covered = sum(1 for _, s, e in spans if s <= m.start() and m.end() <= e)
+        if covered != 1:
+            uncovered.append(m.group(0))
+    if uncovered:
+        probs.append("placeholders not covered exactly once: %s"
+                     % ", ".join(uncovered[:6]))
+    if probs:
+        return None, probs
+    return {"atoms": atoms}, []
 
 
 def prompt_for(block):
@@ -205,10 +219,11 @@ def main(argv=None):
               % (len(items), len(answers), len(invalid)))
         return 0
     if a.report:
+        atoms = sum(len(v.get("atoms") or []) for v in answers.values())
         print(json.dumps({"sentences": len(items), "accepted": len(answers),
                           "rejected": len(invalid),
-                          "open": len(items) - len(answers) - len(invalid)},
-                         ensure_ascii=False))
+                          "open": len(items) - len(answers) - len(invalid),
+                          "atoms": atoms}, ensure_ascii=False))
         return 0
     todo = [it for it in items if key(it["id"], it["text"]) not in answers]
     if a.limit:
@@ -241,15 +256,16 @@ def main(argv=None):
             parsed, probs = validate(item["text"], rec)
             if parsed:
                 toks = item.get("tokens") or []
-                ps = to_token_span(item["text"], toks,
-                                   parsed.get("predicate_span"))
-                if ps:
-                    parsed["predicate_tokens"] = ps
-                for arg in parsed.get("arguments") or []:
+                for atom in parsed["atoms"]:
                     ts = to_token_span(item["text"], toks,
-                                       (arg["start"], arg["end"]))
+                                       atom.get("predicate_span"))
                     if ts:
-                        arg["tokens"] = ts
+                        atom["predicate_tokens"] = ts
+                    for arg in atom["arguments"]:
+                        ts = to_token_span(item["text"], toks,
+                                           (arg["start"], arg["end"]))
+                        if ts:
+                            arg["tokens"] = ts
             k = key(item["id"], item["text"])
             out[k] = (parsed, probs)
         return block, out

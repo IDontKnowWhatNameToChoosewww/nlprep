@@ -1,32 +1,21 @@
 {
  "sentences": 281,
- "accepted": 260,
- "rejected": 21,
- "acceptance": 92.5,
- "roles": {
-  "subject": 200,
-  "object": 137,
-  "complement": 78,
-  "adverbial": 48,
-  "other": 4
+ "accepted": 166,
+ "rejected": 115,
+ "acceptance": 59.1,
+ "atoms_total": 197,
+ "atoms_per_sentence": {
+  "2": 34,
+  "1": 107,
+  "3": 6,
+  "0": 18,
+  "4": 1
  },
- "predicate_word_counts": {
-  "1": 140,
-  "3": 27,
-  "5": 5,
-  "8": 1,
-  "2": 35,
-  "0": 35,
-  "6": 3,
-  "4": 13,
-  "7": 1
- },
- "with_uncovered_placeholders": 97,
  "reject_reasons": {
-  "predicate not found verbatim": 9,
-  "predicate and argument 0 overlap": 8,
-  "predicate and argument 1 overlap": 1,
-  "argument 0 not found verbatim": 2,
-  "argument 0 and argument 1 overlap": 2
+  "overlap": 118,
+  "uncovered placeholders": 80,
+  "predicate not found": 19,
+  "argument not found": 6,
+  "atom 1 has no predicate string": 1
  }
 }
