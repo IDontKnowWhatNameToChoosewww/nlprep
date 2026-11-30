@@ -624,6 +624,9 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 重跑 10 句 | 答 **10/10**（structure 6、cannot 4）。标记词原子消失；但多数句子被压成**一个原子**（如 `Therefore, MATH2802 …` 整句一个 A1、`As we can do this …` 整句一个 A1），粒度变粗。 |
 | 待查 | 需要再抽检这 10 条：单原子化是否只是"避免出错"而不是"结构对"；`By Torelli …` 仍带引导语但作为整句的一部分，是否可接受。 |
 | 产物 | `out/structure-50/lean-10-v2.json`。 |
+| 人工判定（v2，10 条） | **对 5、错 5（50%）**，比第一轮的 2/10 提升。按模型答案拆：**structure 5 对 1 错，cannot 0 对 4 错**——剩下的错主要在**过度拒答**（4 句本可抽出结构却答 cannot），不是切分错。 |
+| v2 的错误 | row4 `As …` 整句压成一个 A1（隐藏了理由→假设的推理）；rows7–10 全部 `cannot`，人工认为都可抽结构（`and thus` 的 P→Q、`In that case` 的 C→(P∧Q)、去 `Thus` 后的 A1、两步证明计划 P→Q）。 |
+| 结论 | 规则把"标记词原子"治好了，但模型学会了用 `cannot` 逃避难句；下一步要在提示词里说明"能抽出完整命题就必须给结构，只有确实没有数学内容才答 cannot"，并给 `and thus`/`In that case`/`Thus` 的正例。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 

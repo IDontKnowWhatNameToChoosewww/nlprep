@@ -1,0 +1,23 @@
+{
+ "rows": 10,
+ "right": 5,
+ "wrong": 5,
+ "right_rate": 0.5,
+ "by_model_kind": {
+  "structure": {
+   "right": 5,
+   "wrong": 1
+  },
+  "cannot": {
+   "right": 0,
+   "wrong": 4
+  }
+ },
+ "wrong_rows": [
+  "001f3310953f:s4",
+  "012ff637cdea:s3",
+  "012ff637cdea:s4",
+  "012ff637cdea:s5",
+  "012ff637cdea:s6"
+ ]
+}
