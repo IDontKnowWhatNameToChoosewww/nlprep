@@ -50,12 +50,23 @@ Rules:
   → ∧ ∨ ↔ ¬ ∀ ∃ ( ) , : and Nat; no other identifiers such as Isomorphism, Membership,
   TriviallyActsOn or any Mathlib name -- put the content in the atom texts instead;
 - do not write proofs; the formula is a Prop.
+Every atom must be a COMPLETE proposition: a subject and a predicate, copied from the
+sentence.  Never make an atom out of:
+  * a leading phrase or attribution ("By Torelli Theorem", "More specifically, ...",
+    "As we can do this ..." when it only gives a reason without its conclusion);
+  * a discourse marker ("Thus,", "Therefore,", "Hence,", "In that case,", "Now,", "So,");
+  * a bare anaphor ("This", "It", "These");
+  * a truncated clause ("... to show that", "... such that" with nothing after it).
+Attach such words to the atom they belong to, or leave them out; do not give them their
+own atom.
+"and thus", "so", "hence", "therefore", "as a consequence" express an implication: put a
+→ between the premise atom and the conclusion atom, not a ∧.
 Answer as {"answers":[...]} and nothing else.
 sentences:"""
 
 
 def key(ident, text):
-    return hashlib.sha1(("lean3|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha1(("lean4|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
 
 
 def lean_check(atoms, formula):
@@ -108,6 +119,21 @@ def validate(text, rec):
     if uncovered:
         probs.append("placeholders not used exactly once: %s"
                      % ", ".join(uncovered[:6]))
+    MARKER = re.compile(
+        r"^(by|as|more specifically|in that case|thus|therefore|hence|so|then|now|"
+        r"it follows|similarly|consequently|specifically|finally|first|next)\b",
+        re.I)
+    for name, phrase in atoms.items():
+        plain = " ".join((phrase or "").strip().split())
+        if len(plain.split()) <= 6 and MARKER.match(plain):
+            probs.append("atom %s is a leading phrase or discourse marker: %r"
+                         % (name, plain[:40]))
+        if plain.rstrip(" .,;:").lower().endswith("show that"):
+            probs.append("atom %s is truncated at 'show that'" % name)
+    low = text.lower()
+    if any(w in low for w in ("and thus", " hence ", " therefore ", " so ")) \
+            and "→" not in formula:
+        probs.append("text marks an inference but the formula has no →")
     used = set(ATOM.findall(formula))
     undeclared = used - set(atoms)
     if undeclared:

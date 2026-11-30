@@ -620,6 +620,10 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 错误类型 | 引导语/话语标记单独成原子 **4**（`By Torelli Theorem`、`More specifically, in the actual setup below,`、`In that case,`、`Thus,`）；蕴含比原文强 **2**（`As …`、`In that case` 把回指短语当前件）；主语与谓语拆成两个原子 **1**；对象单独成原子、`such that` 另立 **1**；原子在 `show that` 处截断 **1**。 |
 | 对设计的含义 | 原子必须是**完整命题**（有主语有谓语、不是引导语、不是回指短语、不截断）；`and thus`/`so`/`As` 这类要按蕴含处理，不能平列成 `∧`。这几条要写进提示词，并由**规则**检查（原子不可只是引导语/回指词；`and thus` 出现时必须有蕴含）。 |
 | 产物 | `out/structure-50/lean-review-10-verdicts.csv`、`lean-review-10-score.json`。 |
+| 规则写进提示词与校验（2026-11-30） | 提示词加"原子必须是完整命题"（不许引导语/话语标记/裸回指/截断）与"`and thus`/`so`/`hence` 用 `→`"；校验加三类硬检查：原子只是引导语或标记词（≤6 词且以 `By/Thus/In that case/…` 开头）、原子在 `show that` 处截断、文本有推断词但公式无 `→`。缓存键 `lean4`。 |
+| 重跑 10 句 | 答 **10/10**（structure 6、cannot 4）。标记词原子消失；但多数句子被压成**一个原子**（如 `Therefore, MATH2802 …` 整句一个 A1、`As we can do this …` 整句一个 A1），粒度变粗。 |
+| 待查 | 需要再抽检这 10 条：单原子化是否只是"避免出错"而不是"结构对"；`By Torelli …` 仍带引导语但作为整句的一部分，是否可接受。 |
+| 产物 | `out/structure-50/lean-10-v2.json`。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 
