@@ -1,0 +1,12 @@
+{
+ "rows": 10,
+ "structure_right": 2,
+ "structure_wrong": 8,
+ "wrong_reasons": {
+  "leading phrase or discourse marker as atom": 4,
+  "subject and predicate split into two atoms": 1,
+  "object alone with clause as separate atoms": 1,
+  "implication stronger than the text": 2,
+  "truncated atom losing the claim": 1
+ }
+}

@@ -616,6 +616,10 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 检验 | 原子片段可定位、每个 `MATHn` 恰好用一次、`formula` 只用已声明原子、`lean #check` 通过 |
 | 三次提示词迭代 | ① 5/10 通过（模型写 `Isomorphism` 等未定义标识符）；② 0/10（改用描述性名字 `perverse`）；③ 加"只许 A1/A2/A3 + 示例"后 **10/10 通过**（`out/structure-50/lean-10.json`） |
 | 但它只保证形状 | 通过的例子里有 `A1="In that case,"`、`formula="A1 → A2"` —— Lean 接受，语义却把"在这种情况下"当成前提。说明**语法检查挡不住语义错误**，仍需片段/人工判。 |
+| **人工抽检（10 条，2026-11-30）** | **结构对 2、结构错 8**（20%）。Lean 全过的 10 条里只有 2 条语义正确——语法检查与语义正确率**没有关系**。 |
+| 错误类型 | 引导语/话语标记单独成原子 **4**（`By Torelli Theorem`、`More specifically, in the actual setup below,`、`In that case,`、`Thus,`）；蕴含比原文强 **2**（`As …`、`In that case` 把回指短语当前件）；主语与谓语拆成两个原子 **1**；对象单独成原子、`such that` 另立 **1**；原子在 `show that` 处截断 **1**。 |
+| 对设计的含义 | 原子必须是**完整命题**（有主语有谓语、不是引导语、不是回指短语、不截断）；`and thus`/`so`/`As` 这类要按蕴含处理，不能平列成 `∧`。这几条要写进提示词，并由**规则**检查（原子不可只是引导语/回指词；`and thus` 出现时必须有蕴含）。 |
+| 产物 | `out/structure-50/lean-review-10-verdicts.csv`、`lean-review-10-score.json`。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 
