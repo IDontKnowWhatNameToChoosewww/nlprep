@@ -165,6 +165,23 @@ s3  主语 we   谓语 work entirely over the complex numbers
 结果：`out/depccg-review/kind-rules-2094.json`，规则：`out/depccg-review/kind_rules_all.py`
 （100 段版本 `kind-rules-100.json`、`kind_rules.py` 保留）。
 
+**换 LLM 判句子、DepCCG 只做交叉核对（2026-11-30，100 段/281 句）**：按上面的替代方案，
+让模型给每句标 6 类 `kind`（固定选项、每批 12 句、8 路并发），再按"段内优先级最高的一句"
+汇总成段落 `kind`，与 100 段人工标签比：
+
+| 判断者 | 段落一致率 |
+|:--|--:|
+| **LLM 判句子 → 汇总段落** | **59.0%**（59/100） |
+| DepCCG 形态 + 规则 → 汇总段落 | 37.0%（37/100） |
+
+句子级上，LLM 与 DepCCG 规则的一致率只有 **32.6%**（87/267）；DepCCG 规则把大量
+`definition`/`argument`/`navigation`/`setup` 都判成 `assertion`（混淆里 39、36、28、23）。
+
+结论：**语义判断用 LLM，DepCCG 只当第二意见**这条分工成立——LLM 明显好于解析形态规则，
+但仍只有 59%，说明句子级判断还需要上下文（段落/前一句）和更好的提示，不能只给单句。
+脚本与结果：`out/depccg-review/ask_sentkind.py`、`compare_llm.py`、
+`llm-vs-depccg-100.json`。
+
 先做第 1、2 步（不需要新标注）。第 3 步的清单已生成：`nlprep/out/depccg-review/depccg-review-50.md`
 （danmark 50 句正文；实测 3 句祈使、2 句虚主语、14 句宾语为空，其中 `where the action MATH239 is induced by
 the point MATH240` 把施动者并进了谓语）。

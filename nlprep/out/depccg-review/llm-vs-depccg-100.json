@@ -1,0 +1,28 @@
+{
+ "sentences": 281,
+ "llm_answers": 267,
+ "sentence_agreement": 0.326,
+ "sentence_confusion": {
+  "assertion->assertion": 56,
+  "definition->assertion": 39,
+  "argument->assertion": 36,
+  "navigation->assertion": 28,
+  "setup->assertion": 23,
+  "assertion->argument": 19,
+  "argument->argument": 14,
+  "definition->definition": 10,
+  "other->assertion": 9,
+  "navigation->argument": 8,
+  "setup->definition": 7,
+  "navigation->navigation": 6,
+  "definition->argument": 3,
+  "argument->definition": 2,
+  "definition->navigation": 2,
+  "argument->navigation": 2,
+  "assertion->navigation": 1,
+  "setup->setup": 1,
+  "setup->argument": 1
+ },
+ "paragraph_llm": 0.59,
+ "paragraph_dep": 0.37
+}
