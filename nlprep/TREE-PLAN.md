@@ -597,6 +597,17 @@ MATH2802 (Φ: A → B)
 3. **推荐形态**：JSON 仍是载体（叶子文字、`src`、公式槽），另加 `formula` 字段用 Lean 语法表达连接结构 + `atoms` 映射；校验 = `lean #check` + 现有的片段/公式覆盖检查；
 4. **语法约束解码**（方案 C）等本地推理再接，不是现在能做的。
 
+**已写脚本**：`scripts/lean_formula.py` 把 `structure_answers.json` 翻成 Lean 4 的 `#check`
+文件：leaf → `opaque Pn : Prop`（注释里带叶子文字），`implies/and/or/iff/not/forall/exists/subject`
+→ `→ ∧ ∨ ↔ ¬ ∀ ∃`。用法：
+
+```sh
+python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees.lean --check
+```
+
+实测：`out/structure-50/structure_answers-v2.json` 的 29 个 structure 答案 → 42 个原子，
+`lean` rc=0。
+
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 
 ## 7. 验收口径
