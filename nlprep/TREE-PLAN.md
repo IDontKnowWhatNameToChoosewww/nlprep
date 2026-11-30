@@ -333,6 +333,18 @@ s128  thm:G_ad/item6  (e) Any MATH276 equivariant MATH277 determines and is dete
 
 用这条判据看上面那句：`the induced automorphism on the marked curve is the identity` 自带主语和谓语，能独立成句，改写成 "Φ is an isomorphism, and its induced automorphism is the identity" 意思不变 → **两个 leaf**（与人工判定一致）。
 
+**前半句与后半句的语义关系**（写清楚，避免被当成因果或蕴含）：
+
+| 部分 | 内容 | 逻辑角色 |
+|:--|:--|:--|
+| 前半句 | `MATH2802 is an isomorphism between moduli spaces … on MATH2803` | 断言 Φ 是一个同构 |
+| 后半句 | `such that the induced automorphism on the marked curve is the identity` | 给**同一个 Φ** 再加一条性质 |
+
+- `such that` 在这里 = "具有如下性质"，不是"因此"、不是"如果"；
+- 合起来是**合取**：`Isomorphism(Φ) ∧ InducedAut(Φ) = id`；
+- **不是蕴含**（后半句不是前半句的结论），也**不是因果**（没有"因为所以"）；
+- 所以树里用 `and` / `subject` 节点，**不用 `implies`**。
+
 **配套做法（还没做）**：
 
 1. `ask_structure.py` 的提示词加这条判据 + 3–5 个正反例（`such that`、`which`、`where`、`whose`）；
