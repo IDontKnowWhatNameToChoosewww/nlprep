@@ -1,0 +1,11 @@
+{
+ "rows": 7,
+ "right": 4,
+ "wrong": 3,
+ "right_with_defect": 1,
+ "wrong_rows": [
+  "001f3310953f:s4",
+  "012ff637cdea:s4",
+  "012ff637cdea:s6"
+ ]
+}

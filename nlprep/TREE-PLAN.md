@@ -703,6 +703,9 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 结论：**few-shot 帮助很小，真正有效的是把校验错误原样回传并给出补法**；即便如此仍有 3 条拒答（公式占位符没用、裸 `REFn` 原子、Lean 把 `∧` 写成 `land`）。推理节点已能稳定产出 4/7，但还不到可用的程度。
 
 产物：`out/structure-50/lean-10-v7.json`。
+| 人工判定（v7，7 条） | **结构对 4、错 3**（其中 1 条"对但原子需补全"）。结合 3 条拒答，10 句里语义对的是 4 条。 |
+| 错因 | ① `without_loss_of_generality`：公式 `A1 ∧ A2` 把 A2 当成已断言，实际它是**归约后的假设**——需要"假设/目标"状态，不是普通合取（1 条）；② `In that case`：条件 C 被删，两个性质被并成一个原子（1 条）；③ 两步计划：`proof_plan` 识别了句子类型，但没区分"将证明 P"与"由 P 得 Q"（1 条）。 |
+| 对但需补全 | `and thus` 的 A2 应补回与 A1 相同的主语、删去 `and thus`，范围限定 `in the actual setup considered below` 留给整句（1 条）。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 
