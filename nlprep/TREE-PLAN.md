@@ -751,6 +751,9 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 扩表后人工判定（25 条） | **结构对 12、错 13（48%）**；21 条有构式的里 **12/21 = 57%**，4 条 `cannot` **全错**。对比扩表前 **6/24 = 25%**——扩表把准确率大约翻了一倍。 |
 | 剩余错法 | ① 过度拒答 **4**（`Note that`、`the following proposition`、`second main result`、`Since … it implies` 都可抽结构）；② 原子被漏 **2**（`0580…` 的 predicates 只留 A2、`0762…:s3` 的 A2 没进 slot）；③ 推理未记录 **2**（`so`、`and thus`）；④ 构式误用 **3**（`Otherwise` 分支、`When` 命名条件、`every` 范围）；⑤ `In that case` 的条件 C **1**；⑥ 两步计划 **1**。 |
 | 判断 | 扩表方向对：**覆盖不足是主要瓶颈**，补行比改提示词有效。下一步继续补 `cannot` 那 4 类的正例（"Note that P"、"the following proposition …"、"our second main result …"、"Since P, it implies Q"），并加"能抽结构就不许 cannot"的硬规则。 |
+| 补正例 + no-cannot 硬规则（2026-12-01） | 提示词给 4 个正例；`validate` 拒绝"含 `MATHn/REFn` 且无导航线索却答 cannot"；失败时把错误回传重试 2 次（与 lean 版相同）。缓存键 `constr4`。 |
+| 重跑 30 句 | 答 **25**、拒 5、**cannot 0**（上一轮 4 条 cannot 全被转成构式：`0`×5、`1`×6、`3`×3、`2`×3、`12`×3、`14`×4、`18`×1）。 |
+| 待判 | 25 条未人工判；no-cannot 是否只是把 cannot 变成硬选构式，要看这 25 条的构式是否正确。抽检表 `construction-review-25b.*` 已放桌面。 |
 | 产物 | `out/structure-50/lean-10-v8.json`。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。

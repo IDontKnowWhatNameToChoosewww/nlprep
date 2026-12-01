@@ -44,12 +44,27 @@ Return one object per id:
 Rules:
 - construction must be one of the table ids; if no construction fits, use kind "cannot"
   with a reason (navigation|motivation|argument|other);
+- "cannot" is ONLY for a sentence with no mathematical content.  A sentence that contains a
+  MATHn or REFn and states something must get a construction -- for example:
+    "Note that P"                          -> 0 plain_assertion (atom P)
+    "The following proposition says P"     -> 0 or 3 (relative clause)
+    "Our second main result is P"          -> 0 plain_assertion
+    "Since P, it implies Q"                -> 1 conditional (P premise, Q conclusion)
 - never write a formula; it is generated from the construction and the slots;
 - atom text copied exactly, every MATHn/REFn in exactly one atom (or a bind);
 - for a construction with "predicates", give a list of atom ids; with "atom", one id;
   with "binds", a list of MATHn; with "premise"/"conclusion"/"left"/"right", one id.
 Answer as {"answers":[...]} and nothing else.
 sentences:"""
+
+REPAIR = """Your previous answer failed validation.  Fix ONLY the problem and return the
+same object with a valid construction from the table.
+sentence: %s
+previous answer: %s
+validation errors: %s
+If the error says the sentence contains a MATHn/REFn and has no navigation cue, you must
+pick a construction (0 plain_assertion, 3 relative_clause_independent, or 1 conditional
+for "Since P, it implies Q") instead of cannot."""
 
 
 def table_text():
@@ -62,7 +77,7 @@ def table_text():
 
 
 def key(ident, text):
-    return hashlib.sha1(("constr2|%s|%s" % (ident, text)).encode("utf-8")
+    return hashlib.sha1(("constr4|%s|%s" % (ident, text)).encode("utf-8")
                         ).hexdigest()[:16]
 
 
@@ -89,6 +104,13 @@ def validate(text, rec):
         if rec.get("reason") not in ("navigation", "motivation", "argument",
                                      "other"):
             return None, ["cannot with reason %r" % (rec.get("reason"),)]
+        CUE = re.compile(
+            r"we (prove|show|recall|outline)|in (this|the) (section|paper)|"
+            r"see section|the proof|now we|we now|the introduction|"
+            r"this (section|paper)", re.I)
+        if PLACEHOLDER.search(text) and not CUE.search(text):
+            return None, ["cannot but the sentence contains a MATHn/REFn and no "
+                          "navigation cue; pick a construction"]
         return {"kind": "cannot", "reason": rec["reason"]}, []
     cid = rec.get("construction")
     if cid not in BY_ID:
@@ -223,6 +245,26 @@ def main(argv=None):
             if item is None:
                 continue
             parsed, probs = validate(item["text"], rec)
+            tries = 0
+            while probs and tries < 2:
+                try:
+                    fix = P.call_model(
+                        cfg, REPAIR % (json.dumps({"id": item["id"],
+                                                   "text": item["text"]},
+                                                  ensure_ascii=False),
+                                       json.dumps(rec, ensure_ascii=False),
+                                       json.dumps(probs, ensure_ascii=False)),
+                        timeout=600)
+                except Exception:                    # noqa: BLE001
+                    break
+                fixed = P._json_from(fix) or {}
+                rec2 = next((x for x in fixed.get("answers") or []
+                             if str(x.get("id")) == item["id"]), None)
+                if rec2 is None:
+                    break
+                rec = rec2
+                parsed, probs = validate(item["text"], rec)
+                tries += 1
             found[key(item["id"], item["text"])] = (parsed, probs)
         return block, found
 
