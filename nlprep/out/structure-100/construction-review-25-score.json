@@ -1,0 +1,37 @@
+{
+ "rows": 25,
+ "right": 12,
+ "wrong": 13,
+ "accuracy": 0.48,
+ "with_construction": 21,
+ "accuracy_with_construction": 0.571,
+ "cannot_rows": 4,
+ "cannot_right": 0,
+ "construction_counts": {
+  "0": 1,
+  "17": 3,
+  "10": 1,
+  "2": 3,
+  "18": 1,
+  "1": 4,
+  "12": 3,
+  "14": 4,
+  "3": 1,
+  "cannot": 4
+ },
+ "wrong_ids": [
+  "001f3310953f:s4",
+  "012ff637cdea:s1",
+  "012ff637cdea:s3",
+  "012ff637cdea:s4",
+  "012ff637cdea:s6",
+  "042718813287:s3",
+  "045b6185bb3e:s1",
+  "0580cb2fe454:s1",
+  "0762676102a9:s3",
+  "0cc5c44e229e:s1",
+  "0cc5c44e229e:s2",
+  "156cf0b49b02:s1",
+  "156cf0b49b02:s2"
+ ]
+}
