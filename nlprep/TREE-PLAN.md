@@ -722,6 +722,7 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 机械检查脚本（2026-12-01） | `scripts/check_structure.py`：R1 条件短语进每个原子、R2 `Let` 支配、R3 `iff` 要 `↔`、R4/R4b `where`/`in which` 依附、R5 `as induced by` 缺主语、R6 `While/Although` 让步提示、R7 原子以动词开头缺主语、R8 条件未进公式、R9 `, which` 第二断言可能缺失。 |
 | 在 review-30 上 | **10 条人工错全部被标出（10/10）、20 条人工对零误报（0/20）**；76 条里共标 12 条。 |
 | 注意 | 这些规则是**照着这 10 条错设计的**，所以 10/10 是 in-sample；必须在**新一批句子**上量精确率/召回，才能说明可替代人工。 |
+| 第二批（held-out，2026-12-01） | 同一百段里**未参与前 100 句**的 100 句：答 **80**、拒 20。`check_structure.py` 在 80 条上只标了 **3** 条（前一批是 12/76）。抽 30 条（seed 1）在 `out/structure-100/review-30b.*`，已放桌面，**人工判定待做**；只有填完才能算这 3 条标记的精确率与漏报率。 |
 | 产物 | `out/structure-50/lean-10-v8.json`。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
