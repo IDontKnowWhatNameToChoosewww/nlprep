@@ -709,6 +709,10 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 三类语义状态（2026-12-01 加） | 原子可带 `status`：`assertion`（默认）/`assumption`（归约后采用）/`goal`（论文说"将证明/将展示"）。校验：`without loss of generality` 必须有一个 `assumption`；`will/shall prove|show` 必须有一个 `goal`；以 `In that case/In this case/Under this assumption` 开头时，每个被它约束的原子文本必须带上该短语。缓存键 `lean13`。 |
 | 重跑 10 句 | 答 **6、拒 4**；`wlog` 那句的归约后原子正确带上 `assumption`；4 条拒答是裸公式原子、`land` 拼写、原子截断、公式占位符未用。`will use … to show` 这类句子未触发 `goal` 规则（不是 `will show` 的词形）。 |
 | 判定 | 状态字段能落地，但 `goal` 的触发词太窄（`will use … to show` 漏掉），且模型仍会在其他格式检查上失败；状态语义本身还没有人工判过。 |
+| 扩 `goal` 触发词（2026-12-01） | 加入 `will use … to show/prove`、`we aim/need/want/wish to show/prove`、`it remains/suffices to show/prove`、`we now prove/show`。缓存键 `lean14`。 |
+| 扩词后重跑 10 句 | 答 **6、拒 4**；`will use … to show` 那句现在正确带上 `goal`，`wlog` 那句带上 `assumption`。拒答仍是格式问题：原子截断、`MATH123` 未用、裸 `REF120`、`MATH2802/2803` 未用。 |
+| 判定 | 状态层（`assumption`/`goal`）已能出现并被校验；剩下的是模型在长句上漏原子/截断，不是状态规则本身。 |
+| 产物 | `out/structure-50/lean-10-v9.json`。 |
 | 产物 | `out/structure-50/lean-10-v8.json`。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。

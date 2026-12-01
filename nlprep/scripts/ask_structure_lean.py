@@ -101,7 +101,7 @@ that the conclusion is a DIFFERENT atom from the premises (not the same id)."""
 
 
 def key(ident, text):
-    return hashlib.sha1(("lean13|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha1(("lean14|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
 
 
 def lean_check(atoms, formula):
@@ -242,7 +242,13 @@ def validate(text, rec):
             a.get("status") == "assumption" for a in atoms.values()):
         probs.append("sentence uses without loss of generality but no atom has "
                      "status assumption")
-    if re.search(r"\b(will|shall)\s+(prove|show)\b", low) and not any(
+    GOAL = re.compile(
+        r"\b(will|shall)\s+(prove|show)\b"
+        r"|\bwill\s+use\b.{0,80}?\bto\s+(show|prove)\b"
+        r"|\bwe\s+(aim|need|want|wish)\s+to\s+(show|prove)\b"
+        r"|\bit\s+(remains|suffices)\s+to\s+(show|prove)\b"
+        r"|\bwe\s+(now\s+)?(prove|show)\b", re.I)
+    if GOAL.search(low) and not any(
             a.get("status") == "goal" for a in atoms.values()):
         probs.append("sentence announces a proof but no atom has status goal")
     m = re.match(r"\s*(in that case|in this case|under this assumption)\b", low)
