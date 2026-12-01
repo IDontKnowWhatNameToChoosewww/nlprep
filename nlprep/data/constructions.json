@@ -1,5 +1,7 @@
 {
  "constructions": [
+  {"id": 0, "name": "plain_assertion", "slots": {"atom": "atom"},
+   "formula": "atom", "example": "X is compact."},
   {"id": 1, "name": "conditional", "slots": {"premise": "atom", "conclusion": "atom"},
    "formula": "{premise} → {conclusion}", "example": "If P, then Q."},
   {"id": 2, "name": "shared_subject_conjunction",
@@ -27,6 +29,21 @@
    "slots": {"left": "atom", "right": "atom"}, "formula": "{left} ↔ {right}",
    "example": "We say X is P if it is Q."},
   {"id": 14, "name": "setting", "slots": {"atom": "atom"}, "formula": "atom",
-   "example": "Let X be a group."}
+   "example": "Let X be a group."},
+  {"id": 15, "name": "definition_by_citation",
+   "slots": {"atom": "atom", "source": "REFn"}, "formula": "atom",
+   "example": "We define X as in Section 4 of REF12."},
+  {"id": 16, "name": "cited_known_fact",
+   "slots": {"atom": "atom", "source": "REFn"}, "formula": "atom",
+   "example": "We know from REF103 that P."},
+  {"id": 17, "name": "conclusion_from_context",
+   "slots": {"atom": "atom"}, "formula": "atom",
+   "example": "Thus, P (the premise is in the preceding text)."},
+  {"id": 18, "name": "consequence_assertion",
+   "slots": {"atom": "atom"}, "formula": "atom",
+   "example": "This makes it possible to do P."},
+  {"id": 19, "name": "attribution_assertion",
+   "slots": {"atom": "atom", "source": "REFn"}, "formula": "atom",
+   "example": "Shapira REF37 was the first to prove P."}
  ]
 }

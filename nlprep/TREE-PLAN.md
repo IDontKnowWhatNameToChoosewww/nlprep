@@ -745,6 +745,9 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 比自由格式更差 | 自由格式（v7）是 16/30 = 53%，严格构式表只有 25%。**格式严格没有提高语义正确率**，只是把失败点从"公式写坏"换成"构式选错 / 表里没有合适的构式"。 |
 | 典型错法 | `12 definition_iff` 被用来处理"as in Section 4"、"When … is called …"这类定义方式/条件命名；`14 setting` 被用来处理引用结论（`we know from REF103`）和后继断言（`This makes it possible`）；`2 shared_subject` 把主谓拆成两个 predicates；`9 forall` 把 `such that` 从句当量化体。 |
 | 诊断 | 构式表**覆盖不足**：很多句子属于"以文献方式定义""引用已知事实""结论回指"等没有对应行的情况，模型只能在现有行里硬选。严格格式要成立，先把表补到覆盖这些类型，或允许 `other` + 标注（但那样又不是严格格式）。 |
+| 扩表（2026-12-01） | 新增 `0 plain_assertion`、`15 definition_by_citation`、`16 cited_known_fact`、`17 conclusion_from_context`、`18 consequence_assertion`、`19 attribution_assertion`（后四类带 `REFn` slot）。缓存键 `constr2`。 |
+| 扩表后重跑 30 句 | 答 **25**（原 24）、拒 5。分布：`12`×3、`14`×4、`1`×4、`17`×3、`2`×3、`3`×1、`0`×1、`10`×1、`18`×1、`cannot`×4。说明新行确实被用上了。 |
+| 待判 | 25 条尚未人工判；扩表是否提高正确率，要按同一标准再抽一次。 |
 | 产物 | `out/structure-50/lean-10-v8.json`。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。

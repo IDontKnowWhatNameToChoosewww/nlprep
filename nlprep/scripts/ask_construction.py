@@ -62,7 +62,7 @@ def table_text():
 
 
 def key(ident, text):
-    return hashlib.sha1(("constr1|%s|%s" % (ident, text)).encode("utf-8")
+    return hashlib.sha1(("constr2|%s|%s" % (ident, text)).encode("utf-8")
                         ).hexdigest()[:16]
 
 
@@ -125,6 +125,11 @@ def validate(text, rec):
                     if v not in atoms:
                         probs.append("slot %s refers to undeclared atom %r"
                                      % (slot, v))
+        elif kind == "REFn":
+            if not isinstance(val, str) or not re.fullmatch(r"REF\d+", val):
+                probs.append("slot %s is not a REFn" % slot)
+            elif val not in text:
+                probs.append("slot %s REFn %r not in the sentence" % (slot, val))
         elif kind == ["MATHn"]:
             if not isinstance(val, list) or not val:
                 probs.append("slot %s is not a non-empty bind list" % slot)
