@@ -1,0 +1,185 @@
+{
+ "answers": {
+  "4aed28fd9ece04e4": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "This makes it possible to use geometry on MATH118.",
+     "fn": "makes_possible",
+     "args": [
+      "geometry",
+      "MATH118"
+     ]
+    }
+   },
+   "formula": "A1",
+   "inferences": []
+  },
+  "c566080c067c18f8": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "More specifically, in the actual setup considered below, (the localization at MATH119 of) MATH120 will turn out to be perverse (up to shift)",
+     "fn": "is_perverse_up_to_shift",
+     "args": [
+      "localization(MATH119, MATH120)"
+     ]
+    },
+    "A2": {
+     "text": "and thus is concentrated in one degree on the largest stratum where it is nonzero.",
+     "fn": "concentrated_in_one_degree_on_stratum",
+     "args": [
+      "it",
+      "largest_stratum_where_nonzero"
+     ]
+    }
+   },
+   "formula": "A1 ∧ A2",
+   "inferences": [
+    {
+     "rule": "perverse_implies_concentration",
+     "premises": [
+      "A1"
+     ],
+     "conclusion": "A2"
+    }
+   ],
+   "repaired": 2
+  },
+  "db916710b652b827": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "(the localization at MATH121 of) MATH122 will be concentrated in one degree and flat",
+     "fn": "concentrated_and_flat",
+     "args": [
+      "localization(MATH121, MATH122)"
+     ]
+    }
+   },
+   "formula": "A1",
+   "inferences": []
+  },
+  "812df2e7c27a075b": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "Specifically, we will use this argument inductively to show that MATH124 is trivial on all strata except the MATH125-dimensional stratum",
+     "fn": "show_trivial_except_stratum",
+     "args": [
+      "MATH124",
+      "MATH125-dimensional_stratum"
+     ]
+    },
+    "A2": {
+     "text": "which will then give the desired bound.",
+     "fn": "gives_desired_bound",
+     "args": [
+      "this"
+     ]
+    }
+   },
+   "formula": "A1 ∧ A2",
+   "inferences": [
+    {
+     "rule": "proof_plan",
+     "premises": [
+      "A1"
+     ],
+     "conclusion": "A2"
+    }
+   ],
+   "repaired": 1
+  },
+  "09d5a2fc478b9245": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "the map of quasi-parabolic vector bundles MATH2800 induces an isomorphism MATH2801",
+     "fn": "induces_isomorphism",
+     "args": [
+      "the map of quasi-parabolic vector bundles MATH2800",
+      "MATH2801"
+     ]
+    }
+   },
+   "formula": "A1",
+   "inferences": []
+  },
+  "79c73397d56f0660": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "we can do this for every automorphism of the marked curve",
+     "fn": "can_do_for_all",
+     "args": [
+      "this",
+      "every automorphism of the marked curve"
+     ]
+    },
+    "A2": {
+     "text": "MATH2804 induced the identity map on MATH2805",
+     "fn": "induced_identity",
+     "args": [
+      "MATH2804",
+      "MATH2805"
+     ]
+    }
+   },
+   "formula": "A1 ∧ A2",
+   "inferences": [
+    {
+     "rule": "without_loss_of_generality",
+     "premises": [
+      "A1"
+     ],
+     "conclusion": "A2"
+    }
+   ]
+  },
+  "3b557edd3003902c": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "the Hecke operators away from MATH114 act trivially on MATH115",
+     "fn": "act_trivially_on",
+     "args": [
+      "the Hecke operators away from MATH114",
+      "MATH115"
+     ]
+    },
+    "A2": {
+     "text": "the passage to the localization at MATH116 can already be done on the sheaf MATH117",
+     "fn": "passage_to_localization_can_be_done_on",
+     "args": [
+      "the localization at MATH116",
+      "the sheaf MATH117"
+     ]
+    }
+   },
+   "formula": "A1 ∧ A2",
+   "inferences": [
+    {
+     "rule": "trivial_action_implies_passage",
+     "premises": [
+      "A1"
+     ],
+     "conclusion": "A2"
+    }
+   ]
+  }
+ },
+ "invalid": {
+  "129e451e9ec8b250": [
+   "placeholders not used exactly once: MATH123"
+  ],
+  "e563bb20de7918a0": [
+   "placeholders not used exactly once: REF120",
+   "atom A1 is a bare formula or reference, not a proposition",
+   "inference 0 conclusion 'C1' is not a declared atom"
+  ],
+  "e6878f1984f96fd9": [
+   "lean rejected: /tmp/tmpbbaj3t22.lean:4:12: error(lean.unknownIdentifier): Unknown identifier `land`\n/tmp/tmpbbaj3t22.lean:4:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  SDiff Prop\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.sy"
+  ]
+ }
+}

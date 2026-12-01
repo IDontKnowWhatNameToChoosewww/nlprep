@@ -691,6 +691,19 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 
 产物：`out/structure-50/lean-10-v6.json`。
 
+**几轮提示词迭代（2026-12-01，同一批 10 句）**：
+
+| 版本 | 改动 | 答出 | 带 inferences |
+|:--|:--|--:|--:|
+| lean9 | schema 刚实现 | 6 | 1 |
+| lean10 | 加 3 个 inference few-shot | 6 | 2 |
+| lean11 | 重试提示里点名"inferences 为空"该怎么补 | 7 | 4 |
+| lean12 | 再加"结论不能与前提同一原子" | 7 | 4 |
+
+结论：**few-shot 帮助很小，真正有效的是把校验错误原样回传并给出补法**；即便如此仍有 3 条拒答（公式占位符没用、裸 `REFn` 原子、Lean 把 `∧` 写成 `land`）。推理节点已能稳定产出 4/7，但还不到可用的程度。
+
+产物：`out/structure-50/lean-10-v7.json`。
+
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 
 #### 6.5.3 灵活的情况怎么办：分两类、留兜底、按分歧补规则（2026-12-01）

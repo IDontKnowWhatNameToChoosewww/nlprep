@@ -62,6 +62,19 @@ sentence.  Never make an atom out of:
   * a truncated clause ("... to show that", "... such that" with nothing after it).
 Attach such words to the atom they belong to, or leave them out; do not give them their
 own atom.
+Inference examples:
+  "X is perverse, and thus is concentrated in one degree." ->
+    atoms A1="X is perverse", A2="X is concentrated in one degree";
+    formula "A1 ∧ A2";
+    inferences [{"rule":"perverse_implies_concentration","premises":["A1"],"conclusion":"A2"}]
+  "As we can do this for every automorphism, we can assume without loss of generality that Y." ->
+    atoms A1="we can do this for every automorphism", A2="we can assume without loss of
+    generality that Y"; formula "A1 ∧ A2";
+    inferences [{"rule":"without_loss_of_generality","premises":["A1"],"conclusion":"A2"}]
+  "We will prove P, which will then give the desired bound Q." ->
+    atoms A1="We will prove P", A2="P gives the desired bound Q";
+    formula "A1 ∧ A2";
+    inferences [{"rule":"proof_plan","premises":["A1"],"conclusion":"A2"}]
 Use "cannot" ONLY when the sentence states no mathematical content at all (outline,
 history, motivation, pure narration such as "now we prove MATH5 using REF2").  If a
 complete proposition can be extracted -- even when the sentence starts with Thus, In that
@@ -75,11 +88,15 @@ from the sentence (parentheses, commas, spaces included).  Return one object:
 {"answers":[{"id":"<id>","kind":"structure","atoms":{...},"formula":"..."}]}
 sentence: %s
 previous answer: %s
-validation errors: %s"""
+validation errors: %s
+If the error says "text marks an inference but inferences is empty", add an inferences
+entry: {"rule":"<REFn or lemma name>","premises":["<premise atom>"],"conclusion":"<conclusion atom>"},
+keep the formula as a conjunction (no →), and make sure both ids are declared atoms and
+that the conclusion is a DIFFERENT atom from the premises (not the same id)."""
 
 
 def key(ident, text):
-    return hashlib.sha1(("lean9|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha1(("lean12|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
 
 
 def lean_check(atoms, formula):
