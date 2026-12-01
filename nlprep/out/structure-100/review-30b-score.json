@@ -1,0 +1,39 @@
+{
+ "rows": 30,
+ "right": 16,
+ "wrong": 14,
+ "accuracy": 0.533,
+ "excluded_source_check": [
+  "6114a953d156:s4",
+  "644c036a2fa8:s2",
+  "8945b0aa2f0f:s11",
+  "8945b0aa2f0f:s15"
+ ],
+ "scored": 26,
+ "accuracy_without_source_check": 0.577,
+ "flagged": 1,
+ "flagged_ids": [
+  "a317ce4deaaa:s1"
+ ],
+ "checker_true_positive": 1,
+ "checker_false_positive": 0,
+ "checker_missed": 13,
+ "precision": 1.0,
+ "recall": 0.071,
+ "false_positive_ids": [],
+ "missed_ids": [
+  "a110d9075d43:s8",
+  "61a5a17e436b:s1",
+  "644c036a2fa8:s2",
+  "8fd23797a935:s1",
+  "9b1ac7b7d788:s1",
+  "70abad62f395:s1",
+  "6114a953d156:s4",
+  "8622f9242e17:s1",
+  "b473cfaac926:s2",
+  "8945b0aa2f0f:s11",
+  "83d560e001d5:s3",
+  "6114a953d156:s2",
+  "83f22f4b79b9:s1"
+ ]
+}
