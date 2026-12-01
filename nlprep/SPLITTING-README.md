@@ -545,7 +545,7 @@ python3 scripts/sentences_md.py --run RUN -o RUN/sentences.md
 | `NL_PREP_API_KEY` | （空） | 两种云端协议共用的 key |
 | `NL_PREP_API_BASE` | `https://maas.qianwenaiapi.com/compatible-mode/v1` | OpenAI 兼容协议的地址 |
 | `NL_PREP_ANTHROPIC_BASE` | `https://maas.qianwenaiapi.com/apps/anthropic` | Anthropic 协议的地址 |
-| `NL_PREP_API_MODEL` | `qwen3.7-flash` | 云端模型名 |
+| `NL_PREP_API_MODEL` | `qwen3.8-flash` | 云端模型名（2026-12-01 起） |
 | `NL_PREP_LOCAL_BASE` | `http://127.0.0.1:11434/v1` | 本地服务（Ollama 等 OpenAI 兼容服务） |
 | `NL_PREP_LOCAL_KEY` | （空） | 本地服务一般不需要 |
 | `NL_PREP_LOCAL_MODEL` | `qwen3:8b` | 本地模型名 |

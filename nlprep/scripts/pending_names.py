@@ -27,7 +27,7 @@ both available without changing code:
     NL_PREP_API_BASE        default https://maas.qianwenaiapi.com/compatible-mode/v1
     NL_PREP_ANTHROPIC_BASE  default https://maas.qianwenaiapi.com/apps/anthropic
     NL_PREP_API_KEY         the key for either API protocol
-    NL_PREP_API_MODEL       default qwen3.7-flash
+    NL_PREP_API_MODEL       default qwen3.8-flash
     NL_PREP_LOCAL_BASE      default http://127.0.0.1:11434/v1 (Ollama)
     NL_PREP_LOCAL_KEY       usually empty for a local server
     NL_PREP_LOCAL_MODEL     default qwen3:8b
@@ -171,7 +171,7 @@ def backend_config(name: str = "") -> dict:
         base = "http://127.0.0.1:11434/v1"
     model = _setting(model_var)
     if not model:
-        model = "qwen3.7-flash" if name.startswith("api") else "qwen3:8b"
+        model = "qwen3.8-flash" if name.startswith("api") else "qwen3:8b"
     return {
         "backend": name,
         "protocol": protocol,

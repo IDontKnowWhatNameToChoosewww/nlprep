@@ -790,6 +790,11 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 
 **产物索引**：`out/structure-50/`（10 句各轮）、`out/structure-100/`（100 句、构式表各轮）、`out/spans-100/`（已删）、`scripts/ask_structure*.py`、`ask_construction.py`、`check_structure.py`、`data/constructions.json`。
 
+**换模型（2026-12-01）**：默认模型从 `qwen3.7-flash` 改为 **`qwen3.8-flash`**（`.env` 与
+`pending_names.py` 的默认值都已改；`qwen4.0flash` 在该 endpoint 不存在，`qwen4` 只有 `qwen4-max`）。
+上面 12 轮的准确率**全部是 `qwen3.7-flash` 的结果**，换模型后不能直接沿用；要比较，需在同一批
+30 句上重跑 `ask_construction.py` 并重新人工判。
+
 #### 6.5.2.2 为什么一直停在一半左右：诊断与下一步（2026-12-01）
 
 12 轮下来人工正确率一直在 25%–53% 之间来回，没有稳定提高。诊断是：**不是规则还不够多，

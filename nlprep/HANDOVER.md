@@ -122,7 +122,7 @@ python3 nlprep/scripts/pending_names.py --calibrate --limit 20
 | `NL_PREP_BACKEND` | `api-openai`（另有 `api-anthropic`、`local-openai`） |
 | `NL_PREP_API_BASE` | `https://maas.qianwenaiapi.com/compatible-mode/v1` |
 | `NL_PREP_ANTHROPIC_BASE` | `https://maas.qianwenaiapi.com/apps/anthropic` |
-| `NL_PREP_API_MODEL` | `qwen3.7-flash` |
+| `NL_PREP_API_MODEL` | `qwen3.8-flash`（2026-12-01 改；旧结果用 qwen3.7-flash） |
 | `NL_PREP_LOCAL_BASE` | `http://127.0.0.1:11434/v1` |
 
 ---
