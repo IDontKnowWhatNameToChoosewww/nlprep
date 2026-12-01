@@ -1,0 +1,116 @@
+{
+ "answers": {
+  "0fbb799af548043e": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "the map of quasi-parabolic vector bundles MATH2800 induces an isomorphism MATH2801"
+    }
+   },
+   "formula": "A1",
+   "inferences": []
+  },
+  "5bc1de940df6de1a": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "we can do this for every automorphism of the marked curve"
+    },
+    "A2": {
+     "text": "we can assume without loss of generality that MATH2804 induced the identity map on MATH2805",
+     "status": "assumption"
+    }
+   },
+   "formula": "A1 ∧ A2",
+   "inferences": [
+    {
+     "rule": "without_loss_of_generality",
+     "premises": [
+      "A1"
+     ],
+     "conclusion": "A2"
+    }
+   ]
+  },
+  "6cee21e2b19f750d": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "the Hecke operators away from MATH114 act trivially on MATH115"
+    },
+    "A2": {
+     "text": "the passage to the localization at MATH116 can already be done on the sheaf MATH117"
+    }
+   },
+   "formula": "A1 ∧ A2",
+   "inferences": [
+    {
+     "rule": "trivial_action_implies_localization_on_sheaf",
+     "premises": [
+      "A1"
+     ],
+     "conclusion": "A2"
+    }
+   ]
+  },
+  "14661266a0133078": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "This makes it possible to use geometry on MATH118.",
+     "fn": "makes_possible",
+     "args": [
+      "geometry",
+      "MATH118"
+     ]
+    }
+   },
+   "formula": "A1",
+   "inferences": []
+  },
+  "b6648c043d83727c": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "In that case, (the localization at MATH121 of) MATH122 will be concentrated in one degree and flat.",
+     "fn": "properties_of_localization",
+     "args": [
+      "MATH122"
+     ]
+    }
+   },
+   "formula": "A1",
+   "inferences": []
+  },
+  "abb4abcbf8647fd3": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "Specifically, we will use this argument inductively to show that MATH124 is trivial on all strata except the MATH125-dimensional stratum, which will then give the desired bound.",
+     "fn": "show_triviality_except_stratum",
+     "args": [
+      "MATH124",
+      "MATH125-dimensional_stratum"
+     ]
+    }
+   },
+   "formula": "A1",
+   "inferences": [],
+   "repaired": 1
+  }
+ },
+ "invalid": {
+  "51f0a3e8706cf468": [
+   "atom A2 is a bare formula or reference, not a proposition"
+  ],
+  "7bb1857fbfe33285": [
+   "lean rejected: /tmp/tmpvf1cn2i8.lean:4:12: error(lean.unknownIdentifier): Unknown identifier `land`\n/tmp/tmpvf1cn2i8.lean:4:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  SDiff Prop\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.sy"
+  ],
+  "8d3896a3f1fa2715": [
+   "atom A2 not found verbatim: '(the localization at MATH119 of) MATH120'"
+  ],
+  "f1797ed74242a2d0": [
+   "placeholders not used exactly once: MATH123"
+  ]
+ }
+}

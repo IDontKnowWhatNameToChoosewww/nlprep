@@ -706,6 +706,10 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 人工判定（v7，7 条） | **结构对 4、错 3**（其中 1 条"对但原子需补全"）。结合 3 条拒答，10 句里语义对的是 4 条。 |
 | 错因 | ① `without_loss_of_generality`：公式 `A1 ∧ A2` 把 A2 当成已断言，实际它是**归约后的假设**——需要"假设/目标"状态，不是普通合取（1 条）；② `In that case`：条件 C 被删，两个性质被并成一个原子（1 条）；③ 两步计划：`proof_plan` 识别了句子类型，但没区分"将证明 P"与"由 P 得 Q"（1 条）。 |
 | 对但需补全 | `and thus` 的 A2 应补回与 A1 相同的主语、删去 `and thus`，范围限定 `in the actual setup considered below` 留给整句（1 条）。 |
+| 三类语义状态（2026-12-01 加） | 原子可带 `status`：`assertion`（默认）/`assumption`（归约后采用）/`goal`（论文说"将证明/将展示"）。校验：`without loss of generality` 必须有一个 `assumption`；`will/shall prove|show` 必须有一个 `goal`；以 `In that case/In this case/Under this assumption` 开头时，每个被它约束的原子文本必须带上该短语。缓存键 `lean13`。 |
+| 重跑 10 句 | 答 **6、拒 4**；`wlog` 那句的归约后原子正确带上 `assumption`；4 条拒答是裸公式原子、`land` 拼写、原子截断、公式占位符未用。`will use … to show` 这类句子未触发 `goal` 规则（不是 `will show` 的词形）。 |
+| 判定 | 状态字段能落地，但 `goal` 的触发词太窄（`will use … to show` 漏掉），且模型仍会在其他格式检查上失败；状态语义本身还没有人工判过。 |
+| 产物 | `out/structure-50/lean-10-v8.json`。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 

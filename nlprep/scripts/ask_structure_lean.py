@@ -54,6 +54,11 @@ Rules:
   {"rule":"<REFn or lemma name>","premises":["<P atom>"],"conclusion":"<Q atom>"};
   if there is no inference, "inferences": [];
 - do not write proofs; the formula is a Prop.
+- an atom may carry "status": "assertion" (default), "assumption" (adopted after a
+  reduction, e.g. "without loss of generality") or "goal" (something the paper says it
+  will prove, e.g. "we will prove P");
+- "In that case" / "In this case" / "Under this assumption" constrains the atoms after it:
+  include the phrase in the atom text of every atom it constrains, do not drop it.
 Every atom must be a COMPLETE proposition: a subject and a predicate, copied from the
 sentence.  Never make an atom out of:
   * a leading phrase or attribution ("By Torelli Theorem", "More specifically, ...");
@@ -96,7 +101,7 @@ that the conclusion is a DIFFERENT atom from the premises (not the same id)."""
 
 
 def key(ident, text):
-    return hashlib.sha1(("lean12|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha1(("lean13|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
 
 
 def lean_check(atoms, formula):
@@ -161,6 +166,13 @@ def validate(text, rec):
         else:
             spans.append(sp)
         atoms[name] = {"text": phrase}
+        if isinstance(val, dict):
+            status = val.get("status")
+            if status is not None and status not in ("assertion", "assumption",
+                                                      "goal"):
+                probs.append("atom %s has status %r" % (name, status))
+            if status:
+                atoms[name]["status"] = status
         if fn:
             atoms[name]["fn"] = fn
         if args:
@@ -225,6 +237,21 @@ def validate(text, rec):
     if undeclared:
         probs.append("formula uses undeclared atoms: %s"
                      % ", ".join(sorted(undeclared)))
+    low = text.lower()
+    if "without loss of generality" in low and not any(
+            a.get("status") == "assumption" for a in atoms.values()):
+        probs.append("sentence uses without loss of generality but no atom has "
+                     "status assumption")
+    if re.search(r"\b(will|shall)\s+(prove|show)\b", low) and not any(
+            a.get("status") == "goal" for a in atoms.values()):
+        probs.append("sentence announces a proof but no atom has status goal")
+    m = re.match(r"\s*(in that case|in this case|under this assumption)\b", low)
+    if m:
+        phrase = m.group(1)
+        for name, info in atoms.items():
+            if phrase not in info["text"].lower():
+                probs.append("atom %s does not carry the constraining phrase %r"
+                             % (name, phrase))
     if probs:
         return None, probs
     ok, msg = lean_check(atoms, formula)
