@@ -1,0 +1,130 @@
+{
+ "answers": {
+  "b08670812788a6db": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "This makes it possible to use geometry on MATH118.",
+     "fn": "makes_possible",
+     "args": [
+      "geometry",
+      "MATH118"
+     ]
+    }
+   },
+   "formula": "A1",
+   "inferences": []
+  },
+  "9f080c27c5553c1e": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "(the localization at MATH121 of) MATH122 will be concentrated in one degree and flat",
+     "fn": "concentrated_in_one_degree_and_flat",
+     "args": [
+      "localization_at_MATH121_of_MATH122"
+     ]
+    }
+   },
+   "formula": "A1",
+   "inferences": []
+  },
+  "d9ea5ec5ecd9e0c5": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "MATH124 is trivial on all strata except the MATH125-dimensional stratum",
+     "fn": "is_trivial_on_all_strata_except",
+     "args": [
+      "MATH124",
+      "MATH125-dimensional_stratum"
+     ]
+    },
+    "A2": {
+     "text": "which will then give the desired bound",
+     "fn": "gives_desired_bound",
+     "args": [
+      "this"
+     ]
+    }
+   },
+   "formula": "A1 ∧ A2",
+   "inferences": [
+    {
+     "rule": "REFn",
+     "premises": [
+      "A1"
+     ],
+     "conclusion": "A2"
+    }
+   ],
+   "repaired": 1
+  },
+  "95168065a74d2685": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "By Torelli Theorem REF120, we know that MATH2797",
+     "fn": "know",
+     "args": [
+      "MATH2797"
+     ]
+    },
+    "A2": {
+     "text": "MATH2798 induces an isomorphism between the marked curves MATH2799",
+     "fn": "induces",
+     "args": [
+      "MATH2798",
+      "an isomorphism between the marked curves MATH2799"
+     ]
+    }
+   },
+   "formula": "A1 ∧ A2",
+   "inferences": []
+  },
+  "0c7ca5000836180c": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "We know that the map of quasi-parabolic vector bundles MATH2800 induces an isomorphism MATH2801",
+     "fn": "induces",
+     "args": [
+      "the map of quasi-parabolic vector bundles MATH2800",
+      "an isomorphism MATH2801"
+     ]
+    }
+   },
+   "formula": "A1",
+   "inferences": []
+  },
+  "66913b7e115aeaf5": {
+   "kind": "structure",
+   "atoms": {
+    "A1": {
+     "text": "As we can do this for every automorphism of the marked curve, we can assume without loss of generality that MATH2804 induced the identity map on MATH2805",
+     "fn": "assume",
+     "args": [
+      "MATH2804 induced the identity map on MATH2805"
+     ]
+    }
+   },
+   "formula": "A1",
+   "inferences": []
+  }
+ },
+ "invalid": {
+  "a2fe2b13a2e67855": [
+   "atom A2 not found verbatim: 'it is concentrated in one degree on the '",
+   "text marks an inference but inferences is empty"
+  ],
+  "0d5a84c79c863058": [
+   "no atoms map"
+  ],
+  "38daa07832b5b639": [
+   "text marks an inference but inferences is empty"
+  ],
+  "800a67d90c28c9a2": [
+   "text marks an inference but inferences is empty"
+  ]
+ }
+}

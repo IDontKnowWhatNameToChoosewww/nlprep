@@ -35,44 +35,37 @@ BATCH = 5
 PROMPT = """Write the logical form of each sentence directly in Lean 4 syntax.
 Return one object per id:
 {"id":"<id>","kind":"structure",
- "atoms":{"A1":"<exact fragment of the sentence>",
-          "A2":"<exact fragment>",
-          "A3":"<exact fragment>"},
- "formula":"A1 → (A2 ∧ A3)"}
+ "atoms":{"A1":{"text":"<exact fragment>","fn":"<predicate>","args":["<argument>", ...]},
+          "A2":"<exact fragment>"},
+ "formula":"A1 ∧ A2",
+ "inferences":[{"rule":"<REFn or lemma name>","premises":["A1"],"conclusion":"A2"}]}
 Use exactly the names A1, A2, A3, ... -- never descriptive names such as Isomorphism or
-perverse; the description belongs in the atom text, not in the formula.
-or
-{"id":"<id>","kind":"cannot","reason":"navigation|motivation|argument|other"}
+perverse.  An atom may be a plain string (opaque proposition) or an object with text plus
+optional fn/args (predicate applied to arguments); fn/args are metadata, the formula uses
+only the atom name.
 Rules:
-- each atom text must be copied character for character from the sentence, exactly as it
-  appears: keep every parenthesis, comma, colon, hyphen and space; do not normalise the
-  spacing, do not drop or add punctuation, do not re-wrap the text;
+- each atom text must be copied character for character from the sentence, keeping every
+  parenthesis, comma, colon, hyphen and space; do not normalise or re-wrap;
 - every MATHn / REFn must appear in exactly one atom text;
-- the formula may contain ONLY the declared atom names (A1, A2, ...) and the symbols
-  → ∧ ∨ ↔ ¬ ∀ ∃ ( ) , : and Nat; no other identifiers such as Isomorphism, Membership,
-  TriviallyActsOn or any Mathlib name -- put the content in the atom texts instead;
+- the formula may contain ONLY the atom names (A1, A2, ...) and the symbols → ∧ ∨ ↔ ¬ ∀ ∃
+  ( ) , : and Nat; no other identifiers such as Isomorphism or Mathlib names;
+- use → ONLY for a genuine conditional (if/then/when/suppose); NEVER use → for "therefore";
+- "P, therefore/thus/hence/so/and thus Q" must become an inference:
+  {"rule":"<REFn or lemma name>","premises":["<P atom>"],"conclusion":"<Q atom>"};
+  if there is no inference, "inferences": [];
 - do not write proofs; the formula is a Prop.
 Every atom must be a COMPLETE proposition: a subject and a predicate, copied from the
 sentence.  Never make an atom out of:
-  * a leading phrase or attribution ("By Torelli Theorem", "More specifically, ...",
-    "As we can do this ..." when it only gives a reason without its conclusion);
+  * a leading phrase or attribution ("By Torelli Theorem", "More specifically, ...");
   * a discourse marker ("Thus,", "Therefore,", "Hence,", "In that case,", "Now,", "So,");
   * a bare anaphor ("This", "It", "These");
   * a truncated clause ("... to show that", "... such that" with nothing after it).
 Attach such words to the atom they belong to, or leave them out; do not give them their
 own atom.
-"and thus", "so", "hence", "therefore", "as a consequence" express an implication: put a
-→ between the premise atom and the conclusion atom, not a ∧.
 Use "cannot" ONLY when the sentence states no mathematical content at all (outline,
 history, motivation, pure narration such as "now we prove MATH5 using REF2").  If a
 complete proposition can be extracted -- even when the sentence starts with Thus, In that
-case, Therefore or and thus -- you MUST return a structure; refusing a sentence that has
-mathematical content is an error.
-Examples:
-  "X is perverse, and thus is concentrated in one degree." ->
-    atoms A1="X is perverse", A2="X is concentrated in one degree"; formula "A1 → A2"
-  "In that case, X is concentrated in one degree and flat." ->
-    atoms A1="X is concentrated in one degree", A2="X is flat"; formula "A1 ∧ A2"
+case, Therefore or and thus -- you MUST return a structure.
 Answer as {"answers":[...]} and nothing else.
 sentences:"""
 
@@ -86,7 +79,7 @@ validation errors: %s"""
 
 
 def key(ident, text):
-    return hashlib.sha1(("lean7|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha1(("lean9|%s|%s" % (ident, text)).encode("utf-8")).hexdigest()[:16]
 
 
 def lean_check(atoms, formula):
@@ -115,14 +108,33 @@ def validate(text, rec):
                                      "other"):
             return None, ["cannot with reason %r" % (rec.get("reason"),)]
         return {"kind": "cannot", "reason": rec["reason"]}, []
-    atoms = rec.get("atoms")
+    atoms_in = rec.get("atoms")
     formula = rec.get("formula")
-    if not isinstance(atoms, dict) or not atoms:
+    inferences = rec.get("inferences") or []
+    if not isinstance(atoms_in, dict) or not atoms_in:
         return None, ["no atoms map"]
     if not isinstance(formula, str) or not formula.strip():
         return None, ["no formula"]
+    if not isinstance(inferences, list):
+        return None, ["inferences is not a list"]
+    atoms = {}
     spans = []
-    for name, phrase in atoms.items():
+    for name, val in atoms_in.items():
+        if isinstance(val, str):
+            phrase, fn, args = val, None, None
+        elif isinstance(val, dict):
+            phrase = val.get("text")
+            fn = val.get("fn")
+            args = val.get("args")
+            if fn is not None and not isinstance(fn, str):
+                probs.append("atom %s fn is not a string" % name)
+            if args is not None and (not isinstance(args, list)
+                                     or not all(isinstance(a, str)
+                                                for a in args)):
+                probs.append("atom %s args is not a list of strings" % name)
+        else:
+            probs.append("atom %s is not a string or object" % name)
+            continue
         if not isinstance(phrase, str) or not phrase.strip():
             probs.append("atom %s has no text" % name)
             continue
@@ -131,6 +143,11 @@ def validate(text, rec):
             probs.append("atom %s not found verbatim: %r" % (name, phrase[:40]))
         else:
             spans.append(sp)
+        atoms[name] = {"text": phrase}
+        if fn:
+            atoms[name]["fn"] = fn
+        if args:
+            atoms[name]["args"] = args
     uncovered = []
     for m in S.PLACEHOLDER.finditer(text):
         covered = sum(1 for s, e in spans if s <= m.start() and m.end() <= e)
@@ -143,17 +160,49 @@ def validate(text, rec):
         r"^(by|as|more specifically|in that case|thus|therefore|hence|so|then|now|"
         r"it follows|similarly|consequently|specifically|finally|first|next)\b",
         re.I)
-    for name, phrase in atoms.items():
-        plain = " ".join((phrase or "").strip().split())
+    BARE = re.compile(r"^(?:MATH|REF)\d+\.?$")
+    for name, info in atoms.items():
+        plain = " ".join(info["text"].strip().split())
+        if BARE.match(plain):
+            probs.append("atom %s is a bare formula or reference, not a proposition"
+                         % name)
         if len(plain.split()) <= 6 and MARKER.match(plain):
             probs.append("atom %s is a leading phrase or discourse marker: %r"
                          % (name, plain[:40]))
         if plain.rstrip(" .,;:").lower().endswith("show that"):
             probs.append("atom %s is truncated at 'show that'" % name)
     low = text.lower()
-    if any(w in low for w in ("and thus", " hence ", " therefore ", " so ")) \
-            and "→" not in formula:
-        probs.append("text marks an inference but the formula has no →")
+    wants_inference = bool(re.search(
+        r"\b(and thus|therefore|thus|hence|so)\b", low))
+    if wants_inference and not inferences:
+        probs.append("text marks an inference but inferences is empty")
+    if inferences and "→" in formula:
+        probs.append("inference is written as →; use ∧ and an inference entry")
+    if wants_inference and "→" in formula:
+        probs.append("therefore/thus written with →; use an inference entry")
+    seen = set()
+    for i, inf in enumerate(inferences):
+        if not isinstance(inf, dict):
+            probs.append("inference %d is not an object" % i)
+            continue
+        rule = inf.get("rule")
+        if not isinstance(rule, str) or not rule.strip():
+            probs.append("inference %d has no rule" % i)
+        prem = inf.get("premises")
+        if not isinstance(prem, list) or not prem:
+            probs.append("inference %d has no premises" % i)
+            prem = []
+        conc = inf.get("conclusion")
+        if not isinstance(conc, str) or conc not in atoms:
+            probs.append("inference %d conclusion %r is not a declared atom"
+                         % (i, conc))
+        for pid in prem:
+            if pid not in atoms:
+                probs.append("inference %d premise %r is not a declared atom"
+                             % (i, pid))
+        if conc in prem:
+            probs.append("inference %d conclusion is also a premise" % i)
+        seen.update(prem)
     used = set(ATOM.findall(formula))
     undeclared = used - set(atoms)
     if undeclared:
@@ -164,7 +213,8 @@ def validate(text, rec):
     ok, msg = lean_check(atoms, formula)
     if not ok:
         return None, ["lean rejected: %s" % msg]
-    return {"kind": "structure", "atoms": atoms, "formula": formula}, []
+    return {"kind": "structure", "atoms": atoms, "formula": formula,
+            "inferences": inferences}, []
 
 
 def main(argv=None):

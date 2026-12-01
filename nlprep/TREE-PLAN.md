@@ -678,6 +678,19 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 
 树的结构：断言层（`formula`，可交给 Lean `#check`）+ 推理层（`inferences`，单独存、单独校验）。
 
+**实现与试跑（2026-12-01）**：`scripts/ask_structure_lean.py` 已按上表实现（缓存键 `lean9`）：
+
+| 检查 | 内容 |
+|:--|:--|
+| 原子 | 文本逐字、非裸 `MATHn`/`REFn`、非标记词、不截断 |
+| 公式 | 只用原子名 + 连接词；有推理时**不许用 `→`**（`→` 只给真条件句） |
+| 推理 | `rule` 非空、`premises`/`conclusion` 都是已声明原子、结论不能同时是前提 |
+| 文本有 `therefore/thus/hence/so` | 必须有 `inferences`，否则拒 |
+
+10 句试跑：**答 6、拒 4**。4 条拒答里 3 条是"文本有推断词但 `inferences` 为空"，1 条是原子文本不逐字。说明 schema 能落地，但**模型还不会稳定地填 inferences**（重试 3 次也没补上）。
+
+产物：`out/structure-50/lean-10-v6.json`。
+
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 
 #### 6.5.3 灵活的情况怎么办：分两类、留兜底、按分歧补规则（2026-12-01）
