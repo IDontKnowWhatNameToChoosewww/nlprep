@@ -713,6 +713,9 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 扩词后重跑 10 句 | 答 **6、拒 4**；`will use … to show` 那句现在正确带上 `goal`，`wlog` 那句带上 `assumption`。拒答仍是格式问题：原子截断、`MATH123` 未用、裸 `REF120`、`MATH2802/2803` 未用。 |
 | 判定 | 状态层（`assumption`/`goal`）已能出现并被校验；剩下的是模型在长句上漏原子/截断，不是状态规则本身。 |
 | 产物 | `out/structure-50/lean-10-v9.json`。 |
+| 扩到 100 句（2026-12-01） | 答 **76（76%）**、拒 19、5 条因一次请求超时未答。拒因：公式未用 8、裸 `MATHn/REFn` 原子 7、原子不逐字 3、推理问题 3、`lean` 拒绝 2、无 atoms 2、标记词原子 1、缺文本 1。 |
+| 语义注解覆盖率 | 76 条里带 `inferences` 的只有 **9** 条，带 `status` 的只有 **2** 条——推理和状态这两层**远没有覆盖**应有的句子。 |
+| 抽检 | 从 76 条里随机抽 **30** 条（`out/structure-100/review-30.csv/.md`，已放桌面），人工判结构对错；这是第一次 30 条量级的抽检。 |
 | 产物 | `out/structure-50/lean-10-v8.json`。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
