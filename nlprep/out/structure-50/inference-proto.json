@@ -1,0 +1,8 @@
+{
+ "raw": "{\n\"answers\": [\n{\n\"id\": \"001f3310953f:s4\",\n\"atoms\": {\n\"A1\": {\n\"text\": \"we can do this for every automorphism of the marked curve\",\n\"fn\": \"can_do_for_all_automorphisms\",\n\"args\": [\n\"MATH2804\"\n]\n},\n\"A2\": {\n\"text\": \"MATH2804 induced the identity map on MATH2805\",\n\"fn\": \"induced_identity_map_on\",\n\"args\": [\n\"MATH2804\",\n\"MATH2805\"\n]\n}\n},\n\"formula\": \"A1 → A2\",\n\"inferences\": [\n{\n\"rule\": \"assumption_without_loss_of_generality\",\n\"premises\": [\n\"A1\"\n],\n\"conclusion\": \"A2\"\n}\n]\n},\n{\n\"id\": \"012ff637cdea:s3\",\n\"atoms\": {\n\"A1\": {\n\"text\": \"(the localization at MATH119 of) MATH120 will turn out to be perverse (up to shift)\",\n\"fn\": \"is_perverse_up_to_shift\",\n\"args\": [\n\"MATH120\"\n]\n},\n\"A2\": {\n\"text\": \"it is concentrated in one degree on the largest stratum where it is nonzero\",\n\"fn\": \"concentrated_in_one_degree_on_largest_stratum_where_nonzero\",\n\"args\": [\n\"MATH120\"\n]\n}\n},\n\"formula\": \"A1 ∧ A2\",\n\"inferences\": [\n{\n\"rule\": \"perverse_implies_concentration\",\n\"premises\": [\n\"A1\"\n],\n\"conclusion\": \"A2\"\n}\n]\n},\n{\n\"id\": \"012ff637cdea:s6\",\n\"atoms\": {\n\"A1\": {\n\"text\": \"MATH124 is trivial on all strata except the MATH125-dimensional stratum\",\n\"fn\": \"trivial_except_on_dimension_stratum\",\n\"args\": [\n\"MATH124\",\n\"MATH125\"\n]\n},\n\"A2\": {\n\"text\": \"this will give the desired bound\",\n\"fn\": \"gives_desired_bound\",\n\"args\": []\n}\n},\n\"formula\": \"A1 ∧ A2\",\n\"inferences\": [\n{\n\"rule\": \"triviality_implies_bound\",\n\"premises\": [\n\"A1\"\n],\n\"conclusion\": \"A2\"\n}\n]\n}\n]\n}",
+ "ids": [
+  "001f3310953f:s4",
+  "012ff637cdea:s3",
+  "012ff637cdea:s6"
+ ]
+}

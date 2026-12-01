@@ -641,6 +641,33 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 新错误类型 | ① `→` 替代"因此"丢了前提的断言（2 条）；② 引用的作用域变窄（`By Torelli` 只进 A1，1 条）；③ 共享主语/范围限定被删（`in the actual setup …`，1 条）；④ `In that case` 的 C 被删（1 条）；⑤ 过度拒答（2 条）。 |
 | 设计问题（未决） | "P，因此 Q"在命题逻辑里不能只用 `P → Q` 表示。可选：`P ∧ (P → Q)`（逻辑上等价于 `P ∧ Q`，但保留箭头）、`P ∧ Q` + 推理标注、或树里加 `since`/`because` 节点（不在 Lean 公式里）。这决定"断言"与"推理"在树里怎么分。 |
 
+#### 6.5.2 命题当函数、推理当应用：3 句原型（2026-12-01）
+
+按"命题 = 谓词作用于论元、推理 = 引理应用"试了一版新 schema：
+
+```json
+{"id":"...",
+ "atoms":{"A1":{"text":"<原句片段>","fn":"<谓词>","args":["<论元>", ...]}, ...},
+ "formula":"A1 ∧ A2",
+ "inferences":[{"rule":"<REFn 或引理名>","premises":["A1"],"conclusion":"A2"}]}
+```
+
+试了 3 句：`As we can do this …`、`… and thus …`、`… to show that …`。
+
+| 项 | 结果 |
+|:--|:--|
+| 推理节点 | **成功**：三句都给出 `premises`/`conclusion`，没有再拿 `→` 冒充"因此" |
+| 谓词/论元 | 成功给出 `fn`/`args`（如 `induced_identity_map_on`、`args: [MATH2804, MATH2805]`），但命名是自由 snake_case，不是 Lean 符号 |
+| formula | **失败**：模型又写 `∀ (auto : Automorphism …), CanDo(...)`、`IsPerverse(...)` 这类未声明符号，违反了"只用 A1/A2"的约束 |
+| 原子文本 | 仍会改写（`which will then give …` 写成 `this will give …`） |
+
+**结论**：
+
+1. "推理当节点、不当箭头"这条路**可行**，模型三次都照做；
+2. `fn`/`args` 只能当**元数据**（供比较/展示），不能直接当 Lean 符号——符号表要另定，或者全部落到 `opaque`；
+3. `formula` 必须继续限定"只用原子名"，否则模型自创符号；这与 v2–v5 的教训一致；
+4. 下一步定 schema：`atom = {text, fn?, args?}`（可选分解）、`inference = {rule, premises, conclusion}`（不在 Lean 公式里），`formula` 只表达断言之间的 ∧/∨/¬；推理单独校验（premises/conclusion 都是已声明原子）。
+
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 
 ## 7. 验收口径
