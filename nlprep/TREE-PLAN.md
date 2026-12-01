@@ -754,6 +754,9 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 | 补正例 + no-cannot 硬规则（2026-12-01） | 提示词给 4 个正例；`validate` 拒绝"含 `MATHn/REFn` 且无导航线索却答 cannot"；失败时把错误回传重试 2 次（与 lean 版相同）。缓存键 `constr4`。 |
 | 重跑 30 句 | 答 **25**、拒 5、**cannot 0**（上一轮 4 条 cannot 全被转成构式：`0`×5、`1`×6、`3`×3、`2`×3、`12`×3、`14`×4、`18`×1）。 |
 | 待判 | 25 条未人工判；no-cannot 是否只是把 cannot 变成硬选构式，要看这 25 条的构式是否正确。抽检表 `construction-review-25b.*` 已放桌面。 |
+| 人工判定（25 条，2026-12-01） | **结构对 9、错 16（36%）**——比扩表后的 **12/25（48%）更差**。no-cannot 把 4 条过度拒答转成了**硬选构式**，其中多数选错。 |
+| 新增错法 | ① 结论句（`Therefore/Thus/Then`）选 `0 plain_assertion` 而不是 `17 conclusion_from_context` **3**；② 声明了原子但 slot 不引用它（`0580`、`0cc5:s2`、`156c:s1` 的 `predicates` 只写 A2）**3**；③ 推理仍缺（`so`/`and thus`）**3**；④ 其余为条件/命名/分支/计划类。 |
+| 结论 | **硬规则不如补表/补校验**：no-cannot 提高了"有答案"率，却降低了正确率。下一步应做两件可机械检查的事：每个声明的原子必须在 slot 或公式里被引用；句首 `Therefore/Thus/Hence/Then/Consequently` 必须用 `17`（否则用 `1` 时必须同时记录前提）。 |
 | 产物 | `out/structure-50/lean-10-v8.json`。 |
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
