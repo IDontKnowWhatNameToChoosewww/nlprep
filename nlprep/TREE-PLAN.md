@@ -181,9 +181,10 @@
 | `branches` | 内部 | 子节点是各分支 | 分支结构一致 |
 | `branch` | 内部 | `label`（`a`、`b`…）、`unit` | 分支结构一致 |
 | `slot` | 叶子 | `id`、`role`、`latex` | 公式槽内容等价 |
-| `atom` | 内部（子节点是论元） | `text`：**谓语**（去掉公式后的谓词文字）；子节点按顺序是**主语、宾语/补语**等论元（`slot`、`ref` 或嵌套 `atom`）。**§6.4 起不再单独切主谓宾**，原子命题由 `leaf` 表示；只在共享主语时用 `subject` 分出主语 | 结论形态、前提内部 |
+| `atom` | 内部（子节点是论元） | `text`：**谓语**（去掉公式后的谓词文字）；子节点按顺序是**主语、宾语/补语**等论元（`slot`、`ref` 或嵌套 `atom`）；**可选** `fn`（谓词符号）与 `args`（论元文本）。§6.4 起默认用 `leaf`，只有需要“命题当函数应用”时才用 `atom` 分解 | 结论形态、前提内部 |
 | `leaf` | 叶子 | `text`：一个原子命题的**原句原文**（`scripts/ask_structure.py` 现在输出的就是它） | 结论形态、前提内部 |
 | `subject` | 内部 | `subject`：`slot` 或 `ref`（共享主语）；子节点是各条谓词（`leaf`，谓语片段） | 结论形态、前提内部 |
+| `inference` | 内部（不挂在 Lean 公式里） | `rule`（`REFn` 或引理名）、`premises`（原子 id 列表）、`conclusion`（原子 id） | 推理链、前提召回 |
 | `ref` | 叶子 | `target`、`kind`（`unit`/`formula`/`cite`）、`resolved` | 前提召回（引用闭包） |
 
 每个节点都带 `src: {"sid": …, "span": [起, 止]}`，指回 `sentences.jsonl` 里的原句——这是"可追溯"的最小实现。
@@ -666,7 +667,15 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 1. "推理当节点、不当箭头"这条路**可行**，模型三次都照做；
 2. `fn`/`args` 只能当**元数据**（供比较/展示），不能直接当 Lean 符号——符号表要另定，或者全部落到 `opaque`；
 3. `formula` 必须继续限定"只用原子名"，否则模型自创符号；这与 v2–v5 的教训一致；
-4. 下一步定 schema：`atom = {text, fn?, args?}`（可选分解）、`inference = {rule, premises, conclusion}`（不在 Lean 公式里），`formula` 只表达断言之间的 ∧/∨/¬；推理单独校验（premises/conclusion 都是已声明原子）。
+4. **schema 决定（2026-12-01）**：
+
+| 节点 | 字段 | 规则 |
+|:--|:--|:--|
+| `atom` | `text`（必须原句片段）、`fn?`、`args?` | 可选分解；缺 `fn/args` 时退化为 `leaf`（不透明原子） |
+| `inference` | `rule`、`premises`（原子 id 列表）、`conclusion`（原子 id） | **不进 Lean 公式**；单独校验：premises/conclusion 都是已声明原子，`rule` 是 `REFn` 或引理名 |
+| `formula` | 只用原子名与 `∧ ∨ ↔ ¬ ∀ ∃` | 不再用 `→` 表示“因此”；`→` 只用于真正的条件句 |
+
+树的结构：断言层（`formula`，可交给 Lean `#check`）+ 推理层（`inferences`，单独存、单独校验）。
 
 **与 §6.5 规范形式表的关系**：表里"Lean 对照"一列可以直接当 `formula` 的写法；模型认构式、选树形，`formula` 由所选构式机械生成（或由模型给出后用 Lean 验），不需要模型自由发挥语法。
 
