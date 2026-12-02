@@ -48,3 +48,10 @@ M1（`there is/exists a T X`）在上一轮已被两条反例踢掉，本抽样�
 | 类型信息的主要来源 | Lean 一侧（配对后类型显式） |
 
 按 `SURVEY-METHOD.md` §5，这是合法结局：模式被踢光/没有新候选，**不做**比留一条 90% 的规则好。
+
+## 存储（2026-12-03）
+
+切分输出原为 **20.3 GB**（`normalized.tex`、`source_evidence`、`content_blocks`、各种 todo 等）。
+清理后只保留每篇的 **`sentences.jsonl.gz` + `formulas.json.gz`**，合计 **1.3 GB**，放在
+`~/symruns`（仓库外，暂不推送）。要重跑 `scan_symbols.py` 时需先解压这两个文件；
+`~/symall-sur/symbols.jsonl`（586 MB）是全量符号转储，可重算，暂留。
