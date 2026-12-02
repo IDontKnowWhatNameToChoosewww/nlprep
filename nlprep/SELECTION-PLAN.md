@@ -966,6 +966,18 @@ satisfies/classified` 等**断言性动词**时不丢；`model-navigation` 另�
 如 `We now prove/recall the following`、`This completes the proof`、`Remark N`、节标题式短语），
 不能只看 kind + confident。
 
+**决定（2026-12-02，未实现）**：
+
+| 项 | 决定 |
+|:--|:--|
+| `citations` 机械规则 | **删除**。含 `REFn` 的段落一律保留；引用只作为节点属性（`cites`），不再触发丢弃 |
+| `model-navigation` / `model-argument` | 在现有三条件（`kind`、`keep:no`、`confident:yes`）之外，**再加"纯过渡句"白名单**：整段必须匹配 `TRANSITION`——`We (now )?(prove|show|recall|state|give|present|mention|conclude)`、`The following`、`This (section|paper|completes|finishes)`、`Here is`、`Now we`、`First we`、`Next we`、`It remains`、`It suffices`、`Remark/Theorem/Lemma/Corollary/Proposition N`、`Section N`、`Proof.`；并且仍然要求无 `MATHn`、无 `CLAIM` 词 |
+| `heading` | 保留机械规则（致谢/基金/作者信息）；节标题里出现 `Remark`/`Proof` 等不丢 |
+| 默认 | 其余全部保留 |
+
+预期：`citations` 的 19 段全部回到保留（少丢 13 段错），`model-navigation` 由 53 段收到约 20–25 段
+（40 段对、13 段错里的大部分会被白名单挡在外面）。改完需在**同一批 10 篇**上重跑并再人工核对一次。
+
 **待量**：按这个规则丢掉的段落里，有多少其实是正确的图需要的（即每一类的召回损失）。
 人工 100 段（`PROSE-SURVEY.md`）能给出第一个数字；这 77 段可作为第二个人工样本。
 
