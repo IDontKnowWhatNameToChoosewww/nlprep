@@ -1,0 +1,247 @@
+[
+ {
+  "paper": "2305.02963",
+  "sym": "r",
+  "sid": "s128",
+  "order": 57,
+  "text": "For every rational MATH145 in MATH146, there exists a periodic orbit in MATH147 with rotation number MATH148.",
+  "env": "theorem",
+  "shapes": []
+ },
+ {
+  "paper": "1903.05632",
+  "sym": "Z",
+  "sid": "s616",
+  "order": 344,
+  "text": "More precisely, MATH1488 is the submanifold of MATH1489 consisting of arrows with source in the first copy of MATH1490 and target in the second copy of MATH1491.",
+  "env": "proof",
+  "shapes": [
+   "is_a"
+  ]
+ },
+ {
+  "paper": "1511.04761",
+  "sym": "f",
+  "sid": "s5",
+  "order": 5,
+  "text": "By MATH19 is meant the space of all real-valued bounded functions MATH20 endowed with the norm MATH21 which we denote by MATH22 for notational convenience.",
+  "env": "prose",
+  "shapes": [
+   "denote_write"
+  ]
+ },
+ {
+  "paper": "1511.04683",
+  "sym": "x",
+  "sid": "s104",
+  "order": 43,
+  "text": "Set MATH202 where the variables MATH203 and MATH204 are linked by the relation MATH205 so that MATH206.",
+  "env": "prose",
+  "shapes": [
+   "assign",
+   "context_is"
+  ]
+ },
+ {
+  "paper": "1603.08744",
+  "sym": "\\mathbf{r}",
+  "sid": "s439",
+  "order": 216,
+  "text": "By (REF231) and Lemma REF232 we obtain, for each MATH1156, MATH1157 with MATH1158, MATH1159.",
+  "env": "proof",
+  "shapes": []
+ },
+ {
+  "paper": "1509.05755",
+  "sym": "u",
+  "sid": "s405",
+  "order": 125,
+  "text": "Since MATH808 in MATH809, it follows that MATH810 is invertible in MATH811.",
+  "env": "proof",
+  "shapes": []
+ },
+ {
+  "paper": "1902.01103",
+  "sym": "\\mathbb{C}",
+  "sid": "s4",
+  "order": 1,
+  "text": "This is a MATH8 version of the result of Bourgain-Dyatlov REF5, and uses the decay of exponential sums based on Bourgain-Gamburd sum-product estimate on MATH9.",
+  "env": "prose",
+  "shapes": [
+   "is_a"
+  ]
+ },
+ {
+  "paper": "1608.08712",
+  "sym": "t_j",
+  "sid": "s279",
+  "order": 76,
+  "text": "On the other hand, comparing the formulas REF249 for MATH578 and REF250 for MATH579 with REF251 for MATH580, we have (recalling that they depend on parameters MATH581, MATH582 and MATH583) MATH584.",
+  "env": "proof",
+  "shapes": []
+ },
+ {
+  "paper": "2106.11289",
+  "sym": "n",
+  "sid": "s233",
+  "order": 126,
+  "text": "Note that MATH434, MATH435, and MATH436 for all MATH437 are sorts of MATH438.",
+  "env": "prose",
+  "shapes": []
+ },
+ {
+  "paper": "1711.01822",
+  "sym": "\\mathcal{G}",
+  "sid": "s233",
+  "order": 38,
+  "text": "We have following estimates for MATH426 and MATH427 at MATH428: MATH429.",
+  "env": "lemma",
+  "shapes": []
+ },
+ {
+  "paper": "2101.03846",
+  "sym": "H_3",
+  "sid": "s365",
+  "order": 263,
+  "text": "We list below the precise values of the constants, which are important in this case, since we will need to sum up the identities for MATH1080 in the subspaces MATH1081, in order to obtain an estimate on the full space MATH1082.",
+  "env": "proof",
+  "shapes": []
+ },
+ {
+  "paper": "2401.00279",
+  "sym": "B_R",
+  "sid": "s252",
+  "order": 77,
+  "text": "Hence for any MATH571 the sequence MATH572 is uniformly bounded on MATH573 for any MATH574.",
+  "env": "proof",
+  "shapes": []
+ },
+ {
+  "paper": "1706.09595",
+  "sym": "\\mathbf{W}_{t}",
+  "sid": "s226",
+  "order": 120,
+  "text": "If MATH652 is conjugate to MATH653 then arguments analogous as in the previous computation show that there exists MATH654 such that the map MATH655 induces an automorphism of the group MATH656 satisfying MATH657 and MATH658, hence the result.",
+  "env": "proof",
+  "shapes": []
+ },
+ {
+  "paper": "1903.06644",
+  "sym": "y",
+  "sid": "s97",
+  "order": 53,
+  "text": "We have that MATH185 touches MATH186 from below at MATH187, with MATH188 and MATH189.",
+  "env": "proof",
+  "shapes": []
+ },
+ {
+  "paper": "2002.01062",
+  "sym": "g_i",
+  "sid": "s278",
+  "order": 194,
+  "text": "Let MATH897 denote the genus of MATH898.",
+  "env": "proof",
+  "shapes": [
+   "denote_write",
+   "let_be"
+  ]
+ },
+ {
+  "paper": "2007.06025",
+  "sym": "\\alpha_2",
+  "sid": "s715",
+  "order": 553,
+  "text": "Choose MATH1897 so that (REF270) is satisfied for these values of MATH1898 and MATH1899.",
+  "env": "prose",
+  "shapes": [
+   "let_be"
+  ]
+ },
+ {
+  "paper": "2105.03967",
+  "sym": "\\mathcal{P}_{NM}",
+  "sid": "s314",
+  "order": 260,
+  "text": "2. Given MATH820, suppose that MATH821 is MATH822-reflexive and has the CAP, and that MATH823 is MATH824-Schur, then MATH825.",
+  "env": "proposition",
+  "shapes": [
+   "let_be"
+  ]
+ },
+ {
+  "paper": "1508.03205",
+  "sym": "V^+",
+  "sid": "s171",
+  "order": 53,
+  "text": "Denote by MATH169 the dual space of MATH170.",
+  "env": "prose",
+  "shapes": [
+   "denote_write"
+  ]
+ },
+ {
+  "paper": "1608.05627",
+  "sym": "\\mathcal{C}_d",
+  "sid": "s108",
+  "order": 44,
+  "text": "Let MATH122 be the (possibly empty) codimension one subvariety of special cubic fourfolds of discriminant MATH123.",
+  "env": "prose",
+  "shapes": [
+   "let_be"
+  ]
+ },
+ {
+  "paper": "1801.00872",
+  "sym": "e_i",
+  "sid": "s302",
+  "order": 253,
+  "text": "Let us denote by MATH835 the restriction map MATH836.",
+  "env": "prose",
+  "shapes": [
+   "denote_write",
+   "let_be"
+  ]
+ },
+ {
+  "paper": "2207.12145",
+  "sym": "\\mathbb{C}",
+  "sid": "s8",
+  "order": 7,
+  "text": "For any even integer MATH9, we recall that MATH10 is the space of cusp forms of weight MATH11 and level MATH12, where MATH13 is the upper half plane of MATH14.",
+  "env": "prose",
+  "shapes": [
+   "context_is",
+   "is_a"
+  ]
+ },
+ {
+  "paper": "2405.15466",
+  "sym": "q",
+  "sid": "s318",
+  "order": 266,
+  "text": "We denote by MATH794 (resp. MATH795) the index between MATH796 and MATH797 (resp. MATH798) and define the following object in MATH799 MATH800.",
+  "env": "prose",
+  "shapes": [
+   "denote_write",
+   "call_define"
+  ]
+ },
+ {
+  "paper": "1610.09765",
+  "sym": "J",
+  "sid": "s226",
+  "order": 23,
+  "text": "Moreover, MATH403 admits an orthogonal decomposition into direct sum of the eigenspaces of the operator MATH404, that is, MATH405.",
+  "env": "prose",
+  "shapes": []
+ },
+ {
+  "paper": "1901.10886",
+  "sym": "n^2",
+  "sid": "s435",
+  "order": 110,
+  "text": "In this case some of the coefficients (namely, the coefficients of MATH905, MATH906 and of MATH907) are negative.",
+  "env": "proof",
+  "shapes": []
+ }
+]
