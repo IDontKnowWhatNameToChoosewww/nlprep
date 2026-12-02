@@ -871,7 +871,7 @@ gted 目前没有形式化数据，所以现在只有第二行适用。
 代价：命题句与正文候选句约 6.7 万句全要问一次；已有的 9,498 段段落答案与角色答案作废；
 要人工标一批才能报准确率。**实现之前，`selection.py` 仍按现在的段落题与角色题工作。**
 
-## 6.8 正文段落改为"确定才丢，不确定就留"（2026-12-02 定，**未实现**）
+## 6.8 正文段落改为"确定才丢，不确定就留"（2026-12-02 定，**已实现**）
 
 **目的变了**：正文段落不再是"选出要保留的"，而是**为依赖图提供节点**——后面要从这些节点里找出
 和命题、和别的段落有逻辑关系的那些（`TREE-PLAN.md` §6.7 的上下文）。所以衡量的是**段落召回率**：
@@ -908,6 +908,16 @@ gted 目前没有形式化数据，所以现在只有第二行适用。
 **和原来的段落题的关系**：原来 `keep: yes` 才写进 `selection_prose.jsonl`；改后是"不在丢弃名单里就保留"。
 原来的 9,498 段答案里，`kind`、`keep` 仍可用作节点属性，但因为没有 `confident` 字段，
 **模型那两类的丢弃要按新题面重问**。
+
+**实现（2026-12-02）**：
+
+| 项 | 落在哪 |
+|:--|:--|
+| 机械丢弃 | `selection.py` 的 `mechanical_drop()`：`heading`（节标题含 Acknowledgments/Funding/Author/Thanks）、`outline`（`The paper is organized…`/`In Section REFn we…`/`The rest of this paper`，且无公式、无定义标记）、`citations`（有 `REFn`、无 `MATHn`、无定义标记、无 theorem/lemma/proposition/corollary/definition 字样） |
+| 模型丢弃 | 必须 `kind ∈ {navigation, argument}` **且** `keep: no` **且** `confident: yes`；`ask_select.py` 的段落题改为三字段，旧的两字段答案缺 `confident`，一律按"不确定"保留 |
+| 保留的段落 | 写 `selection_prose.jsonl`，每条带 `origin: prose`、`node: prose:<unit>`、`kind/keep/confident`（可为 null）、`sids`、`section` |
+| 丢掉的段落 | 写 `selection_prose_dropped.jsonl`，带 `dropped_by`（`heading/outline/citations/model-navigation/model-argument`） |
+| 验证 | quasimap 的 120 个未被碰过的段落：**111 保留、9 丢**（全部 `citations`）；`probe_select` **42/42**、`run_all` **30/30** |
 
 **待量**：按这个规则丢掉的段落里，有多少其实是正确的图需要的（即每一类的召回损失）。
 人工 100 段（`PROSE-SURVEY.md`）能给出第一个数字。

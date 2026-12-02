@@ -161,7 +161,9 @@ def prompt_for(items, by_sid, by_unit):
     lines = [PROMPTS[items[0]["kind"]], ""]
     if items[0]["kind"] == "paragraph":
         lines.append('Answer as JSON: {"answers":[{"id":"<id>","kind":"<kind>",'
-                     '"keep":"<yes|no|abstain>"}]}. Use only the listed values.')
+                     '"keep":"<yes|no>","confident":"<yes|no>"}]}. Use only the '
+                     'listed values. confident=yes only when the evidence makes '
+                     'the drop certain.')
     else:
         lines.append('Answer as JSON: {"answers":[{"id":"<id>","answer":"<option>"}]}. '
                      "Use only the listed options, and abstain when unsure.")
@@ -249,11 +251,12 @@ def main(argv=None):
             if block[0]["kind"] == "paragraph":
                 k = str(ans.get("kind") or "").strip()
                 kp = str(ans.get("keep") or "").strip()
+                cf = str(ans.get("confident") or "").strip()
                 if (ident in want
                         and k in ("definition", "assertion", "setup",
                                   "argument", "navigation", "other")
-                        and kp in ("yes", "no")):
-                    out[ident] = {"kind": k, "keep": kp}
+                        and kp in ("yes", "no") and cf in ("yes", "no")):
+                    out[ident] = {"kind": k, "keep": kp, "confident": cf}
                 continue
             option = str(ans.get("answer") or "").strip()
             if ident in want and option in want[ident] and option != "abstain":

@@ -54,6 +54,34 @@ PARAGRAPH_KINDS = ("definition", "assertion", "setup", "argument",
                    "navigation", "other")
 PARAGRAPH_KEEP = ("yes", "no", "abstain")
 PARAGRAPH_Q = "What kind of paragraph is this, and is it needed?"
+
+DEF_MARK = re.compile(
+    r"\b(we (denote|say|call|write|set|define|use the notation)|is called|"
+    r"are called|let [^.]{0,40} be)\b", re.I)
+OUTLINE = re.compile(
+    r"^\s*(the paper is organized as follows|the paper is structured|"
+    r"the rest of this (paper|article)|in section\s+(?:ref\d+|\d+)\s+we|"
+    r"in the next section)", re.I)
+HEADING_DROP = re.compile(r"acknowledg|funding|author|thanks", re.I)
+
+
+def mechanical_drop(ss):
+    """Return a dropped_by value when a paragraph can certainly be dropped."""
+    text = " ".join((x.get("text") or "") for x in ss)
+    low = text.lower()
+    section = (ss[0].get("section") or "")
+    if HEADING_DROP.search(section):
+        return "heading"
+    has_math = bool(re.search(r"\b(?:MATH|REF)\d+", text))
+    has_def = bool(DEF_MARK.search(low))
+    if not has_math and not has_def and OUTLINE.search(low):
+        return "outline"
+    if (not has_def and "REF" in text and "MATH" not in text
+            and not re.search(r"\b(theorem|lemma|proposition|corollary|"
+                              r"definition|claim)\b", low)):
+        return "citations"
+    return None
+
 LEDGER_KINDS = ("select:no-purpose", "select:role-pending",
                 "select:ref-unresolved", "select:paper-pending",
                 "select:self-enclosed", "select:llm-pending",
@@ -213,7 +241,7 @@ def select(out, paper, answers=None):
             "unresolved_refs": 0, "cites": 0, "footnotes": 0,
             "pending_blocks": 0, "questions": {}, "skipped": None,
             "prose_candidates": 0, "prose_pending": 0,
-            "prose_kept": 0}
+            "prose_kept": 0, "prose_dropped": 0}
 
     whole_pending = any(b.get("kind") == "tex_execution"
                         and b.get("status") == "pending" for b in blocks)
@@ -576,6 +604,7 @@ def select(out, paper, answers=None):
         if (s.get("env") or "").lower() in ("prose", "item"):
             para_units.setdefault(s.get("unit") or "", []).append(s)
     prose = []
+    dropped = []
     for unit, ss in para_units.items():
         if any(x["sid"] in touched for x in ss):
             continue
@@ -585,53 +614,72 @@ def select(out, paper, answers=None):
         text = " ".join(x.get("text") or "" for x in ss)
         ident = qid("paragraph", paper, unit, None, PARAGRAPH_Q, text[:400])
         meta["prose_candidates"] += 1
-        ans = answers.get(ident)
-        ok = (isinstance(ans, dict) and ans.get("kind") in PARAGRAPH_KINDS
-              and ans.get("keep") in ("yes", "no"))
-        if ok:
-            kind, keep = ans["kind"], ans["keep"]
-            if keep == "yes":
-                prose.append({"paper": paper, "unit": unit, "kind": kind,
-                              "keep": keep, "sids": [x["sid"] for x in ss],
-                              "section": ss[0].get("section") or "",
-                              "by": "model"})
-                meta["prose_kept"] += 1
-                if kind in ("definition", "setup"):
-                    pscope = list(ss[0].get("section_scope") or [])
-                    for p in props.values():
-                        if not prefix(pscope, p.get("section_scope") or []):
-                            continue
-                        if any(c.get("sid") == ss[0]["sid"]
-                               for c in p["context_candidates"]):
-                            continue
-                        p["context_candidates"].append(
-                            {"sid": ss[0]["sid"], "why": "paragraph-%s" % kind,
-                             "by": "model"})
-                        ans2, _ = _question(
-                            "context", paper, p["id"], ss[0]["sid"],
-                            "Does understanding this statement need that sentence?",
-                            CONTEXT_OPTIONS,
-                            {"proposition": [x["sid"] for x in p["sentences"]],
-                             "candidate": ss[0]["sid"],
-                             "why": "paragraph-%s" % kind},
-                            answers, questions)
-                        if ans2 == "need":
-                            p["context"].append({"sid": ss[0]["sid"],
-                                                 "why": "paragraph-%s" % kind,
-                                                 "by": "model"})
-                            meta["context_needed"] += 1
+        mech = mechanical_drop(ss)
+        if mech:
+            dropped.append({"paper": paper, "unit": unit, "dropped_by": mech,
+                            "sids": [x["sid"] for x in ss],
+                            "section": ss[0].get("section") or ""})
+            meta["prose_dropped"] += 1
             continue
-        if not any(q["id"] == ident for q in questions):
+        ans = answers.get(ident)
+        kind = keep = confident = None
+        if isinstance(ans, dict) and ans.get("kind") in PARAGRAPH_KINDS:
+            kind = ans["kind"]
+            keep = ans.get("keep") if ans.get("keep") in ("yes", "no") else None
+            confident = ans.get("confident") if ans.get("confident") in (
+                "yes", "no") else None
+        # uncertain paragraphs stay: drop only when the model is confident
+        if (kind in ("navigation", "argument") and keep == "no"
+                and confident == "yes"):
+            dropped.append({"paper": paper, "unit": unit,
+                            "dropped_by": "model-%s" % kind,
+                            "sids": [x["sid"] for x in ss],
+                            "section": ss[0].get("section") or ""})
+            meta["prose_dropped"] += 1
+            continue
+        prose.append({"paper": paper, "unit": unit, "origin": "prose",
+                      "node": "prose:" + unit, "kind": kind,
+                      "keep": keep, "confident": confident,
+                      "sids": [x["sid"] for x in ss],
+                      "section": ss[0].get("section") or "",
+                      "by": "model" if kind else None})
+        meta["prose_kept"] += 1
+        if kind in ("definition", "setup"):
+            pscope = list(ss[0].get("section_scope") or [])
+            for p in props.values():
+                if not prefix(pscope, p.get("section_scope") or []):
+                    continue
+                if any(c.get("sid") == ss[0]["sid"]
+                       for c in p["context_candidates"]):
+                    continue
+                p["context_candidates"].append(
+                    {"sid": ss[0]["sid"], "why": "paragraph-%s" % kind,
+                     "by": "model"})
+                ans2, _ = _question(
+                    "context", paper, p["id"], ss[0]["sid"],
+                    "Does understanding this statement need that sentence?",
+                    CONTEXT_OPTIONS,
+                    {"proposition": [x["sid"] for x in p["sentences"]],
+                     "candidate": ss[0]["sid"],
+                     "why": "paragraph-%s" % kind},
+                    answers, questions)
+                if ans2 == "need":
+                    p["context"].append({"sid": ss[0]["sid"],
+                                         "why": "paragraph-%s" % kind,
+                                         "by": "model"})
+                    meta["context_needed"] += 1
+        if not kind and not any(q["id"] == ident for q in questions):
             meta["prose_pending"] += 1
             questions.append({"id": ident, "kind": "paragraph", "paper": paper,
                               "unit": unit, "sid": None, "question": PARAGRAPH_Q,
                               "options": list(PARAGRAPH_KINDS) + ["yes", "no",
-                                                                "abstain"],
+                                                                 "abstain"],
                               "evidence": {"sids": [x["sid"] for x in ss],
                                            "section": ss[0].get("section") or "",
                                            "n_sentences": len(ss)},
                               "answer": None})
     meta["prose"] = prose
+    meta["prose_dropped_list"] = dropped
     if meta["prose_pending"]:
         issues["select:paragraph-pending"].append(
             {"paper": paper, "questions": meta["prose_pending"]})
@@ -722,9 +770,14 @@ def main(argv=None):
               encoding="utf-8") as fh:
         json.dump({"items": questions}, fh, ensure_ascii=False, indent=1)
     prose = meta.pop("prose", [])
+    dropped = meta.pop("prose_dropped_list", [])
     with open(os.path.join(out, "selection_prose.jsonl"), "w",
               encoding="utf-8") as fh:
         for rec in prose:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    with open(os.path.join(out, "selection_prose_dropped.jsonl"), "w",
+              encoding="utf-8") as fh:
+        for rec in dropped:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
     meta["ledger"] = {k: len(v) for k, v in issues.items()}
     meta["llm_pending"] = len(questions)
