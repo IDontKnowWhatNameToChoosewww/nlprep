@@ -1,0 +1,521 @@
+{
+ "M1_there_exists": {
+  "total": 1660,
+  "sample": [
+   {
+    "paper": "2005.02821",
+    "sid": "s419",
+    "sym": "MATH1225",
+    "phrase": "canonical injective",
+    "text": "Recall that if MATH1219 is a closed subgroup of MATH1220 and MATH1221 and MATH1222 are the left regular representations of MATH1223 and MATH1224 respectively, then there is a canonical injective MATH1225-homomorphism MATH1226 given by MATH1227, for MATH1228 (REF115)."
+   },
+   {
+    "paper": "2008.02221",
+    "sid": "s835",
+    "sym": "MATH2771",
+    "phrase": "compact strong deformation retract",
+    "text": "As MATH2770 is a smooth affine curve, there exists a compact strong deformation retract MATH2771 such that MATH2772 is a bouquet where each MATH2773 is homeomorphic to a circle."
+   },
+   {
+    "paper": "2502.03028",
+    "sid": "s444",
+    "sym": "MATH625",
+    "phrase": "confluence",
+    "text": "A branching MATH624 is said to be confluent if there exists a confluence MATH625 such that MATH626: REF17 We say that MATH627 is confluent if every branching is confluent."
+   },
+   {
+    "paper": "2105.02998",
+    "sid": "s92",
+    "sym": "MATH134",
+    "phrase": "smooth toroidal compactification of",
+    "text": "There exists a smooth toroidal compactification of MATH134 over MATH135 that we denote by MATH136, with the boundary MATH137 being a normal-crossings divisor (see REF45, or REF46)."
+   },
+   {
+    "paper": "1809.03803",
+    "sid": "s83",
+    "sym": "MATH200",
+    "phrase": "function",
+    "text": "In particular, for every MATH199, there exists a function MATH200 such that MATH201 for MATH202-almost every MATH203, and in MATH204."
+   },
+   {
+    "paper": "1808.01468",
+    "sid": "s209",
+    "sym": "MATH770",
+    "phrase": "directed path in",
+    "text": "We know from REF132 that for each MATH769, there exists a directed path in MATH770 from MATH771 to MATH772."
+   },
+   {
+    "paper": "2103.00377",
+    "sid": "s386",
+    "sym": "MATH1092",
+    "phrase": "iBAW-bijection for",
+    "text": "Thus if the block MATH1091 is BAW-good, then there exists an iBAW-bijection for MATH1092."
+   },
+   {
+    "paper": "1905.12404",
+    "sid": "s1173",
+    "sym": "MATH3129",
+    "phrase": "open nonempty subset",
+    "text": "Therefore, there exists an open nonempty subset MATH3129 consisting on points MATH3130 whose preimage MATH3131 is a single point."
+   },
+   {
+    "paper": "1804.07696",
+    "sid": "s139",
+    "sym": "MATH342",
+    "phrase": "sequence of positive real numbers",
+    "text": "If there exists a sequence of positive real numbers MATH342 so that MATH343, then MATH344 satisfies a central limit theorem."
+   },
+   {
+    "paper": "2105.02998",
+    "sid": "s455",
+    "sym": "MATH1208",
+    "phrase": "generically ordinary",
+    "text": "By the main result of this paper, there exists a generically ordinary MATH1208 that satisfies MATH1209 for every Hecke operator MATH1210."
+   },
+   {
+    "paper": "1901.04848",
+    "sid": "s344",
+    "sym": "MATH882",
+    "phrase": "isomorphism",
+    "text": "As in REF102, one can show that there is an isomorphism MATH882 with a commutative diagram MATH883."
+   },
+   {
+    "paper": "1801.01389",
+    "sid": "s341",
+    "sym": "MATH782",
+    "phrase": "constant",
+    "text": "We claim that, for every MATH781, there exists a constant MATH782 with MATH783 for all MATH784."
+   },
+   {
+    "paper": "1907.09403",
+    "sid": "s515",
+    "sym": "MATH1280",
+    "phrase": "dimensional constant",
+    "text": "Under the assumptions of Proposition REF276, there exists a dimensional constant MATH1280 such that MATH1281."
+   },
+   {
+    "paper": "1511.02418",
+    "sid": "s1305",
+    "sym": "MATH3308",
+    "phrase": "isomorphism",
+    "text": "Then MATH3305 and MATH3306 have isomorphic MATH3307-torsion; from REF279 one deduces that there is an isomorphism MATH3308 compatible with extra structures, if MATH3309 was chosen large enough; moreover, one can assume that this isomorphism reduces to the given one MATH3310 on MATH3311-torsion (say, MATH3312 is even)."
+   },
+   {
+    "paper": "1508.02032",
+    "sid": "s285",
+    "sym": "MATH487",
+    "phrase": "sequence",
+    "text": "If MATH486 then there exists a sequence MATH487 such that MATH488 in MATH489 and MATH490 in MATH491."
+   },
+   {
+    "paper": "1703.07443",
+    "sid": "s402",
+    "sym": "MATH1030",
+    "phrase": "path of smooth developing maps",
+    "text": "Given a smooth path of representations MATH1028, parametrized by MATH1029, there exists a path of smooth developing maps MATH1030 which is MATH1031-equivariant for each MATH1032 and which varies smoothly with respect to MATH1033."
+   },
+   {
+    "paper": "1509.07711",
+    "sid": "s716",
+    "sym": "MATH1678",
+    "phrase": "constant",
+    "text": "There is a constant MATH1678 such that for MATH1679 MATH1680."
+   },
+   {
+    "paper": "2103.00377",
+    "sid": "s396",
+    "sym": "MATH1119",
+    "phrase": "blockwise",
+    "text": "(ii) There exists a blockwise MATH1119-equivariant bijection MATH1120."
+   },
+   {
+    "paper": "1707.02643",
+    "sid": "s1536",
+    "sym": "MATH3664",
+    "phrase": "constant",
+    "text": "For any constants MATH3663, there exists a constant MATH3664 such that the following holds."
+   },
+   {
+    "paper": "1806.10385",
+    "sid": "s74",
+    "sym": "MATH158",
+    "phrase": "family",
+    "text": "Regarding the second statement, since the Menger property is preserved by continuous images and MATH155 is homeomorphic to a MATH156-subset of MATH157, there exists a family MATH158 of compact subsets of MATH159 such that MATH160 and MATH161."
+   },
+   {
+    "paper": "2305.02246",
+    "sid": "s1620",
+    "sym": "MATH4819",
+    "phrase": "strict subvariety",
+    "text": "Then there exists MATH4815 Zariski-closed, MATH4816, and an integer MATH4817, such that for all MATH4818, there exists a strict subvariety MATH4819 with MATH4820 and such that MATH4821."
+   },
+   {
+    "paper": "1709.09637",
+    "sid": "s417",
+    "sym": "MATH1289",
+    "phrase": "absolute constant",
+    "text": "There exists an absolute constant MATH1289 such that MATH1290 has no zero MATH1291 in the region MATH1292."
+   },
+   {
+    "paper": "1912.05938",
+    "sid": "s1041",
+    "sym": "MATH1977",
+    "phrase": "isomorphism of manifolds",
+    "text": "By Theorem REF410, there is an isomorphism of manifolds MATH1977."
+   },
+   {
+    "paper": "2111.12660",
+    "sid": "s216",
+    "sym": "MATH510",
+    "phrase": "positive real number",
+    "text": "There is a positive real number MATH510 so we have the following: Take MATH511 and MATH512 to be positive integers, and suppose we have a squarefree integer polynomial MATH513 with factorization MATH514 over MATH515, so the MATH516 are all distinct."
+   }
+  ]
+ },
+ "M2_let_denote_any": {
+  "total": 340,
+  "sample": [
+   {
+    "paper": "2203.13885",
+    "sid": "s631",
+    "sym": "MATH1094",
+    "phrase": "induced functor MATH",
+    "text": "For MATH1092 a DG category and MATH1093 a compact object, we let MATH1094 denote the induced functor MATH1095."
+   },
+   {
+    "paper": "1808.01468",
+    "sid": "s91",
+    "sym": "MATH413",
+    "phrase": "translation in MATH",
+    "text": "For each MATH412, let MATH413 denote the translation in MATH414 by MATH415 (see REF102); for MATH416, we have MATH417."
+   },
+   {
+    "paper": "2108.12785",
+    "sid": "s337",
+    "sym": "MATH943",
+    "phrase": "Harder-Narasimhan filtration",
+    "text": "If MATH942 is a BC, we let MATH943 denote the Harder-Narasimhan filtration, and we set MATH944."
+   },
+   {
+    "paper": "2310.05756",
+    "sid": "s363",
+    "sym": "MATH775",
+    "phrase": "support of the boundary of the",
+    "text": "In this section we will assume that space MATH774 is equipped with finite cubical decomposition and let MATH775 denote the support of the boundary of the cubical complex defined by (REF147)."
+   },
+   {
+    "paper": "2105.02998",
+    "sid": "s258",
+    "sym": "MATH627",
+    "phrase": "one-dimensional subspace",
+    "text": "Let MATH626 denote an ordinary point, and let MATH627 denote a one-dimensional subspace."
+   },
+   {
+    "paper": "2310.05756",
+    "sid": "s621",
+    "sym": "MATH1470",
+    "phrase": "function from Lemma REF",
+    "text": "Let MATH1470 denote the function from Lemma REF214."
+   },
+   {
+    "paper": "1809.03803",
+    "sid": "s145",
+    "sym": "MATH316",
+    "phrase": "set of all prime numbers",
+    "text": "Let MATH316 denote the set of all prime numbers."
+   },
+   {
+    "paper": "2203.13885",
+    "sid": "s650",
+    "sym": "MATH1119",
+    "phrase": "subcategory generated under colimits by objects",
+    "text": "Let MATH1119 denote the subcategory generated under colimits by objects of the form MATH1120 for MATH1121."
+   },
+   {
+    "paper": "2404.14628",
+    "sid": "s124",
+    "sym": "MATH255",
+    "phrase": "MATH",
+    "text": "Let MATH255 denote the MATH256-adic valuation function, let MATH257, and let MATH258, with MATH259."
+   },
+   {
+    "paper": "2401.04000",
+    "sid": "s336",
+    "sym": "MATH593",
+    "phrase": "set of bijections from MATH",
+    "text": "Let MATH593 denote the set of bijections from MATH594 to MATH595."
+   },
+   {
+    "paper": "1706.03645",
+    "sid": "s161",
+    "sym": "MATH382",
+    "phrase": "category of polynomial representations of MATH",
+    "text": "Let MATH382 denote the category of polynomial representations of MATH383, where a representation of MATH384 is polynomial if it appears as a direct summand of an arbitrary direct sum of tensor powers of the standard representation MATH385."
+   },
+   {
+    "paper": "1709.09637",
+    "sid": "s75",
+    "sym": "MATH210",
+    "phrase": "set of cuspidal automorphic representations MATH",
+    "text": "For each MATH209, we let MATH210 denote the set of cuspidal automorphic representations MATH211 of MATH212 associated to the fields MATH213 and the representation MATH214."
+   },
+   {
+    "paper": "1801.01389",
+    "sid": "s272",
+    "sym": "MATH622",
+    "phrase": "solution of REF",
+    "text": "Fix MATH621 and let MATH622 denote the solution of REF202."
+   },
+   {
+    "paper": "2005.02821",
+    "sid": "s313",
+    "sym": "MATH945",
+    "phrase": "projection onto MATH",
+    "text": "Thus, if we let MATH945 denote the projection onto MATH946, then MATH947 and MATH948 satisfies MATH949."
+   },
+   {
+    "paper": "2011.07716",
+    "sid": "s156",
+    "sym": "MATH490",
+    "phrase": "regular representation of MATH",
+    "text": "Let MATH490 denote the regular representation of MATH491, and write MATH492 for the projective space MATH493 of MATH494 regarded as a variety over MATH495."
+   },
+   {
+    "paper": "2203.13885",
+    "sid": "s231",
+    "sym": "MATH363",
+    "phrase": "full subcategory of objects MATH",
+    "text": "Let MATH363 denote the full subcategory of objects MATH364 such that MATH365 is compact."
+   },
+   {
+    "paper": "2011.07716",
+    "sid": "s295",
+    "sym": "MATH953",
+    "phrase": "quotient map",
+    "text": "Let MATH953 denote the quotient map."
+   },
+   {
+    "paper": "2010.02884",
+    "sid": "s605",
+    "sym": "MATH1417",
+    "phrase": "class of MATH",
+    "text": "Assume that MATH1416 is compact, and let MATH1417 denote the class of MATH1418 in MATH1419."
+   },
+   {
+    "paper": "2105.02998",
+    "sid": "s250",
+    "sym": "MATH595",
+    "phrase": "reduced generically ordinary curve",
+    "text": "Now, let MATH595 denote a reduced generically ordinary curve, and let MATH596 be the intersection of MATH597 with the ordinary locus of MATH598."
+   },
+   {
+    "paper": "2105.02998",
+    "sid": "s42",
+    "sym": "MATH56",
+    "phrase": "divisor over MATH",
+    "text": "Let MATH56 denote a divisor over MATH57."
+   },
+   {
+    "paper": "1904.09434",
+    "sid": "s215",
+    "sym": "MATH467",
+    "phrase": "natural holomorphic motion",
+    "text": "Let MATH467 denote the natural holomorphic motion, wherever it is defined."
+   },
+   {
+    "paper": "2209.02607",
+    "sid": "s763",
+    "sym": "MATH1748",
+    "phrase": "substructure of MATH",
+    "text": "Let MATH1748 denote the substructure of MATH1749 whose domain is MATH1750 with the new constant MATH1751 interpreted as MATH1752."
+   },
+   {
+    "paper": "1904.09434",
+    "sid": "s278",
+    "sym": "MATH625",
+    "phrase": "Lyapunov exponent of MATH",
+    "text": "Let MATH625 denote the Lyapunov exponent of MATH626 at MATH627."
+   },
+   {
+    "paper": "2310.05756",
+    "sid": "s323",
+    "sym": "MATH648",
+    "phrase": "component of MATH",
+    "text": "Let MATH648 denote the component of MATH649 containing MATH650."
+   }
+  ]
+ },
+ "M3_some": {
+  "total": 622,
+  "sample": [
+   {
+    "paper": "1810.03672",
+    "sid": "s517",
+    "sym": "MATH978",
+    "phrase": "constant",
+    "text": "Since it has the same exponent MATH974 for MATH975, the exponent matrix has the row MATH976, and since exponents are coefficients, this means that MATH977 for some constant MATH978."
+   },
+   {
+    "paper": "0708.2512",
+    "sid": "s144",
+    "sym": "MATH349",
+    "phrase": "connected components of the inverse image",
+    "text": "For MATH347 with MATH348, some connected components of the inverse image MATH349 may have dimension greater than or equal to MATH350."
+   },
+   {
+    "paper": "1410.4511",
+    "sid": "s912",
+    "sym": "MATH2789",
+    "phrase": "rational curve",
+    "text": "By Theorem REF170, MATH2788 is generated by some rational curve MATH2789."
+   },
+   {
+    "paper": "2001.07080",
+    "sid": "s240",
+    "sym": "MATH490",
+    "phrase": "locally compact abelian group",
+    "text": "2. MATH489 for some locally compact abelian group MATH490."
+   },
+   {
+    "paper": "1410.4511",
+    "sid": "s150",
+    "sym": "MATH423",
+    "phrase": "nef and big",
+    "text": "Since MATH422 for some nef and big MATH423-Cartier divisor MATH424, by [REF34, 3.3], there is an ample MATH425-divisor MATH426 such that MATH427 is nef and big and MATH428."
+   },
+   {
+    "paper": "1901.04848",
+    "sid": "s13",
+    "sym": "MATH28",
+    "phrase": "coarse geometric and topological invariants of",
+    "text": "We also classified precisely for which Mukai vectors MATH26 (or equivalently Chern character) the moduli space MATH27 is nonempty, and we studied some coarse geometric and topological invariants of MATH28 (refer again to REF10 for a brief recap of these results)."
+   },
+   {
+    "paper": "2105.02998",
+    "sid": "s252",
+    "sym": "MATH605",
+    "phrase": "branch of the completion of",
+    "text": "We make the following observation that will be used below: Let MATH604 denote a Hecke operator which doesn't factor through Frobenius, and suppose the Serre-Tate coordinates of some branch of the completion of MATH605 at an ordinary point are MATH606, where none of the MATH607 are MATH608th powers."
+   },
+   {
+    "paper": "2502.03028",
+    "sid": "s1201",
+    "sym": "MATH2393",
+    "phrase": "context",
+    "text": "Denote by MATH2388 the local picture of the rewriting step MATH2389; that is, MATH2390 for MATH2391 and MATH2392 for some context MATH2393."
+   },
+   {
+    "paper": "1902.05321",
+    "sid": "s306",
+    "sym": "MATH692",
+    "phrase": "necessary conditions for a knot",
+    "text": "We start with some necessary conditions for a knot MATH692 to bound a MATH693-homotopy ribbon disc, some of which were touched on in REF123."
+   },
+   {
+    "paper": "1907.09403",
+    "sid": "s266",
+    "sym": "MATH564",
+    "phrase": "point",
+    "text": "As a consequence, by MATH562-homogeneity, MATH563 for some point MATH564."
+   },
+   {
+    "paper": "1509.07711",
+    "sid": "s37",
+    "sym": "MATH65",
+    "phrase": "transversal",
+    "text": "Let MATH59 be any flow box of MATH60 outside the singularities and denote by MATH61 the plaques of MATH62 in MATH63 parametrized by MATH64 in some transversal MATH65 of MATH66."
+   },
+   {
+    "paper": "1703.07443",
+    "sid": "s326",
+    "sym": "MATH797",
+    "phrase": "large",
+    "text": "Since MATH793 is a Zariski closed subset of MATH794, (thus an affine real algebraic group,) MATH795 is an affine real algebraic variety (namely, a Zariski closed subset of MATH796 for some large MATH797)."
+   },
+   {
+    "paper": "1309.3267",
+    "sid": "s50",
+    "sym": "MATH120",
+    "phrase": "tile",
+    "text": "In particular, call a tiling regular if it has the form MATH119 for some tile MATH120 and lattice MATH121, and hexagonal if each tile borders exactly 6 other tiles."
+   },
+   {
+    "paper": "1707.02643",
+    "sid": "s1663",
+    "sym": "MATH3955",
+    "phrase": "constants",
+    "text": "If MATH3949, then by Corollary REF513 (applied with MATH3950 in place of MATH3951), there exists a MATH3952-star MATH3953 such that MATH3954 for some constants MATH3955."
+   },
+   {
+    "paper": "1903.09490",
+    "sid": "s146",
+    "sym": "MATH327",
+    "phrase": "formal isomorphism",
+    "text": "Similarly, a formal isomorphism of Cartan bundles MATH325 is of the form MATH326 for some formal isomorphism MATH327."
+   },
+   {
+    "paper": "1809.03803",
+    "sid": "s639",
+    "sym": "MATH1501",
+    "phrase": "integers",
+    "text": "If MATH1498 is the coefficient of MATH1499 in the polynomial MATH1500, then also REF447 holds for some integers MATH1501 and MATH1502."
+   },
+   {
+    "paper": "2004.00523",
+    "sid": "s12",
+    "sym": "MATH26",
+    "phrase": "twisted gluing data",
+    "text": "Glue these toric varieties together along toric divisors, possibly modified with some twisted gluing data MATH26, to obtain a projective scheme MATH27."
+   },
+   {
+    "paper": "1410.4511",
+    "sid": "s577",
+    "sym": "MATH1809",
+    "phrase": "rational curve",
+    "text": "By Theorem REF104, MATH1808 is generated by some rational curve MATH1809 which is contracted over MATH1810."
+   },
+   {
+    "paper": "1511.02418",
+    "sid": "s1672",
+    "sym": "MATH4292",
+    "phrase": "such",
+    "text": "By Lemma REF399, MATH4290 as soon as MATH4291 is not quasisplit for some such MATH4292, so that in this case there is no contribution by Lemma REF400."
+   },
+   {
+    "paper": "1903.09490",
+    "sid": "s145",
+    "sym": "MATH324",
+    "phrase": "biholomorphism",
+    "text": "Given MATH319 and MATH320 satisfying MATH321, we say that a biholomorphism MATH322 is an isomorphism of Cartan bundles if MATH323 for some biholomorphism MATH324."
+   },
+   {
+    "paper": "1801.01389",
+    "sid": "s888",
+    "sym": "MATH1893",
+    "phrase": "of the contributions to",
+    "text": "On the other hand, to bound some of the contributions to MATH1893 and MATH1894 we need to use the kinetic energy operator."
+   },
+   {
+    "paper": "1710.08780",
+    "sid": "s102",
+    "sym": "MATH258",
+    "phrase": "unit",
+    "text": "1. If MATH254 is a MATH255-regular MATH256-module, then MATH257 for some unit MATH258 with MATH259."
+   },
+   {
+    "paper": "1410.4511",
+    "sid": "s345",
+    "sym": "MATH1060",
+    "phrase": "face",
+    "text": "Moreover, for each MATH1057 which is not equal to MATH1058, there is MATH1059 on some face MATH1060 such that MATH1061 is on the line segment determined by MATH1062 and MATH1063."
+   },
+   {
+    "paper": "1705.01034",
+    "sid": "s483",
+    "sym": "MATH1271",
+    "phrase": "interval",
+    "text": "In order to do this, note that all isotopies of MATH1269 are generated by small isotopies of MATH1270 on some interval MATH1271 which completely lie in the star of some MATH1272 with MATH1273 not corresponding to the face at infinity of MATH1274."
+   }
+  ]
+ }
+}

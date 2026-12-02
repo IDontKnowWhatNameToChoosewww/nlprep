@@ -33,7 +33,9 @@ def load_patterns():
     for group in spec["trusted_groups"]:
         for pat in spec["groups"].get(group, []):
             # 模板里的 MATHn 换成具体 id
-            out.append((group, re.compile(pat.replace("MATHn", r"MATH\d+"))))
+            # 句首大写（「Let X denote」）必须也算；否则只认小写的 let，漏掉一大半
+            out.append((group, re.compile(pat.replace("MATHn", r"MATH\d+"),
+                                          re.IGNORECASE)))
     return out
 
 
@@ -44,9 +46,17 @@ TAIL_JUNK = re.compile(
 TRAILING_FRAGMENT = re.compile(r"\s+[A-Za-z]$")
 
 
+CLAUSE = re.compile(
+    r"\s+(?:equipped\s+with|such\s+that|which|where|whose|satisfying|"
+    r"induced\s+by|generated\s+by|obtained\s+by|defined\s+by|given\s+by|"
+    r"constructed\s+in|arising\s+in|appearing\s+in|as\s+in|with\s+respect\s+to)\b")
+
+
 def clean_phrase(phrase):
-    """Cut what a pattern cannot see: other placeholders, dangling words."""
+    """Cut what a pattern cannot see: clauses, placeholders, dangling words."""
     p = (phrase or "").strip()
+    p = p.split("(")[0].strip()                # 「set of convex bodies (compact …)」去掉括号内
+    p = CLAUSE.split(p)[0].strip()             # 「variety equipped with …」截到从句词
     p = CUT_AT_SYMBOL.split(p)[0].strip()      # 「… MATH3401-divisible」截到占位符前
     for _ in range(6):
         new = TAIL_JUNK.sub("", p).strip()

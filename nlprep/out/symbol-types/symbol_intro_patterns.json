@@ -1,7 +1,13 @@
 {
  "_note": "Introducing phrases we are willing to trust without a model. Each entry: category, a regex over the sentence text (the symbol appears as MATHn), and which group holds the type phrase (0 = no type phrase, the phrase is fixed or absent). Patterns are intentionally generous in number and narrow in shape: only phrasings that, in mathematical writing, have exactly one reading.",
- "groups": {},
- "trusted_groups": [],
+ "groups": {
+  "let_denote": [
+   "\\blet\\s+MATHn\\s+denote\\s+(?:any|a|an|the)\\s+((?:[A-Za-z][A-Za-z\\-]*\\s+){0,5}[A-Za-z][A-Za-z\\-]*)"
+  ]
+ },
+ "trusted_groups": [
+  "let_denote"
+ ],
  "note_on_is_a": "「X is a Y」既可能是设定（作为前提给出）也可能是命题的结论（要证明的）。只有当所在句子不是结论时才可信，判定交给句子的角色；本文件把它单列，默认不进可靠层。",
  "_revision": "2026-12-02 扩充：加入 let us denote / will be denoted by / 我们称…为 / for X a … / with X a … / set·put·write 赋值等，全部是只有一种读法的说法。",
  "_dropped": "2026-12-02 踢掉「if/when/for/with X is a Y」「consider/choose X a Y」：这些是句子里的局部假设或选取，不是对符号的引入，抽出来的类型会与该符号在别处的说法冲突。",
@@ -74,5 +80,15 @@
   "is_a": [
    "\\bMATHn\\s+is\\s+(?:a|an)\\s+(.{3,90}?)(?=[,;.]|\\s+(?:such|which|where|with|satisfying)\\b|$)"
   ]
+ },
+ "_adopted": {
+  "when": "2026-12-02",
+  "which": "let X denote (any|a|an|the) T",
+  "evidence": "两轮独立抽样各 24 条（种子 20261202、777），共 48 条，零反例；短语边界仍有瑕疵（截到占位符、单词被截断），但类型本身没有抽错。",
+  "coverage": "命中 340 次；不同符号数见 summary.json",
+  "rejected_alternatives": {
+   "there is/exists a T X": "抽样 10 条里 2 条错：『there is a Zariski-closed subscheme of X』里 X 是被取子概形的对象；『there is a birational map induced by … X』里 X 是自等价而不是那个映射",
+   "some T X": "抽样 10 条里至少 1 条错：『remove some of the restrictions placed on X』——『some of』不是类型"
+  }
  }
 }

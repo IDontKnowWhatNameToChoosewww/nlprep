@@ -1,0 +1,654 @@
+{
+ "rows": [
+  {
+   "paper": "0708.2512",
+   "symbols": 79,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1309.3267",
+   "symbols": 179,
+   "introduced": 2,
+   "by_group": {
+    "let_denote": 2
+   }
+  },
+  {
+   "paper": "1406.6416",
+   "symbols": 59,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1410.4511",
+   "symbols": 136,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "1502.01141",
+   "symbols": 41,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1504.04132",
+   "symbols": 32,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1506.07375",
+   "symbols": 72,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1508.02032",
+   "symbols": 49,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1509.07711",
+   "symbols": 68,
+   "introduced": 2,
+   "by_group": {
+    "let_denote": 2
+   }
+  },
+  {
+   "paper": "1511.02418",
+   "symbols": 136,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "1602.03438",
+   "symbols": 23,
+   "introduced": 2,
+   "by_group": {
+    "let_denote": 2
+   }
+  },
+  {
+   "paper": "1604.07644",
+   "symbols": 8,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "1606.01637",
+   "symbols": 17,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1607.08880",
+   "symbols": 52,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1609.02468",
+   "symbols": 32,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1610.04424",
+   "symbols": 111,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1611.06261",
+   "symbols": 17,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1612.09194",
+   "symbols": 85,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1702.02560",
+   "symbols": 13,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1703.07443",
+   "symbols": 71,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1705.01034",
+   "symbols": 96,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1706.03645",
+   "symbols": 58,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1707.02643",
+   "symbols": 137,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "1708.05648",
+   "symbols": 63,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1709.09637",
+   "symbols": 132,
+   "introduced": 2,
+   "by_group": {
+    "let_denote": 2
+   }
+  },
+  {
+   "paper": "1710.08780",
+   "symbols": 92,
+   "introduced": 2,
+   "by_group": {
+    "let_denote": 2
+   }
+  },
+  {
+   "paper": "1711.08665",
+   "symbols": 74,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "1801.01389",
+   "symbols": 62,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1802.02089",
+   "symbols": 54,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1803.02716",
+   "symbols": 87,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1804.07696",
+   "symbols": 49,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1805.08538",
+   "symbols": 56,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1806.10385",
+   "symbols": 32,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1808.01468",
+   "symbols": 70,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "1809.03803",
+   "symbols": 82,
+   "introduced": 2,
+   "by_group": {
+    "let_denote": 2
+   }
+  },
+  {
+   "paper": "1810.03672",
+   "symbols": 55,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1811.02461",
+   "symbols": 71,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "1812.02434",
+   "symbols": 54,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1901.04848",
+   "symbols": 121,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1902.05321",
+   "symbols": 84,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "1903.09490",
+   "symbols": 50,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1904.09434",
+   "symbols": 84,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1905.12404",
+   "symbols": 142,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "1906.11723",
+   "symbols": 17,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "1907.09403",
+   "symbols": 66,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "1908.09358",
+   "symbols": 49,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "1910.00644",
+   "symbols": 104,
+   "introduced": 2,
+   "by_group": {
+    "let_denote": 2
+   }
+  },
+  {
+   "paper": "1912.05938",
+   "symbols": 96,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2001.07080",
+   "symbols": 80,
+   "introduced": 2,
+   "by_group": {
+    "let_denote": 2
+   }
+  },
+  {
+   "paper": "2002.12421",
+   "symbols": 30,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2004.00523",
+   "symbols": 50,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2005.02821",
+   "symbols": 41,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "2006.04872",
+   "symbols": 32,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2007.04924",
+   "symbols": 73,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2008.02221",
+   "symbols": 125,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2009.03492",
+   "symbols": 37,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2010.02884",
+   "symbols": 96,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2011.07716",
+   "symbols": 58,
+   "introduced": 3,
+   "by_group": {
+    "let_denote": 3
+   }
+  },
+  {
+   "paper": "2012.12019",
+   "symbols": 64,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2101.12186",
+   "symbols": 164,
+   "introduced": 3,
+   "by_group": {
+    "let_denote": 3
+   }
+  },
+  {
+   "paper": "2103.00377",
+   "symbols": 91,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2103.15360",
+   "symbols": 56,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2105.02998",
+   "symbols": 85,
+   "introduced": 4,
+   "by_group": {
+    "let_denote": 4
+   }
+  },
+  {
+   "paper": "2106.09220",
+   "symbols": 76,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2107.09942",
+   "symbols": 54,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2108.12785",
+   "symbols": 138,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "2110.07080",
+   "symbols": 88,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2111.12660",
+   "symbols": 80,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2112.14562",
+   "symbols": 72,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "2202.05496",
+   "symbols": 91,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "2203.13885",
+   "symbols": 58,
+   "introduced": 2,
+   "by_group": {
+    "let_denote": 3
+   }
+  },
+  {
+   "paper": "2206.12386",
+   "symbols": 62,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2209.02607",
+   "symbols": 81,
+   "introduced": 2,
+   "by_group": {
+    "let_denote": 3
+   }
+  },
+  {
+   "paper": "2210.05855",
+   "symbols": 28,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2211.08409",
+   "symbols": 120,
+   "introduced": 9,
+   "by_group": {
+    "let_denote": 10
+   }
+  },
+  {
+   "paper": "2301.01196",
+   "symbols": 55,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "2302.09603",
+   "symbols": 43,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2304.00124",
+   "symbols": 51,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2305.02246",
+   "symbols": 250,
+   "introduced": 3,
+   "by_group": {
+    "let_denote": 3
+   }
+  },
+  {
+   "paper": "2306.04007",
+   "symbols": 62,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "2307.14871",
+   "symbols": 17,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2309.02107",
+   "symbols": 67,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2310.05756",
+   "symbols": 84,
+   "introduced": 7,
+   "by_group": {
+    "let_denote": 7
+   }
+  },
+  {
+   "paper": "2311.17537",
+   "symbols": 46,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2401.04000",
+   "symbols": 39,
+   "introduced": 2,
+   "by_group": {
+    "let_denote": 2
+   }
+  },
+  {
+   "paper": "2402.19174",
+   "symbols": 62,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2404.14628",
+   "symbols": 58,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "2405.18713",
+   "symbols": 40,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2407.13877",
+   "symbols": 11,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2409.01182",
+   "symbols": 105,
+   "introduced": 1,
+   "by_group": {
+    "let_denote": 1
+   }
+  },
+  {
+   "paper": "2410.11622",
+   "symbols": 77,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2412.01216",
+   "symbols": 33,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2502.03028",
+   "symbols": 100,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2505.00943",
+   "symbols": 50,
+   "introduced": 0,
+   "by_group": {}
+  },
+  {
+   "paper": "2509.03217",
+   "symbols": 41,
+   "introduced": 0,
+   "by_group": {}
+  }
+ ],
+ "total": {
+  "papers": 95,
+  "symbols": 6738,
+  "introduced": 70,
+  "by_group": {
+   "let_denote": 73
+  }
+ }
+}

@@ -1,0 +1,272 @@
+[
+ {
+  "paper": "2209.02607",
+  "sym": "C_3",
+  "sid": "s42",
+  "order": 21,
+  "text": "In another paper REF37, Duchesne proved that the group MATH70, where MATH71 is the cyclic group of order MATH72 acting on itself by translations, also has a metrizable UMF.",
+  "env": "prose",
+  "shapes": [
+   "context_is",
+   "is_a"
+  ]
+ },
+ {
+  "paper": "1910.00644",
+  "sym": "f'",
+  "sid": "s329",
+  "order": 362,
+  "text": "Therefore, without loss of generality, we may assume that MATH886 contains MATH887, so MATH888 for some divisor MATH889 of MATH890.",
+  "env": "proof",
+  "shapes": [
+   "let_be"
+  ]
+ },
+ {
+  "paper": "2001.07080",
+  "sym": "\\mathcal{O}",
+  "sid": "s601",
+  "order": 395,
+  "text": "Another description of MATH1410 is as the integral closure of MATH1411 in MATH1412 if MATH1413 is a finite extension of MATH1414, and the integral closure of MATH1415 in MATH1416 if MATH1417 is a finite extension of MATH1418.",
+  "env": "prose",
+  "shapes": [
+   "is_a"
+  ]
+ },
+ {
+  "paper": "2210.05855",
+  "sym": "r",
+  "sid": "s105",
+  "order": 41,
+  "text": "An almost complex structure MATH202 on the cone MATH203 of MATH204 is defined by MATH205, where MATH206 is the coordinate of MATH207, MATH208, and MATH209.",
+  "env": "prose",
+  "shapes": [
+   "call_define",
+   "context_is",
+   "is_a"
+  ]
+ },
+ {
+  "paper": "1410.4511",
+  "sym": "R_i",
+  "sid": "s231",
+  "order": 256,
+  "text": "Assume that there is a sequence MATH679 of MATH680-negative extremal rays which accumulate to some MATH681-negative ray (not necessarily extremal).",
+  "env": "proof",
+  "shapes": [
+   "let_be",
+   "is_a"
+  ]
+ },
+ {
+  "paper": "1802.02089",
+  "sym": "r_1",
+  "sid": "s250",
+  "order": 92,
+  "text": "Let MATH529 be such that MATH530; the existence of MATH531 is ensured by Proposition REF148, since MATH532.",
+  "env": "proof",
+  "shapes": [
+   "let_be"
+  ]
+ },
+ {
+  "paper": "1309.3267",
+  "sym": "T_i^-",
+  "sid": "s670",
+  "order": 550,
+  "text": "Then we have that MATH1652, and the MATH1653-string from MATH1654 to MATH1655 is the concatenation of the MATH1656-strings from MATH1657 to MATH1658 and from MATH1659 to MATH1660, respectively.",
+  "env": "lemma",
+  "shapes": [
+   "is_a"
+  ]
+ },
+ {
+  "paper": "2010.02884",
+  "sym": "H",
+  "sid": "s24",
+  "order": 13,
+  "text": "The restriction of the 2-form MATH33 to a fiber of MATH34 is a symplectic form.",
+  "env": "prose",
+  "shapes": [
+   "is_a"
+  ]
+ },
+ {
+  "paper": "1809.03803",
+  "sym": "T_t^P",
+  "sid": "s49",
+  "order": 26,
+  "text": "Let MATH108 be either MATH109 or MATH110.",
+  "env": "corollary",
+  "shapes": [
+   "let_be"
+  ]
+ },
+ {
+  "paper": "1609.02468",
+  "sym": "f",
+  "sid": "s63",
+  "order": 16,
+  "text": "We will say that MATH57 if MATH58 has compact support in MATH59, MATH60, and MATH61.",
+  "env": "prose",
+  "shapes": [
+   "call_define"
+  ]
+ },
+ {
+  "paper": "1805.08538",
+  "sym": "i",
+  "sid": "s190",
+  "order": 244,
+  "text": "3. if we have a map MATH514 in MATH515, and a map MATH516 with surjective composition MATH517, then there exists a factorisation MATH518 of MATH519, with MATH520 a morphism in MATH521, such that the induced map MATH522 is an isomorphism.",
+  "env": "assumption",
+  "shapes": [
+   "is_a"
+  ]
+ },
+ {
+  "paper": "2105.02998",
+  "sym": "\\mathfrak{m}",
+  "sid": "s202",
+  "order": 214,
+  "text": "Specifically, let MATH442 denote any Artin local MATH443-algebra, with maximal ideal MATH444.",
+  "env": "prose",
+  "shapes": [
+   "denote_write",
+   "let_be"
+  ]
+ },
+ {
+  "paper": "2108.12785",
+  "sym": "F",
+  "sid": "s11",
+  "order": 11,
+  "text": "Let MATH19 be the ring of Witt vectors of MATH20 with fraction field MATH21 (i.e, MATH22) and let MATH23 be the absolute Frobenius on MATH24.",
+  "env": "prose",
+  "shapes": [
+   "let_be"
+  ]
+ },
+ {
+  "paper": "1609.02468",
+  "sym": "r",
+  "sid": "s23",
+  "order": 8,
+  "text": "This set up corresponds to Hou-Luo scenario turned by MATH18: MATH19 corresponds to MATH20 and MATH21 to MATH22, and for the right initial data we expect very fast growth of MATH23 at the origin.",
+  "env": "prose",
+  "shapes": [
+   "assign"
+  ]
+ },
+ {
+  "paper": "1511.02418",
+  "sym": "K_b",
+  "sid": "s1298",
+  "order": 815,
+  "text": "In that case, we can look at the MATH3285-quasitorsor MATH3286 of isomorphisms MATH3287 compatible with extra structures on the category of perfect MATH3288-schemes MATH3289, where MATH3290 is the compact open subgroup of automorphisms of MATH3291, compatible with extra structures.",
+  "env": "proof",
+  "shapes": [
+   "context_is",
+   "is_a"
+  ]
+ },
+ {
+  "paper": "2105.02998",
+  "sym": "c",
+  "sid": "s419",
+  "order": 422,
+  "text": "There exists a constant MATH1067 such that for any positive integer MATH1068, there exists a number field MATH1069 which is Galois and has degree MATH1070, and a primitive point MATH1071 such that the monodromy of MATH1072 has index bounded by MATH1073 in MATH1074.",
+  "env": "lemma",
+  "shapes": []
+ },
+ {
+  "paper": "1506.07375",
+  "sym": "m",
+  "sid": "s989",
+  "order": 487,
+  "text": "Moreover since MATH1230 the natural map MATH1231 is an isomorphism and we may choose MATH1232 mapping to MATH1233.",
+  "env": "proof",
+  "shapes": [
+   "let_be",
+   "is_a"
+  ]
+ },
+ {
+  "paper": "2409.01182",
+  "sym": "d_0",
+  "sid": "s318",
+  "order": 93,
+  "text": "More precisely, given any MATH687, by adjusting the constants MATH688, MATH689, MATH690, we achieve MATH691.",
+  "env": "prose",
+  "shapes": []
+ },
+ {
+  "paper": "2006.04872",
+  "sym": "a",
+  "sid": "s71",
+  "order": 22,
+  "text": "The measure associated to an orthogeodesic MATH84 that leaves from a geodesic MATH85 and goes to a boundary element MATH86 is MATH87 where MATH88 is the half-trace of the boundary of the immersed pair of pants associated to MATH89, MATH90 is the half-trace of MATH91, MATH92 is the half-trace of MATH93, MATH94 is the Chebyschev polynomial of the first kind of degree MATH95 and MATH96 is the polynomial MATH97.",
+  "env": "theorem",
+  "shapes": [
+   "context_is",
+   "is_a"
+  ]
+ },
+ {
+  "paper": "1509.07711",
+  "sym": "c",
+  "sid": "s122",
+  "order": 96,
+  "text": "Hence, it is equal to MATH250, where MATH251 is a positive harmonic function on MATH252 and MATH253 is the current of integration on MATH254.",
+  "env": "prose",
+  "shapes": [
+   "context_is",
+   "is_a"
+  ]
+ },
+ {
+  "paper": "1705.01034",
+  "sym": "\\mathcal{L}_t",
+  "sid": "s178",
+  "order": 114,
+  "text": "1. The space of leaves of MATH438 is smoothly parametrized by MATH439, and each leaf MATH440 is an embedded path with respective endpoints on MATH441 and MATH442.",
+  "env": "item",
+  "shapes": [
+   "is_a"
+  ]
+ },
+ {
+  "paper": "1907.09403",
+  "sym": "C_2",
+  "sid": "s552",
+  "order": 245,
+  "text": "Suppose in addition that, for some MATH1384 and MATH1385, denoting MATH1386 we have MATH1387 with constants MATH1388 and MATH1389 independent of MATH1390, and that MATH1391 satisfies MATH1392 for all MATH1393.",
+  "env": "proposition",
+  "shapes": [
+   "let_be"
+  ]
+ },
+ {
+  "paper": "1406.6416",
+  "sym": "Y'",
+  "sid": "s380",
+  "order": 216,
+  "text": "Let MATH998 and MATH999 be the homotopy pullbacks in the following diagram MATH1000  (C); [->] (B) to node MATH1001",
+  "env": "proof",
+  "shapes": [
+   "let_be"
+  ]
+ },
+ {
+  "paper": "2112.14562",
+  "sym": "f",
+  "sid": "s310",
+  "order": 162,
+  "text": "Arguing as in REF111, see also REF112, there exists a compactly supported smooth function MATH735 (an MATH736-thickening of MATH737 along the weak-stable directions in MATH738) so that MATH739 and MATH740, where MATH741 is the Lipschitz constant of MATH742.",
+  "env": "proof",
+  "shapes": [
+   "context_is",
+   "is_a"
+  ]
+ }
+]
