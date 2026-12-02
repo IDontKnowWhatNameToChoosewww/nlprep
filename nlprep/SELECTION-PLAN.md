@@ -915,10 +915,14 @@ gted 目前没有形式化数据，所以现在只有第二行适用。
 
 | 项 | 状态 |
 |:--|:--|
-| `selection.py` 的 `mechanical_drop()` 与模型丢弃 | **代码仍按旧规则在丢**，需改为只记"本会丢弃的理由"作属性（`would_drop`），不再丢；`selection_prose_dropped.jsonl` 停写 |
+| `selection.py` 的 `mechanical_drop()` 与模型丢弃 | **已改（2026-12-02）**：旧规则照跑，但结果只写节点属性 `would_drop`（`heading/outline/citations/model-navigation/model-argument`），不再丢；`selection_prose_dropped.jsonl` 停写 |
 | 段落题的 `confident` 字段 | 保留，作排序属性 |
 | 候选边的生成 | 未写 |
 | 摘要的 `origin: abstract` 与 `restates` 边 | 未写 |
+
+**验证（2026-12-02）**：同一批 10 篇重跑，**936 个未碰段落全部保留、丢弃 0**；`would_drop` 仍记 77 条
+（`model-navigation` 53、`citations` 19、`model-argument` 3、`heading` 2），只作属性/排序用。
+单篇 2103.00377 为 **71/71 保留**。`probe_select` **42/42**、`run_all` **30/30**。
 
 **要量的**：边的召回率。那 77 段人工核对里判"该留"的 28 段，正好拿来检验——候选边能不能把它们连到
 对应的命题上。

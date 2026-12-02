@@ -621,13 +621,10 @@ def select(out, paper, answers=None):
         text = " ".join(x.get("text") or "" for x in ss)
         ident = qid("paragraph", paper, unit, None, PARAGRAPH_Q, text[:400])
         meta["prose_candidates"] += 1
+        # 2026-12-02: no prose paragraph is dropped any more.  The old rules
+        # still run, but only to record "would_drop" as a node attribute.
         mech = mechanical_drop(ss)
-        if mech:
-            dropped.append({"paper": paper, "unit": unit, "dropped_by": mech,
-                            "sids": [x["sid"] for x in ss],
-                            "section": ss[0].get("section") or ""})
-            meta["prose_dropped"] += 1
-            continue
+        would = mech
         ans = answers.get(ident)
         kind = keep = confident = None
         if isinstance(ans, dict) and ans.get("kind") in PARAGRAPH_KINDS:
@@ -635,20 +632,15 @@ def select(out, paper, answers=None):
             keep = ans.get("keep") if ans.get("keep") in ("yes", "no") else None
             confident = ans.get("confident") if ans.get("confident") in (
                 "yes", "no") else None
-        # uncertain paragraphs stay: drop only when the model is confident
         low = text.lower()
         if (kind in ("navigation", "argument") and keep == "no"
                 and confident == "yes" and not CLAIM.search(low)
                 and "MATH" not in text):
-            dropped.append({"paper": paper, "unit": unit,
-                            "dropped_by": "model-%s" % kind,
-                            "sids": [x["sid"] for x in ss],
-                            "section": ss[0].get("section") or ""})
-            meta["prose_dropped"] += 1
-            continue
+            would = would or ("model-%s" % kind)
         prose.append({"paper": paper, "unit": unit, "origin": "prose",
                       "node": "prose:" + unit, "kind": kind,
                       "keep": keep, "confident": confident,
+                      "would_drop": would,
                       "sids": [x["sid"] for x in ss],
                       "section": ss[0].get("section") or "",
                       "by": "model" if kind else None})
@@ -783,10 +775,6 @@ def main(argv=None):
     with open(os.path.join(out, "selection_prose.jsonl"), "w",
               encoding="utf-8") as fh:
         for rec in prose:
-            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    with open(os.path.join(out, "selection_prose_dropped.jsonl"), "w",
-              encoding="utf-8") as fh:
-        for rec in dropped:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
     meta["ledger"] = {k: len(v) for k, v in issues.items()}
     meta["llm_pending"] = len(questions)
