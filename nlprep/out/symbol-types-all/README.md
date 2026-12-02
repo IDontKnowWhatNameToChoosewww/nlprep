@@ -53,5 +53,5 @@ M1（`there is/exists a T X`）在上一轮已被两条反例踢掉，本抽样�
 
 切分输出原为 **20.3 GB**（`normalized.tex`、`source_evidence`、`content_blocks`、各种 todo 等）。
 清理后只保留每篇的 **`sentences.jsonl.gz` + `formulas.json.gz`**，合计 **1.3 GB**，放在
-`~/symruns`（仓库外，暂不推送）。要重跑 `scan_symbols.py` 时需先解压这两个文件；
-`~/symall-sur/symbols.jsonl`（586 MB）是全量符号转储，可重算，暂留。
+`~/symruns`（仓库外，暂不推送）。要重跑 `scan_symbols.py` 时需先解压这两个文件。
+全量符号转储 `~/symall-sur`（586 MB）已删除；需要时用解压后的 runs 重跑扫描即可再生。
