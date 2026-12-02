@@ -370,6 +370,7 @@ for m in pat.finditer(text):
 | 约定范围、嵌套并入、引言重述、名单外环境 | 都从机械判定改为出题：约定范围 45 句、名单外环境 53 个单元、引言重述按 ≥ 0.5 出候选 | 同上 |
 | 标准集的证据级别 | 已改为结构标准集（4,771 条，100%），AI 复核件只作证据 | 无需人工复核 |
 | 正文段落 | 20 篇：2,094/2,589 段（80.9%）未被选句碰到；人工 100 段口径 `keep: yes` **83.5%** 句（模型 65.8%）；`paragraph` 题已实现并跑完：100 篇 9,498 段候选、判完 100%、`keep: yes` 6,252 段，记录在 `selection_prose.jsonl`（未升格） | 正文结论是否升格为命题另议；条目/情形级配对后再动 |
+| **整树生成路线已推翻**（2026-12-02） | `TREE-PLAN.md` §6 顶部横幅、§6.6；依据 §6.5.2.1、§6.5.2.2 | 13 轮人工判整树 25%–54% 无趋势；换 `qwen3.8-flash` 后 14/26（53.8%）且错误类型不变；机械检查 held-out 召回 0.071。改为只产出比较的五个分项；`ask_structure*.py`、`ask_construction.py`、`check_structure.py`、`lean_formula.py`、`constructions.json` 已删，人工判定在 `out/structure-archive/` |
 | Lean 配对 | 5 篇真实仓库、3,737 条声明：编号线索 73+5、标签 48（仅 1 篇能编译出 `.aux`）；机械配对率 7.4%（14/188）；人工核对 **0 yes / 13 partial / 1 no** | 按 `LEAN-PAIRING-PLAN.md` §6.3 收紧规则：只配 theorem 类、目标降到条目/情形；装齐 `newtx.sty`/`elsarticle.cls`/`ulem.sty` 可解 78 个编号 |
 | 关键词表 | 135 条（41 certain / 94 candidate），已接进 `selection.py`；5,614 篇覆盖 52.5%（陈述样本口径）/ 7.7%；S4 0 反例；S5 模型判定 27 通过、22 降级 | 修订角色表（量词/存在句在陈述里是结论，不是前提）；人工抽检 S5；给表加 `condition` 并让 `selection.py` 读表 |
 

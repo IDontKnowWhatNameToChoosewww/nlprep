@@ -724,6 +724,12 @@ retainTokens   = messageBudget * retainRatio(0.16)                             =
 **接着做什么**：按 `SELECTION-PLAN.md` §8.5 之后的三步——问 LLM（`ask_select.py --answer`，13,046 道）、
 人工抽检 40–50 条把 `by: model` 变成可报的准确率、最后进 `TREE-PLAN.md`。
 
+**2026-12-02：整树生成这一层已推翻**（`TREE-PLAN.md` §6 顶部横幅与 §6.6）。13 轮实测人工判整树正确率
+在 25%–54% 之间无趋势，换 `qwen3.8-flash` 后 14/26（53.8%）且错误类型不变；机械检查样本内 10/10、
+held-out 召回 0.071。脚本 `ask_structure*.py`、`ask_construction.py`、`check_structure.py`、`lean_formula.py`
+与 `data/constructions.json` 已删，人工判定留在 `out/structure-archive/`。改为只为比较的五个分项
+（分支结构、公式槽、前提/结论、量词、结论形态）各产出一个可检验的片段。选句层不受影响。
+
 ## 12. 已合并：`HANDOVER-log.md` 的要点（2026-11-20）
 
 逐次会话日志已删，仍有用处的部分在这里；逐轮的完整记录看 `git log`。
