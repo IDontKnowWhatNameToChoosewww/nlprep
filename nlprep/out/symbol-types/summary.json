@@ -1,0 +1,1942 @@
+{
+ "rows": [
+  {
+   "paper": "0708.2512",
+   "symbols": 79,
+   "occurrences": 329,
+   "typed_any": 55,
+   "typed_before": 42,
+   "untyped": [
+    "\\mathrm{MR}_2",
+    "N",
+    "\\mathfrak{S}_{d}",
+    "\\mathbb{C}^{d}",
+    "w",
+    "\\mathbb{C}^{d-1}",
+    "\\mathbb{I}_1",
+    "\\mathbb{I}_2",
+    "\\mathbb{I}_8",
+    "\\mathbb{C}^d",
+    "\\mathcal{C}_k",
+    "\\mathbb{P}^4"
+   ]
+  },
+  {
+   "paper": "1309.3267",
+   "symbols": 179,
+   "occurrences": 857,
+   "typed_any": 117,
+   "typed_before": 85,
+   "untyped": [
+    "\\mathcal{B}_k",
+    "\\mathbb{R}^2",
+    "\\mathbb{R}^3",
+    "n",
+    "s",
+    "v",
+    "a",
+    "y",
+    "A_k",
+    "u",
+    "b_k",
+    "q_2"
+   ]
+  },
+  {
+   "paper": "1406.6416",
+   "symbols": 59,
+   "occurrences": 268,
+   "typed_any": 49,
+   "typed_before": 40,
+   "untyped": [
+    "j",
+    "\\alpha",
+    "f_i",
+    "I",
+    "f_0",
+    "f_1",
+    "T_x",
+    "S^{2n-1}",
+    "l_K",
+    "E"
+   ]
+  },
+  {
+   "paper": "1410.4511",
+   "symbols": 136,
+   "occurrences": 1051,
+   "typed_any": 87,
+   "typed_before": 56,
+   "untyped": [
+    "K_X+B+C",
+    "\\mathbb{R}",
+    "S_i",
+    "N",
+    "S'",
+    "E_W",
+    "K_W+B_W+A_W+P_W",
+    "E_Y",
+    "K_Y+B_Y+A_Y+P_Y",
+    "K_Y+B_Y+A_Y",
+    "R_Y",
+    "K_T"
+   ]
+  },
+  {
+   "paper": "1502.01141",
+   "symbols": 41,
+   "occurrences": 185,
+   "typed_any": 37,
+   "typed_before": 31,
+   "untyped": [
+    "\\mathcal{G}_{0}",
+    "V",
+    "\\mathcal{G}^{c}_{0}",
+    "G"
+   ]
+  },
+  {
+   "paper": "1504.04132",
+   "symbols": 32,
+   "occurrences": 46,
+   "typed_any": 19,
+   "typed_before": 15,
+   "untyped": [
+    "Q",
+    "r",
+    "N_k",
+    "U_w^{10}",
+    "K_{11}",
+    "i_1",
+    "i_2",
+    "m_1",
+    "a",
+    "b",
+    "f",
+    "\\mathbb{N}_0"
+   ]
+  },
+  {
+   "paper": "1506.07375",
+   "symbols": 72,
+   "occurrences": 490,
+   "typed_any": 46,
+   "typed_before": 31,
+   "untyped": [
+    "\\mathcal{C}^{op}",
+    "\\mathcal{D}",
+    "\\mathcal{D}^{op}",
+    "i",
+    "N",
+    "j",
+    "r",
+    "R",
+    "K^p",
+    "f_P",
+    "S_2",
+    "E^-"
+   ]
+  },
+  {
+   "paper": "1508.02032",
+   "symbols": 49,
+   "occurrences": 225,
+   "typed_any": 32,
+   "typed_before": 16,
+   "untyped": [
+    "q",
+    "t",
+    "H_i",
+    "V_1^c",
+    "\\operatorname{diagram}",
+    "i",
+    "j",
+    "\\mathrm{sgn}",
+    "\\mathfrak{h}",
+    "k_1",
+    "k_2",
+    "\\mathfrak{p}"
+   ]
+  },
+  {
+   "paper": "1509.07711",
+   "symbols": 68,
+   "occurrences": 500,
+   "typed_any": 53,
+   "typed_before": 39,
+   "untyped": [
+    "\\alpha'",
+    "n",
+    "i",
+    "A",
+    "R",
+    "\\mathbb{R}_-",
+    "\\mathbb{S}_1",
+    "\\mathbb{R}",
+    "z_2",
+    "v",
+    "u_0",
+    "V'"
+   ]
+  },
+  {
+   "paper": "1511.02418",
+   "symbols": 136,
+   "occurrences": 1239,
+   "typed_any": 97,
+   "typed_before": 59,
+   "untyped": [
+    "\\mathfrak{g}",
+    "K^p",
+    "f_p",
+    "\\mathrm{Fil}_i",
+    "\\mathrm{Fil}_0",
+    "\\mathrm{gr}^0",
+    "e",
+    "E'",
+    "a",
+    "d",
+    "p^m",
+    "f_m"
+   ]
+  },
+  {
+   "paper": "1602.03438",
+   "symbols": 23,
+   "occurrences": 65,
+   "typed_any": 13,
+   "typed_before": 11,
+   "untyped": [
+    "V_n",
+    "n",
+    "\\mathbb{R}",
+    "L",
+    "o",
+    "q",
+    "v",
+    "\\mathcal{K}_s^n",
+    "h_K",
+    "j"
+   ]
+  },
+  {
+   "paper": "1604.07644",
+   "symbols": 8,
+   "occurrences": 13,
+   "typed_any": 6,
+   "typed_before": 4,
+   "untyped": [
+    "N_d",
+    "O_{23}"
+   ]
+  },
+  {
+   "paper": "1606.01637",
+   "symbols": 17,
+   "occurrences": 44,
+   "typed_any": 9,
+   "typed_before": 6,
+   "untyped": [
+    "P_k",
+    "Q_k",
+    "N",
+    "n",
+    "v",
+    "i",
+    "k",
+    "f"
+   ]
+  },
+  {
+   "paper": "1607.08880",
+   "symbols": 52,
+   "occurrences": 206,
+   "typed_any": 35,
+   "typed_before": 25,
+   "untyped": [
+    "K_Y",
+    "j",
+    "m",
+    "q",
+    "a",
+    "i",
+    "z",
+    "L_{i-1}",
+    "y",
+    "D_d",
+    "\\operatorname{diagram}",
+    "r"
+   ]
+  },
+  {
+   "paper": "1609.02468",
+   "symbols": 32,
+   "occurrences": 112,
+   "typed_any": 16,
+   "typed_before": 9,
+   "untyped": [
+    "x_1",
+    "x_2",
+    "r",
+    "D",
+    "x_1x_2",
+    "f",
+    "K_n",
+    "n",
+    "z_2",
+    "l",
+    "t_0",
+    "S"
+   ]
+  },
+  {
+   "paper": "1610.04424",
+   "symbols": 111,
+   "occurrences": 529,
+   "typed_any": 88,
+   "typed_before": 70,
+   "untyped": [
+    "d",
+    "v",
+    "\\mathcal{M}_g",
+    "\\mathfrak{Syz}",
+    "V",
+    "W",
+    "Z",
+    "y_i",
+    "R_{y_i}",
+    "\\mathcal{P}",
+    "j",
+    "R_i"
+   ]
+  },
+  {
+   "paper": "1611.06261",
+   "symbols": 17,
+   "occurrences": 175,
+   "typed_any": 15,
+   "typed_before": 9,
+   "untyped": [
+    "\\mathcal{M}",
+    "W"
+   ]
+  },
+  {
+   "paper": "1612.09194",
+   "symbols": 85,
+   "occurrences": 230,
+   "typed_any": 48,
+   "typed_before": 30,
+   "untyped": [
+    "C^r",
+    "M",
+    "x'",
+    "R",
+    "K",
+    "\\mathcal{E}_0",
+    "C^0",
+    "e",
+    "t",
+    "e_h",
+    "e_{hr}",
+    "e_r"
+   ]
+  },
+  {
+   "paper": "1702.02560",
+   "symbols": 13,
+   "occurrences": 72,
+   "typed_any": 10,
+   "typed_before": 7,
+   "untyped": [
+    "c",
+    "j",
+    "k'"
+   ]
+  },
+  {
+   "paper": "1703.07443",
+   "symbols": 71,
+   "occurrences": 636,
+   "typed_any": 56,
+   "typed_before": 41,
+   "untyped": [
+    "\\mathrm{vol}_G",
+    "P",
+    "Q",
+    "\\mathbf{H}^{n-3}",
+    "o",
+    "C^r",
+    "s'",
+    "j",
+    "V",
+    "V_K",
+    "t",
+    "M_t"
+   ]
+  },
+  {
+   "paper": "1705.01034",
+   "symbols": 96,
+   "occurrences": 467,
+   "typed_any": 61,
+   "typed_before": 49,
+   "untyped": [
+    "\\mathbb{F}_q",
+    "S",
+    "W",
+    "y",
+    "z",
+    "R_1",
+    "c_{f_m}",
+    "c_{f_n}",
+    "a",
+    "b",
+    "P_m^w",
+    "\\mathcal{L}_{t_f}"
+   ]
+  },
+  {
+   "paper": "1706.03645",
+   "symbols": 58,
+   "occurrences": 267,
+   "typed_any": 41,
+   "typed_before": 31,
+   "untyped": [
+    "T",
+    "\\operatorname{Hom}",
+    "d",
+    "k",
+    "f",
+    "g",
+    "m",
+    "\\mathfrak{h}_d",
+    "F_T",
+    "\\operatorname{res}^l",
+    "e_k^{t}",
+    "R'"
+   ]
+  },
+  {
+   "paper": "1707.02643",
+   "symbols": 137,
+   "occurrences": 1406,
+   "typed_any": 97,
+   "typed_before": 74,
+   "untyped": [
+    "\\mathcal{S}_T",
+    "\\mathcal{I}_{t}^+",
+    "e_1",
+    "\\mathcal{G}_h",
+    "\\mathbf{X}",
+    "x",
+    "K",
+    "x_1",
+    "\\mathcal{F}_S^B",
+    "\\mathcal{B}_t",
+    "\\mathbf{A}",
+    "\\mathcal{J}'"
+   ]
+  },
+  {
+   "paper": "1708.05648",
+   "symbols": 63,
+   "occurrences": 267,
+   "typed_any": 38,
+   "typed_before": 29,
+   "untyped": [
+    "C^2",
+    "l",
+    "n",
+    "A",
+    "d",
+    "f",
+    "L^p",
+    "H^1",
+    "C_1",
+    "m",
+    "e_i",
+    "K"
+   ]
+  },
+  {
+   "paper": "1709.09637",
+   "symbols": 132,
+   "occurrences": 838,
+   "typed_any": 93,
+   "typed_before": 70,
+   "untyped": [
+    "\\mathcal{O}_k",
+    "T_i",
+    "q",
+    "n_0",
+    "p^{-s}",
+    "Q",
+    "J_L",
+    "L_v",
+    "\\mathbb{Q}_p",
+    "\\mathbb{Q}_2",
+    "\\alpha_v",
+    "L'"
+   ]
+  },
+  {
+   "paper": "1710.08780",
+   "symbols": 92,
+   "occurrences": 611,
+   "typed_any": 56,
+   "typed_before": 36,
+   "untyped": [
+    "g_p",
+    "g^G",
+    "p'",
+    "L_1",
+    "L_2",
+    "v",
+    "W",
+    "x",
+    "M_p",
+    "Y",
+    "Z",
+    "q'"
+   ]
+  },
+  {
+   "paper": "1711.08665",
+   "symbols": 74,
+   "occurrences": 246,
+   "typed_any": 48,
+   "typed_before": 28,
+   "untyped": [
+    "C^q",
+    "k",
+    "C^0",
+    "y",
+    "V_0",
+    "j",
+    "A",
+    "E",
+    "T_1",
+    "V_{y_j}'",
+    "x_0",
+    "n"
+   ]
+  },
+  {
+   "paper": "1801.01389",
+   "symbols": 62,
+   "occurrences": 264,
+   "typed_any": 48,
+   "typed_before": 37,
+   "untyped": [
+    "S",
+    "\\mathcal{F}",
+    "\\mathcal{F}_+",
+    "b_p",
+    "n",
+    "N^{-3}",
+    "G_p",
+    "Q_j",
+    "M_i",
+    "a",
+    "b",
+    "t"
+   ]
+  },
+  {
+   "paper": "1802.02089",
+   "symbols": 54,
+   "occurrences": 227,
+   "typed_any": 32,
+   "typed_before": 22,
+   "untyped": [
+    "C^1",
+    "s",
+    "x",
+    "C^2",
+    "S_r",
+    "q",
+    "\\mathbb{R}^2",
+    "i",
+    "d_{x_0}",
+    "u_k",
+    "N",
+    "\\alpha_2"
+   ]
+  },
+  {
+   "paper": "1803.02716",
+   "symbols": 87,
+   "occurrences": 327,
+   "typed_any": 46,
+   "typed_before": 17,
+   "untyped": [
+    "k",
+    "C^{k}",
+    "C^1",
+    "D^{n-1}",
+    "C^{4}",
+    "C^{3}",
+    "C^4",
+    "\\mathbf{h}",
+    "\\mathbb{H}",
+    "C^k",
+    "C^0",
+    "t"
+   ]
+  },
+  {
+   "paper": "1804.07696",
+   "symbols": 49,
+   "occurrences": 170,
+   "typed_any": 29,
+   "typed_before": 22,
+   "untyped": [
+    "X_i",
+    "q_i",
+    "A",
+    "x",
+    "M",
+    "c_0",
+    "r",
+    "a^TA_na",
+    "a^TAa",
+    "C",
+    "W",
+    "h_n"
+   ]
+  },
+  {
+   "paper": "1805.08538",
+   "symbols": 56,
+   "occurrences": 493,
+   "typed_any": 40,
+   "typed_before": 32,
+   "untyped": [
+    "M",
+    "\\mathbb{N}",
+    "\\mathfrak{m}_x",
+    "X_i",
+    "\\mathbb{A}^n",
+    "T",
+    "C",
+    "T_M",
+    "j",
+    "e",
+    "B",
+    "u"
+   ]
+  },
+  {
+   "paper": "1806.10385",
+   "symbols": 32,
+   "occurrences": 100,
+   "typed_any": 17,
+   "typed_before": 15,
+   "untyped": [
+    "n",
+    "K",
+    "Y",
+    "I_X",
+    "G",
+    "s",
+    "C",
+    "p",
+    "F",
+    "V",
+    "p''",
+    "s''"
+   ]
+  },
+  {
+   "paper": "1808.01468",
+   "symbols": 70,
+   "occurrences": 258,
+   "typed_any": 37,
+   "typed_before": 26,
+   "untyped": [
+    "N",
+    "Q_{i}",
+    "\\operatorname{diagram}",
+    "A_{2}",
+    "\\mathfrak{h}",
+    "F_{i}",
+    "\\mathbb{Z}",
+    "w_{2}",
+    "v_y",
+    "w'",
+    "x_{u}",
+    "x_{p}"
+   ]
+  },
+  {
+   "paper": "1809.03803",
+   "symbols": 82,
+   "occurrences": 216,
+   "typed_any": 56,
+   "typed_before": 41,
+   "untyped": [
+    "V^r",
+    "\\mathbb{I}",
+    "T_t",
+    "K",
+    "T_t^P",
+    "M_t^P",
+    "H_t^P",
+    "H_{0}",
+    "H_{1}",
+    "P_{N}",
+    "\\mathbb{N}_D",
+    "S_{j}"
+   ]
+  },
+  {
+   "paper": "1810.03672",
+   "symbols": 55,
+   "occurrences": 276,
+   "typed_any": 38,
+   "typed_before": 28,
+   "untyped": [
+    "\\mathbb{P}^1",
+    "d",
+    "N",
+    "x",
+    "\\mathbf{w}_m",
+    "i",
+    "j",
+    "f_i",
+    "d_j",
+    "k",
+    "b_{kj}",
+    "a_P"
+   ]
+  },
+  {
+   "paper": "1811.02461",
+   "symbols": 71,
+   "occurrences": 633,
+   "typed_any": 51,
+   "typed_before": 37,
+   "untyped": [
+    "I^1",
+    "I^{d-1}",
+    "j",
+    "e",
+    "v",
+    "w",
+    "g",
+    "t_n",
+    "\\mathbb{Z}",
+    "x_j^{a_j}",
+    "\\mathcal{X}_3",
+    "p_n"
+   ]
+  },
+  {
+   "paper": "1812.02434",
+   "symbols": 54,
+   "occurrences": 229,
+   "typed_any": 27,
+   "typed_before": 20,
+   "untyped": [
+    "a_2",
+    "a_3",
+    "a_i",
+    "e_1",
+    "x_i",
+    "y_i",
+    "j",
+    "T_1",
+    "T_3",
+    "T_4",
+    "T_2",
+    "T_5"
+   ]
+  },
+  {
+   "paper": "1901.04848",
+   "symbols": 121,
+   "occurrences": 982,
+   "typed_any": 76,
+   "typed_before": 46,
+   "untyped": [
+    "L'",
+    "U'",
+    "r",
+    "c_1",
+    "c_2",
+    "E_i",
+    "E_2",
+    "T_i",
+    "V_i^1",
+    "K",
+    "S_i",
+    "\\mathbf{w}_1"
+   ]
+  },
+  {
+   "paper": "1902.05321",
+   "symbols": 84,
+   "occurrences": 534,
+   "typed_any": 53,
+   "typed_before": 38,
+   "untyped": [
+    "N_{D_2}",
+    "E_8",
+    "M_1",
+    "M_2",
+    "K_{-2}",
+    "K_{-4}",
+    "K_1",
+    "K_2",
+    "N_2",
+    "N_{D_i}",
+    "\\operatorname{Id}_X",
+    "H^4"
+   ]
+  },
+  {
+   "paper": "1903.09490",
+   "symbols": 50,
+   "occurrences": 223,
+   "typed_any": 40,
+   "typed_before": 38,
+   "untyped": [
+    "P_x",
+    "V^{k-1}",
+    "E_Y",
+    "x",
+    "S",
+    "P^0_y",
+    "V_1",
+    "V_2",
+    "z",
+    "u"
+   ]
+  },
+  {
+   "paper": "1904.09434",
+   "symbols": 84,
+   "occurrences": 308,
+   "typed_any": 53,
+   "typed_before": 30,
+   "untyped": [
+    "C^1",
+    "f_{c}",
+    "f_c",
+    "d_H",
+    "R",
+    "M",
+    "K",
+    "f",
+    "x",
+    "\\mathcal{C}_k",
+    "b_{N_1}",
+    "f^{S_n}"
+   ]
+  },
+  {
+   "paper": "1905.12404",
+   "symbols": 142,
+   "occurrences": 1036,
+   "typed_any": 86,
+   "typed_before": 65,
+   "untyped": [
+    "X'",
+    "D'",
+    "j",
+    "\\operatorname{PHom}",
+    "\\operatorname{SPHom}",
+    "S_2",
+    "r'",
+    "d'",
+    "E''",
+    "\\operatorname{wt}",
+    "\\operatorname{wt}'",
+    "\\operatorname{wt}''"
+   ]
+  },
+  {
+   "paper": "1906.11723",
+   "symbols": 17,
+   "occurrences": 71,
+   "typed_any": 13,
+   "typed_before": 9,
+   "untyped": [
+    "k",
+    "F",
+    "n",
+    "L_{N}"
+   ]
+  },
+  {
+   "paper": "1907.09403",
+   "symbols": 66,
+   "occurrences": 363,
+   "typed_any": 37,
+   "typed_before": 25,
+   "untyped": [
+    "B_1",
+    "p",
+    "L^2",
+    "\\mathbb{R}^2",
+    "i",
+    "B_2",
+    "L",
+    "c_0",
+    "b_0",
+    "\\alpha",
+    "B_r",
+    "B_{r}"
+   ]
+  },
+  {
+   "paper": "1908.09358",
+   "symbols": 49,
+   "occurrences": 130,
+   "typed_any": 33,
+   "typed_before": 27,
+   "untyped": [
+    "p",
+    "\\mathbb{R}^{2n}",
+    "\\mathbb{R}^d",
+    "R",
+    "Z",
+    "J_0",
+    "J_1",
+    "m",
+    "a_j",
+    "e",
+    "s",
+    "M"
+   ]
+  },
+  {
+   "paper": "1910.00644",
+   "symbols": 104,
+   "occurrences": 750,
+   "typed_any": 69,
+   "typed_before": 52,
+   "untyped": [
+    "\\mathcal{O}_1",
+    "\\mathcal{O}_2",
+    "\\mathcal{O}",
+    "S_{n-1}",
+    "m^d",
+    "T^d",
+    "C_{2^d-1}",
+    "C_2^3",
+    "p^n",
+    "p^{1+2m}_{-}",
+    "p^2",
+    "q^i-1"
+   ]
+  },
+  {
+   "paper": "1912.05938",
+   "symbols": 96,
+   "occurrences": 619,
+   "typed_any": 80,
+   "typed_before": 58,
+   "untyped": [
+    "m_i",
+    "\\mathcal{L}_x",
+    "c",
+    "c_3",
+    "X_j'",
+    "D_i",
+    "a",
+    "r_-",
+    "\\mathbb{H}_r",
+    "A",
+    "X",
+    "S_j"
+   ]
+  },
+  {
+   "paper": "2001.07080",
+   "symbols": 80,
+   "occurrences": 570,
+   "typed_any": 52,
+   "typed_before": 37,
+   "untyped": [
+    "\\mathbb{Q}_p",
+    "\\alpha^{-1}",
+    "U_1",
+    "U_2",
+    "K_1",
+    "K_2",
+    "d",
+    "T_x",
+    "x",
+    "\\mathcal{F}",
+    "\\operatorname{id}_G",
+    "k"
+   ]
+  },
+  {
+   "paper": "2002.12421",
+   "symbols": 30,
+   "occurrences": 78,
+   "typed_any": 20,
+   "typed_before": 15,
+   "untyped": [
+    "b",
+    "n_i",
+    "s",
+    "M",
+    "X_M",
+    "N_M",
+    "B_q",
+    "k^2",
+    "\\alpha",
+    "f"
+   ]
+  },
+  {
+   "paper": "2004.00523",
+   "symbols": 50,
+   "occurrences": 241,
+   "typed_any": 32,
+   "typed_before": 26,
+   "untyped": [
+    "Z",
+    "U_i",
+    "\\mathcal{C}",
+    "v_i'",
+    "R",
+    "N",
+    "k",
+    "y",
+    "S",
+    "x",
+    "y'",
+    "U'"
+   ]
+  },
+  {
+   "paper": "2005.02821",
+   "symbols": 41,
+   "occurrences": 223,
+   "typed_any": 27,
+   "typed_before": 21,
+   "untyped": [
+    "a",
+    "x",
+    "X_{13}",
+    "T_1",
+    "T_2",
+    "S_1",
+    "S_2",
+    "P_K",
+    "P_Kf",
+    "L^{2}",
+    "\\mathcal{H}",
+    "S_{n}^2"
+   ]
+  },
+  {
+   "paper": "2006.04872",
+   "symbols": 32,
+   "occurrences": 246,
+   "typed_any": 21,
+   "typed_before": 14,
+   "untyped": [
+    "n",
+    "i_0",
+    "i_1",
+    "k_{i_0}",
+    "k_{i_1}",
+    "B",
+    "\\mathbb{R}",
+    "j",
+    "h",
+    "L",
+    "r"
+   ]
+  },
+  {
+   "paper": "2007.04924",
+   "symbols": 73,
+   "occurrences": 306,
+   "typed_any": 51,
+   "typed_before": 37,
+   "untyped": [
+    "F_D",
+    "F_1",
+    "P_{-a-1}",
+    "P_{-a}",
+    "P_{-a+1}",
+    "A_2",
+    "N",
+    "\\alpha'",
+    "u",
+    "v_i",
+    "C_2",
+    "C_1"
+   ]
+  },
+  {
+   "paper": "2008.02221",
+   "symbols": 125,
+   "occurrences": 1058,
+   "typed_any": 87,
+   "typed_before": 69,
+   "untyped": [
+    "g",
+    "I^{k-1}",
+    "C_2",
+    "X_0",
+    "\\alpha_0",
+    "p",
+    "X'",
+    "Q_i",
+    "c",
+    "X^0",
+    "T_xC",
+    "B_k"
+   ]
+  },
+  {
+   "paper": "2009.03492",
+   "symbols": 37,
+   "occurrences": 148,
+   "typed_any": 24,
+   "typed_before": 18,
+   "untyped": [
+    "\\mathcal{O}",
+    "P_-",
+    "G_-",
+    "g_1",
+    "g_2",
+    "g_1^{-1}",
+    "g_2^{-1}",
+    "x",
+    "y",
+    "h",
+    "\\mathfrak{B}_+",
+    "K_-"
+   ]
+  },
+  {
+   "paper": "2010.02884",
+   "symbols": 96,
+   "occurrences": 382,
+   "typed_any": 67,
+   "typed_before": 54,
+   "untyped": [
+    "H_p",
+    "i",
+    "m_1",
+    "m_2",
+    "X_j",
+    "x_j",
+    "c_p",
+    "a_l",
+    "b_m",
+    "c_{p}",
+    "\\mathfrak{g}",
+    "f"
+   ]
+  },
+  {
+   "paper": "2011.07716",
+   "symbols": 58,
+   "occurrences": 344,
+   "typed_any": 40,
+   "typed_before": 28,
+   "untyped": [
+    "\\mathbb{Z}",
+    "X_{gh}",
+    "f",
+    "A^G",
+    "X_1",
+    "n",
+    "N",
+    "Y_L",
+    "G_{P}",
+    "j",
+    "d_j",
+    "C"
+   ]
+  },
+  {
+   "paper": "2012.12019",
+   "symbols": 64,
+   "occurrences": 174,
+   "typed_any": 51,
+   "typed_before": 41,
+   "untyped": [
+    "h_{p}",
+    "\\mathbb{N}",
+    "g^{TX}",
+    "\\mathbb{Z}",
+    "L^2",
+    "i",
+    "r^{X}",
+    "g^{TX}_x",
+    "a_{L_p}",
+    "V",
+    "v_{p}",
+    "z"
+   ]
+  },
+  {
+   "paper": "2101.12186",
+   "symbols": 164,
+   "occurrences": 770,
+   "typed_any": 112,
+   "typed_before": 78,
+   "untyped": [
+    "\\mathbb{P}^{21}",
+    "U_x",
+    "k^2",
+    "N",
+    "\\mathbb{Z}^2",
+    "I_0",
+    "\\alpha",
+    "L_k",
+    "\\alpha_1",
+    "\\mathcal{M}",
+    "\\mathbb{Z}^{20}",
+    "\\mathbb{D}_M^1"
+   ]
+  },
+  {
+   "paper": "2103.00377",
+   "symbols": 91,
+   "occurrences": 556,
+   "typed_any": 63,
+   "typed_before": 45,
+   "untyped": [
+    "\\operatorname{Ind}",
+    "A_H",
+    "k",
+    "\\operatorname{Br}_Q^G",
+    "\\mathcal{C}_0",
+    "n",
+    "J",
+    "\\alpha",
+    "\\alpha'",
+    "H_2",
+    "D_0",
+    "\\operatorname{diagram}"
+   ]
+  },
+  {
+   "paper": "2103.15360",
+   "symbols": 56,
+   "occurrences": 130,
+   "typed_any": 29,
+   "typed_before": 24,
+   "untyped": [
+    "\\mathbb{R}^{n}",
+    "Z_{i}^a",
+    "a",
+    "z_i",
+    "f",
+    "\\mathbb{R}^n",
+    "Z^{n+1}_k",
+    "J_3",
+    "J_1",
+    "q_{ij}",
+    "z^a",
+    "z"
+   ]
+  },
+  {
+   "paper": "2105.02998",
+   "symbols": 85,
+   "occurrences": 487,
+   "typed_any": 60,
+   "typed_before": 43,
+   "untyped": [
+    "g",
+    "P",
+    "S",
+    "\\mathcal{L}_n",
+    "i",
+    "S_i",
+    "A_i",
+    "\\mathbb{Z}",
+    "f",
+    "\\alpha",
+    "p^a",
+    "a"
+   ]
+  },
+  {
+   "paper": "2106.09220",
+   "symbols": 76,
+   "occurrences": 351,
+   "typed_any": 40,
+   "typed_before": 30,
+   "untyped": [
+    "t",
+    "C^2",
+    "\\mathbf{z}_0",
+    "u^{p-1}",
+    "j",
+    "q",
+    "r",
+    "s",
+    "l",
+    "m",
+    "L^2",
+    "H^1"
+   ]
+  },
+  {
+   "paper": "2107.09942",
+   "symbols": 54,
+   "occurrences": 187,
+   "typed_any": 36,
+   "typed_before": 30,
+   "untyped": [
+    "L_2",
+    "L_5",
+    "J",
+    "H_1",
+    "U",
+    "\\mathcal{C}^0",
+    "\\mathcal{P}_0",
+    "\\mathbb{R}",
+    "\\mathcal{P}_{0}",
+    "k",
+    "q_1",
+    "q_2"
+   ]
+  },
+  {
+   "paper": "2108.12785",
+   "symbols": 138,
+   "occurrences": 849,
+   "typed_any": 81,
+   "typed_before": 50,
+   "untyped": [
+    "p",
+    "H^1",
+    "W_2",
+    "C^d",
+    "t'",
+    "t^k",
+    "V_2",
+    "\\mathrm{U}_1",
+    "v_p",
+    "\\mathrm{rk}",
+    "\\mathrm{deg}",
+    "\\mathrm{Coh}_X^-"
+   ]
+  },
+  {
+   "paper": "2110.07080",
+   "symbols": 88,
+   "occurrences": 209,
+   "typed_any": 38,
+   "typed_before": 25,
+   "untyped": [
+    "\\mathfrak{sp}_6",
+    "\\mathbb{Z}",
+    "H",
+    "H'",
+    "P",
+    "m",
+    "P_{n+l}",
+    "Q_l",
+    "Z",
+    "z_i",
+    "\\mathbb{C}^k",
+    "T_i"
+   ]
+  },
+  {
+   "paper": "2111.12660",
+   "symbols": 80,
+   "occurrences": 470,
+   "typed_any": 53,
+   "typed_before": 37,
+   "untyped": [
+    "A",
+    "\\mathbb{C}",
+    "b",
+    "y",
+    "m",
+    "m^{-2}",
+    "F_1",
+    "F_2",
+    "Q_{i}",
+    "Q_{k}",
+    "\\mathbb{R}^{m+1}",
+    "v_i"
+   ]
+  },
+  {
+   "paper": "2112.14562",
+   "symbols": 72,
+   "occurrences": 257,
+   "typed_any": 41,
+   "typed_before": 34,
+   "untyped": [
+    "T",
+    "u_r",
+    "A'",
+    "T_1",
+    "B",
+    "\\mathbb{R}",
+    "N_2",
+    "m_H",
+    "\\mathbb{C}",
+    "w_{ij}",
+    "v",
+    "w_v"
+   ]
+  },
+  {
+   "paper": "2202.05496",
+   "symbols": 91,
+   "occurrences": 579,
+   "typed_any": 62,
+   "typed_before": 35,
+   "untyped": [
+    "p",
+    "\\mathfrak{sl}_{p-1}",
+    "\\mathcal{B}_p",
+    "\\mathcal{S}_p",
+    "\\mathfrak{sl}_{2n}",
+    "v",
+    "\\mathbf{c}",
+    "c",
+    "y",
+    "L",
+    "n",
+    "f_k"
+   ]
+  },
+  {
+   "paper": "2203.13885",
+   "symbols": 58,
+   "occurrences": 276,
+   "typed_any": 39,
+   "typed_before": 22,
+   "untyped": [
+    "N",
+    "K",
+    "B_H",
+    "\\operatorname{Spec}",
+    "\\operatorname{Loc}",
+    "i",
+    "\\operatorname{Gr}_G",
+    "j",
+    "f^{I_0}",
+    "g_1",
+    "g_2",
+    "g_3"
+   ]
+  },
+  {
+   "paper": "2206.12386",
+   "symbols": 62,
+   "occurrences": 224,
+   "typed_any": 36,
+   "typed_before": 24,
+   "untyped": [
+    "T_E",
+    "U_S",
+    "\\mathcal{M}",
+    "\\mathcal{H}^k",
+    "r_0",
+    "C_0",
+    "M",
+    "C_1",
+    "t_T",
+    "s_T",
+    "\\mathcal{H}^{n-1}",
+    "R_0"
+   ]
+  },
+  {
+   "paper": "2209.02607",
+   "symbols": 81,
+   "occurrences": 599,
+   "typed_any": 60,
+   "typed_before": 39,
+   "untyped": [
+    "n",
+    "i",
+    "z",
+    "y_2",
+    "x_a",
+    "\\alpha",
+    "u",
+    "\\mathcal{N}",
+    "r",
+    "j",
+    "f'",
+    "\\mathcal{S}'"
+   ]
+  },
+  {
+   "paper": "2210.05855",
+   "symbols": 28,
+   "occurrences": 124,
+   "typed_any": 17,
+   "typed_before": 11,
+   "untyped": [
+    "\\operatorname{lp}",
+    "\\operatorname{Ad}",
+    "X",
+    "N",
+    "u_{1}",
+    "u_{i}",
+    "\\mathcal{B}",
+    "f_{1}",
+    "f_{2}",
+    "\\mathcal{A}",
+    "d"
+   ]
+  },
+  {
+   "paper": "2211.08409",
+   "symbols": 120,
+   "occurrences": 767,
+   "typed_any": 88,
+   "typed_before": 58,
+   "untyped": [
+    "h^kq^lV",
+    "\\mathbf{B}",
+    "\\mathbf{R}^3",
+    "F^2",
+    "V_2",
+    "S'",
+    "b_i",
+    "W_0",
+    "W_1",
+    "A_{20}",
+    "n",
+    "d_k"
+   ]
+  },
+  {
+   "paper": "2301.01196",
+   "symbols": 55,
+   "occurrences": 204,
+   "typed_any": 37,
+   "typed_before": 28,
+   "untyped": [
+    "W^s",
+    "\\mathcal{X}",
+    "\\alpha_i",
+    "p_1",
+    "C_0",
+    "H_1",
+    "H_2",
+    "H_i",
+    "C_1",
+    "C_2",
+    "\\mathfrak{M}",
+    "\\mathcal{C}_T"
+   ]
+  },
+  {
+   "paper": "2302.09603",
+   "symbols": 43,
+   "occurrences": 221,
+   "typed_any": 27,
+   "typed_before": 14,
+   "untyped": [
+    "A_j",
+    "\\alpha_{j}",
+    "B_n",
+    "m",
+    "t",
+    "t^5",
+    "z",
+    "t^2",
+    "\\mathrm{ord}_t",
+    "\\mathbf{U}",
+    "V_i^{U_i}",
+    "p^{sn}"
+   ]
+  },
+  {
+   "paper": "2304.00124",
+   "symbols": 51,
+   "occurrences": 256,
+   "typed_any": 34,
+   "typed_before": 22,
+   "untyped": [
+    "\\mathbb{T}",
+    "H^1",
+    "L^p",
+    "N",
+    "W",
+    "H^{-100}",
+    "J",
+    "H^{-2}",
+    "H_i",
+    "s",
+    "g",
+    "H^s_c"
+   ]
+  },
+  {
+   "paper": "2305.02246",
+   "symbols": 250,
+   "occurrences": 1159,
+   "typed_any": 164,
+   "typed_before": 117,
+   "untyped": [
+    "g_f",
+    "h_M",
+    "V_d^k",
+    "z",
+    "S_n",
+    "n_0",
+    "\\mathcal{N}_d^k",
+    "\\mathcal{V}_d^k",
+    "m_n",
+    "s",
+    "t_1",
+    "Y_n"
+   ]
+  },
+  {
+   "paper": "2306.04007",
+   "symbols": 62,
+   "occurrences": 272,
+   "typed_any": 47,
+   "typed_before": 32,
+   "untyped": [
+    "B_q",
+    "d",
+    "q^3+1",
+    "q^4+q^2+1",
+    "q^2-1",
+    "q^2-q-2",
+    "q^3",
+    "\\mathcal{T}_X",
+    "\\mathcal{T}",
+    "n^{-m}",
+    "R",
+    "A_t"
+   ]
+  },
+  {
+   "paper": "2307.14871",
+   "symbols": 17,
+   "occurrences": 24,
+   "typed_any": 7,
+   "typed_before": 6,
+   "untyped": [
+    "C",
+    "B_1",
+    "j",
+    "z_j",
+    "k",
+    "y_j",
+    "z_2",
+    "D",
+    "T",
+    "f"
+   ]
+  },
+  {
+   "paper": "2309.02107",
+   "symbols": 67,
+   "occurrences": 338,
+   "typed_any": 47,
+   "typed_before": 31,
+   "untyped": [
+    "V'",
+    "p",
+    "f_{n+1}",
+    "f^{m}",
+    "z^2+c",
+    "f^{6p_2}",
+    "Y'",
+    "f^{p_1}",
+    "g_1",
+    "Y_c",
+    "J_i",
+    "C"
+   ]
+  },
+  {
+   "paper": "2310.05756",
+   "symbols": 84,
+   "occurrences": 348,
+   "typed_any": 56,
+   "typed_before": 32,
+   "untyped": [
+    "\\mathbb{S}^2",
+    "S^k",
+    "\\mathbb{R}^3",
+    "E_1",
+    "E_2",
+    "N^3",
+    "\\operatorname{diagram}",
+    "t",
+    "\\mathcal{O}",
+    "L",
+    "n_i",
+    "H'"
+   ]
+  },
+  {
+   "paper": "2311.17537",
+   "symbols": 46,
+   "occurrences": 126,
+   "typed_any": 23,
+   "typed_before": 15,
+   "untyped": [
+    "C^k",
+    "C^{k-r}",
+    "C^2",
+    "A",
+    "j",
+    "C^1",
+    "U",
+    "\\mathbb{C}",
+    "\\mathbb{T}^d",
+    "B_n",
+    "\\mathcal{R}_N",
+    "B_0"
+   ]
+  },
+  {
+   "paper": "2401.04000",
+   "symbols": 39,
+   "occurrences": 99,
+   "typed_any": 23,
+   "typed_before": 20,
+   "untyped": [
+    "\\mathbb{R}^r",
+    "V_j",
+    "h_j",
+    "q",
+    "j",
+    "F_Y",
+    "F_{Y_k}",
+    "t_j-t_k-1",
+    "\\mathcal{B}_{kj}",
+    "a_{jk}",
+    "T",
+    "p"
+   ]
+  },
+  {
+   "paper": "2402.19174",
+   "symbols": 62,
+   "occurrences": 436,
+   "typed_any": 53,
+   "typed_before": 39,
+   "untyped": [
+    "\\mathrm{Lie}_{m}",
+    "\\mathrm{Lie}_m",
+    "n^{th}",
+    "B",
+    "n_1",
+    "Y_2",
+    "S^{1}",
+    "w_j",
+    "T^i"
+   ]
+  },
+  {
+   "paper": "2404.14628",
+   "symbols": 58,
+   "occurrences": 213,
+   "typed_any": 34,
+   "typed_before": 25,
+   "untyped": [
+    "\\mathcal{W}",
+    "p^k",
+    "p^{k+1}",
+    "w",
+    "C",
+    "r",
+    "t",
+    "\\mathcal{A}_r",
+    "j",
+    "i",
+    "D",
+    "R"
+   ]
+  },
+  {
+   "paper": "2405.18713",
+   "symbols": 40,
+   "occurrences": 181,
+   "typed_any": 24,
+   "typed_before": 17,
+   "untyped": [
+    "n",
+    "x",
+    "B_x",
+    "U_x",
+    "Q",
+    "D_E",
+    "D_S",
+    "D_Q",
+    "z_0",
+    "j",
+    "\\alpha",
+    "K"
+   ]
+  },
+  {
+   "paper": "2407.13877",
+   "symbols": 11,
+   "occurrences": 83,
+   "typed_any": 4,
+   "typed_before": 0,
+   "untyped": [
+    "C^k",
+    "C^{k+1}",
+    "C^r",
+    "r",
+    "H^{-1}",
+    "C^{1}",
+    "L^n"
+   ]
+  },
+  {
+   "paper": "2409.01182",
+   "symbols": 105,
+   "occurrences": 424,
+   "typed_any": 61,
+   "typed_before": 38,
+   "untyped": [
+    "\\mathcal{S}",
+    "\\mathcal{D}_0",
+    "x_2",
+    "S_M",
+    "w",
+    "t",
+    "g_H^+",
+    "Q_2",
+    "\\mathcal{S}_h",
+    "c_2",
+    "d_0",
+    "X_0^{-1}"
+   ]
+  },
+  {
+   "paper": "2410.11622",
+   "symbols": 77,
+   "occurrences": 337,
+   "typed_any": 54,
+   "typed_before": 42,
+   "untyped": [
+    "K_i",
+    "\\mathbb{R}",
+    "A",
+    "s_i",
+    "r_r",
+    "r_l",
+    "\\mathbb{C}",
+    "F_w",
+    "s^w",
+    "g",
+    "L",
+    "\\mathbb{T}"
+   ]
+  },
+  {
+   "paper": "2412.01216",
+   "symbols": 33,
+   "occurrences": 144,
+   "typed_any": 18,
+   "typed_before": 11,
+   "untyped": [
+    "C_{num}",
+    "C_{coh}",
+    "F_{num}",
+    "h_n",
+    "d",
+    "f^m",
+    "r_1c_1+r_2c_2",
+    "f^{-1}",
+    "e",
+    "L^i",
+    "L_1+L_2",
+    "c_1-c_2"
+   ]
+  },
+  {
+   "paper": "2502.03028",
+   "symbols": 100,
+   "occurrences": 717,
+   "typed_any": 53,
+   "typed_before": 31,
+   "untyped": [
+    "\\mathfrak{gl}_n",
+    "\\mathsf{P}_{k+1}",
+    "y",
+    "\\alpha",
+    "\\mathbb{Z}",
+    "f'",
+    "e_s",
+    "e_t",
+    "g'",
+    "s",
+    "t",
+    "s_j"
+   ]
+  },
+  {
+   "paper": "2505.00943",
+   "symbols": 50,
+   "occurrences": 240,
+   "typed_any": 31,
+   "typed_before": 17,
+   "untyped": [
+    "i",
+    "\\mathbb{R}",
+    "H_2",
+    "H_1",
+    "s",
+    "S^n",
+    "H_J",
+    "T_i",
+    "H_{ij}",
+    "G",
+    "g",
+    "B_m"
+   ]
+  },
+  {
+   "paper": "2509.03217",
+   "symbols": 41,
+   "occurrences": 133,
+   "typed_any": 18,
+   "typed_before": 14,
+   "untyped": [
+    "x_{k}",
+    "\\mathbb{R}^n",
+    "a",
+    "E",
+    "L",
+    "c_{n}",
+    "B_{1}",
+    "C_{3}",
+    "C_{1}",
+    "C_{2}",
+    "x",
+    "L^1"
+   ]
+  }
+ ],
+ "total": {
+  "papers": 95,
+  "symbols": 6738,
+  "occurrences": 36143,
+  "typed_any": 4425,
+  "typed_before": 3124,
+  "by_kind": {
+   "before": 11090,
+   "after_be": 4431,
+   "notation": 217
+  }
+ }
+}

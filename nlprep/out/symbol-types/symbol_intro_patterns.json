@@ -1,0 +1,78 @@
+{
+ "_note": "Introducing phrases we are willing to trust without a model. Each entry: category, a regex over the sentence text (the symbol appears as MATHn), and which group holds the type phrase (0 = no type phrase, the phrase is fixed or absent). Patterns are intentionally generous in number and narrow in shape: only phrasings that, in mathematical writing, have exactly one reading.",
+ "groups": {},
+ "trusted_groups": [],
+ "note_on_is_a": "「X is a Y」既可能是设定（作为前提给出）也可能是命题的结论（要证明的）。只有当所在句子不是结论时才可信，判定交给句子的角色；本文件把它单列，默认不进可靠层。",
+ "_revision": "2026-12-02 扩充：加入 let us denote / will be denoted by / 我们称…为 / for X a … / with X a … / set·put·write 赋值等，全部是只有一种读法的说法。",
+ "_dropped": "2026-12-02 踢掉「if/when/for/with X is a Y」「consider/choose X a Y」：这些是句子里的局部假设或选取，不是对符号的引入，抽出来的类型会与该符号在别处的说法冲突。",
+ "_retired": {
+  "when": "2026-12-02",
+  "why": "抽样 24 条里约 9 条抽错，且错法（where X is a 抓住题目条件、短语越界到从句、for any X, denote by Y 处符号与短语错位）无法用规则区分干净。要求是零错误，所以整层退役，不再从原文抽取符号类型。",
+  "what_remains": "符号只连「首次出现」的边，加上同节兜底；类型信息改由 Lean 一侧提供——配对之后 Lean 声明里类型是显式的，可以直接与原文段落对照，不需要我们从自然语言里猜。"
+ },
+ "_retired_patterns": {
+  "let_be": [
+   "\\blet\\s+MATHn\\s+be\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|\\s+(?:such|which|where|with|satisfying|and\\s+let)\\b|$)",
+   "\\bwe\\s+let\\s+MATHn\\s+be\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|\\s+(?:such|which|where|with|satisfying)\\b|$)",
+   "\\bwe\\s+now\\s+let\\s+MATHn\\s+be\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bsuppose\\s+MATHn\\s+is\\s+(?:a|an)\\s+(.{3,90}?)(?=[,;.]|\\s+(?:such|which|where|with|satisfying)\\b|$)",
+   "\\bassume\\s+MATHn\\s+is\\s+(?:a|an)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\btake\\s+MATHn\\s+to\\s+be\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bfix\\s+MATHn\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\blet\\s+MATHn\\s+denote\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)"
+  ],
+  "denote_write": [
+   "\\b(?:we\\s+)?denote\\s+by\\s+MATHn\\b",
+   "\\b(?:we\\s+)?write\\s+MATHn\\s+for\\b",
+   "\\b(?:we\\s+)?write\\s+MATHn\\s+to\\s+denote\\b",
+   "\\bby\\s+MATHn\\s+we\\s+(?:denote|mean|write)\\b",
+   "\\bMATHn\\s+(?:denotes|stands\\s+for|means|will\\s+denote|denote)\\b",
+   "\\bwe\\s+(?:shall\\s+)?use\\s+MATHn\\s+(?:to\\s+denote|for)\\b",
+   "\\bMATHn\\s+is\\s+used\\s+to\\s+denote\\b",
+   "\\blet\\s+us\\s+denote\\s+by\\s+MATHn\\b",
+   "\\bdenote\\s+MATHn\\s+by\\b",
+   "\\bMATHn\\s+will\\s+be\\s+denoted\\s+by\\b",
+   "\\bwe\\s+(?:shall\\s+)?use\\s+the\\s+notation\\s+MATHn\\b",
+   "\\bMATHn\\s+is\\s+our\\s+notation\\s+for\\b",
+   "\\bwe\\s+introduce\\s+MATHn\\s+(?:to\\s+denote|for)\\b",
+   "\\bthe\\s+notation\\s+MATHn\\s+stands\\s+for\\b",
+   "\\bwe\\s+abbreviate\\b[^.]{0,40}\\bby\\s+MATHn\\b",
+   "\\bMATHn\\s+abbreviates\\b",
+   "\\bwe\\s+denote\\s+MATHn\\s+by\\b"
+  ],
+  "call_define": [
+   "\\bwe\\s+call\\s+MATHn\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bMATHn\\s+is\\s+called\\s+(?:a|an|the)?\\s*(.{3,90}?)(?=[,;.]|$)",
+   "\\bMATHn\\s+are\\s+called\\s+(?:a|an|the)?\\s*(.{3,90}?)(?=[,;.]|$)",
+   "\\bMATHn\\s+is\\s+said\\s+to\\s+be\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bwe\\s+define\\s+MATHn\\s+to\\s+be\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bwe\\s+define\\s+MATHn\\s+as\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bdefine\\s+MATHn\\s+to\\s+be\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bwe\\s+refer\\s+to\\s+MATHn\\s+as\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bMATHn\\s+is\\s+referred\\s+to\\s+as\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bMATHn\\s+is\\s+defined\\s+to\\s+be\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bMATHn\\s+is\\s+defined\\s+as\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bMATHn\\s+is\\s+shorthand\\s+for\\b",
+   "\\bcall\\s+MATHn\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bwe\\s+say\\s+MATHn\\s+is\\s+(?:a|an)\\s+(.{3,90}?)(?=\\s+if\\b|[,;.]|$)"
+  ],
+  "context_is": [
+   "\\bwhere\\s+MATHn\\s+is\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bhere\\s+MATHn\\s+is\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bthroughout,?\\s+MATHn\\s+(?:is|denotes)\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)",
+   "\\bfrom\\s+now\\s+on,?\\s+MATHn\\s+(?:is|denotes)\\s+(?:a|an|the)\\s+(.{3,90}?)(?=[,;.]|$)"
+  ],
+  "assign": [
+   "\\bMATHn\\s*:=\\s*(.{1,60}?)(?=[,;.]|$)",
+   "\\bMATHn\\s*\\\\coloneqq\\s*(.{1,60}?)(?=[,;.]|$)",
+   "\\b(?:set|put|define)\\s+MATHn\\s*(?::=|\\\\coloneqq)\\s*(.{1,60}?)(?=[,;.]|$)",
+   "\\bwe\\s+set\\s+MATHn\\s*=\\s*(.{1,60}?)(?=[,;.]|$)",
+   "\\bput\\s+MATHn\\s*=\\s*(.{1,60}?)(?=[,;.]|$)",
+   "\\bwrite\\s+MATHn\\s*=\\s*(.{1,60}?)(?=[,;.]|$)",
+   "\\bMATHn\\s*\\\\triangleq\\s*(.{1,60}?)(?=[,;.]|$)"
+  ],
+  "is_a": [
+   "\\bMATHn\\s+is\\s+(?:a|an)\\s+(.{3,90}?)(?=[,;.]|\\s+(?:such|which|where|with|satisfying)\\b|$)"
+  ]
+ }
+}
