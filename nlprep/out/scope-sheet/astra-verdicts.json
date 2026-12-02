@@ -1,0 +1,167 @@
+[
+ {
+  "case": "例 1",
+  "head": "例 1　2611.28952　s271",
+  "verdict": "结构需修正",
+  "prefix": "∀ MATH838, ∀ MATH839, ∀ MATH843, ∃ MATH844",
+  "restrict": "无（「where MATH841 denotes …」是记号说明，不是限制）",
+  "neg": "无",
+  "risk": "把最后那个 ∃ MATH844 提到 ∀ MATH843 之外——那样变成「存在一个 MATH844 对所有 MATH843 成立」，比原文强",
+  "conf": "需上下文：若 MATH844 只依赖 838/839，则它在外层",
+  "note": "应先分开两项：前半对 838、839 断言 840；后半对每个 843 存在 844 使等号成立。838、839 是否也是后半的参数须看公式。单句不保证有统一的 844 对所有 843 适用。"
+ },
+ {
+  "case": "例 2",
+  "head": "例 2　2611.28952　s229",
+  "verdict": "结构对",
+  "prefix": "∀ MATH698, ∀ MATH699, ∃ MATH702",
+  "restrict": "MATH699 是 tridiagonal matrix，且 with pair MATH700；MATH702 带 with MATH703",
+  "neg": "无",
+  "risk": "把 ∃ MATH702 当成全局存在。原文是「对每一组 (698, 699) 各自存在一组符号」",
+  "conf": "高",
+  "note": "对每个 698 及每个满足三对角和配对条件的 699，分别选取一组符号 702，使 703 与 701 同时成立。全称对象的限制写在前件，存在见证的限制与结论合取。"
+ },
+ {
+  "case": "例 3",
+  "head": "例 3　2611.28952　s118",
+  "verdict": "结构需修正",
+  "prefix": "∀ MATH329, ∃! MATH330",
+  "restrict": "MATH331 在 MATH332 之上（MATH332 是外层参数，隐含全称）",
+  "neg": "无",
+  "risk": "「exactly one」是 ∃!，不是 ∃；把 MATH332 漏掉外层全称",
+  "conf": "高",
+  "note": "∀329，∃!330 的主干正确。唯一性覆盖整个“相应的对在 332 上幂零”的性质。“over 332”只标出基底；它是否固定、是否需全称量化，要查公式或上下文。"
+ },
+ {
+  "case": "例 4",
+  "head": "例 4　2611.29848　s119",
+  "verdict": "结构对",
+  "prefix": "∀ (type), ∀ (vertex of MATH258), ∀ (12 个坐标)",
+  "restrict": "type 取自 twenty types",
+  "neg": "无",
+  "risk": "把「all twelve coordinates」当成一个集合对象，实际是 12 个逐一的全称",
+  "conf": "高",
+  "note": "先选二十种类型之一，再取相应对象的顶点，最后逐个检查十二个坐标。写作 ∀i∈{1,…,12} 即可；写作“坐标值的集合包含于 MATH259”也等价。"
+ },
+ {
+  "case": "例 5",
+  "head": "例 5　2611.29848　s167",
+  "verdict": "结构对",
+  "prefix": "∀ (type), ∀ (facet MATH388 of MATH389), ∃ (edge MATH390)",
+  "restrict": "type 取自 ten full-dimensional types；edge 需使 Whitehead move 可行",
+  "neg": "无",
+  "risk": "漏掉 ∃（原文「at an edge … at which」是存在一条边）；或把 edge 放到 facet 之外",
+  "conf": "高",
+  "note": "对每个指定类型及其每个面，存在同一条边同时满足“该面出现在此边”和“此边处的 Whitehead move 可行”。句中没有边的唯一性要求。"
+ },
+ {
+  "case": "例 6",
+  "head": "例 6　2611.29848　s181",
+  "verdict": "结构对",
+  "prefix": "∀ (type), ∀ (facet)；第二分句 ¬∃ (facet)",
+  "restrict": "type 取自 ten full-dimensional types",
+  "neg": "后半「none leads to a lower-dimensional or infeasible type」是否定量化 ¬∃",
+  "risk": "把 none 写成 ∀¬ 也对，但写成 ∃¬ 就错；「that edge」要回指 facet 所在的边",
+  "conf": "中高",
+  "note": "类型和面的范围支配两分句。后半排除任何这样的移动导向低维或不可行类型，可写成“对每个所述类型及面，¬(低维 ∨ 不可行)”。that edge 回指与该面相应的边。"
+ },
+ {
+  "case": "例 7",
+  "head": "例 7　2611.32796　s311",
+  "verdict": "结构对",
+  "prefix": "∃ MATH715, ∀ MATH716, ∃ MATH717",
+  "restrict": "inf-sup 关于范数 MATH714；MATH718 是 MATH717 的条件",
+  "neg": "无",
+  "risk": "把 ∃ MATH715 移到 ∀ MATH716 之后，变成「对每个 MATH716 各自存在 715」——常数不再统一",
+  "conf": "高",
+  "note": "715 在 716 之前选定，须对全部 716 通用；717 可随 716 改变。713 和范数 714 是稳定性断言的背景，718 是见证须满足的性质。"
+ },
+ {
+  "case": "例 8",
+  "head": "例 8　2611.32796　s246",
+  "verdict": "结构需修正",
+  "prefix": "∀ (516, 517, 形状正则性, 多项式次数, REF152 里的常数), ∃ MATH515, ∀ MATH518, ∀ MATH519",
+  "restrict": "MATH515「depending on」后面列的那些——它们在全称外层",
+  "neg": "无",
+  "risk": "把「depending on」的参数当成 ∃，或把 MATH515 提到这些参数之外（变成绝对存在）",
+  "conf": "中高",
+  "note": "原句明确的次序是 ∃515，∀518，∀519。先固定 516、517 等允许依赖的数据即可。只有将这些背景数据也作为定理参数时，才在最外层补 ∀；depending on 本身不声明它们的取值域。"
+ },
+ {
+  "case": "例 9",
+  "head": "例 9　2611.32796　s262",
+  "verdict": "结构对",
+  "prefix": "∃ MATH563, ∃ MATH564, ∀ MATH568",
+  "restrict": "常数「independent of MATH565, MATH566, MATH567」——这条限制必须在树里出现",
+  "neg": "无",
+  "risk": "丢掉 independent of 这条限制；或把 565–567 当成 ∃",
+  "conf": "高",
+  "note": "先选同一对常数 563、564，再对所有 568 要求 569。独立性另要求：在允许的范围内改变 565 至 567，也可使用同一对常数。"
+ },
+ {
+  "case": "例 10",
+  "head": "例 10　2611.32796　s278",
+  "verdict": "结构对",
+  "prefix": "∃ MATH612, ∀ MATH616",
+  "restrict": "MATH612「independent of MATH613, MATH614, MATH615」；「(in both cases)」说明 616 的适用范围",
+  "neg": "无",
+  "risk": "丢掉 independent of；把「in both cases」当成两个量词",
+  "conf": "高",
+  "note": "同一个 612 对两种情形及所有允许的 616 适用，且独立于 613 至 615。“两种情形”限定断言适用范围；不能为每种情形分别重选 612。"
+ },
+ {
+  "case": "例 11",
+  "head": "例 11　2611.32796　s218",
+  "verdict": "结构需修正",
+  "prefix": "∀ MATH432, ∀ MATH434（在内层 433 的展开里）, ∀ MATH435, ∀ MATH436",
+  "restrict": "MATH432 须是 active mesh 上空间方向的分片多项式",
+  "neg": "无",
+  "risk": "把内层「for all MATH434」当成外层量词——它是对 MATH433 这个性质的展开，不是独立的全称",
+  "conf": "需上下文：要看 MATH433 怎么定义",
+  "note": "令 u=432。结构为 ∀u，(∀k∈434 所示范围，433(u,k)) → 438(u)。435、436 是括号中的特例，437 限定后一特例。公式占位符隐藏了具体变量，不能据此再添两个独立的 ∀。"
+ },
+ {
+  "case": "例 12",
+  "head": "例 12　2611.32796　s235",
+  "verdict": "结构需修正",
+  "prefix": "∀ MATH468, ∀ MATH470",
+  "restrict": "MATH469 随 468；MATH475 在 convention MATH476 on MATH477 之下",
+  "neg": "无",
+  "risk": "漏掉 convention——它不是量词，但属于必须继承的前提（依赖图里的边）",
+  "conf": "中",
+  "note": "令 u=468、K 为活动棱柱。结构为 ∀u，(∀K，469(u,K)) → 475(u)，并沿用 476 在 477 上的约定。括号列出特例。内层 ∀K 只管前件，把它提到整条蕴含之外会改变要求。"
+ },
+ {
+  "case": "例 13",
+  "head": "例 13　danmark　s1150",
+  "verdict": "结构需修正",
+  "prefix": "定义句，不产生存在断言；「Write X for some Y」= 「令 X 为任一 Y」",
+  "restrict": "MATH2038 是光滑局部闭子簇，MATH2039 是不可约局部系统，都在 MATH2040 上",
+  "neg": "无",
+  "risk": "把 some 读成 ∃ 断言——那会给这条命题凭空加一条存在性结论。数学写作里这种 some 是「任取」",
+  "conf": "中高",
+  "note": "Write 引入局部记号，可记录为“固定满足条件的 2038、2039，用 2037 记相应对象”。on 2040 在本句直接修饰局部系统；子簇与 2040 的关系须查公式。some 本身也不保证不同选择等价。"
+ },
+ {
+  "case": "例 14",
+  "head": "例 14　danmark　s409",
+  "verdict": "结构需修正",
+  "prefix": "∀ MATH708（外层全称，藏在「A … is rigid if」里）, ∃ MATH711, ∃ MATH712",
+  "restrict": "MATH708 是 MATH709 上的 MATH707-局部系统",
+  "neg": "无",
+  "risk": "丢掉外层 ∀（定义的主语是全称的）；或把 ∃ 提到定义之外",
+  "conf": "高",
+  "note": "对给定的局部系统 L，令 P(L) 为“存在 711 及阿贝尔化 712，使 L 定义所述孤立点”。按字面 if 是 P(L) → Rigid(L)；若此句约定 rigid 的定义，则写 Rigid(L) ↔ P(L)。两种读法中，∃ 都在 P 内。"
+ },
+ {
+  "case": "例 15",
+  "head": "例 15　danmark　s1143",
+  "verdict": "结构需修正",
+  "prefix": "∀ MATH2024（定义的主语）, ∃ MATH2025, ∃ MATH2026, ∃ MATH2029",
+  "restrict": "2025 光滑 Zariski-开稠密子概形；2026 光滑真族；2029 出现在 subquotient 条件里",
+  "neg": "无",
+  "risk": "把 ∃ 提到定义之外；漏掉最里层「for some MATH2029」",
+  "conf": "高",
+  "note": "We say … if 明确引入定义。对每个合适的 X，Motivic(X) ↔ ∃U,F,i，规定的开稠密、光滑、真性及子商条件同时成立。三个见证均在定义右侧；原表“否定与条件：无”漏了这一层。"
+ }
+]

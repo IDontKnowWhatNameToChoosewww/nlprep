@@ -1,0 +1,167 @@
+[
+ {
+  "paper": "2611.28952",
+  "sid": "s271",
+  "unit": "prop:bound",
+  "env": "proposition",
+  "text": "For every MATH838 and every MATH839 we have MATH840, where MATH841 denotes the MATH842-adic valuation, and for every MATH843 equality holds for some MATH844.",
+  "univ": 3,
+  "exist": 1,
+  "neg": 0,
+  "section": "The eigenvalue zero in Corless's family"
+ },
+ {
+  "paper": "2611.28952",
+  "sid": "s229",
+  "unit": "prop:resolvent",
+  "env": "proposition",
+  "text": "For every MATH698 and every tridiagonal matrix MATH699 with pair MATH700, MATH701 for some signs MATH702 with MATH703.",
+  "univ": 2,
+  "exist": 1,
+  "neg": 0,
+  "section": "Proofs of the main results > The resolvent, and the role of the population"
+ },
+ {
+  "paper": "2611.28952",
+  "sid": "s118",
+  "unit": "lem:mod2",
+  "env": "lemma",
+  "text": "For every MATH329 there is exactly one MATH330 for which the pair MATH331 over MATH332 is nilpotent.",
+  "univ": 1,
+  "exist": 1,
+  "neg": 0,
+  "section": "Preliminaries > The situation modulo 2"
+ },
+ {
+  "paper": "2611.29848",
+  "sid": "s119",
+  "unit": "thm:halfintegral",
+  "env": "theorem",
+  "text": "For every one of the twenty types, every vertex of MATH258 has all twelve coordinates in MATH259.",
+  "univ": 3,
+  "exist": 0,
+  "neg": 0,
+  "section": "Vertices of the polytopes"
+ },
+ {
+  "paper": "2611.29848",
+  "sid": "s167",
+  "unit": "thm:facetsubset",
+  "env": "theorem",
+  "text": "For each of the ten full-dimensional types, every facet MATH388 of MATH389 occurs at an edge MATH390 at which the Whitehead move is admissible.",
+  "univ": 2,
+  "exist": 0,
+  "neg": 0,
+  "section": "Facets of the full-dimensional polytopes and Whitehead-move gluing > Facets versus forced strata"
+ },
+ {
+  "paper": "2611.29848",
+  "sid": "s181",
+  "unit": "prop:closure",
+  "env": "proposition",
+  "text": "For every facet of every one of the ten full-dimensional types, the Whitehead move at that edge leads to one of the same ten types; none leads to a lower-dimensional or infeasible type.",
+  "univ": 2,
+  "exist": 0,
+  "neg": 1,
+  "section": "Facets of the full-dimensional polytopes and Whitehead-move gluing > The facet-gluing graph"
+ },
+ {
+  "paper": "2611.32796",
+  "sid": "s311",
+  "unit": "thm_stability",
+  "env": "theorem",
+  "text": "Then, the bilinear form MATH712 is inf-sup stable on MATH713 w.r.t. the norm MATH714, i.e. there is MATH715 such that for all MATH716 there exists MATH717 with MATH718.",
+  "univ": 1,
+  "exist": 2,
+  "neg": 0,
+  "section": "Discrete stability and continuity analysis > Control of the derivative and inf-sup stability"
+ },
+ {
+  "paper": "2611.32796",
+  "sid": "s246",
+  "unit": "lemma_IP_coercivity",
+  "env": "lemma",
+  "text": "There is MATH515 depending on MATH516, MATH517, the shape regularity, the polynomial degrees and the constants in REF152 such that for all MATH518 and all MATH519 there holds MATH520.",
+  "univ": 2,
+  "exist": 1,
+  "neg": 0,
+  "section": "Discrete stability and continuity analysis > Partial integration and symmetric testing"
+ },
+ {
+  "paper": "2611.32796",
+  "sid": "s262",
+  "unit": "lemma_weighted_symm_testing",
+  "env": "lemma",
+  "text": "There are constants MATH563, MATH564, independent of MATH565, MATH566, MATH567, such that for all MATH568 MATH569.",
+  "univ": 1,
+  "exist": 1,
+  "neg": 0,
+  "section": "Discrete stability and continuity analysis > Partial integration and symmetric testing"
+ },
+ {
+  "paper": "2611.32796",
+  "sid": "s278",
+  "unit": "lemma_derivative_testing",
+  "env": "lemma",
+  "text": "There is a constant MATH612, independent of MATH613, MATH614 and MATH615, such that for all MATH616 (in both cases) MATH617.",
+  "univ": 1,
+  "exist": 1,
+  "neg": 0,
+  "section": "Discrete stability and continuity analysis > Control of the derivative and inf-sup stability"
+ },
+ {
+  "paper": "2611.32796",
+  "sid": "s218",
+  "unit": "lemma_w_jumps",
+  "env": "lemma",
+  "text": "For any MATH432 that is a piecewise polynomial in space on the active mesh, i.e. MATH433 for all MATH434 (in particular for MATH435 and for MATH436 with MATH437), it holds MATH438.",
+  "univ": 2,
+  "exist": 0,
+  "neg": 0,
+  "section": "Discrete stability and continuity analysis > Ghost penalty related estimates"
+ },
+ {
+  "paper": "2611.32796",
+  "sid": "s235",
+  "unit": "lemma_B_Bmc",
+  "env": "lemma",
+  "text": "For all MATH468 with MATH469 for every active prism MATH470 (in particular for MATH471 and for MATH472 with MATH473 and MATH474) it holds MATH475, with the convention MATH476 on MATH477.",
+  "univ": 2,
+  "exist": 0,
+  "neg": 0,
+  "section": "Discrete stability and continuity analysis > Partial integration and symmetric testing"
+ },
+ {
+  "paper": "danmark",
+  "sid": "s1150",
+  "unit": "d:geom2",
+  "env": "definition",
+  "text": "Write MATH2037 for some smooth locally closed subvariety MATH2038 and some irreducible local system MATH2039 on MATH2040.",
+  "univ": 0,
+  "exist": 2,
+  "neg": 0,
+  "section": "Motivic realization of rigid local systems > The category of motivic sheaves > "
+ },
+ {
+  "paper": "danmark",
+  "sid": "s409",
+  "unit": "definition#182",
+  "env": "definition",
+  "text": "A MATH707-local system MATH708 on MATH709 is rigid if it defines an isolated point in MATH710 for some MATH711 and some abelianization MATH712.",
+  "univ": 0,
+  "exist": 2,
+  "neg": 0,
+  "section": "Basic notation > Rigid local systems > "
+ },
+ {
+  "paper": "danmark",
+  "sid": "s1143",
+  "unit": "d:mot",
+  "env": "definition",
+  "text": "We say that MATH2024 is motivic if there exists a smooth Zariski-open dense subscheme MATH2025 and a smooth proper family MATH2026 such that MATH2027 appears as a subquotient of MATH2028 for some MATH2029.",
+  "univ": 0,
+  "exist": 2,
+  "neg": 0,
+  "section": "Motivic realization of rigid local systems > The category of motivic sheaves > "
+ }
+]
