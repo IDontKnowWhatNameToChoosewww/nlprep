@@ -794,6 +794,8 @@ python3 scripts/lean_formula.py --answers OUT/structure_answers.json --out trees
 `pending_names.py` 的默认值都已改；`qwen4.0flash` 在该 endpoint 不存在，`qwen4` 只有 `qwen4-max`）。
 上面 12 轮的准确率**全部是 `qwen3.7-flash` 的结果**，换模型后不能直接沿用；要比较，需在同一批
 30 句上重跑 `ask_construction.py` 并重新人工判。
+| 换模型后重跑（2026-12-02） | `qwen3.8-flash` + 两条新检查（原子必须被 slot/公式引用；`Therefore/Thus/Hence/Then/Consequently` 开头必须用 `17`）。30 句：答 **26**、拒 4。构式分布：`1`×7、`14`×3、`3`×4、`12`×2、`2`×2、`17`×2、`0`×3、`11`×1、`9`×1、`18`×1。 |
+| 待判 | 26 条需人工判；这是新模型的第一个样本，不能与旧模型的 12/25、9/25 直接比。抽检表 `construction-review-26.*` 已放桌面。 |
 
 #### 6.5.2.2 为什么一直停在一半左右：诊断与下一步（2026-12-01）
 

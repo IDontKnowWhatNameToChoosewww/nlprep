@@ -77,7 +77,7 @@ def table_text():
 
 
 def key(ident, text):
-    return hashlib.sha1(("constr4|%s|%s" % (ident, text)).encode("utf-8")
+    return hashlib.sha1(("constr5|%s|%s" % (ident, text)).encode("utf-8")
                         ).hexdigest()[:16]
 
 
@@ -171,6 +171,23 @@ def validate(text, rec):
     if uncovered:
         probs.append("placeholders not used exactly once: %s"
                      % ", ".join(uncovered[:6]))
+    referenced = set(re.findall(r"\bA\d+\b", generate(cid, slots)))
+    for slot, kind in c["slots"].items():
+        val = slots.get(slot)
+        if kind == "atom" and isinstance(val, str):
+            referenced.add(val)
+        elif kind == "[atom]" and isinstance(val, list):
+            referenced.update(v for v in val if isinstance(v, str))
+    for name in atoms:
+        if name not in referenced:
+            probs.append("atom %s is declared but no slot or formula uses it"
+                         % name)
+    # 2) a sentence opening with a conclusion marker must use construction 17
+    m = re.match(r"\s*(therefore|thus|hence|then|consequently|accordingly|so)"
+                 r"\b", text.lower())
+    if m and cid != 17:
+        probs.append("sentence opens with %r but construction is %s, not 17 "
+                     "(conclusion_from_context)" % (m.group(1), cid))
     if probs:
         return None, probs
     formula = generate(cid, slots)

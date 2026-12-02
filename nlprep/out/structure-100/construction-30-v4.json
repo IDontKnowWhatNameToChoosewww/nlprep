@@ -1,0 +1,351 @@
+{
+ "answers": {
+  "82a6c6c50bd761cc": {
+   "kind": "structure",
+   "construction": 1,
+   "atoms": {
+    "A1": "MATH1234 is trivially MATH1235",
+    "A2": "the cohomology is usually called the cohomology of the Lie algebra MATH1236, denoted simply by MATH1237"
+   },
+   "slots": {
+    "premise": "A1",
+    "conclusion": "A2"
+   },
+   "formula": "A1 → A2"
+  },
+  "5cf4c00573e0b6d5": {
+   "kind": "structure",
+   "construction": 14,
+   "atoms": {
+    "A1": "MATH282 be a marked bordered surface"
+   },
+   "slots": {
+    "atom": "A1"
+   },
+   "formula": "A1"
+  },
+  "63ad23f874554cbc": {
+   "kind": "structure",
+   "construction": 12,
+   "atoms": {
+    "A1": "an arc on MATH283",
+    "A2": "a smooth path MATH284 on MATH285 connecting points of MATH286 whose interior lies in the interior of MATH287 and which has no self-intersections in its interior"
+   },
+   "slots": {
+    "left": "A1",
+    "right": "A2"
+   },
+   "formula": "A1 ↔ A2"
+  },
+  "1cc0f379846de443": {
+   "kind": "structure",
+   "construction": 11,
+   "atoms": {
+    "A1": "MATH288 is not homotopic, relative to its endpoints, to a single point or to a path in MATH289 whose interior contains no marked points"
+   },
+   "slots": {
+    "atom": "A1"
+   },
+   "formula": "A1"
+  },
+  "cbae5232d64fa3fc": {
+   "kind": "structure",
+   "construction": 12,
+   "atoms": {
+    "A1": "a boundary segment",
+    "A2": "A segment of the boundary of MATH290 that connects two marked points (possibly coinciding) without passing through a third marked point"
+   },
+   "slots": {
+    "left": "A1",
+    "right": "A2"
+   },
+   "formula": "A1 ↔ A2"
+  },
+  "10f19903c282f15b": {
+   "kind": "structure",
+   "construction": 3,
+   "atoms": {
+    "A1": "We get the following analogue of Theorem REF413",
+    "A2": "which is proved in the same way."
+   },
+   "slots": {
+    "predicates": [
+     "A1",
+     "A2"
+    ]
+   },
+   "formula": "(A1 ∧ A2)"
+  },
+  "4ff9a257347f96e9": {
+   "kind": "structure",
+   "construction": 14,
+   "atoms": {
+    "A1": "MATH399 and MATH400 be the (finite) Weyl group of MATH401 and the (affine) Weyl group of MATH402, respectively, where MATH403 is the simple reflection with respect to MATH404 for MATH405."
+   },
+   "slots": {
+    "atom": "A1"
+   },
+   "formula": "A1"
+  },
+  "a65e2f468ada53ee": {
+   "kind": "structure",
+   "construction": 14,
+   "atoms": {
+    "A1": "We denote by MATH406 the length function on MATH407, whose restriction to MATH408 agrees with the one on MATH409, by MATH410 the identity element, and by MATH411 the longest element."
+   },
+   "slots": {
+    "atom": "A1"
+   },
+   "formula": "A1"
+  },
+  "d8360bc22a90647b": {
+   "kind": "structure",
+   "construction": 9,
+   "atoms": {
+    "A1": "let MATH413 denote the translation in MATH414 by MATH415 (see REF102); for MATH416, we have MATH417."
+   },
+   "slots": {
+    "binds": [
+     "MATH412"
+    ],
+    "body": "A1"
+   },
+   "formula": "(∀ x : Nat, A1)"
+  },
+  "b5e5fb56dc8d7b08": {
+   "kind": "structure",
+   "construction": 0,
+   "atoms": {
+    "A1": "the map of quasi-parabolic vector bundles MATH2800 induces an isomorphism MATH2801."
+   },
+   "slots": {
+    "atom": "A1"
+   },
+   "formula": "A1"
+  },
+  "6be9a17b8e0e4257": {
+   "kind": "structure",
+   "construction": 17,
+   "atoms": {
+    "A1": "MATH2802 is an isomorphism between moduli spaces of parabolic vector bundles on MATH2803 such that the induced automorphism on the marked curve is the identity."
+   },
+   "slots": {
+    "atom": "A1"
+   },
+   "formula": "A1"
+  },
+  "c89b9c8e93306468": {
+   "kind": "structure",
+   "construction": 1,
+   "atoms": {
+    "A1": "we can do this for every automorphism of the marked curve",
+    "A2": "we can assume without loss of generality that MATH2804 induced the identity map on MATH2805."
+   },
+   "slots": {
+    "premise": "A1",
+    "conclusion": "A2"
+   },
+   "formula": "A1 → A2"
+  },
+  "3e44c035b5389db7": {
+   "kind": "structure",
+   "construction": 1,
+   "atoms": {
+    "A1": "the Hecke operators away from MATH114 act trivially on MATH115",
+    "A2": "the passage to the localization at MATH116 can already be done on the sheaf MATH117."
+   },
+   "slots": {
+    "premise": "A1",
+    "conclusion": "A2"
+   },
+   "formula": "A1 → A2"
+  },
+  "bf8d0367cf268e19": {
+   "kind": "structure",
+   "construction": 18,
+   "atoms": {
+    "A1": "to use geometry on MATH118"
+   },
+   "slots": {
+    "atom": "A1"
+   },
+   "formula": "A1"
+  },
+  "7eaf62d9afb570d8": {
+   "kind": "structure",
+   "construction": 2,
+   "atoms": {
+    "A1": "(the localization at MATH119 of) MATH120 will turn out to be perverse (up to shift)",
+    "A2": "is concentrated in one degree on the largest stratum where it is nonzero"
+   },
+   "slots": {
+    "predicates": [
+     "A1",
+     "A2"
+    ]
+   },
+   "formula": "(A1 ∧ A2)"
+  },
+  "e80f5e21ff02fed1": {
+   "kind": "structure",
+   "construction": 2,
+   "atoms": {
+    "A1": "(the localization at MATH121 of) MATH122 will be concentrated in one degree",
+    "A2": "flat"
+   },
+   "slots": {
+    "predicates": [
+     "A1",
+     "A2"
+    ]
+   },
+   "formula": "(A1 ∧ A2)"
+  },
+  "30f547032ac4784f": {
+   "kind": "structure",
+   "construction": 17,
+   "atoms": {
+    "A1": "not much information is lost by passing to the alternating sum of the MATH123-cohomology groups"
+   },
+   "slots": {
+    "atom": "A1"
+   },
+   "formula": "A1"
+  },
+  "3e7b464e0d1c7fe8": {
+   "kind": "structure",
+   "construction": 3,
+   "atoms": {
+    "A1": "we will use this argument inductively to show that MATH124 is trivial on all strata except the MATH125-dimensional stratum",
+    "A2": "which will then give the desired bound"
+   },
+   "slots": {
+    "predicates": [
+     "A1",
+     "A2"
+    ]
+   },
+   "formula": "(A1 ∧ A2)"
+  },
+  "742e2aab3c2e30fd": {
+   "kind": "structure",
+   "construction": 1,
+   "atoms": {
+    "A1": "MATH3879 is a finite place of MATH3880 such that MATH3881",
+    "A2": "the dual map to the MATH3882-morphism MATH3883 defines the transfer MATH3884, (Case 1) of Section 4.2 of REF350"
+   },
+   "slots": {
+    "premise": "A1",
+    "conclusion": "A2"
+   },
+   "formula": "A1 → A2"
+  },
+  "ec1350f6be7b7aa0": {
+   "kind": "structure",
+   "construction": 1,
+   "atoms": {
+    "A1": "MATH3885",
+    "A2": "Section 4.2 of loc. cit., (Case 2), constructs a MATH3886-transfer MATH3887 of MATH3888"
+   },
+   "slots": {
+    "premise": "A1",
+    "conclusion": "A2"
+   },
+   "formula": "A1 → A2"
+  },
+  "a0ea37e754171fca": {
+   "kind": "structure",
+   "construction": 1,
+   "atoms": {
+    "A1": "MATH3889 splits in MATH3890 (e.g. if MATH3891)",
+    "A2": "MATH3892 is surjective"
+   },
+   "slots": {
+    "premise": "A1",
+    "conclusion": "A2"
+   },
+   "formula": "A1 → A2"
+  },
+  "d44072db372d2564": {
+   "kind": "structure",
+   "construction": 0,
+   "atoms": {
+    "A1": "It is also possible to define a transfer MATH3893, as in Section 4 of loc. cit., making the obvious diagram commutative"
+   },
+   "slots": {
+    "atom": "A1"
+   },
+   "formula": "A1"
+  },
+  "54decc98c4f62af3": {
+   "kind": "structure",
+   "construction": 0,
+   "atoms": {
+    "A1": "the definition of MATH563 did not make use of the Hodge filtration"
+   },
+   "slots": {
+    "atom": "A1"
+   },
+   "formula": "A1"
+  },
+  "0295cf34ff6ff480": {
+   "kind": "structure",
+   "construction": 3,
+   "atoms": {
+    "A1": "given by the following proposition",
+    "A2": "reformulates the condition of being associated"
+   },
+   "slots": {
+    "predicates": [
+     "A1",
+     "A2"
+    ]
+   },
+   "formula": "(A1 ∧ A2)"
+  },
+  "77703f345b5f2ff9": {
+   "kind": "structure",
+   "construction": 3,
+   "atoms": {
+    "A1": "a Chevalley formula for anti-dominant weights in the torus-equivariant MATH250-group MATH251",
+    "A2": "obtained from MATH252 by the specialization MATH253 (of coefficients)"
+   },
+   "slots": {
+    "predicates": [
+     "A1",
+     "A2"
+    ]
+   },
+   "formula": "(A1 ∧ A2)"
+  },
+  "5ca9b0987f4aafa1": {
+   "kind": "structure",
+   "construction": 1,
+   "atoms": {
+    "A1": "the equality in Theorem REF39 above is, in fact, the one in MATH254",
+    "A2": "it immediately implies the following"
+   },
+   "slots": {
+    "premise": "A1",
+    "conclusion": "A2"
+   },
+   "formula": "A1 → A2"
+  }
+ },
+ "invalid": {
+  "22295cf0e03a1687": [
+   "sentence opens with 'then' but construction is 3, not 17 (conclusion_from_context)"
+  ],
+  "6feca5b40ba1b83d": [
+   "slot source is not a REFn",
+   "atom A1 is declared but no slot or formula uses it"
+  ],
+  "7aa2c096d95b7b74": [
+   "slot source is not a REFn",
+   "atom A2 is declared but no slot or formula uses it"
+  ],
+  "39cd31a52680c5b6": [
+   "placeholders not used exactly once: REF103"
+  ]
+ }
+}
