@@ -1,0 +1,86 @@
+{
+ "papers": [
+  {
+   "paper": "1309.3267",
+   "candidates": 123,
+   "kept": 114,
+   "dropped": 9,
+   "pending": 0
+  },
+  {
+   "paper": "1406.6416",
+   "candidates": 56,
+   "kept": 53,
+   "dropped": 3,
+   "pending": 1
+  },
+  {
+   "paper": "1410.4511",
+   "candidates": 45,
+   "kept": 37,
+   "dropped": 8,
+   "pending": 0
+  },
+  {
+   "paper": "1502.01141",
+   "candidates": 38,
+   "kept": 32,
+   "dropped": 6,
+   "pending": 4
+  },
+  {
+   "paper": "1504.04132",
+   "candidates": 25,
+   "kept": 24,
+   "dropped": 1,
+   "pending": 0
+  },
+  {
+   "paper": "1506.07375",
+   "candidates": 119,
+   "kept": 100,
+   "dropped": 19,
+   "pending": 1
+  },
+  {
+   "paper": "1508.02032",
+   "candidates": 120,
+   "kept": 114,
+   "dropped": 6,
+   "pending": 0
+  },
+  {
+   "paper": "1509.07711",
+   "candidates": 161,
+   "kept": 150,
+   "dropped": 11,
+   "pending": 5
+  },
+  {
+   "paper": "1511.02418",
+   "candidates": 249,
+   "kept": 235,
+   "dropped": 14,
+   "pending": 3
+  },
+  {
+   "paper": "1512.07573",
+   "candidates": 0,
+   "kept": 0,
+   "dropped": 0,
+   "pending": 0
+  }
+ ],
+ "totals": {
+  "candidates": 936,
+  "kept": 859,
+  "dropped": 77,
+  "pending": 14
+ },
+ "dropped_by": {
+  "heading": 2,
+  "citations": 19,
+  "model-navigation": 53,
+  "model-argument": 3
+ }
+}

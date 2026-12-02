@@ -185,12 +185,16 @@ def main(argv=None):
     ap.add_argument("--model", default=None)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=WORKERS)
+    ap.add_argument("--kind", default=None,
+                    help="answer only questions of this kind (e.g. paragraph)")
     a = ap.parse_args(argv)
     todo_path = os.path.join(a.run, "selection_llm_todo.json")
     if not os.path.exists(todo_path):
         print("no selection_llm_todo.json; run selection.py first")
         return 2
     items = (load(todo_path, {}) or {}).get("items") or []
+    if a.kind:
+        items = [it for it in items if it.get("kind") == a.kind]
     ans_path = os.path.join(a.run, "selection_answers.json")
     answers = (load(ans_path, {}) or {}).get("answers") or {}
     by_sid, by_unit = load_sentences(a.run)

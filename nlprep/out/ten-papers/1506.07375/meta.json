@@ -1,0 +1,51 @@
+{
+ "paper": "1506.07375",
+ "sentences": 992,
+ "formulas": 2050,
+ "propositions": 57,
+ "purposes": {
+  "assertion": 57
+ },
+ "items": 13,
+ "roles": {
+  "premise": 55,
+  "item": 13,
+  "continuation": 3
+ },
+ "roles_pending": 71,
+ "context_candidates": 210,
+ "context_needed": 0,
+ "conventions": 1,
+ "convention_scope_pending": 1,
+ "nested": 0,
+ "restated_candidates": 3,
+ "carried": {
+  "unit": 1
+ },
+ "unresolved_refs": 2,
+ "cites": 0,
+ "footnotes": 0,
+ "pending_blocks": 112,
+ "questions": {
+  "role": 71,
+  "context": 514,
+  "convention_scope": 1,
+  "restated": 3,
+  "paragraph": 1
+ },
+ "skipped": null,
+ "prose_candidates": 119,
+ "prose_pending": 1,
+ "prose_kept": 100,
+ "prose_dropped": 19,
+ "ledger": {
+  "select:no-purpose": 0,
+  "select:role-pending": 71,
+  "select:ref-unresolved": 2,
+  "select:paper-pending": 0,
+  "select:self-enclosed": 0,
+  "select:llm-pending": 1,
+  "select:paragraph-pending": 1
+ },
+ "llm_pending": 590
+}
