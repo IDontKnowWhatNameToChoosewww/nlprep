@@ -63,6 +63,12 @@ OUTLINE = re.compile(
     r"the rest of this (paper|article)|in section\s+(?:ref\d+|\d+)\s+we|"
     r"in the next section)", re.I)
 HEADING_DROP = re.compile(r"acknowledg|funding|author|thanks", re.I)
+CLAIM = re.compile(
+    r"\b(reduce|reduces|reduced|prove|proves|proved|show|shows|shown|establish|"
+    r"establishes|obtain|obtains|obtained|derive|derives|derived|hope|hopes|"
+    r"question|questions|conjecture|conjectures|problem|problems|goal|aim|"
+    r"announce|announces|checked|check|verified|verify|satisfies|satisfy|"
+    r"holds|hold|classified|classify|understood|understand)\b", re.I)
 
 
 def mechanical_drop(ss):
@@ -78,7 +84,8 @@ def mechanical_drop(ss):
         return "outline"
     if (not has_def and "REF" in text and "MATH" not in text
             and not re.search(r"\b(theorem|lemma|proposition|corollary|"
-                              r"definition|claim)\b", low)):
+                              r"definition|claim)\b", low)
+            and not CLAIM.search(low)):
         return "citations"
     return None
 
@@ -629,8 +636,10 @@ def select(out, paper, answers=None):
             confident = ans.get("confident") if ans.get("confident") in (
                 "yes", "no") else None
         # uncertain paragraphs stay: drop only when the model is confident
+        low = text.lower()
         if (kind in ("navigation", "argument") and keep == "no"
-                and confident == "yes"):
+                and confident == "yes" and not CLAIM.search(low)
+                and "MATH" not in text):
             dropped.append({"paper": paper, "unit": unit,
                             "dropped_by": "model-%s" % kind,
                             "sids": [x["sid"] for x in ss],

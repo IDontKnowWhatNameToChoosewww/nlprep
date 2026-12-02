@@ -1,0 +1,28 @@
+{
+ "rows": 24,
+ "dropped": 16,
+ "kept_sampled": 8,
+ "drop_correct": 10,
+ "drop_wrong": 6,
+ "drop_accuracy": 0.625,
+ "kept_correct": 3,
+ "kept_should_drop": 5,
+ "by_reason": {
+  "citations": {
+   "ok": 1,
+   "bad": 3
+  },
+  "model-navigation": {
+   "ok": 9,
+   "bad": 3
+  }
+ },
+ "wrong_drop_units": [
+  "prose#3",
+  "prose#5",
+  "prose#6",
+  "prose#10",
+  "prose#12",
+  "prose#14"
+ ]
+}

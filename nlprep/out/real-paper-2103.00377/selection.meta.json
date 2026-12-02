@@ -31,13 +31,14 @@
  "footnotes": 0,
  "pending_blocks": 0,
  "questions": {
-  "context": 25
+  "context": 25,
+  "paragraph": 3
  },
  "skipped": null,
  "prose_candidates": 71,
- "prose_pending": 0,
- "prose_kept": 55,
- "prose_dropped": 16,
+ "prose_pending": 3,
+ "prose_kept": 67,
+ "prose_dropped": 4,
  "ledger": {
   "select:no-purpose": 0,
   "select:role-pending": 34,
@@ -45,7 +46,7 @@
   "select:paper-pending": 0,
   "select:self-enclosed": 0,
   "select:llm-pending": 1,
-  "select:paragraph-pending": 0
+  "select:paragraph-pending": 1
  },
- "llm_pending": 25
+ "llm_pending": 28
 }

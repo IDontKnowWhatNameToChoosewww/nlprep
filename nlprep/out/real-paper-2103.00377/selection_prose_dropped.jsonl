@@ -1,16 +1,4 @@
-{"paper": "2103.00377", "unit": "prose#3", "dropped_by": "citations", "sids": ["s6", "s7"], "section": "Introduction"}
-{"paper": "2103.00377", "unit": "prose#5", "dropped_by": "citations", "sids": ["s12", "s13", "s14", "s15"], "section": "Introduction"}
-{"paper": "2103.00377", "unit": "prose#6", "dropped_by": "model-navigation", "sids": ["s16", "s17"], "section": "Introduction"}
-{"paper": "2103.00377", "unit": "prose#10", "dropped_by": "model-navigation", "sids": ["s30", "s31", "s32", "s33"], "section": "Introduction"}
-{"paper": "2103.00377", "unit": "prose#12", "dropped_by": "citations", "sids": ["s37", "s38", "s39"], "section": "Introduction"}
-{"paper": "2103.00377", "unit": "prose#13", "dropped_by": "model-navigation", "sids": ["s40", "s41"], "section": "Introduction"}
-{"paper": "2103.00377", "unit": "prose#14", "dropped_by": "model-navigation", "sids": ["s42", "s43", "s44", "s45"], "section": "Introduction"}
 {"paper": "2103.00377", "unit": "prose#68", "dropped_by": "model-navigation", "sids": ["s211"], "section": "Modular character triples and the inductive BAW condition > Extensions of characters"}
-{"paper": "2103.00377", "unit": "prose#71", "dropped_by": "model-navigation", "sids": ["s230"], "section": "Modular character triples and the inductive BAW condition > Extensions of characters"}
 {"paper": "2103.00377", "unit": "prose#74", "dropped_by": "model-navigation", "sids": ["s242"], "section": "Modular character triples and the inductive BAW condition > Extensions of characters"}
 {"paper": "2103.00377", "unit": "prose#80", "dropped_by": "citations", "sids": ["s264"], "section": "Modular character triples and the inductive BAW condition > Extensions of characters"}
-{"paper": "2103.00377", "unit": "prose#85", "dropped_by": "model-navigation", "sids": ["s293"], "section": "Modular character triples and the inductive BAW condition > Covering of weights"}
-{"paper": "2103.00377", "unit": "prose#92", "dropped_by": "model-navigation", "sids": ["s330"], "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights"}
-{"paper": "2103.00377", "unit": "prose#141", "dropped_by": "model-navigation", "sids": ["s525"], "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups"}
-{"paper": "2103.00377", "unit": "prose#178", "dropped_by": "model-navigation", "sids": ["s734"], "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition"}
 {"paper": "2103.00377", "unit": "prose#181", "dropped_by": "model-navigation", "sids": ["s762"], "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition"}

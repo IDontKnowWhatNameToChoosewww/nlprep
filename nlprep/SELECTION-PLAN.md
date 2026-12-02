@@ -919,6 +919,22 @@ gted 目前没有形式化数据，所以现在只有第二行适用。
 | 丢掉的段落 | 写 `selection_prose_dropped.jsonl`，带 `dropped_by`（`heading/outline/citations/model-navigation/model-argument`） |
 | 验证 | quasimap 的 120 个未被碰过的段落：**111 保留、9 丢**（全部 `citations`）；`probe_select` **42/42**、`run_all` **30/30** |
 
+**真实文章测试（2103.00377，2026-12-02）**：77 句、35 命题、45 条目，71 个未碰段落；
+段落题 68 道全部答完。第一版规则丢 16 段（`model-navigation` 12、`citations` 4）。
+人工核对（16 段全查 + 8 段保留抽样）：
+
+| 项 | 结果 |
+|:--|:--|
+| 丢对的 | **10 / 16（62.5%）** |
+| 丢错的 | **6**：`citations` 4 段里错 3，`model-navigation` 12 段里错 3 |
+| 保留抽样 8 段 | 3 段该留、5 段其实可以丢（保留放噪声，符合"确定才丢"） |
+
+**收紧规则（2026-12-02）**：`citations` 与 `model-navigation` 都加 `CLAIM` 词表排除——段落里出现
+`reduce/prove/show/establish/obtain/derive/hope/question/conjecture/problem/checked/verified/
+satisfies/classified` 等**断言性动词**时不丢；`model-navigation` 另要求段内**没有 `MATHn`**。
+再跑同一篇：**71 段里只丢 4 段**（`model-navigation` 3、`citations` 1），**4 段全部是人工判定该丢的**，
+丢错 0；其余 67 段保留（含 3 段待答）。
+
 **待量**：按这个规则丢掉的段落里，有多少其实是正确的图需要的（即每一类的召回损失）。
 人工 100 段（`PROSE-SURVEY.md`）能给出第一个数字。
 
