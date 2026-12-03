@@ -1,0 +1,19 @@
+{
+ "papers": 100,
+ "nodes": 20814,
+ "props": 4851,
+ "prose": 14350,
+ "abstract": 245,
+ "note": 1368,
+ "edges": 38438,
+ "edges_per_prop": 7.92,
+ "prop_no_edge": 807,
+ "prop_fallback_only": 3612,
+ "prop_with_ref": 343,
+ "by_kind": {
+  "position": 18050,
+  "symbol": 17215,
+  "anaphora": 2777,
+  "ref": 396
+ }
+}
