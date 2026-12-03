@@ -73,9 +73,11 @@ def main():
     check("all edge endpoints are nodes",
           all(e["from"] in ids and e["to"] in ids for e in edges), "bad endpoint")
     kinds = {e["kind"] for e in edges}
-    check("every edge kind is one of the seven",
-          kinds <= {"ref", "convention", "context", "restates", "symbol",
-                    "anaphora", "position"}, str(kinds))
+    known = {"ref", "convention", "context", "restates", "symbol", "anaphora",
+             "position", "handnum", "assume-label", "in-section",
+             "proof-notation", "symbol-near", "table", "external",
+             "section-ref", "title"}
+    check("every edge kind is known", kinds <= known, str(kinds))
     check("all edges are candidates",
           all(e["status"] == "candidate" for e in edges))
     pairs = {(e["from"], e["to"], e["kind"]) for e in edges}

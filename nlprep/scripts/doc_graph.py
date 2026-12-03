@@ -3,10 +3,10 @@
 
     python3 doc_graph.py --run OUT --out OUT/graph.jsonl
 
-Nodes are propositions (selection.jsonl), prose paragraphs (selection_prose.jsonl)
-and, where they can be told apart, abstracts.  Edges are all *candidates*: ref,
-convention, context, restates, symbol, anaphora, position.  Nothing here decides
-that an edge is a real dependency; that is what the sampling in 6.8.4 is for.
+Nodes are propositions, prose paragraphs, abstracts, notes and (when the run has
+them) tables, figures, proofs and external citations.  Edges are all candidates:
+the seven original kinds plus the ten known kinds from EDGE-SURVEY.md §5.1.  A
+candidate edge may be wrong; precision only sets its later ranking weight.
 """
 from __future__ import annotations
 
@@ -18,8 +18,6 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(HERE, "..", "out", "symbol-types"))
 
 PLACEHOLDER = re.compile(r"(?:MATH|REF)\d+")
 SYMBOL = re.compile(
@@ -28,9 +26,20 @@ SYMBOL = re.compile(
 ANAPHORA = re.compile(
     r"\b(as above|as before|in this case|in that case|under these assumptions|"
     r"the previous (section|result|lemma|proposition)|the above|"
+    r"the (morphism|action|map|family|object|space) above|this (action|map|"
+    r"family|object|space|morphism)|such a (family|map|group)|the (latter|former)|"
     r"this (section|paper))\b", re.I)
-EDGES = ("ref", "convention", "context", "restates", "symbol", "anaphora",
-         "position")
+HANDNUM = re.compile(
+    r"\b(Lemma|Theorem|Proposition|Corollary|Definition|Remark|Example|"
+    r"Equation|Section)\s+(\d+(?:\.\d+)*)", re.I)
+ASSUME = re.compile(r"\((H\d+|[★*])\)")
+INSEC = re.compile(r"\bin this section\b[^.]{0,40}\blet\b", re.I)
+TABLE = re.compile(r"\b(Table|Figure)\s+(\d+)")
+EXT = re.compile(r"(?:in the sense of|as defined in|following)\s+\[([A-Za-z0-9]+)\]")
+SECREF = re.compile(r"\b(?:see|in|from|by|of)\s+Section\s+(\d+)")
+KINDS = ("ref", "convention", "context", "restates", "symbol", "anaphora",
+         "position", "handnum", "assume-label", "in-section", "proof-notation",
+         "symbol-near", "table", "external", "section-ref", "title")
 
 
 def load_jsonl(path):
@@ -56,22 +65,23 @@ def main(argv=None):
     props = load_jsonl(os.path.join(run, "selection.jsonl"))
     prose = load_jsonl(os.path.join(run, "selection_prose.jsonl"))
     sents = {s["sid"]: s for s in load_jsonl(os.path.join(run, "sentences.jsonl"))}
-    formulas = load_json(os.path.join(run, "formulas.json"), [])
     fmap = {}
-    for f in formulas:
+    for f in load_json(os.path.join(run, "formulas.json"), []):
         if isinstance(f, dict) and f.get("id"):
             fmap[f["id"]] = f
 
-    nodes = {}
-    sid_node = {}
-    order = []
+    nodes, sid_node, order = {}, {}, []
 
-    def add_node(node, sids, section, origin):
+    def add_node(node, sids, section, origin, text=None):
         nodes[node] = {"node": node, "origin": origin, "section": section,
                        "sids": list(dict.fromkeys(sids))}
         order.append(node)
         for sid in sids:
             sid_node.setdefault(sid, node)
+
+    def node_text(node):
+        return " ".join(sents[s].get("text") or "" for s in nodes[node]["sids"]
+                        if s in sents)
 
     for p in props:
         sids = [x["sid"] for x in p.get("sentences") or []]
@@ -82,18 +92,20 @@ def main(argv=None):
         origin = "abstract" if not (r.get("section") or "") else "prose"
         add_node(r.get("node") or ("prose:" + r["unit"]), r.get("sids") or [],
                  r.get("section") or "", origin)
-    # notes, examples, footnotes: units that are neither propositions nor prose
     covered = {sid for n in nodes.values() for sid in n["sids"]}
     extra = collections.OrderedDict()
     for sid, s in sents.items():
         if sid in covered:
             continue
         env = (s.get("env") or "").lower()
-        if env in ("remark", "example", "note", "footnote"):
-            extra.setdefault(s.get("unit") or sid, []).append(sid)
-    for unit, sids in extra.items():
+        if env in ("remark", "example", "note", "footnote", "proof", "table",
+                   "figure"):
+            extra.setdefault((env, s.get("unit") or sid), []).append(sid)
+    for (env, unit), sids in extra.items():
+        origin = {"proof": "proof", "table": "table", "figure": "figure"}.get(
+            env, "note")
         add_node("unit:" + unit, sids, (sents[sids[0]].get("section") or ""),
-                 "note")
+                 origin)
 
     edges = []
 
@@ -103,7 +115,7 @@ def main(argv=None):
         edges.append({"from": frm, "to": to, "kind": kind,
                       "status": "candidate", "evidence": evidence})
 
-    # ref: carried targets and prose REFn resolved through the props' ref map
+    # --- original seven -----------------------------------------------------
     ref_target = {}
     for p in props:
         for c in p.get("carried") or []:
@@ -120,17 +132,10 @@ def main(argv=None):
     for node, info in nodes.items():
         if info["origin"] not in ("prose", "abstract", "note"):
             continue
-        text = " ".join(sents[s].get("text") or "" for s in info["sids"]
-                        if s in sents)
+        text = node_text(node)
         for m in PLACEHOLDER.finditer(text):
-            ref = m.group(0)
-            if ref in ref_target:
-                edge(node, ref_target[ref], "ref",
-                     {"ref": ref, "sid": next((s for s in info["sids"]
-                                               if ref in (sents.get(s, {}).get(
-                                                   "text") or "")), None)})
-
-    # convention and context from the selection layer
+            if m.group(0) in ref_target:
+                edge(node, ref_target[m.group(0)], "ref", {"ref": m.group(0)})
     for p in props:
         for c in p.get("conventions") or []:
             target = sid_node.get(c.get("sid"))
@@ -142,40 +147,96 @@ def main(argv=None):
             if target:
                 edge("prop:" + p["id"], target, "context",
                      {"sid": c.get("sid"), "why": c.get("why")})
-
-    # restates
     for p in props:
         target = (p.get("flags") or {}).get("restated_by")
         if target:
             edge("prop:" + p["id"], "prop:" + target, "restates",
                  {"restated_by": target})
 
-    # symbol: first node that mentions a single-symbol formula; later nodes point
-    # back to it
-    first = {}
+    # --- ten known kinds from EDGE-SURVEY 5.1 -------------------------------
+    # 1. printed numbers without \ref: map "Lemma 3.1" to a node whose id or
+    #    title carries 3.1; unmapped numbers are left to the caller.
+    number_node = {}
+    for node, info in nodes.items():
+        if info["origin"] != "prop":
+            continue
+        for token in re.findall(r"\d+(?:\.\d+)*", node):
+            number_node.setdefault(token, node)
     for node in order:
-        for sid in nodes[node]["sids"]:
-            for fid in (sents.get(sid) or {}).get("formulas") or []:
-                f = fmap.get(fid)
-                if not f:
-                    continue
-                exp = (f.get("expanded") or "").strip()
-                if SYMBOL.match(exp) and exp not in first:
-                    first[exp] = node
-    for node in order:
-        seen = set()
-        for sid in nodes[node]["sids"]:
-            for fid in (sents.get(sid) or {}).get("formulas") or []:
-                f = fmap.get(fid)
-                if not f:
-                    continue
-                exp = (f.get("expanded") or "").strip()
-                if SYMBOL.match(exp) and first.get(exp) not in (None, node):
-                    seen.add((exp, first[exp]))
-        for exp, target in sorted(seen):
-            edge(node, target, "symbol", {"symbol": exp})
+        for m in HANDNUM.finditer(node_text(node)):
+            target = number_node.get(m.group(2))
+            if target and target != node:
+                edge(node, target, "handnum", {"printed": m.group(0)})
 
-    # anaphora / position: within a section, look back at up to two nodes
+    # 2. assumption labels (H1), (★)
+    label_def = {}
+    for node in order:
+        for m in ASSUME.finditer(node_text(node)):
+            label_def.setdefault(m.group(1), node)
+    for node in order:
+        for m in ASSUME.finditer(node_text(node)):
+            target = label_def.get(m.group(1))
+            if target and target != node:
+                edge(node, target, "assume-label", {"label": m.group(1)})
+
+    # 3. In this section, let ...
+    for node in order:
+        m = INSEC.search(node_text(node))
+        if not m:
+            continue
+        section = nodes[node]["section"]
+        for other in order:
+            if other != node and nodes[other]["section"] == section and \
+                    nodes[other]["origin"] in ("prop", "note") and \
+                    order.index(other) > order.index(node):
+                edge(other, node, "in-section", {"phrase": "In this section"})
+
+    # 4. notation introduced in a proof, used later
+    proof_nodes = [n for n, i in nodes.items() if i["origin"] == "proof"]
+    if proof_nodes:
+        first_symbol = {}
+        for pn in proof_nodes:
+            for sid in nodes[pn]["sids"]:
+                for fid in (sents.get(sid) or {}).get("formulas") or []:
+                    f = fmap.get(fid)
+                    if not f:
+                        continue
+                    exp = (f.get("expanded") or "").strip()
+                    if SYMBOL.match(exp) and exp not in first_symbol:
+                        first_symbol[exp] = pn
+        for node in order:
+            if nodes[node]["origin"] != "prop":
+                continue
+            seen = set()
+            for sid in nodes[node]["sids"]:
+                for fid in (sents.get(sid) or {}).get("formulas") or []:
+                    f = fmap.get(fid)
+                    if not f:
+                        continue
+                    exp = (f.get("expanded") or "").strip()
+                    if SYMBOL.match(exp) and exp in first_symbol:
+                        seen.add((exp, first_symbol[exp]))
+            for exp, target in sorted(seen):
+                edge(node, target, "proof-notation", {"symbol": exp})
+
+    # 5. symbol: first and nearest earlier occurrence (both kept)
+    first, prev = {}, {}
+    for node in order:
+        symbols = set()
+        for sid in nodes[node]["sids"]:
+            for fid in (sents.get(sid) or {}).get("formulas") or []:
+                f = fmap.get(fid)
+                if f and SYMBOL.match((f.get("expanded") or "").strip()):
+                    symbols.add((f.get("expanded") or "").strip())
+        for exp in sorted(symbols):
+            if exp in first and first[exp] != node:
+                edge(node, first[exp], "symbol", {"symbol": exp})
+            if exp in prev and prev[exp] not in (node, first.get(exp)):
+                edge(node, prev[exp], "symbol-near", {"symbol": exp})
+            first.setdefault(exp, node)
+            prev[exp] = node
+
+    # 6. anaphora: extended phrase list, same-section previous two nodes
     by_section = collections.defaultdict(list)
     for node in order:
         by_section[nodes[node]["section"]].append(node)
@@ -183,13 +244,59 @@ def main(argv=None):
         for i, node in enumerate(seq):
             if i:
                 edge(node, seq[i - 1], "position", {"section": section})
-            text = " ".join(sents[s].get("text") or ""
-                            for s in nodes[node]["sids"] if s in sents)
-            m = ANAPHORA.search(text)
+            m = ANAPHORA.search(node_text(node))
             if m and i:
-                for prev in seq[max(0, i - 2):i]:
-                    edge(node, prev, "anaphora", {"phrase": m.group(1),
-                                                  "section": section})
+                for prior in seq[max(0, i - 2):i]:
+                    edge(node, prior, "anaphora", {"phrase": m.group(1),
+                                                   "section": section})
+
+    # 7. tables and figures: nodes are the table/figure units
+    tables = {}
+    for node, info in nodes.items():
+        if info["origin"] in ("table", "figure"):
+            digits = re.findall(r"\d+", node)
+            if digits:
+                tables.setdefault(digits[-1], node)
+    for node in order:
+        for m in TABLE.finditer(node_text(node)):
+            target = tables.get(m.group(2))
+            if target and target != node:
+                edge(node, target, "table", {"ref": m.group(0)})
+
+    # 8. external definitions: [BD], [12] -> cite:<key>
+    cites = collections.OrderedDict()
+    for node in order:
+        for m in EXT.finditer(node_text(node)):
+            key = m.group(1)
+            cites.setdefault("cite:" + key, []).append(node)
+    for cnode in cites:
+        add_node(cnode, [], "", "cite")
+    for cnode, users in cites.items():
+        for user in users:
+            edge(user, cnode, "external", {"cite": cnode[5:]})
+
+    # 9. printed section references: "see Section 5"
+    sec_node = {}
+    for node in order:
+        m = re.match(r"\s*(\d+)\b", nodes[node]["section"] or "")
+        if m and nodes[node]["origin"] in ("prose", "abstract"):
+            sec_node.setdefault(m.group(1), node)
+    for node in order:
+        for m in SECREF.finditer(node_text(node)):
+            target = sec_node.get(m.group(1))
+            if target and target != node:
+                edge(node, target, "section-ref", {"section": m.group(1)})
+
+    # 10. assumption in an environment title
+    by_prop = {"prop:" + p["id"]: p for p in props}
+    for node, p in by_prop.items():
+        title = (p.get("title") or "").strip()
+        if not title:
+            continue
+        tnode = "title:" + node
+        add_node(tnode, [], nodes[node]["section"], "title")
+        nodes[tnode]["text"] = title
+        edge(node, tnode, "title", {"title": title})
 
     seen = set()
     unique = []
