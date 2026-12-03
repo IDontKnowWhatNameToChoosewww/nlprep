@@ -1139,7 +1139,8 @@ Lean 一侧声明之间的常量依赖可以机械读出，但比较的前提是
 | 项 | 状态 |
 |:--|:--|
 | 节点（命题、正文段落） | 选句产物已有 |
-| 七种候选边的生成脚本 `doc_graph.py` | 未写 |
+| 七种候选边的生成脚本 `doc_graph.py` | **已写（2026-12-03）**：`scripts/doc_graph.py --run OUT --out OUT/graph.jsonl`，输出 `node` 与 `edge` 两种行；节点为 `prop:<id>`、`prose:<unit>`、摘要（`section` 为空的 prose）、`unit:<unit>`（remark/example/note/footnote）；七种边全部 `status: candidate` |
+| 验证 | 2103.00377：**122 个节点、274 条边**（`symbol` 157、`position` 100、`ref` 9、`anaphora` 8；该篇没有 convention/context/restates 答案，故为 0）；`tests/probe_graph.py` **12 条全绿**，已进 `run_all`（**31/31**） |
 | 三类可能确定的边的抽样核对 | 未做 |
 | 节内设定规则（`In this section`） | 未写 |
 | 边的判定题（§6.8.5） | 未写 |
