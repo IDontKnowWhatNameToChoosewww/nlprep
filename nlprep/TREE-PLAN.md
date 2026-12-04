@@ -1155,7 +1155,7 @@ Lean 一侧声明之间的常量依赖可以机械读出，但比较的前提是
 | 三类可能确定的边的抽样核对 | 未做 |
 | 节内设定规则（`In this section`） | 未写 |
 | 边的判定题（§6.8.5） | **已写（2026-12-04）**：`scripts/ask_edge.py --papers LIST --k 8 --answer --out edge_answers.jsonl`；默认只判高精度四类 `ref/convention/context/setting`（`--kinds` 可改），逐边答 `premise/notation/reference/unrelated/abstain`，`premise`/`notation` 必须给 `quote_a`/`quote_b` 且机械校验逐字在原文里；`probe_edge` 已进 `run_all`；`term`/`anaphora` 等低精度边暂缓，待测出召回贡献后再判 |
-| 逐条判边 vs 一次判完的对照 | 未做 |
+| 逐条判边 vs 一次判完的对照 | 两个脚本都已写（`ask_edge.py` 逐条、`scan_window.py` 一次扫窗口），**对照本身未做** |
 | 上下文窗口组装 `assemble_context.py` | **已写（2026-12-04）**：每个命题把边指向的节点按权重排序、LLM 判定叠加（`premise`/`notation` 提前、`reference` 靠后、`unrelated` 剔除）、同节前文兜底、按 `--k`/`--budget` 截断并记 `truncated`；`probe_context` 已进 `run_all` |
 | 候选边还缺哪些种类 | 调研方法见 `EDGE-SURVEY.md`（每轮同时量召回率、每种边的贡献与排序权重、漏掉的归类；下一轮用新命题复测）；未开始 |
 

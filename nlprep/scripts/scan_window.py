@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Scan the context window once and decide, per candidate, whether A needs it.
+
+    python3 scan_window.py --windows context_windows.jsonl --answer --out window_answers.jsonl
+
+This is the 6.8.5 "once" alternative: one prompt per proposition carries A and the
+whole (already ranked and truncated) window, and the model marks each candidate as
+premise, notation, reference, unrelated or abstain, with quotes for premise/notation.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import json
+import os
+import re
+import sys
+import threading
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import pending_names as P  # noqa: E402
+
+BATCH = 8
+SYS = ("You read a mathematical statement A and a list of candidate contexts.  For "
+       "each candidate say whether A needs it:\n"
+       "premise = A uses an assumption or convention stated in the candidate; "
+       "without it the meaning of A changes.  notation = A uses a notation or "
+       "definition introduced in the candidate.  reference = the candidate is only "
+       "mentioned, compared or pointed to.  unrelated = no relation.  abstain = "
+       "cannot decide.\n"
+       "For premise or notation you MUST quote: quote_a is the exact phrase in A "
+       "that uses it, quote_b is the exact phrase in the candidate that provides it. "
+       "Both verbatim.  When unsure answer abstain.\n"
+       "Answer JSON only: {\"answers\":[{\"index\":<number>,\"decision\":\"<option>\","
+       "\"quote_a\":\"...|null\",\"quote_b\":\"...|null\",\"reason\":\"one short "
+       "sentence\"}]}")
+
+
+def norm(text):
+    return re.sub(r"\s+", " ", (text or "")).strip().lower()
+
+
+def prompt_for(w):
+    lines = [SYS, "", "A:", w.get("a_text") or "", "", "candidates:"]
+    for i, it in enumerate(w["items"]):
+        lines.append("%d. [%s] %s" % (i, it.get("kind"), it.get("text")))
+    return "\n".join(lines)
+
+
+def parse(text, w):
+    got = P._json_from(text) or {}
+    out = []
+    n = len(w["items"])
+    a_text = norm(w.get("a_text"))
+    for a in got.get("answers") or []:
+        try:
+            idx = int(a.get("index"))
+        except (TypeError, ValueError):
+            continue
+        if not (0 <= idx < n):
+            continue
+        dec = str(a.get("decision") or "").strip()
+        if dec not in ("premise", "notation", "reference", "unrelated", "abstain"):
+            continue
+        qa = (a.get("quote_a") or "").strip()
+        qb = (a.get("quote_b") or "").strip()
+        if dec in ("premise", "notation"):
+            if not (qa and qb and norm(qa) in a_text
+                    and norm(qb) in norm(w["items"][idx]["text"])):
+                continue
+        it = w["items"][idx]
+        out.append({"node": it["node"], "sid": it.get("sid"),
+                    "kind": it["kind"], "decision": dec,
+                    "quote_a": qa or None, "quote_b": qb or None,
+                    "reason": a.get("reason") or ""})
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--windows", required=True)
+    ap.add_argument("--answer", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--backend", default=None)
+    ap.add_argument("--model", default=None)
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--out", default="window_answers.jsonl")
+    a = ap.parse_args(argv)
+    wins = [json.loads(l) for l in open(a.windows, encoding="utf-8") if l.strip()]
+    if a.limit:
+        wins = wins[:a.limit]
+    print("%d windows" % len(wins), flush=True)
+    if not a.answer and not a.dry_run:
+        return 0
+    cfg = P.backend_config(a.backend)
+    if a.model:
+        cfg["model"] = a.model
+    print("backend %s model %s" % (cfg["backend"], cfg["model"]), flush=True)
+
+    if a.dry_run:
+        print(prompt_for(wins[0])[:1600])
+        return 0
+
+    answers = {}
+    lock = threading.Lock()
+
+    def ask(w):
+        try:
+            text = P.call_model(cfg, prompt_for(w), timeout=240, system=SYS)
+        except Exception as exc:                       # noqa: BLE001
+            return w, "error %r" % (exc,)
+        return w, parse(text, w)
+
+    def save():
+        tmp = a.out + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            for key, rows in sorted(answers.items()):
+                for r in rows:
+                    fh.write(json.dumps({"paper": key[0], "prop": key[1], **r},
+                                        ensure_ascii=False) + "\n")
+        os.replace(tmp, a.out)
+
+    done = 0
+    with cf.ThreadPoolExecutor(max_workers=a.workers) as pool:
+        futs = [pool.submit(ask, w) for w in wins]
+        for fut in cf.as_completed(futs):
+            w, out = fut.result()
+            if isinstance(out, str):
+                print("  window failed:", out, flush=True)
+                continue
+            with lock:
+                answers[(w["paper"], w["prop"])] = out
+                done += 1
+                if done % 20 == 0 or done == len(wins):
+                    save()
+                    print("  %d/%d windows" % (done, len(wins)), flush=True)
+    with lock:
+        save()
+    from collections import Counter
+    allrows = [r for rows in answers.values() for r in rows]
+    print("answers", len(allrows), "->", a.out)
+    print("decisions", dict(Counter(r["decision"] for r in allrows)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

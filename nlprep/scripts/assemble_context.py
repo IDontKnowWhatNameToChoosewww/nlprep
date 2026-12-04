@@ -132,7 +132,10 @@ def window_for(paper, graph_root, sents_root, answers, k, budget):
                 continue
             kept.append(it)
             total += len(it["text"])
+        a_text = " ".join(norm(by_sid[s].get("text"))
+                            for s in nodes[frm].get("sids") or [] if s in by_sid)
         windows.append({"paper": paper, "prop": frm, "section": sec,
+                        "a_text": a_text,
                         "items": kept, "truncated": cut,
                         "budget": {"k": k, "chars": budget,
                                    "used_chars": total}})
