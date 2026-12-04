@@ -109,8 +109,9 @@
 `anaphora` 256,227、`proof-notation` 240,160、`title` 25,680、`ref` 23,124、`handnum` 2,584、
 `assume-label` 576、`in-section` 113、`external` 9、`section-ref` 7。
 
-**存储**：图在 `~/graphall`（695 MB，仓库外）；前两批的 `~/graph100`（310 MB）、`~/graph200`（526 MB）
-含解压的句子与公式，可删。
+**存储**：全部 5,613 份图合并在 `~/graphall`（**741 MB**，仓库外）；前两批的 `~/graph100`、
+`~/graph200`（含解压的句子与公式）已删除，它们的图已并入 `~/graphall`，合并后总数
+（5,613 篇、3,282,808 条边）与 `coverage-all.json` 一致。
 
 **注意**：全语料仍没有答模型题，所以 `convention`/`context`/`restates` 为 0；这三类要在跑完
 段落/角色题后才会出现。
