@@ -125,11 +125,36 @@
 已按 `sample-round2.json` 的原文匹配修正，修正后的表是 `annotations-round2-filled.csv`。
 以后导出请用文本格式，或直接给 `.csv` 不要用 Excel 保存。
 
-## 六、下一步
+## 六、补主语定义句与 denote/defined-by（2026-12-04 晚）
+
+针对 54 条漏掉里出现最多的标志，又加了三类 cue：
+
+| cue | 例子 |
+|:--|:--|
+| 主语定义句 | `A canonically fibered surface is a surface whose…` → 术语取主语 |
+| 被动定义 | `X is defined by / as …` |
+| 导入记号 | `we denote the center … by Y` |
+
+结果（同一批 176 条）：
+
+| 指标 | 加 cue 前（样本外） | 加 cue 后（已变成样本内） |
+|:--|--:|--:|
+| 直接连上 | 90（51.1%） | **91（51.7%）** |
+| 去兜底 | 75（42.6%） | **76（43.2%）** |
+| 漏掉 | 54 | **54**（逐条比对：0 条被这几类 cue 救回） |
+
+**结论：这三类 cue 只多连上 1 条，增益 <1 个百分点，按 `SURVEY-METHOD.md` §5 停止再加句式。**
+剩下的漏掉主要是 `ref-gap`（20 条，`REFn` 标签映射不到节点）和纯语义（34 条），加词表解决不了。
+
+**注意：第二轮 178 条从这一刻起不再是样本外**（规则是看着它调的）。下一次要验证，必须用一批
+没见过的命题（第三轮）。
+
+## 七、下一步
 
 | 项 | 内容 |
 |:--|:--|
 | `ref-gap` 20 条 | 补 `REFn` 标签解析：`ref_target` 指向的 label 不在命题 id 里时，去 `labels.json`/节编号里找 |
+| 第三轮样本 | 从没参与过调规则的命题里重新抽，验证当前规则；否则只能报样本内数字 |
 | `no-edge` 34 条 | 逐条看 `missed-round2.jsonl`，按 `EDGE-SURVEY.md` §5.2 归类，决定补哪类规则 |
 | 删/降权 | `anaphora`、`proof-notation`、`title`、`setting` 两轮 sole=0，降到最低权重；是否删掉等下一轮 |
 | 排序 | 用 `matched/generated` 与 sole 共同定权重（`context` 0.0063、`term` 0.0008，但 sole 分别 33、14） |

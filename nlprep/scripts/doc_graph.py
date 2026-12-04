@@ -53,6 +53,9 @@ DEF_CUE = (
     re.compile(r"\bcall\s+(?:the\s+|a\s+|an\s+)?([A-Za-z][A-Za-z\- ]{1,30}?)(?=\s+(?:if|when|for|such|with|and|or|that|where|which|of|in|on|to|by)\b|[,.;:]|$|MATH|REF)", re.I),
     re.compile(r"\blet\s+[A-Za-z][A-Za-z0-9_\-]*\s+be\s+(?:a|an|the)\s+([A-Za-z][A-Za-z\- ]{2,40}?)(?=\s+(?:if|when|for|such|with|and|or|that|where|which|of|in|on|to|by|in)\b|[,.;:]|$|MATH|REF)", re.I),
     re.compile(r"\b[A-Za-z][A-Za-z0-9_\-]*\s+is\s+(?:a|an|the)\s+([A-Za-z][A-Za-z\- ]{2,40}?)(?=\s+(?:if|when|for|such|with|and|or|that|where|which|of|in|on|to|by)\b|[,.;:]|$|MATH|REF)", re.I),
+    re.compile(r"^\s*(?:A|An|The)\s+([A-Za-z][A-Za-z\- ]{2,50}?)\s+(?:is|are)\s+(?:a|an|the)\b", re.I),
+    re.compile(r"\b([A-Za-z][A-Za-z\- ]{2,40}?)\s+(?:is|are)\s+defined\s+(?:by|as)\b", re.I),
+    re.compile(r"\bwe\s+(?:will\s+)?denote\s+(?:the\s+)?([A-Za-z][A-Za-z\- ]{2,40}?)(?=\s+by\b|\s*[,.;:])", re.I),
 )
 LENIENT = {6, 7}
 SETTING = re.compile(

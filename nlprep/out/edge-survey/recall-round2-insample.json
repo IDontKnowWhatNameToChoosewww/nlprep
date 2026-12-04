@@ -1,0 +1,111 @@
+{
+ "annotations": 176,
+ "direct": 91,
+ "indirect": 31,
+ "missed": 54,
+ "direct_recall": 0.517,
+ "indirect_recall": 0.693,
+ "no_fallback_linked": 76,
+ "by_what": {
+  "convention": {
+   "linked": 2,
+   "total": 5,
+   "recall": 0.4
+  },
+  "notation": {
+   "linked": 4,
+   "total": 7,
+   "recall": 0.571
+  },
+  "definition": {
+   "linked": 93,
+   "total": 133,
+   "recall": 0.699
+  },
+  "assumption": {
+   "linked": 13,
+   "total": 20,
+   "recall": 0.65
+  },
+  "setting": {
+   "linked": 10,
+   "total": 11,
+   "recall": 0.909
+  }
+ },
+ "kinds": {
+  "anaphora": {
+   "generated": 5689,
+   "matched": 0,
+   "sole": 0
+  },
+  "assume-label": {
+   "generated": 51,
+   "matched": 0,
+   "sole": 0
+  },
+  "context": {
+   "generated": 5858,
+   "matched": 37,
+   "sole": 33
+  },
+  "convention": {
+   "generated": 1060,
+   "matched": 2,
+   "sole": 1
+  },
+  "handnum": {
+   "generated": 73,
+   "matched": 0,
+   "sole": 0
+  },
+  "in-section": {
+   "generated": 1,
+   "matched": 0,
+   "sole": 0
+  },
+  "position": {
+   "generated": 20514,
+   "matched": 28,
+   "sole": 8
+  },
+  "proof-notation": {
+   "generated": 5705,
+   "matched": 0,
+   "sole": 0
+  },
+  "ref": {
+   "generated": 5187,
+   "matched": 8,
+   "sole": 2
+  },
+  "setting": {
+   "generated": 292,
+   "matched": 0,
+   "sole": 0
+  },
+  "symbol": {
+   "generated": 26571,
+   "matched": 10,
+   "sole": 4
+  },
+  "symbol-near": {
+   "generated": 21127,
+   "matched": 9,
+   "sole": 2
+  },
+  "term": {
+   "generated": 33269,
+   "matched": 26,
+   "sole": 15
+  },
+  "title": {
+   "generated": 574,
+   "matched": 0,
+   "sole": 0
+  }
+ },
+ "truncate": 0,
+ "truncated_loss": null,
+ "recall_without_fallback": 0.432
+}
