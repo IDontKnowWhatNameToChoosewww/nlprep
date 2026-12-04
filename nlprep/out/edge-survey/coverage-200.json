@@ -1,0 +1,26 @@
+{
+ "papers": 200,
+ "nodes": 40976,
+ "props": 8317,
+ "prose": 22631,
+ "abstract": 909,
+ "note": 2789,
+ "edges": 132999,
+ "edges_per_prop": 15.99,
+ "prop_no_edge": 800,
+ "prop_fallback_only": 1625,
+ "prop_with_ref": 711,
+ "by_kind": {
+  "symbol": 43111,
+  "position": 35228,
+  "symbol-near": 33400,
+  "anaphora": 9737,
+  "proof-notation": 9454,
+  "title": 969,
+  "ref": 930,
+  "handnum": 113,
+  "assume-label": 53,
+  "in-section": 2,
+  "external": 2
+ }
+}
