@@ -129,10 +129,12 @@
 
 ## 4. 计算
 
-计算脚本：`scripts/edge_recall.py`（机械查表）。
+计算脚本：`scripts/edge_recall.py`（机械查表，**在 `nlprep/` 目录下运行**）。
 
 ```sh
-python3 scripts/edge_recall.py --annotations FILE.csv --graphs /home/roger/graphall
+cd /home/roger/gted/nlprep
+python3 scripts/edge_recall.py --annotations out/edge-survey/annotations-round1-template.csv \
+    --graphs /home/roger/graphall
 # 可选 --truncate 10 量截断损失；--out FILE 落盘
 ```
 
