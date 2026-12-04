@@ -24,10 +24,17 @@ SYMBOL = re.compile(
     r"^(?:[A-Za-z]|\\[A-Za-z]+|\\math(?:cal|bb|frak|sf|rm|bf|it)\{[A-Za-z]{1,3}\})"
     r"(?:[\^_]\{?[0-9A-Za-z+\-]{1,6}\}?)*'{0,2}$")
 ANAPHORA = re.compile(
-    r"\b(as above|as before|in this case|in that case|under these assumptions|"
-    r"the previous (section|result|lemma|proposition)|the above|"
-    r"the (morphism|action|map|family|object|space) above|this (action|map|"
-    r"family|object|space|morphism)|such a (family|map|group)|the (latter|former)|"
+    r"\b(as above|as before|as in the (previous|above)|by the above|"
+    r"in this case|in that case|in the same (way|sense)|"
+    r"under these assumptions|the previous (section|result|lemma|theorem|"
+    r"proposition|definition|construction|argument)|"
+    r"the above|the (morphism|action|map|family|object|space|construction|"
+    r"notation|argument) above|"
+    r"this (action|map|family|object|space|morphism|construction)|"
+    r"these (maps|groups|objects|spaces|constructions)|"
+    r"such a (family|map|group|space|object|construction)|"
+    r"the same (map|group|object|space|element|construction|argument|notation)|"
+    r"the (latter|former)|recall that|see also|cf\.|"
     r"this (section|paper))\b", re.I)
 HANDNUM = re.compile(
     r"\b(Lemma|Theorem|Proposition|Corollary|Definition|Remark|Example|"
