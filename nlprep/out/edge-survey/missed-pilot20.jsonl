@@ -1,0 +1,12 @@
+{"paper": "1309.0880", "prop": "prop:dimconv", "sid": "s106", "what": "definition", "term": "MATH195-cycles", "kind_now": "term-definition", "note": "B defines the cycle notion; no edge kind links a statement to the definition sentence of a term it uses."}
+{"paper": "1403.7688", "prop": "prop:P:key_interpretations", "sid": "s679", "what": "definition", "term": "coherent interpretation", "kind_now": "term-definition", "note": "Paper-defined technical term; symbol edges only compare formulas."}
+{"paper": "1403.7688", "prop": "prop:P:key_interpretations", "sid": "s584", "what": "definition", "term": "geometric intersection", "kind_now": "term-definition", "note": "Definition sentence earlier in the same section."}
+{"paper": "1405.2608", "prop": "prop:smooth-closure", "sid": "s91", "what": "setting", "term": "moduli space", "kind_now": "term-definition", "note": "Ambient space fixed earlier."}
+{"paper": "1207.4224", "prop": "prop:lemma:deduce", "sid": "s170", "what": "definition", "term": "perfect complex", "kind_now": "term-definition", "note": "Definition sentence present."}
+{"paper": "1404.6516", "prop": "prop:th:pr1a", "sid": "s211", "what": "definition", "term": "spatial locales", "kind_now": "term-definition", "note": "is said to be spatial."}
+{"paper": "1404.6516", "prop": "prop:th:pr1a", "sid": "s212", "what": "definition", "term": "sober spaces", "kind_now": "term-definition", "note": "is said to be sober."}
+{"paper": "1306.1516", "prop": "prop:3.D.elem", "sid": "s158", "what": "definition", "term": "core curve", "kind_now": "term-definition", "note": "called the core of the cluster."}
+{"paper": "1307.3733", "prop": "prop:Def:StandardFlat", "sid": "s553", "what": "definition", "term": "preferred path", "kind_now": "term-definition", "note": "Defined earlier in the section."}
+{"paper": "1403.7501", "prop": "prop:space thm", "sid": "s27", "what": "definition", "term": "Hurewicz map", "kind_now": "term-definition", "note": "Prior paragraph specifies the map."}
+{"paper": "1309.1716", "prop": "prop:Lem:extremal_sing", "sid": "s1426", "what": "definition", "term": "singular", "kind_now": "term-definition", "note": "Parameter-dependent meaning defined earlier."}
+{"paper": "1105.5102", "prop": "prop:lem:delta", "sid": "s150", "what": "convention", "term": "holonomy", "kind_now": "term-definition", "note": "Section fixes the meaning of holonomy."}

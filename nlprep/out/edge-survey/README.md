@@ -128,3 +128,55 @@
 | `标注操作说明.docx` | 桌面 `edge-annotation-pilot/` |
 
 标完用同一条命令算：`scripts/edge_recall.py --annotations <填好的 CSV> --graphs /home/roger/graphall`。
+
+## 试点结果（20 条，2026-12-04）
+
+人工盲标（`annotator=IDontKnowWhatNameToChoosewww`，未看 `graph.jsonl`）：
+**12 条命题有标注、共 16 条标注**；另有 **8 条命题留空**（多为 `REF64`/`REF160`/`REF264` 等
+占位符无法解析，标注者不愿猜），这 8 条**不能当"没有依赖"**，因此不进入分母。
+
+| 指标 | 数值 |
+|:--|--:|
+| 标注条数 | 16 |
+| 直接连上 | **4（25.0%）** |
+| 含一层间接 | **6（37.5%）** |
+| 漏掉 | **10** |
+| 去兜底召回（不含 `position`/`symbol`/`symbol-near`） | **1/16（6.2%）** |
+
+按 `what`：`definition` 5/14、`convention` 1/1、`setting` 0/1。
+
+### 直接命中的 4 条全部来自兜底边
+
+| 标注 | 命中的边 |
+|:--|:--|
+| 1402.6513 s289 | `position`、`symbol` |
+| 1311.1085 s132 | `position`、`symbol-near` |
+| 1306.1516 s154 | `symbol` |
+| 1309.1716 s1456 | `position` |
+
+(`symbol-near` 是唯一非 `position`/`symbol` 的命中，但它也属于"同符号"类兜底。)
+
+### 漏掉的 10 条全部是同一类
+
+`missed-pilot20.jsonl` 的 12 条（含 2 条间接）里，**每一条都是"命题用了一个本文定义的术语，
+而定义句在别的节点"**：`cycle`、`coherent interpretation`、`geometric intersection`、
+`moduli space`、`perfect complex`、`spatial locales`、`sober spaces`、`core curve`、
+`preferred path`、`Hurewicz map`、`singular`、`holonomy`。
+
+现有 16 种边**没有一种**把"术语的出现"连到"它的定义句"：`symbol` 只比较公式符号，
+`anaphora` 只看回指短语，`ref` 只在有 `REFn` 且能解析时连。
+
+### 另两个发现
+
+| 发现 | 证据 |
+|:--|:--|
+| `ref` 边生成了 41 条、**匹配 0 条** | 标注里的 `REF64`、`REF160`、`REF264`、`REF53/54` 都解析不到节点；这是 `ref` 解析的 `rule-gap` |
+| 8 条命题无法标注 | 占位符隐藏了公式/引用，标注者明确写"不猜" |
+
+### 下一步
+
+| 项 | 做法 |
+|:--|:--|
+| 新边 `term` | 定义句（`is called`、`we say`、`is said to be`、`is defined`、`we define`）里抽术语 → 后续命题出现同一术语时连边 |
+| `ref` 解析 | 用 `formulas.json` 的 `ref_target` + 标签表补 `REFn → 节点`，解决 0 匹配 |
+| 验证 | 在**第二轮 178 条**（没参与本轮）上重算，避免样本内过拟合 |
