@@ -1,11 +1,11 @@
 {
  "annotations": 176,
- "direct": 94,
- "indirect": 30,
- "missed": 52,
- "direct_recall": 0.534,
- "indirect_recall": 0.705,
- "no_fallback_linked": 82,
+ "direct": 98,
+ "indirect": 35,
+ "missed": 43,
+ "direct_recall": 0.557,
+ "indirect_recall": 0.756,
+ "no_fallback_linked": 88,
  "by_what": {
   "convention": {
    "linked": 2,
@@ -18,14 +18,14 @@
    "recall": 0.571
   },
   "definition": {
-   "linked": 95,
+   "linked": 102,
    "total": 133,
-   "recall": 0.714
+   "recall": 0.767
   },
   "assumption": {
-   "linked": 13,
+   "linked": 15,
    "total": 20,
-   "recall": 0.65
+   "recall": 0.75
   },
   "setting": {
    "linked": 10,
@@ -47,7 +47,7 @@
   "context": {
    "generated": 5858,
    "matched": 37,
-   "sole": 31
+   "sole": 27
   },
   "convention": {
    "generated": 1060,
@@ -95,9 +95,9 @@
    "sole": 2
   },
   "term": {
-   "generated": 33269,
-   "matched": 26,
-   "sole": 15
+   "generated": 106504,
+   "matched": 37,
+   "sole": 19
   },
   "title": {
    "generated": 574,
@@ -107,5 +107,5 @@
  },
  "truncate": 0,
  "truncated_loss": null,
- "recall_without_fallback": 0.466
+ "recall_without_fallback": 0.5
 }

@@ -56,6 +56,13 @@ DEF_CUE = (
     re.compile(r"^\s*(?:A|An|The)\s+([A-Za-z][A-Za-z\- ]{2,50}?)\s+(?:is|are)\s+(?:a|an|the)\b", re.I),
     re.compile(r"\b([A-Za-z][A-Za-z\- ]{2,40}?)\s+(?:is|are)\s+defined\s+(?:by|as)\b", re.I),
     re.compile(r"\bwe\s+(?:will\s+)?denote\s+(?:the\s+)?([A-Za-z][A-Za-z\- ]{2,40}?)(?=\s+by\b|\s*[,.;:])", re.I),
+    re.compile(r"\b([A-Za-z][A-Za-z\- ]{2,40}?)\s+means\s+", re.I),
+    re.compile(r"\b([A-Za-z][A-Za-z\- ]{2,40}?)\s+will\s+be\s+called\b", re.I),
+    re.compile(r"\bby\s+(?:a|an|the)?\s*([A-Za-z][A-Za-z\- ]{2,40}?),?\s+we\s+(?:will\s+)?mean\b", re.I),
+    re.compile(r"\brecall\s+that\s+(?:a|an|the)?\s*([A-Za-z][A-Za-z\- ]{2,40}?)\s+(?:is|are)\b", re.I),
+    re.compile(r"\b([A-Za-z][A-Za-z\- ]{2,40}?)\s+(?:is|are)\s+denoted\b", re.I),
+    re.compile(r"^\s*(?:A|An|The)?\s*([A-Za-z][A-Za-z\- ]{2,50}?)\s+(?:is|are)\s+called\b", re.I),
+    re.compile(r"\bwe\s+say\s+(?:a|an|the)?\s*([A-Za-z][A-Za-z\- ]{2,40}?)\s+is\b", re.I),
 )
 LENIENT = {6, 7}
 SETTING = re.compile(
@@ -381,14 +388,16 @@ def main(argv=None):
                     continue
                 if i in LENIENT and len(raw.split()) < 2 and "-" not in raw:
                     continue
-                term_node.setdefault(raw.lower(), node)
+                bucket = term_node.setdefault(raw.lower(), [])
+                if node not in bucket:
+                    bucket.append(node)
     for node in order:
         text = node_text(node).lower()
-        for term, dst in term_node.items():
-            if dst == node:
-                continue
+        for term, targets in term_node.items():
             if re.search(r"\b" + re.escape(term) + r"\b", text):
-                edge(node, dst, "term", {"term": term})
+                for dst in targets:
+                    if dst != node:
+                        edge(node, dst, "term", {"term": term})
 
     # setting: a section/paper-wide convention sentence, later nodes point back
     for node in order:
