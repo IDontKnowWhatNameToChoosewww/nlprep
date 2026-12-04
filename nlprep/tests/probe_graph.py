@@ -76,7 +76,7 @@ def main():
     known = {"ref", "convention", "context", "restates", "symbol", "anaphora",
              "position", "handnum", "assume-label", "in-section",
              "proof-notation", "symbol-near", "table", "external",
-             "section-ref", "title"}
+             "section-ref", "title", "term"}
     check("every edge kind is known", kinds <= known, str(kinds))
     check("all edges are candidates",
           all(e["status"] == "candidate" for e in edges))

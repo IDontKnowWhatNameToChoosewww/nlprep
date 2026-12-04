@@ -44,9 +44,22 @@ INSEC = re.compile(r"\bin this section\b[^.]{0,40}\blet\b", re.I)
 TABLE = re.compile(r"\b(Table|Figure)\s+(\d+)")
 EXT = re.compile(r"(?:in the sense of|as defined in|following)\s+\[([A-Za-z0-9]+)\]")
 SECREF = re.compile(r"\b(?:see|in|from|by|of)\s+Section\s+(\d+)")
+DEF_CUE = (
+    re.compile(r"\b(?:is|are)\s+called\s+(?:the\s+|a\s+|an\s+)?([A-Za-z][A-Za-z\- ]{1,30}?)(?=\s+(?:if|when|for|such|with|and|or|that|where|which|of|in|on|to|by)\b|[,.;:]|$|MATH|REF)", re.I),
+    re.compile(r"\bwe\s+(?:call|say\s+that)\s+(?:the\s+|a\s+|an\s+)?([A-Za-z][A-Za-z\- ]{1,30}?)(?=\s+(?:if|when|for|such|with|and|or|that|where|which|of|in|on|to|by)\b|[,.;:]|$|MATH|REF)", re.I),
+    re.compile(r"\b(?:is|are)\s+said\s+to\s+be\s+(?:the\s+|a\s+|an\s+)?([A-Za-z][A-Za-z\- ]{1,30}?)(?=\s+(?:if|when|for|such|with|and|or|that|where|which|of|in|on|to|by)\b|[,.;:]|$|MATH|REF)", re.I),
+    re.compile(r"\bwe\s+define\s+(?:the\s+)?([A-Za-z][A-Za-z\- ]{1,30}?)(?=\s+(?:as|to\s+be|if|when|for|of|with|and|or|that|where|which|in|on|to|by)\b|[,.;:]|$|MATH|REF)", re.I),
+    re.compile(r"\b([A-Za-z][A-Za-z\- ]{1,30}?)\s+(?:is|are)\s+called\b", re.I),
+    re.compile(r"\bcall\s+(?:the\s+|a\s+|an\s+)?([A-Za-z][A-Za-z\- ]{1,30}?)(?=\s+(?:if|when|for|such|with|and|or|that|where|which|of|in|on|to|by)\b|[,.;:]|$|MATH|REF)", re.I),
+)
+ARTICLE = re.compile(r"^(?:the|a|an|some|any)\s+", re.I)
+
+TERM_STOP = re.compile(r"\b(?:the|a|an|this|that|these|those|of|for|with|and|or|to|in|on|by|"
+                       r"is|are|be|such|which|where|when|if|then|its|their|his|her)\b", re.I)
+
 KINDS = ("ref", "convention", "context", "restates", "symbol", "anaphora",
          "position", "handnum", "assume-label", "in-section", "proof-notation",
-         "symbol-near", "table", "external", "section-ref", "title")
+         "symbol-near", "table", "external", "section-ref", "title", "term")
 
 
 def load_jsonl(path):
@@ -86,6 +99,12 @@ def main(argv=None):
         for sid in sids:
             sid_node.setdefault(sid, node)
 
+    def norm_label(text):
+        text = (text or "").strip().lower()
+        text = re.sub(r"^(?:thm|lem|prop|cor|def|sec|eq|tab|fig|rem|ex)[:.\-]",
+                      "", text)
+        return text
+
     def node_text(node):
         return " ".join(sents[s].get("text") or "" for s in nodes[node]["sids"]
                         if s in sents)
@@ -106,11 +125,11 @@ def main(argv=None):
             continue
         env = (s.get("env") or "").lower()
         if env in ("remark", "example", "note", "footnote", "proof", "table",
-                   "figure"):
+                   "figure", "prose", "item"):
             extra.setdefault((env, s.get("unit") or sid), []).append(sid)
     for (env, unit), sids in extra.items():
-        origin = {"proof": "proof", "table": "table", "figure": "figure"}.get(
-            env, "note")
+        origin = {"proof": "proof", "table": "table", "figure": "figure",
+                  "prose": "prose", "item": "prose"}.get(env, "note")
         add_node("unit:" + unit, sids, (sents[sids[0]].get("section") or ""),
                  origin)
 
@@ -304,6 +323,49 @@ def main(argv=None):
         add_node(tnode, [], nodes[node]["section"], "title")
         nodes[tnode]["text"] = title
         edge(node, tnode, "title", {"title": title})
+
+    # ref by label: every REFn in any node, resolved through formulas.json
+    label_node = {}
+    for node, info in nodes.items():
+        if info["origin"] != "prop":
+            continue
+        pid = node[5:]
+        label_node.setdefault(norm_label(pid), node)
+        label_node.setdefault(norm_label(info.get("id") or ""), node)
+    for node in order:
+        if nodes[node]["origin"] not in ("prop", "prose", "abstract", "note"):
+            continue
+        text = node_text(node)
+        for m in PLACEHOLDER.finditer(text):
+            f = fmap.get(m.group(0))
+            if not f:
+                continue
+            target = f.get("ref_target")
+            if not target:
+                continue
+            dst = label_node.get(norm_label(target))
+            if dst and dst != node:
+                edge(node, dst, "ref", {"ref": m.group(0), "label": target})
+
+    # term: a definition cue defines a phrase; later nodes using it point back
+    term_node = {}
+    for node in order:
+        text = node_text(node)
+        for pat in DEF_CUE:
+            for m in pat.finditer(text):
+                raw = m.group(1).strip()
+                raw = re.sub(r"\s+", " ", raw).strip(" ,.;:")
+                raw = ARTICLE.sub("", raw)
+                if len(raw) < 3 or len(raw.split()) > 4:
+                    continue
+                term_node.setdefault(raw.lower(), node)
+    for node in order:
+        text = node_text(node).lower()
+        for term, dst in term_node.items():
+            if dst == node:
+                continue
+            if re.search(r"\b" + re.escape(term) + r"\b", text):
+                edge(node, dst, "term", {"term": term})
 
     seen = set()
     unique = []

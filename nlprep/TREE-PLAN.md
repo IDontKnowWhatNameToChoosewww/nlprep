@@ -1059,6 +1059,15 @@ Lean 那边的写法只在**第一类**规则上去核对，在 `leanarticle/dev
 第八种 `term`（符号类型）已退役：调研到最后只剩 `let X denote a T` 一句过了零反例，覆盖 1.0%
 （`out/symbol-types/README.md`）。
 
+**2026-12-04 实现**：除上面七种，`EDGE-SURVEY.md` §5.1 的十类已全部加入候选边
+（`handnum`、`assume-label`、`in-section`、`proof-notation`、`symbol-near`（与 `symbol` 并存）、
+`table`、`external`、`section-ref`、`title`），另加一条 **`term`**：定义句（`is called`、`we say`、
+`is said to be`、`we define` 等）里的术语 → 后文出现同一术语的命题；`ref` 也改为用
+`formulas.json` 的 `ref_target` 解析标签，而不只依赖已解析的 `carried`。
+
+全语料（5,613 篇）现有 **5,094,378 条候选边、23.15 条/命题**，没有任何边的命题 **2.2%**、
+只有兜底边的 **3.6%**；种类分布与试点召回见 `out/edge-survey/README.md`。
+
 **候选边宁滥勿缺**：规则精确率低只让它在上下文排序里靠后，不决定是否连边；不设每条命题的边数上限，边多了在交给判断时排序截断（并记录截掉了什么）或拆分判断。已知还没实现的十类（手写编号、`(H1)` 类假设编号、节内设定、证明里引入的记号、同一符号重新定义、定冠词回指、表格和图、外部定义、向后引用、环境标题里的假设）先作为候选边加入，召回率与新种类在同一轮调研里一起量，见 `EDGE-SURVEY.md`。
 
 #### 6.8.4 两级边
@@ -1141,8 +1150,8 @@ Lean 一侧声明之间的常量依赖可以机械读出，但比较的前提是
 | 项 | 状态 |
 |:--|:--|
 | 节点（命题、正文段落） | 选句产物已有 |
-| 七种候选边的生成脚本 `doc_graph.py` | **已写（2026-12-03）**：`scripts/doc_graph.py --run OUT --out OUT/graph.jsonl`，输出 `node` 与 `edge` 两种行；节点为 `prop:<id>`、`prose:<unit>`、摘要（`section` 为空的 prose）、`unit:<unit>`（remark/example/note/footnote）；七种边全部 `status: candidate` |
-| 验证 | 2103.00377：**122 个节点、274 条边**（`symbol` 157、`position` 100、`ref` 9、`anaphora` 8；该篇没有 convention/context/restates 答案，故为 0）；`tests/probe_graph.py` **12 条全绿**，已进 `run_all`（**31/31**） |
+| 候选边的生成脚本 `doc_graph.py` | **已写并扩展（2026-12-04）**：七种 + 已知十类 + `term`，共 **17 种**候选边，全部 `status: candidate`；节点为 `prop:<id>`、`prose:<unit>`、摘要、`unit:<unit>`（remark/example/note/footnote/proof/table/figure）与 `cite:<key>`；`ref` 按 `ref_target` 标签解析 |
+| 验证 | 全语料 **5,613 篇、1,154,930 个节点、5,094,378 条边**；`tests/probe_graph.py` 全绿，`run_all` **33/33**；试点 20 条标注上直接召回 **8/16（50%）**、去兜底 **5/16（31%）**，详见 `out/edge-survey/README.md` |
 | 三类可能确定的边的抽样核对 | 未做 |
 | 节内设定规则（`In this section`） | 未写 |
 | 边的判定题（§6.8.5） | 未写 |
