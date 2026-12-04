@@ -1151,7 +1151,7 @@ Lean 一侧声明之间的常量依赖可以机械读出，但比较的前提是
 |:--|:--|
 | 节点（命题、正文段落） | 选句产物已有 |
 | 候选边的生成脚本 `doc_graph.py` | **已写并扩展（2026-12-04）**：七种 + 已知十类 + `term`，共 **17 种**候选边，全部 `status: candidate`；节点为 `prop:<id>`、`prose:<unit>`、摘要、`unit:<unit>`（remark/example/note/footnote/proof/table/figure）与 `cite:<key>`；`ref` 按 `ref_target` 标签解析 |
-| 验证 | 全语料 **5,613 篇、1,154,930 个节点、5,094,378 条边**；`tests/probe_graph.py` 全绿，`run_all` **33/33**；试点 20 条标注上（样本内）直接召回 **9/16（56.2%）**、去兜底 **6/16（37.5%）**；样本外验证见 `out/edge-survey/README.md` 第五节，详见 `out/edge-survey/README.md` |
+| 验证 | 全语料 **5,613 篇、1,154,930 个节点、5,094,378 条边**；`tests/probe_graph.py` 全绿，`run_all` **33/33**；试点 20 条（样本内）直接召回 **9/16（56.2%）**、去兜底 **6/16（37.5%）**；第二轮 178 条（样本外）直接召回 **90/176（51.1%）**、去兜底 **75/176（42.6%）**，详见 `out/edge-survey/README.md` 第五节，详见 `out/edge-survey/README.md` |
 | 三类可能确定的边的抽样核对 | 未做 |
 | 节内设定规则（`In this section`） | 未写 |
 | 边的判定题（§6.8.5） | 未写 |
