@@ -51,7 +51,15 @@ DEF_CUE = (
     re.compile(r"\bwe\s+define\s+(?:the\s+)?([A-Za-z][A-Za-z\- ]{1,30}?)(?=\s+(?:as|to\s+be|if|when|for|of|with|and|or|that|where|which|in|on|to|by)\b|[,.;:]|$|MATH|REF)", re.I),
     re.compile(r"\b([A-Za-z][A-Za-z\- ]{1,30}?)\s+(?:is|are)\s+called\b", re.I),
     re.compile(r"\bcall\s+(?:the\s+|a\s+|an\s+)?([A-Za-z][A-Za-z\- ]{1,30}?)(?=\s+(?:if|when|for|such|with|and|or|that|where|which|of|in|on|to|by)\b|[,.;:]|$|MATH|REF)", re.I),
+    re.compile(r"\blet\s+[A-Za-z][A-Za-z0-9_\-]*\s+be\s+(?:a|an|the)\s+([A-Za-z][A-Za-z\- ]{2,40}?)(?=\s+(?:if|when|for|such|with|and|or|that|where|which|of|in|on|to|by|in)\b|[,.;:]|$|MATH|REF)", re.I),
+    re.compile(r"\b[A-Za-z][A-Za-z0-9_\-]*\s+is\s+(?:a|an|the)\s+([A-Za-z][A-Za-z\- ]{2,40}?)(?=\s+(?:if|when|for|such|with|and|or|that|where|which|of|in|on|to|by)\b|[,.;:]|$|MATH|REF)", re.I),
 )
+LENIENT = {6, 7}
+SETTING = re.compile(
+    r"\b(?:in this section|in this paper|throughout (?:this|the) (?:section|paper)|"
+    r"from now on|unless otherwise stated)\b[^.]{0,80}?\b(?:let|assume|suppose|fix)\b",
+    re.I)
+
 ARTICLE = re.compile(r"^(?:the|a|an|some|any)\s+", re.I)
 
 TERM_STOP = re.compile(r"\b(?:the|a|an|this|that|these|those|of|for|with|and|or|to|in|on|by|"
@@ -59,7 +67,7 @@ TERM_STOP = re.compile(r"\b(?:the|a|an|this|that|these|those|of|for|with|and|or|
 
 KINDS = ("ref", "convention", "context", "restates", "symbol", "anaphora",
          "position", "handnum", "assume-label", "in-section", "proof-notation",
-         "symbol-near", "table", "external", "section-ref", "title", "term")
+         "symbol-near", "table", "external", "section-ref", "title", "term", "setting")
 
 
 def load_jsonl(path):
@@ -351,12 +359,14 @@ def main(argv=None):
     term_node = {}
     for node in order:
         text = node_text(node)
-        for pat in DEF_CUE:
+        for i, pat in enumerate(DEF_CUE):
             for m in pat.finditer(text):
                 raw = m.group(1).strip()
                 raw = re.sub(r"\s+", " ", raw).strip(" ,.;:")
                 raw = ARTICLE.sub("", raw)
                 if len(raw) < 3 or len(raw.split()) > 4:
+                    continue
+                if i in LENIENT and len(raw.split()) < 2 and "-" not in raw:
                     continue
                 term_node.setdefault(raw.lower(), node)
     for node in order:
@@ -366,6 +376,21 @@ def main(argv=None):
                 continue
             if re.search(r"\b" + re.escape(term) + r"\b", text):
                 edge(node, dst, "term", {"term": term})
+
+    # setting: a section/paper-wide convention sentence, later nodes point back
+    for node in order:
+        text = node_text(node)
+        m = SETTING.search(text)
+        if not m:
+            continue
+        global_scope = "paper" in m.group(0).lower()
+        sec = nodes[node]["section"]
+        start_i = order.index(node)
+        for other in order[start_i + 1:]:
+            if not global_scope and nodes[other]["section"] != sec:
+                continue
+            if nodes[other]["origin"] in ("prop", "note"):
+                edge(other, node, "setting", {"phrase": m.group(0)[:60]})
 
     seen = set()
     unique = []
