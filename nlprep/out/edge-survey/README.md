@@ -115,3 +115,16 @@
 
 **注意**：全语料仍没有答模型题，所以 `convention`/`context`/`restates` 为 0；这三类要在跑完
 段落/角色题后才会出现。
+
+## 试点：20 条（2026-12-04）
+
+第一轮正式标注前先标 **20 条**，用于检查判定定义是否清楚、双人一致率与单条耗时；
+一致率低于 70% 就先改定义，不直接扩到 92 条。
+
+| 文件 | 位置 |
+|:--|:--|
+| `sample-pilot20.json` | 本目录（种子 20261205，20 篇各 1 条） |
+| `annotations-pilot20.csv` | 桌面 `edge-annotation-pilot/` |
+| `标注操作说明.docx` | 桌面 `edge-annotation-pilot/` |
+
+标完用同一条命令算：`scripts/edge_recall.py --annotations <填好的 CSV> --graphs /home/roger/graphall`。
