@@ -129,6 +129,18 @@
 
 ## 4. 计算
 
+计算脚本：`scripts/edge_recall.py`（机械查表）。
+
+```sh
+python3 scripts/edge_recall.py --annotations FILE.csv --graphs /home/roger/graphall
+# 可选 --truncate 10 量截断损失；--out FILE 落盘
+```
+
+它读标注 CSV（`paper, prop, sid, what` 四列必需）与 `graphall` 的图，输出
+`direct / indirect / missed`、直接与含间接召回、按 `what` 分组、每种边的
+`generated / matched / sole`、去兜底召回和（给了 `--truncate` 时的）截断损失。
+
+
 对每条标注 `(A, B)`：
 
 | 结果 | 判定 |
