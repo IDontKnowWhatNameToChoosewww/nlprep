@@ -149,7 +149,37 @@
 **注意：第二轮 178 条从这一刻起不再是样本外**（规则是看着它调的）。下一次要验证，必须用一批
 没见过的命题（第三轮）。
 
-## 七、下一步
+## 七、修 `ref` 标签解析（2026-12-04 晚）
+
+`ref_target` 除了指向命题 id，还会指向**公式的 label**（`eq:potdef`、`thm:Main` 等）。
+新增一张"公式 label → 节点"的索引：哪个节点含带该 label 的公式，label 就指向那个节点。
+
+| 指标 | 修之前 | **修之后** |
+|:--|--:|--:|
+| 直接连上 | 91（51.7%） | **94（53.4%）** |
+| 去兜底 | 76（43.2%） | **82（46.6%）** |
+| `ref` 边 | 270,514 | **404,754** |
+| 漏掉 | 54 | **52**（`ref-gap` 20 → **18**） |
+
+全语料：**5,933,856 条候选边、26.97 条/命题**；没有任何边的命题 **1.6%**、只有兜底边 **2.6%**，
+有 `ref` 边的命题 **33,022（15%）**。
+
+## 八、34 条 `no-edge` 归类（`EDGE-SURVEY.md` §5.2）
+
+| 归类 | 条数 | 说明 |
+|:--|--:|:--|
+| `rule-gap:definition` | **13** | 有定义痕迹，但句式不在现有 cue 里：`means`、`will be called`、`we will mean`、`recall that`、`denoted`、`by a X we mean` |
+| `semantic` | **15** | 原文没有可机械识别的痕迹（续写句、纯语义） |
+| `rule-gap:setting` | 3 | 节首设定句（`will be assumed to be`、`in this paper work with`） |
+| `rule-gap:reference` | 2 | 术语落在 `REFn` 上，标签仍解析不到 |
+| `rule-gap:external` | 1 | `adopt from [REF] the definition of …` |
+
+逐条记录在 `missed-round2-classified.jsonl`。
+
+结论：34 条里 **19 条是规则缺口**（尤其 definition 13 条），15 条是 `semantic`。下一步值得补的是
+definition 的 13 条；setting/reference/external 共 6 条收益小。
+
+## 九、下一步
 
 | 项 | 内容 |
 |:--|:--|

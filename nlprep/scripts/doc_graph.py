@@ -343,6 +343,16 @@ def main(argv=None):
         pid = node[5:]
         label_node.setdefault(norm_label(pid), node)
         label_node.setdefault(norm_label(info.get("id") or ""), node)
+    # labels attached to formulas: a referenced equation/theorem label resolves
+    # to the node that holds the formula carrying that label
+    for node in order:
+        for sid in nodes[node]["sids"]:
+            for fid in (sents.get(sid) or {}).get("formulas") or []:
+                f = fmap.get(fid)
+                label = (f or {}).get("label")
+                if label:
+                    label_node.setdefault(norm_label(label), node)
+
     for node in order:
         if nodes[node]["origin"] not in ("prop", "prose", "abstract", "note"):
             continue
