@@ -1,0 +1,27 @@
+{
+ "papers": 5613,
+ "nodes": 1047814,
+ "props": 220048,
+ "prose": 575323,
+ "abstract": 11211,
+ "note": 72208,
+ "edges": 3282808,
+ "edges_per_prop": 14.92,
+ "prop_no_edge": 22226,
+ "prop_fallback_only": 45569,
+ "prop_with_ref": 18793,
+ "by_kind": {
+  "symbol": 1034225,
+  "position": 899523,
+  "symbol-near": 800580,
+  "anaphora": 256227,
+  "proof-notation": 240160,
+  "title": 25680,
+  "ref": 23124,
+  "handnum": 2584,
+  "assume-label": 576,
+  "in-section": 113,
+  "external": 9,
+  "section-ref": 7
+ }
+}
