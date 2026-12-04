@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Judge candidate edges with a model (TREE-PLAN 6.8.5).
 
-    python3 ask_edge.py --papers LIST --k 8 --answer --out edge_answers.jsonl
+    python3 ask_edge.py --papers LIST --answer --out edge_answers.jsonl
 
 Reads the graph (from --graph-root/<paper>/graph.jsonl) and the sentences
-(--sents-root/<paper>/sentences.jsonl.gz), keeps only the premise-possible edge
-kinds, ranks them, and asks one closed question per edge.  A premise or notation
+(--sents-root/<paper>/sentences.jsonl.gz), keeps only the high-precision kinds
+(default ref, convention, context, setting), and asks one closed question per
+edge.  Low-precision kinds (term, anaphora) are deferred until their recall
+contribution is measured; --kinds overrides the list and order.  A premise or notation
 answer must carry quote_a (in A) and quote_b (in B); both are checked as
 substrings before the answer is written.
 """
@@ -25,10 +27,10 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import pending_names as P  # noqa: E402
 
-ASK_KINDS = {"term", "convention", "context", "setting", "ref", "anaphora"}
-KIND_RANK = {"ref": 0, "convention": 1, "context": 2, "setting": 3,
-             "term": 4, "anaphora": 5, "assume-label": 6, "handnum": 7,
-             "external": 8, "title": 9}
+# High-precision kinds are judged now; low-precision ones (term, anaphora,
+# symbol, ...) are deferred until their recall contribution is measured.  The
+# order here is the asking order; --kinds overrides it.
+JUDGE_KINDS = ("ref", "convention", "context", "setting")
 BATCH = 8
 SYS = ("You judge whether one sentence of a mathematics paper needs another to "
        "be understood.  For each item you get A (a statement) and B (a candidate "
@@ -73,7 +75,7 @@ def node_text(node, nodes, sents):
     return " ".join(sents.get(s, "") for s in nodes[node].get("sids") or [])
 
 
-def edges_for(paper, graph_root, sents_root, k):
+def edges_for(paper, graph_root, sents_root, judge_kinds):
     path = os.path.join(graph_root, paper, "graph.jsonl")
     if not os.path.exists(path):
         return None, None, None
@@ -91,9 +93,8 @@ def edges_for(paper, graph_root, sents_root, k):
     for frm, outs in adj.items():
         if nodes[frm].get("origin") != "prop":
             continue
-        cand = [e for e in outs if e["kind"] in ASK_KINDS]
-        cand.sort(key=lambda e: KIND_RANK.get(e["kind"], 99))
-        for e in cand[:k]:
+        cand = [e for e in outs if e["kind"] in judge_kinds]
+        for e in cand:
             to = e["to"]
             if to not in nodes:
                 continue
@@ -148,7 +149,8 @@ def main(argv=None):
                     help="file with one paper id per line")
     ap.add_argument("--graph-root", default=os.path.expanduser("~/graphall"))
     ap.add_argument("--sents-root", default=os.path.expanduser("~/symruns"))
-    ap.add_argument("--k", type=int, default=8, help="edges per proposition")
+    ap.add_argument("--kinds", default=",".join(JUDGE_KINDS),
+                    help="comma-separated edge kinds to judge, in asking order")
     ap.add_argument("--limit", type=int, default=0, help="total edges to ask")
     ap.add_argument("--answer", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -162,9 +164,11 @@ def main(argv=None):
         return 2
     papers = [l.strip() for l in open(a.papers, encoding="utf-8")
               if l.strip()]
+    judge_kinds = tuple(k.strip() for k in a.kinds.split(",") if k.strip())
     items = []
     for paper in papers:
-        got, nodes, sents = edges_for(paper, a.graph_root, a.sents_root, a.k)
+        got, nodes, sents = edges_for(paper, a.graph_root, a.sents_root,
+                                      judge_kinds)
         if got is None:
             print("no graph for", paper)
             continue

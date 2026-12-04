@@ -1154,7 +1154,7 @@ Lean 一侧声明之间的常量依赖可以机械读出，但比较的前提是
 | 验证 | 全语料 **5,613 篇、1,154,930 个节点、5,094,378 条边**；`tests/probe_graph.py` 全绿，`run_all` **33/33**；试点 20 条（样本内）直接召回 **9/16（56.2%）**、去兜底 **6/16（37.5%）**；第二轮 178 条（补 cue 前，样本外）直接召回 **90/176（51.1%）**、去兜底 **75/176（42.6%）**；补主语定义/denote cue 后（已成样本内）**91/176（51.7%）**、去兜底 **76/176（43.2%）**；再修 `ref` 公式 label 索引后 **94/176（53.4%）**、去兜底 **82/176（46.6%）**；补 definition 六类句式后 **98/176（55.7%）**、去兜底 **88/176（50.0%）**，详见 `out/edge-survey/README.md` 第五、六节，详见 `out/edge-survey/README.md` |
 | 三类可能确定的边的抽样核对 | 未做 |
 | 节内设定规则（`In this section`） | 未写 |
-| 边的判定题（§6.8.5） | **已写（2026-12-04）**：`scripts/ask_edge.py --papers LIST --k 8 --answer --out edge_answers.jsonl`；筛 `term/convention/context/setting/ref/anaphora`，按权重取每命题前 k 条，逐边答 `premise/notation/reference/unrelated/abstain`，`premise`/`notation` 必须给 `quote_a`/`quote_b` 且机械校验逐字在原文里；`probe_edge` 已进 `run_all` |
+| 边的判定题（§6.8.5） | **已写（2026-12-04）**：`scripts/ask_edge.py --papers LIST --k 8 --answer --out edge_answers.jsonl`；默认只判高精度四类 `ref/convention/context/setting`（`--kinds` 可改），逐边答 `premise/notation/reference/unrelated/abstain`，`premise`/`notation` 必须给 `quote_a`/`quote_b` 且机械校验逐字在原文里；`probe_edge` 已进 `run_all`；`term`/`anaphora` 等低精度边暂缓，待测出召回贡献后再判 |
 | 逐条判边 vs 一次判完的对照 | 未做 |
 | 候选边还缺哪些种类 | 调研方法见 `EDGE-SURVEY.md`（每轮同时量召回率、每种边的贡献与排序权重、漏掉的归类；下一轮用新命题复测）；未开始 |
 
