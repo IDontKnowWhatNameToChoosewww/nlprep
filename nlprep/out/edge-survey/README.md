@@ -425,3 +425,25 @@ Access denied, please make sure your account is in good standing
 
 结论：**"修 ref 标签"这一项其实没有可修的**；剩下的都是"定义/记号/设定没有可机械识别的边"，
 与之前"机械层天花板"的结论一致，而不是一个能单独修掉的实现缺陷。
+
+## 十七、低风险扩窗（setting/notation/definition-of，2026-12-05 晚）
+
+补三类低风险 cue（节/全文设定句、`X denotes/stands for`、`the definition of X`），
+在 93 篇标注论文上重建图并重测 176 条标注：
+
+| 项 | 之前 | 之后 |
+|:--|--:|--:|
+| 机械边连上 | 98（55.7%） | **101（57.4%）** |
+
+漏掉的 78 条里：
+
+| 类 | 之前 | 之后 |
+|:--|--:|--:|
+| definition | 53 | 53（未动） |
+| semantic | 16 | 15 |
+| setting | 4 | 4（未动） |
+| notation | 3 | 2 |
+| external | 2 | 1 |
+
+**结论**：低风险三类只找回 3 条（+1.7 点）。`setting` 的 4 条没动（命题顺序/作用域不匹配），
+`definition` 的 53 条一块没动——**那才是真正的墙，只能靠放宽术语匹配（高风险、边膨胀）去碰**。

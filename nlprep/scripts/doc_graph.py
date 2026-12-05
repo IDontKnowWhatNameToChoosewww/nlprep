@@ -63,11 +63,17 @@ DEF_CUE = (
     re.compile(r"\b([A-Za-z][A-Za-z\- ]{2,40}?)\s+(?:is|are)\s+denoted\b", re.I),
     re.compile(r"^\s*(?:A|An|The)?\s*([A-Za-z][A-Za-z\- ]{2,50}?)\s+(?:is|are)\s+called\b", re.I),
     re.compile(r"\bwe\s+say\s+(?:a|an|the)?\s*([A-Za-z][A-Za-z\- ]{2,40}?)\s+is\b", re.I),
+    re.compile(r"\b([A-Za-z][A-Za-z\- ]{2,40}?)\s+denotes\b", re.I),
+    re.compile(r"\b([A-Za-z][A-Za-z\- ]{2,40}?)\s+stands\s+for\b", re.I),
+    re.compile(r"\bwe\s+write\s+(?:the\s+)?([A-Za-z][A-Za-z\- ]{2,40}?)(?=\s+for\b)", re.I),
+    re.compile(r"\bthe\s+definition\s+of\s+([A-Za-z][A-Za-z\- ]{2,40}?)\b", re.I),
 )
 LENIENT = {6, 7}
 SETTING = re.compile(
     r"\b(?:in this section|in this paper|throughout (?:this|the) (?:section|paper)|"
-    r"from now on|unless otherwise stated)\b[^.]{0,80}?\b(?:let|assume|suppose|fix)\b",
+    r"through out (?:this|the)? ?(?:paper|section)?|from now on|"
+    r"unless otherwise stated|will be assumed to be|assumed to be|"
+    r"we will in this paper work with)\b",
     re.I)
 
 ARTICLE = re.compile(r"^(?:the|a|an|some|any)\s+", re.I)
