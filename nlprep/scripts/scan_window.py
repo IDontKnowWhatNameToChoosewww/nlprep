@@ -90,9 +90,19 @@ def main(argv=None):
     ap.add_argument("--out", default="window_answers.jsonl")
     a = ap.parse_args(argv)
     wins = [json.loads(l) for l in open(a.windows, encoding="utf-8") if l.strip()]
+    done = set()
+    if os.path.exists(a.out):
+        for line in open(a.out, encoding="utf-8"):
+            if line.strip():
+                r = json.loads(line)
+                done.add((r["paper"], r["prop"]))
+    wins = [w for w in wins if (w["paper"], w["prop"]) not in done]
+    if done:
+        print("resume: %d windows already answered, %d open" % (len(done), len(wins)),
+              flush=True)
     if a.limit:
         wins = wins[:a.limit]
-    print("%d windows" % len(wins), flush=True)
+    print("%d windows to ask" % len(wins), flush=True)
     if not a.answer and not a.dry_run:
         return 0
     cfg = P.backend_config(a.backend)
@@ -105,6 +115,11 @@ def main(argv=None):
         return 0
 
     answers = {}
+    if os.path.exists(a.out):
+        for line in open(a.out, encoding="utf-8"):
+            if line.strip():
+                r = json.loads(line)
+                answers.setdefault((r["paper"], r["prop"]), []).append(r)
     lock = threading.Lock()
 
     def ask(w):

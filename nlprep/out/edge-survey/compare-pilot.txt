@@ -1,0 +1,10 @@
+edge answers by pair 94 window answers by pair 1078
+edge decisions {'unrelated': 37, 'abstain': 16, 'reference': 2, 'notation': 29, 'premise': 10}
+window decisions {'reference': 17, 'abstain': 43, 'unrelated': 861, 'premise': 29, 'notation': 128}
+common pairs 60
+same decision 36/60 (60.0%)
+premise/notation on common pairs: edges 25, windows 18, both 14
+coarse confusion (edge, window):
+  positive {'positive': 14, 'negative': 8, 'abstain': 3}
+  negative {'positive': 2, 'negative': 21, 'abstain': 1}
+  abstain  {'positive': 2, 'negative': 8, 'abstain': 1}

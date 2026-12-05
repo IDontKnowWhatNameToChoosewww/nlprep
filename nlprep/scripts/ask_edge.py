@@ -177,6 +177,17 @@ def main(argv=None):
           flush=True)
     if a.limit:
         items = items[:a.limit]
+    existing = {}
+    if os.path.exists(a.out):
+        for line in open(a.out, encoding="utf-8"):
+            if line.strip():
+                r = json.loads(line)
+                existing[(r["from"], r["to"], r["kind"])] = r
+    if existing:
+        items = [it for it in items
+                 if (it["from"], it["to"], it["kind"]) not in existing]
+        print("resume: %d already answered, %d still open"
+              % (len(existing), len(items)), flush=True)
     if not items:
         return 0
     counts = {}
@@ -193,27 +204,30 @@ def main(argv=None):
 
     def ask(block):
         try:
-            text = P.call_model(cfg, prompt_for(block), timeout=240, system=SYS)
+            text = P.call_model(cfg, prompt_for(block), timeout=120, system=SYS)
         except Exception as exc:                       # noqa: BLE001
             return block, "error %r" % (exc,)
-        return block, parse(text, block)
+        records = {}
+        for ident, ans in parse(text, block).items():
+            src = next(it for it in block if it["id"] == ident)
+            records[ident] = {"paper": src["paper"], "from": src["from"],
+                              "to": src["to"], "kind": src["kind"], **ans}
+        return block, records
 
     if a.dry_run:
         print(prompt_for(items[:BATCH])[:1600])
         return 0
 
     tasks = [items[i:i + BATCH] for i in range(0, len(items), BATCH)]
-    answers = {}
+    answers = {"%s::%s::%s" % (r["from"], r["to"], r["kind"]): r
+               for r in existing.values()}
     lock = threading.Lock()
 
     def save():
         tmp = a.out + ".tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
             for ident, ans in sorted(answers.items()):
-                src = next(it for it in items if it["id"] == ident)
-                fh.write(json.dumps({"paper": src["paper"], "from": src["from"],
-                                     "to": src["to"], "kind": src["kind"],
-                                     **ans}, ensure_ascii=False) + "\n")
+                fh.write(json.dumps(ans, ensure_ascii=False) + "\n")
         os.replace(tmp, a.out)
 
     done = 0
