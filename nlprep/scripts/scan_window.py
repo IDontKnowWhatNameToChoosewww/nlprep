@@ -87,19 +87,21 @@ def main(argv=None):
     ap.add_argument("--backend", default=None)
     ap.add_argument("--model", default=None)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--chunk", type=int, default=0,
+                    help="ask in blocks of this size instead of the whole window")
     ap.add_argument("--out", default="window_answers.jsonl")
     a = ap.parse_args(argv)
     wins = [json.loads(l) for l in open(a.windows, encoding="utf-8") if l.strip()]
     done = set()
-    if os.path.exists(a.out):
+    if not a.chunk and os.path.exists(a.out):
         for line in open(a.out, encoding="utf-8"):
             if line.strip():
                 r = json.loads(line)
                 done.add((r["paper"], r["prop"]))
-    wins = [w for w in wins if (w["paper"], w["prop"]) not in done]
     if done:
         print("resume: %d windows already answered, %d open" % (len(done), len(wins)),
               flush=True)
+    wins = [w for w in wins if (w["paper"], w["prop"]) not in done]
     if a.limit:
         wins = wins[:a.limit]
     print("%d windows to ask" % len(wins), flush=True)
@@ -138,20 +140,35 @@ def main(argv=None):
                                         ensure_ascii=False) + "\n")
         os.replace(tmp, a.out)
 
-    done = 0
+    tasks = []
+    for w in wins:
+        if a.chunk and len(w["items"]) > a.chunk:
+            for i in range(0, len(w["items"]), a.chunk):
+                sub = dict(w)
+                sub["items"] = w["items"][i:i + a.chunk]
+                tasks.append(sub)
+        else:
+            tasks.append(w)
+    print("%d calls (%d windows, chunk=%d)" % (len(tasks), len(wins), a.chunk),
+          flush=True)
+    done_n = 0
     with cf.ThreadPoolExecutor(max_workers=a.workers) as pool:
-        futs = [pool.submit(ask, w) for w in wins]
+        futs = [pool.submit(ask, t) for t in tasks]
         for fut in cf.as_completed(futs):
             w, out = fut.result()
             if isinstance(out, str):
                 print("  window failed:", out, flush=True)
                 continue
+            key = (w["paper"], w["prop"])
             with lock:
-                answers[(w["paper"], w["prop"])] = out
-                done += 1
-                if done % 20 == 0 or done == len(wins):
+                if a.chunk:
+                    answers.setdefault(key, []).extend(out)
+                else:
+                    answers[key] = out
+                done_n += 1
+                if done_n % 20 == 0 or done_n == len(tasks):
                     save()
-                    print("  %d/%d windows" % (done, len(wins)), flush=True)
+                    print("  %d/%d calls" % (done_n, len(tasks)), flush=True)
     with lock:
         save()
     from collections import Counter
