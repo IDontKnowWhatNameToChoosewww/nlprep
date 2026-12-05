@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures as cf
+import gzip
 import json
 import os
 import re
@@ -36,6 +37,27 @@ SYS = ("You read a mathematical statement A and a list of candidate contexts.  F
        "Answer JSON only: {\"answers\":[{\"index\":<number>,\"decision\":\"<option>\","
        "\"quote_a\":\"...|null\",\"quote_b\":\"...|null\",\"reason\":\"one short "
        "sentence\"}]}")
+
+
+def load_formulas(paper, root):
+    for ext in ("", ".gz"):
+        path = os.path.join(root, paper, "formulas.json" + ext)
+        if os.path.exists(path):
+            opener = gzip.open if path.endswith(".gz") else open
+            with opener(path, "rt", encoding="utf-8") as fh:
+                data = json.load(fh)
+            return {f.get("id"): f for f in data if isinstance(f, dict)}
+    return {}
+
+
+def expand(text, fmap):
+    if not fmap:
+        return text
+    def rep(m):
+        f = fmap.get(m.group(0))
+        exp = (f or {}).get("expanded")
+        return exp if exp else m.group(0)
+    return re.sub(r"MATH\d+", rep, text)
 
 
 def norm(text):
@@ -81,6 +103,7 @@ def parse(text, w):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--windows", required=True)
+    ap.add_argument("--formulas-root", default=os.path.expanduser("~/symruns"))
     ap.add_argument("--answer", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
@@ -92,6 +115,16 @@ def main(argv=None):
     ap.add_argument("--out", default="window_answers.jsonl")
     a = ap.parse_args(argv)
     wins = [json.loads(l) for l in open(a.windows, encoding="utf-8") if l.strip()]
+    _fmap = {}
+    for w in wins:
+        pid = w["paper"]
+        if pid not in _fmap:
+            _fmap[pid] = load_formulas(pid, a.formulas_root)
+        fm = _fmap[pid]
+        if fm:
+            w["a_text"] = expand(w.get("a_text") or "", fm)
+            for it in w["items"]:
+                it["text"] = expand(it.get("text") or "", fm)
     done = set()
     if not a.chunk and os.path.exists(a.out):
         for line in open(a.out, encoding="utf-8"):

@@ -57,6 +57,27 @@ def cut(text, n=320):
     return text[:n] + ("…" if len(text) > n else "")
 
 
+def load_formulas(paper, root):
+    for ext in ("", ".gz"):
+        path = os.path.join(root, paper, "formulas.json" + ext)
+        if os.path.exists(path):
+            opener = gzip.open if path.endswith(".gz") else open
+            with opener(path, "rt", encoding="utf-8") as fh:
+                data = json.load(fh)
+            return {f.get("id"): f for f in data if isinstance(f, dict)}
+    return {}
+
+
+def expand(text, fmap):
+    if not fmap:
+        return text
+    def rep(m):
+        f = fmap.get(m.group(0))
+        exp = (f or {}).get("expanded")
+        return exp if exp else m.group(0)
+    return re.sub(r"MATH\d+", rep, text)
+
+
 def load_sents(paper, sents_root):
     for ext in ("", ".gz"):
         path = os.path.join(sents_root, paper, "sentences.jsonl" + ext)
@@ -89,6 +110,9 @@ def edges_for(paper, graph_root, sents_root, judge_kinds):
         else:
             adj.setdefault(r["from"], []).append(r)
     sents = load_sents(paper, sents_root)
+    fmap = load_formulas(paper, sents_root)
+    if fmap:
+        sents = {sid: expand(t, fmap) for sid, t in sents.items()}
     items = []
     for frm, outs in adj.items():
         if nodes[frm].get("origin") != "prop":
