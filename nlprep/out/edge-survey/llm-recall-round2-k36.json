@@ -1,0 +1,39 @@
+{
+ "k": 36,
+ "annotations": 176,
+ "positive": 81,
+ "recall": 0.46,
+ "mech": 98,
+ "mech_recall": 0.557,
+ "in_window": 128,
+ "coverage": 0.727,
+ "positive_in_window": 81,
+ "conditional_recall": 0.633,
+ "by_what": {
+  "convention": {
+   "total": 5,
+   "pos": 1,
+   "mech": 2
+  },
+  "notation": {
+   "total": 7,
+   "pos": 3,
+   "mech": 2
+  },
+  "definition": {
+   "total": 133,
+   "pos": 67,
+   "mech": 74
+  },
+  "assumption": {
+   "total": 20,
+   "pos": 5,
+   "mech": 10
+  },
+  "setting": {
+   "total": 11,
+   "pos": 5,
+   "mech": 10
+  }
+ }
+}
