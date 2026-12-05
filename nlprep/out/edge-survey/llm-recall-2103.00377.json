@@ -1,0 +1,950 @@
+{
+ "summary": {
+  "annotations": 101,
+  "llm_hit": 26,
+  "mech_hit": 64,
+  "both": 23,
+  "llm_only": 3,
+  "mech_only": 41,
+  "llm_recall": 0.257,
+  "mech_recall": 0.634,
+  "by_what": {
+   "definition": {
+    "total": 24,
+    "llm": 9,
+    "mech": 13
+   },
+   "assumption": {
+    "total": 14,
+    "llm": 7,
+    "mech": 11
+   },
+   "setting": {
+    "total": 37,
+    "llm": 6,
+    "mech": 30
+   },
+   "convention": {
+    "total": 5,
+    "llm": 1,
+    "mech": 0
+   },
+   "notation": {
+    "total": 21,
+    "llm": 3,
+    "mech": 10
+   }
+  }
+ },
+ "detail": [
+  {
+   "paper": "2103.00377",
+   "prop": "prop:mian-thm",
+   "sid": "s10",
+   "what": "definition",
+   "decision": "notation",
+   "llm": true,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:mian-thm",
+   "sid": "s384",
+   "what": "definition",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:mian-thm",
+   "sid": "s495",
+   "what": "definition",
+   "decision": "notation",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:mian-thm",
+   "sid": "s678",
+   "what": "assumption",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:mian-thm",
+   "sid": "s688",
+   "what": "setting",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:mian-thm",
+   "sid": "s689",
+   "what": "assumption",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:mian-thm",
+   "sid": "s690",
+   "what": "assumption",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:triple-isomor",
+   "sid": "s169",
+   "what": "convention",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:triple-isomor",
+   "sid": "s167",
+   "what": "definition",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:triple-isomor",
+   "sid": "s178",
+   "what": "notation",
+   "decision": "notation",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:triple-isomor",
+   "sid": "s177",
+   "what": "setting",
+   "decision": "premise",
+   "llm": true,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:triple-isomor",
+   "sid": "s175",
+   "what": "notation",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:butt-thm",
+   "sid": "s189",
+   "what": "definition",
+   "decision": "notation",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:char-triple-iso-exten",
+   "sid": "s181",
+   "what": "notation",
+   "decision": null,
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:char-triple-iso-exten",
+   "sid": "s182",
+   "what": "definition",
+   "decision": null,
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:char-triple-iso-exten",
+   "sid": "s188",
+   "what": "notation",
+   "decision": null,
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:indu-triple",
+   "sid": "s189",
+   "what": "definition",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:def:iBAW-bijection",
+   "sid": "s49",
+   "what": "convention",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:ext-def-zero",
+   "sid": "s66",
+   "what": "notation",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:ext-res",
+   "sid": "s54",
+   "what": "notation",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:ext-ind",
+   "sid": "s54",
+   "what": "notation",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:cover-weight",
+   "sid": "s69",
+   "what": "definition",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:cover-weight",
+   "sid": "s291",
+   "what": "definition",
+   "decision": "abstain",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:bij-wei-norm",
+   "sid": "s291",
+   "what": "definition",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:bij-wei-norm",
+   "sid": "s281",
+   "what": "definition",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:bij-wei-norm",
+   "sid": "s59",
+   "what": "notation",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:cor:ext-wei-dgn",
+   "sid": "s321",
+   "what": "setting",
+   "decision": null,
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:cor:ext-wei-dgn",
+   "sid": "s322",
+   "what": "setting",
+   "decision": null,
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:criterion-block",
+   "sid": "s388",
+   "what": "notation",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:action-lie",
+   "sid": "s444",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:action-lie",
+   "sid": "s445",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:action-lie",
+   "sid": "s442",
+   "what": "definition",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:action-lie",
+   "sid": "s439",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:action-lie",
+   "sid": "s440",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:equ-blocks",
+   "sid": "s450",
+   "what": "assumption",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:equ-blocks",
+   "sid": "s455",
+   "what": "assumption",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:equ-blocks",
+   "sid": "s456",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:equ-blocks",
+   "sid": "s453",
+   "what": "notation",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:equ-blocks",
+   "sid": "s452",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:equ-blocks",
+   "sid": "s442",
+   "what": "definition",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:equ-blocks",
+   "sid": "s156",
+   "what": "definition",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:equ-blocks",
+   "sid": "s441",
+   "what": "assumption",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:inj-Bra-cat",
+   "sid": "s461",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:inj-Bra-cat",
+   "sid": "s463",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:inj-Bra-cat",
+   "sid": "s464",
+   "what": "definition",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:inj-Bra-cat",
+   "sid": "s467",
+   "what": "convention",
+   "decision": "notation",
+   "llm": true,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:equ-ind-mul",
+   "sid": "s482",
+   "what": "definition",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:equ-ind-mul",
+   "sid": "s484",
+   "what": "notation",
+   "decision": "notation",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:equivariant-Br-pairs",
+   "sid": "s496",
+   "what": "setting",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:equivariant-Br-pairs",
+   "sid": "s497",
+   "what": "setting",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:equivariant-Br-pairs",
+   "sid": "s498",
+   "what": "assumption",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:equivariant-Br-pairs",
+   "sid": "s469",
+   "what": "notation",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:inj-Nor-bl",
+   "sid": "s513",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:inj-Nor-bl",
+   "sid": "s514",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:inj-Nor-bl",
+   "sid": "s498",
+   "what": "assumption",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:inj-Nor-bl",
+   "sid": "s469",
+   "what": "notation",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:equ-normaliser",
+   "sid": "s522",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:equ-normaliser",
+   "sid": "s514",
+   "what": "setting",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:equ-normaliser",
+   "sid": "s455",
+   "what": "assumption",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:quotient",
+   "sid": "s144",
+   "what": "definition",
+   "decision": "notation",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:quotient",
+   "sid": "s88",
+   "what": "convention",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:quotient",
+   "sid": "s87",
+   "what": "convention",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:homo-gp",
+   "sid": "s533",
+   "what": "setting",
+   "decision": "abstain",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:homo-gp",
+   "sid": "s534",
+   "what": "notation",
+   "decision": "abstain",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:morita-quotient",
+   "sid": "s533",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:morita-quotient",
+   "sid": "s534",
+   "what": "notation",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:thm:morita-quotient",
+   "sid": "s522",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:nor-wei-sta",
+   "sid": "s514",
+   "what": "setting",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:nor-wei-sta",
+   "sid": "s513",
+   "what": "setting",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:nor-wei",
+   "sid": "s587",
+   "what": "notation",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:nor-wei",
+   "sid": "s514",
+   "what": "setting",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:ext-wei-char",
+   "sid": "s603",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:ext-wei-char",
+   "sid": "s604",
+   "what": "assumption",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:ext-wei-char",
+   "sid": "s497",
+   "what": "setting",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:ext-wei-char",
+   "sid": "s498",
+   "what": "assumption",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:bi-Br-ch",
+   "sid": "s621",
+   "what": "notation",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:bi-Br-ch",
+   "sid": "s479",
+   "what": "notation",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:bi-Br-ch",
+   "sid": "s616",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:bi-Br-ch",
+   "sid": "s617",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:bi-Br-ch",
+   "sid": "s619",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:lem:bi-Br-ch",
+   "sid": "s615",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:assumption:stabilizer-extend",
+   "sid": "s613",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:assumption:stabilizer-extend",
+   "sid": "s615",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:assumption:stabilizer-extend",
+   "sid": "s616",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:assumption:stabilizer-extend",
+   "sid": "s617",
+   "what": "setting",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:assumption:stabilizer-extend",
+   "sid": "s621",
+   "what": "notation",
+   "decision": "unrelated",
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:Hypo-quasi-isolated",
+   "sid": "s687",
+   "what": "setting",
+   "decision": "abstain",
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:ibaw-bij-c0",
+   "sid": "s626",
+   "what": "setting",
+   "decision": "notation",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:ibaw-bij-c0",
+   "sid": "s621",
+   "what": "notation",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:ibaw-bij-c0",
+   "sid": "s625",
+   "what": "notation",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:ibaw-bij-c0",
+   "sid": "s690",
+   "what": "assumption",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:ibaw-bij-c0",
+   "sid": "s495",
+   "what": "definition",
+   "decision": "notation",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:ibaw-bij-c0",
+   "sid": "s210",
+   "what": "definition",
+   "decision": "notation",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:ibaw-bij-c0",
+   "sid": "s208",
+   "what": "definition",
+   "decision": "notation",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:prop:ibaw-bij-c0",
+   "sid": "s209",
+   "what": "definition",
+   "decision": "notation",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:main-thm-quasi-isolated",
+   "sid": "s688",
+   "what": "setting",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:main-thm-quasi-isolated",
+   "sid": "s689",
+   "what": "assumption",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:main-thm-quasi-isolated",
+   "sid": "s690",
+   "what": "assumption",
+   "decision": "premise",
+   "llm": true,
+   "mech": true
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:main-thm-quasi-isolated",
+   "sid": "s381",
+   "what": "definition",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:main-thm-quasi-isolated",
+   "sid": "s382",
+   "what": "definition",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  },
+  {
+   "paper": "2103.00377",
+   "prop": "prop:main-thm-quasi-isolated",
+   "sid": "s383",
+   "what": "definition",
+   "decision": null,
+   "llm": false,
+   "mech": false
+  }
+ ]
+}
