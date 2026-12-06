@@ -269,10 +269,11 @@ def do_assemble(a):
     # section setup: a "Let/We let/We set" sentence before the section's first
     # proposition fixes objects the whole section uses, so it is a section-scope
     # convention (the human's model), even when the classifier calls it notation.
-    first_prop_pos = {}
-    for node in prop_order:
-        sec, pos = prop_info[node]
-        first_prop_pos.setdefault(top(sec), pos)
+    prop_sids = set()
+    for p in props:
+        for x in (p.get("sentences") or []):
+            if x.get("sid"):
+                prop_sids.add(x["sid"])
     seen_setup = set()
     for sid, sp in sorted(sid_pos.items()):
         if sid in seen_setup:
@@ -281,16 +282,20 @@ def do_assemble(a):
         text = srec.get("text") or ""
         if not re.match(r"\s*(?:Let|We let|We set|Set|We fix|Fix)\b", text):
             continue
-        st = top(srec.get("section"))
-        fp_pos = first_prop_pos.get(st)
-        if fp_pos is None or sp >= fp_pos:
+        if sid in prop_sids:
             continue
+        st = top(srec.get("section"))
         seen_setup.add(sid)
         for node in prop_order:
             sec, pos = prop_info[node]
             if top(sec) == st:
                 edges.append({"from": node, "to": "sent:" + sid,
                               "kind": "convention", "scope": "section",
+                              "confidence": "high"})
+            if pos > sp:
+                # a running "Let" setup also holds from this point onward
+                edges.append({"from": node, "to": "sent:" + sid,
+                              "kind": "convention", "scope": "from-here",
                               "confidence": "high"})
 
     for (p, sid), r in sorted(classes.items()):
