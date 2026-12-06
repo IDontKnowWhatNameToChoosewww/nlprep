@@ -47,7 +47,10 @@ SYS = ("You read one sentence of a mathematics paper. Classify it and, for a "
        "\"From now on...\", \"we assume/suppose that ...\", \"For the next lemma, "
        "assume ...\" count.  A bare \"Let X be ...\" is notation, not assumption.\n"
        "  convention = a choice or convention the paper adopts (\"we always have "
-       "G=NH\", \"we identify X and Y\").\n"
+       "G=NH\", \"we identify X and Y\").  A sentence at the start of a section "
+       "(marker before_first_prop true) that fixes an object, a case split or an "
+       "existence the whole section relies on is a convention with scope=section, "
+       "even when it reads like \"Let X be ...\" or \"In addition, there is ...\".\n"
        "  claim = a theorem/lemma/proposition/corollary statement.\n"
        "  prose = anything else.\n"
        "scope (only for assumption/convention, else none):\n"
@@ -114,8 +117,9 @@ def cut(text, n=240):
 def prompt_for(items):
     lines = [SYS, "", "items:"]
     for it in items:
-        lines.append(json.dumps({"id": it["id"], "text": it["text"]},
-                                ensure_ascii=False))
+        lines.append(json.dumps({"id": it["id"], "section": it.get("section", ""),
+                                 "before_first_prop": it.get("before_first_prop"),
+                                 "text": it["text"]}, ensure_ascii=False))
     return "\n".join(lines)
 
 
@@ -139,11 +143,31 @@ def do_classify(a):
     for paper in papers:
         sents = load_sents(paper, a.sents_root)
         fmap = load_formulas(paper, a.formulas_root)
-        for s in sents:
+        props = load_jsonl(os.path.join(a.selection_root, paper,
+                                        "selection.jsonl"), [])
+        sid_pos = {s["sid"]: i for i, s in enumerate(sents)}
+
+        def top(sec):
+            return (sec or "").split(" > ")[0].strip()
+
+        first_prop = {}
+        for p in props:
+            sids = [x.get("sid") for x in (p.get("sentences") or [])
+                    if x.get("sid") in sid_pos]
+            if not sids:
+                continue
+            pos = min(sid_pos[x] for x in sids)
+            st = top(p.get("section"))
+            first_prop[st] = min(first_prop.get(st, 10 ** 9), pos)
+        for i, s in enumerate(sents):
             text = expand(s.get("text") or "", fmap)
+            st = top(s.get("section"))
+            fp = first_prop.get(st)
             items.append({"id": "%s::%s" % (paper, s["sid"]),
                           "paper": paper, "sid": s["sid"],
-                          "section": s.get("section") or "", "text": cut(text)})
+                          "section": s.get("section") or "", "text": cut(text),
+                          "pos": i,
+                          "before_first_prop": (fp is not None and i < fp)})
     print("%d sentences from %d papers" % (len(items), len(papers)), flush=True)
     if a.limit:
         items = items[:a.limit]
@@ -266,49 +290,6 @@ def do_assemble(a):
                     edges.append({"from": node, "to": dst, "kind": "ref",
                                   "ref": m.group(0), "label": target})
 
-    # section setup: a "Let/We let/We set" sentence before the section's first
-    # proposition fixes objects the whole section uses, so it is a section-scope
-    # convention (the human's model), even when the classifier calls it notation.
-    prop_sids = set()
-    for p in props:
-        for x in (p.get("sentences") or []):
-            if x.get("sid"):
-                prop_sids.add(x["sid"])
-    seen_setup = set()
-    for sid, sp in sorted(sid_pos.items()):
-        if sid in seen_setup:
-            continue
-        srec = sents.get(sid) or {}
-        text = srec.get("text") or ""
-        is_setup = bool(re.match(
-            r"\s*(?:Let|We let|We set|Set|We fix|Fix)\b", text))
-        if not is_setup:
-            # section-level case splits / existence claims: "If ... REFn" and
-            # "In addition, there is ..." also fix objects for the section
-            is_setup = bool(re.match(r"\s*If\b", text)
-                             and re.search(r"REF\d+", text))
-            is_setup = is_setup or bool(re.match(
-                r"\s*(?:In addition|Furthermore|Moreover),? there (?:is|are)\b",
-                text))
-        if not is_setup:
-            continue
-        if sid in prop_sids:
-            continue
-        st = top(srec.get("section"))
-        seen_setup.add(sid)
-        for node in prop_order:
-            sec, pos = prop_info[node]
-            if top(sec) == st:
-                edges.append({"from": node, "to": "sent:" + sid,
-                              "kind": "convention", "scope": "section",
-                              "confidence": "high"})
-            if pos > sp and top(sec) == st:
-                # a running "Let" setup holds from here onward, but only within
-                # the same top-level section
-                edges.append({"from": node, "to": "sent:" + sid,
-                              "kind": "convention", "scope": "from-here",
-                              "confidence": "high"})
-
     for (p, sid), r in sorted(classes.items()):
         if p != paper:
             continue
@@ -374,6 +355,7 @@ def main(argv=None):
     ap.add_argument("--out-def", default="definitions.jsonl")
     ap.add_argument("--out-edge", default="edges.jsonl")
     ap.add_argument("--sents-root", default=os.path.expanduser("~/symruns"))
+    ap.add_argument("--selection-root", default=os.path.expanduser("~/symruns"))
     ap.add_argument("--formulas-root", default=os.path.expanduser("~/symruns"))
     ap.add_argument("--answer", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
