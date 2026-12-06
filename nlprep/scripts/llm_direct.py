@@ -233,10 +233,14 @@ def do_assemble(a):
         if what not in ("assumption", "convention") or scope == "none":
             continue
         src_pos = sid_pos.get(sid, 10 ** 9)
-        src_sec = r.get("section") or ""
+
+        def top(sec):
+            return (sec or "").split(" > ")[0].strip()
+
+        src_top = top(r.get("section"))
         for node in prop_order:
             sec, pos = prop_info[node]
-            if scope == "section" and sec != src_sec:
+            if scope == "section" and top(sec) != src_top:
                 continue
             if scope == "from-here" and pos <= src_pos:
                 continue
