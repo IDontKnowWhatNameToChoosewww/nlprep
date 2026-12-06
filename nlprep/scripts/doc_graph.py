@@ -20,6 +20,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 PLACEHOLDER = re.compile(r"(?:MATH|REF)\d+")
+MATH_ONLY = re.compile(r"MATH\d+")
 SYMBOL = re.compile(
     r"^(?:[A-Za-z]|\\[A-Za-z]+|\\math(?:cal|bb|frak|sf|rm|bf|it)\{[A-Za-z]{1,3}\})"
     r"(?:[\^_]\{?[0-9A-Za-z+\-]{1,6}\}?)*'{0,2}$")
@@ -396,9 +397,18 @@ def main(argv=None):
             if dst and dst != node:
                 edge(node, dst, "ref", {"ref": m.group(0), "label": target})
 
-    # definitions/notation: a term is defined once and used everywhere, so it is
-    # a table entry, not a pairwise edge (EDGE-SURVEY 2.4).  Each entry records the
-    # definition node(s) and the nodes whose text uses the term.
+    # definitions/notation: a term or symbol is defined once and used everywhere,
+    # so it is a table entry, not a pairwise edge (EDGE-SURVEY 2.4).
+    NOTATION_CUE = re.compile(
+        r"\b(?:denote[sd]?|write[s]?|written|stand[s]? for|abbreviate[sd]?)\b",
+        re.I)
+
+    def expanded(text):
+        return MATH_ONLY.sub(
+            lambda m: (fmap.get(m.group(0)) or {}).get("expanded") or m.group(0),
+            text)
+
+    # (a) English terms from definition cues (raw text, word-based)
     term_node = {}
     term_text = {}
     for node in order:
@@ -423,11 +433,48 @@ def main(argv=None):
         for term in term_node:
             if re.search(r"\b" + re.escape(term) + r"\b", text):
                 use_nodes[term].append(node)
-    definitions = [{"paper": paper, "term": term,
-                    "definition_nodes": term_node[term],
-                    "definition_text": term_text.get(term, "")[:500],
-                    "use_nodes": use_nodes.get(term, [])}
-                   for term in sorted(term_node)]
+
+    # (b) notation symbols: only the symbol being *defined*, captured positionally
+    # ("denote by X", "write X for", "let X denote", "X denotes", "X stands for").
+    NOTATION_PATS = [
+        re.compile(r"\bdenote[sd]?\s+by\s+(MATH\d+)", re.I),
+        re.compile(r"\bwrite[s]?\s+(MATH\d+)\s+for\b", re.I),
+        re.compile(r"\blet\s+(MATH\d+)\s+denote\b", re.I),
+        re.compile(r"\b(MATH\d+)\s+denotes\b", re.I),
+        re.compile(r"\b(MATH\d+)\s+stands?\s+for\b", re.I),
+    ]
+    sym_node = {}
+    sym_text = {}
+    for node in order:
+        text = node_text(node)
+        for pat in NOTATION_PATS:
+            for m in pat.finditer(text):
+                exp = (fmap.get(m.group(1)) or {}).get("expanded")
+                if not exp:
+                    continue
+                sym_node.setdefault(exp, [])
+                if node not in sym_node[exp]:
+                    sym_node[exp].append(node)
+                sym_text.setdefault(exp, expanded(text))
+    sym_use = collections.defaultdict(list)
+    for node in order:
+        etxt = expanded(node_text(node))
+        for sym, dsts in sym_node.items():
+            if sym in etxt:
+                sym_use[sym].append(node)
+
+    definitions = (
+        [{"paper": paper, "type": "term", "term": term,
+          "definition_nodes": term_node[term],
+          "definition_text": term_text.get(term, "")[:500],
+          "use_nodes": use_nodes.get(term, [])}
+         for term in sorted(term_node)]
+        + [{"paper": paper, "type": "notation", "term": sym,
+            "definition_nodes": sym_node[sym],
+            "definition_text": sym_text.get(sym, "")[:500],
+            "use_nodes": sym_use.get(sym, [])}
+           for sym in sorted(sym_node)]
+    )
 
     # setting: a standing assumption/convention sentence; later nodes point back,
     # carrying its scope (paper / section / from-here).
