@@ -594,3 +594,23 @@ LaTeX 展开式（`S`、`\ell`、`(\mathbf{G},F)`、`\widetilde{\mathbf{G}}^F`�
 由判断层判 `unrelated` 丢掉。
 
 代价：表变脏（几百条记号、含单字母），但这是"召回优先"该付的；精确率由下游负责。
+
+## 二十四、人工 ground truth 定稿（2026-12-06）
+
+101 条 ChatGPT 标注经人工全量复核，最终分类：
+
+| 类 | 条数 |
+|:--|--:|
+| **作用域边**（assumption/convention/setting，带 scope） | **31** |
+| **引用边**（what=ref，目标定理/假设节点） | **8** |
+| 定义/记号（进定义表） | 53 |
+| 排除 / 去重 | 9 |
+
+作用域四档：`paper` / `section` / `from-here` / `local`。
+
+**干净边召回**：39 条真边里系统连上 **32**，漏 **7**（全是作用域边）→ **82.1%**。
+漏掉的 7 条 = 2 convention（#2 section、#4 paper）+ 5 assumption（#15/#24/#25 from-here、
+#18 section、#20 paper）。
+
+结论：边这一侧，只要把 `scope` 解析补全（尤其 `convention` 边和 `local`/`from-here`），
+召回能到 31/31 + 8/8；定义表 53 条另算（当前 ~53%）。
