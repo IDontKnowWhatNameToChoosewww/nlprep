@@ -528,3 +528,25 @@ LaTeX 展开式（`S`、`\ell`、`(\mathbf{G},F)`、`\widetilde{\mathbf{G}}^F`�
 - 定义召回：对 notation/definition 标注查定义表。
 
 之前的"并集 67.6%"把定义和边混在一起，现在分开。
+
+## 二十一、双口径召回（2026-12-06）
+
+`scripts/recall_table.py` 按 `what` 分两张表算。单篇 2103.00377（101 条 ChatGPT 标注）：
+
+| 口径 | 数值 |
+|:--|--:|
+| **边召回**（assumption/convention/setting/ref） | **41/56 = 73.2%** |
+| 　assumption | 11/14 |
+| 　setting | 30/37 |
+| 　convention | 0/5 |
+| **定义召回**（notation/definition 查定义表） | **8/45 = 17.8%** |
+| 　definition | 8/24 |
+| 　notation | 0/21 |
+
+结论：
+1. **边召回从 63.4%（混算）升到 73.2%**——把定义拆出去后，边这一侧干净了；
+2. **定义召回极低（17.8%）**，根因是 term 抽取漏短记号（`dz`/`Br`/`Bl`）且 `use_nodes`
+   匹配用的是**原文 MATH 占位符**，术语是公式时对不上。这正是之前"公式展开把 LLM 从 25.7% 拉到
+   49.5%"的同一问题，现在出现在定义表上。
+3. convention 0/5：选句的 `convention` 边没覆盖这 5 条（人工复核里 2/4/20 是真 convention，
+   19 是 Λ 记号该进表）。
