@@ -74,7 +74,8 @@ SETTING = re.compile(
     r"\b(?:in this section|in this paper|throughout (?:this|the) (?:section|paper)|"
     r"through out (?:this|the)? ?(?:paper|section)?|from now on|"
     r"unless otherwise stated|will be assumed to be|assumed to be|"
-    r"we will in this paper work with)\b",
+    r"we will in this paper work with|we always assume|we fix|"
+    r"now assume .* throughout this section|throughout)\b",
     re.I)
 
 ARTICLE = re.compile(r"^(?:the|a|an|some|any)\s+", re.I)
@@ -91,7 +92,9 @@ def detect_scope(text):
         return "section"
     if "from now on" in t or "will be assumed" in t or "assumed to be" in t:
         return "from-here"
-    return "section"
+    if "in this paper" in t or "in this section" in t or "throughout" in t:
+        return "paper" if "paper" in t else "section"
+    return "local"
 
 TERM_STOP = re.compile(r"\b(?:the|a|an|this|that|these|those|of|for|with|and|or|to|in|on|by|"
                        r"is|are|be|such|which|where|when|if|then|its|their|his|her)\b", re.I)
@@ -472,8 +475,10 @@ def main(argv=None):
            for sym in sorted(sym_node)]
     )
 
-    # setting: a standing assumption/convention sentence; later nodes point back,
-    # carrying its scope (paper / section / from-here).
+    # setting: a standing assumption/convention sentence, carrying its scope
+    # (paper -> every proposition, section -> whole section, from-here -> after,
+    # local -> the immediately following proposition).
+    prop_order = [n for n in order if nodes[n]["origin"] == "prop"]
     for node in order:
         text = node_text(node)
         m = SETTING.search(text)
@@ -482,12 +487,25 @@ def main(argv=None):
         scope = detect_scope(m.group(0))
         sec = nodes[node]["section"]
         start_i = order.index(node)
-        for other in order[start_i + 1:]:
-            if scope != "paper" and nodes[other]["section"] != sec:
+        for other in prop_order:
+            if other == node:
                 continue
-            if nodes[other]["origin"] in ("prop", "note"):
+            if scope == "local":
+                # the first proposition at or after the setting sentence
+                if order.index(other) < start_i:
+                    continue
                 edge(other, node, "setting",
                      {"phrase": m.group(0)[:60], "scope": scope})
+                break
+            if scope == "from-here":
+                if order.index(other) < start_i or nodes[other]["section"] != sec:
+                    continue
+            elif scope == "section":
+                if nodes[other]["section"] != sec:
+                    continue
+            # paper: all propositions
+            edge(other, node, "setting",
+                 {"phrase": m.group(0)[:60], "scope": scope})
 
     seen = set()
     unique = []
