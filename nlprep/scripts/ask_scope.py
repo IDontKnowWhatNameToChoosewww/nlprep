@@ -37,10 +37,11 @@ SYS = ("You read one sentence of a mathematics paper. It may fix a standing "
        "\"Throughout this section\").\n"
        "from-here = holds from this sentence onward (\"From now on\", "
        "\"we will assume\", \"Now assume ... throughout this section\").\n"
-       "local = only sets up the immediately following statement (a bare "
-       "\"Let X be ...\" with no scope word).\n"
-       "not-setting = it is not a standing assumption (a definition, a claim, "
-       "prose).\n"
+       "local = a genuine assumption that holds only for the immediately "
+       "following statement (\"For the next lemma, assume/fix ...\").\n"
+       "not-setting = not a standing assumption: a definition, a claim, prose, "
+       "or a bare \"Let X be ...\" that only introduces a symbol or notation "
+       "(those go to the symbol table, not here).\n"
        "Answer JSON only: {\"answers\":[{\"id\":\"<id>\",\"scope\":\"<option>\"}]}")
 
 
