@@ -59,12 +59,23 @@ def main(argv=None):
     sents = {s["sid"]: s for s in load_jsonl(os.path.join(run, "sentences.jsonl"), [])}
     fmap = load_formulas(run)
 
+    def prop_sids(p):
+        sids = []
+        for x in (p.get("sentences") or []):
+            if isinstance(x, dict) and x.get("sid"):
+                sids.append(x["sid"])
+        for it in (p.get("items") or []):
+            if isinstance(it, dict):
+                for sid in (it.get("sids") or []):
+                    sids.append(sid)
+        return sids
+
     def prop_text(pid):
         p = props.get(pid)
         if not p:
             return ""
-        sids = [x.get("sid") for x in (p.get("sentences") or []) if x.get("sid")]
-        return " ".join((sents.get(s) or {}).get("text") or "" for s in sids)
+        return " ".join((sents.get(s) or {}).get("text") or ""
+                        for s in prop_sids(p))
 
     edges = [json.loads(l) for l in open(a.edges, encoding="utf-8") if l.strip()]
     by_prop = {}
