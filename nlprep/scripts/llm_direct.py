@@ -292,8 +292,9 @@ def do_assemble(a):
                 edges.append({"from": node, "to": "sent:" + sid,
                               "kind": "convention", "scope": "section",
                               "confidence": "high"})
-            if pos > sp:
-                # a running "Let" setup also holds from this point onward
+            if pos > sp and top(sec) == st:
+                # a running "Let" setup holds from here onward, but only within
+                # the same top-level section
                 edges.append({"from": node, "to": "sent:" + sid,
                               "kind": "convention", "scope": "from-here",
                               "confidence": "high"})
@@ -320,7 +321,8 @@ def do_assemble(a):
             sec, pos = prop_info[node]
             if scope == "section" and top(sec) != src_top:
                 continue
-            if scope == "from-here" and pos <= src_pos:
+            if scope == "from-here" and (pos <= src_pos
+                                         or top(sec) != src_top):
                 continue
             if scope == "local":
                 if pos <= src_pos:
