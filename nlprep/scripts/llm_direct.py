@@ -65,6 +65,20 @@ def _open(path):
         else open(path, encoding="utf-8")
 
 
+def mech_scope(text, before_first_prop):
+    """Cheap mechanical opinion on a setup sentence: section / from-here / None."""
+    if not text:
+        return None
+    if re.match(r"\s*(?:Let|We let|We set|Set|We fix|Fix)\b", text):
+        return "section" if before_first_prop else "from-here"
+    if re.match(r"\s*If\b", text) and re.search(r"REF\d+", text):
+        return "section"
+    if re.match(r"\s*(?:In addition|Furthermore|Moreover),? there (?:is|are)\b",
+                text):
+        return "section"
+    return None
+
+
 def load_jsonl(path, default):
     if not os.path.exists(path):
         return default
@@ -246,6 +260,18 @@ def do_assemble(a):
     def top(sec):
         return (sec or "").split(" > ")[0].strip()
 
+    first_prop = {}
+    for node in prop_order:
+        sec, pos = prop_info[node]
+        st = top(sec)
+        first_prop[st] = min(first_prop.get(st, 10 ** 9), pos)
+
+    def before_first(sid):
+        rec = sents.get(sid) or {}
+        st = top(rec.get("section"))
+        fp2 = first_prop.get(st)
+        return fp2 is not None and sid_pos.get(sid, 10 ** 9) < fp2
+
     definitions, edges = [], []
 
     # ref: a MATHn/REFn carrying a ref_target resolves mechanically to the target
@@ -290,18 +316,36 @@ def do_assemble(a):
                     edges.append({"from": node, "to": dst, "kind": "ref",
                                   "ref": m.group(0), "label": target})
 
+    resolved = {}
+    if a.reconciled and os.path.exists(a.reconciled):
+        for line in open(a.reconciled, encoding="utf-8"):
+            if line.strip():
+                rr = json.loads(line)
+                if rr.get("resolved") in ("local", "from-here", "section"):
+                    resolved[rr["sid"]] = rr["resolved"]
+    disagreements = []
     for (p, sid), r in sorted(classes.items()):
         if p != paper:
             continue
         what, scope = r["what"], r["scope"]
         text = (sents.get(sid) or {}).get("text") or ""
+        mech = mech_scope(text, before_first(sid))
+        if mech and scope not in ("none", mech):
+            disagreements.append({"paper": p, "sid": sid, "llm": scope,
+                                  "mech": mech, "text": text[:200]})
+        # a definition/notation still enters the table; a mechanical setup also
+        # becomes a scoped edge even when the model called it notation
         if what in ("definition", "notation"):
             definitions.append({"paper": paper, "type": what, "sid": sid,
                                 "text": text,
                                 "confidence": r["confidence"]})
+        edge_scope = resolved.get(sid) or mech or (scope
+                                                   if scope != "none" else None)
+        edge_what = "convention" if mech else what
+        if edge_scope is None:
             continue
-        if what not in ("assumption", "convention") or scope == "none":
-            continue
+        scope = edge_scope
+        what = edge_what
         src_pos = sid_pos.get(sid, 10 ** 9)
 
         def top(sec):
@@ -339,8 +383,82 @@ def do_assemble(a):
     with open(a.out_edge, "w", encoding="utf-8") as fh:
         for e in uniq:
             fh.write(json.dumps(e, ensure_ascii=False) + "\n")
+    disout = os.path.join(os.path.dirname(a.out_edge), "disagreements.jsonl")
+    with open(disout, "w", encoding="utf-8") as fh:
+        for d in disagreements:
+            fh.write(json.dumps(d, ensure_ascii=False) + "\n")
+    print("disagreements", len(disagreements), "->", disout)
     print("definitions", len(definitions), "->", a.out_def)
     print("edges", len(uniq), "->", a.out_edge)
+    return 0
+
+
+RECONCILE_SYS = ("You see one setup sentence and the propositions that follow it "
+                  "in the same section.  Decide its scope:\n"
+                  "  local = the sentence only sets up the immediately next "
+                  "statement.\n"
+                  "  from-here = the sentence fixes something every later "
+                  "proposition of the section relies on.\n"
+                  "  section = it fixes something for the whole section.\n"
+                  "Answer JSON only: {\"scope\":\"local|from-here|section\"}")
+
+
+def do_reconcile(a):
+    run = a.run
+    paper = a.paper or os.path.basename(os.path.normpath(run))
+    props = load_jsonl(os.path.join(run, "selection.jsonl"), [])
+    sents = {s["sid"]: s for s in load_jsonl(os.path.join(run, "sentences.jsonl"), [])}
+    all_sents = load_jsonl(os.path.join(run, "sentences.jsonl"), [])
+    sid_pos = {s["sid"]: i for i, s in enumerate(all_sents)}
+
+    def top(sec):
+        return (sec or "").split(" > ")[0].strip()
+
+    prop_text = {}
+    for p in props:
+        sids = [x.get("sid") for x in (p.get("sentences") or []) if x.get("sid")]
+        prop_text["prop:" + p["id"]] = " ".join(
+            (sents.get(s) or {}).get("text") or "" for s in sids)
+
+    dis = [json.loads(l) for l in open(a.disagreements, encoding="utf-8")
+           if l.strip()]
+    print("reconcile", len(dis), "disagreements", flush=True)
+    cfg = P.backend_config(a.backend)
+    if a.model:
+        cfg["model"] = a.model
+    out = []
+    for d in dis:
+        sid = d["sid"]
+        rec = sents.get(sid) or {}
+        st = top(rec.get("section"))
+        sp = sid_pos.get(sid, 0)
+        after = []
+        for pid, p in [("prop:" + x["id"], x) for x in props]:
+            if top(p.get("section")) == st:
+                others = [x.get("sid") for x in (p.get("sentences") or [])
+                          if x.get("sid")]
+                if others and sid_pos.get(others[0], 0) > sp:
+                    after.append((sid_pos.get(others[0], 0), prop_text.get(pid, "")))
+        after.sort()
+        ctx = "\n".join("P%d: %s" % (i + 1, t[:160])
+                         for i, (_, t) in enumerate(after[:3]))
+        prompt = ("sentence: %s\n\nfollowing propositions:\n%s"
+                  % (d.get("text") or "", ctx))
+        try:
+            reply = P.call_model(cfg, prompt, timeout=240,
+                                 system=RECONCILE_SYS)
+            got = P._json_from(reply) or {}
+            scope = str(got.get("scope") or "").strip()
+        except Exception as exc:                       # noqa: BLE001
+            scope = "error %r" % (exc,)
+        out.append({"paper": paper, "sid": sid, "llm": d.get("llm"),
+                    "mech": d.get("mech"), "resolved": scope})
+        print("  %s llm=%s mech=%s -> %s" % (sid, d.get("llm"), d.get("mech"),
+                                             scope), flush=True)
+    with open(a.out, "w", encoding="utf-8") as fh:
+        for r in out:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print("reconciled", len(out), "->", a.out)
     return 0
 
 
@@ -351,6 +469,9 @@ def main(argv=None):
     ap.add_argument("--paper", default=None)
     ap.add_argument("--classify", action="store_true")
     ap.add_argument("--assemble", action="store_true")
+    ap.add_argument("--reconcile", action="store_true")
+    ap.add_argument("--disagreements", default="disagreements.jsonl")
+    ap.add_argument("--reconciled", default="reconciled.jsonl")
     ap.add_argument("--classes", default="classes.jsonl")
     ap.add_argument("--out-def", default="definitions.jsonl")
     ap.add_argument("--out-edge", default="edges.jsonl")
@@ -371,6 +492,8 @@ def main(argv=None):
         return do_classify(a)
     if a.assemble:
         return do_assemble(a)
+    if a.reconcile:
+        return do_reconcile(a)
     ap.print_help()
     return 0
 
