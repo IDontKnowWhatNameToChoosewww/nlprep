@@ -202,20 +202,19 @@ def do_assemble(a):
     run = a.run
     paper = a.paper or os.path.basename(os.path.normpath(run))
     props = load_jsonl(os.path.join(run, "selection.jsonl"), [])
-    sents = {s["sid"]: s for s in load_jsonl(os.path.join(run, "sentences.jsonl"), [])}
+    all_sents = load_jsonl(os.path.join(run, "sentences.jsonl"), [])
+    sid_pos = {s["sid"]: i for i, s in enumerate(all_sents)}
+    sents = {s["sid"]: s for s in all_sents}
 
-    # prop -> (section, order index) for scope linking
-    prop_list = [("prop:" + p["id"], (p.get("section") or ""))
-                 for p in props]
-    prop_index = {n: i for i, (n, _) in enumerate(prop_list)}
-
-    def sid_node(sid):
-        for n, _ in prop_list:
-            for x in next((p["sentences"] for p in props
-                           if "prop:" + p["id"] == n), []):
-                if x.get("sid") == sid:
-                    return n
-        return None
+    # prop -> (section, first-sentence document position)
+    prop_info = {}
+    for p in props:
+        node = "prop:" + p["id"]
+        sids = [x.get("sid") for x in (p.get("sentences") or [])
+                if x.get("sid") in sid_pos]
+        pos = min(sid_pos[s] for s in sids) if sids else 10 ** 9
+        prop_info[node] = (p.get("section") or "", pos)
+    prop_order = sorted(prop_info, key=lambda n: prop_info[n][1])
 
     definitions, edges = [], []
     for (p, sid), r in sorted(classes.items()):
@@ -227,26 +226,27 @@ def do_assemble(a):
             definitions.append({"paper": paper, "type": what, "sid": sid,
                                 "text": text,
                                 "confidence": r["confidence"]})
-        elif what in ("assumption", "convention") and scope != "none":
-            src_sec = r.get("section") or ""
-            src_i = None
-            # position of the sentence in its section's props is unknown here;
-            # link by section for section scope, everything for paper, etc.
-            for n, sec in prop_list:
-                if scope == "paper":
-                    edges.append({"from": n, "to": "sent:" + sid,
-                                  "kind": what, "scope": scope,
-                                  "confidence": r["confidence"]})
-                elif scope == "section" and sec == src_sec:
-                    edges.append({"from": n, "to": "sent:" + sid,
-                                  "kind": what, "scope": scope,
-                                  "confidence": r["confidence"]})
-                elif scope in ("from-here", "local"):
-                    # exact ordering needs the sentence position; emit a
-                    # candidate edge carrying the scope for a later ordering
-                    edges.append({"from": n, "to": "sent:" + sid,
-                                  "kind": what, "scope": scope,
-                                  "confidence": r["confidence"]})
+            continue
+        if what not in ("assumption", "convention") or scope == "none":
+            continue
+        src_pos = sid_pos.get(sid, 10 ** 9)
+        src_sec = r.get("section") or ""
+        for node in prop_order:
+            sec, pos = prop_info[node]
+            if scope == "section" and sec != src_sec:
+                continue
+            if scope == "from-here" and pos <= src_pos:
+                continue
+            if scope == "local":
+                if pos <= src_pos:
+                    continue
+                edges.append({"from": node, "to": "sent:" + sid,
+                              "kind": what, "scope": scope,
+                              "confidence": r["confidence"]})
+                break
+            edges.append({"from": node, "to": "sent:" + sid,
+                          "kind": what, "scope": scope,
+                          "confidence": r["confidence"]})
     with open(a.out_def, "w", encoding="utf-8") as fh:
         for d in definitions:
             fh.write(json.dumps(d, ensure_ascii=False) + "\n")
