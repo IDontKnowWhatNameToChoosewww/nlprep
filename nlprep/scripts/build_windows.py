@@ -89,10 +89,20 @@ def main(argv=None):
         defs = [json.loads(l) for l in open(a.definitions, encoding="utf-8")
                 if l.strip()]
 
+    def formulas_of(text):
+        syms = set()
+        for m in re.finditer(r"MATH\d+", text or ""):
+            f = fmap.get(m.group(0))
+            exp = (f or {}).get("expanded")
+            if exp:
+                syms.add(exp.strip())
+        return syms
+
     windows = []
     for prop, es in sorted(by_prop.items()):
         pid = prop[5:] if prop.startswith("prop:") else prop
-        atext = expand(prop_text(pid), fmap)
+        raw_a = prop_text(pid)
+        atext = expand(raw_a, fmap)
         seen = {}
         for e in es:
             sid = e["to"][len("sent:"):] if e["to"].startswith("sent:") else e["to"]
@@ -103,6 +113,18 @@ def main(argv=None):
             items.append({"node": e["to"], "sid": sid,
                           "kind": "%s:%s" % (e["kind"], e.get("scope", "")),
                           "text": (sents[sid].get("text") or "")})
+        # definitions whose expanded symbols overlap A's symbols
+        a_syms = formulas_of(raw_a)
+        added = set()
+        for d in defs:
+            dsid = d.get("sid")
+            if not dsid or dsid in seen or dsid in added:
+                continue
+            if formulas_of(d.get("text") or "") & a_syms:
+                items.append({"node": "def:" + dsid, "sid": dsid,
+                              "kind": "definition:" + d.get("type", ""),
+                              "text": d.get("text") or ""})
+                added.add(dsid)
         windows.append({"paper": paper, "prop": prop, "a_text": atext,
                         "items": items})
     with open(a.out, "w", encoding="utf-8") as fh:
