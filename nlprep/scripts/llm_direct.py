@@ -219,6 +219,9 @@ def do_assemble(a):
         prop_info[node] = (p.get("section") or "", pos)
     prop_order = sorted(prop_info, key=lambda n: prop_info[n][1])
 
+    def top(sec):
+        return (sec or "").split(" > ")[0].strip()
+
     definitions, edges = [], []
 
     # ref: a MATHn/REFn carrying a ref_target resolves mechanically to the target
@@ -262,6 +265,33 @@ def do_assemble(a):
                 if dst and dst != node:
                     edges.append({"from": node, "to": dst, "kind": "ref",
                                   "ref": m.group(0), "label": target})
+
+    # section setup: a "Let/We let/We set" sentence before the section's first
+    # proposition fixes objects the whole section uses, so it is a section-scope
+    # convention (the human's model), even when the classifier calls it notation.
+    first_prop_pos = {}
+    for node in prop_order:
+        sec, pos = prop_info[node]
+        first_prop_pos.setdefault(top(sec), pos)
+    seen_setup = set()
+    for sid, sp in sorted(sid_pos.items()):
+        if sid in seen_setup:
+            continue
+        srec = sents.get(sid) or {}
+        text = srec.get("text") or ""
+        if not re.match(r"\s*(?:Let|We let|We set|Set|We fix|Fix)\b", text):
+            continue
+        st = top(srec.get("section"))
+        fp_pos = first_prop_pos.get(st)
+        if fp_pos is None or sp >= fp_pos:
+            continue
+        seen_setup.add(sid)
+        for node in prop_order:
+            sec, pos = prop_info[node]
+            if top(sec) == st:
+                edges.append({"from": node, "to": "sent:" + sid,
+                              "kind": "convention", "scope": "section",
+                              "confidence": "high"})
 
     for (p, sid), r in sorted(classes.items()):
         if p != paper:
