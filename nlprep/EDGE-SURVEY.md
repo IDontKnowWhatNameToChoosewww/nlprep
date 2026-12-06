@@ -68,6 +68,32 @@
 
 标注到**句子**（`sid`），不标到段落。一段里只有一句是需要的，就只标那一句。统计"被连上"时，句子所在的节点被连上即算连上。
 
+### 2.4 依赖的类型与作用域（2026-12-06 补）
+
+三类关系，三种处理，不一律当"边"：
+
+| 类型 | 例子 | 处理 |
+|:--|:--|:--|
+| **定义 / 记号 / 缩写** | `BAW-good`、`dz(G)`、`BrCh`、`IBr` | 建**定义表**（term → 定义句），**不作为边** |
+| **假设 / 约定** | `Throughout ℓ`、`In this section G=NH`、`From now on` | 作为**边**，并带 `scope` |
+| **引用** | `by REF138`、`as in Theorem N` | 作为**边**，`what=ref`，目标是定理节点 |
+
+**假设的作用域**（`scope`）：判断时只把"作用域覆盖到 A"的假设给 A，不全局连。
+
+| `scope` | 含义 | 连谁 |
+|:--|:--|:--|
+| `paper` | 全文 | 所有命题 |
+| `section` | 本节 | 本节所有命题 |
+| `from-here` | 从这句到节末 | 之后的命题 |
+| `local` | 只属于紧邻那条命题 | 仅那条命题 |
+
+**传递依赖**：不建 A→C 直接边。只标 A→B（直接），B 的边负责 B→C；判断时窗口沿边走一层
+（间接），或读 B 时把 B 引用的 C 一起带出。
+
+**由定理结论引出的假设**：A **重述**结论（"Assume that [结论] holds"）→ **不依赖**定理（自足）；
+A **引用**（"By REF138"、"as in REF138"）→ **依赖**定理，连 `ref` 边。
+
+
 ## 3. 一轮怎么做
 
 | 步 | 做什么 | 产出 |
@@ -127,13 +153,16 @@ python3 scripts/show_sentences.py --paper 0708.2512 --grep "We put MATH675"
 |:--|:--|
 | `prop` | 命题节点 id |
 | `sid` | 需要的那一句 |
-| `what` | `assumption`（假设）、`convention`（约定）、`notation`（记号）、`definition`（定义）、`setting`（设定） |
+| `what` | `assumption`（假设）、`convention`（约定）、`notation`（记号）、`definition`（定义）、`setting`（设定）、`ref`（引用：A 只引用、没重述） |
+| `scope` | 依赖的作用域：`paper` / `section` / `from-here` / `local`（见 §2.4；定义/记号/引用可空） |
 | `quote_a` | A 里用到它的那一段原文 |
 | `quote_b` | B 里被用到的那一段原文 |
 | `how_found` | 标注者是怎么找到的；用来帮 §5 归类 |
 | `annotator` | 谁标的；模型提议的记 `model+human` |
 
 `quote_a`、`quote_b` 要能在原文里机械找到，找不到的标注退回重标。
+
+**assumption vs ref**：A 重述了 B 的内容 → 不是依赖（不标）；A 只写 "By REF…" 引用 → `what=ref`、目标是定理节点。缩写/记号（`dz(G)`、`BrCh` 这类）→ `what=notation`，但按 §2.4 它归定义表，不算边。
 
 **一致性**：至少抽一部分命题，由两个人独立标注，报告一致率。一致率低就先改 §2.1 的定义。
 
