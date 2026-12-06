@@ -69,7 +69,8 @@ def mech_scope(text, before_first_prop):
     """Cheap mechanical opinion on a setup sentence: section / from-here / None."""
     if not text:
         return None
-    if re.match(r"\s*(?:Let|We let|We set|Set|We fix|Fix)\b", text):
+    if re.match(r"\s*(?:Let|We let|We set|Set|We fix|Fix|Suppose|We suppose)\b",
+                text):
         return "section" if before_first_prop else "from-here"
     if re.match(r"\s*If\b", text) and re.search(r"REF\d+", text):
         return "section"
@@ -299,6 +300,12 @@ def do_assemble(a):
                 lab = (fmap.get(fid) or {}).get("label")
                 if lab:
                     label_node.setdefault(norm_label(lab), node)
+    node_sids = {}
+    for p in props:
+        sids = [x.get("sid") for x in (p.get("sentences") or []) if x.get("sid")]
+        for it in (p.get("items") or []):
+            sids.extend(it.get("sids") or [])
+        node_sids["prop:" + p["id"]] = sids
     for p in props:
         node = "prop:" + p["id"]
         for x in (p.get("sentences") or []):
@@ -315,6 +322,18 @@ def do_assemble(a):
                 if dst and dst != node:
                     edges.append({"from": node, "to": dst, "kind": "ref",
                                   "ref": m.group(0), "label": target})
+                # an item marker REF243(b) points at the (b) item, not the whole
+                # hypothesis: resolve it to the sentence that starts with (b)
+                mitem = re.match(r"\s*\(([a-z])\)", text[m.end():m.end() + 5])
+                if mitem and dst:
+                    letter = mitem.group(1)
+                    for vsid in node_sids.get(dst, []):
+                        vtext = (sents.get(vsid) or {}).get("text") or ""
+                        if re.match(r"\s*\(%s\)" % re.escape(letter), vtext):
+                            edges.append({"from": node, "to": "sent:" + vsid,
+                                          "kind": "ref", "ref": m.group(0),
+                                          "label": target + "(" + letter + ")"})
+                            break
 
     resolved = {}
     if a.reconciled and os.path.exists(a.reconciled):
