@@ -434,28 +434,23 @@ def main(argv=None):
             if re.search(r"\b" + re.escape(term) + r"\b", text):
                 use_nodes[term].append(node)
 
-    # (b) notation symbols: only the symbol being *defined*, captured positionally
-    # ("denote by X", "write X for", "let X denote", "X denotes", "X stands for").
-    NOTATION_PATS = [
-        re.compile(r"\bdenote[sd]?\s+by\s+(MATH\d+)", re.I),
-        re.compile(r"\bwrite[s]?\s+(MATH\d+)\s+for\b", re.I),
-        re.compile(r"\blet\s+(MATH\d+)\s+denote\b", re.I),
-        re.compile(r"\b(MATH\d+)\s+denotes\b", re.I),
-        re.compile(r"\b(MATH\d+)\s+stands?\s+for\b", re.I),
-    ]
+    # (b) notation symbols: broad capture -- every MATH formula in a sentence that
+    # defines notation.  This is deliberately dirty (recall first); precision is for a
+    # downstream check, so each entry carries a weight for ranking.
     sym_node = {}
     sym_text = {}
     for node in order:
         text = node_text(node)
-        for pat in NOTATION_PATS:
-            for m in pat.finditer(text):
-                exp = (fmap.get(m.group(1)) or {}).get("expanded")
-                if not exp:
-                    continue
-                sym_node.setdefault(exp, [])
-                if node not in sym_node[exp]:
-                    sym_node[exp].append(node)
-                sym_text.setdefault(exp, expanded(text))
+        if not NOTATION_CUE.search(text):
+            continue
+        for m in MATH_ONLY.finditer(text):
+            exp = (fmap.get(m.group(0)) or {}).get("expanded")
+            if not exp:
+                continue
+            sym_node.setdefault(exp, [])
+            if node not in sym_node[exp]:
+                sym_node[exp].append(node)
+            sym_text.setdefault(exp, expanded(text))
     sym_use = collections.defaultdict(list)
     for node in order:
         etxt = expanded(node_text(node))
@@ -472,7 +467,8 @@ def main(argv=None):
         + [{"paper": paper, "type": "notation", "term": sym,
             "definition_nodes": sym_node[sym],
             "definition_text": sym_text.get(sym, "")[:500],
-            "use_nodes": sym_use.get(sym, [])}
+            "use_nodes": sym_use.get(sym, []),
+            "weight": (len(sym_use.get(sym, [])), len(sym))}
            for sym in sorted(sym_node)]
     )
 
