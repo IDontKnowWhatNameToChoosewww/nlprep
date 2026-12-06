@@ -220,6 +220,49 @@ def do_assemble(a):
     prop_order = sorted(prop_info, key=lambda n: prop_info[n][1])
 
     definitions, edges = [], []
+
+    # ref: a MATHn/REFn carrying a ref_target resolves mechanically to the target
+    # theorem's node (no model call).  This is the one edge kind that is purely
+    # structural.
+    fmap = {}
+    fp = os.path.join(run, "formulas.json")
+    if os.path.exists(fp):
+        for f in json.load(open(fp, encoding="utf-8")):
+            if isinstance(f, dict) and f.get("id"):
+                fmap[f["id"]] = f
+
+    def norm_label(text):
+        text = (text or "").strip().lower()
+        text = re.sub(r"^(?:thm|lem|prop|cor|def|sec|eq|tab|fig|rem|ex)[:.\-]",
+                      "", text)
+        return text
+
+    label_node = {}
+    for p in props:
+        node = "prop:" + p["id"]
+        label_node.setdefault(norm_label(p["id"]), node)
+        for x in (p.get("sentences") or []):
+            for fid in (sents.get(x.get("sid")) or {}).get("formulas") or []:
+                lab = (fmap.get(fid) or {}).get("label")
+                if lab:
+                    label_node.setdefault(norm_label(lab), node)
+    for p in props:
+        node = "prop:" + p["id"]
+        for x in (p.get("sentences") or []):
+            sid = x.get("sid")
+            text = (sents.get(sid) or {}).get("text") or ""
+            for m in re.finditer(r"(?:MATH|REF)\d+", text):
+                f = fmap.get(m.group(0))
+                if not f:
+                    continue
+                target = f.get("ref_target")
+                if not target:
+                    continue
+                dst = label_node.get(norm_label(target))
+                if dst and dst != node:
+                    edges.append({"from": node, "to": dst, "kind": "ref",
+                                  "ref": m.group(0), "label": target})
+
     for (p, sid), r in sorted(classes.items()):
         if p != paper:
             continue
@@ -257,11 +300,19 @@ def do_assemble(a):
     with open(a.out_def, "w", encoding="utf-8") as fh:
         for d in definitions:
             fh.write(json.dumps(d, ensure_ascii=False) + "\n")
+    seen = set()
+    uniq = []
+    for e in edges:
+        k = (e["from"], e["to"], e["kind"])
+        if k in seen:
+            continue
+        seen.add(k)
+        uniq.append(e)
     with open(a.out_edge, "w", encoding="utf-8") as fh:
-        for e in edges:
+        for e in uniq:
             fh.write(json.dumps(e, ensure_ascii=False) + "\n")
     print("definitions", len(definitions), "->", a.out_def)
-    print("edges", len(edges), "->", a.out_edge)
+    print("edges", len(uniq), "->", a.out_edge)
     return 0
 
 
