@@ -280,7 +280,17 @@ def do_assemble(a):
             continue
         srec = sents.get(sid) or {}
         text = srec.get("text") or ""
-        if not re.match(r"\s*(?:Let|We let|We set|Set|We fix|Fix)\b", text):
+        is_setup = bool(re.match(
+            r"\s*(?:Let|We let|We set|Set|We fix|Fix)\b", text))
+        if not is_setup:
+            # section-level case splits / existence claims: "If ... REFn" and
+            # "In addition, there is ..." also fix objects for the section
+            is_setup = bool(re.match(r"\s*If\b", text)
+                             and re.search(r"REF\d+", text))
+            is_setup = is_setup or bool(re.match(
+                r"\s*(?:In addition|Furthermore|Moreover),? there (?:is|are)\b",
+                text))
+        if not is_setup:
             continue
         if sid in prop_sids:
             continue
