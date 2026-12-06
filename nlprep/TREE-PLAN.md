@@ -1056,6 +1056,11 @@ Lean 那边的写法只在**第一类**规则上去核对，在 `leanarticle/dev
 | `anaphora` | 短语表 → 同节前 2 个节点，分情境型与理由型 | `as above` 指证明里的步骤 |
 | `position` | 同节紧邻的前一个节点（兜底） | 大多无关 |
 
+**定义/记号 → 表（2026-12-06 改）**：`doc_graph.py` 不再把定义/记号连成 `term` 边；
+改为输出 `definitions.jsonl` 表（`term → 定义节点 + 使用节点`）。假设/约定边带 `scope`
+（`paper/section/from-here`）；引用边目标仍是指定定理节点。依据是人工复核：32 条候选里
+24 条是定义（该进表）、7 条是假设（该连边）、1 条排除。
+
 第八种 `term`（符号类型）已退役：调研到最后只剩 `let X denote a T` 一句过了零反例，覆盖 1.0%
 （`out/symbol-types/README.md`）。
 

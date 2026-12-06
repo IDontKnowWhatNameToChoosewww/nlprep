@@ -513,3 +513,18 @@ LaTeX 展开式（`S`、`\ell`、`(\mathbf{G},F)`、`\widetilde{\mathbf{G}}^F`�
 
 结论：**公式占位符是模型在公式密集论文上的主要失分点；展开后模型判边基本可靠**，
 机械 + 模型并集 68.3%。
+
+## 二十、定义进表、假设带 scope（2026-12-06）
+
+按人工复核结论改代码：`doc_graph.py` 把 `term`（定义/记号/缩写）从边改成输出
+`definitions.jsonl` 表；`setting`/`convention` 边加 `scope`（`paper/section/from-here`）；
+`ref` 边仍指向定理节点。
+
+单篇 2103.00377 重跑：边 **1,618 → 924**（去掉 694 条 term 边），定义表 **77 项**，
+32 条 setting 边都带 scope。`run_all` **36/36**。
+
+含义：**召回要分两张表算**——
+- 边召回：只对 assumption/convention/ref/setting 标注算；
+- 定义召回：对 notation/definition 标注查定义表。
+
+之前的"并集 67.6%"把定义和边混在一起，现在分开。

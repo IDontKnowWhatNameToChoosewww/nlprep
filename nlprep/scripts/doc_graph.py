@@ -78,6 +78,20 @@ SETTING = re.compile(
 
 ARTICLE = re.compile(r"^(?:the|a|an|some|any)\s+", re.I)
 
+
+def detect_scope(text):
+    """paper / section / from-here for a standing assumption sentence."""
+    t = (text or "").lower()
+    if ("throughout this paper" in t or "in this paper" in t
+            or "through out this paper" in t or "we will in this paper" in t):
+        return "paper"
+    if ("throughout this section" in t or "in this section" in t
+            or "through out this section" in t):
+        return "section"
+    if "from now on" in t or "will be assumed" in t or "assumed to be" in t:
+        return "from-here"
+    return "section"
+
 TERM_STOP = re.compile(r"\b(?:the|a|an|this|that|these|those|of|for|with|and|or|to|in|on|by|"
                        r"is|are|be|such|which|where|when|if|then|its|their|his|her)\b", re.I)
 
@@ -190,8 +204,9 @@ def main(argv=None):
         for c in p.get("conventions") or []:
             target = sid_node.get(c.get("sid"))
             if target:
+                scope = detect_scope((sents.get(c.get("sid")) or {}).get("text") or "")
                 edge("prop:" + p["id"], target, "convention",
-                     {"sid": c.get("sid"), "why": c.get("why")})
+                     {"sid": c.get("sid"), "why": c.get("why"), "scope": scope})
         for c in (p.get("context") or []) + (p.get("context_candidates") or []):
             target = sid_node.get(c.get("sid"))
             if target:
@@ -381,8 +396,11 @@ def main(argv=None):
             if dst and dst != node:
                 edge(node, dst, "ref", {"ref": m.group(0), "label": target})
 
-    # term: a definition cue defines a phrase; later nodes using it point back
+    # definitions/notation: a term is defined once and used everywhere, so it is
+    # a table entry, not a pairwise edge (EDGE-SURVEY 2.4).  Each entry records the
+    # definition node(s) and the nodes whose text uses the term.
     term_node = {}
+    term_text = {}
     for node in order:
         text = node_text(node)
         for i, pat in enumerate(DEF_CUE):
@@ -394,31 +412,39 @@ def main(argv=None):
                     continue
                 if i in LENIENT and len(raw.split()) < 2 and "-" not in raw:
                     continue
-                bucket = term_node.setdefault(raw.lower(), [])
-                if node not in bucket:
-                    bucket.append(node)
+                key = raw.lower()
+                term_node.setdefault(key, [])
+                if node not in term_node[key]:
+                    term_node[key].append(node)
+                term_text.setdefault(key, text)
+    use_nodes = collections.defaultdict(list)
     for node in order:
         text = node_text(node).lower()
-        for term, targets in term_node.items():
+        for term in term_node:
             if re.search(r"\b" + re.escape(term) + r"\b", text):
-                for dst in targets:
-                    if dst != node:
-                        edge(node, dst, "term", {"term": term})
+                use_nodes[term].append(node)
+    definitions = [{"paper": paper, "term": term,
+                    "definition_nodes": term_node[term],
+                    "definition_text": term_text.get(term, "")[:500],
+                    "use_nodes": use_nodes.get(term, [])}
+                   for term in sorted(term_node)]
 
-    # setting: a section/paper-wide convention sentence, later nodes point back
+    # setting: a standing assumption/convention sentence; later nodes point back,
+    # carrying its scope (paper / section / from-here).
     for node in order:
         text = node_text(node)
         m = SETTING.search(text)
         if not m:
             continue
-        global_scope = "paper" in m.group(0).lower()
+        scope = detect_scope(m.group(0))
         sec = nodes[node]["section"]
         start_i = order.index(node)
         for other in order[start_i + 1:]:
-            if not global_scope and nodes[other]["section"] != sec:
+            if scope != "paper" and nodes[other]["section"] != sec:
                 continue
             if nodes[other]["origin"] in ("prop", "note"):
-                edge(other, node, "setting", {"phrase": m.group(0)[:60]})
+                edge(other, node, "setting",
+                     {"phrase": m.group(0)[:60], "scope": scope})
 
     seen = set()
     unique = []
@@ -435,6 +461,10 @@ def main(argv=None):
             fh.write(json.dumps({"type": "node", **n}, ensure_ascii=False) + "\n")
         for e in unique:
             fh.write(json.dumps({"type": "edge", **e}, ensure_ascii=False) + "\n")
+    defout = os.path.join(os.path.dirname(out), "definitions.jsonl")
+    with open(defout, "w", encoding="utf-8") as fh:
+        for d in definitions:
+            fh.write(json.dumps(d, ensure_ascii=False) + "\n")
     counts = collections.Counter(e["kind"] for e in unique)
     print(json.dumps({"paper": paper, "nodes": len(nodes),
                       "edges": len(unique), "by_kind": dict(counts),
