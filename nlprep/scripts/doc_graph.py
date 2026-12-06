@@ -121,6 +121,8 @@ def main(argv=None):
     ap.add_argument("--run", required=True)
     ap.add_argument("--out", default=None)
     ap.add_argument("--paper", default=None)
+    ap.add_argument("--scope-answers", default=None,
+                    help="ask_scope.py output; scope of setting sentences")
     a = ap.parse_args(argv)
     run = a.run
     paper = a.paper or os.path.basename(os.path.normpath(run))
@@ -131,6 +133,14 @@ def main(argv=None):
     for f in load_json(os.path.join(run, "formulas.json"), []):
         if isinstance(f, dict) and f.get("id"):
             fmap[f["id"]] = f
+    scope_answers = {}
+    if a.scope_answers and os.path.exists(a.scope_answers):
+        for line in open(a.scope_answers, encoding="utf-8"):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if r.get("paper") == paper and r.get("scope") != "not-setting":
+                scope_answers[r["sid"]] = r["scope"]
 
     nodes, sid_node, order = {}, {}, []
 
@@ -475,27 +485,17 @@ def main(argv=None):
            for sym in sorted(sym_node)]
     )
 
-    # setting: a standing assumption/convention sentence, carrying its scope
-    # (paper -> every proposition, section -> whole section, from-here -> after,
-    # local -> the immediately following proposition).
-    prop_order = [n for n in order if nodes[n]["origin"] == "prop"]
-    for node in order:
-        text = node_text(node)
-        m = SETTING.search(text)
-        if not m:
-            continue
-        scope = detect_scope(m.group(0))
+    def link_setting(node, scope, phrase):
         sec = nodes[node]["section"]
         start_i = order.index(node)
         for other in prop_order:
             if other == node:
                 continue
             if scope == "local":
-                # the first proposition at or after the setting sentence
                 if order.index(other) < start_i:
                     continue
                 edge(other, node, "setting",
-                     {"phrase": m.group(0)[:60], "scope": scope})
+                     {"phrase": phrase[:60], "scope": scope})
                 break
             if scope == "from-here":
                 if order.index(other) < start_i or nodes[other]["section"] != sec:
@@ -503,9 +503,23 @@ def main(argv=None):
             elif scope == "section":
                 if nodes[other]["section"] != sec:
                     continue
-            # paper: all propositions
             edge(other, node, "setting",
-                 {"phrase": m.group(0)[:60], "scope": scope})
+                 {"phrase": phrase[:60], "scope": scope})
+
+    prop_order = [n for n in order if nodes[n]["origin"] == "prop"]
+    if scope_answers:
+        for sid, scope in scope_answers.items():
+            node = sid_node.get(sid)
+            if node is None:
+                continue
+            link_setting(node, scope, (sents.get(sid) or {}).get("text") or "")
+    else:
+        for node in order:
+            text = node_text(node)
+            m = SETTING.search(text)
+            if not m:
+                continue
+            link_setting(node, detect_scope(m.group(0)), m.group(0))
 
     seen = set()
     unique = []
