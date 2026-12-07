@@ -70,6 +70,13 @@ def main(argv=None):
                     sids.append(sid)
         return sids
 
+    node_sids = {}
+    for pid, p in props.items():
+        sids = [x.get("sid") for x in (p.get("sentences") or []) if x.get("sid")]
+        for it in (p.get("items") or []):
+            sids.extend(it.get("sids") or [])
+        node_sids["prop:" + pid] = sids
+
     def prop_text(pid):
         p = props.get(pid)
         if not p:
@@ -105,9 +112,17 @@ def main(argv=None):
         atext = expand(raw_a, fmap)
         seen = {}
         for e in es:
-            sid = e["to"][len("sent:"):] if e["to"].startswith("sent:") else e["to"]
-            if sid in sents:
-                seen[sid] = e
+            to = e["to"]
+            if to.startswith("sent:"):
+                candidates = [to[len("sent:"):]]
+            elif to in node_sids:
+                # ref edge to a theorem node: use that node's sentences
+                candidates = [x for x in node_sids[to] if x in sents][:1]
+            else:
+                candidates = [to]
+            for sid in candidates:
+                if sid in sents:
+                    seen[sid] = e
         items = []
         for sid, e in seen.items():
             items.append({"node": e["to"], "sid": sid,
