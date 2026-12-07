@@ -14,7 +14,7 @@ SUITES = ["probe_split", "probe_boundaries", "probe_questions",
           "probe_b1",
           "probe_b2", "probe_b3",
           "probe_b5", "probe_b6", "probe_b8", "probe_b11", "probe_b12",
-          "probe_tail_lex", "probe_tail_roles", "probe_select", "probe_graph", "probe_recall", "probe_show", "probe_edge", "probe_context", "probe_scan", "probe_scope", "probe_llmdirect", "probe_jev"]
+          "probe_tail_lex", "probe_tail_roles", "probe_select", "probe_graph", "probe_recall", "probe_show", "probe_edge", "probe_context", "probe_scan", "probe_scope", "probe_llmdirect", "probe_jev", "probe_jev_classify"]
 
 
 def main() -> int:

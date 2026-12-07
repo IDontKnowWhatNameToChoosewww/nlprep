@@ -109,7 +109,7 @@ def main(argv=None):
     ap.add_argument("--answer", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--model", default="jev-latest")
+    ap.add_argument("--model", default="jev-1.14.0")
     ap.add_argument("--base", default=os.environ.get("JEV_API_BASE", DEFAULT_BASE))
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--formulas-root", default=os.path.expanduser("~/symruns"))
