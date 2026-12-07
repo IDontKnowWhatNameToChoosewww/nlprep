@@ -93,11 +93,49 @@ python3 scan_two_stage.py --windows context_windows.jsonl --answer --out two_sta
 | 补分类漏句（retry_classify） | 777 句只答 765 |
 | Suppose / 条件分支设定 | 最后 2 条边 |
 
-## 7. 已知未做
+## 7. 概率这条路（未做，留给下一步）
+
+现在的判定只输出**一个标签**（argmax），概率被丢掉了。argmax 会误伤"模型不确定但
+倾向保留"的候选：
+
+```
+premise 0.32 / notation 0.29 / unrelated 0.33 / reference 0.05 / abstain 0.01
+argmax = unrelated  → 丢弃
+p_keep = p_premise + p_notation = 0.61  → 其实该保留
+```
+
+所以判定规则应该是 **`p_keep = p_premise + p_notation`，在验证集上定阈值 τ**，
+而不是永远取 argmax。
+
+### 三条路线
+
+| 路线 | 可行性 | 说明 |
+|:--|:--|:--|
+| **Jev 概率 + 阈值** | 最高 | 响应原生带 `probabilities`；代码已能读到，只差存下来 + 加阈值扫描 |
+| **自一致性投票** | 真实但贵 | 同一候选问 k 次，投票频率当概率；qwen 单次 2–3 分钟，k=5 约 7 小时/篇 |
+| **qwen 直接出分布** | 便宜但弱 | 聊天模型的概率**没校准**，未必比标签好 |
+
+### 落地步骤（Jev 路线，代码基本现成）
+
+1. `jev_check.py` 现在只取 `answers[id]["choice"]`；改成同时保存
+   `probabilities` 到 `answers.jsonl`；
+2. `edge_metrics.py` 加 `--pkeep-threshold τ`：按 `p_premise+p_notation >= τ` 保留；
+3. 在一份 dev 集上扫 τ（0.3–0.7），用 **CompleteRecall** 选点，而不是 accuracy；
+4. 报告 **PR-AUC**（正例 39/1160 ≈ 3.4%，accuracy 没有意义）。
+
+### 为什么现在没做
+
+| 阻塞 | 说明 |
+|:--|:--|
+| Jev 配额 | jevmodel.org 免费额度用完（402），概率拿不到全量 |
+| qwen 无概率 | brief 输出只有标签；自一致性太慢 |
+| 真值是样本 | 阈值需要 dev 集，现在的 101 条样本偏少 |
+
+## 8. 已知未做
 
 | 项 | 状态 |
 |:--|:--|
-| 概率阈值（`p_keep`） | 未做；Jev 返回 probabilities，代码可存但未用于阈值 |
+| 概率阈值（`p_keep`） | 见 §7：未做，Jev 配额恢复后可做 |
 | 自一致性投票 | 未做（qwen 太慢） |
 | 两阶段全量 | 未跑（API 慢） |
 | Jev 全量 | 未跑（配额） |
