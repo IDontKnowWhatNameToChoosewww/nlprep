@@ -24,6 +24,15 @@ if HERE not in sys.path:
 import pending_names as P  # noqa: E402
 
 BATCH = 8
+SYS_BRIEF = ("You read a mathematical statement A and a list of candidate contexts.  "
+             "For each candidate pick exactly one label:\n"
+             "premise = A uses an assumption or convention stated in the candidate; "
+             "without it the meaning of A changes.  notation = A uses a notation or "
+             "definition introduced in the candidate.  reference = the candidate is "
+             "only mentioned, compared or pointed to.  unrelated = no relation.  "
+             "abstain = cannot decide.\n"
+             "Answer JSON only, one entry per candidate, no quotes and no prose: "
+             "{\"answers\":[{\"index\":<number>,\"decision\":\"<option>\"}]}")
 SYS = ("You read a mathematical statement A and a list of candidate contexts.  For "
        "each candidate say whether A needs it:\n"
        "premise = A uses an assumption or convention stated in the candidate; "
@@ -64,14 +73,15 @@ def norm(text):
     return re.sub(r"\s+", " ", (text or "")).strip().lower()
 
 
-def prompt_for(w):
-    lines = [SYS, "", "A:", w.get("a_text") or "", "", "candidates:"]
+def prompt_for(w, brief=False):
+    lines = [SYS_BRIEF if brief else SYS, "", "A:", w.get("a_text") or "",
+             "", "candidates:"]
     for i, it in enumerate(w["items"]):
         lines.append("%d. [%s] %s" % (i, it.get("kind"), it.get("text")))
     return "\n".join(lines)
 
 
-def parse(text, w):
+def parse(text, w, brief=False):
     got = P._json_from(text) or {}
     out = []
     n = len(w["items"])
@@ -88,7 +98,7 @@ def parse(text, w):
             continue
         qa = (a.get("quote_a") or "").strip()
         qb = (a.get("quote_b") or "").strip()
-        if dec in ("premise", "notation"):
+        if dec in ("premise", "notation") and not brief:
             if not (qa and qb and norm(qa) in a_text
                     and norm(qb) in norm(w["items"][idx]["text"])):
                 continue
@@ -110,6 +120,8 @@ def main(argv=None):
     ap.add_argument("--backend", default=None)
     ap.add_argument("--model", default=None)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--brief", action="store_true",
+                    help="enum-only output: index+decision, no quotes")
     ap.add_argument("--chunk", type=int, default=0,
                     help="ask in blocks of this size instead of the whole window")
     ap.add_argument("--out", default="window_answers.jsonl")
@@ -146,7 +158,7 @@ def main(argv=None):
     print("backend %s model %s" % (cfg["backend"], cfg["model"]), flush=True)
 
     if a.dry_run:
-        print(prompt_for(wins[0])[:1600])
+        print(prompt_for(wins[0], a.brief)[:1600])
         return 0
 
     answers = {}
@@ -159,10 +171,11 @@ def main(argv=None):
 
     def ask(w):
         try:
-            text = P.call_model(cfg, prompt_for(w), timeout=240, system=SYS)
+            text = P.call_model(cfg, prompt_for(w, a.brief), timeout=240,
+                    system=SYS_BRIEF if a.brief else SYS)
         except Exception as exc:                       # noqa: BLE001
             return w, "error %r" % (exc,)
-        return w, parse(text, w)
+        return w, parse(text, w, a.brief)
 
     def save():
         tmp = a.out + ".tmp"
