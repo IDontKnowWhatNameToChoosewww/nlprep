@@ -614,3 +614,39 @@ LaTeX 展开式（`S`、`\ell`、`(\mathbf{G},F)`、`\widetilde{\mathbf{G}}^F`�
 
 结论：边这一侧，只要把 `scope` 解析补全（尤其 `convention` 边和 `local`/`from-here`），
 召回能到 31/31 + 8/8；定义表 53 条另算（当前 ~53%）。
+
+## 二十五、单篇真值闭环（2026-12-07）
+
+跑完 LLM-direct 单篇流水线（classify → assemble → build_windows → brief check → 补答），
+对 `ground-truth-2103.00377.jsonl`（39 边 + 53 表 + 9 排除）测：
+
+| 指标 | 值 |
+|:--|--:|
+| 边召回（premise+notation） | **35/39 = 89.7%** |
+| CompleteRecall（命题全恢复） | **16/19 = 84.2%** |
+| 定义/记号召回 | **47/53 = 88.7%** |
+| 边精确率 | 4.7%（739 保留 35 真） |
+
+### 从 25.6% 到 89.7% 修的都不是模型能力
+
+| 修的东西 | 性质 |
+|:--|:--|
+| 约束枚举输出（无 quote） | 证明格式损耗≈0：同 10/39 |
+| premise+notation 合并保留 | 召回翻倍（p_keep） |
+| 补答漏项（retry_missing） | 12/29 条"漏"其实是模型没答 |
+| ref 边入窗口（节点目标展开） | 6 条 ref 边本来被静默丢弃 |
+| 补分类漏句（retry_classify） | 777 句只答 765 |
+| Suppose / 条件分支设定 | 最后 2 条边 |
+
+### 关键教训
+
+1. **chat 模型没有"问 N 答 N"契约**：classify 和 check 都会少答，测量前必须补答；
+2. **ref 是结构边**：目标指向定理节点，窗口构建要展开，否则静默丢失；
+3. **premise 与 notation 不是互斥**：`p_keep = p_premise + p_notation`，argmax 会误丢；
+4. **Accuracy 无意义**：正例 39/1160≈3.4%，全拒也有 96.6%；只看边召回/CompleteRecall。
+
+### 产物
+
+- `~/one/2103.00377/llm-direct/`：classes / definitions / edges / windows / answers；
+- 脚本：`llm_direct.py`、`build_windows.py`、`scan_window.py --brief`、
+  `retry_missing.py`、`retry_classify.py`、`edge_metrics.py`、`jev_check.py`。
