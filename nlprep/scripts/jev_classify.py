@@ -162,7 +162,7 @@ def main(argv=None):
         return 0
     if not a.answer:
         return 0
-    key = os.environ.get("TYPESAFE_API_KEY", "")
+    key = P._setting("TYPESAFE_API_KEY")
     if not key:
         print("TYPESAFE_API_KEY is not set; put it in the environment.", flush=True)
         return 0
