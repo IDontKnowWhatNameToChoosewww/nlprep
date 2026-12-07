@@ -137,7 +137,7 @@ def _env_file_values() -> dict:
             k, v = s.split("=", 1)
             k = k.strip()
             v = v.strip().strip('"').strip("'")
-            if k.startswith("NL_PREP_") and k not in out:
+            if (k.startswith("NL_PREP_") or k.startswith("TYPESAFE_")) and k not in out:
                 out[k] = v
     _ENV_FILE_CACHE.update(out)
     return out
