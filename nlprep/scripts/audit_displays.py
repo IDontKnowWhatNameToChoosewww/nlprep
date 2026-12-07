@@ -61,7 +61,7 @@ def _root_tex(folder: str) -> Optional[str]:
 
 
 def audit_one(pid: str) -> Dict:
-    folder = os.path.join("/home/roger/gted/newarticle", pid)
+    folder = os.path.join(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "newarticle"), pid)
     tex_path = _root_tex(folder)
     if not tex_path:
         return {"paper": pid, "error": "no .tex"}
@@ -110,7 +110,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
 
     papers = sorted(os.path.basename(p.rstrip("/"))
-                    for p in glob.glob("/home/roger/gted/newarticle/*"))
+                    for p in glob.glob(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "newarticle", "*")))
     if a.limit:
         papers = papers[:a.limit]
     results: List[Dict] = []

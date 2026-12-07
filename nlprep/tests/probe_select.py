@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import sys
 
-GTED = "/home/roger/gted"
+GTED = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SCRIPT = os.path.join(GTED, "nlprep", "scripts", "selection.py")
 RESULTS = []
 

@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-GTED = "/home/roger/gted"
+GTED = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LEX = os.path.join(GTED, "nlprep", "scripts", "lexicon.py")
 RESULTS = []
 

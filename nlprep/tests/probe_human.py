@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import sys
 
-GTED = "/home/roger/gted"
+GTED = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HUMAN = os.path.join(GTED, "nlprep", "scripts", "human.py")
 RUNNER = os.path.join(GTED, "nlprep", "scripts", "run_paper.sh")
 RESULTS = []

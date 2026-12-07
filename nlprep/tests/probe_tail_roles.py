@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-GTED = "/home/roger/gted"
+GTED = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(GTED, "nlprep", "scripts"))
 import roles as R  # noqa: E402
 

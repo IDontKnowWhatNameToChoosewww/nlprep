@@ -1,8 +1,9 @@
+import os
 #!/usr/bin/env python3
 """Probes for GAPS.md step 5: the dead branch (J3), the switches (J1), a stray \\fi (J2)."""
 import sys
 
-HERE = "/home/roger/gted/nlprep/scripts"
+HERE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "nlprep", "scripts")
 sys.path.insert(0, HERE)
 import latex2nl as L  # noqa: E402
 import normalize as N  # noqa: E402

@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 
-GTED = "/home/roger/gted"
+GTED = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 VENV = os.path.expanduser("~/venvs/depccg")
 PY = os.path.join(VENV, "bin", "python")
 SCRIPT = os.path.join(GTED, "nlprep", "scripts", "parse_depccg.py")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mechanical recall of the dependency graph against annotations.
 
-    python3 edge_recall.py --annotations FILE.csv --graphs /home/roger/graphall
+    python3 edge_recall.py --annotations FILE.csv --graphs ~/graphall
     python3 edge_recall.py --annotations FILE.csv --graphs DIR --truncate 10
 
 The annotations are the only human input: each row names a proposition A, a sentence
@@ -43,7 +43,7 @@ def load_graph(root, paper):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--annotations", required=True)
-    ap.add_argument("--graphs", default="/home/roger/graphall")
+    ap.add_argument("--graphs", default=os.path.expanduser("~/graphall"))
     ap.add_argument("--truncate", type=int, default=0)
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)

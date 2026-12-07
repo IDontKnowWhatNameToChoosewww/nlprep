@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import sys
 
-HERE = "/home/roger/gted/nlprep/scripts"
+HERE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "nlprep", "scripts")
 sys.path.insert(0, HERE)
 import latex2nl as L  # noqa: E402
 import normalize as N  # noqa: E402
@@ -63,7 +63,7 @@ open(paper, "w").write("\\documentclass{article}\n\\begin{document}\n"
                        "The rest of the paper. Done.\n\\end{document}\n")
 r = subprocess.run(["sh", "nlprep/nlprep.sh", "paper", paper,
                     os.path.join(tmp, "run"), "--no-ask"],
-                   cwd="/home/roger/gted", capture_output=True, text=True,
+                   cwd=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), capture_output=True, text=True,
                    timeout=1800)
 import json
 led = os.path.join(tmp, "run", "issues_normalize.json")

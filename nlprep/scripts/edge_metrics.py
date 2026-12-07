@@ -9,8 +9,8 @@ import argparse
 import json
 import os
 
-GT = "/home/roger/gted/nlprep/out/edge-survey/ground-truth-2103.00377.jsonl"
-RUN = "/home/roger/one/2103.00377"
+GT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "nlprep", "out", "edge-survey", "ground-truth-2103.00377.jsonl")
+RUN = os.path.expanduser("~/one/2103.00377")
 
 
 def norm_prop(p):
