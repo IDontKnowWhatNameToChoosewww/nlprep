@@ -22,6 +22,9 @@ import sys
 import threading
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pending_names as P  # noqa: E402
+
 DECISIONS = ("premise", "notation", "reference", "unrelated", "abstain")
 CRITERIA = {
     "premise": "the statement uses an assumption or convention stated in the "

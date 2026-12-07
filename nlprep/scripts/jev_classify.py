@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import llm_direct as L  # noqa: E402
+import pending_names as P  # noqa: E402
 
 MODEL = "jev-1.14.0"
 DEFAULT_BASE = "https://api.typesafe.ai/v1/systemone"
