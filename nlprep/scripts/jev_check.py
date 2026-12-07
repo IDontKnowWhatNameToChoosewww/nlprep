@@ -133,7 +133,7 @@ def main(argv=None):
         print(json.dumps(build_request(wins[0], a.model), ensure_ascii=False,
                          indent=1)[:1800])
         return 0
-    key = os.environ.get("TYPESAFE_API_KEY", "")
+    key = P._setting("TYPESAFE_API_KEY")
     if not a.answer or not key:
         print("need --answer and TYPESAFE_API_KEY", flush=True)
         return 0
