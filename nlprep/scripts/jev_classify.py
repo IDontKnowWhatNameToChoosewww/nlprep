@@ -29,9 +29,9 @@ if HERE not in sys.path:
 import llm_direct as L  # noqa: E402
 import pending_names as P  # noqa: E402
 
-MODEL = "jev-1.14.0"
-DEFAULT_BASE = "https://api.typesafe.ai/v1/systemone"
-BATCH = 8
+MODEL = "jev-latest"  # resolves to jev-1.14.0 on the free tier
+DEFAULT_BASE = "https://jevmodel.org/v1/systemone"
+BATCH = 4
 WHAT_CRITERIA = {
     "definition": "introduces a concept (X is called Y, X is said to be)",
     "notation": "introduces an object, symbol or abbreviation",
@@ -58,16 +58,18 @@ def build_request(batch, paper):
                        "before_first_prop": s.get("before_first_prop")}
                       for s in batch],
     }
+    # question names must be short identifiers (letters, digits, _), so index
+    # them q0_what / q0_scope and refer to the sentence inside instructions
     questions = {}
-    for s in batch:
+    for i, s in enumerate(batch):
         ident = "%s::%s" % (paper, s["sid"])
-        questions[ident + ":what"] = {
+        questions["q%d_what" % i] = {
             "type": "choice",
             "instructions": "What is sentence %s? Judge that sentence only."
                             % ident,
             "criteria": WHAT_CRITERIA,
         }
-        questions[ident + ":scope"] = {
+        questions["q%d_scope" % i] = {
             "type": "choice",
             "instructions": "If sentence %s is an assumption or convention, "
                             "what is its scope? Otherwise answer none." % ident,
@@ -163,7 +165,7 @@ def main(argv=None):
         return 0
     if not a.answer:
         return 0
-    key = P._setting("TYPESAFE_API_KEY")
+    key = P._setting("JEVMODEL_API_KEY") or P._setting("TYPESAFE_API_KEY")
     if not key:
         print("TYPESAFE_API_KEY is not set; put it in the environment.", flush=True)
         return 0
@@ -180,10 +182,9 @@ def main(argv=None):
             return "error %r" % (exc,)
         answers = resp.get("answers") or {}
         rows = []
-        for s in batch:
-            ident = "%s::%s" % (paper, s["sid"])
-            what = parse_answer(answers.get(ident + ":what"))
-            scope = parse_answer(answers.get(ident + ":scope"))
+        for i, s in enumerate(batch):
+            what = parse_answer(answers.get("q%d_what" % i))
+            scope = parse_answer(answers.get("q%d_scope" % i))
             if what in WHAT_CRITERIA and scope in SCOPE_CRITERIA:
                 rows.append({"paper": paper, "sid": s["sid"],
                              "section": s.get("section") or "",

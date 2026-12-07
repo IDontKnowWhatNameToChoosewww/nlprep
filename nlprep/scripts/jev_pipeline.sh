@@ -10,8 +10,8 @@ cd "$(dirname "$0")"
 
 PAPERS="${1:?usage: jev_pipeline.sh PAPERS RUN}"
 RUN="${2:?usage: jev_pipeline.sh PAPERS RUN}"
-if [ -z "${TYPESAFE_API_KEY:-}" ] && ! grep -qs '^TYPESAFE_API_KEY=' "$HOME/.config/nlprep/env"; then
-  echo "TYPESAFE_API_KEY is not set (shell or ~/.config/nlprep/env)" >&2
+if [ -z "${JEVMODEL_API_KEY:-}${TYPESAFE_API_KEY:-}" ] && ! grep -qs '^\(JEVMODEL_API_KEY\|TYPESAFE_API_KEY\)=' "$HOME/.config/nlprep/env"; then
+  echo "JEVMODEL_API_KEY is not set (shell or ~/.config/nlprep/env)" >&2
   exit 1
 fi
 

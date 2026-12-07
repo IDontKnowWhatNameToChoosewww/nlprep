@@ -35,7 +35,7 @@ CRITERIA = {
     "unrelated": "no relation",
     "abstain": "cannot decide",
 }
-DEFAULT_BASE = "https://api.typesafe.ai/v1/systemone"
+DEFAULT_BASE = "https://jevmodel.org/v1/systemone"
 
 
 def load_formulas(paper, root):
@@ -112,7 +112,9 @@ def main(argv=None):
     ap.add_argument("--answer", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--model", default="jev-1.14.0")
+    ap.add_argument("--model", default="jev-latest",
+                    help="jev-latest resolves to jev-1.14.0; the pinned "
+                         "jev-1.14.0 id needs a paid plan")
     ap.add_argument("--base", default=os.environ.get("JEV_API_BASE", DEFAULT_BASE))
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--formulas-root", default=os.path.expanduser("~/symruns"))
@@ -136,7 +138,7 @@ def main(argv=None):
         print(json.dumps(build_request(wins[0], a.model), ensure_ascii=False,
                          indent=1)[:1800])
         return 0
-    key = P._setting("TYPESAFE_API_KEY")
+    key = P._setting("JEVMODEL_API_KEY") or P._setting("TYPESAFE_API_KEY")
     if not a.answer or not key:
         print("need --answer and TYPESAFE_API_KEY", flush=True)
         return 0
@@ -144,18 +146,23 @@ def main(argv=None):
     out = open(a.out, "w", encoding="utf-8")
 
     def run(w):
-        try:
-            resp = post(a.base, key, build_request(w, a.model))
-        except Exception as exc:                       # noqa: BLE001
-            return w, "error %r" % (exc,)
-        answers = resp.get("answers") or {}
         rows = []
-        for i, it in enumerate(w["items"]):
-            dec = parse_answer(answers.get("c%d" % i))
-            if dec:
-                rows.append({"paper": w["paper"], "prop": w["prop"],
-                             "node": it.get("node"), "sid": it.get("sid"),
-                             "kind": it.get("kind"), "decision": dec})
+        items = w["items"]
+        for start in range(0, len(items), 8):
+            chunk = items[start:start + 8]
+            sub = {"paper": w["paper"], "prop": w["prop"],
+                   "a_text": w.get("a_text") or "", "items": chunk}
+            try:
+                resp = post(a.base, key, build_request(sub, a.model))
+            except Exception as exc:                   # noqa: BLE001
+                return w, "error %r" % (exc,)
+            answers = resp.get("answers") or {}
+            for i, it in enumerate(chunk):
+                dec = parse_answer(answers.get("c%d" % i))
+                if dec:
+                    rows.append({"paper": w["paper"], "prop": w["prop"],
+                                 "node": it.get("node"), "sid": it.get("sid"),
+                                 "kind": it.get("kind"), "decision": dec})
         return w, rows
 
     done = 0
