@@ -39,6 +39,19 @@ SYS_TYPE = ("You read a mathematical statement A and a candidate context it depe
             "\"decision\":\"premise|notation|both|reference\"}]}")
 
 
+def call_retry(cfg, prompt, system, tries=3, timeout=240):
+    """Call the model, retrying timeouts and transient failures."""
+    import time
+    last = None
+    for attempt in range(tries):
+        try:
+            return P.call_model(cfg, prompt, timeout=timeout, system=system)
+        except Exception as exc:                       # noqa: BLE001
+            last = exc
+            time.sleep(2 * (attempt + 1))
+    raise last
+
+
 def stage1_prompt(w, items, offset):
     lines = [SYS_KEEP, "", "A:", w.get("a_text") or "", "", "candidates:"]
     for i, it in enumerate(items):
@@ -135,8 +148,7 @@ def main(argv=None):
         for start in range(0, len(items), a.chunk):
             sub = items[start:start + a.chunk]
             try:
-                text = P.call_model(cfg, stage1_prompt(w, sub, start),
-                                    timeout=240, system=SYS_KEEP)
+                text = call_retry(cfg, stage1_prompt(w, sub, start), SYS_KEEP)
             except Exception as exc:                   # noqa: BLE001
                 return w, "stage1 %r" % (exc,)
             keeps.update(parse_keep(text, sub, start))
@@ -162,8 +174,7 @@ def main(argv=None):
         for start in range(0, len(kept), a.chunk):
             sub = kept[start:start + a.chunk]
             try:
-                text = P.call_model(cfg, stage2_prompt(w, sub, start),
-                                    timeout=240, system=SYS_TYPE)
+                text = call_retry(cfg, stage2_prompt(w, sub, start), SYS_TYPE)
             except Exception as exc:                   # noqa: BLE001
                 return w, "stage2 %r" % (exc,)
             got = parse_type(text, sub, start)

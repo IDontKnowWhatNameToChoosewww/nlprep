@@ -650,3 +650,22 @@ LaTeX 展开式（`S`、`\ell`、`(\mathbf{G},F)`、`\widetilde{\mathbf{G}}^F`�
 - `~/one/2103.00377/llm-direct/`：classes / definitions / edges / windows / answers；
 - 脚本：`llm_direct.py`、`build_windows.py`、`scan_window.py --brief`、
   `retry_missing.py`、`retry_classify.py`、`edge_metrics.py`、`jev_check.py`。
+
+## 二十六、两阶段检查分支（2026-12-07）
+
+分析里建议的"先判有无依赖、再判类型"实现为独立分支 `scripts/scan_two_stage.py`，
+主线 `scan_window.py --brief` 不动。
+
+六窗口小样本（301 候选，含 14 条真边）：
+
+| 项 | 值 |
+|:--|--:|
+| 阶段 1 保留 | 90/301 = 30%（筛掉 70%） |
+| 真值边召回 | 11/14 = 78.6% |
+| 漏的 3 条 | 2 条 API 超时、1 条 ref 未入窗 |
+
+结论：**设计能工作，但当前 qwen API 撑不住**——单次 2–3 分钟、频繁超时，
+两阶段（2× 调用）六窗口要 40 分钟以上，加重试后更慢。**暂不提升为主线**；
+换更快模型（小 qwen / 本地 Ollama）后再测。
+
+同时验证了 `p_keep` 方向的可行性路径：阶段 1 的 30% 过滤说明"先筛后分"确实能压候选量。
