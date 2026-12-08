@@ -441,6 +441,23 @@ def main(argv=None):
                         sids.extend(it.get("sids") or [])
                     if sids and sids[-1] == want:
                         owners.append("prop:" + p["id"])
+        if not owners and nodes[node]["sids"]:
+            # fallback: the nearest preceding proposition
+            m3 = re.match(r"s(\d+)$", nodes[node]["sids"][0])
+            if m3:
+                first_num = int(m3.group(1))
+                best, best_num = None, -1
+                for p in props:
+                    sids = [x["sid"] for x in p.get("sentences") or []]
+                    for it in p.get("items") or []:
+                        sids.extend(it.get("sids") or [])
+                    nums = [int(re.match(r"s(\d+)", x).group(1)) for x in sids
+                            if re.match(r"s(\d+)", x)]
+                    if nums and max(nums) < first_num and max(nums) > best_num:
+                        best_num = max(nums)
+                        best = "prop:" + p["id"]
+                if best:
+                    owners.append(best)
         if owners:
             proved[node] = owners
     for node, owners in proved.items():
