@@ -4,7 +4,7 @@
 # script is a parallel path that swaps the two model steps for typed decisions.
 #
 #   export TYPESAFE_API_KEY=...      # fill this in first
-#   ./jev_pipeline.sh /tmp/one.txt ~/one/2103.00377
+#   ./jev_pipeline.sh /tmp/one.txt ~/nlprep-data/one/2103.00377
 set -euo pipefail
 cd "$(dirname "$0")"
 

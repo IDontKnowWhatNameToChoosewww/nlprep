@@ -5,7 +5,7 @@
     python3 show_sentences.py --paper 0708.2512 --grep "We put MATH675"
     python3 show_sentences.py --run /path/to/run --grep "noetherian"
 
-Reads the compressed split under ~/symruns by default (sentences.jsonl.gz), or an
+Reads the compressed split under ~/nlprep-data/symruns by default (sentences.jsonl.gz), or an
 uncompressed run with --run.  Annotators use it to copy the sid of the sentence that
 provides a needed assumption, convention, notation or definition.
 """
@@ -17,7 +17,7 @@ import json
 import os
 import sys
 
-DEFAULT_ROOT = os.path.expanduser("~/symruns")
+DEFAULT_ROOT = os.path.expanduser("~/nlprep-data/symruns")
 
 
 def load_sentences(path):

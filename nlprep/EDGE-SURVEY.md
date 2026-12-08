@@ -144,7 +144,7 @@ cd /home/roger/gted/nlprep
 python3 scripts/show_sentences.py --paper 0708.2512 --grep "We put MATH675"
 ```
 
-它从 `~/symruns/<paper>/sentences.jsonl.gz` 读句子，按"`sid` 环境 单元 原文"逐行打印，
+它从 `~/nlprep-data/symruns/<paper>/sentences.jsonl.gz` 读句子，按"`sid` 环境 单元 原文"逐行打印，
 `--grep` 过滤、`--section` 限定节、`--limit` 限制条数。标注者用它的 `sid` 填表。
 
 **每条标注记录什么**
@@ -173,7 +173,7 @@ python3 scripts/show_sentences.py --paper 0708.2512 --grep "We put MATH675"
 ```sh
 cd /home/roger/gted/nlprep
 python3 scripts/edge_recall.py --annotations out/edge-survey/annotations-round1-template.csv \
-    --graphs /home/roger/graphall
+    --graphs ~/nlprep-data/graphall
 # 可选 --truncate 10 量截断损失；--out FILE 落盘
 ```
 

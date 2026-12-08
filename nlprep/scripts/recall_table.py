@@ -43,7 +43,7 @@ def load_defs(paper, root):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--annotations", required=True)
-    ap.add_argument("--graphs", default=os.path.expanduser("~/graphall"))
+    ap.add_argument("--graphs", default=os.path.expanduser("~/nlprep-data/graphall"))
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
     rows = [r for r in csv.DictReader(open(a.annotations, encoding="utf-8-sig"))

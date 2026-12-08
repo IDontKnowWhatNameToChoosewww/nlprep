@@ -10,7 +10,7 @@ import json
 import os
 
 GT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "nlprep", "out", "edge-survey", "ground-truth-2103.00377.jsonl")
-RUN = os.path.expanduser("~/one/2103.00377")
+RUN = os.path.expanduser("~/nlprep-data/one/2103.00377")
 
 
 def norm_prop(p):

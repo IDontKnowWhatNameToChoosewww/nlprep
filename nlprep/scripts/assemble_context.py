@@ -145,8 +145,8 @@ def window_for(paper, graph_root, sents_root, answers, k, budget):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--papers", default=None, help="file, one paper id per line")
-    ap.add_argument("--graph-root", default=os.path.expanduser("~/graphall"))
-    ap.add_argument("--sents-root", default=os.path.expanduser("~/symruns"))
+    ap.add_argument("--graph-root", default=os.path.expanduser("~/nlprep-data/graphall"))
+    ap.add_argument("--sents-root", default=os.path.expanduser("~/nlprep-data/symruns"))
     ap.add_argument("--edge-answers", default=None,
                     help="ask_edge.py output; premise/notation/reference override")
     ap.add_argument("--k", type=int, default=12, help="max items per proposition")
