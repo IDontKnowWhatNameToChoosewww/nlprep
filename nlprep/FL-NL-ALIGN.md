@@ -1,0 +1,51 @@
+# FL→NL 对齐：用 Lean 依赖树当命题间依赖的金标准
+
+2026-12-08，试点论文 `2106.08119`（Barvinok–Rudelson，formal-papers-2021）。
+
+## 方向
+
+**FL → NL**（拿 Lean 找论文句），因为 Lean 是金标准（`sorry_count: 0`，机器检验过）、是锚；
+我们这侧（切分 + 依赖图 + 选句）是**被评测的**。
+
+## 数据
+
+| 侧 | 位置 | 规模 |
+|:--|:--|:--|
+| Lean | `formal-papers-2021/arxiv/2106.08119/` | 11 个 .lean，335 声明，`sorry=0` |
+| 我们 | `~/nlprep-data/symruns` + `graphall/2106.08119` | 12 命题，333 边 |
+
+交集：formal-papers 2000–2023 与我们语料重叠 **13 篇**。
+
+## 方法
+
+1. 抽 Lean 声明 + 引用边（`scripts/lean_deps.py`，纯静态，不用装 Lean）；
+2. 过滤"论文级"声明（排除 `Defs` + 初等性质 `quadEval_*` 等），得 ~14/篇；
+3. 主定理手工对齐（**内容匹配**：Lean 没有定理编号，编号是空的 ``）；
+4. 每条主定理的 Lean 依赖链 vs 我们图的边。
+
+## 四主定理对齐
+
+| 我们 | Lean 声明 |
+|:--|:--|
+| `th1.3`（迹判据，有解） | `hasQuadSolution_trace_of_exists_orthonormalBasis_le` |
+| `th1.5`（迹=0，非零解） | `hasNonzeroQuadSolution_of_exists_orthonormalBasis_le` |
+| `th2.1`（Fourier 积分判据） | `hasQuadSolution_of_fourier_integral_ne_zero` |
+| `th2.4`（m<n，非零解） | `hasNonzeroQuadSolution_of_fourier_integral_ne_zero` |
+
+## 发现（两条系统性缺口）
+
+| 层 | 现象 |
+|:--|:--|
+| **选句层** | 中间估计结果（`re_polar_fourier_integral_pos`、`detInvSqrt`、`quadPenaltyIntegral` 等，对应论文 §3/§6 的引理）**没被选成 prop**，落在 prose/unit 里 |
+| **连边层** | 我们的 prop→prop 边几乎全是 `position`（相邻序），**没有一条"th1.3 → 中间引理"这种证明依赖边** |
+
+例：Lean 说 th1.3 依赖 §6 的 `re_polar_fourier_integral_pos` + `opNorm_matrixCombo_le_one_div_ten_sqrt`；
+我们的图只给了 th1.3 → `unit:prose#19`（"We will be using the following observation"，§6 观测）的 **context 边**。
+
+**例外（抓对的）**：`th2.4 → th2.1`（`ref`："as in Theorem 2.1"）——Lean 也记这条，我们抓到了。
+
+## 下一步
+
+1. 把中间估计结果对应句提为 prop（修选句层）；
+2. 全 13 篇跑 FL→NL，量化两层缺口的比例；
+3. 脚本：`scripts/lean_pair_extract.py`（抽取）、`scripts/lean_deps.py`（依赖树）、`scripts/fl_nl_align.py`（对分）。
