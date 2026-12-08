@@ -24,6 +24,16 @@ MATH_ONLY = re.compile(r"MATH\d+")
 SYMBOL = re.compile(
     r"^(?:[A-Za-z]|\\[A-Za-z]+|\\math(?:cal|bb|frak|sf|rm|bf|it)\{[A-Za-z]{1,3}\})"
     r"(?:[\^_]\{?[0-9A-Za-z+\-]{1,6}\}?)*'{0,2}$")
+# A bare one-letter Latin variable ("A", "n", "x") appears in almost every
+# statement, so linking on it produces noise, not dependency.  Keep it out of
+# the symbol edges; named/subscripted symbols still qualify.
+TRIVIAL_SYMBOL = re.compile(r"^[A-Za-z]$")
+
+
+def informative_symbol(exp):
+    return bool(exp) and not TRIVIAL_SYMBOL.match(exp)
+
+
 ANAPHORA = re.compile(
     r"\b(as above|as before|as in the (previous|above)|by the above|"
     r"in this case|in that case|in the same (way|sense)|"
@@ -282,7 +292,8 @@ def main(argv=None):
                     if not f:
                         continue
                     exp = (f.get("expanded") or "").strip()
-                    if SYMBOL.match(exp) and exp not in first_symbol:
+                    if (SYMBOL.match(exp) and informative_symbol(exp)
+                            and exp not in first_symbol):
                         first_symbol[exp] = pn
         for node in order:
             if nodes[node]["origin"] != "prop":
@@ -294,7 +305,8 @@ def main(argv=None):
                     if not f:
                         continue
                     exp = (f.get("expanded") or "").strip()
-                    if SYMBOL.match(exp) and exp in first_symbol:
+                    if (SYMBOL.match(exp) and informative_symbol(exp)
+                            and exp in first_symbol):
                         seen.add((exp, first_symbol[exp]))
             for exp, target in sorted(seen):
                 edge(node, target, "proof-notation", {"symbol": exp})
@@ -306,8 +318,9 @@ def main(argv=None):
         for sid in nodes[node]["sids"]:
             for fid in (sents.get(sid) or {}).get("formulas") or []:
                 f = fmap.get(fid)
-                if f and SYMBOL.match((f.get("expanded") or "").strip()):
-                    symbols.add((f.get("expanded") or "").strip())
+                exp = (f.get("expanded") or "").strip() if f else ""
+                if exp and SYMBOL.match(exp) and informative_symbol(exp):
+                    symbols.add(exp)
         for exp in sorted(symbols):
             if exp in first and first[exp] != node:
                 edge(node, first[exp], "symbol", {"symbol": exp})
