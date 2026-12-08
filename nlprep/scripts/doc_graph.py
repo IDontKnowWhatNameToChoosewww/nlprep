@@ -208,7 +208,7 @@ def main(argv=None):
                 edge("prop:" + p["id"], target, "ref",
                      {"ref": c.get("ref"), "sids": c.get("sids")})
     for node, info in nodes.items():
-        if info["origin"] not in ("prose", "abstract", "note"):
+        if info["origin"] not in ("prose", "abstract", "note", "proof"):
             continue
         text = node_text(node)
         for m in PLACEHOLDER.finditer(text):
@@ -396,7 +396,8 @@ def main(argv=None):
                     label_node.setdefault(norm_label(label), node)
 
     for node in order:
-        if nodes[node]["origin"] not in ("prop", "prose", "abstract", "note"):
+        if nodes[node]["origin"] not in ("prop", "prose", "abstract",
+                                         "note", "proof"):
             continue
         text = node_text(node)
         for m in PLACEHOLDER.finditer(text):
