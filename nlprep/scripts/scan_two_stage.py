@@ -135,7 +135,7 @@ def main(argv=None):
     for w in wins:
         pid = w.get("paper") or ""
         if pid not in fmap_cache:
-            fmap_cache[pid] = S.load_formulas(pid, os.path.expanduser("~/symruns"))
+            fmap_cache[pid] = S.load_formulas(pid, os.path.expanduser("~/nlprep-data/symruns"))
         fm = fmap_cache[pid]
         if fm:
             w["a_text"] = expand(w.get("a_text") or "", fm)

@@ -100,8 +100,8 @@ def parse(text, items):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--papers", required=True, help="file, one paper id per line")
-    ap.add_argument("--sents-root", default=os.path.expanduser("~/symruns"))
-    ap.add_argument("--formulas-root", default=os.path.expanduser("~/symruns"))
+    ap.add_argument("--sents-root", default=os.path.expanduser("~/nlprep-data/symruns"))
+    ap.add_argument("--formulas-root", default=os.path.expanduser("~/nlprep-data/symruns"))
     ap.add_argument("--answer", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=0)

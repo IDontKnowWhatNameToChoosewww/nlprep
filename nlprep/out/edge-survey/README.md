@@ -647,7 +647,7 @@ LaTeX 展开式（`S`、`\ell`、`(\mathbf{G},F)`、`\widetilde{\mathbf{G}}^F`�
 
 ### 产物
 
-- `~/one/2103.00377/llm-direct/`：classes / definitions / edges / windows / answers；
+- `~/nlprep-data/one/2103.00377/llm-direct/`：classes / definitions / edges / windows / answers；
 - 脚本：`llm_direct.py`、`build_windows.py`、`scan_window.py --brief`、
   `retry_missing.py`、`retry_classify.py`、`edge_metrics.py`、`jev_check.py`。
 
