@@ -117,7 +117,7 @@ def main(argv=None):
                          "jev-1.14.0 id needs a paid plan")
     ap.add_argument("--base", default=os.environ.get("JEV_API_BASE", DEFAULT_BASE))
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--formulas-root", default=os.path.expanduser("~/symruns"))
+    ap.add_argument("--formulas-root", default=os.path.expanduser("~/nlprep-data/symruns"))
     ap.add_argument("--out", default="jev_answers.jsonl")
     a = ap.parse_args(argv)
     wins = [json.loads(l) for l in open(a.windows, encoding="utf-8") if l.strip()]

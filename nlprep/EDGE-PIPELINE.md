@@ -30,7 +30,7 @@
 cd nlprep/scripts
 # 1 逐句分类（带位置上下文）
 python3 llm_direct.py --papers LIST --classify --answer \
-    --sents-root ~/symruns --selection-root ~/one --out classes.jsonl
+    --sents-root ~/nlprep-data/symruns --selection-root ~/nlprep-data/one --out classes.jsonl
 # 2 装配（机械 + 模型 scope 合并；不一致记 disagreements.jsonl）
 python3 llm_direct.py --run RUN --assemble --classes classes.jsonl \
     --out-def definitions.jsonl --out-edge edges.jsonl

@@ -17,7 +17,7 @@
 ```bash
 export TYPESAFE_API_KEY=...        # 先填 key（当前留空）
 cd nlprep/scripts
-./jev_pipeline.sh /tmp/one.txt ~/one/2103.00377
+./jev_pipeline.sh /tmp/one.txt ~/nlprep-data/one/2103.00377
 ```
 
 五步：
