@@ -1,6 +1,6 @@
 # 两个仓库的分工
 
-2026-11-24 定。**从今天起：改动只写在 `gted` 里；`fornlprep/` 是对照用的标准仓库，只拉取、不修改、不推送。**
+2026-11-24 定，2026-12-08 修订。**改动只写在 `gted` 里；`fornlprep/` 是对照用的标准仓库，平时只拉取。例外：可以把**纯代码分支**推到作者仓库（见 §推代码到作者仓库）。**
 
 ## 两个仓库是什么关系
 
@@ -41,6 +41,33 @@ python3 nlprep/tests/run_all.py                        # 29 个套件
 - 不在 `fornlprep/` 里 `git add` / `commit` / `push`；
 - 不在 `fornlprep/` 里改代码或文档；
 - 不把 `gted` 的语料、实验产物拷进 `fornlprep`。
+
+## 推代码到作者仓库（2026-12-08 起）
+
+作者仓库 `yuejingrui/Latex-Natural-Language-Preprocessor` 接受**纯代码分支**，规则见
+`SELECTION-UPSTREAM.md` §1。推之前必须满足：
+
+| 要求 | 说明 |
+|:--|:--|
+| **base 是作者当前 main** | 先 `git fetch origin`，从 `origin/main` 建分支；base 不是它的祖先会把作者的提交显示成删除 |
+| **只带代码** | `nlprep/scripts/*.py`、`nlprep/tests/*.py`、`nlprep/data/*.json`（词表/配置） |
+| **不带过程文档** | `TREE-PLAN.md`、`AUDIT.md`、`REVIEW.md`、`HANDOVER.md` 等 30+ 个根目录文档 |
+| **不带我们语料的数字** | 调研产物、标注、真值（`out/`） |
+| **不带答案与配置** | `judgements*.json`、`name_answers.json`、`selection_gold.jsonl`、`model_config.json` |
+| **不带语料** | `articles/`、`newarticle/`、`byhandarticles/` |
+| **路径可移植** | 脚本里不能有 `/home/roger`；用 `__file__` 推导仓库根、`expanduser("~/...")` |
+
+推法：
+
+```sh
+cd /home/roger/gted/fornlprep
+git fetch origin
+git checkout -B <branch> origin/main
+# 只拷 scripts/tests/data，然后 commit
+git push --force-with-lease origin <branch>
+```
+
+当前已推：`edge-pipeline-2026-12`（命题间依赖管线，110 文件，+0 删除）。
 
 ## 同步清单
 

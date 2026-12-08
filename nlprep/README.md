@@ -45,7 +45,7 @@ sh nlprep/nlprep.sh names  [--report]
 |:--|:--|
 | `paper` | 一篇的整条链：归一化 → 句子/公式 → 词表 → 角色 → 四类问答题 → 合并答案 → 保真门 → 汇总 |
 | `corpus` | 同一套流程跑 `newarticle/`（默认输出 `runs/corpus`） |
-| `check` | 各脚本 `--self-test` + `tests/run_all.py`（29 个套件） |
+| `check` | 各脚本 `--self-test` + `tests/run_all.py`（40 个套件） |
 | `status` | 磁盘上 `test-*/` 的运行，各多少句/公式、多少未答 |
 | `verify` | 对一次运行跑 `verify_output.py --strict` |
 | `clean` | 删运行产物 |
@@ -162,7 +162,7 @@ python3 nlprep/scripts/audit_displays.py --jobs 16 -o out/corpus-audit
 ## 8. 测试
 
 ```sh
-python3 nlprep/tests/run_all.py        # 29 个套件：探针 + 单元 + 端到端
+python3 nlprep/tests/run_all.py        # 40 个套件：探针 + 单元 + 端到端
 ```
 
 单个套件直接跑，例如 `python3 nlprep/tests/probe_audit.py`（39 条）。改代码前先跑一遍基线，
@@ -170,33 +170,47 @@ python3 nlprep/tests/run_all.py        # 29 个套件：探针 + 单元 + 端到
 
 ---
 
-## 9. 目录
+## 9. 目录与文档
 
 ```
 nlprep/
-├── README.md     本文：用法
-├── HANDOVER.md   交接：状态、决策理由、踩坑、下一步
-├── OPEN.md       还没修的清单：证据、落点、建议顺序
-├── DESIGN.md     为什么这么设计（§七 是完整文档索引）
-├── SPLITTING.md  切分层：句子/环境/边界
-├── SPLITTING-README.md  切分层的独立说明（给外部包用）
-├── RULES.md      遇到一种构造怎么判
-├── GAPS.md       放过点与检查 C1–C16
-├── DECISIONS.md  已定的决定与实测
-├── AUDIT.md      管线核心的缺陷台账
-├── REVIEW.md     lexicon/verify_formulas/roles 的审查
-├── OPEN-PROBLEMS.md  问题清单（多数已修，留证据）
-├── QUESTION-ROUTING.md / LLM-SCOPE.md   模型参与什么、怎么路由
-├── FONT-GROUPS.md   直立字体组与字体命令
-├── DEPCCG*.md       解析器三件（已决定不修）
-├── scripts/      可执行脚本（只依赖标准库）
-├── data/         跨论文复用的固定数据
-├── tests/        run_all 与各探针
-└── out/          示例产物 + 当前报告
-    ├── README.md            四篇示例（2026-11-17 快照）
-    ├── ledger-baseline.md   22 篇账本汇总
-    ├── split-audit-baseline.md  无句末标点句子分类
-    └── corpus-audit/report.md   全语料 display 审计
+├── README.md            本文：用法
+├── WORKFLOW.md          两个仓库的分工与同步步骤
+├── TREE-PLAN.md         总计划（§6.8 是命题间依赖）
+├── EDGE-PIPELINE.md     命题间依赖管线：三条路径、分支、数字
+├── JEV.md               Jev 变体（类型化决策模型）
+├── EDGE-SURVEY.md       依赖边调研：召回优先的方法与停表
+├── SURVEY-METHOD.md     "确定边"的零反例方法
+├── SELECTION-PLAN.md    选句层计划
+├── SELECTION-SURVEY.md  选句调研
+├── SELECTION-UPSTREAM.md 给作者仓库的交付清单（推/不推）
+├── PROSE-SURVEY.md      散文句调研
+├── SPLITTING.md         切分层：句子/环境/边界
+├── SPLITTING-README.md  切分层的独立说明（给外部包）
+├── DESIGN.md            为什么这么设计（§七 是文档索引）
+├── RULES.md             一种构造怎么判
+├── DECISIONS.md         已定的决定与实测
+├── LLM-SCOPE.md         模型参与什么
+├── QUESTION-ROUTING.md  问题怎么路由
+├── FONT-GROUPS.md       直立字体组与字体命令
+├── AUDIT.md             核心缺陷台账
+├── REVIEW.md            lexicon/verify_formulas/roles 的审查
+├── OPEN-PROBLEMS.md     问题清单（多数已修，留证据）
+├── GAPS.md              放过点与检查 C1–C16
+├── OPEN.md              还没修的清单
+├── HANDOVER.md          交接：状态、决策理由、踩坑
+├── MERGE-PLAN.md        与作者仓库的合并计划
+├── LEAN-PAIRING-PLAN.md / PAIRING-TEST.md / AUTOFORMALIZE-TEST.md   Lean 配对（不在本轮）
+├── DEPCCG.md / DEPCCG-PLAN.md / DEPCCG-ISSUES.md / DEPCCG-STATUS.md  解析器三件（已决定不修）
+├── scripts/             可执行脚本（只依赖标准库）
+├── data/                跨论文复用的固定数据
+├── tests/               run_all 与各探针（40 个套件）
+└── out/                 示例产物 + 当前报告
+    ├── README.md                      四篇示例
+    ├── edge-survey/                   依赖边的真值、标注与结果
+    ├── ledger-baseline.md             22 篇账本汇总
+    ├── split-audit-baseline.md        无句末标点句子分类
+    └── corpus-audit/report.md         全语料 display 审计
 ```
 
 ## 10. 该看哪份文档
@@ -204,8 +218,12 @@ nlprep/
 | 想知道 | 看 |
 |:--|:--|
 | 怎么用 | 本文 |
+| 命题间依赖怎么抽、量出多少 | `EDGE-PIPELINE.md` |
+| 依赖边怎么调研、真值在哪 | `EDGE-SURVEY.md` + `out/edge-survey/` |
+| Jev / 两阶段变体 | `JEV.md`、`EDGE-PIPELINE.md` §7 |
+| 两个仓库怎么分工 | `WORKFLOW.md` |
 | 现在到哪了、还剩什么 | `HANDOVER.md`、`OPEN.md` |
-| 为什么这么设计 | `DESIGN.md`（文档索引在 §七） |
+| 为什么这么设计 | `DESIGN.md` |
 | 一种构造怎么判 | `RULES.md`、`SPLITTING.md` |
 | 哪些地方会丢内容、怎么查 | `GAPS.md` |
 | 某个决定的依据与数字 | `DECISIONS.md` |
