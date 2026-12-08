@@ -1,0 +1,5946 @@
+{
+ "items": [
+  {
+   "id": "18d61056d737df46",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "mian-thm",
+   "sid": "s20",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s18",
+     "s19",
+     "s20"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "3432c19d7fddc35f",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "thm:triple-isomor",
+   "sid": "s181",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s180",
+     "s181"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "80ae3d53101bfc82",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "thm:butt-thm",
+   "sid": "s192",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s190",
+     "s191",
+     "s192",
+     "s193"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "74b45068c4446a4a",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "thm:butt-thm",
+   "sid": "s193",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s190",
+     "s191",
+     "s192",
+     "s193"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "56ae4e94c420c0e3",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:char-triple-iso-exten",
+   "sid": "s196",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s195",
+     "s196",
+     "s197"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "2dcdcb9534a5e77b",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:char-triple-iso-exten",
+   "sid": "s197",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s195",
+     "s196",
+     "s197"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "c5b85be1e8d749fc",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "prop:indu-triple",
+   "sid": "s204",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s199",
+     "s200",
+     "s201",
+     "s202",
+     "s203",
+     "s204"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "6ced5c5887c9f014",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "def:iBAW-bijection",
+   "sid": "s206",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s206",
+     "s207",
+     "s208",
+     "s209",
+     "s210"
+    ],
+    "item_sids": [
+     "s208",
+     "s209",
+     "s210"
+    ],
+    "purpose": "definition",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "abd5126ee32ef1cf",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "def:iBAW-bijection",
+   "sid": "s207",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s206",
+     "s207",
+     "s208",
+     "s209",
+     "s210"
+    ],
+    "item_sids": [
+     "s208",
+     "s209",
+     "s210"
+    ],
+    "purpose": "definition",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "847fd0a84deffab1",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:ext-def-zero",
+   "sid": "s214",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s212",
+     "s213",
+     "s214"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "04f720feaeb9a0da",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:ext-indu",
+   "sid": "s232",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s231",
+     "s232",
+     "s233"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "b40e62530ee91d47",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:ext-indu",
+   "sid": "s233",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s231",
+     "s232",
+     "s233"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "630f7718fdc933a6",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:ext-res",
+   "sid": "s245",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s243",
+     "s244",
+     "s245"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "bb13b45543d888eb",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:ext-ind",
+   "sid": "s252",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s250",
+     "s251",
+     "s252"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "576d693263a37c22",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:cover-weight",
+   "sid": "s296",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s294",
+     "s295",
+     "s296"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "d1783cf7fde8c59e",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "cor:ext-wei-dgn",
+   "sid": "s331",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s331",
+     "s332",
+     "s333",
+     "s334",
+     "s335",
+     "s336",
+     "s337",
+     "s338",
+     "s339",
+     "s340",
+     "s341"
+    ],
+    "item_sids": [
+     "s332",
+     "s333",
+     "s334",
+     "s335",
+     "s336",
+     "s337",
+     "s338",
+     "s339",
+     "s340",
+     "s341"
+    ],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "2655cb57f2540638",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s447",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "6ba5156b67f6740e",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "thm:equ-blocks",
+   "sid": "s459",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s459",
+     "s460"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "5a7558e37b54643e",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "thm:equ-blocks",
+   "sid": "s460",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s459",
+     "s460"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "f31295b0ffff4880",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Bra-cat",
+   "sid": "s469",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s469"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "12e1f4b84e101071",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:equivariant-Br-pairs",
+   "sid": "s499",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s499"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "77f809fcadc243ee",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Nor-bl",
+   "sid": "s515",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s515"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "53c7d03dd5905031",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "thm:equ-normaliser",
+   "sid": "s524",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s524"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "42431110d7d733df",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:quotient",
+   "sid": "s530",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s526",
+     "s527",
+     "s528",
+     "s529",
+     "s530"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "6205085ef0a10f7c",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "thm:morita-quotient",
+   "sid": "s565",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s565"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "d0dc5d69827c5579",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:nor-wei-sta",
+   "sid": "s576",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s575",
+     "s576"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "18de8fe806175bb8",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:nor-wei",
+   "sid": "s599",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s598",
+     "s599"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "9a1996cc64545595",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "prop:ext-wei-char",
+   "sid": "s607",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s605",
+     "s606",
+     "s607",
+     "s608"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "677e94b32b3c4f94",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "prop:ext-wei-char",
+   "sid": "s608",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s605",
+     "s606",
+     "s607",
+     "s608"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "9e1aac270ca94a0b",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "lem:bi-Br-ch",
+   "sid": "s622",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s622"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "fc51e20d312eb5e5",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "assumption:stabilizer-extend",
+   "sid": "s678",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s678"
+    ],
+    "item_sids": [],
+    "purpose": "setup",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "e169289a911be593",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "prop:ibaw-bij-c0",
+   "sid": "s693",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s693",
+     "s694",
+     "s695"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "0520b2a42e7c2a26",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "prop:ibaw-bij-c0",
+   "sid": "s695",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s693",
+     "s694",
+     "s695"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "1e6b012dd16b9298",
+   "kind": "role",
+   "paper": "2103.00377",
+   "unit": "main-thm-quasi-isolated",
+   "sid": "s737",
+   "question": "What part does this sentence play in the statement?",
+   "options": [
+    "premise",
+    "conclusion",
+    "continuation",
+    "definition",
+    "leadin",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s735",
+     "s736",
+     "s737"
+    ],
+    "item_sids": [],
+    "purpose": "assertion",
+    "why": "no certain marker"
+   },
+   "answer": null
+  },
+  {
+   "id": "7773ef1148bb5ce1",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:triple-isomor",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s180",
+     "s181"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "e54a77ba602bb7e9",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:triple-isomor",
+   "sid": "s171",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s180",
+     "s181"
+    ],
+    "candidate": "s171"
+   },
+   "answer": null
+  },
+  {
+   "id": "35ca2e47e73d3584",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:triple-isomor",
+   "sid": "s174",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s180",
+     "s181"
+    ],
+    "candidate": "s174"
+   },
+   "answer": null
+  },
+  {
+   "id": "dd979b85843987d2",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:triple-isomor",
+   "sid": "s175",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s180",
+     "s181"
+    ],
+    "candidate": "s175"
+   },
+   "answer": null
+  },
+  {
+   "id": "52b2d73c2d32404d",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:triple-isomor",
+   "sid": "s178",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s180",
+     "s181"
+    ],
+    "candidate": "s178"
+   },
+   "answer": null
+  },
+  {
+   "id": "6b075d0219c32164",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:butt-thm",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s190",
+     "s191",
+     "s192",
+     "s193"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "79762f5639b5d951",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:butt-thm",
+   "sid": "s171",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s190",
+     "s191",
+     "s192",
+     "s193"
+    ],
+    "candidate": "s171"
+   },
+   "answer": null
+  },
+  {
+   "id": "ac7be32b3921ba4f",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:butt-thm",
+   "sid": "s174",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s190",
+     "s191",
+     "s192",
+     "s193"
+    ],
+    "candidate": "s174"
+   },
+   "answer": null
+  },
+  {
+   "id": "5f37d1cf57312aaa",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:butt-thm",
+   "sid": "s175",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s190",
+     "s191",
+     "s192",
+     "s193"
+    ],
+    "candidate": "s175"
+   },
+   "answer": null
+  },
+  {
+   "id": "f605a4e75f33d75c",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:butt-thm",
+   "sid": "s178",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s190",
+     "s191",
+     "s192",
+     "s193"
+    ],
+    "candidate": "s178"
+   },
+   "answer": null
+  },
+  {
+   "id": "422b44825d5f531c",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:butt-thm",
+   "sid": "s182",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s190",
+     "s191",
+     "s192",
+     "s193"
+    ],
+    "candidate": "s182"
+   },
+   "answer": null
+  },
+  {
+   "id": "511473924c43071a",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:butt-thm",
+   "sid": "s183",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s190",
+     "s191",
+     "s192",
+     "s193"
+    ],
+    "candidate": "s183"
+   },
+   "answer": null
+  },
+  {
+   "id": "9e4bb77a358674df",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:butt-thm",
+   "sid": "s188",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s190",
+     "s191",
+     "s192",
+     "s193"
+    ],
+    "candidate": "s188"
+   },
+   "answer": null
+  },
+  {
+   "id": "0f964d156b530f37",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:butt-thm",
+   "sid": "s189",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s190",
+     "s191",
+     "s192",
+     "s193"
+    ],
+    "candidate": "s189"
+   },
+   "answer": null
+  },
+  {
+   "id": "18a4707fffbae923",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:char-triple-iso-exten",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s195",
+     "s196",
+     "s197"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "9ae1d536843a1034",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:char-triple-iso-exten",
+   "sid": "s171",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s195",
+     "s196",
+     "s197"
+    ],
+    "candidate": "s171"
+   },
+   "answer": null
+  },
+  {
+   "id": "eadd3b89910aa6ec",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:char-triple-iso-exten",
+   "sid": "s174",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s195",
+     "s196",
+     "s197"
+    ],
+    "candidate": "s174"
+   },
+   "answer": null
+  },
+  {
+   "id": "86a24b920f69e28f",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:char-triple-iso-exten",
+   "sid": "s175",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s195",
+     "s196",
+     "s197"
+    ],
+    "candidate": "s175"
+   },
+   "answer": null
+  },
+  {
+   "id": "a27d6d82200159ac",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:char-triple-iso-exten",
+   "sid": "s178",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s195",
+     "s196",
+     "s197"
+    ],
+    "candidate": "s178"
+   },
+   "answer": null
+  },
+  {
+   "id": "ce6f5740b16c5226",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:char-triple-iso-exten",
+   "sid": "s182",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s195",
+     "s196",
+     "s197"
+    ],
+    "candidate": "s182"
+   },
+   "answer": null
+  },
+  {
+   "id": "12aaab201099a54e",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:char-triple-iso-exten",
+   "sid": "s183",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s195",
+     "s196",
+     "s197"
+    ],
+    "candidate": "s183"
+   },
+   "answer": null
+  },
+  {
+   "id": "ffb801926a386826",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:char-triple-iso-exten",
+   "sid": "s188",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s195",
+     "s196",
+     "s197"
+    ],
+    "candidate": "s188"
+   },
+   "answer": null
+  },
+  {
+   "id": "a7009b62f5cf1f1f",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:char-triple-iso-exten",
+   "sid": "s189",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s195",
+     "s196",
+     "s197"
+    ],
+    "candidate": "s189"
+   },
+   "answer": null
+  },
+  {
+   "id": "eb105e0866492d6a",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:indu-triple",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s199",
+     "s200",
+     "s201",
+     "s202",
+     "s203",
+     "s204"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "6cb217e419f2f445",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:indu-triple",
+   "sid": "s171",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s199",
+     "s200",
+     "s201",
+     "s202",
+     "s203",
+     "s204"
+    ],
+    "candidate": "s171"
+   },
+   "answer": null
+  },
+  {
+   "id": "f5cb42f6eb420126",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:indu-triple",
+   "sid": "s174",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s199",
+     "s200",
+     "s201",
+     "s202",
+     "s203",
+     "s204"
+    ],
+    "candidate": "s174"
+   },
+   "answer": null
+  },
+  {
+   "id": "fd16b505d963d62c",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:indu-triple",
+   "sid": "s175",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s199",
+     "s200",
+     "s201",
+     "s202",
+     "s203",
+     "s204"
+    ],
+    "candidate": "s175"
+   },
+   "answer": null
+  },
+  {
+   "id": "dece8f0080445d68",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:indu-triple",
+   "sid": "s178",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s199",
+     "s200",
+     "s201",
+     "s202",
+     "s203",
+     "s204"
+    ],
+    "candidate": "s178"
+   },
+   "answer": null
+  },
+  {
+   "id": "d8c3f674a56bcfc4",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:indu-triple",
+   "sid": "s182",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s199",
+     "s200",
+     "s201",
+     "s202",
+     "s203",
+     "s204"
+    ],
+    "candidate": "s182"
+   },
+   "answer": null
+  },
+  {
+   "id": "6c1f40f1b7f3b97b",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:indu-triple",
+   "sid": "s183",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s199",
+     "s200",
+     "s201",
+     "s202",
+     "s203",
+     "s204"
+    ],
+    "candidate": "s183"
+   },
+   "answer": null
+  },
+  {
+   "id": "c530d1f7c21ee130",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:indu-triple",
+   "sid": "s188",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s199",
+     "s200",
+     "s201",
+     "s202",
+     "s203",
+     "s204"
+    ],
+    "candidate": "s188"
+   },
+   "answer": null
+  },
+  {
+   "id": "6ab6520d4ad08ce3",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:indu-triple",
+   "sid": "s189",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s199",
+     "s200",
+     "s201",
+     "s202",
+     "s203",
+     "s204"
+    ],
+    "candidate": "s189"
+   },
+   "answer": null
+  },
+  {
+   "id": "6c615c054acb6d69",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "def:iBAW-bijection",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s206",
+     "s207"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "eb8ff05478aeded0",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "def:iBAW-bijection",
+   "sid": "s171",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s206",
+     "s207"
+    ],
+    "candidate": "s171"
+   },
+   "answer": null
+  },
+  {
+   "id": "ca977ff441781416",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "def:iBAW-bijection",
+   "sid": "s174",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s206",
+     "s207"
+    ],
+    "candidate": "s174"
+   },
+   "answer": null
+  },
+  {
+   "id": "f64349be10f1aed7",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "def:iBAW-bijection",
+   "sid": "s175",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s206",
+     "s207"
+    ],
+    "candidate": "s175"
+   },
+   "answer": null
+  },
+  {
+   "id": "0f721e574572cb2c",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "def:iBAW-bijection",
+   "sid": "s178",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s206",
+     "s207"
+    ],
+    "candidate": "s178"
+   },
+   "answer": null
+  },
+  {
+   "id": "4e4f11196a075890",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "def:iBAW-bijection",
+   "sid": "s182",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s206",
+     "s207"
+    ],
+    "candidate": "s182"
+   },
+   "answer": null
+  },
+  {
+   "id": "970118b034ffc19e",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "def:iBAW-bijection",
+   "sid": "s183",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s206",
+     "s207"
+    ],
+    "candidate": "s183"
+   },
+   "answer": null
+  },
+  {
+   "id": "1c640b56fb75eefb",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "def:iBAW-bijection",
+   "sid": "s188",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s206",
+     "s207"
+    ],
+    "candidate": "s188"
+   },
+   "answer": null
+  },
+  {
+   "id": "b7dd500af918802f",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "def:iBAW-bijection",
+   "sid": "s189",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s206",
+     "s207"
+    ],
+    "candidate": "s189"
+   },
+   "answer": null
+  },
+  {
+   "id": "67486e3375b332c7",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:ext-def-zero",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s212",
+     "s213",
+     "s214"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "5c38db2d681748e3",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:ext-indu",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s231",
+     "s232",
+     "s233"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "abf1026622e8580a",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:ext-res",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s243",
+     "s244",
+     "s245"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "efdf0b3bd626648b",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:ext-ind",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s250",
+     "s251",
+     "s252"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "9e0f9404b188d755",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:ext-char",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s265",
+     "s266",
+     "s267",
+     "s268"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "5266728ddc73e81f",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:cover-weight",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s294",
+     "s295",
+     "s296"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "5fe5f2f1d191b017",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:cover-weight",
+   "sid": "s276",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s294",
+     "s295",
+     "s296"
+    ],
+    "candidate": "s276"
+   },
+   "answer": null
+  },
+  {
+   "id": "7c8c828f83fea9bd",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:cover-weight",
+   "sid": "s278",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s294",
+     "s295",
+     "s296"
+    ],
+    "candidate": "s278"
+   },
+   "answer": null
+  },
+  {
+   "id": "2354a1734c16dc3c",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:cover-weight",
+   "sid": "s279",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s294",
+     "s295",
+     "s296"
+    ],
+    "candidate": "s279"
+   },
+   "answer": null
+  },
+  {
+   "id": "58026f6ad6655e7a",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:cover-weight",
+   "sid": "s280",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s294",
+     "s295",
+     "s296"
+    ],
+    "candidate": "s280"
+   },
+   "answer": null
+  },
+  {
+   "id": "0416e14d72dcabec",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:cover-weight",
+   "sid": "s281",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s294",
+     "s295",
+     "s296"
+    ],
+    "candidate": "s281"
+   },
+   "answer": null
+  },
+  {
+   "id": "b0013df5fee02b0d",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:cover-weight",
+   "sid": "s283",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s294",
+     "s295",
+     "s296"
+    ],
+    "candidate": "s283"
+   },
+   "answer": null
+  },
+  {
+   "id": "367881ec656a29d6",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:cover-weight",
+   "sid": "s285",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s294",
+     "s295",
+     "s296"
+    ],
+    "candidate": "s285"
+   },
+   "answer": null
+  },
+  {
+   "id": "8f8a7b2613c6373a",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:cover-weight",
+   "sid": "s286",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s294",
+     "s295",
+     "s296"
+    ],
+    "candidate": "s286"
+   },
+   "answer": null
+  },
+  {
+   "id": "0963f68afa53e280",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:bij-wei-norm",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s321",
+     "s322"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "6f568d6e2a1ec6e4",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "cor:ext-wei-dgn",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s331"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "6b3e4492002a3a42",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:criterion-block",
+   "sid": "s158",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s389",
+     "s390"
+    ],
+    "candidate": "s158"
+   },
+   "answer": null
+  },
+  {
+   "id": "8f92f3c0461e352a",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:criterion-block",
+   "sid": "s380",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s389",
+     "s390"
+    ],
+    "candidate": "s380"
+   },
+   "answer": null
+  },
+  {
+   "id": "167ae4c855a599f3",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:criterion-block",
+   "sid": "s384",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s389",
+     "s390"
+    ],
+    "candidate": "s384"
+   },
+   "answer": null
+  },
+  {
+   "id": "2b4525616472b3b0",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "0bd3c7e5883b5bd4",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s420",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "candidate": "s420"
+   },
+   "answer": null
+  },
+  {
+   "id": "6d0d157f2b95cb0c",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s423",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "candidate": "s423"
+   },
+   "answer": null
+  },
+  {
+   "id": "314933d599687aba",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s425",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "candidate": "s425"
+   },
+   "answer": null
+  },
+  {
+   "id": "24e6992954765b0f",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s429",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "candidate": "s429"
+   },
+   "answer": null
+  },
+  {
+   "id": "689fa66c43629e6c",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s433",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "candidate": "s433"
+   },
+   "answer": null
+  },
+  {
+   "id": "a6a86becaa465f1d",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s435",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "candidate": "s435"
+   },
+   "answer": null
+  },
+  {
+   "id": "fab9cf303e1358aa",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s439",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "candidate": "s439"
+   },
+   "answer": null
+  },
+  {
+   "id": "48b44d20efbba43e",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s440",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "candidate": "s440"
+   },
+   "answer": null
+  },
+  {
+   "id": "0b9f909df257f029",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s441",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "candidate": "s441"
+   },
+   "answer": null
+  },
+  {
+   "id": "b3fe7efefdd61d57",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s444",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "candidate": "s444"
+   },
+   "answer": null
+  },
+  {
+   "id": "5b1d1c48a823c370",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:action-lie",
+   "sid": "s445",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s447"
+    ],
+    "candidate": "s445"
+   },
+   "answer": null
+  },
+  {
+   "id": "1ca3278ad2c83d76",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:equ-blocks",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s459",
+     "s460"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "0b4c136bf69faf34",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:equ-blocks",
+   "sid": "s450",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s459",
+     "s460"
+    ],
+    "candidate": "s450"
+   },
+   "answer": null
+  },
+  {
+   "id": "8c0fc5f39d8837aa",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:equ-blocks",
+   "sid": "s451",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s459",
+     "s460"
+    ],
+    "candidate": "s451"
+   },
+   "answer": null
+  },
+  {
+   "id": "2065fedfc1563e3a",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:equ-blocks",
+   "sid": "s452",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s459",
+     "s460"
+    ],
+    "candidate": "s452"
+   },
+   "answer": null
+  },
+  {
+   "id": "0ffdb9d31ac77cea",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:equ-blocks",
+   "sid": "s454",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s459",
+     "s460"
+    ],
+    "candidate": "s454"
+   },
+   "answer": null
+  },
+  {
+   "id": "6880ded78d382fb4",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:equ-blocks",
+   "sid": "s456",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s459",
+     "s460"
+    ],
+    "candidate": "s456"
+   },
+   "answer": null
+  },
+  {
+   "id": "b496ad5edbd9912e",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Bra-cat",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s469"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "fb28a8c1cd09f577",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Bra-cat",
+   "sid": "s450",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s469"
+    ],
+    "candidate": "s450"
+   },
+   "answer": null
+  },
+  {
+   "id": "b99c3a887d6b361f",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Bra-cat",
+   "sid": "s451",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s469"
+    ],
+    "candidate": "s451"
+   },
+   "answer": null
+  },
+  {
+   "id": "c39700325a10aadb",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Bra-cat",
+   "sid": "s452",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s469"
+    ],
+    "candidate": "s452"
+   },
+   "answer": null
+  },
+  {
+   "id": "b60c3907006ab8c4",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Bra-cat",
+   "sid": "s454",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s469"
+    ],
+    "candidate": "s454"
+   },
+   "answer": null
+  },
+  {
+   "id": "bfda13f4ca0f4a20",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Bra-cat",
+   "sid": "s456",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s469"
+    ],
+    "candidate": "s456"
+   },
+   "answer": null
+  },
+  {
+   "id": "2446224d16c6a191",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Bra-cat",
+   "sid": "s461",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s469"
+    ],
+    "candidate": "s461"
+   },
+   "answer": null
+  },
+  {
+   "id": "84ff8c2f9a2630b2",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Bra-cat",
+   "sid": "s463",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s469"
+    ],
+    "candidate": "s463"
+   },
+   "answer": null
+  },
+  {
+   "id": "cab80aa800a3e668",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equ-ind-mul",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s487",
+     "s488"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "27060a7e82a9c093",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equ-ind-mul",
+   "sid": "s450",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s487",
+     "s488"
+    ],
+    "candidate": "s450"
+   },
+   "answer": null
+  },
+  {
+   "id": "7bf3fa51588d3fc9",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equ-ind-mul",
+   "sid": "s451",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s487",
+     "s488"
+    ],
+    "candidate": "s451"
+   },
+   "answer": null
+  },
+  {
+   "id": "10cae909407f9149",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equ-ind-mul",
+   "sid": "s452",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s487",
+     "s488"
+    ],
+    "candidate": "s452"
+   },
+   "answer": null
+  },
+  {
+   "id": "21892263fbee3656",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equ-ind-mul",
+   "sid": "s454",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s487",
+     "s488"
+    ],
+    "candidate": "s454"
+   },
+   "answer": null
+  },
+  {
+   "id": "ffc02ec1a67dbf6a",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equ-ind-mul",
+   "sid": "s456",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s487",
+     "s488"
+    ],
+    "candidate": "s456"
+   },
+   "answer": null
+  },
+  {
+   "id": "eb5a24b451591087",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equ-ind-mul",
+   "sid": "s461",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s487",
+     "s488"
+    ],
+    "candidate": "s461"
+   },
+   "answer": null
+  },
+  {
+   "id": "6bed822283f45fcb",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equ-ind-mul",
+   "sid": "s463",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s487",
+     "s488"
+    ],
+    "candidate": "s463"
+   },
+   "answer": null
+  },
+  {
+   "id": "6af2b7c9ad1d00ec",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equ-ind-mul",
+   "sid": "s478",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s487",
+     "s488"
+    ],
+    "candidate": "s478"
+   },
+   "answer": null
+  },
+  {
+   "id": "1afdd3bc9848c076",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equ-ind-mul",
+   "sid": "s479",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s487",
+     "s488"
+    ],
+    "candidate": "s479"
+   },
+   "answer": null
+  },
+  {
+   "id": "5431d2c69e752e8f",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equ-ind-mul",
+   "sid": "s480",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s487",
+     "s488"
+    ],
+    "candidate": "s480"
+   },
+   "answer": null
+  },
+  {
+   "id": "6d029a3b70996610",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equ-ind-mul",
+   "sid": "s485",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s487",
+     "s488"
+    ],
+    "candidate": "s485"
+   },
+   "answer": null
+  },
+  {
+   "id": "0572525a4e110904",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equivariant-Br-pairs",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s499"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "9ec5d4642f67e2da",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equivariant-Br-pairs",
+   "sid": "s496",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s499"
+    ],
+    "candidate": "s496"
+   },
+   "answer": null
+  },
+  {
+   "id": "44ddcd8bd1a79434",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:equivariant-Br-pairs",
+   "sid": "s498",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s499"
+    ],
+    "candidate": "s498"
+   },
+   "answer": null
+  },
+  {
+   "id": "849d5c75b2eb78fb",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Nor-bl",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s515"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "521ca3e2ed1d1dc3",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Nor-bl",
+   "sid": "s496",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s515"
+    ],
+    "candidate": "s496"
+   },
+   "answer": null
+  },
+  {
+   "id": "7317f4bbff6e458c",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Nor-bl",
+   "sid": "s498",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s515"
+    ],
+    "candidate": "s498"
+   },
+   "answer": null
+  },
+  {
+   "id": "b219ea85629d03fd",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:inj-Nor-bl",
+   "sid": "s514",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s515"
+    ],
+    "candidate": "s514"
+   },
+   "answer": null
+  },
+  {
+   "id": "3c1c2070faf80318",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:equ-normaliser",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s524"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "f5390796f2f8b96d",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:equ-normaliser",
+   "sid": "s522",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s524"
+    ],
+    "candidate": "s522"
+   },
+   "answer": null
+  },
+  {
+   "id": "e10e2a88e011beba",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:quotient",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s526",
+     "s527",
+     "s528",
+     "s529",
+     "s530"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "ce4aacaab35ade31",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:quotient",
+   "sid": "s522",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s526",
+     "s527",
+     "s528",
+     "s529",
+     "s530"
+    ],
+    "candidate": "s522"
+   },
+   "answer": null
+  },
+  {
+   "id": "3b62be4ddabd095e",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:homo-gp",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s535"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "5039f7885217892e",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:homo-gp",
+   "sid": "s522",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s535"
+    ],
+    "candidate": "s522"
+   },
+   "answer": null
+  },
+  {
+   "id": "20287a0bb2460995",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:homo-gp",
+   "sid": "s534",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s535"
+    ],
+    "candidate": "s534"
+   },
+   "answer": null
+  },
+  {
+   "id": "078fe7b76d0c41cc",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:morita-quotient",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s565"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "2376276b398adea0",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:morita-quotient",
+   "sid": "s522",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s565"
+    ],
+    "candidate": "s522"
+   },
+   "answer": null
+  },
+  {
+   "id": "31333aa7bac27a78",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "thm:morita-quotient",
+   "sid": "s534",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s565"
+    ],
+    "candidate": "s534"
+   },
+   "answer": null
+  },
+  {
+   "id": "02cfcd85d847ec1c",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:nor-wei-sta",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s575",
+     "s576"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "cee3b06594b9f0a0",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:nor-wei",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s598",
+     "s599"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "9999fcd4fbb33995",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:nor-wei",
+   "sid": "s587",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s598",
+     "s599"
+    ],
+    "candidate": "s587"
+   },
+   "answer": null
+  },
+  {
+   "id": "08d25f6f065e4e17",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:ext-wei-char",
+   "sid": "s411",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s605",
+     "s606",
+     "s607",
+     "s608"
+    ],
+    "candidate": "s411"
+   },
+   "answer": null
+  },
+  {
+   "id": "68870c4c5e1d078d",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:ext-wei-char",
+   "sid": "s587",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s605",
+     "s606",
+     "s607",
+     "s608"
+    ],
+    "candidate": "s587"
+   },
+   "answer": null
+  },
+  {
+   "id": "6fad0b898b58a72b",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:ext-wei-char",
+   "sid": "s603",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s605",
+     "s606",
+     "s607",
+     "s608"
+    ],
+    "candidate": "s603"
+   },
+   "answer": null
+  },
+  {
+   "id": "a1acc427e0d23505",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:bi-Br-ch",
+   "sid": "s615",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s622"
+    ],
+    "candidate": "s615"
+   },
+   "answer": null
+  },
+  {
+   "id": "f3600b8b276152e4",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "lem:bi-Br-ch",
+   "sid": "s620",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s622"
+    ],
+    "candidate": "s620"
+   },
+   "answer": null
+  },
+  {
+   "id": "c95f94e97a4f89db",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:iBAW-levi",
+   "sid": "s615",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s626"
+    ],
+    "candidate": "s615"
+   },
+   "answer": null
+  },
+  {
+   "id": "8e37520c968cf08b",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:iBAW-levi",
+   "sid": "s620",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s626"
+    ],
+    "candidate": "s620"
+   },
+   "answer": null
+  },
+  {
+   "id": "65d6e2162c74dc59",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:iBAW-levi",
+   "sid": "s625",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s626"
+    ],
+    "candidate": "s625"
+   },
+   "answer": null
+  },
+  {
+   "id": "6926284cafefeccd",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "assumption:stabilizer-extend",
+   "sid": "s615",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s678"
+    ],
+    "candidate": "s615"
+   },
+   "answer": null
+  },
+  {
+   "id": "ec44b0b9293dcc8a",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "assumption:stabilizer-extend",
+   "sid": "s620",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s678"
+    ],
+    "candidate": "s620"
+   },
+   "answer": null
+  },
+  {
+   "id": "10bfaeecb9d15941",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "assumption:stabilizer-extend",
+   "sid": "s625",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s678"
+    ],
+    "candidate": "s625"
+   },
+   "answer": null
+  },
+  {
+   "id": "58522e4d5fbd8f19",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "Hypo-quasi-isolated",
+   "sid": "s615",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s688"
+    ],
+    "candidate": "s615"
+   },
+   "answer": null
+  },
+  {
+   "id": "f4d3194b77fee14a",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "Hypo-quasi-isolated",
+   "sid": "s620",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s688"
+    ],
+    "candidate": "s620"
+   },
+   "answer": null
+  },
+  {
+   "id": "94dd3a63fc7c6080",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:ibaw-bij-c0",
+   "sid": "s615",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s693",
+     "s694",
+     "s695"
+    ],
+    "candidate": "s615"
+   },
+   "answer": null
+  },
+  {
+   "id": "d0bf6a99c87515fc",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "prop:ibaw-bij-c0",
+   "sid": "s620",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s693",
+     "s694",
+     "s695"
+    ],
+    "candidate": "s620"
+   },
+   "answer": null
+  },
+  {
+   "id": "5cc90091b552ddaf",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "main-thm-quasi-isolated",
+   "sid": "s615",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s735",
+     "s736",
+     "s737"
+    ],
+    "candidate": "s615"
+   },
+   "answer": null
+  },
+  {
+   "id": "c93041f874f93a96",
+   "kind": "context",
+   "paper": "2103.00377",
+   "unit": "main-thm-quasi-isolated",
+   "sid": "s620",
+   "question": "Does understanding this statement need that sentence?",
+   "options": [
+    "need",
+    "not-needed",
+    "abstain"
+   ],
+   "evidence": {
+    "proposition": [
+     "s735",
+     "s736",
+     "s737"
+    ],
+    "candidate": "s620"
+   },
+   "answer": null
+  },
+  {
+   "id": "a0bdde43f599d0d8",
+   "kind": "convention_scope",
+   "paper": "2103.00377",
+   "unit": "prose#17",
+   "sid": "s49",
+   "question": "How far does this convention apply? from-here means the rest of this section, not the whole paper.",
+   "options": [
+    "paper",
+    "section",
+    "from-here",
+    "abstain"
+   ],
+   "evidence": {
+    "sentence": "s49"
+   },
+   "answer": null
+  },
+  {
+   "id": "7f0811b9ae3b407b",
+   "kind": "convention_scope",
+   "paper": "2103.00377",
+   "unit": "prose#111",
+   "sid": "s441",
+   "question": "How far does this convention apply? from-here means the rest of this section, not the whole paper.",
+   "options": [
+    "paper",
+    "section",
+    "from-here",
+    "abstain"
+   ],
+   "evidence": {
+    "sentence": "s441"
+   },
+   "answer": null
+  },
+  {
+   "id": "48a15c56637af640",
+   "kind": "convention_scope",
+   "paper": "2103.00377",
+   "unit": "prose#116",
+   "sid": "s450",
+   "question": "How far does this convention apply? from-here means the rest of this section, not the whole paper.",
+   "options": [
+    "paper",
+    "section",
+    "from-here",
+    "abstain"
+   ],
+   "evidence": {
+    "sentence": "s450"
+   },
+   "answer": null
+  },
+  {
+   "id": "0e1ad55aab40e873",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#1",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "section": "",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "4438ac1fda85c2d6",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#2",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s4",
+     "s5"
+    ],
+    "section": "Introduction",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "8b1e56d73e8ce654",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#3",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s6",
+     "s7"
+    ],
+    "section": "Introduction",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "532b0c409b6a1f9c",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#4",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s8",
+     "s9",
+     "s10",
+     "s11"
+    ],
+    "section": "Introduction",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "61c1a7b2ef87a0be",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#5",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s12",
+     "s13",
+     "s14",
+     "s15"
+    ],
+    "section": "Introduction",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "ed46a166f147297b",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#6",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s16",
+     "s17"
+    ],
+    "section": "Introduction",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "7677a6111c20c27a",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#8",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s21",
+     "s22",
+     "s23",
+     "s24"
+    ],
+    "section": "Introduction",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "d7bac7cf668f6e44",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#9",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s25",
+     "s26",
+     "s27",
+     "s28",
+     "s29"
+    ],
+    "section": "Introduction",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "dfb46bbee11555ec",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#10",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s30",
+     "s31",
+     "s32",
+     "s33"
+    ],
+    "section": "Introduction",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "de9ee4267310b4f8",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#11",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s34",
+     "s35",
+     "s36"
+    ],
+    "section": "Introduction",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "7618c4b876c4e6a3",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#12",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s37",
+     "s38",
+     "s39"
+    ],
+    "section": "Introduction",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "74ad83f4ad6a9b5a",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#13",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s40",
+     "s41"
+    ],
+    "section": "Introduction",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "8e227fceb521c044",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#14",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s42",
+     "s43",
+     "s44",
+     "s45"
+    ],
+    "section": "Introduction",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "a5644f029376b4f1",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#15",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s46",
+     "s47"
+    ],
+    "section": "Introduction",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "deb9bb545246ead6",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#17",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s48",
+     "s49"
+    ],
+    "section": "Preliminaries",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "efc9281b723132e0",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#18",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s50",
+     "s51",
+     "s52",
+     "s53",
+     "s54",
+     "s55",
+     "s56",
+     "s57"
+    ],
+    "section": "Preliminaries > General notation",
+    "n_sentences": 8
+   },
+   "answer": null
+  },
+  {
+   "id": "80c8f4233fc64801",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#19",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s58",
+     "s59",
+     "s60",
+     "s61"
+    ],
+    "section": "Preliminaries > General notation",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "40b4cee871f719f8",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#20",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s62",
+     "s63",
+     "s64",
+     "s65"
+    ],
+    "section": "Preliminaries > General notation",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "a1e485b62d299ca9",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#21",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s66",
+     "s67",
+     "s68"
+    ],
+    "section": "Preliminaries > General notation",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "e76a3c16ef777832",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#22",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s69",
+     "s70",
+     "s71",
+     "s72",
+     "s73",
+     "s74",
+     "s75",
+     "s76",
+     "s77"
+    ],
+    "section": "Preliminaries > General notation",
+    "n_sentences": 9
+   },
+   "answer": null
+  },
+  {
+   "id": "5f30f67045634bb4",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#23",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s78",
+     "s79",
+     "s80",
+     "s81",
+     "s82"
+    ],
+    "section": "Preliminaries > General notation",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "cd5f18fe80422ae2",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#24",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s83",
+     "s84"
+    ],
+    "section": "Preliminaries > General notation",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "7a414164a2b350d2",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#26",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s85",
+     "s86",
+     "s87",
+     "s88"
+    ],
+    "section": "Preliminaries > Modular representations",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "325276758ebb6278",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#27",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s89",
+     "s90",
+     "s91"
+    ],
+    "section": "Preliminaries > Modular representations",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "c74acc728c22d193",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#28",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s92",
+     "s93",
+     "s94",
+     "s95"
+    ],
+    "section": "Preliminaries > Modular representations",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "8cdf560f198ade6b",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#29",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s96",
+     "s97",
+     "s98",
+     "s99",
+     "s100",
+     "s101"
+    ],
+    "section": "Preliminaries > Modular representations",
+    "n_sentences": 6
+   },
+   "answer": null
+  },
+  {
+   "id": "d578dfd00bd2df05",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#30",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s102"
+    ],
+    "section": "Preliminaries > Modular representations",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "5f11a3a0adb0d014",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#31",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s103",
+     "s104",
+     "s105",
+     "s106"
+    ],
+    "section": "Preliminaries > Modular representations",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "02da1e02d1415c38",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#32",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s107",
+     "s108"
+    ],
+    "section": "Preliminaries > Modular representations",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "eddefa7a92d05440",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#33",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s109",
+     "s110",
+     "s111"
+    ],
+    "section": "Preliminaries > Brauer categories",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "43426129f0487b1a",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#34",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s112",
+     "s113",
+     "s114",
+     "s115",
+     "s116"
+    ],
+    "section": "Preliminaries > Brauer categories",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "cc0efa4072fd482c",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#35",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s117",
+     "s118",
+     "s119"
+    ],
+    "section": "Preliminaries > Brauer categories",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "bb5de7b7d2ba00ff",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#36",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s120",
+     "s121",
+     "s122",
+     "s123"
+    ],
+    "section": "Preliminaries > Brauer categories",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "8d5fc3c784c478d4",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#37",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s124",
+     "s125",
+     "s126",
+     "s127"
+    ],
+    "section": "Preliminaries > Brauer categories",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "8cb809348b8e4119",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#39",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s136"
+    ],
+    "section": "Preliminaries > Brauer categories",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "188159bfa9888d8a",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#40",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s137",
+     "s138",
+     "s139",
+     "s140",
+     "s141"
+    ],
+    "section": "Preliminaries > Equivalences of blocks of group algebras",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "55e4f04eb89b4fdc",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#41",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s142",
+     "s143",
+     "s144",
+     "s145"
+    ],
+    "section": "Preliminaries > Equivalences of blocks of group algebras",
+    "n_sentences": 4
+   },
+   "answer": null
+  },
+  {
+   "id": "b56df0ad0f2527e7",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#42",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s146",
+     "s147"
+    ],
+    "section": "Preliminaries > Equivalences of blocks of group algebras",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "0c2ca66a91852ba6",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#43",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s148",
+     "s149"
+    ],
+    "section": "Preliminaries > Equivalences of blocks of group algebras",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "afbc3caeb39db49b",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#44",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s150",
+     "s151",
+     "s152"
+    ],
+    "section": "Preliminaries > Equivalences of blocks of group algebras",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "384e4e3bfc3dbee6",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#45",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s153",
+     "s154",
+     "s155",
+     "s156",
+     "s157"
+    ],
+    "section": "Preliminaries > Equivalences of blocks of group algebras",
+    "n_sentences": 5
+   },
+   "answer": null
+  },
+  {
+   "id": "36c775537343398e",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#48",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s164",
+     "s165",
+     "s166",
+     "s167",
+     "s168",
+     "s169",
+     "s170"
+    ],
+    "section": "Modular character triples and the inductive BAW condition",
+    "n_sentences": 7
+   },
+   "answer": null
+  },
+  {
+   "id": "6942ce77141450be",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#51/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s176"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "6daae084006c6a82",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#52/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s177"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "d7da27c69ae61d4a",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#57/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s185"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "822f42567571a748",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#58/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s186"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "d73c2b23c588234d",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#59/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s187"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "44d3f243522d1761",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#68",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s211"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > Extensions of characters",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "db089b749b8aed0a",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#71",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s230"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > Extensions of characters",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "9e61b74956e8101c",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#74",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s242"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > Extensions of characters",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "9915fe0c265dde08",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#80",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s264"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > Extensions of characters",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "74edddfa2a375446",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#85",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s293"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > Covering of weights",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "0290133264ca8ac7",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#88",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s319",
+     "s320"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > Covering of weights",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "e6be6b19601b2393",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#92",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s330"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "c5c62ced17fe3639",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#96/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s382"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "421ee3e2521a6b3c",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#97/item",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s383"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "9f728d9e0b5c5ab2",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#99",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s385",
+     "s386"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "f558c8ed16c78050",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#100",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s387",
+     "s388"
+    ],
+    "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "3863fcd7bdcaa6cc",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#105",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s413",
+     "s414",
+     "s415",
+     "s416",
+     "s417",
+     "s418"
+    ],
+    "section": "Finite groups of Lie type and equivariant Morita equivalences > Notation",
+    "n_sentences": 6
+   },
+   "answer": null
+  },
+  {
+   "id": "c4557ce578a42531",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#106",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s419"
+    ],
+    "section": "Finite groups of Lie type and equivariant Morita equivalences > Notation",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "27dfaa11eec726b6",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#112",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s443"
+    ],
+    "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "701b306fb34d94ca",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#121",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s467",
+     "s468"
+    ],
+    "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "3f6cd1fcf252f3a3",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#123",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s470",
+     "s471"
+    ],
+    "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "6fec702afd63088c",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#130",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s493",
+     "s494",
+     "s495"
+    ],
+    "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories",
+    "n_sentences": 3
+   },
+   "answer": null
+  },
+  {
+   "id": "68b699b78f2fcb81",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#141",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s525"
+    ],
+    "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "d55b574041c19615",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#163",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s621"
+    ],
+    "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "ea0706b512943718",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#169",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s677"
+    ],
+    "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "251f7abec80a7893",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#171",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s679"
+    ],
+    "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "4ae90c2846cb4823",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#173",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s687"
+    ],
+    "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "18cd29efd84f2f63",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#175",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s691",
+     "s692"
+    ],
+    "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks",
+    "n_sentences": 2
+   },
+   "answer": null
+  },
+  {
+   "id": "d19fc449118634c7",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#178",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s734"
+    ],
+    "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition",
+    "n_sentences": 1
+   },
+   "answer": null
+  },
+  {
+   "id": "39f81be68fcfeae5",
+   "kind": "paragraph",
+   "paper": "2103.00377",
+   "unit": "prose#181",
+   "sid": null,
+   "question": "What kind of paragraph is this, and is it needed?",
+   "options": [
+    "definition",
+    "assertion",
+    "setup",
+    "argument",
+    "navigation",
+    "other",
+    "yes",
+    "no",
+    "abstain"
+   ],
+   "evidence": {
+    "sids": [
+     "s762"
+    ],
+    "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition",
+    "n_sentences": 1
+   },
+   "answer": null
+  }
+ ]
+}

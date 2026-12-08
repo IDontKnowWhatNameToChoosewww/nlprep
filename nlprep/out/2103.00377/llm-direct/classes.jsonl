@@ -1,0 +1,777 @@
+{"paper": "2103.00377", "sid": "s1", "section": "", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s10", "section": "Introduction", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s100", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s101", "section": "Preliminaries > Modular representations", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s102", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s103", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s104", "section": "Preliminaries > Modular representations", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s105", "section": "Preliminaries > Modular representations", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s106", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s107", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s108", "section": "Preliminaries > Modular representations", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s109", "section": "Preliminaries > Brauer categories", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s11", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s110", "section": "Preliminaries > Brauer categories", "what": "definition", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s111", "section": "Preliminaries > Brauer categories", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s112", "section": "Preliminaries > Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s113", "section": "Preliminaries > Brauer categories", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s114", "section": "Preliminaries > Brauer categories", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s115", "section": "Preliminaries > Brauer categories", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s116", "section": "Preliminaries > Brauer categories", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s117", "section": "Preliminaries > Brauer categories", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s118", "section": "Preliminaries > Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s119", "section": "Preliminaries > Brauer categories", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s12", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s120", "section": "Preliminaries > Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s121", "section": "Preliminaries > Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s122", "section": "Preliminaries > Brauer categories", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s123", "section": "Preliminaries > Brauer categories", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s124", "section": "Preliminaries > Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s125", "section": "Preliminaries > Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s126", "section": "Preliminaries > Brauer categories", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s127", "section": "Preliminaries > Brauer categories", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s128", "section": "Preliminaries > Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s129", "section": "Preliminaries > Brauer categories", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s13", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s130", "section": "Preliminaries > Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s131", "section": "Preliminaries > Brauer categories", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s132", "section": "Preliminaries > Brauer categories", "what": "convention", "scope": "from-here", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s133", "section": "Preliminaries > Brauer categories", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s134", "section": "Preliminaries > Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s135", "section": "Preliminaries > Brauer categories", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s136", "section": "Preliminaries > Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s137", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s138", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s139", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s14", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s140", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s141", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s142", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s143", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s144", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s145", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s146", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s147", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s148", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s149", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s15", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s150", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s151", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s152", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s153", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s154", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s155", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s156", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s157", "section": "Preliminaries > Equivalences of blocks of group algebras", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s158", "section": "Modular character triples and the inductive BAW condition", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s159", "section": "Modular character triples and the inductive BAW condition", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s16", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s160", "section": "Modular character triples and the inductive BAW condition", "what": "convention", "scope": "section", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s161", "section": "Modular character triples and the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s162", "section": "Modular character triples and the inductive BAW condition", "what": "convention", "scope": "section", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s163", "section": "Modular character triples and the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s164", "section": "Modular character triples and the inductive BAW condition", "what": "assumption", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s165", "section": "Modular character triples and the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s166", "section": "Modular character triples and the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s167", "section": "Modular character triples and the inductive BAW condition", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s168", "section": "Modular character triples and the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s169", "section": "Modular character triples and the inductive BAW condition", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s17", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s170", "section": "Modular character triples and the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s171", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s172", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s173", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s174", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s175", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s176", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s177", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s178", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s179", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s18", "section": "Introduction", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s180", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s181", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s182", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s183", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s184", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s185", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s186", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s187", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s188", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s189", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s19", "section": "Introduction", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s190", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s191", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s192", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s193", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s194", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s195", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s196", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s197", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s198", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s199", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s2", "section": "", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s20", "section": "Introduction", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s200", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s201", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s202", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s203", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s204", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s205", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s206", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s207", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s208", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s209", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s21", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s210", "section": "Modular character triples and the inductive BAW condition > Block isomorphisms between modular character triples", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s211", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s212", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s213", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s214", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s215", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s216", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s217", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s218", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s219", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s22", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s220", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s221", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s222", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s223", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s224", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s225", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s226", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s227", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s228", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s229", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s23", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s230", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s231", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s232", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s233", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s234", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s235", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s236", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s237", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s238", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s239", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s24", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s240", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s241", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s242", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s243", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s244", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s245", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s246", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s247", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s248", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s249", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s25", "section": "Introduction", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s250", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s251", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s252", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s253", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s254", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s255", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s256", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s257", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s258", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s259", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s26", "section": "Introduction", "what": "assumption", "scope": "from-here", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s260", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s261", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s262", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s263", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s264", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s265", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s266", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s267", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s268", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s269", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s27", "section": "Introduction", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s270", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s271", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s272", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s273", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s274", "section": "Modular character triples and the inductive BAW condition > Extensions of characters", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s275", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s276", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s277", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s278", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s279", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s28", "section": "Introduction", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s280", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s281", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s282", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s283", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s284", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s285", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s286", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s287", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "convention", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s288", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s289", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s29", "section": "Introduction", "what": "assumption", "scope": "from-here", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s290", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s291", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s292", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s293", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s294", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s295", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s296", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s297", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s298", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s299", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s3", "section": "", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s30", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s300", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s301", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s302", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s303", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s304", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s305", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "convention", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s306", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s307", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s308", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s309", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s31", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s310", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s311", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s312", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s313", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s314", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s315", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s316", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s317", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s318", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s319", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s32", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s320", "section": "Modular character triples and the inductive BAW condition > Covering of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s321", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s322", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s323", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s324", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s325", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s326", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s327", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s328", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s329", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s33", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s330", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s331", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s332", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s333", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s334", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s335", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s336", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s337", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s338", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s339", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s34", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s340", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s341", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s342", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s343", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s344", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s345", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s346", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s347", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s348", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s349", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s35", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s350", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s351", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s352", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s353", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s354", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s355", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s356", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s357", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s358", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s359", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s36", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s360", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "convention", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s361", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s362", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s363", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s364", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s365", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s366", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s367", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s368", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s369", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s37", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s370", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s371", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s372", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s373", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s374", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s375", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s376", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s377", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s378", "section": "Modular character triples and the inductive BAW condition > Modular character triples and weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s379", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s38", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s380", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s381", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "definition", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s382", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s383", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s384", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s385", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s386", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s387", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s388", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s389", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s39", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s390", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s391", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s392", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s393", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s394", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s395", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s396", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s397", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s398", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s399", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s4", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s40", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s400", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s401", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s402", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s403", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s404", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s405", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s406", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s407", "section": "Modular character triples and the inductive BAW condition > A criterion for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s408", "section": "Finite groups of Lie type and equivariant Morita equivalences", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s409", "section": "Finite groups of Lie type and equivariant Morita equivalences", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s41", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s410", "section": "Finite groups of Lie type and equivariant Morita equivalences", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s411", "section": "Finite groups of Lie type and equivariant Morita equivalences", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s412", "section": "Finite groups of Lie type and equivariant Morita equivalences", "what": "assumption", "scope": "section", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s413", "section": "Finite groups of Lie type and equivariant Morita equivalences > Notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s414", "section": "Finite groups of Lie type and equivariant Morita equivalences > Notation", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s415", "section": "Finite groups of Lie type and equivariant Morita equivalences > Notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s416", "section": "Finite groups of Lie type and equivariant Morita equivalences > Notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s417", "section": "Finite groups of Lie type and equivariant Morita equivalences > Notation", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s418", "section": "Finite groups of Lie type and equivariant Morita equivalences > Notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s419", "section": "Finite groups of Lie type and equivariant Morita equivalences > Notation", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s42", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s420", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s421", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s422", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s423", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s424", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s425", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s426", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s427", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s428", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s429", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s43", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s430", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s431", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s432", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s44", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s445", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s446", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s447", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s448", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s449", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s45", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s450", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "assumption", "scope": "from-here", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s451", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s452", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s453", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s454", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s455", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "assumption", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s456", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s457", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s458", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s459", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s46", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s460", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s461", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s462", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s463", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s464", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s465", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s466", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s467", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "convention", "scope": "from-here", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s468", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s469", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s47", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s470", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s471", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s472", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "convention", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s473", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s474", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s475", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s476", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s477", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s478", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s479", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s48", "section": "Preliminaries", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s480", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s481", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "assumption", "scope": "from-here", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s482", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s483", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s484", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s485", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s486", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s487", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s488", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s489", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s49", "section": "Preliminaries", "what": "assumption", "scope": "paper", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s490", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s491", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s492", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s493", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s494", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s495", "section": "Finite groups of Lie type and equivariant Morita equivalences > Splendid Rickard equivalences and Brauer categories", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s496", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s497", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "assumption", "scope": "from-here", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s498", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "assumption", "scope": "from-here", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s499", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s5", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s50", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s500", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s501", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s502", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s503", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s504", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s505", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s506", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s507", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s508", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s509", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s51", "section": "Preliminaries > General notation", "what": "convention", "scope": "from-here", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s510", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s511", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s512", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s513", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s514", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s515", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s516", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s517", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s518", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s519", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s52", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s520", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s521", "section": "Finite groups of Lie type and equivariant Morita equivalences > Considering the automorphisms", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s522", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s523", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s524", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s525", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s526", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s527", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s528", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s529", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s53", "section": "Preliminaries > General notation", "what": "convention", "scope": "from-here", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s530", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s531", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s532", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s533", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "assumption", "scope": "from-here", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s534", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s535", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s536", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s537", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s538", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s539", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s54", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s540", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s541", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s542", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s543", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s544", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s545", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s546", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s547", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s548", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s549", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s55", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s550", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s551", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s552", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s553", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s554", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s555", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s556", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s557", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s558", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s559", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s56", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s560", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s561", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s562", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s563", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s564", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s565", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s566", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s567", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s568", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s569", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s57", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s570", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s571", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s572", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s573", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s574", "section": "Finite groups of Lie type and equivariant Morita equivalences > Morita equivalence for block algebras of quotient groups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s575", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s576", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s577", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s578", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s579", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s58", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s580", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s581", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s582", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s583", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s584", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s585", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s586", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s587", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s588", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s589", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s59", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s590", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s591", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s592", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s593", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s594", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s595", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s596", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s597", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s598", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s599", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s6", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s60", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s600", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s601", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s602", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s603", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s604", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "assumption", "scope": "section", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s605", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s606", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s607", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s608", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s609", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s61", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s610", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s611", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s612", "section": "Finite groups of Lie type and equivariant Morita equivalences > Jordan decomposition of weights", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s613", "section": "Reduction to quasi-isolated blocks", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s614", "section": "Reduction to quasi-isolated blocks", "what": "assumption", "scope": "section", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s615", "section": "Reduction to quasi-isolated blocks", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s616", "section": "Reduction to quasi-isolated blocks", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s617", "section": "Reduction to quasi-isolated blocks", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s618", "section": "Reduction to quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s619", "section": "Reduction to quasi-isolated blocks", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s62", "section": "Preliminaries > General notation", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s620", "section": "Reduction to quasi-isolated blocks", "what": "convention", "scope": "section", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s621", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s622", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "claim", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s623", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s624", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s625", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s626", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s627", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s628", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s629", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s63", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s630", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s631", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s632", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s633", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s634", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s635", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s636", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s637", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s638", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s639", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s64", "section": "Preliminaries > General notation", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s640", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s641", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s642", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s643", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s644", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s645", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s646", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s647", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s648", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s649", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s65", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s650", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s651", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s652", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s653", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s654", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s655", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s656", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s657", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s658", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s659", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s66", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s660", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s661", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s662", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s663", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s664", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s665", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s666", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s667", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s668", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s669", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s67", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s670", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s671", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s672", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s673", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s674", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s675", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s676", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s677", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "assumption", "scope": "from-here", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s678", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "assumption", "scope": "from-here", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s679", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s68", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s680", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s681", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s682", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s683", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s684", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s685", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s686", "section": "Reduction to quasi-isolated blocks > Going to Levi subgroups", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s687", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s688", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s689", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s69", "section": "Preliminaries > General notation", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s690", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s691", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s692", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s693", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s694", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s695", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s696", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s697", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s698", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s699", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s7", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s70", "section": "Preliminaries > General notation", "what": "definition", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s700", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s701", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s702", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s703", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s704", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s705", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s706", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s707", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s708", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s709", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "assumption", "scope": "from-here", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s71", "section": "Preliminaries > General notation", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s710", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s711", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s712", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s713", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s714", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s715", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s716", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s717", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s718", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s719", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s72", "section": "Preliminaries > General notation", "what": "convention", "scope": "from-here", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s720", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s721", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s722", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s723", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s724", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "assumption", "scope": "from-here", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s725", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s726", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s727", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s728", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s729", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s73", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s730", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s731", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s732", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s733", "section": "Reduction to quasi-isolated blocks > Consider quasi-isolated blocks", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s734", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s735", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s736", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s737", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s738", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s739", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s74", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s740", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s741", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s742", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s743", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s744", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s745", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s746", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s747", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s748", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s749", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s75", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s750", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s751", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s752", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s753", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s754", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s755", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s756", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s757", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s758", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s759", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s76", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s760", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s761", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s762", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s763", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s764", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s765", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s766", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s767", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s768", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s769", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s77", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s770", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s771", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s772", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s773", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s774", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s775", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s776", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s777", "section": "Reduction to quasi-isolated blocks > Jordan decomposition for the inductive BAW condition", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s78", "section": "Preliminaries > General notation", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s79", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s8", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s80", "section": "Preliminaries > General notation", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s81", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s82", "section": "Preliminaries > General notation", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s83", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s84", "section": "Preliminaries > General notation", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s85", "section": "Preliminaries > Modular representations", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s86", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s87", "section": "Preliminaries > Modular representations", "what": "assumption", "scope": "paper", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s88", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s89", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s9", "section": "Introduction", "what": "prose", "scope": "none", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s90", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s91", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s92", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s93", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s94", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s95", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s96", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s97", "section": "Preliminaries > Modular representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s98", "section": "Preliminaries > Modular representations", "what": "assumption", "scope": "local", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s99", "section": "Preliminaries > Modular representations", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s439", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s440", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s441", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "assumption", "scope": "from-here", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s442", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "definition", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s443", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "prose", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s444", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s433", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s434", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s435", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "notation", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s436", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "assumption", "scope": "local", "confidence": "low"}
+{"paper": "2103.00377", "sid": "s437", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "claim", "scope": "none", "confidence": "high"}
+{"paper": "2103.00377", "sid": "s438", "section": "Finite groups of Lie type and equivariant Morita equivalences > Finite groups of Lie type and representations", "what": "claim", "scope": "none", "confidence": "high"}

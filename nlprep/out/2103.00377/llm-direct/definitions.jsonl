@@ -1,0 +1,263 @@
+{"paper": "2103.00377", "type": "definition", "sid": "s10", "text": "If a finite non-abelian simple group MATH1 satisfies the inductive BAW condition, then we also say that MATH2 is BAW-good.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s100", "text": "Let MATH227 be an MATH228-subgroup of MATH229.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s101", "text": "We consider the Brauer functor (see, e.g., REF41) MATH230, which for a MATH231-module MATH232 is defined by MATH233.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s102", "text": "We also abbreviate MATH234 simply as MATH235 when no confusion can arise.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s103", "text": "Let MATH236 be a MATH237-module.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s104", "text": "Then MATH238 is called an MATH239-permutation module if for any MATH240-subgroup MATH241 of MATH242 the restriction MATH243 is a permutation MATH244-module, i.e., MATH245 is MATH246-free having a MATH247-basis MATH248 which is permuted by the action of elements of MATH249 on MATH250.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s106", "text": "Denote by MATH252-perm the full subcategory of MATH253-mod whose objects are the MATH254-permutation MATH255-modules.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s107", "text": "We denote by MATH256 the algebra morphism given by MATH257, where MATH258 for MATH259.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s109", "text": "A Brauer pair of MATH265 (with respect to MATH266) is a pair MATH267 such that MATH268 is an MATH269-subgroup of MATH270 and MATH271 is an MATH272-block of MATH273.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s110", "text": "For two Brauer pairs MATH274 and MATH275, we write MATH276 and say MATH277 is contained in MATH278 if and only if MATH279 and there is a primitive idempotent MATH280 satisfying that MATH281 and MATH282.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s112", "text": "Let MATH288 be a block of MATH289.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s113", "text": "A Brauer pair MATH290 is called a MATH291-Brauer pair if MATH292.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s118", "text": "Let MATH302 be a block of MATH303.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s119", "text": "Then the Brauer category MATH304 of MATH305 is the category whose objects are the MATH306-Brauer pairs and the set of morphisms from MATH307 to MATH308 consisting of all homomorphism MATH309 which are given by conjugation via some MATH310 such that MATH311.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s120", "text": "Let MATH312 be a maximal MATH313-Brauer pair.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s121", "text": "Denote by MATH314 the full subcategory of MATH315 with objects consisting of MATH316-Brauer pairs contained in MATH317.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s124", "text": "Let MATH322 be a Brauer pair of MATH323.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s125", "text": "We denote by MATH324 the stabilizer of MATH325 in MATH326.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s127", "text": "From this, MATH329 the unique block of MATH330 covering MATH331.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s128", "text": "Let MATH332 be a block of a finite group MATH333 and MATH334 be a maximal MATH335-Brauer pair.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s130", "text": "For any MATH342, we let MATH343 be the unique MATH344-Brauer pair.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s133", "text": "Define an equivalence relation on MATH349: MATH350 if and only if they are isomorphic in MATH351.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s134", "text": "Let MATH352 run over a complete set of representatives of the equivalence classes of MATH353, and let MATH354 run over the characters in MATH355 for MATH356.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s136", "text": "We denote by MATH359 the set of pairs MATH360, where MATH361 is a block of MATH362 such that MATH363.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s137", "text": "Let MATH364 be a MATH365-algebra, finitely generated and projective as a MATH366-module.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s138", "text": "Following REF48, we denote by MATH367 the category of bounded complexes of MATH368-mod, by MATH369 the homotopy category of MATH370, and by MATH371 the bounded derived category of MATH372-mod.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s139", "text": "For MATH373 there is a complex MATH374 such that MATH375 in MATH376 and MATH377 has no non-zero summand which is homotopy equivalent to MATH378.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s141", "text": "Denote by MATH381 the total Hom-complex, with degree MATH382 term MATH383.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s142", "text": "Let MATH384 be a MATH385-algebra, finitely generated and projective as a MATH386-module.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s143", "text": "Let MATH387 be a bounded complex of MATH388-MATH389-modules, finitely generated and projective as left MATH390-modules and as right MATH391-modules.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s144", "text": "We say that MATH392 induces a Rickard equivalence between the algebras MATH393 and MATH394 if the canonical map MATH395 is an isomorphism in MATH396 and the canonical map MATH397 is an isomorphism in MATH398.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s146", "text": "Let MATH401 be an MATH402-MATH403-module.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s148", "text": "Let MATH410 be a finite group and MATH411 an MATH412-subgroup of MATH413.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s149", "text": "Since MATH414 is an additive functor, it respects homotopy equivalences and thus extends to a functor MATH415.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s150", "text": "Let MATH416 be a finite group.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s151", "text": "We denote by MATH417 the opposite group to MATH418.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s152", "text": "Put MATH419.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s153", "text": "Let MATH420 be a subgroup of MATH421 and MATH422.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s154", "text": "We say MATH423 is splendid if MATH424 is a complex of MATH425-permutation modules whose indecomposable direct summands have a vertex contained in MATH426.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s155", "text": "Let MATH427 and MATH428 be central idempotents.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s156", "text": "If MATH429 is splendid and induces a Rickard equivalence between MATH430 and MATH431, then we say that MATH432 induces a splendid Rickard equivalence between MATH433 and MATH434.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s159", "text": "Then we call MATH439 a modular character triple (or character triple) if MATH440 is a Brauer (or ordinary) character.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s161", "text": "If MATH441 is an isomorphism of modular character triples, then MATH442 is a group isomorphism MATH443 and for every MATH444, MATH445 yields a bijection MATH446 with additional properties, where MATH447.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s165", "text": "For MATH450, MATH451 and MATH452, we define MATH453.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s167", "text": "The modular character triple isomorphism MATH454 is strong means MATH455 for every MATH456, all groups MATH457 with MATH458 and all MATH459.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s170", "text": "In this way, the isomorphism between these two (modular) character triples is determined by MATH464 and then we abbreviate MATH465 to MATH466.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s172", "text": "A projective representation MATH468 is said to be associated to MATH469 if the restriction MATH470 affords MATH471 and MATH472 and MATH473 for all MATH474 and MATH475.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s174", "text": "Let MATH476 and MATH477 be modular character triples with MATH478.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s175", "text": "We write MATH479 if", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s178", "text": "Then we say that MATH489 is given by MATH490.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s180", "text": "Let MATH491 be given by MATH492.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s182", "text": "We say that the MATH501 in Theorem REF59 is induced by MATH502.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s183", "text": "Let MATH503 be given by MATH504.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s184", "text": "Then following Definition 4.19 of REF60, we write MATH505 if", "confidence": "low"}
+{"paper": "2103.00377", "type": "definition", "sid": "s188", "text": "Then we say that MATH518 is given by MATH519.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s189", "text": "\"MATH520\" is called the block isomorphism between modular character triples.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s19", "text": "Let MATH7 be a simple group of Lie type with non-exceptional Schur multiplier defined over a field of characteristic MATH8 different from MATH9.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s190", "text": "Let MATH521.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s192", "text": "Denote by MATH527 the subgroup of MATH528 containing MATH529 with MATH530 in MATH531.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s195", "text": "Let MATH533 be given by MATH534 and let MATH535 be induced by MATH536 as in Theorem REF62.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s199", "text": "Let MATH547, MATH548 and MATH549 be such that MATH550.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s200", "text": "Let MATH551, MATH552, MATH553 and MATH554 be such that MATH555 and MATH556.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s206", "text": "Let MATH572 be a finite group and MATH573 a union of blocks of MATH574.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s210", "text": "Then we say that MATH581 is an iBAW-bijection for MATH582.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s212", "text": "Let MATH583 be finite groups such that for every prime MATH584 dividing MATH585 with MATH586, the Sylow MATH587-subgroups of MATH588 are abelian.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s213", "text": "Let MATH589 with MATH590.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s222", "text": "Let MATH608 be the union of blocks of MATH609 covering MATH610.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s227", "text": "If a prime MATH616 dividing MATH617, we let MATH618 be a subgroup of MATH619 such that MATH620 and MATH621 is a Sylow MATH622-subgroup of MATH623.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s231", "text": "Let MATH630, MATH631, MATH632, MATH633 such that MATH634.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s243", "text": "Let MATH658 be finite groups with MATH659 and MATH660 and MATH661.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s246", "text": "Let MATH667 be a projective representation associated to MATH668 and MATH669.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s25", "text": "Let MATH13 be a connected reductive algebraic group over an algebraic closure of the field MATH14 with MATH15 elements and MATH16 a Steinberg map.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s250", "text": "Let MATH674 be finite groups with MATH675 and MATH676 and MATH677.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s253", "text": "Let MATH683 be a projective representation associated to MATH684.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s254", "text": "We can define a projective representation MATH685 of MATH686, induced from the projective representation MATH687, similar as in REF72 for characteristic zero.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s255", "text": "Let MATH688 be representatives of the MATH689-cosets in MATH690 and define the maps MATH691 on MATH692 by: MATH693 if MATH694, while MATH695 otherwise.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s256", "text": "Then MATH696 is defined by MATH697.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s266", "text": "Let MATH712, MATH713 and MATH714 such that MATH715.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s27", "text": "Let MATH19 be a prime different from MATH20 and let MATH21 be a splitting MATH22-modular system for MATH23.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s276", "text": "Let MATH725 be finite groups such that MATH726 is an MATH727-group and MATH728 a normal MATH729-subgroup of MATH730 contained in MATH731.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s278", "text": "Let MATH736 be the (unique) block of MATH737 covering MATH738 and MATH739 be a defect group of MATH740.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s279", "text": "Let MATH741 be the Brauer correspondent of MATH742.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s28", "text": "For a semisimple MATH24-element MATH25, by a theorem of Broué-Michel REF20, we associate to the MATH26-conjugacy class containing MATH27 a central idempotent MATH28 of MATH29.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s280", "text": "Denote MATH743 and let MATH744 be the unique block of MATH745 covered by MATH746.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s281", "text": "Then by REF86, there is a natural bijection MATH747, which is called the Dade-Glauberman-Nagao (DGN) correspondence.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s282", "text": "Here, MATH748 denotes the set of MATH749-invariant irreducible characters in MATH750.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s283", "text": "Let MATH751.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s285", "text": "Let MATH754 be a weight of MATH755 and we set MATH756.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s286", "text": "Let MATH757 be a subgroup of MATH758 such that MATH759 and MATH760 is an MATH761-group.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s289", "text": "Note that MATH768 and denote by MATH769 the associated character in MATH770 which lifts to MATH771.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s291", "text": "Following Brough-Späth REF88, a weight MATH774 of MATH775 with MATH776 is said to cover MATH777.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s295", "text": "Let MATH782, MATH783, MATH784 be weights of MATH785, MATH786, MATH787 respectively.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s297", "text": "Let MATH794, MATH795 and let MATH796 be the unique block of MATH797 covering MATH798 and MATH799 the Brauer correspondent of MATH800.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s299", "text": "As above, MATH804 is the unique block of MATH805 covered by MATH806 and we denote MATH807.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s302", "text": "Let MATH820, MATH821 and let MATH822 be the unique block of MATH823 covering MATH824 and MATH825 the Brauer correspondent of MATH826.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s303", "text": "Let MATH827.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s306", "text": "Now let MATH836 and MATH837 be the unique block of MATH838 covering MATH839.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s308", "text": "Let MATH842 be the unique block of MATH843 covering MATH844.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s311", "text": "Let MATH850 be the Brauer correspondent of MATH851.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s313", "text": "Let MATH853, MATH854 be the unique blocks of MATH855, MATH856 dominated by MATH857, MATH858 respectively.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s319", "text": "Let MATH879.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s320", "text": "Then we denote by MATH880 the set of conjugacy classes of weights of MATH881 covering MATH882.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s321", "text": "Let MATH883 with abelian quotient MATH884, MATH885 and MATH886 such that MATH887 extends to its stabilizer in MATH888 and MATH889 covers MATH890.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s322", "text": "Let MATH891 and MATH892 be the DGN-correspondent.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s334", "text": "(b) Let MATH926 be an intermediate subgroup such that for every prime MATH927 dividing MATH928 with MATH929 the Sylow MATH930-subgroups of MATH931 are abelian.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s338", "text": "Let MATH951 be the union of blocks of MATH952 covering the blocks in MATH953.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s340", "text": "Let MATH956 be an intermediate subgroup such that for every prime MATH957 dividing MATH958 with MATH959 the Sylow MATH960-subgroups of MATH961 are abelian.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s344", "text": "Then for every MATH972, we consider MATH973.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s350", "text": "For (b), thanks to Lemma REF101 and Theorem REF102, we transfer to ordinary characters: let MATH981 with MATH982.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s352", "text": "We note that MATH987.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s354", "text": "Let MATH989, MATH990 such that MATH991 and MATH992.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s359", "text": "For every MATH1005 and MATH1006, we denote by MATH1007 an isomorphism of the modular character triples MATH1008 and MATH1009 defined by the block isomorphism MATH1010.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s362", "text": "For MATH1018, let MATH1019 and MATH1020 such that MATH1021.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s363", "text": "Let MATH1022 and MATH1023 be another pair of Brauer characters such that MATH1024.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s368", "text": "So the Brauer character MATH1035 is well-defined and independent of the choice of MATH1036.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s370", "text": "Let MATH1038 be a fixed complete set of representatives of MATH1039-orbits in MATH1040.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s371", "text": "Then by the above paragraph, for every MATH1041 and MATH1042, we can define a map MATH1043.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s380", "text": "Let MATH1066 be a finite non-abelian simple group, MATH1067 a prime dividing MATH1068, MATH1069 the universal MATH1070-covering group of MATH1071, and MATH1072 an MATH1073-block of MATH1074.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s381", "text": "By REF111, MATH1075 is BAW-good if for MATH1076,", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s382", "text": "there exists a MATH1077-equivariant bijection MATH1078, and", "confidence": "low"}
+{"paper": "2103.00377", "type": "definition", "sid": "s384", "text": "We say the simple group MATH1087 is BAW-good (for the prime MATH1088) if every MATH1089-block of MATH1090 is BAW-good.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s388", "text": "For a finite group MATH1093, we dentoe by MATH1094 the set consisting of blocks of MATH1095.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s389", "text": "Let MATH1096 be a finite non-abelian simple group and MATH1097 a prime dividing MATH1098.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s397", "text": "(iii) Let MATH1121 be the union of MATH1122-blocks of MATH1123 covering the blocks in MATH1124.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s398", "text": "There exists an MATH1125-equivariant bijection MATH1126 such that", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s413", "text": "Let MATH1158 be a quasi-projective algebraic variety over MATH1159 and let MATH1160 be a finite group acting on MATH1161.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s414", "text": "Then there is an object MATH1162 of MATH1163 which is unique up to isomorphism as in REF119.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s415", "text": "Denote by MATH1164 the image of MATH1165 in MATH1166 (the global section complex).", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s416", "text": "Moreover, we denote by MATH1167-mod the MATH1168-th cohomology module of the complex MATH1169.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s418", "text": "We write MATH1172.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s423", "text": "Denote by MATH1182 the connected component of MATH1183 containing the identity.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s424", "text": "A torus of MATH1184 is a torus of MATH1185.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s425", "text": "A closed subgroup MATH1186 of MATH1187 is called a parabolic subgroup if the variety MATH1188 is complete.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s429", "text": "Let MATH1198 be its unique maximal connected unipotent normal subgroup and we call MATH1199 the unipotent radical of MATH1200.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s430", "text": "The Levi complement of MATH1201 with respect to MATH1202 is a subgroup MATH1203 such that MATH1204.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s433", "text": "Let MATH1209 be a finite solvable MATH1210-subgroup of MATH1211.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s435", "text": "Let MATH1213 be a parabolic subgroup of MATH1214 with Levi decomposition MATH1215.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s439", "text": "Let MATH1228 be a Steinberg map, a power of which is a Frobenius endomorphism defining an MATH1229-structure on MATH1230, where MATH1231 is a power of MATH1232.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s440", "text": "Let MATH1233 be a parabolic subgroup of MATH1234 with unipotent radical MATH1235 and MATH1236-stable Levi complement MATH1237.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s442", "text": "The Deligne-Lusztig varieties were introduced in REF125 and we recall the definition as follows MATH1240.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s444", "text": "Let MATH1244 be a bijection morphism of algebraic groups with commutes with the action of MATH1245, i.e., MATH1246.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s451", "text": "Let MATH1260 be Langlands dual to MATH1261 and we also dentoe MATH1262 by MATH1263 in the following.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s452", "text": "Let MATH1264 be a semisimple MATH1265-element of MATH1266.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s454", "text": "If MATH1271 is a block idempotent of MATH1272, then we say the block MATH1273 is in MATH1274.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s456", "text": "Let MATH1279 be the MATH1280-stable Levi subgroup of MATH1281 dual to MATH1282.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s461", "text": "Let MATH1294 be a block idempotent of MATH1295 and MATH1296 the block idempotent corresponding to MATH1297 under the Morita equivalence between MATH1298 and MATH1299 given in Theorem REF131.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s463", "text": "Let MATH1300 be a MATH1301-Brauer pair.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s471", "text": "From this, we can define MATH1330 by setting MATH1331 to be the unique MATH1332-Brauer pair of MATH1333 such that MATH1334 induces a Morita equivalence between MATH1335 and MATH1336.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s476", "text": "We recall the equivalence relations (which are denoted by \"MATH1355\") on the sets MATH1356 and MATH1357 as in Remark REF137.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s478", "text": "We denote by MATH1364 the union of the MATH1365, where MATH1366 runs through the blocks of MATH1367 in MATH1368.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s479", "text": "We denote by MATH1369 the bijection from MATH1370 to MATH1371 induced by the bimodule MATH1372 as in Theorem REF138.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s480", "text": "Let MATH1373 be another connected reductive group defined over MATH1374, with Steinberg map denoted by MATH1375.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s482", "text": "Recall that MATH1378 is a regular embedding if MATH1379 is a closed subgroup of MATH1380, MATH1381 is an isomorphism of MATH1382 with MATH1383, MATH1384 is connected, and MATH1385 and MATH1386 have the same derived subgroup.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s483", "text": "In this way, we also denote MATH1387 by MATH1388.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s484", "text": "A regular embedding MATH1389 induces a surjection MATH1390 (see for example REF139).", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s485", "text": "Let MATH1391 be a semisimple MATH1392-element of MATH1393 and MATH1394 a block of MATH1395 in MATH1396.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s488", "text": "Let MATH1407 be a semisimple MATH1408-element of MATH1409 and MATH1410.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s493", "text": "We recall that an element MATH1420 in MATH1421 is called quasi-isolated if the centralizer MATH1422 is not contained in a proper Levi subgroup of MATH1423.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s494", "text": "Following Definition 3.1 of REF142, we say that an element MATH1424 is strictly quasi-isolated if MATH1425 is not contained in a proper Levi subgroup of MATH1426.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s495", "text": "An MATH1427-block of MATH1428 is called a quasi-isolated block (resp. strictly quasi-isolated) if it is in some quasi-isolated (resp. strictly quasi-isolated) semisimple MATH1429-element.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s496", "text": "Let MATH1430 be a semisimple MATH1431-element such that MATH1432 is contained in some MATH1433-stable Levi subgroup MATH1434 of MATH1435.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s50", "text": "Let MATH50 be a finite group.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s500", "text": "Let MATH1453 be a MATH1454-Brauer pair of MATH1455 and MATH1456.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s502", "text": "Let MATH1460.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s513", "text": "For a block MATH1490 of MATH1491 with MATH1492, we let MATH1493 be a block of MATH1494 such that MATH1495.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s514", "text": "Let MATH1496 and MATH1497.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s519", "text": "Let MATH1517.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s52", "text": "We denote the restriction and induction by MATH54 and MATH55 respectively.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s522", "text": "Let MATH1528 and MATH1529.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s526", "text": "Let MATH1535 be a common normal MATH1536-subgroup of finite groups MATH1537 and MATH1538, and let MATH1539, MATH1540 be central idempotents of MATH1541, MATH1542 respectively.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s527", "text": "Let MATH1543 be an MATH1544-subgroup of MATH1545 such that MATH1546 and MATH1547.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s529", "text": "Let MATH1553, MATH1554 and let MATH1555 and MATH1556 be the images of MATH1557 and MATH1558 through the canonical morphisms MATH1559 and MATH1560, and MATH1561.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s534", "text": "Write MATH1571 and MATH1572.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s535", "text": "Let MATH1573.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s538", "text": "Let MATH1577.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s539", "text": "Denote MATH1578 and MATH1579.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s54", "text": "If MATH59 (resp. MATH60), then we denote by MATH61 (resp. MATH62) the set of possibly reducible (Brauer) characters MATH63 of MATH64 such that MATH65 is a multiple of MATH66.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s541", "text": "First let MATH1584.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s55", "text": "If MATH67, we denote by MATH68 the block of MATH69 containing MATH70.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s550", "text": "Now we let MATH1601.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s556", "text": "Let MATH1617 be the MATH1618-rank of MATH1619 for MATH1620.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s56", "text": "Sometimes we also write MATH71 as MATH72 to indicate the group MATH73.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s57", "text": "For MATH74, we denote by MATH75 its restriction to the MATH76-regular elements of MATH77.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s575", "text": "Let MATH1674 and MATH1675.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s578", "text": "Let MATH1678, where MATH1679 and MATH1680.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s579", "text": "Then MATH1681.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s58", "text": "As usual, the cardinality of a set, or the order of a finite group, MATH78, is denoted by MATH79.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s584", "text": "We write MATH1690 where MATH1691.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s587", "text": "Denote by MATH1695 the bijection from MATH1696 to MATH1697 induced by the bimodule MATH1698 as in Theorem REF166.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s59", "text": "If a group MATH80 acts on a finite set MATH81, we denote by MATH82 the stabilizer of MATH83 in MATH84, analogously we denote by MATH85 the setwise stabilizer of MATH86.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s598", "text": "Let MATH1721 and MATH1722.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s60", "text": "If MATH87 acts on a finite group MATH88 by automorphisms, then MATH89 acts on MATH90 naturally, where MATH91 for every MATH92, MATH93 and MATH94.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s603", "text": "Let MATH1727, MATH1728.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s605", "text": "Let MATH1732.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s61", "text": "If MATH95 and MATH96, we denote by MATH97 the stabilizer of MATH98 in MATH99.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s621", "text": "We abbreviate MATH1789, MATH1790, MATH1791, MATH1792 to MATH1793, MATH1794, MATH1795, MATH1796 respectively.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s625", "text": "We denote by MATH1803 the union of the MATH1804, where MATH1805 runs through the blocks of MATH1806 in MATH1807.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s63", "text": "We also write MATH102 for MATH103.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s637", "text": "Let MATH1842 be the group defined in REF191.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s640", "text": "This is entirely analogous with the arguments in § 2.2-§ 2.5 of REF195, which means for Condition REF194 (ii)-(iv), we may let MATH1847.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s65", "text": "In addition, MATH106 denotes the subset of MATH107 consisting of the elements of MATH108-order so that MATH109 and MATH110 are isomorphic.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s652", "text": "We define MATH1884 to be the bijection which makes the following diagram commutative: MATH1885", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s657", "text": "Let MATH1895 be a block of MATH1896 in MATH1897.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s659", "text": "Here, MATH1907 denotes the surjection induced by MATH1908.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s66", "text": "For a finite group MATH111, we let MATH112 denote the set of all irreducible MATH113-defect zero characters of MATH114.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s662", "text": "Thus similarly as in the above paragraph, we can obtain a blockwise bijection MATH1918 which is MATH1919-equivariant by Lemma REF211 (ii) and REF213.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s67", "text": "Set MATH115 for MATH116 and MATH117.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s671", "text": "Let MATH1935, where MATH1936 is as in the above paragraph.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s68", "text": "In addition, if MATH118 and MATH119, then we set MATH120.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s681", "text": "They called this property the MATH1961 condition.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s687", "text": "We consider the class MATH1974 of pairs MATH1975 consisting of a simple algebraic group MATH1976 of simply connected type over MATH1977 with Steinberg map MATH1978 such that MATH1979 is an abstract simple group and the Dynkin diagram of MATH1980 is isomorphic to a subgraph of the Dynkin diagram of MATH1981.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s69", "text": "A weight of a finite group MATH121 is a pair MATH122, where MATH123 is an MATH124-subgroup of MATH125 and MATH126.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s692", "text": "Recall that a semisimple element MATH1992 is strictly quasi-isolated means MATH1993 is not contained in a proper Levi subgroup of MATH1994.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s694", "text": "Let MATH1997 be a strictly quasi-isolated block of MATH1998.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s699", "text": "Following the notation in the proof of REF247, we let MATH2006 be a partition with MATH2007, such that MATH2008, where MATH2009 and MATH2010 is a fixed element in MATH2011 for every MATH2012.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s70", "text": "Note that MATH127 is necessarily a radical subgroup of MATH128, i.e. MATH129.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s703", "text": "Denote MATH2018 for MATH2019.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s704", "text": "Let MATH2020 be a semisimple MATH2021-element such that MATH2022 is in MATH2023.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s706", "text": "Write MATH2025 with MATH2026 and then MATH2027.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s71", "text": "We also call MATH130 a weight character.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s710", "text": "Let MATH2041, where MATH2042 and MATH2043.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s718", "text": "We denote MATH2067.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s719", "text": "Define the map MATH2068 by MATH2069, where MATH2070.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s721", "text": "Let MATH2072 be the partition such that MATH2073 if and only if MATH2074 and there exists a bijective morphism MATH2075 commuting with the action of MATH2076 such that MATH2077.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s722", "text": "For each MATH2078 we fix a representative MATH2079.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s723", "text": "Denote MATH2080.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s725", "text": "Therefore, MATH2083, where MATH2084 is the symmetric groups on MATH2085 elements.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s727", "text": "Let MATH2088.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s728", "text": "For MATH2089, we define a partition MATH2090 such that for MATH2091, we have MATH2092 if and only if MATH2093.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s729", "text": "For each pair MATH2094 we fix a representative MATH2095.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s73", "text": "Let MATH133 be the set of all the weight of MATH134.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s735", "text": "Let MATH2101 be a simple algebraic group of simply connected type with a Steinberg map MATH2102 such that MATH2103 is simple and MATH2104 is its universal covering.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s736", "text": "Let MATH2105 be a prime not dividing MATH2106.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s738", "text": "Let MATH2111 be a block of MATH2112 in a semisimple MATH2113-element MATH2114 of MATH2115.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s74", "text": "The group MATH135 acts by conjugation on MATH136 by MATH137 for MATH138 and MATH139.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s741", "text": "Let MATH2117 be a minimal Levi subgroup of MATH2118 containing MATH2119, we know that MATH2120 is a strictly quasi-isolated element of MATH2121.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s743", "text": "Let MATH2122 be a block of MATH2123 in MATH2124 and MATH2125 be a block of MATH2126 covered by MATH2127.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s744", "text": "Let MATH2128 be a semisimple MATH2129-element of MATH2130 such that MATH2131 is in MATH2132.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s75", "text": "We denote by MATH140 the set of all MATH141-conjugacy classes of weights of MATH142.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s76", "text": "For a weight MATH143 of MATH144, denote by MATH145 the MATH146-conjugacy class containing MATH147.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s763", "text": "Let MATH2174 (with odd MATH2175) be a simple group and MATH2176.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s77", "text": "Sometimes we also write MATH148 simply as MATH149 when no confusion can arise.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s771", "text": "Besides groups of types MATH2183 and MATH2184 (cf. REF287), and the Suzuki and Ree groups (cf. REF288), so far the inductive BAW condition has been checked for various cases on unipotent blocks: Let MATH2185 be as follows with MATH2186, then every unipotent MATH2187-block of MATH2188 is BAW-good for:", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s772", "text": "MATH2189, MATH2190 (cf. REF289), or MATH2191 (cf. REF290),", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s773", "text": "MATH2192 (with MATH2193), MATH2194 (with MATH2195) or MATH2196 (with MATH2197) and both MATH2198 and MATH2199 are odd (cf. REF291),", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s774", "text": "MATH2200 (with MATH2201) and MATH2202 (cf. REF292).", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s79", "text": "Let MATH150 be an MATH151-block of MATH152, and MATH153 a weight of MATH154.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s80", "text": "We say MATH155 is a MATH156-weight of MATH157 if MATH158.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s81", "text": "We denote the set of MATH159-weights of MATH160 by MATH161 and the set of conjugacy classes of MATH162-weights of MATH163 by MATH164.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s83", "text": "Let MATH166 and MATH167 a union of MATH168-orbits of blocks of MATH169.", "confidence": "low"}
+{"paper": "2103.00377", "type": "notation", "sid": "s84", "text": "We denote by MATH170 the irreducible Brauer characters of MATH171 in the blocks of MATH172 covering the blocks in MATH173, and by MATH174 the set of conjugacy classes of weights of MATH175 belonging to the blocks of MATH176 covering the blocks in MATH177.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s86", "text": "Let MATH178 be an MATH179-modular system, where MATH180 is a complete discrete valuation ring with a residue field MATH181 of characteristic MATH182 and a quotient field MATH183 of characteristic zero.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s88", "text": "We will use MATH189 to interchangeably denote MATH190 or MATH191.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s89", "text": "Let MATH192 be a MATH193-algebra which is finitely generated and projective as a MATH194-module.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s90", "text": "Denote by MATH195 its opposite algebra.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s91", "text": "We write MATH196-mod for the category of left A-modules that are finitely generated as MATH197-modules.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s92", "text": "Let MATH198 be a finite group.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s93", "text": "MATH199 denotes the group algebra.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s94", "text": "Let MATH200, MATH201 and MATH202 a left (resp. right) MATH203-module.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s95", "text": "Then we denote by MATH204 (resp. MATH205) the left (resp. right) MATH206-module, which coincides with MATH207 as MATH208-modules and the action of MATH209 given by MATH210 (resp. by MATH211).", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s96", "text": "Let MATH212 be a subgroup of MATH213.", "confidence": "high"}
+{"paper": "2103.00377", "type": "notation", "sid": "s97", "text": "For a MATH214-module MATH215, we denote by MATH216 the subset of MATH217-fixed points in MATH218.", "confidence": "high"}
+{"paper": "2103.00377", "type": "definition", "sid": "s99", "text": "We recall that the relative trace map MATH221 is defined by MATH222 for MATH223, where MATH224 denotes a complete set of representatives for the MATH225-cosets in MATH226.", "confidence": "high"}
