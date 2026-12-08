@@ -101,7 +101,8 @@ TERM_STOP = re.compile(r"\b(?:the|a|an|this|that|these|those|of|for|with|and|or|
 
 KINDS = ("ref", "convention", "context", "restates", "symbol", "anaphora",
          "position", "handnum", "assume-label", "in-section", "proof-notation",
-         "symbol-near", "table", "external", "section-ref", "title", "term", "setting")
+         "symbol-near", "table", "external", "section-ref", "title", "term", "setting",
+         "proof-ref")
 
 
 def load_jsonl(path):
@@ -410,6 +411,44 @@ def main(argv=None):
             dst = label_node.get(norm_label(target))
             if dst and dst != node:
                 edge(node, dst, "ref", {"ref": m.group(0), "label": target})
+
+    # fold the refs inside a proof back to the proposition it proves, so the
+    # dependency is a prop -> prop candidate (FL->NL alignment wants that).
+    prop_by_label = {p["id"]: "prop:" + p["id"] for p in props}
+    proved = {}
+    for node in order:
+        if nodes[node]["origin"] != "proof":
+            continue
+        section = nodes[node]["section"] or ""
+        m = re.search(
+            r"proofs? of (?:theorems?|lemmas?|propositions?|corollaries?)\s+"
+            r"((?:th|le|prop|cor)[\w.]+)"
+            r"(?:\s+and\s+((?:th|le|prop|cor)[\w.]+))?",
+            section, re.I)
+        owners = []
+        if m:
+            for label in (m.group(1).lower(), (m.group(2) or "").lower()):
+                if label in prop_by_label:
+                    owners.append(prop_by_label[label])
+        if not owners and nodes[node]["sids"]:
+            first = nodes[node]["sids"][0]
+            m2 = re.match(r"s(\d+)$", first)
+            if m2:
+                want = "s%d" % (int(m2.group(1)) - 1)
+                for p in props:
+                    sids = [x["sid"] for x in p.get("sentences") or []]
+                    for it in p.get("items") or []:
+                        sids.extend(it.get("sids") or [])
+                    if sids and sids[-1] == want:
+                        owners.append("prop:" + p["id"])
+        if owners:
+            proved[node] = owners
+    for node, owners in proved.items():
+        for e in list(edges):
+            if e["from"] == node and e["kind"] == "ref":
+                for owner in owners:
+                    edge(owner, e["to"], "proof-ref",
+                         {"proof": node, "ref": (e.get("evidence") or {}).get("ref")})
 
     # definitions/notation: a term or symbol is defined once and used everywhere,
     # so it is a table entry, not a pairwise edge (EDGE-SURVEY 2.4).
