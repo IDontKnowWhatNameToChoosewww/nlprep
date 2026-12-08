@@ -1,0 +1,14 @@
+{"paper": "2205.12921", "prop": "conjecture", "decls": ["Prop"], "line": null}
+{"paper": "2205.12921", "prop": "main", "decls": [], "line": null}
+{"paper": "2205.12921", "prop": "m2", "decls": [], "line": null}
+{"paper": "2205.12921", "prop": "M", "decls": ["ProductSumHindman"], "line": null}
+{"paper": "2205.12921", "prop": "pos", "decls": ["Nonempty"], "line": null}
+{"paper": "2205.12921", "prop": "balanced pos", "decls": ["Nonempty"], "line": null}
+{"paper": "2205.12921", "prop": "thm:local", "decls": [], "line": null}
+{"paper": "2205.12921", "prop": "mi", "decls": [], "line": null}
+{"paper": "2205.12921", "prop": "definition#26", "decls": [], "line": null}
+{"paper": "2205.12921", "prop": "lem:ps", "decls": [], "line": null}
+{"paper": "2205.12921", "prop": "thm:poly", "decls": [], "line": null}
+{"paper": "2205.12921", "prop": "pos+", "decls": [], "line": null}
+{"paper": "2205.12921", "prop": "pos++", "decls": [], "line": null}
+{"paper": "2205.12921", "prop": "central pos", "decls": [], "line": null}

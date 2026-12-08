@@ -1,0 +1,17 @@
+{"paper": "2304.12839", "prop": "An+BCD", "decls": ["mul_integral_norm_sq_mgradient_le_of_gaussCurvature_eq_innerSupportFun", "eq_unitBall_of_gaussCurvature_eq_innerSupportFun"], "line": 77}
+{"paper": "2304.12839", "prop": "Calabi", "decls": ["isEllipsoid_of_gaussCurvature_eq_innerSupportFun_pow", "isOriginEllipsoid_of_gaussCurvature_eq_innerSupportFun_pow"], "line": 83}
+{"paper": "2304.12839", "prop": "gen of Saroglou", "decls": ["eq_closedBall_of_mul_gaussCurvature_eq_pow"], "line": 89}
+{"paper": "2304.12839", "prop": "corollary#11", "decls": ["eq_closedBall_of_exp_mul_gaussCurvature_eq_one"], "line": 95}
+{"paper": "2304.12839", "prop": "corollary#18", "decls": ["eq_closedBall_of_rpow_mul_gaussCurvature_eq"], "line": 108}
+{"paper": "2304.12839", "prop": "sigma k soliton", "decls": ["eq_closedBall_of_mul_principalRadiiSymm_eq", "sigma_k_soliton_zero_counterexample"], "line": 115}
+{"paper": "2304.12839", "prop": "local Vk ineq", "decls": ["principalRadiiSymm_weighted_poincare_le", "_eq_iff", "ellipsoidOfPosDef_weighted_poincare_eq"], "line": 178}
+{"paper": "2304.12839", "prop": "magic inequality", "decls": ["mul_integral_norm_sq_gradient_principalRadiiSymm_le", "mul_integral_norm_sq_gradient_coneVolume_k_le", "mul_integral_norm_sq_gradient_coneVolume_le", "integral_sub_mul_laplaceBeltrami_le", "forall_exists_inner_gradient_eq_of_affine_eq_zero"], "line": 203}
+{"paper": "2304.12839", "prop": "thm:BCD", "decls": ["integral_rpow_innerSupportFun_smul_gradient_eq", "mul_integral_norm_sq_mgradient_le_of_gaussCurvature_eq_rpow", "integral_norm_sq_sub_avg_le_of_gaussCurvature_eq_rpow", "eq_closedBall_of_gaussCurvature_eq_rpow", "eq_unitBall_of_gaussCurvature_eq_rpow"], "line": 289}
+{"paper": "2304.12839", "type": "edge", "from": "An+BCD", "to": "magic inequality", "via": "mul_integral_norm_sq_mgradient_le_of_gaussCurvature_eq_innerSupportFun"}
+{"paper": "2304.12839", "type": "edge", "from": "Calabi", "to": "magic inequality", "via": "isEllipsoid_of_gaussCurvature_eq_innerSupportFun_pow"}
+{"paper": "2304.12839", "type": "edge", "from": "Calabi", "to": "thm:BCD", "via": "isEllipsoid_of_gaussCurvature_eq_innerSupportFun_pow"}
+{"paper": "2304.12839", "type": "edge", "from": "gen of Saroglou", "to": "magic inequality", "via": "eq_closedBall_of_mul_gaussCurvature_eq_pow"}
+{"paper": "2304.12839", "type": "edge", "from": "corollary#11", "to": "gen of Saroglou", "via": "eq_closedBall_of_exp_mul_gaussCurvature_eq_one"}
+{"paper": "2304.12839", "type": "edge", "from": "corollary#18", "to": "gen of Saroglou", "via": "eq_closedBall_of_rpow_mul_gaussCurvature_eq"}
+{"paper": "2304.12839", "type": "edge", "from": "sigma k soliton", "to": "magic inequality", "via": "eq_closedBall_of_mul_principalRadiiSymm_eq"}
+{"paper": "2304.12839", "type": "edge", "from": "thm:BCD", "to": "magic inequality", "via": "mul_integral_norm_sq_mgradient_le_of_gaussCurvature_eq_rpow"}

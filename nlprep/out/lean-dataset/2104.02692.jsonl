@@ -1,0 +1,15 @@
+{"paper": "2104.02692", "prop": "theorem#8", "decls": ["nathanson_liminf_and_limsup_bounds", "le_liminf_log_restrictedCount_div_sqrt", "limsup_log_restrictedCount_div_sqrt_le"], "line": 220}
+{"paper": "2104.02692", "prop": "theoupper", "decls": ["exact_limit_theorem_upperDensity", "limsup_log_restrictedCount_upperExtremalSet_le", "le_limsup_log_restrictedCount_of_upperNaturalDensity", "exists_upperDensity_limsup_lt_one"], "line": 238}
+{"paper": "2104.02692", "prop": "theolower", "decls": ["exact_limit_theorem_lowerDensity", "exists_set_lowerDensity_liminf_ge", "exists_err_liminf_log_restrictedCount_le_of_lowerDensity", "exists_lowerDensity_liminf_gt", "exists_lowerDensity_liminf_gt_one"], "line": 252}
+{"paper": "2104.02692", "prop": "Lemma - main lemma liminf lower bound", "decls": ["exists_le_log_restrictedCount_insert_one_Icc"], "line": 285}
+{"paper": "2104.02692", "prop": "Claim - trivial bound", "decls": ["restrictedCount_le_pow_ncard"], "line": 363}
+{"paper": "2104.02692", "prop": "Lemma - estimation for p_k", "decls": ["choose_le_factorial_mul_exactPartsCount", "factorial_mul_exactPartsCount_le_choose"], "line": 378}
+{"paper": "2104.02692", "prop": "Lemma - at most k parts", "decls": ["restrictedCount_Icc_one_eq_exactPartsCount"], "line": 392}
+{"paper": "2104.02692", "prop": "Lemma - the first part is always the best", "decls": ["restrictedCount_le_restrictedCount_Icc_ncard"], "line": 403}
+{"paper": "2104.02692", "prop": "Theorem - szekeres", "decls": ["exists_log_restrictedCount_Icc_sqrt_bounds_uniform", "exists_log_restrictedCount_Icc_sqrt_bounds"], "line": 420}
+{"paper": "2104.02692", "prop": "Theorem - France", "decls": ["exists_le_log_restrictedCount_Icc_ceil_sqrt_floor_mul", "exists_log_restrictedCount_Icc_ceil_sqrt_sandwich"], "line": 451}
+{"paper": "2104.02692", "prop": "Lemma - main lemma upper bound on liminf", "decls": ["exists_log_restrictedCount_mul_ncard_le_uniform", "exists_restrictedCount_le_exp_of_ncard_eq"], "line": 616}
+{"paper": "2104.02692", "prop": "Lemma - pigeonhole principle", "decls": ["pigeonhole_counterexample_card_one", "pigeonhole_counterexample_vanishing_density", "exists_restrictedCount_pigeonhole_lower_bound", "exists_tendsto_zero_pigeonhole_lower_bound"], "line": 677}
+{"paper": "2104.02692", "prop": "Main lemma", "decls": ["restrictedCount_tail_Icc_le_exp"], "line": 707}
+{"paper": "2104.02692", "type": "edge", "from": "theoupper", "to": "Lemma - pigeonhole principle", "via": "le_limsup_log_restrictedCount_of_upperNaturalDensity"}
+{"paper": "2104.02692", "type": "edge", "from": "Lemma - main lemma upper bound on liminf", "to": "Theorem - szekeres", "via": "exists_log_restrictedCount_mul_ncard_le_uniform"}
