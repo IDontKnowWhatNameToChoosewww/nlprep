@@ -1,20 +1,15 @@
 {"paper": "2206.07804", "prop": "thm:well", "decls": ["coxeterGroup_isBiautomatic"], "line": null}
-{"paper": "2206.07804", "prop": "definition#31", "decls": ["uniformBuildingLattice_isBiautomatic"], "line": null}
+{"paper": "2206.07804", "prop": "cor:part2", "decls": ["uniformBuildingLattice_isBiautomatic"], "line": null}
 {"paper": "2206.07804", "prop": "lem:key", "decls": ["key_lemma"], "line": null}
-{"paper": "2206.07804", "prop": "prop:bound", "decls": ["exists_isGreatest_voraciousCandidates"], "line": null}
-{"paper": "2206.07804", "prop": "thm:parallel", "decls": ["parallel_wall_theorem"], "line": null}
+{"paper": "2206.07804", "prop": "thm:parallel", "decls": ["exists_isGreatest_voraciousCandidates"], "line": null}
 {"paper": "2206.07804", "prop": "lem:bound", "decls": ["exists_rightWeakLE_dist_le_wallSeparatesVertices"], "line": null}
-{"paper": "2206.07804", "prop": "lem:part2", "decls": ["exists_bound_length_voraciousProjection_inv_mul"], "line": null}
-{"paper": "2206.07804", "prop": "cor:part2", "decls": ["voraciousProjection_rightWeakLE_of_between"], "line": null}
-{"paper": "2206.07804", "prop": "lem:part3", "decls": ["voraciousLanguage_right_fellow_traveller"], "line": null}
-{"paper": "2206.07804", "prop": "prop:regular", "decls": ["voraciousLanguage_left_fellow_traveller"], "line": null}
-{"paper": "2206.07804", "prop": "def:reg", "decls": ["accepts_voraciousWordFSA", "isRegular_voraciousLanguage"], "line": null}
+{"paper": "2206.07804", "prop": "prop:bound", "decls": ["exists_bound_length_voraciousProjection_inv_mul"], "line": null}
+{"paper": "2206.07804", "prop": "lem:part2", "decls": ["voraciousProjection_rightWeakLE_of_between"], "line": null}
+{"paper": "2206.07804", "prop": "lem:part3", "decls": ["voraciousLanguage_left_fellow_traveller"], "line": null}
+{"paper": "2206.07804", "prop": "prop:regular", "decls": ["accepts_voraciousWordFSA", "isRegular_voraciousLanguage"], "line": null}
 {"paper": "2206.07804", "type": "edge", "from": "thm:well", "to": "lem:part3", "via": "coxeterGroup_isBiautomatic"}
 {"paper": "2206.07804", "type": "edge", "from": "thm:well", "to": "prop:regular", "via": "coxeterGroup_isBiautomatic"}
-{"paper": "2206.07804", "type": "edge", "from": "thm:well", "to": "def:reg", "via": "coxeterGroup_isBiautomatic"}
-{"paper": "2206.07804", "type": "edge", "from": "definition#31", "to": "lem:part3", "via": "uniformBuildingLattice_isBiautomatic"}
-{"paper": "2206.07804", "type": "edge", "from": "definition#31", "to": "prop:regular", "via": "uniformBuildingLattice_isBiautomatic"}
-{"paper": "2206.07804", "type": "edge", "from": "definition#31", "to": "def:reg", "via": "uniformBuildingLattice_isBiautomatic"}
-{"paper": "2206.07804", "type": "edge", "from": "lem:part2", "to": "lem:bound", "via": "exists_bound_length_voraciousProjection_inv_mul"}
-{"paper": "2206.07804", "type": "edge", "from": "lem:part3", "to": "lem:part2", "via": "voraciousLanguage_right_fellow_traveller"}
-{"paper": "2206.07804", "type": "edge", "from": "prop:regular", "to": "lem:part2", "via": "voraciousLanguage_left_fellow_traveller"}
+{"paper": "2206.07804", "type": "edge", "from": "cor:part2", "to": "lem:part3", "via": "uniformBuildingLattice_isBiautomatic"}
+{"paper": "2206.07804", "type": "edge", "from": "cor:part2", "to": "prop:regular", "via": "uniformBuildingLattice_isBiautomatic"}
+{"paper": "2206.07804", "type": "edge", "from": "prop:bound", "to": "lem:bound", "via": "exists_bound_length_voraciousProjection_inv_mul"}
+{"paper": "2206.07804", "type": "edge", "from": "lem:part3", "to": "prop:bound", "via": "voraciousLanguage_left_fellow_traveller"}

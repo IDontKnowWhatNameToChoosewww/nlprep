@@ -37,6 +37,24 @@ def parse_table(pid):
 
 LINE = re.compile(r"(?:l\.|L|line(?:s)?)\s*(\d+)")
 
+ENV_CANON = {
+    "theorem": "theorem", "theor": "theorem", "thm": "theorem",
+    "lemma": "lemma", "lem": "lemma",
+    "corollary": "corollary", "cor": "corollary",
+    "proposition": "proposition", "prop": "proposition",
+    "claim": "claim", "conjecture": "conjecture",
+    "definition": "definition",
+}
+ROW_ENV = re.compile(
+    r"(theorem|theor|lemma|lem|corollary|cor|proposition|prop|claim|"
+    r"conjecture|definition)", re.I)
+
+
+def row_env(src):
+    m = ROW_ENV.search(src)
+    return ENV_CANON.get(m.group(1).lower()) if m else None
+
+
 def paper_envs(pid):
     d = os.path.join(PAPERS, pid)
     texs = [f for f in os.listdir(d) if f.endswith(".tex")]
@@ -117,12 +135,19 @@ for pid in IDS:
                     if p["id"] == label:
                         prop = p
                         break
-        pairs.append({"line": line, "decls": decls, "prop": prop})
-    # order fallback for unmatched
+        pairs.append({"line": line, "decls": decls, "prop": prop,
+                      "src": src, "env": row_env(src)})
+    # order fallback for unmatched, constrained to the same environment type
     remaining = [p for p in ps if p not in [x["prop"] for x in pairs if x["prop"]]]
     for row in pairs:
-        if row["prop"] is None and remaining:
-            row["prop"] = remaining.pop(0)
+        if row["prop"] is not None:
+            continue
+        cands = [p for p in remaining
+                 if row["env"] is None
+                 or ENV_CANON.get((p.get("env") or "").lower()) == row["env"]]
+        if cands:
+            row["prop"] = cands[0]
+            remaining.remove(cands[0])
     bodies = lean_bodies(pid)
     mapping = [r for r in pairs if r["prop"]]
     # decl deps among mapped props

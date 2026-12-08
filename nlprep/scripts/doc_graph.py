@@ -460,7 +460,11 @@ def main(argv=None):
             if m3:
                 first_num = int(m3.group(1))
                 best, best_num = None, -1
+                section = nodes[node].get("section") or ""
                 for p in props:
+                    # only a proposition in the same section can own this proof
+                    if (p.get("section") or "") != section:
+                        continue
                     sids = [x["sid"] for x in p.get("sentences") or []]
                     for it in p.get("items") or []:
                         sids.extend(it.get("sids") or [])
