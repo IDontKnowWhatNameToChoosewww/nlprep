@@ -1,14 +1,17 @@
-{"paper": "2205.12921", "prop": "conjecture", "decls": ["Prop"], "line": null}
-{"paper": "2205.12921", "prop": "main", "decls": [], "line": null}
-{"paper": "2205.12921", "prop": "m2", "decls": [], "line": null}
-{"paper": "2205.12921", "prop": "M", "decls": ["ProductSumHindman"], "line": null}
-{"paper": "2205.12921", "prop": "pos", "decls": ["Nonempty"], "line": null}
-{"paper": "2205.12921", "prop": "balanced pos", "decls": ["Nonempty"], "line": null}
-{"paper": "2205.12921", "prop": "thm:local", "decls": [], "line": null}
-{"paper": "2205.12921", "prop": "mi", "decls": [], "line": null}
-{"paper": "2205.12921", "prop": "lem:ps", "decls": [], "line": null}
-{"paper": "2205.12921", "prop": "thm:poly", "decls": [], "line": null}
-{"paper": "2205.12921", "prop": "pos+", "decls": [], "line": null}
-{"paper": "2205.12921", "prop": "pos++", "decls": [], "line": null}
-{"paper": "2205.12921", "prop": "central pos", "decls": [], "line": null}
-{"paper": "2205.12921", "prop": "theorem#41", "decls": [], "line": null}
+{"paper": "2205.12921", "prop": "conjecture", "decls": ["Conjecture1PNat", "conjecture1PNat_iff_hindmanPairSumProdConjecture"], "line": null}
+{"paper": "2205.12921", "prop": "main", "decls": ["thm_1_1_main", "thm_1_1_main_of_isThickSet"], "line": null}
+{"paper": "2205.12921", "prop": "m2", "decls": ["thm_1_2_m2", "thm_1_2_m2_of_isThickSet"], "line": null}
+{"paper": "2205.12921", "prop": "M", "decls": ["thm_1_3_moreira"], "line": null}
+{"paper": "2205.12921", "prop": "pos", "decls": ["thm_1_4_pos"], "line": null}
+{"paper": "2205.12921", "prop": "balanced pos", "decls": ["prop_1_5_balanced_pos", "prop_1_5_balanced_pos_coloring"], "line": null}
+{"paper": "2205.12921", "prop": "thm:local", "decls": ["thm_1_6_local_repaired", "literal_thm_1_6_zero_refutation", "literal_thm_1_6_one_refutation"], "line": null}
+{"paper": "2205.12921", "prop": "mi", "decls": ["lem_2_1_mi"], "line": null}
+{"paper": "2205.12921", "prop": "lem:ps", "decls": ["lem_2_3_ps_1", "lem_2_3_ps_1_cover", "lem_2_3_ps_2", "lem_2_3_ps_3"], "line": null}
+{"paper": "2205.12921", "prop": "thm:poly", "decls": ["thm_2_4_ip_vdw"], "line": null}
+{"paper": "2205.12921", "prop": "pos+", "decls": ["thm_3_1_pos_plus"], "line": null}
+{"paper": "2205.12921", "prop": "pos++", "decls": ["thm_3_2_pos_plus_plus"], "line": null}
+{"paper": "2205.12921", "prop": "central pos", "decls": ["cor_3_3_central_pos"], "line": null}
+{"paper": "2205.12921", "prop": "theorem#41", "decls": ["thm_3_4_balanced_quad", "thm_3_4_balanced_quad_coloring"], "line": null}
+{"paper": "2205.12921", "type": "edge", "from": "main", "to": "thm:local", "via": "thm_1_1_main"}
+{"paper": "2205.12921", "type": "edge", "from": "m2", "to": "thm:local", "via": "thm_1_2_m2"}
+{"paper": "2205.12921", "type": "edge", "from": "balanced pos", "to": "pos++", "via": "prop_1_5_balanced_pos"}

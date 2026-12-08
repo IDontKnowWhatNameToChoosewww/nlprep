@@ -1,32 +1,72 @@
-{"paper": "1904.12262", "prop": "thmA15", "decls": [], "line": 258}
-{"paper": "1904.12262", "prop": "thmA20", "decls": [], "line": 349}
-{"paper": "1904.12262", "prop": "thmA21", "decls": [], "line": 356}
-{"paper": "1904.12262", "prop": "thmA11", "decls": [], "line": 409}
-{"paper": "1904.12262", "prop": "lemB1", "decls": [], "line": 600}
-{"paper": "1904.12262", "prop": "lemC2", "decls": [], "line": 634}
-{"paper": "1904.12262", "prop": "lemC1.7", "decls": [], "line": 696}
-{"paper": "1904.12262", "prop": "lemA8.7", "decls": [], "line": 720}
-{"paper": "1904.12262", "prop": "lemA8.2", "decls": [], "line": 758}
-{"paper": "1904.12262", "prop": "corA8.1", "decls": [], "line": 793}
-{"paper": "1904.12262", "prop": "thmA8", "decls": [], "line": 849}
-{"paper": "1904.12262", "prop": "thmA2", "decls": [], "line": 1143}
-{"paper": "1904.12262", "prop": "thmB1", "decls": [], "line": 1238}
-{"paper": "1904.12262", "prop": "thmE5", "decls": [], "line": 1296}
-{"paper": "1904.12262", "prop": "lemE1.1", "decls": [], "line": 1363}
-{"paper": "1904.12262", "prop": "lemE2.1", "decls": [], "line": 1430}
-{"paper": "1904.12262", "prop": "lemE1.2", "decls": [], "line": 1479}
-{"paper": "1904.12262", "prop": "lemE1.3", "decls": [], "line": 1534}
-{"paper": "1904.12262", "prop": "lemJ2.11", "decls": [], "line": 1706}
-{"paper": "1904.12262", "prop": "lemJ2.14", "decls": [], "line": 1735}
-{"paper": "1904.12262", "prop": "lemJ2.5", "decls": [], "line": 1764}
-{"paper": "1904.12262", "prop": "lemJ2.6", "decls": [], "line": 1793}
-{"paper": "1904.12262", "prop": "lemJ2.15", "decls": [], "line": 1825}
-{"paper": "1904.12262", "prop": "lemJ2.13", "decls": [], "line": 1967}
-{"paper": "1904.12262", "prop": "lemJ2.8", "decls": [], "line": 2026}
-{"paper": "1904.12262", "prop": "lemJ2.7", "decls": [], "line": 2047}
-{"paper": "1904.12262", "prop": "lemJ2.10", "decls": [], "line": 2226}
-{"paper": "1904.12262", "prop": "thmJ1.0", "decls": [], "line": 2328}
-{"paper": "1904.12262", "prop": "lemJ1.2", "decls": [], "line": 2407}
-{"paper": "1904.12262", "prop": "lemJ1.3", "decls": [], "line": 2434}
-{"paper": "1904.12262", "prop": "lemJ1.4", "decls": [], "line": 2684}
-{"paper": "1904.12262", "prop": "lemJ1.5", "decls": [], "line": 2967}
+{"paper": "1904.12262", "prop": "thmA15", "decls": ["isPolytope_and_exists_isFaceToFaceLatticeTiling_of_isSpectralSet", "isSpectralSet_iff_isTranslationalTile_of_isConvexBody", "isSpectralSet_iff_isParallelohedron_of_isConvexBody", "isConvexBody_isSpectralSet_isTile_centeredClosedUnitCube"], "line": 258}
+{"paper": "1904.12262", "prop": "thmA20", "decls": ["isPolytope_of_isConvexBody_of_isSpectralSet"], "line": 349}
+{"paper": "1904.12262", "prop": "thmA21", "decls": ["belt_ncard_eq_four_or_six_of_isSpectralSet"], "line": 356}
+{"paper": "1904.12262", "prop": "thmA11", "decls": ["admitsWeakTiling_compl_of_isSpectralSet"], "line": 409}
+{"paper": "1904.12262", "prop": "lemB1", "decls": ["integral_fourier_conv_finite", "integral_mul_fourier_indicator_neg_eq"], "line": 600}
+{"paper": "1904.12262", "prop": "lemC2", "decls": ["conv_ae_eq_one_of_tendsto_vague"], "line": 634}
+{"paper": "1904.12262", "prop": "lemC1.7", "decls": ["spectralKernel", "hasLebesgueSpectrum_iff_conv_spectralKernel_ae_eq_one", "isUniformlyDiscrete_of_hasLebesgueSpectrum", "isRelativelyDense_of_hasLebesgueSpectrum", "tendsto_boundaryPair_div_ncard_zero"], "line": 696}
+{"paper": "1904.12262", "prop": "lemA8.7", "decls": ["isTranslationBounded_of_indicator_conv_ae_le_one"], "line": 720}
+{"paper": "1904.12262", "prop": "lemA8.2", "decls": ["volume_vadd_inter_eq_zero_of_mem_support", "volume_vadd_inter_compl_eq_zero_of_mem_support"], "line": 758}
+{"paper": "1904.12262", "prop": "corA8.1", "decls": ["support_subset_compl_posDiffSet_of_isWeakTilingMeasure"], "line": 793}
+{"paper": "1904.12262", "prop": "thmA8", "decls": ["exists_autocorrelation_diffraction_measure", "exists_isTranslationBounded_isWeakTilingMeasure_compl_of_isSpectralSet"], "line": 849}
+{"paper": "1904.12262", "prop": "thmA2", "decls": ["not_admitsWeakTiling_compl_of_obstructed_subset", "not_isSpectralSet_of_obstructed_subset"], "line": 1143}
+{"paper": "1904.12262", "prop": "thmB1", "decls": ["volume_frontier_eq_zero_of_isOpen_of_isSpectralSet"], "line": 1238}
+{"paper": "1904.12262", "prop": "thmE5", "decls": ["isPolytope_of_admitsWeakTiling_compl"], "line": 1296}
+{"paper": "1904.12262", "prop": "lemE1.1", "decls": ["exists_seq_regularBoundaryPoint_injective_normal_of_not_isPolytope"], "line": 1363}
+{"paper": "1904.12262", "prop": "lemE2.1", "decls": ["exists_nhds_disjoint_vadd_of_notMem_nhds_supportFaceSet"], "line": 1430}
+{"paper": "1904.12262", "prop": "lemE1.2", "decls": ["one_le_measure_vadd_neg_supportFaceSet_of_isWeakTilingMeasure"], "line": 1479}
+{"paper": "1904.12262", "prop": "lemE1.3", "decls": ["disjoint_vadd_neg_supportFaceSet_of_ne"], "line": 1534}
+{"paper": "1904.12262", "prop": "lemJ2.11", "decls": ["interior_sub_interior_eq_of_convex", "interior_sub_interior_eq"], "line": 1706}
+{"paper": "1904.12262", "prop": "lemJ2.14", "decls": ["intrinsicInterior_sub_subset_interior_sub"], "line": 1735}
+{"paper": "1904.12262", "prop": "lemJ2.5", "decls": ["exists_open_nhds_inter_facetSupportHalfspace_subset_of_isFacet", "exists_open_nhds_inter_halfspace_subset_of_isFacet"], "line": 1764}
+{"paper": "1904.12262", "prop": "lemJ2.6", "decls": ["exists_open_nhds_inter_facetSupportHalfspaces_subset_of_isSubfacet", "exists_open_nhds_inter_halfspaces_subset_of_isSubfacet"], "line": 1793}
+{"paper": "1904.12262", "prop": "lemJ2.15", "decls": ["tendsto_volume_symmDiff_slab_prism_div_zero"], "line": 1825}
+{"paper": "1904.12262", "prop": "lemJ2.13", "decls": ["exists_pos_volumeReal_subfacet_wedge_eq_mul_sq", "tendsto_volume_symmDiff_subfacet_wedge_div_sq_zero", "tendsto_volume_symmDiff_subfacet_wedge_halfspaces_div_sq_zero"], "line": 1967}
+{"paper": "1904.12262", "prop": "lemJ2.8", "decls": ["exists_nhds_disjoint_vadd_of_opposite_normal"], "line": 2026}
+{"paper": "1904.12262", "prop": "lemJ2.7", "decls": ["one_le_indicatorConv_facet_of_disjoint_interior", "measure_le_conv_facet_of_disjoint_interior"], "line": 2047}
+{"paper": "1904.12262", "prop": "lemJ2.10", "decls": ["tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero", "tendsto_subfacet_wedge_halfspaces_indicatorConv_lt_div_volumeReal_zero"], "line": 2226}
+{"paper": "1904.12262", "prop": "thmJ1.0", "decls": ["belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl"], "line": 2328}
+{"paper": "1904.12262", "prop": "lemJ1.2", "decls": ["one_le_indicatorConv_facet_facetShiftedMeasure"], "line": 2407}
+{"paper": "1904.12262", "prop": "lemJ1.3", "decls": ["innerFacetPrism", "outerFacetPrism", "nonempty_interior_innerFacetPrism_and_outerFacetPrism", "one_le_indicatorConv_innerFacetPrism"], "line": 2434}
+{"paper": "1904.12262", "prop": "lemJ1.4", "decls": ["one_le_indicatorConv_subfacet_of_six_le_belt"], "line": 2684}
+{"paper": "1904.12262", "prop": "lemJ1.5", "decls": ["subfacet_intersection_polytope_of_eight_le_belt"], "line": 2967}
+{"paper": "1904.12262", "type": "edge", "from": "thmA20", "to": "thmA11", "via": "isPolytope_of_isConvexBody_of_isSpectralSet"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA20", "to": "thmE5", "via": "isPolytope_of_isConvexBody_of_isSpectralSet"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA21", "to": "thmA11", "via": "belt_ncard_eq_four_or_six_of_isSpectralSet"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA21", "to": "thmJ1.0", "via": "belt_ncard_eq_four_or_six_of_isSpectralSet"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA11", "to": "thmA8", "via": "admitsWeakTiling_compl_of_isSpectralSet"}
+{"paper": "1904.12262", "type": "edge", "from": "corA8.1", "to": "lemA8.2", "via": "support_subset_compl_posDiffSet_of_isWeakTilingMeasure"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA8", "to": "lemB1", "via": "exists_autocorrelation_diffraction_measure"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA8", "to": "lemC2", "via": "exists_autocorrelation_diffraction_measure"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA8", "to": "lemC1.7", "via": "exists_autocorrelation_diffraction_measure"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA8", "to": "lemC1.7", "via": "exists_autocorrelation_diffraction_measure"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA8", "to": "lemC1.7", "via": "exists_autocorrelation_diffraction_measure"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA8", "to": "lemC1.7", "via": "exists_autocorrelation_diffraction_measure"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA8", "to": "lemB1", "via": "exists_isTranslationBounded_isWeakTilingMeasure_compl_of_isSpectralSet"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA2", "to": "corA8.1", "via": "not_admitsWeakTiling_compl_of_obstructed_subset"}
+{"paper": "1904.12262", "type": "edge", "from": "thmA2", "to": "thmA11", "via": "not_isSpectralSet_of_obstructed_subset"}
+{"paper": "1904.12262", "type": "edge", "from": "thmB1", "to": "thmA2", "via": "volume_frontier_eq_zero_of_isOpen_of_isSpectralSet"}
+{"paper": "1904.12262", "type": "edge", "from": "thmE5", "to": "lemE1.1", "via": "isPolytope_of_admitsWeakTiling_compl"}
+{"paper": "1904.12262", "type": "edge", "from": "thmE5", "to": "lemE1.2", "via": "isPolytope_of_admitsWeakTiling_compl"}
+{"paper": "1904.12262", "type": "edge", "from": "thmE5", "to": "lemE1.3", "via": "isPolytope_of_admitsWeakTiling_compl"}
+{"paper": "1904.12262", "type": "edge", "from": "lemE1.2", "to": "corA8.1", "via": "one_le_measure_vadd_neg_supportFaceSet_of_isWeakTilingMeasure"}
+{"paper": "1904.12262", "type": "edge", "from": "lemE1.2", "to": "lemE2.1", "via": "one_le_measure_vadd_neg_supportFaceSet_of_isWeakTilingMeasure"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ2.14", "to": "lemJ2.11", "via": "intrinsicInterior_sub_subset_interior_sub"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ2.15", "to": "lemJ2.5", "via": "tendsto_volume_symmDiff_slab_prism_div_zero"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ2.13", "to": "lemJ2.6", "via": "tendsto_volume_symmDiff_subfacet_wedge_div_sq_zero"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ2.10", "to": "lemJ2.13", "via": "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ2.10", "to": "lemJ2.13", "via": "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero"}
+{"paper": "1904.12262", "type": "edge", "from": "thmJ1.0", "to": "lemJ2.13", "via": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl"}
+{"paper": "1904.12262", "type": "edge", "from": "thmJ1.0", "to": "lemJ2.10", "via": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl"}
+{"paper": "1904.12262", "type": "edge", "from": "thmJ1.0", "to": "lemJ1.4", "via": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl"}
+{"paper": "1904.12262", "type": "edge", "from": "thmJ1.0", "to": "lemJ1.5", "via": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ1.2", "to": "lemJ2.7", "via": "one_le_indicatorConv_facet_facetShiftedMeasure"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ1.3", "to": "lemJ1.2", "via": "one_le_indicatorConv_innerFacetPrism"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ1.4", "to": "lemA8.2", "via": "one_le_indicatorConv_subfacet_of_six_le_belt"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ1.4", "to": "lemJ2.7", "via": "one_le_indicatorConv_subfacet_of_six_le_belt"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ1.4", "to": "lemJ1.2", "via": "one_le_indicatorConv_subfacet_of_six_le_belt"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ1.4", "to": "lemJ1.3", "via": "one_le_indicatorConv_subfacet_of_six_le_belt"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ1.4", "to": "lemJ1.3", "via": "one_le_indicatorConv_subfacet_of_six_le_belt"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ1.4", "to": "lemJ1.3", "via": "one_le_indicatorConv_subfacet_of_six_le_belt"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ1.4", "to": "lemJ1.3", "via": "one_le_indicatorConv_subfacet_of_six_le_belt"}
+{"paper": "1904.12262", "type": "edge", "from": "lemJ1.5", "to": "lemJ2.6", "via": "subfacet_intersection_polytope_of_eight_le_belt"}

@@ -31,7 +31,13 @@ def parse_table(pid):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) >= 2:
-            rows.append((cells[0], cells[-1]))
+            # tables differ: the declaration column is whichever holds the
+            # most backticked identifiers (some tables end with "Axiom profile")
+            def n_ticks(c):
+                return len(re.findall(r"`[A-Za-z_][A-Za-z0-9_\\.']*`", c))
+            rest = cells[1:]
+            decl_cell = max(rest, key=n_ticks) if rest else ""
+            rows.append((cells[0], decl_cell))
             started = True
     return rows[1:] if rows else []
 
