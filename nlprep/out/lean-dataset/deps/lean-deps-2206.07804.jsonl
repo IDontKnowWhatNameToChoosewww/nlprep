@@ -1,0 +1,10 @@
+{"paper": "2206.07804", "from": "coxeterGroup_isBiautomatic", "to": []}
+{"paper": "2206.07804", "from": "uniformBuildingLattice_isBiautomatic", "to": []}
+{"paper": "2206.07804", "from": "key_lemma", "to": []}
+{"paper": "2206.07804", "from": "exists_isGreatest_voraciousCandidates", "to": []}
+{"paper": "2206.07804", "from": "exists_rightWeakLE_dist_le_wallSeparatesVertices", "to": []}
+{"paper": "2206.07804", "from": "exists_bound_length_voraciousProjection_inv_mul", "to": []}
+{"paper": "2206.07804", "from": "voraciousProjection_rightWeakLE_of_between", "to": []}
+{"paper": "2206.07804", "from": "voraciousLanguage_left_fellow_traveller", "to": []}
+{"paper": "2206.07804", "from": "accepts_voraciousWordFSA", "to": []}
+{"paper": "2206.07804", "from": "isRegular_voraciousLanguage", "to": []}

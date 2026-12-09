@@ -1,0 +1,284 @@
+{"paper": "1904.12262", "from": "isPolytope_and_exists_isFaceToFaceLatticeTiling_of_isSpectralSet", "to": ["isParallelohedron_of_isConvexBody_of_isSpectralSet"]}
+{"paper": "1904.12262", "from": "isSpectralSet_iff_isTranslationalTile_of_isConvexBody", "to": ["isSpectralSet_iff_isParallelohedron_of_isConvexBody"]}
+{"paper": "1904.12262", "from": "isSpectralSet_iff_isParallelohedron_of_isConvexBody", "to": ["isParallelohedron_of_isConvexBody_of_isSpectralSet"]}
+{"paper": "1904.12262", "from": "isConvexBody_isSpectralSet_isTile_centeredClosedUnitCube", "to": ["centeredClosedUnitCube", "isConvexBody_and_ae_eq_centeredClosedUnitCube", "isParallelohedron_of_isConvexBody_of_isSpectralSet"]}
+{"paper": "1904.12262", "from": "isPolytope_of_isConvexBody_of_isSpectralSet", "to": ["admitsWeakTiling_compl_of_isSpectralSet", "isPolytope_of_admitsWeakTiling_compl"]}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_isSpectralSet", "to": ["admitsWeakTiling_compl_of_isSpectralSet", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl"]}
+{"paper": "1904.12262", "from": "admitsWeakTiling_compl_of_isSpectralSet", "to": ["AdmitsWeakTiling", "admitsWeakTiling_iff.mpr", "exists_isTranslationBounded_isWeakTilingMeasure_compl_of_isSpectralSet"]}
+{"paper": "1904.12262", "from": "integral_fourier_conv_finite", "to": ["IsTranslationBounded", "IsTranslationBounded.conv_finite", "IsTranslationBounded.hasTemperateGrowth", "IsTranslationBounded.isLocallyFiniteMeasure", "hasTemperateGrowth_expChar", "isTranslationBounded_of_fourier_eq_measure"]}
+{"paper": "1904.12262", "from": "integral_mul_fourier_indicator_neg_eq", "to": ["IsTranslationBounded", "IsTranslationBounded.conv_finite", "IsTranslationBounded.hasTemperateGrowth", "IsTranslationBounded.isLocallyFiniteMeasure", "IsTranslationBounded.map_neg", "integral_fourier_conv_finite", "isTranslationBounded_of_fourier_eq_measure"]}
+{"paper": "1904.12262", "from": "conv_ae_eq_one_of_tendsto_vague", "to": ["IsTranslationBounded.isLocallyFiniteMeasure", "IsUniformlyTranslationBounded", "IsUniformlyTranslationBounded.exists_forall_vadd_compact_le", "IsUniformlyTranslationBounded.isTranslationBounded", "integral_mul_conv_eq_swap", "integral_norm_translate_le_of_compact", "isTranslationBounded_of_tendsto_vague"]}
+{"paper": "1904.12262", "from": "spectralKernel", "to": []}
+{"paper": "1904.12262", "from": "hasLebesgueSpectrum_iff_conv_spectralKernel_ae_eq_one", "to": ["countingOn", "hasLebesgueSpectrum_iff_conv_spectralKernel_ae_eq_one_of_volume_lt_top", "spectralKernel"]}
+{"paper": "1904.12262", "from": "isUniformlyDiscrete_of_hasLebesgueSpectrum", "to": ["isUniformlyDiscrete_of_ker_zero", "spectralKernel_eq_norm_fourierMeasure_normalized_sq"]}
+{"paper": "1904.12262", "from": "isRelativelyDense_of_hasLebesgueSpectrum", "to": ["IsBallRelativelyDense", "continuous_spectralKernel", "conv_spectralKernel_eq_one_of_hasLebesgueSpectrum", "countable_of_isUniformlyDiscrete", "countingOn", "integrable_spectralKernel", "isBallRelativelyDense_iff.mpr", "isRelativelyDense_of_hasLebesgueSpectrum._abel_1_2", "isRelativelyDense_of_hasLebesgueSpectrum._abel_1_3", "isRelativelyDense_of_hasLebesgueSpectrum._abel_1_4", "isRelativelyDense_of_hasLebesgueSpectrum._simp_1_1", "isTranslationBounded_countingOn_of_isUniformlyDiscrete", "isTranslationBounded_iff.mp", "isUniformlyDiscrete_of_hasLebesgueSpectrum", "lintegral_countingOn", "spectralKernel", "spectralKernel_nonneg"]}
+{"paper": "1904.12262", "from": "tendsto_boundaryPair_div_ncard_zero", "to": []}
+{"paper": "1904.12262", "from": "isTranslationBounded_of_indicator_conv_ae_le_one", "to": ["IsTranslationBounded", "indicatorConv", "indicatorConv_apply", "isTranslationBounded_of_indicator_conv_ae_le_one._abel_1_2", "setLIntegral_indicatorConv"]}
+{"paper": "1904.12262", "from": "volume_vadd_inter_eq_zero_of_mem_support", "to": ["continuous_volumeReal_vadd_inter", "indicatorConv", "setLIntegral_indicatorConv", "stronglyMeasurable_indicatorConv"]}
+{"paper": "1904.12262", "from": "volume_vadd_inter_compl_eq_zero_of_mem_support", "to": ["indicatorConv", "volume_vadd_inter_eq_zero_of_mem_support"]}
+{"paper": "1904.12262", "from": "support_subset_compl_posDiffSet_of_isWeakTilingMeasure", "to": ["IsWeakTilingMeasure", "IsWeakTilingMeasure.ae_eq", "IsWeakTilingMeasure.isLocallyFiniteMeasure", "mem_posDiffSet_iff", "posDiffSet", "volume_vadd_inter_eq_zero_of_mem_support"]}
+{"paper": "1904.12262", "from": "exists_autocorrelation_diffraction_measure", "to": ["IsTranslationBounded", "IsTranslationBounded.isLocallyFiniteMeasure", "conv_countingOn_neg_finset", "countable_of_isUniformlyDiscrete", "countingOn", "exists_fourierMeasure_of_tendsto_vague_positiveDefinite", "exists_subseq_vague_tendsto_of_isUniformlyTranslationBounded", "finite_inter_ball_of_isUniformlyDiscrete", "finset_sum_measure_apply", "fourierIndicatorZeroSet", "fourier_self_conv_finset", "isBallRelativelyDense_iff.mp", "isRelativelyDense_of_hasLebesgueSpectrum", "isTranslationBounded_countingOn_of_isUniformlyDiscrete", "isTranslationBounded_iff.mp", "isUniformlyDiscrete_of_hasLebesgueSpectrum", "pairwise_orthogonal_posExpCharLp_iff_sub_subset", "posDiffSet", "sfinite_countingOn_of_countable"]}
+{"paper": "1904.12262", "from": "exists_isTranslationBounded_isWeakTilingMeasure_compl_of_isSpectralSet", "to": ["IsTranslationBounded", "IsTranslationBounded.hasTemperateGrowth", "IsTranslationBounded.isLocallyFiniteMeasure", "IsTranslationBounded.mono", "IsTranslationBounded.smul", "IsWeakTilingMeasure", "exists_autocorrelation_diffraction_measure", "indicatorConv_apply", "integral_mul_fourier_indicator_neg_eq", "isOpen_posDiffSet", "isWeakTilingMeasure_iff.mpr", "locallyIntegrable_indicatorConv_of_isBounded", "posDiffSet"]}
+{"paper": "1904.12262", "from": "not_admitsWeakTiling_compl_of_obstructed_subset", "to": ["AdmitsWeakTiling", "IsWeakTilingMeasure.ae_eq", "IsWeakTilingMeasure.isLocallyFiniteMeasure", "admitsWeakTiling_iff.mp", "continuous_volumeReal_vadd_inter", "indicatorConv", "mem_posDiffSet_iff.mpr", "setLIntegral_indicatorConv", "support_subset_compl_posDiffSet_of_isWeakTilingMeasure"]}
+{"paper": "1904.12262", "from": "not_isSpectralSet_of_obstructed_subset", "to": ["admitsWeakTiling_compl_of_isSpectralSet", "not_admitsWeakTiling_compl_of_obstructed_subset"]}
+{"paper": "1904.12262", "from": "volume_frontier_eq_zero_of_isOpen_of_isSpectralSet", "to": ["not_isSpectralSet_of_obstructed_subset"]}
+{"paper": "1904.12262", "from": "isPolytope_of_admitsWeakTiling_compl", "to": ["AdmitsWeakTiling", "IsExteriorUnitNormal.mem_self", "IsWeakTilingMeasure.isLocallyFiniteMeasure", "admitsWeakTiling_iff.mp", "disjoint_vadd_neg_supportFaceSet_of_ne", "exists_seq_regularBoundaryPoint_injective_normal_of_not_isPolytope", "one_le_measure_vadd_neg_supportFaceSet_of_isWeakTilingMeasure"]}
+{"paper": "1904.12262", "from": "exists_seq_regularBoundaryPoint_injective_normal_of_not_isPolytope", "to": ["IsExteriorUnitNormal", "IsRegularBoundaryPoint", "exists_regularBoundaryPoint_notMem_finset_of_not_isPolytope"]}
+{"paper": "1904.12262", "from": "exists_nhds_disjoint_vadd_of_notMem_nhds_supportFaceSet", "to": ["IsExteriorUnitNormal", "IsExteriorUnitNormal.mem_self", "IsRegularBoundaryPoint", "IsRegularBoundaryPoint.eq_of_isExteriorUnitNormal", "IsRegularBoundaryPoint.mem_frontier", "exists_nhds_disjoint_vadd_of_notMem_nhds_supportFaceSet._abel_1_1", "isOpen_posDiffSet", "mem_posDiffSet_iff.mpr", "posDiffSet", "unit_riesz_of_strongDual"]}
+{"paper": "1904.12262", "from": "one_le_measure_vadd_neg_supportFaceSet_of_isWeakTilingMeasure", "to": ["IsExteriorUnitNormal", "IsRegularBoundaryPoint", "IsRegularBoundaryPoint.mem_frontier", "IsWeakTilingMeasure", "IsWeakTilingMeasure.ae_eq", "IsWeakTilingMeasure.isLocallyFiniteMeasure", "exists_nhds_disjoint_vadd_of_notMem_nhds_supportFaceSet", "indicatorConv", "indicatorConv_add_measure", "indicatorConv_apply", "indicatorConv_le_measureReal_univ", "posDiffSet", "support_subset_compl_posDiffSet_of_isWeakTilingMeasure"]}
+{"paper": "1904.12262", "from": "disjoint_vadd_neg_supportFaceSet_of_ne", "to": ["IsExteriorUnitNormal", "IsExteriorUnitNormal.inner_le", "IsExteriorUnitNormal.mem_frontier", "IsExteriorUnitNormal.mem_self", "IsExteriorUnitNormal.norm_eq_one", "IsRegularBoundaryPoint", "IsRegularBoundaryPoint.eq_of_isExteriorUnitNormal"]}
+{"paper": "1904.12262", "from": "interior_sub_interior_eq_of_convex", "to": []}
+{"paper": "1904.12262", "from": "interior_sub_interior_eq", "to": []}
+{"paper": "1904.12262", "from": "intrinsicInterior_sub_subset_interior_sub", "to": []}
+{"paper": "1904.12262", "from": "exists_open_nhds_inter_facetSupportHalfspace_subset_of_isFacet", "to": ["eq_of_isFacet_subset_isFacet", "facetSupportHalfspace", "mem_facetSupportHalfspace_iff.mp"]}
+{"paper": "1904.12262", "from": "exists_open_nhds_inter_halfspace_subset_of_isFacet", "to": ["exists_open_nhds_inter_facetSupportHalfspace_subset_of_isFacet", "facetSupportHalfspace_eq_halfspace"]}
+{"paper": "1904.12262", "from": "exists_open_nhds_inter_facetSupportHalfspaces_subset_of_isSubfacet", "to": ["facetSupportHalfspace", "mem_facetSupportHalfspace_iff.mp"]}
+{"paper": "1904.12262", "from": "exists_open_nhds_inter_halfspaces_subset_of_isSubfacet", "to": ["exists_open_nhds_inter_facetSupportHalfspaces_subset_of_isSubfacet", "facetSupportHalfspace", "facetSupportHalfspace_eq_halfspace"]}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_slab_prism_div_zero", "to": ["exists_compact_interior_and_open_superset_volumeReal_diff_lt", "exists_open_nhds_inter_halfspace_subset_of_isFacet", "facetSupportHalfspace_eq_halfspace", "isClosedEmbedding_affineIsometry", "measurableEquivOrthogonalSplit", "measurableEquivOrthogonalSplit_apply", "measurePreserving_orthogonalSplit", "tendsto_volume_symmDiff_slab_prism_div_zero._abel_1_2", "tendsto_volume_symmDiff_slab_prism_div_zero._abel_1_3", "tendsto_volume_symmDiff_slab_prism_div_zero._proof_1_1", "tendsto_volume_symmDiff_slab_prism_div_zero._simp_1_10", "tendsto_volume_symmDiff_slab_prism_div_zero._simp_1_11", "tendsto_volume_symmDiff_slab_prism_div_zero._simp_1_4", "tendsto_volume_symmDiff_slab_prism_div_zero._simp_1_7", "tendsto_volume_symmDiff_slab_prism_div_zero._simp_1_8", "tendsto_volume_symmDiff_slab_prism_div_zero._simp_1_9"]}
+{"paper": "1904.12262", "from": "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq", "to": ["exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._abel_1_1", "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._abel_1_13", "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._abel_1_14", "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._abel_1_6", "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._simp_1_10", "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._simp_1_2", "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._simp_1_5", "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._simp_1_8", "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._simp_1_9", "facetSupportHalfspace", "isClosedEmbedding_affineIsometry", "measurableEquivOrthogonalSplit", "measurableEquivOrthogonalSplit_apply", "measurePreserving_orthogonalSplit", "mem_facetSupportHalfspace_iff", "mem_facetSupportHalfspace_iff.mp", "preimage_intrinsicInterior_eq_interior", "subset_facetSupportHalfspace"]}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_subfacet_wedge_div_sq_zero", "to": ["exists_compact_interior_and_open_superset_volumeReal_diff_lt", "exists_open_nhds_inter_facetSupportHalfspaces_subset_of_isSubfacet", "facetSupportHalfspace", "inter_affineSpan_eq_of_isFace", "isClosedEmbedding_affineIsometry", "measurableEquivOrthogonalSplit", "measurableEquivOrthogonalSplit_apply", "measurePreserving_orthogonalSplit", "preimage_intrinsicInterior_eq_interior", "tendsto_volume_symmDiff_subfacet_wedge_div_sq_zero._abel_1_1", "tendsto_volume_symmDiff_subfacet_wedge_div_sq_zero._simp_1_2"]}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_subfacet_wedge_halfspaces_div_sq_zero", "to": ["facetSupportHalfspace", "facetSupportHalfspace_eq_halfspace", "tendsto_volume_symmDiff_subfacet_wedge_div_sq_zero"]}
+{"paper": "1904.12262", "from": "exists_nhds_disjoint_vadd_of_opposite_normal", "to": ["unit_riesz_of_strongDual"]}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_facet_of_disjoint_interior", "to": ["exists_unit_normal_separating_of_disjoint_interior", "indicatorConv", "isClosedEmbedding_affineIsometry", "map_comap_eq_self", "measurableEmbedding_affineIsometry", "one_le_indicatorConv_facet_of_disjoint_interior._proof_1_1", "one_le_indicatorConv_facet_of_disjoint_interior._proof_1_2", "one_le_indicatorConv_facet_of_disjoint_interior._proof_1_3", "preimage_intrinsicInterior_eq_interior", "range_subtype", "range_vadd_subtype", "vectorSpan_eq_top_of_nonempty_interior"]}
+{"paper": "1904.12262", "from": "measure_le_conv_facet_of_disjoint_interior", "to": ["exists_affineIsometry_affineSubspace", "hausdorffMeasure_restrict_eq_smul_map_volume", "indicatorConv", "indicatorConv_apply", "integrable_indicator_sub", "isClosedEmbedding_affineIsometry", "measurableEmbedding_affineIsometry", "measure_le_conv_facet_of_disjoint_interior._abel_1_6", "measure_le_conv_facet_of_disjoint_interior._proof_1_1", "measure_le_conv_facet_of_disjoint_interior._proof_1_2", "measure_le_conv_facet_of_disjoint_interior._simp_1_3", "measure_le_conv_facet_of_disjoint_interior._simp_1_4", "measure_le_conv_facet_of_disjoint_interior._simp_1_5", "one_le_indicatorConv_facet_of_disjoint_interior", "vectorSpan_eq_top_of_nonempty_interior"]}
+{"paper": "1904.12262", "from": "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero", "to": ["ae_hausdorffMeasure_restrict_iff", "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq", "facetSupportHalfspace", "indicatorConv", "indicatorConv_image_affineIsometry", "isClosedEmbedding_affineIsometry", "isClosed_facetSupportHalfspace", "map_comap_eq_self", "measurableEmbedding_affineIsometry", "measurableEquivOrthogonalSplit", "measurableEquivOrthogonalSplit_apply", "measurableEquivOrthogonalSplit_def", "measurePreserving_orthogonalSplit", "orthogonalSplitEquiv", "range_vadd_subtype", "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._abel_1_3", "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._abel_1_5", "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._proof_1_1", "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._proof_1_2", "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._simp_1_4", "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._simp_1_7", "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._simp_1_8", "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._simp_1_9", "tendsto_volume_symmDiff_subfacet_wedge_div_sq_zero", "vectorSpan_eq_top_of_nonempty_interior"]}
+{"paper": "1904.12262", "from": "tendsto_subfacet_wedge_halfspaces_indicatorConv_lt_div_volumeReal_zero", "to": ["facetSupportHalfspace", "facetSupportHalfspace_eq_halfspace", "indicatorConv", "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero"]}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl", "to": ["AdmitsWeakTiling", "IsWeakTilingMeasure.isLocallyFiniteMeasure", "admitsWeakTiling_compl_vadd", "admitsWeakTiling_iff.mp", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._abel_1_10", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._abel_1_11", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._abel_1_12", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._abel_1_18", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._abel_1_19", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._abel_1_9", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._proof_1_20", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._proof_1_21", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._proof_1_22", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_1", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_13", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_2", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_7", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_8", "belt_ncard_vadd", "facetTransVec", "isPolytope_image_affineIsometry_iff", "subfacet_intersection_polytope_of_eight_le_belt", "volume_pos_of_admitsWeakTiling_compl"]}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_facet_facetShiftedMeasure", "to": ["IsWeakTilingMeasure", "IsWeakTilingMeasure.ae_eq", "IsWeakTilingMeasure.isLocallyFiniteMeasure", "eq_facetTransVec_vadd_neg", "facetShiftedMeasure", "facetShiftedMeasure_eq_map_restrict", "facetTransVec", "indicatorConv", "indicatorConv_vadd_map_sub", "isFacet_neg_of_isFacet", "isLocallyFiniteMeasure_map_sub", "isPolytope_image_affineIsometry_iff", "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_1", "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_10", "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_11", "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_2", "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_9", "one_le_indicatorConv_facet_of_disjoint_interior", "unit_normal_facetTransVec_spec", "volume_hyperplane_eq_zero"]}
+{"paper": "1904.12262", "from": "innerFacetPrism", "to": []}
+{"paper": "1904.12262", "from": "outerFacetPrism", "to": []}
+{"paper": "1904.12262", "from": "nonempty_interior_innerFacetPrism_and_outerFacetPrism", "to": ["exists_prism_param", "facetTransVec", "innerFacetPrism", "nonempty_interior_innerFacetPrism_and_outerFacetPrism._simp_1_1", "outerFacetPrism", "outerFacetPrism_eq_vadd_innerFacetPrism", "preimage_intrinsicInterior_eq_interior", "range_vadd_subtype", "unit_normal_facetTransVec_spec"]}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_innerFacetPrism", "to": ["IsWeakTilingMeasure", "IsWeakTilingMeasure.isLocallyFiniteMeasure", "exists_prism_param", "facetRestrMeasure", "facetShiftedMeasure", "facetShiftedMeasure_eq_map_restrict", "indicatorConv", "innerFacetPrism", "isClosedEmbedding_affineIsometry", "isPolytope_innerFacetPrism_and_outerFacetPrism", "measurableEmbedding_affineIsometry", "measure_map_comap_eq_self", "one_le_indicatorConv_facet_facetShiftedMeasure", "one_le_indicatorConv_innerFacetPrism._abel_1_1", "one_le_indicatorConv_innerFacetPrism._proof_1_2", "one_le_indicatorConv_innerFacetPrism._proof_1_3", "outerFacetPrism", "range_vadd_subtype", "unit_normal_facetTransVec_spec", "vectorSpan_eq_top_of_nonempty_interior"]}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_subfacet_of_six_le_belt", "to": ["IsWeakTilingMeasure", "IsWeakTilingMeasure.isLocallyFiniteMeasure", "affineSpan_facet_eq_hyperplane", "facetRestrMeasure", "facetRestrMeasure_def", "facetShiftedMeasure", "facetTransVec", "indicatorConv", "innerFacetPrism", "isPolytope_innerFacetPrism_and_outerFacetPrism", "nonempty_interior_innerFacetPrism_and_outerFacetPrism", "one_le_indicatorConv_subfacet_of_six_le_belt._abel_1_1", "one_le_indicatorConv_subfacet_of_six_le_belt._simp_1_2", "one_le_indicatorConv_subfacet_of_six_le_belt._simp_1_3", "outerFacetPrism", "subfacetShiftedMeasure", "unit_normal_facetTransVec_spec"]}
+{"paper": "1904.12262", "from": "subfacet_intersection_polytope_of_eight_le_belt", "to": ["facetSupportHalfspace", "facetTransVec", "isPolytope_image_affineIsometry_iff", "midpoint_facetTransVec_sub_mem_interior_of_eight_le_belt", "subfacet_intersection_polytope_of_eight_le_belt._simp_1_1", "subfacet_intersection_polytope_of_eight_le_belt._simp_1_2", "unit_normal_facetTransVec_spec"]}
+{"paper": "1904.12262", "from": "isParallelohedron_of_isConvexBody_of_isSpectralSet", "to": ["belt_ncard_eq_four_or_six_of_isSpectralSet", "isPolytope_of_isConvexBody_of_isSpectralSet"]}
+{"paper": "1904.12262", "from": "centeredClosedUnitCube", "to": []}
+{"paper": "1904.12262", "from": "isConvexBody_and_ae_eq_centeredClosedUnitCube", "to": ["centeredClosedUnitCube", "centeredClosedUnitCube_def"]}
+{"paper": "1904.12262", "from": "AdmitsWeakTiling", "to": ["IsWeakTilingMeasure", "admitsWeakTiling_iff.mpr"]}
+{"paper": "1904.12262", "from": "admitsWeakTiling_iff.mpr", "to": []}
+{"paper": "1904.12262", "from": "IsTranslationBounded.hasTemperateGrowth", "to": []}
+{"paper": "1904.12262", "from": "isTranslationBounded_of_fourier_eq_measure", "to": ["IsTranslationBounded", "IsTranslationBounded.hasTemperateGrowth", "IsTranslationBounded.isLocallyFiniteMeasure", "fourier_compSubConst_apply"]}
+{"paper": "1904.12262", "from": "hasTemperateGrowth_expChar", "to": []}
+{"paper": "1904.12262", "from": "IsTranslationBounded.conv_finite", "to": []}
+{"paper": "1904.12262", "from": "IsTranslationBounded", "to": []}
+{"paper": "1904.12262", "from": "IsTranslationBounded.isLocallyFiniteMeasure", "to": []}
+{"paper": "1904.12262", "from": "IsTranslationBounded.map_neg", "to": []}
+{"paper": "1904.12262", "from": "isTranslationBounded_of_tendsto_vague", "to": []}
+{"paper": "1904.12262", "from": "IsUniformlyTranslationBounded", "to": []}
+{"paper": "1904.12262", "from": "integral_mul_conv_eq_swap", "to": []}
+{"paper": "1904.12262", "from": "IsUniformlyTranslationBounded.exists_forall_vadd_compact_le", "to": []}
+{"paper": "1904.12262", "from": "integral_norm_translate_le_of_compact", "to": []}
+{"paper": "1904.12262", "from": "IsUniformlyTranslationBounded.isTranslationBounded", "to": []}
+{"paper": "1904.12262", "from": "hasLebesgueSpectrum_iff_conv_spectralKernel_ae_eq_one_of_volume_lt_top", "to": ["continuous_expCharLp", "continuous_spectralKernel", "conv_spectralKernel_eq_one_of_hasLebesgueSpectrum", "countable_of_isUniformlyDiscrete", "countingOn", "countingOn_singleton", "countingOn_union_disjoint", "integrable_countingOn_iff", "integral_countingOn", "isUniformlyDiscrete_of_ker_zero", "norm_orthonormal_proj_finset_sq", "spectralKernel", "spectralKernel_apply", "spectralKernel_eq_norm_fourierMeasure_normalized_sq", "spectralKernel_nonneg", "spectralKernel_zero"]}
+{"paper": "1904.12262", "from": "countingOn", "to": []}
+{"paper": "1904.12262", "from": "isUniformlyDiscrete_of_ker_zero", "to": []}
+{"paper": "1904.12262", "from": "spectralKernel_eq_norm_fourierMeasure_normalized_sq", "to": ["isRelativelyDense_of_hasLebesgueSpectrum._abel_1_3", "spectralKernel", "spectralKernel_apply"]}
+{"paper": "1904.12262", "from": "isRelativelyDense_of_hasLebesgueSpectrum._abel_1_3", "to": []}
+{"paper": "1904.12262", "from": "continuous_spectralKernel", "to": ["isTranslationBounded_iff.mp", "spectralKernel", "spectralKernel_def"]}
+{"paper": "1904.12262", "from": "isTranslationBounded_iff.mp", "to": []}
+{"paper": "1904.12262", "from": "spectralKernel_nonneg", "to": ["isBallRelativelyDense_iff.mpr", "spectralKernel", "spectralKernel_apply"]}
+{"paper": "1904.12262", "from": "isBallRelativelyDense_iff.mpr", "to": []}
+{"paper": "1904.12262", "from": "isTranslationBounded_countingOn_of_isUniformlyDiscrete", "to": []}
+{"paper": "1904.12262", "from": "lintegral_countingOn", "to": []}
+{"paper": "1904.12262", "from": "isRelativelyDense_of_hasLebesgueSpectrum._abel_1_4", "to": []}
+{"paper": "1904.12262", "from": "integrable_spectralKernel", "to": ["fourier_indicator_one_eq_fourierMeasure", "spectralKernel", "spectralKernel_apply"]}
+{"paper": "1904.12262", "from": "countable_of_isUniformlyDiscrete", "to": []}
+{"paper": "1904.12262", "from": "isRelativelyDense_of_hasLebesgueSpectrum._abel_1_2", "to": []}
+{"paper": "1904.12262", "from": "IsBallRelativelyDense", "to": []}
+{"paper": "1904.12262", "from": "conv_spectralKernel_eq_one_of_hasLebesgueSpectrum", "to": ["conv_spectralKernel_eq_one_of_hasLebesgueSpectrum._abel_1_1", "countingOn", "integrable_countingOn_iff", "integral_countingOn", "isRelativelyDense_of_hasLebesgueSpectrum._simp_1_1", "spectralKernel", "spectralKernel_eq_norm_fourierMeasure_normalized_sq", "spectralKernel_neg", "spectralKernel_nonneg"]}
+{"paper": "1904.12262", "from": "isRelativelyDense_of_hasLebesgueSpectrum._simp_1_1", "to": []}
+{"paper": "1904.12262", "from": "setLIntegral_indicatorConv", "to": []}
+{"paper": "1904.12262", "from": "indicatorConv", "to": []}
+{"paper": "1904.12262", "from": "indicatorConv_apply", "to": []}
+{"paper": "1904.12262", "from": "isTranslationBounded_of_indicator_conv_ae_le_one._abel_1_2", "to": []}
+{"paper": "1904.12262", "from": "continuous_volumeReal_vadd_inter", "to": ["continuous_volumeReal_vadd_inter._simp_1_2"]}
+{"paper": "1904.12262", "from": "stronglyMeasurable_indicatorConv", "to": []}
+{"paper": "1904.12262", "from": "IsWeakTilingMeasure.isLocallyFiniteMeasure", "to": ["IsWeakTilingMeasure"]}
+{"paper": "1904.12262", "from": "posDiffSet", "to": []}
+{"paper": "1904.12262", "from": "mem_posDiffSet_iff", "to": ["posDiffSet"]}
+{"paper": "1904.12262", "from": "IsWeakTilingMeasure", "to": ["indicatorConv"]}
+{"paper": "1904.12262", "from": "IsWeakTilingMeasure.ae_eq", "to": ["IsWeakTilingMeasure", "indicatorConv"]}
+{"paper": "1904.12262", "from": "exists_fourierMeasure_of_tendsto_vague_positiveDefinite", "to": ["IsTranslationBounded", "IsUniformlyTranslationBounded", "IsUniformlyTranslationBounded.exists_integral_norm_sub_le", "exists_subseq_vague_tendsto_of_isUniformlyTranslationBounded", "finset_sum_measure_apply", "fourier_compSubConst_apply", "fourier_self_conv_finset", "isBallRelativelyDense_iff.mp", "isUniformlyTranslationBounded_iff.mp", "tendsto_integral_schwartz_of_vague"]}
+{"paper": "1904.12262", "from": "finset_sum_measure_apply", "to": []}
+{"paper": "1904.12262", "from": "isBallRelativelyDense_iff.mp", "to": []}
+{"paper": "1904.12262", "from": "fourier_self_conv_finset", "to": []}
+{"paper": "1904.12262", "from": "finite_inter_ball_of_isUniformlyDiscrete", "to": []}
+{"paper": "1904.12262", "from": "pairwise_orthogonal_posExpCharLp_iff_sub_subset", "to": ["fourierIndicatorZeroSet", "mem_fourierIndicatorZeroSet_iff"]}
+{"paper": "1904.12262", "from": "exists_subseq_vague_tendsto_of_isUniformlyTranslationBounded", "to": []}
+{"paper": "1904.12262", "from": "fourierIndicatorZeroSet", "to": []}
+{"paper": "1904.12262", "from": "sfinite_countingOn_of_countable", "to": []}
+{"paper": "1904.12262", "from": "conv_countingOn_neg_finset", "to": ["countingOn", "countingOn_neg_finset", "locallyIntegrable_indicatorConv_of_isBounded"]}
+{"paper": "1904.12262", "from": "locallyIntegrable_indicatorConv_of_isBounded", "to": []}
+{"paper": "1904.12262", "from": "IsTranslationBounded.mono", "to": []}
+{"paper": "1904.12262", "from": "IsTranslationBounded.smul", "to": []}
+{"paper": "1904.12262", "from": "isOpen_posDiffSet", "to": ["admitsWeakTiling_iff.mp", "continuous_volumeReal_vadd_inter", "isOpen_posDiffSet._simp_1_1", "isOpen_posDiffSet._simp_1_2", "isWeakTilingMeasure_iff.mpr", "mem_posDiffSet_iff._simp_1", "mem_posDiffSet_iff.mpr", "posDiffSet"]}
+{"paper": "1904.12262", "from": "isWeakTilingMeasure_iff.mpr", "to": []}
+{"paper": "1904.12262", "from": "admitsWeakTiling_iff.mp", "to": []}
+{"paper": "1904.12262", "from": "mem_posDiffSet_iff.mpr", "to": []}
+{"paper": "1904.12262", "from": "IsExteriorUnitNormal.mem_self", "to": ["IsExteriorUnitNormal"]}
+{"paper": "1904.12262", "from": "IsExteriorUnitNormal", "to": ["exists_regularBoundaryPoint_notMem_finset_of_not_isPolytope"]}
+{"paper": "1904.12262", "from": "exists_regularBoundaryPoint_notMem_finset_of_not_isPolytope", "to": []}
+{"paper": "1904.12262", "from": "IsRegularBoundaryPoint", "to": ["IsExteriorUnitNormal", "exists_nhds_disjoint_vadd_of_notMem_nhds_supportFaceSet._abel_1_1", "unit_riesz_of_strongDual"]}
+{"paper": "1904.12262", "from": "exists_nhds_disjoint_vadd_of_notMem_nhds_supportFaceSet._abel_1_1", "to": []}
+{"paper": "1904.12262", "from": "unit_riesz_of_strongDual", "to": []}
+{"paper": "1904.12262", "from": "IsRegularBoundaryPoint.mem_frontier", "to": ["IsRegularBoundaryPoint"]}
+{"paper": "1904.12262", "from": "IsRegularBoundaryPoint.eq_of_isExteriorUnitNormal", "to": ["IsExteriorUnitNormal", "IsRegularBoundaryPoint"]}
+{"paper": "1904.12262", "from": "indicatorConv_le_measureReal_univ", "to": []}
+{"paper": "1904.12262", "from": "indicatorConv_add_measure", "to": []}
+{"paper": "1904.12262", "from": "IsExteriorUnitNormal.inner_le", "to": ["IsExteriorUnitNormal"]}
+{"paper": "1904.12262", "from": "IsExteriorUnitNormal.norm_eq_one", "to": ["IsExteriorUnitNormal"]}
+{"paper": "1904.12262", "from": "IsExteriorUnitNormal.mem_frontier", "to": ["IsExteriorUnitNormal"]}
+{"paper": "1904.12262", "from": "eq_of_isFacet_subset_isFacet", "to": []}
+{"paper": "1904.12262", "from": "facetSupportHalfspace", "to": []}
+{"paper": "1904.12262", "from": "mem_facetSupportHalfspace_iff.mp", "to": []}
+{"paper": "1904.12262", "from": "facetSupportHalfspace_eq_halfspace", "to": []}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_slab_prism_div_zero._simp_1_11", "to": []}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_slab_prism_div_zero._simp_1_8", "to": []}
+{"paper": "1904.12262", "from": "measurePreserving_orthogonalSplit", "to": []}
+{"paper": "1904.12262", "from": "measurableEquivOrthogonalSplit_apply", "to": []}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_slab_prism_div_zero._abel_1_3", "to": []}
+{"paper": "1904.12262", "from": "isClosedEmbedding_affineIsometry", "to": []}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_slab_prism_div_zero._simp_1_9", "to": []}
+{"paper": "1904.12262", "from": "measurableEquivOrthogonalSplit", "to": []}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_slab_prism_div_zero._simp_1_10", "to": []}
+{"paper": "1904.12262", "from": "exists_compact_interior_and_open_superset_volumeReal_diff_lt", "to": []}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_slab_prism_div_zero._simp_1_4", "to": []}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_slab_prism_div_zero._simp_1_7", "to": []}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_slab_prism_div_zero._proof_1_1", "to": []}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_slab_prism_div_zero._abel_1_2", "to": []}
+{"paper": "1904.12262", "from": "mem_facetSupportHalfspace_iff", "to": []}
+{"paper": "1904.12262", "from": "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._abel_1_6", "to": []}
+{"paper": "1904.12262", "from": "preimage_intrinsicInterior_eq_interior", "to": []}
+{"paper": "1904.12262", "from": "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._abel_1_1", "to": []}
+{"paper": "1904.12262", "from": "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._simp_1_2", "to": []}
+{"paper": "1904.12262", "from": "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._simp_1_10", "to": []}
+{"paper": "1904.12262", "from": "subset_facetSupportHalfspace", "to": []}
+{"paper": "1904.12262", "from": "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._simp_1_5", "to": []}
+{"paper": "1904.12262", "from": "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._simp_1_8", "to": []}
+{"paper": "1904.12262", "from": "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._simp_1_9", "to": []}
+{"paper": "1904.12262", "from": "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._abel_1_14", "to": []}
+{"paper": "1904.12262", "from": "exists_pos_volumeReal_subfacet_wedge_eq_mul_sq._abel_1_13", "to": []}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_subfacet_wedge_div_sq_zero._simp_1_2", "to": []}
+{"paper": "1904.12262", "from": "tendsto_volume_symmDiff_subfacet_wedge_div_sq_zero._abel_1_1", "to": []}
+{"paper": "1904.12262", "from": "inter_affineSpan_eq_of_isFace", "to": []}
+{"paper": "1904.12262", "from": "map_comap_eq_self", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_facet_of_disjoint_interior._proof_1_3", "to": []}
+{"paper": "1904.12262", "from": "range_vadd_subtype", "to": []}
+{"paper": "1904.12262", "from": "measurableEmbedding_affineIsometry", "to": []}
+{"paper": "1904.12262", "from": "exists_unit_normal_separating_of_disjoint_interior", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_facet_of_disjoint_interior._proof_1_2", "to": []}
+{"paper": "1904.12262", "from": "vectorSpan_eq_top_of_nonempty_interior", "to": []}
+{"paper": "1904.12262", "from": "range_subtype", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_facet_of_disjoint_interior._proof_1_1", "to": []}
+{"paper": "1904.12262", "from": "exists_affineIsometry_affineSubspace", "to": []}
+{"paper": "1904.12262", "from": "measure_le_conv_facet_of_disjoint_interior._simp_1_4", "to": []}
+{"paper": "1904.12262", "from": "integrable_indicator_sub", "to": []}
+{"paper": "1904.12262", "from": "measure_le_conv_facet_of_disjoint_interior._proof_1_1", "to": []}
+{"paper": "1904.12262", "from": "measure_le_conv_facet_of_disjoint_interior._proof_1_2", "to": []}
+{"paper": "1904.12262", "from": "hausdorffMeasure_restrict_eq_smul_map_volume", "to": []}
+{"paper": "1904.12262", "from": "measure_le_conv_facet_of_disjoint_interior._simp_1_5", "to": []}
+{"paper": "1904.12262", "from": "measure_le_conv_facet_of_disjoint_interior._simp_1_3", "to": []}
+{"paper": "1904.12262", "from": "measure_le_conv_facet_of_disjoint_interior._abel_1_6", "to": []}
+{"paper": "1904.12262", "from": "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._proof_1_1", "to": []}
+{"paper": "1904.12262", "from": "orthogonalSplitEquiv", "to": []}
+{"paper": "1904.12262", "from": "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._simp_1_9", "to": []}
+{"paper": "1904.12262", "from": "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._simp_1_4", "to": []}
+{"paper": "1904.12262", "from": "measurableEquivOrthogonalSplit_def", "to": []}
+{"paper": "1904.12262", "from": "isClosed_facetSupportHalfspace", "to": []}
+{"paper": "1904.12262", "from": "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._simp_1_8", "to": []}
+{"paper": "1904.12262", "from": "ae_hausdorffMeasure_restrict_iff", "to": []}
+{"paper": "1904.12262", "from": "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._simp_1_7", "to": []}
+{"paper": "1904.12262", "from": "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._proof_1_2", "to": []}
+{"paper": "1904.12262", "from": "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._abel_1_5", "to": []}
+{"paper": "1904.12262", "from": "indicatorConv_image_affineIsometry", "to": []}
+{"paper": "1904.12262", "from": "tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero._abel_1_3", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_8", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._abel_1_12", "to": []}
+{"paper": "1904.12262", "from": "facetTransVec", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._abel_1_18", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._abel_1_11", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._abel_1_19", "to": []}
+{"paper": "1904.12262", "from": "admitsWeakTiling_compl_vadd", "to": []}
+{"paper": "1904.12262", "from": "isPolytope_image_affineIsometry_iff", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_2", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._abel_1_10", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._proof_1_20", "to": []}
+{"paper": "1904.12262", "from": "volume_pos_of_admitsWeakTiling_compl", "to": ["AdmitsWeakTiling", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._proof_1_21", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_1", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_13", "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_7", "setLIntegral_indicatorConv"]}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_1", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_13", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._proof_1_21", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._simp_1_7", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._proof_1_22", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl._abel_1_9", "to": []}
+{"paper": "1904.12262", "from": "belt_ncard_vadd", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_10", "to": []}
+{"paper": "1904.12262", "from": "isFacet_neg_of_isFacet", "to": []}
+{"paper": "1904.12262", "from": "facetShiftedMeasure_eq_map_restrict", "to": ["facetRelintShift", "facetRestrMeasure_def", "facetShiftedMeasure", "facetShiftedMeasure_def", "facetShiftedMeasure_eq_map_restrict._simp_1_1", "facetShiftedMeasure_eq_map_restrict._simp_1_2", "facetShiftedMeasure_eq_map_restrict._simp_1_3", "facetTransVec", "measurableSet_intrinsicInterior_sub"]}
+{"paper": "1904.12262", "from": "unit_normal_facetTransVec_spec", "to": ["facetTransVec", "facetTransVec_sub_mem", "unit_normal_facetTransVec_spec._abel_1_1"]}
+{"paper": "1904.12262", "from": "facetShiftedMeasure", "to": ["facetRestrMeasure", "facetTransVec", "isLocallyFiniteMeasure_map_sub", "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_11", "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_2", "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_9", "volume_hyperplane_eq_zero"]}
+{"paper": "1904.12262", "from": "volume_hyperplane_eq_zero", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_11", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_9", "to": []}
+{"paper": "1904.12262", "from": "isLocallyFiniteMeasure_map_sub", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_2", "to": []}
+{"paper": "1904.12262", "from": "eq_facetTransVec_vadd_neg", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_facet_facetShiftedMeasure._simp_1_1", "to": []}
+{"paper": "1904.12262", "from": "indicatorConv_vadd_map_sub", "to": []}
+{"paper": "1904.12262", "from": "nonempty_interior_innerFacetPrism_and_outerFacetPrism._simp_1_1", "to": []}
+{"paper": "1904.12262", "from": "outerFacetPrism_eq_vadd_innerFacetPrism", "to": []}
+{"paper": "1904.12262", "from": "exists_prism_param", "to": ["exists_prism_param._abel_1_4", "exists_prism_param._abel_1_5", "exists_prism_param._abel_1_7", "exists_prism_param._abel_1_8", "exists_prism_param._proof_1_1", "facetTransVec", "measurableEquivOrthogonalSplit_apply", "measurableEquivOrthogonalSplit_def", "measurePreserving_orthogonalSplit", "measurePreserving_shear", "orthogonalSplitEquiv", "outerFacetPrism", "outerFacetPrism_def", "range_vadd_subtype", "vectorSpan_eq_top_of_nonempty_interior"]}
+{"paper": "1904.12262", "from": "isPolytope_innerFacetPrism_and_outerFacetPrism", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_innerFacetPrism._proof_1_3", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_innerFacetPrism._proof_1_2", "to": []}
+{"paper": "1904.12262", "from": "measure_map_comap_eq_self", "to": []}
+{"paper": "1904.12262", "from": "facetRestrMeasure", "to": ["affineSpan_facet_eq_hyperplane", "facetRelintShift", "facetRestrMeasure_def", "one_le_indicatorConv_innerFacetPrism._abel_1_1", "one_le_indicatorConv_subfacet_of_six_le_belt._abel_1_1", "one_le_indicatorConv_subfacet_of_six_le_belt._simp_1_2", "one_le_indicatorConv_subfacet_of_six_le_belt._simp_1_3"]}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_innerFacetPrism._abel_1_1", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_subfacet_of_six_le_belt._simp_1_2", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_subfacet_of_six_le_belt._abel_1_1", "to": []}
+{"paper": "1904.12262", "from": "one_le_indicatorConv_subfacet_of_six_le_belt._simp_1_3", "to": []}
+{"paper": "1904.12262", "from": "affineSpan_facet_eq_hyperplane", "to": []}
+{"paper": "1904.12262", "from": "facetRestrMeasure_def", "to": []}
+{"paper": "1904.12262", "from": "subfacetShiftedMeasure", "to": ["centeredClosedUnitCube", "centeredClosedUnitCube_def", "facetTransVec", "fourier_compSubConst_apply", "midpoint_facetTransVec_sub_mem_interior_of_eight_le_belt", "subfacetRestrMeasure", "subfacet_intersection_polytope_of_eight_le_belt._simp_1_1", "subfacet_intersection_polytope_of_eight_le_belt._simp_1_2"]}
+{"paper": "1904.12262", "from": "subfacet_intersection_polytope_of_eight_le_belt._simp_1_1", "to": []}
+{"paper": "1904.12262", "from": "subfacet_intersection_polytope_of_eight_le_belt._simp_1_2", "to": []}
+{"paper": "1904.12262", "from": "midpoint_facetTransVec_sub_mem_interior_of_eight_le_belt", "to": []}
+{"paper": "1904.12262", "from": "centeredClosedUnitCube_def", "to": []}
+{"paper": "1904.12262", "from": "fourier_compSubConst_apply", "to": []}
+{"paper": "1904.12262", "from": "integral_countingOn", "to": []}
+{"paper": "1904.12262", "from": "spectralKernel_zero", "to": ["spectralKernel", "spectralKernel_apply"]}
+{"paper": "1904.12262", "from": "countingOn_union_disjoint", "to": []}
+{"paper": "1904.12262", "from": "countingOn_singleton", "to": []}
+{"paper": "1904.12262", "from": "spectralKernel_apply", "to": ["continuous_expCharLp", "norm_orthonormal_proj_finset_sq", "spectralKernel"]}
+{"paper": "1904.12262", "from": "norm_orthonormal_proj_finset_sq", "to": []}
+{"paper": "1904.12262", "from": "continuous_expCharLp", "to": []}
+{"paper": "1904.12262", "from": "integrable_countingOn_iff", "to": []}
+{"paper": "1904.12262", "from": "spectralKernel_def", "to": ["fourier_indicator_one_eq_fourierMeasure", "spectralKernel"]}
+{"paper": "1904.12262", "from": "fourier_indicator_one_eq_fourierMeasure", "to": []}
+{"paper": "1904.12262", "from": "spectralKernel_neg", "to": ["continuous_volumeReal_vadd_inter._simp_1_2", "conv_spectralKernel_eq_one_of_hasLebesgueSpectrum._abel_1_1", "spectralKernel", "spectralKernel_apply", "tendsto_integral_schwartz_of_vague"]}
+{"paper": "1904.12262", "from": "conv_spectralKernel_eq_one_of_hasLebesgueSpectrum._abel_1_1", "to": []}
+{"paper": "1904.12262", "from": "continuous_volumeReal_vadd_inter._simp_1_2", "to": []}
+{"paper": "1904.12262", "from": "tendsto_integral_schwartz_of_vague", "to": []}
+{"paper": "1904.12262", "from": "IsUniformlyTranslationBounded.exists_integral_norm_sub_le", "to": []}
+{"paper": "1904.12262", "from": "isUniformlyTranslationBounded_iff.mp", "to": []}
+{"paper": "1904.12262", "from": "mem_fourierIndicatorZeroSet_iff", "to": ["fourierIndicatorZeroSet"]}
+{"paper": "1904.12262", "from": "countingOn_neg_finset", "to": []}
+{"paper": "1904.12262", "from": "mem_posDiffSet_iff._simp_1", "to": ["facetShiftedMeasure_eq_map_restrict._simp_1_1", "isOpen_posDiffSet._simp_1_1", "isOpen_posDiffSet._simp_1_2", "mem_posDiffSet_iff", "posDiffSet"]}
+{"paper": "1904.12262", "from": "isOpen_posDiffSet._simp_1_1", "to": []}
+{"paper": "1904.12262", "from": "isOpen_posDiffSet._simp_1_2", "to": []}
+{"paper": "1904.12262", "from": "facetShiftedMeasure_eq_map_restrict._simp_1_1", "to": []}
+{"paper": "1904.12262", "from": "measurableSet_intrinsicInterior_sub", "to": ["measurableEmbedding_affineIsometry", "preimage_intrinsicInterior_eq_interior", "range_subtype"]}
+{"paper": "1904.12262", "from": "facetRelintShift", "to": []}
+{"paper": "1904.12262", "from": "facetShiftedMeasure_def", "to": []}
+{"paper": "1904.12262", "from": "facetShiftedMeasure_eq_map_restrict._simp_1_3", "to": []}
+{"paper": "1904.12262", "from": "facetShiftedMeasure_eq_map_restrict._simp_1_2", "to": []}
+{"paper": "1904.12262", "from": "unit_normal_facetTransVec_spec._abel_1_1", "to": []}
+{"paper": "1904.12262", "from": "facetTransVec_sub_mem", "to": []}
+{"paper": "1904.12262", "from": "outerFacetPrism_def", "to": []}
+{"paper": "1904.12262", "from": "measurePreserving_shear", "to": []}
+{"paper": "1904.12262", "from": "exists_prism_param._abel_1_8", "to": []}
+{"paper": "1904.12262", "from": "exists_prism_param._proof_1_1", "to": []}
+{"paper": "1904.12262", "from": "exists_prism_param._abel_1_4", "to": []}
+{"paper": "1904.12262", "from": "exists_prism_param._abel_1_5", "to": []}
+{"paper": "1904.12262", "from": "exists_prism_param._abel_1_7", "to": []}
+{"paper": "1904.12262", "from": "subfacetRestrMeasure", "to": ["facetRestrMeasure", "subfacetRelintShift"]}
+{"paper": "1904.12262", "from": "subfacetRelintShift", "to": []}

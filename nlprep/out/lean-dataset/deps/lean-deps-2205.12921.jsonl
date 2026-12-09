@@ -1,0 +1,175 @@
+{"paper": "2205.12921", "from": "Conjecture1PNat", "to": ["HasMonoQuad"]}
+{"paper": "2205.12921", "from": "conjecture1PNat_iff_hindmanPairSumProdConjecture", "to": ["Conjecture1PNat", "HasMonoQuad", "conjecture1PNat_iff", "hasMonoQuad_iff.mpr"]}
+{"paper": "2205.12921", "from": "thm_1_1_main", "to": ["HasMonoSumProdChain", "hasMonoSumProdChain_of_moreira", "isLocallyBalancedColoring_or_exists_isThickSet", "thm_1_1_main_of_isThickSet", "thm_1_6_local_repaired"]}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet", "to": ["HasMonoSumProdChain", "exists_superincreasing_thick_seq", "fin2_eq_or_eq_sub", "fin_zero_cons_injective", "hasMonoSumProdChain_iff.mpr", "pnatFinsetSum", "pnatFinsetSum_gt", "pnatFinsetSum_le_rangeSum", "pnatFinsetSum_lt_of_forall_lt", "pnatFinsetSum_lt_pnatFinsetSum", "pnat_prod_le_pow", "scaled_chain_of_prod_mem", "scaled_chain_of_prod_mem._proof_1", "strictMono_of_superincreasing", "thm_1_1_main_of_isThickSet._proof_1_11", "thm_1_1_main_of_isThickSet._proof_1_12", "thm_1_1_main_of_isThickSet._proof_1_13", "thm_1_1_main_of_isThickSet._proof_1_14", "thm_1_1_main_of_isThickSet._proof_1_15", "thm_1_1_main_of_isThickSet._proof_1_18", "thm_1_1_main_of_isThickSet._proof_1_25", "thm_1_1_main_of_isThickSet._proof_1_26", "thm_1_1_main_of_isThickSet._proof_1_27", "thm_1_1_main_of_isThickSet._proof_1_30", "thm_1_1_main_of_isThickSet._proof_1_31", "thm_1_1_main_of_isThickSet._proof_1_33", "thm_1_1_main_of_isThickSet._proof_1_34", "thm_1_1_main_of_isThickSet._proof_1_35", "thm_1_1_main_of_isThickSet._proof_1_4", "thm_1_1_main_of_isThickSet._proof_1_5", "thm_1_1_main_of_isThickSet._proof_1_8", "thm_1_1_main_of_isThickSet._simp_1_1", "thm_1_1_main_of_isThickSet._simp_1_2", "thm_1_1_main_of_isThickSet._simp_1_28", "thm_1_1_main_of_isThickSet._simp_1_29", "thm_1_1_main_of_isThickSet._simp_1_3", "thm_1_1_main_of_isThickSet._simp_1_7", "thm_1_1_main_of_isThickSet._simp_1_9"]}
+{"paper": "2205.12921", "from": "thm_1_2_m2", "to": ["hasMonoQuad_m2_of_moreira", "isLocallyBalancedColoring_or_exists_isThickSet", "thm_1_2_m2_of_isThickSet", "thm_1_6_local_repaired"]}
+{"paper": "2205.12921", "from": "thm_1_2_m2_of_isThickSet", "to": ["exists_gt_mul_mem_of_isThickSet", "fin2_eq_or_eq_sub", "thm_1_2_m2_of_isThickSet._proof_1_1", "thm_1_2_m2_of_isThickSet._proof_1_2", "thm_1_2_m2_of_isThickSet._proof_1_3", "thm_1_2_m2_of_isThickSet._proof_1_4", "thm_1_2_m2_of_isThickSet._proof_1_5"]}
+{"paper": "2205.12921", "from": "thm_1_3_moreira", "to": []}
+{"paper": "2205.12921", "from": "thm_1_4_pos", "to": []}
+{"paper": "2205.12921", "from": "prop_1_5_balanced_pos", "to": ["IsLocallyBalanced", "IsLocallyBalanced.exists_isMinimalMulLeftIdeal_mem", "thm_3_2_pos_plus_plus"]}
+{"paper": "2205.12921", "from": "prop_1_5_balanced_pos_coloring", "to": ["IsLocallyBalancedColoring", "isLocallyBalancedColoring_iff.mp", "prop_1_5_balanced_pos"]}
+{"paper": "2205.12921", "from": "thm_1_6_local_repaired", "to": ["HasMonoMoreiraConfig", "IsLocallyBalanced.exists_isMinimalMulLeftIdeal_mem", "IsLocallyBalancedColoring", "isLocallyBalancedColoring_iff.mp", "local_moreira_of_ideal", "local_moreira_of_not_aps"]}
+{"paper": "2205.12921", "from": "literal_thm_1_6_zero_refutation", "to": ["HasLiteralLocalConfigZero", "IsLocallyBalancedColoring", "counterexampleColoring", "isLocallyBalancedColoring_counterexampleColoring", "not_hasLiteralLocalConfigZero_counterexample"]}
+{"paper": "2205.12921", "from": "literal_thm_1_6_one_refutation", "to": ["HasLiteralLocalConfigOne", "IsLocallyBalancedColoring", "counterexampleColoring", "isLocallyBalancedColoring_counterexampleColoring", "not_hasLiteralLocalConfigOne_counterexample"]}
+{"paper": "2205.12921", "from": "lem_2_1_mi", "to": []}
+{"paper": "2205.12921", "from": "lem_2_3_ps_1", "to": []}
+{"paper": "2205.12921", "from": "lem_2_3_ps_1_cover", "to": []}
+{"paper": "2205.12921", "from": "lem_2_3_ps_2", "to": []}
+{"paper": "2205.12921", "from": "lem_2_3_ps_3", "to": []}
+{"paper": "2205.12921", "from": "thm_2_4_ip_vdw", "to": []}
+{"paper": "2205.12921", "from": "thm_3_1_pos_plus", "to": []}
+{"paper": "2205.12921", "from": "thm_3_2_pos_plus_plus", "to": []}
+{"paper": "2205.12921", "from": "cor_3_3_central_pos", "to": []}
+{"paper": "2205.12921", "from": "thm_3_4_balanced_quad", "to": ["IsLocallyBalanced", "IsLocallyBalanced.exists_isMinimalMulLeftIdeal_mem", "balanced_quad_of_ideal", "balanced_quad_of_not_aps", "isLocallyBalanced_iff.mp"]}
+{"paper": "2205.12921", "from": "thm_3_4_balanced_quad_coloring", "to": ["HasMonoQuad", "IsLocallyBalancedColoring", "hasMonoQuad_iff.mpr", "isLocallyBalancedColoring_iff.mp", "thm_3_4_balanced_quad"]}
+{"paper": "2205.12921", "from": "HasMonoQuad", "to": []}
+{"paper": "2205.12921", "from": "conjecture1PNat_iff", "to": ["Conjecture1PNat", "HasMonoQuad", "hasMonoQuad_iff.mpr"]}
+{"paper": "2205.12921", "from": "hasMonoQuad_iff.mpr", "to": []}
+{"paper": "2205.12921", "from": "HasMonoSumProdChain", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_or_exists_isThickSet", "to": ["IsLocallyBalancedColoring", "isLocallyBalancedColoring_iff.mpr", "isLocallyBalancedColoring_or_exists_isThickSet._proof_1_3", "isLocallyBalancedColoring_or_exists_isThickSet._proof_1_4", "isLocallyBalancedColoring_or_exists_isThickSet._proof_1_7", "isLocallyBalancedColoring_or_exists_isThickSet._simp_1_1", "isLocallyBalancedColoring_or_exists_isThickSet._simp_1_2", "isLocallyBalancedColoring_or_exists_isThickSet._simp_1_5", "isLocallyBalancedColoring_or_exists_isThickSet._simp_1_6", "isLocallyBalanced_iff.mpr"]}
+{"paper": "2205.12921", "from": "hasMonoSumProdChain_of_moreira", "to": ["HasMonoMoreiraConfig", "HasMonoSumProdChain", "exists_superincreasing_thick_seq", "fin_zero_cons_injective", "hasMonoMoreiraConfig_iff.mp", "hasMonoSumProdChain_iff.mpr", "hasMonoSumProdChain_of_moreira._proof_1_6", "hasMonoSumProdChain_of_moreira._proof_1_9", "hasMonoSumProdChain_of_moreira._simp_1_1", "hasMonoSumProdChain_of_moreira._simp_1_2", "hasMonoSumProdChain_of_moreira._simp_1_3", "hasMonoSumProdChain_of_moreira._simp_1_4", "hasMonoSumProdChain_of_moreira._simp_1_5", "hasMonoSumProdChain_of_moreira._simp_1_7", "hasMonoSumProdChain_of_moreira._simp_1_8", "pnatFinsetSum_le_rangeSum", "pnatFinsetSum_lt_of_forall_lt", "pnat_prod_le_pow", "scaled_chain_of_prod_mem", "scaled_chain_of_prod_mem._proof_1", "strictMono_of_superincreasing", "thm_1_1_main_of_isThickSet._proof_1_11", "thm_1_1_main_of_isThickSet._proof_1_12", "thm_1_1_main_of_isThickSet._proof_1_14", "thm_1_1_main_of_isThickSet._proof_1_15", "thm_1_1_main_of_isThickSet._proof_1_25", "thm_1_1_main_of_isThickSet._proof_1_30", "thm_1_1_main_of_isThickSet._proof_1_33", "thm_1_1_main_of_isThickSet._proof_1_35", "thm_1_1_main_of_isThickSet._proof_1_4", "thm_1_1_main_of_isThickSet._proof_1_5", "thm_1_1_main_of_isThickSet._simp_1_1", "thm_1_1_main_of_isThickSet._simp_1_2", "thm_1_1_main_of_isThickSet._simp_1_29", "thm_1_1_main_of_isThickSet._simp_1_3", "thm_1_1_main_of_isThickSet._simp_1_9"]}
+{"paper": "2205.12921", "from": "strictMono_of_superincreasing", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_14", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._simp_1_2", "to": []}
+{"paper": "2205.12921", "from": "pnat_prod_le_pow", "to": []}
+{"paper": "2205.12921", "from": "pnatFinsetSum_lt_of_forall_lt", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._simp_1_29", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_35", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_4", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._simp_1_3", "to": []}
+{"paper": "2205.12921", "from": "scaled_chain_of_prod_mem", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._simp_1_1", "to": []}
+{"paper": "2205.12921", "from": "pnatFinsetSum_le_rangeSum", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_33", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_5", "to": []}
+{"paper": "2205.12921", "from": "fin_zero_cons_injective", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_12", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_25", "to": []}
+{"paper": "2205.12921", "from": "exists_superincreasing_thick_seq", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_30", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_11", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_15", "to": []}
+{"paper": "2205.12921", "from": "scaled_chain_of_prod_mem._proof_1", "to": []}
+{"paper": "2205.12921", "from": "hasMonoSumProdChain_iff.mpr", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._simp_1_9", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_31", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._simp_1_7", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_26", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_27", "to": []}
+{"paper": "2205.12921", "from": "fin2_eq_or_eq_sub", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_34", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_13", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._simp_1_28", "to": []}
+{"paper": "2205.12921", "from": "pnatFinsetSum", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_18", "to": []}
+{"paper": "2205.12921", "from": "thm_1_1_main_of_isThickSet._proof_1_8", "to": []}
+{"paper": "2205.12921", "from": "pnatFinsetSum_lt_pnatFinsetSum", "to": []}
+{"paper": "2205.12921", "from": "pnatFinsetSum_gt", "to": []}
+{"paper": "2205.12921", "from": "hasMonoQuad_m2_of_moreira", "to": ["HasMonoMoreiraConfig", "hasMonoMoreiraConfig_iff.mp", "hasMonoQuad_m2_of_moreira._proof_1_10", "hasMonoQuad_m2_of_moreira._proof_1_7", "hasMonoQuad_m2_of_moreira._proof_1_8", "hasMonoQuad_m2_of_moreira._simp_1_1", "hasMonoQuad_m2_of_moreira._simp_1_2", "hasMonoQuad_m2_of_moreira._simp_1_3", "hasMonoQuad_m2_of_moreira._simp_1_4", "hasMonoQuad_m2_of_moreira._simp_1_5", "hasMonoQuad_m2_of_moreira._simp_1_6", "hasMonoQuad_m2_of_moreira._simp_1_9", "thm_1_2_m2_of_isThickSet._proof_1_1", "thm_1_2_m2_of_isThickSet._proof_1_4", "thm_1_2_m2_of_isThickSet._proof_1_5"]}
+{"paper": "2205.12921", "from": "thm_1_2_m2_of_isThickSet._proof_1_5", "to": []}
+{"paper": "2205.12921", "from": "thm_1_2_m2_of_isThickSet._proof_1_1", "to": []}
+{"paper": "2205.12921", "from": "thm_1_2_m2_of_isThickSet._proof_1_4", "to": []}
+{"paper": "2205.12921", "from": "exists_gt_mul_mem_of_isThickSet", "to": ["exists_gt_mul_mem_of_isThickSet._proof_1_1", "thm_1_2_m2_of_isThickSet._proof_1_2", "thm_1_2_m2_of_isThickSet._proof_1_3"]}
+{"paper": "2205.12921", "from": "thm_1_2_m2_of_isThickSet._proof_1_2", "to": []}
+{"paper": "2205.12921", "from": "thm_1_2_m2_of_isThickSet._proof_1_3", "to": []}
+{"paper": "2205.12921", "from": "IsLocallyBalanced", "to": []}
+{"paper": "2205.12921", "from": "IsLocallyBalanced.exists_isMinimalMulLeftIdeal_mem", "to": ["IsLocallyBalanced", "isLocallyBalancedColoring_iff.mp", "isLocallyBalanced_iff.mp"]}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_iff.mp", "to": []}
+{"paper": "2205.12921", "from": "IsLocallyBalancedColoring", "to": ["IsLocallyBalanced", "local_moreira_of_ideal"]}
+{"paper": "2205.12921", "from": "local_moreira_of_ideal", "to": []}
+{"paper": "2205.12921", "from": "HasMonoMoreiraConfig", "to": []}
+{"paper": "2205.12921", "from": "local_moreira_of_not_aps", "to": []}
+{"paper": "2205.12921", "from": "HasLiteralLocalConfigZero", "to": []}
+{"paper": "2205.12921", "from": "counterexampleColoring", "to": ["sqrtPowTwoDepth"]}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_counterexampleColoring", "to": ["IsLocallyBalancedColoring", "counterexampleColoring", "counterexampleColoring_eq_one_of_mod_three_eq_two", "counterexampleColoring_eq_zero_of_mod_three_eq_one", "isLocallyBalancedColoring_counterexampleColoring._proof_1_4", "isLocallyBalancedColoring_counterexampleColoring._proof_1_5", "isLocallyBalancedColoring_counterexampleColoring._proof_1_6", "isLocallyBalancedColoring_counterexampleColoring._proof_1_7", "isLocallyBalancedColoring_counterexampleColoring._proof_1_8", "isLocallyBalancedColoring_counterexampleColoring._proof_1_9", "isLocallyBalancedColoring_counterexampleColoring._simp_1_1", "isLocallyBalancedColoring_counterexampleColoring._simp_1_2", "isLocallyBalancedColoring_counterexampleColoring._simp_1_3", "isLocallyBalancedColoring_iff", "isLocallyBalanced_iff"]}
+{"paper": "2205.12921", "from": "not_hasLiteralLocalConfigZero_counterexample", "to": ["HasLiteralLocalConfigZero", "counterexampleColoring", "counterexampleColoring_ne_sq", "counterexampleColoring_one", "filter_lt_one_fin2", "hasLiteralLocalConfigZero_iff", "isSquare_of_counterexampleColoring_eq_zero_of_odd", "not_both_one_add_and_one_add_four_mul_square", "not_hasLiteralLocalConfigZero_counterexample._proof_1_1", "not_hasLiteralLocalConfigZero_counterexample._proof_1_2", "not_hasLiteralLocalConfigZero_counterexample._proof_1_3", "not_hasLiteralLocalConfigZero_counterexample._proof_1_4", "not_hasLiteralLocalConfigZero_counterexample._proof_1_5", "not_hasLiteralLocalConfigZero_counterexample._proof_1_6", "not_hasLiteralLocalConfigZero_counterexample._proof_1_7", "not_hasLiteralLocalConfigZero_counterexample._proof_1_8", "not_hasLiteralLocalConfigZero_counterexample._proof_1_9", "not_isSquare_of_mod_four_eq_three"]}
+{"paper": "2205.12921", "from": "HasLiteralLocalConfigOne", "to": []}
+{"paper": "2205.12921", "from": "not_hasLiteralLocalConfigOne_counterexample", "to": ["HasLiteralLocalConfigOne", "balanced_quad_of_ideal", "balanced_quad_of_not_aps", "counterexampleColoring", "hasLiteralLocalConfigOne_iff.mp", "hasLiteralLocalConfigZero_iff.mpr", "hasMonoMoreiraConfig_iff.mp", "hasMonoQuad_m2_of_moreira._proof_1_10", "hasMonoQuad_m2_of_moreira._proof_1_7", "hasMonoQuad_m2_of_moreira._proof_1_8", "hasMonoQuad_m2_of_moreira._simp_1_2", "hasMonoQuad_m2_of_moreira._simp_1_6", "hasMonoSumProdChain_of_moreira._proof_1_6", "hasMonoSumProdChain_of_moreira._proof_1_9", "hasMonoSumProdChain_of_moreira._simp_1_1", "hasMonoSumProdChain_of_moreira._simp_1_2", "hasMonoSumProdChain_of_moreira._simp_1_3", "hasMonoSumProdChain_of_moreira._simp_1_4", "hasMonoSumProdChain_of_moreira._simp_1_5", "hasMonoSumProdChain_of_moreira._simp_1_7", "hasMonoSumProdChain_of_moreira._simp_1_8", "isLocallyBalancedColoring_iff.mpr", "isLocallyBalancedColoring_or_exists_isThickSet._proof_1_3", "isLocallyBalancedColoring_or_exists_isThickSet._proof_1_4", "isLocallyBalancedColoring_or_exists_isThickSet._proof_1_7", "isLocallyBalancedColoring_or_exists_isThickSet._simp_1_1", "isLocallyBalancedColoring_or_exists_isThickSet._simp_1_2", "isLocallyBalancedColoring_or_exists_isThickSet._simp_1_5", "isLocallyBalancedColoring_or_exists_isThickSet._simp_1_6", "isLocallyBalanced_iff.mp", "isLocallyBalanced_iff.mpr", "not_hasLiteralLocalConfigZero_counterexample"]}
+{"paper": "2205.12921", "from": "balanced_quad_of_ideal", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalanced_iff.mp", "to": []}
+{"paper": "2205.12921", "from": "balanced_quad_of_not_aps", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalanced_iff.mpr", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_or_exists_isThickSet._simp_1_5", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_or_exists_isThickSet._proof_1_3", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_or_exists_isThickSet._proof_1_4", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_or_exists_isThickSet._simp_1_1", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_iff.mpr", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_or_exists_isThickSet._simp_1_6", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_or_exists_isThickSet._proof_1_7", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_or_exists_isThickSet._simp_1_2", "to": []}
+{"paper": "2205.12921", "from": "hasMonoSumProdChain_of_moreira._simp_1_7", "to": []}
+{"paper": "2205.12921", "from": "hasMonoSumProdChain_of_moreira._simp_1_8", "to": []}
+{"paper": "2205.12921", "from": "hasMonoSumProdChain_of_moreira._simp_1_3", "to": []}
+{"paper": "2205.12921", "from": "hasMonoSumProdChain_of_moreira._simp_1_1", "to": []}
+{"paper": "2205.12921", "from": "hasMonoSumProdChain_of_moreira._proof_1_6", "to": []}
+{"paper": "2205.12921", "from": "hasMonoSumProdChain_of_moreira._simp_1_4", "to": []}
+{"paper": "2205.12921", "from": "hasMonoSumProdChain_of_moreira._simp_1_2", "to": []}
+{"paper": "2205.12921", "from": "hasMonoMoreiraConfig_iff.mp", "to": []}
+{"paper": "2205.12921", "from": "hasMonoSumProdChain_of_moreira._proof_1_9", "to": []}
+{"paper": "2205.12921", "from": "hasMonoSumProdChain_of_moreira._simp_1_5", "to": []}
+{"paper": "2205.12921", "from": "hasMonoQuad_m2_of_moreira._proof_1_7", "to": []}
+{"paper": "2205.12921", "from": "hasMonoQuad_m2_of_moreira._proof_1_8", "to": []}
+{"paper": "2205.12921", "from": "hasMonoQuad_m2_of_moreira._simp_1_2", "to": []}
+{"paper": "2205.12921", "from": "hasMonoQuad_m2_of_moreira._proof_1_10", "to": []}
+{"paper": "2205.12921", "from": "hasMonoQuad_m2_of_moreira._simp_1_6", "to": []}
+{"paper": "2205.12921", "from": "hasMonoQuad_m2_of_moreira._simp_1_5", "to": []}
+{"paper": "2205.12921", "from": "hasMonoQuad_m2_of_moreira._simp_1_1", "to": []}
+{"paper": "2205.12921", "from": "hasMonoQuad_m2_of_moreira._simp_1_9", "to": []}
+{"paper": "2205.12921", "from": "hasMonoQuad_m2_of_moreira._simp_1_4", "to": []}
+{"paper": "2205.12921", "from": "hasMonoQuad_m2_of_moreira._simp_1_3", "to": []}
+{"paper": "2205.12921", "from": "exists_gt_mul_mem_of_isThickSet._proof_1_1", "to": []}
+{"paper": "2205.12921", "from": "sqrtPowTwoDepth", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_counterexampleColoring._proof_1_4", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_iff", "to": ["IsLocallyBalanced", "IsLocallyBalancedColoring", "counterexampleColoring_eq_one_of_mod_three_eq_two", "counterexampleColoring_eq_zero_of_mod_three_eq_one", "isLocallyBalancedColoring_counterexampleColoring._proof_1_7", "isLocallyBalancedColoring_counterexampleColoring._proof_1_8", "isLocallyBalancedColoring_counterexampleColoring._proof_1_9", "isLocallyBalancedColoring_counterexampleColoring._simp_1_2"]}
+{"paper": "2205.12921", "from": "counterexampleColoring_eq_zero_of_mod_three_eq_one", "to": []}
+{"paper": "2205.12921", "from": "counterexampleColoring_eq_one_of_mod_three_eq_two", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_counterexampleColoring._simp_1_2", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_counterexampleColoring._proof_1_9", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_counterexampleColoring._proof_1_7", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_counterexampleColoring._proof_1_8", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalanced_iff", "to": ["IsLocallyBalanced", "isLocallyBalancedColoring_counterexampleColoring._proof_1_5", "isLocallyBalancedColoring_counterexampleColoring._proof_1_6", "isLocallyBalancedColoring_counterexampleColoring._simp_1_1", "isLocallyBalancedColoring_counterexampleColoring._simp_1_3", "isSquare_of_counterexampleColoring_eq_zero_of_odd", "not_hasLiteralLocalConfigZero_counterexample._proof_1_3", "not_hasLiteralLocalConfigZero_counterexample._proof_1_4", "not_hasLiteralLocalConfigZero_counterexample._proof_1_5", "not_hasLiteralLocalConfigZero_counterexample._proof_1_6"]}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_counterexampleColoring._proof_1_6", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_counterexampleColoring._proof_1_5", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_counterexampleColoring._simp_1_1", "to": []}
+{"paper": "2205.12921", "from": "isLocallyBalancedColoring_counterexampleColoring._simp_1_3", "to": []}
+{"paper": "2205.12921", "from": "not_hasLiteralLocalConfigZero_counterexample._proof_1_6", "to": []}
+{"paper": "2205.12921", "from": "isSquare_of_counterexampleColoring_eq_zero_of_odd", "to": []}
+{"paper": "2205.12921", "from": "not_hasLiteralLocalConfigZero_counterexample._proof_1_4", "to": []}
+{"paper": "2205.12921", "from": "not_hasLiteralLocalConfigZero_counterexample._proof_1_5", "to": []}
+{"paper": "2205.12921", "from": "not_hasLiteralLocalConfigZero_counterexample._proof_1_3", "to": []}
+{"paper": "2205.12921", "from": "counterexampleColoring_one", "to": ["counterexampleColoring", "counterexampleColoring_def", "not_hasLiteralLocalConfigZero_counterexample._proof_1_1", "not_hasLiteralLocalConfigZero_counterexample._proof_1_2", "sqrtPowTwoDepth"]}
+{"paper": "2205.12921", "from": "not_hasLiteralLocalConfigZero_counterexample._proof_1_2", "to": []}
+{"paper": "2205.12921", "from": "not_hasLiteralLocalConfigZero_counterexample._proof_1_1", "to": []}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square", "to": ["not_both_one_add_and_one_add_four_mul_square._proof_1_1", "not_both_one_add_and_one_add_four_mul_square._proof_1_10", "not_both_one_add_and_one_add_four_mul_square._proof_1_11", "not_both_one_add_and_one_add_four_mul_square._proof_1_12", "not_both_one_add_and_one_add_four_mul_square._proof_1_2", "not_both_one_add_and_one_add_four_mul_square._proof_1_3", "not_both_one_add_and_one_add_four_mul_square._proof_1_4", "not_both_one_add_and_one_add_four_mul_square._proof_1_5", "not_both_one_add_and_one_add_four_mul_square._proof_1_6", "not_both_one_add_and_one_add_four_mul_square._proof_1_7", "not_both_one_add_and_one_add_four_mul_square._proof_1_8", "not_both_one_add_and_one_add_four_mul_square._proof_1_9", "not_hasLiteralLocalConfigZero_counterexample._proof_1_9"]}
+{"paper": "2205.12921", "from": "not_hasLiteralLocalConfigZero_counterexample._proof_1_9", "to": []}
+{"paper": "2205.12921", "from": "not_hasLiteralLocalConfigZero_counterexample._proof_1_8", "to": []}
+{"paper": "2205.12921", "from": "not_isSquare_of_mod_four_eq_three", "to": []}
+{"paper": "2205.12921", "from": "hasLiteralLocalConfigZero_iff", "to": []}
+{"paper": "2205.12921", "from": "counterexampleColoring_ne_sq", "to": ["counterexampleColoring", "counterexampleColoring_def", "counterexampleColoring_eq_one_of_mod_three_eq_two", "counterexampleColoring_eq_zero_of_mod_three_eq_one", "counterexampleColoring_ne_sq._proof_1_1", "counterexampleColoring_ne_sq._proof_1_2", "counterexampleColoring_ne_sq._proof_1_3", "counterexampleColoring_ne_sq._proof_1_4", "counterexampleColoring_ne_sq._proof_1_5", "counterexampleColoring_ne_sq._proof_1_6", "filter_lt_one_fin2", "hasLiteralLocalConfigOne_iff.mp", "hasLiteralLocalConfigZero_iff.mpr", "not_hasLiteralLocalConfigZero_counterexample._proof_1_7", "sqrtPowTwoDepth", "sqrtPowTwoDepth_sq_mul"]}
+{"paper": "2205.12921", "from": "filter_lt_one_fin2", "to": []}
+{"paper": "2205.12921", "from": "not_hasLiteralLocalConfigZero_counterexample._proof_1_7", "to": []}
+{"paper": "2205.12921", "from": "hasLiteralLocalConfigZero_iff.mpr", "to": []}
+{"paper": "2205.12921", "from": "hasLiteralLocalConfigOne_iff.mp", "to": []}
+{"paper": "2205.12921", "from": "counterexampleColoring_def", "to": ["counterexampleColoring", "not_both_one_add_and_one_add_four_mul_square._proof_1_1", "not_both_one_add_and_one_add_four_mul_square._proof_1_10", "not_both_one_add_and_one_add_four_mul_square._proof_1_11", "not_both_one_add_and_one_add_four_mul_square._proof_1_12", "not_both_one_add_and_one_add_four_mul_square._proof_1_2", "not_both_one_add_and_one_add_four_mul_square._proof_1_3", "not_both_one_add_and_one_add_four_mul_square._proof_1_4", "not_both_one_add_and_one_add_four_mul_square._proof_1_5", "not_both_one_add_and_one_add_four_mul_square._proof_1_6", "not_both_one_add_and_one_add_four_mul_square._proof_1_7", "not_both_one_add_and_one_add_four_mul_square._proof_1_8", "not_both_one_add_and_one_add_four_mul_square._proof_1_9", "sqrtPowTwoDepth"]}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square._proof_1_5", "to": []}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square._proof_1_6", "to": []}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square._proof_1_7", "to": []}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square._proof_1_4", "to": []}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square._proof_1_11", "to": []}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square._proof_1_8", "to": []}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square._proof_1_12", "to": []}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square._proof_1_10", "to": []}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square._proof_1_1", "to": []}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square._proof_1_9", "to": []}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square._proof_1_3", "to": []}
+{"paper": "2205.12921", "from": "not_both_one_add_and_one_add_four_mul_square._proof_1_2", "to": []}
+{"paper": "2205.12921", "from": "counterexampleColoring_ne_sq._proof_1_1", "to": []}
+{"paper": "2205.12921", "from": "counterexampleColoring_ne_sq._proof_1_2", "to": []}
+{"paper": "2205.12921", "from": "counterexampleColoring_ne_sq._proof_1_5", "to": []}
+{"paper": "2205.12921", "from": "sqrtPowTwoDepth_sq_mul", "to": ["counterexampleColoring_ne_sq._proof_1_3", "counterexampleColoring_ne_sq._proof_1_4", "counterexampleColoring_ne_sq._proof_1_6", "sqrtPowTwoDepth", "sqrtPowTwoDepth.eq_1", "sqrtPowTwoDepth_sq_mul._proof_1_2"]}
+{"paper": "2205.12921", "from": "counterexampleColoring_ne_sq._proof_1_4", "to": []}
+{"paper": "2205.12921", "from": "counterexampleColoring_ne_sq._proof_1_6", "to": []}
+{"paper": "2205.12921", "from": "counterexampleColoring_ne_sq._proof_1_3", "to": []}
+{"paper": "2205.12921", "from": "sqrtPowTwoDepth_sq_mul._proof_1_2", "to": []}
+{"paper": "2205.12921", "from": "sqrtPowTwoDepth.eq_1", "to": ["sqrtPowTwoDepth", "sqrtPowTwoDepth.eq_def"]}
+{"paper": "2205.12921", "from": "sqrtPowTwoDepth.eq_def", "to": ["sqrtPowTwoDepth"]}

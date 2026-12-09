@@ -1,0 +1,132 @@
+{"paper": "2304.12839", "from": "mul_integral_norm_sq_mgradient_le_of_gaussCurvature_eq_innerSupportFun", "to": ["Sph", "contMDiff_innerSupportFun_sphere", "continuous_norm_sq_mgradient_innerSupportFun", "innerSupportFun_pos_of_zero_mem_interior", "integrable_of_continuous_toSphere", "integral_mul_laplaceBeltrami_toSphere", "integral_sub_mul_laplaceBeltrami_le", "principalRadiiSymm_top_eq_inv_gaussCurvature"]}
+{"paper": "2304.12839", "from": "eq_unitBall_of_gaussCurvature_eq_innerSupportFun", "to": ["Sph", "contMDiff_innerSupportFun_sphere", "continuous_gradient_sphere", "continuous_norm_sq_mgradient_innerSupportFun", "eq_closedBall_of_innerSupportFun_eq_const", "eq_unitBall_of_gaussCurvature_eq_innerSupportFun._abel_1_1", "gradient_innerSupportFun_eq_add_mgradient", "integrable_of_continuous_toSphere", "integral_coe_sphere_eq_zero", "integral_one_toSphere_pos", "inv_gaussCurvature_eq_principalRadiiSymm_top", "mul_integral_norm_sq_mgradient_le_of_gaussCurvature_eq_innerSupportFun", "norm_integral_sq_le_mul_integral_norm_sq", "principalRadiiSymm_zero"]}
+{"paper": "2304.12839", "from": "isEllipsoid_of_gaussCurvature_eq_innerSupportFun_pow", "to": ["coneVolume_eq_rpow_of_gaussCurvature_eq_rpow", "ellipsoidOfPosDef", "eq_closedBall_of_innerSupportFun_eq_const", "forall_exists_inner_gradient_eq_of_affine_eq_zero", "innerSupportFun_ellipsoidOfPosDef", "innerSupportFun_pos_of_zero_mem_interior", "integral_inner_gradient_coneVolume_mgradient_log_eq", "integral_rpow_innerSupportFun_smul_gradient_eq", "inv_gaussCurvature_eq_principalRadiiSymm_top", "isEllipsoid_ellipsoidOfPosDef", "isOriginSymmetric_ellipsoidOfPosDef", "isUnimodularEllipsoid_of_forall_exists_inner_gradient_eq", "principalRadiiSymm_zero"]}
+{"paper": "2304.12839", "from": "isOriginEllipsoid_of_gaussCurvature_eq_innerSupportFun_pow", "to": ["isEllipsoid_of_gaussCurvature_eq_innerSupportFun_pow", "isOriginEllipsoid_ellipsoidOfPosDef"]}
+{"paper": "2304.12839", "from": "eq_closedBall_of_mul_gaussCurvature_eq_pow", "to": ["contMDiff_comp", "contMDiff_innerSupportFun_sphere", "contMDiff_norm_gradient_innerSupportFun", "continuous_deriv_comp", "eq_closedBall_zero_of_barycenter_eq_zero", "exists_pos_le_inner_tangentialHessian", "gradient_innerSupportFun_eq_add_mgradient", "innerSupportFun_pos_of_zero_mem_interior", "mgradient_comp", "norm_gradient_innerSupportFun_pos", "norm_gradient_mul_inner_mgradient_norm_gradient_eq"]}
+{"paper": "2304.12839", "from": "eq_closedBall_of_exp_mul_gaussCurvature_eq_one", "to": ["eq_closedBall_of_mul_gaussCurvature_eq_pow"]}
+{"paper": "2304.12839", "from": "eq_closedBall_of_rpow_mul_gaussCurvature_eq", "to": ["eq_closedBall_of_mul_gaussCurvature_eq_pow", "innerSupportFun_pos_of_zero_mem_interior"]}
+{"paper": "2304.12839", "from": "eq_closedBall_of_mul_principalRadiiSymm_eq", "to": ["Sph", "contMDiff_comp", "contMDiff_innerSupportFun_sphere", "contMDiff_norm_gradient_innerSupportFun", "continuous_principalRadiiSymm", "eq_closedBall_of_mul_principalRadiiSymm_eq._proof_1_1", "innerSupportFun_pos_of_zero_mem_interior", "integrable_of_continuous_toSphere", "integral_principalRadiiSymm_gradient_eq_zero_of_isOriginSymmetric", "mul_integral_norm_sq_gradient_principalRadiiSymm_le", "norm_gradient_innerSupportFun_pos", "norm_gradient_innerSupportFun_sq_eq", "principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "sigma_k_soliton_zero_counterexample", "to": ["exists_unimodular_ellipsoid_not_ball", "principalRadiiSymm", "principalRadiiSymm_zero"]}
+{"paper": "2304.12839", "from": "principalRadiiSymm_weighted_poincare_le", "to": ["_eq_iff", "principalRadiiSymm", "principalRadiiSymm_def"]}
+{"paper": "2304.12839", "from": "_eq_iff", "to": []}
+{"paper": "2304.12839", "from": "ellipsoidOfPosDef_weighted_poincare_eq", "to": ["contDiffOn_innerSupportFun_ellipsoidOfPosDef", "contMDiff_two_inner_gradient_innerSupportFun", "ellipsoidOfPosDef", "innerSupportFun_pos_of_zero_mem_interior", "inner_gradient_ellipsoidOfPosDef_eq", "integral_coneVolume_gradient_eq_zero_of_isOriginSymmetric", "isC2Plus_ellipsoidOfPosDef", "isOriginSymmetric_ellipsoidOfPosDef", "principalRadiiSymm", "principalRadiiSymm_def", "principalRadiiSymm_weighted_poincare_eq_iff", "zero_mem_interior_ellipsoidOfPosDef"]}
+{"paper": "2304.12839", "from": "mul_integral_norm_sq_gradient_principalRadiiSymm_le", "to": ["Sph", "coordDefect_nonneg", "integral_innerSupportFun_mul_principalRadiiSymm_pos", "principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "mul_integral_norm_sq_gradient_coneVolume_k_le", "to": ["mul_integral_norm_sq_gradient_principalRadiiSymm_le", "principalRadiiSymm", "principalRadiiSymm_pos"]}
+{"paper": "2304.12839", "from": "mul_integral_norm_sq_gradient_coneVolume_le", "to": ["integral_sq_principalRadiiSymm_top_eq", "mul_integral_norm_sq_gradient_principalRadiiSymm_le", "principalRadiiSymm", "principalRadiiSymm_of_gt", "principalRadiiSymm_one_eq_laplaceBeltrami_add"]}
+{"paper": "2304.12839", "from": "integral_sub_mul_laplaceBeltrami_le", "to": ["principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "forall_exists_inner_gradient_eq_of_affine_eq_zero", "to": ["Sph", "affine_integrand_sub_eq", "forall_exists_inner_gradient_eq_of_magic_top_eq", "principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "integral_rpow_innerSupportFun_smul_gradient_eq", "to": ["Sph", "contMDiff_rpow_innerSupportFun", "continuous_coe_sphereTangentEquiv_mgradient", "continuous_gradient_sphere", "gradient_innerSupportFun_eq_add_mgradient", "innerSupportFun_pos_of_zero_mem_interior", "integrable_of_continuous_toSphere", "integral_mul_laplaceBeltrami_toSphere", "integral_rpow_innerSupportFun_smul_gradient_eq._proof_1_1", "mgradient_rpow_innerSupportFun", "sphereTangentEquiv_mgradient_comp_coe"]}
+{"paper": "2304.12839", "from": "mul_integral_norm_sq_mgradient_le_of_gaussCurvature_eq_rpow", "to": ["Sph", "contMDiff_innerSupportFun_sphere", "contMDiff_rpow_innerSupportFun", "continuous_norm_sq_mgradient_innerSupportFun", "innerSupportFun_pos_of_zero_mem_interior", "integrable_of_continuous_toSphere", "integral_mul_laplaceBeltrami_toSphere", "integral_sub_mul_laplaceBeltrami_le", "mgradient_rpow_innerSupportFun", "mul_integral_norm_sq_mgradient_le_of_gaussCurvature_eq_rpow._proof_1_1"]}
+{"paper": "2304.12839", "from": "integral_norm_sq_sub_avg_le_of_gaussCurvature_eq_rpow", "to": ["Sph", "contMDiff_rpow_innerSupportFun", "continuous_coe_sphereTangentEquiv_mgradient", "innerSupportFun_pos_of_zero_mem_interior", "integral_norm_sq_sub_avg_le_of_gaussCurvature_eq_rpow._proof_1_1", "integral_norm_sub_avg_sq_mul_eq", "integral_pos_of_continuous_pos_toSphere", "integral_rpow_innerSupportFun_smul_gradient_eq", "mul_integral_norm_sq_mgradient_le_of_gaussCurvature_eq_rpow"]}
+{"paper": "2304.12839", "from": "eq_closedBall_of_gaussCurvature_eq_rpow", "to": ["Sph", "coneVolume_eq_rpow_of_gaussCurvature_eq_rpow", "contMDiff_rpow_innerSupportFun", "continuous_coe_sphereTangentEquiv_mgradient", "continuous_norm_sq_mgradient_innerSupportFun", "eq_closedBall_fin_one_of_barycenter_eq_zero", "eq_closedBall_of_mgradient_innerSupportFun_eq_zero", "eq_zero_of_continuous_nonneg_integral_nonpos", "innerSupportFun_pos_of_zero_mem_interior", "integral_coneVolume_gradient_eq_zero_iff_barycenter_eq_zero", "integral_norm_sq_sub_avg_le_of_gaussCurvature_eq_rpow", "integral_pos_of_continuous_pos_toSphere", "mul_integral_norm_sq_mgradient_le_of_gaussCurvature_eq_rpow", "unitDir"]}
+{"paper": "2304.12839", "from": "eq_unitBall_of_gaussCurvature_eq_rpow", "to": ["Euc", "eq_closedBall_of_gaussCurvature_eq_rpow", "gaussCurvature_closedBall_zero", "northPole"]}
+{"paper": "2304.12839", "from": "integral_mul_laplaceBeltrami_toSphere", "to": ["integral_toSphere_eq_smul_integral_riemannianVolume"]}
+{"paper": "2304.12839", "from": "principalRadiiSymm_top_eq_inv_gaussCurvature", "to": ["continuous_norm_sq_mgradient_innerSupportFun", "integrable_of_continuous_toSphere", "inv_gaussCurvature_eq_principalRadiiSymm_top", "principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "integrable_of_continuous_toSphere", "to": []}
+{"paper": "2304.12839", "from": "continuous_norm_sq_mgradient_innerSupportFun", "to": []}
+{"paper": "2304.12839", "from": "innerSupportFun_pos_of_zero_mem_interior", "to": ["exists_pos_le_innerSupportFun_sphere"]}
+{"paper": "2304.12839", "from": "contMDiff_innerSupportFun_sphere", "to": ["Sph", "contMDiff_comp_coe_sphere_of_contDiffOn"]}
+{"paper": "2304.12839", "from": "Sph", "to": []}
+{"paper": "2304.12839", "from": "integral_one_toSphere_pos", "to": []}
+{"paper": "2304.12839", "from": "gradient_innerSupportFun_eq_add_mgradient", "to": ["sphereTangentEquiv_mgradient_comp_coe", "sphere_val_ne_zero", "starProjection_orth_span_sphere"]}
+{"paper": "2304.12839", "from": "inv_gaussCurvature_eq_principalRadiiSymm_top", "to": ["eq_unitBall_of_gaussCurvature_eq_innerSupportFun._abel_1_1", "integral_coe_sphere_eq_zero", "norm_integral_sq_le_mul_integral_norm_sq", "principalRadiiSymm", "principalRadiiSymm_top"]}
+{"paper": "2304.12839", "from": "eq_unitBall_of_gaussCurvature_eq_innerSupportFun._abel_1_1", "to": []}
+{"paper": "2304.12839", "from": "norm_integral_sq_le_mul_integral_norm_sq", "to": []}
+{"paper": "2304.12839", "from": "integral_coe_sphere_eq_zero", "to": []}
+{"paper": "2304.12839", "from": "principalRadiiSymm_zero", "to": ["continuous_gradient_sphere", "principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "continuous_gradient_sphere", "to": []}
+{"paper": "2304.12839", "from": "eq_closedBall_of_innerSupportFun_eq_const", "to": ["eq_vadd_closedBall_of_innerSupportFun_eq_add_inner"]}
+{"paper": "2304.12839", "from": "innerSupportFun_ellipsoidOfPosDef", "to": ["ellipsoidOfPosDef", "ellipsoidOfPosDef._proof_2", "ellipsoidOfPosDef._proof_3", "ellipsoidOfPosDef.eq_1"]}
+{"paper": "2304.12839", "from": "ellipsoidOfPosDef", "to": []}
+{"paper": "2304.12839", "from": "integral_inner_gradient_coneVolume_mgradient_log_eq", "to": ["coneVolume_eq_rpow_of_gaussCurvature_eq_rpow", "coneVolume_smul_mgradient_log_eq", "contMDiff_innerSupportFun_sphere", "contMDiff_principalRadiiSymm", "gradient_innerSupportFun_eq_add_mgradient", "principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "coneVolume_eq_rpow_of_gaussCurvature_eq_rpow", "to": []}
+{"paper": "2304.12839", "from": "isUnimodularEllipsoid_of_forall_exists_inner_gradient_eq", "to": ["det_pos_of_isSymmetric_of_pos", "ellipsoidOfPosDef", "gaussCurvature_ellipsoidOfPosDef", "innerSupportFun_pos_of_zero_mem_interior", "isEllipsoid_of_forall_exists_inner_gradient_eq", "northPole"]}
+{"paper": "2304.12839", "from": "isOriginSymmetric_ellipsoidOfPosDef", "to": ["ellipsoidOfPosDef", "ellipsoidOfPosDef_def"]}
+{"paper": "2304.12839", "from": "isEllipsoid_ellipsoidOfPosDef", "to": ["coe_ellipsoidOfPosDef_eq_image", "ellipsoidOfPosDef", "posDefSqrt"]}
+{"paper": "2304.12839", "from": "isOriginEllipsoid_ellipsoidOfPosDef", "to": ["contMDiff_comp", "continuous_deriv_comp", "ellipsoidOfPosDef", "innerSupportFun_ellipsoidOfPosDef", "mgradient_comp"]}
+{"paper": "2304.12839", "from": "mgradient_comp", "to": []}
+{"paper": "2304.12839", "from": "continuous_deriv_comp", "to": []}
+{"paper": "2304.12839", "from": "contMDiff_comp", "to": []}
+{"paper": "2304.12839", "from": "norm_gradient_innerSupportFun_pos", "to": ["innerSupportFun_pos_of_zero_mem_interior", "sphere_val_ne_zero"]}
+{"paper": "2304.12839", "from": "norm_gradient_mul_inner_mgradient_norm_gradient_eq", "to": ["Euc", "contMDiff_norm_gradient_innerSupportFun", "differentiableAt_gradient_of_contDiffOn", "eq_closedBall_zero_of_barycenter_eq_zero", "gradient_innerSupportFun_eq_add_mgradient", "sphereTangentEquiv_mgradient_comp_coe", "sphere_val_ne_zero"]}
+{"paper": "2304.12839", "from": "eq_closedBall_zero_of_barycenter_eq_zero", "to": []}
+{"paper": "2304.12839", "from": "exists_pos_le_inner_tangentialHessian", "to": ["continuousOn_fderiv_gradient", "sphere_val_ne_zero", "unitDir"]}
+{"paper": "2304.12839", "from": "contMDiff_norm_gradient_innerSupportFun", "to": ["contDiffOn_gradient_of_contDiffOn", "contMDiff_comp_coe_sphere_of_contDiffOn", "norm_gradient_innerSupportFun_pos"]}
+{"paper": "2304.12839", "from": "principalRadiiSymm", "to": ["eq_closedBall_of_mul_principalRadiiSymm_eq._proof_1_1"]}
+{"paper": "2304.12839", "from": "eq_closedBall_of_mul_principalRadiiSymm_eq._proof_1_1", "to": []}
+{"paper": "2304.12839", "from": "norm_gradient_innerSupportFun_sq_eq", "to": ["gradient_innerSupportFun_eq_add_mgradient", "integral_principalRadiiSymm_gradient_eq_zero_of_isOriginSymmetric"]}
+{"paper": "2304.12839", "from": "integral_principalRadiiSymm_gradient_eq_zero_of_isOriginSymmetric", "to": []}
+{"paper": "2304.12839", "from": "continuous_principalRadiiSymm", "to": ["contDiff_elemSymm_clm", "continuousOn_fderiv_gradient", "elemSymm_tangentialHessian_eq_fderiv_gradient", "principalRadiiSymm", "sphere_val_ne_zero"]}
+{"paper": "2304.12839", "from": "exists_unimodular_ellipsoid_not_ball", "to": ["contDiffOn_innerSupportFun_ellipsoidOfPosDef", "ellipsoidOfPosDef", "exists_unimodular_ellipsoid_not_ball._proof_1_1", "exists_unimodular_ellipsoid_not_ball._proof_1_2", "gaussCurvature_ellipsoidOfPosDef", "innerSupportFun_ellipsoidOfPosDef", "isC2Plus_ellipsoidOfPosDef", "isEllipsoid_ellipsoidOfPosDef", "isOriginSymmetric_ellipsoidOfPosDef", "isSymmetric_constr_orthonormal", "zero_mem_interior_ellipsoidOfPosDef"]}
+{"paper": "2304.12839", "from": "principalRadiiSymm_def", "to": ["principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "contMDiff_two_inner_gradient_innerSupportFun", "to": ["Euc", "contDiffOn_gradient_of_contDiffOn", "contMDiff_comp_coe_sphere_of_contDiffOn"]}
+{"paper": "2304.12839", "from": "isC2Plus_ellipsoidOfPosDef", "to": ["ellipsoidOfPosDef", "posDefSqrt"]}
+{"paper": "2304.12839", "from": "zero_mem_interior_ellipsoidOfPosDef", "to": ["coe_ellipsoidOfPosDef_eq_image", "ellipsoidOfPosDef", "posDefSqrt"]}
+{"paper": "2304.12839", "from": "integral_coneVolume_gradient_eq_zero_of_isOriginSymmetric", "to": ["integral_coneVolume_gradient_eq_zero_iff_barycenter_eq_zero", "principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "contDiffOn_innerSupportFun_ellipsoidOfPosDef", "to": ["ellipsoidOfPosDef", "innerSupportFun_ellipsoidOfPosDef"]}
+{"paper": "2304.12839", "from": "principalRadiiSymm_weighted_poincare_eq_iff", "to": ["principalRadiiSymm", "principalRadiiSymm_def"]}
+{"paper": "2304.12839", "from": "inner_gradient_ellipsoidOfPosDef_eq", "to": ["ellipsoidOfPosDef", "gradient_ellipsoidOfPosDef_eq", "sphere_val_ne_zero"]}
+{"paper": "2304.12839", "from": "integral_innerSupportFun_mul_principalRadiiSymm_pos", "to": ["contMDiff_innerSupportFun_sphere", "continuous_principalRadiiSymm", "coordDefect_nonneg", "innerSupportFun_pos_of_zero_mem_interior", "integral_pos_of_continuous_pos_toSphere", "principalRadiiSymm", "principalRadiiSymm_pos"]}
+{"paper": "2304.12839", "from": "coordDefect_nonneg", "to": []}
+{"paper": "2304.12839", "from": "principalRadiiSymm_pos", "to": ["finrank_orth_sphere_succ", "integral_sq_principalRadiiSymm_top_eq", "principalRadiiSymm", "principalRadiiSymm_def", "sphere_val_ne_zero"]}
+{"paper": "2304.12839", "from": "integral_sq_principalRadiiSymm_top_eq", "to": []}
+{"paper": "2304.12839", "from": "principalRadiiSymm_one_eq_laplaceBeltrami_add", "to": ["finrank_orth_sphere_succ", "hessian_innerSupportFun_add_mul_inner_eq", "principalRadiiSymm", "principalRadiiSymm_one"]}
+{"paper": "2304.12839", "from": "principalRadiiSymm_of_gt", "to": ["affine_integrand_sub_eq", "finrank_orth_sphere_succ", "principalRadiiSymm", "principalRadiiSymm_def"]}
+{"paper": "2304.12839", "from": "affine_integrand_sub_eq", "to": []}
+{"paper": "2304.12839", "from": "forall_exists_inner_gradient_eq_of_magic_top_eq", "to": ["contMDiff_rpow_innerSupportFun", "continuous_coe_sphereTangentEquiv_mgradient", "forall_exists_inner_gradient_eq_of_principalRadiiSymm_eq", "integral_rpow_innerSupportFun_smul_gradient_eq._proof_1_1", "integral_sq_principalRadiiSymm_top_eq", "mgradient_rpow_innerSupportFun", "principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "integral_rpow_innerSupportFun_smul_gradient_eq._proof_1_1", "to": []}
+{"paper": "2304.12839", "from": "contMDiff_rpow_innerSupportFun", "to": []}
+{"paper": "2304.12839", "from": "continuous_coe_sphereTangentEquiv_mgradient", "to": []}
+{"paper": "2304.12839", "from": "mgradient_rpow_innerSupportFun", "to": []}
+{"paper": "2304.12839", "from": "sphereTangentEquiv_mgradient_comp_coe", "to": ["mul_integral_norm_sq_mgradient_le_of_gaussCurvature_eq_rpow._proof_1_1"]}
+{"paper": "2304.12839", "from": "mul_integral_norm_sq_mgradient_le_of_gaussCurvature_eq_rpow._proof_1_1", "to": []}
+{"paper": "2304.12839", "from": "integral_norm_sq_sub_avg_le_of_gaussCurvature_eq_rpow._proof_1_1", "to": []}
+{"paper": "2304.12839", "from": "integral_pos_of_continuous_pos_toSphere", "to": ["eq_closedBall_fin_one_of_barycenter_eq_zero", "integral_norm_sub_avg_sq_mul_eq", "integral_one_toSphere_pos", "northPole"]}
+{"paper": "2304.12839", "from": "integral_norm_sub_avg_sq_mul_eq", "to": []}
+{"paper": "2304.12839", "from": "eq_closedBall_fin_one_of_barycenter_eq_zero", "to": []}
+{"paper": "2304.12839", "from": "eq_closedBall_of_mgradient_innerSupportFun_eq_zero", "to": ["contMDiff_innerSupportFun_sphere", "eq_closedBall_of_innerSupportFun_eq_const", "eq_const_of_mgradient_eq_zero_sphere", "eq_zero_of_continuous_nonneg_integral_nonpos", "unitDir"]}
+{"paper": "2304.12839", "from": "eq_zero_of_continuous_nonneg_integral_nonpos", "to": []}
+{"paper": "2304.12839", "from": "unitDir", "to": []}
+{"paper": "2304.12839", "from": "integral_coneVolume_gradient_eq_zero_iff_barycenter_eq_zero", "to": ["Euc", "integral_coneVolume_gradient_eq_barycenter", "principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "Euc", "to": []}
+{"paper": "2304.12839", "from": "gaussCurvature_closedBall_zero", "to": ["northPole"]}
+{"paper": "2304.12839", "from": "northPole", "to": []}
+{"paper": "2304.12839", "from": "integral_toSphere_eq_smul_integral_riemannianVolume", "to": []}
+{"paper": "2304.12839", "from": "exists_pos_le_innerSupportFun_sphere", "to": ["contMDiff_comp_coe_sphere_of_contDiffOn", "sphere_val_ne_zero", "starProjection_orth_span_sphere"]}
+{"paper": "2304.12839", "from": "contMDiff_comp_coe_sphere_of_contDiffOn", "to": []}
+{"paper": "2304.12839", "from": "starProjection_orth_span_sphere", "to": []}
+{"paper": "2304.12839", "from": "sphere_val_ne_zero", "to": []}
+{"paper": "2304.12839", "from": "principalRadiiSymm_top", "to": ["finrank_orth_sphere_succ", "principalRadiiSymm", "principalRadiiSymm_def"]}
+{"paper": "2304.12839", "from": "eq_vadd_closedBall_of_innerSupportFun_eq_add_inner", "to": ["ellipsoidOfPosDef", "ellipsoidOfPosDef._proof_2", "ellipsoidOfPosDef._proof_3", "ellipsoidOfPosDef.eq_1", "innerSupportFun_pos_of_zero_mem_interior", "norm_smul_unitDir", "northPole", "unitDir"]}
+{"paper": "2304.12839", "from": "ellipsoidOfPosDef.eq_1", "to": []}
+{"paper": "2304.12839", "from": "ellipsoidOfPosDef._proof_3", "to": []}
+{"paper": "2304.12839", "from": "ellipsoidOfPosDef._proof_2", "to": []}
+{"paper": "2304.12839", "from": "contMDiff_principalRadiiSymm", "to": ["contDiffOn_gradient_of_contDiffOn", "contDiff_elemSymm_clm", "contMDiff_comp_coe_sphere_of_contDiffOn", "elemSymm_tangentialHessian_eq_fderiv_gradient", "principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "coneVolume_smul_mgradient_log_eq", "to": ["contMDiff_innerSupportFun_sphere", "contMDiff_principalRadiiSymm", "innerSupportFun_pos_of_zero_mem_interior", "inv_gaussCurvature_eq_principalRadiiSymm_top", "principalRadiiSymm", "principalRadiiSymm_pos"]}
+{"paper": "2304.12839", "from": "isEllipsoid_of_forall_exists_inner_gradient_eq", "to": ["ellipsoidOfPosDef", "innerSupportFun_pos_of_zero_mem_interior", "norm_smul_unitDir", "sphere_val_ne_zero", "unitDir"]}
+{"paper": "2304.12839", "from": "gaussCurvature_ellipsoidOfPosDef", "to": ["Euc", "ellipsoidOfPosDef", "fderiv_gradient_ellipsoidOfPosDef_apply", "gaussCurvature_ellipsoidOfPosDef._proof_1_3", "innerSupportFun_ellipsoidOfPosDef", "isC2Plus_ellipsoidOfPosDef", "sphere_val_ne_zero"]}
+{"paper": "2304.12839", "from": "det_pos_of_isSymmetric_of_pos", "to": ["posDefSqrt"]}
+{"paper": "2304.12839", "from": "ellipsoidOfPosDef_def", "to": ["coe_ellipsoidOfPosDef_eq_image", "differentiableAt_gradient_of_contDiffOn", "ellipsoidOfPosDef", "ellipsoidOfPosDef._proof_2", "ellipsoidOfPosDef._proof_3", "ellipsoidOfPosDef.eq_1", "posDefSqrt"]}
+{"paper": "2304.12839", "from": "posDefSqrt", "to": []}
+{"paper": "2304.12839", "from": "coe_ellipsoidOfPosDef_eq_image", "to": []}
+{"paper": "2304.12839", "from": "differentiableAt_gradient_of_contDiffOn", "to": []}
+{"paper": "2304.12839", "from": "continuousOn_fderiv_gradient", "to": []}
+{"paper": "2304.12839", "from": "contDiffOn_gradient_of_contDiffOn", "to": []}
+{"paper": "2304.12839", "from": "contDiff_elemSymm_clm", "to": []}
+{"paper": "2304.12839", "from": "elemSymm_tangentialHessian_eq_fderiv_gradient", "to": []}
+{"paper": "2304.12839", "from": "isSymmetric_constr_orthonormal", "to": []}
+{"paper": "2304.12839", "from": "exists_unimodular_ellipsoid_not_ball._proof_1_1", "to": []}
+{"paper": "2304.12839", "from": "exists_unimodular_ellipsoid_not_ball._proof_1_2", "to": []}
+{"paper": "2304.12839", "from": "gradient_ellipsoidOfPosDef_eq", "to": []}
+{"paper": "2304.12839", "from": "finrank_orth_sphere_succ", "to": []}
+{"paper": "2304.12839", "from": "hessian_innerSupportFun_add_mul_inner_eq", "to": ["Euc", "sphere_val_ne_zero"]}
+{"paper": "2304.12839", "from": "principalRadiiSymm_one", "to": ["principalRadiiSymm"]}
+{"paper": "2304.12839", "from": "forall_exists_inner_gradient_eq_of_principalRadiiSymm_eq", "to": ["Sph", "contMDiff_two_inner_gradient_innerSupportFun", "coordDefect_nonneg", "integral_innerSupportFun_mul_principalRadiiSymm_pos", "integral_inner_gradient_mul_eq_inner_integral", "principalRadiiSymm", "principalRadiiSymm_weighted_poincare_eq_iff", "sum_coordDefect_eq"]}
+{"paper": "2304.12839", "from": "eq_const_of_mgradient_eq_zero_sphere", "to": ["Euc", "eq_const_of_mgradient_eq_zero_sphere._proof_1_1", "northPole"]}
+{"paper": "2304.12839", "from": "integral_coneVolume_gradient_eq_barycenter", "to": ["fderiv_gradient_ellipsoidOfPosDef_apply", "gaussCurvature_ellipsoidOfPosDef._proof_1_3", "norm_smul_unitDir", "principalRadiiSymm", "principalRadiiSymm_top"]}
+{"paper": "2304.12839", "from": "norm_smul_unitDir", "to": []}
+{"paper": "2304.12839", "from": "gaussCurvature_ellipsoidOfPosDef._proof_1_3", "to": []}
+{"paper": "2304.12839", "from": "fderiv_gradient_ellipsoidOfPosDef_apply", "to": []}
+{"paper": "2304.12839", "from": "integral_inner_gradient_mul_eq_inner_integral", "to": []}
+{"paper": "2304.12839", "from": "sum_coordDefect_eq", "to": []}
+{"paper": "2304.12839", "from": "eq_const_of_mgradient_eq_zero_sphere._proof_1_1", "to": []}

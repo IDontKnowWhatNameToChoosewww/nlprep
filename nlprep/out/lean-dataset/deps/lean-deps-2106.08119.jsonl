@@ -1,0 +1,167 @@
+{"paper": "2106.08119", "from": "hasQuadSolution_trace_of_exists_orthonormalBasis_le", "to": ["HasQuadSolution", "IsFrobeniusOrthonormalBasis", "barvinokRudelsonEta", "exists_isFrobeniusOrthonormalBasis_norm_sum_sq_le_iff", "hasQuadSolution_trace_of_forall_orthonormalBasis_le"]}
+{"paper": "2106.08119", "from": "hasNonzeroQuadSolution_of_exists_orthonormalBasis_le", "to": ["HasNonzeroQuadSolution", "IsFrobeniusOrthonormalBasis", "barvinokRudelsonEta", "exists_isFrobeniusOrthonormalBasis_norm_sum_sq_le_iff", "hasNonzeroQuadSolution_of_forall_orthonormalBasis_le"]}
+{"paper": "2106.08119", "from": "hasQuadSolution_of_fourier_integral_ne_zero", "to": ["HasQuadSolution", "detInvSqrt", "exists_half_quadEval_eq_of_fourier_integral_ne_zero", "hasQuadSolution_iff.mpr", "matrixCombo", "quadEval"]}
+{"paper": "2106.08119", "from": "hasNonzeroQuadSolution_of_fourier_integral_ne_zero", "to": ["HasNonzeroQuadSolution", "continuous_quadEval", "detInvSqrt", "hasNonzeroQuadSolution_iff.mpr", "hasNonzeroQuadSolution_of_fourier_integral_ne_zero._proof_1_1", "matrixCombo", "quadEval", "quadEval_smul_right", "quadEval_zero_right", "two_mul_lt_of_integrable_norm_detInvSqrt"]}
+{"paper": "2106.08119", "from": "exists_isFrobeniusOrthonormalBasis_norm_sum_sq_le_iff", "to": ["IsFrobeniusOrthonormalBasis", "IsFrobeniusOrthonormalBasis.linearIndependent_left", "IsFrobeniusOrthonormalBasis.sum_sq_eq", "exists_isFrobeniusOrthonormalBasis"]}
+{"paper": "2106.08119", "from": "barvinokRudelsonEta", "to": []}
+{"paper": "2106.08119", "from": "hasQuadSolution_trace_of_forall_orthonormalBasis_le", "to": ["HasQuadSolution", "IsFrobeniusOrthonormal.hasQuadSolution_trace_of_norm_sum_sq_le", "IsFrobeniusOrthonormalBasis", "IsFrobeniusOrthonormalBasis.hasQuadSolution_trace_iff", "IsFrobeniusOrthonormalBasis.isFrobeniusOrthonormal", "barvinokRudelsonEta", "exists_isFrobeniusOrthonormalBasis"]}
+{"paper": "2106.08119", "from": "HasQuadSolution", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormalBasis", "to": ["IsFrobeniusOrthonormal"]}
+{"paper": "2106.08119", "from": "hasNonzeroQuadSolution_of_forall_orthonormalBasis_le", "to": ["HasNonzeroQuadSolution", "IsFrobeniusOrthonormal.hasNonzeroQuadSolution_of_norm_sum_sq_le", "IsFrobeniusOrthonormalBasis", "IsFrobeniusOrthonormalBasis.hasNonzeroQuadSolution_iff", "IsFrobeniusOrthonormalBasis.isFrobeniusOrthonormal", "IsFrobeniusOrthonormalBasis.span_eq", "barvinokRudelsonEta", "exists_isFrobeniusOrthonormalBasis", "trace_eq_zero_of_mem_span"]}
+{"paper": "2106.08119", "from": "HasNonzeroQuadSolution", "to": []}
+{"paper": "2106.08119", "from": "matrixCombo", "to": ["hasQuadSolution_iff.mpr"]}
+{"paper": "2106.08119", "from": "hasQuadSolution_iff.mpr", "to": []}
+{"paper": "2106.08119", "from": "detInvSqrt", "to": []}
+{"paper": "2106.08119", "from": "exists_half_quadEval_eq_of_fourier_integral_ne_zero", "to": ["continuous_quadEval", "detInvSqrt", "matrixCombo", "not_tendsto_zero_scaled_penalty", "quadEval"]}
+{"paper": "2106.08119", "from": "quadEval", "to": []}
+{"paper": "2106.08119", "from": "quadEval_smul_right", "to": ["hasNonzeroQuadSolution_of_fourier_integral_ne_zero._proof_1_1", "quadEval", "quadEval_def"]}
+{"paper": "2106.08119", "from": "hasNonzeroQuadSolution_of_fourier_integral_ne_zero._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "quadEval_zero_right", "to": ["quadEval"]}
+{"paper": "2106.08119", "from": "continuous_quadEval", "to": ["hasNonzeroQuadSolution_iff.mpr", "quadEval"]}
+{"paper": "2106.08119", "from": "hasNonzeroQuadSolution_iff.mpr", "to": []}
+{"paper": "2106.08119", "from": "two_mul_lt_of_integrable_norm_detInvSqrt", "to": ["detInvSqrt", "isHermitian_matrixCombo", "matrixCombo", "matrixCombo_def", "not_integrable_of_inv_pow_le"]}
+{"paper": "2106.08119", "from": "exists_isFrobeniusOrthonormalBasis", "to": ["IsFrobeniusOrthonormalBasis", "isFrobeniusOrthonormalBasis_iff.mpr", "isFrobeniusOrthonormal_iff_orthonormal_symmFrobenius"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormalBasis.sum_sq_eq", "to": ["IsFrobeniusOrthonormalBasis", "IsFrobeniusOrthonormalBasis.isFrobeniusOrthonormal", "IsFrobeniusOrthonormalBasis.span_eq", "sum_sq_eq_of_isFrobeniusOrthonormal_span_eq"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormalBasis.linearIndependent_left", "to": ["IsFrobeniusOrthonormal.linearIndependent", "IsFrobeniusOrthonormalBasis", "isFrobeniusOrthonormalBasis_iff"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormalBasis.hasQuadSolution_trace_iff", "to": ["HasQuadSolution", "IsFrobeniusOrthonormalBasis", "IsFrobeniusOrthonormalBasis.span_eq", "hasQuadSolution_trace_congr_span"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.hasQuadSolution_trace_of_norm_sum_sq_le", "to": ["HasQuadSolution", "IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.hasQuadSolution_trace_of_norm_sum_sq_le._proof_1_1", "IsFrobeniusOrthonormal.isSymm", "IsFrobeniusOrthonormal.re_polar_fourier_integral_pos", "IsFrobeniusOrthonormal.trace_matrixCombo_mul_self_of_mem_sphere", "barvinokRudelsonEta", "fourier_trace_integral_ne_zero_of_re_polar_pos", "opNorm_matrixCombo_le_one_div_ten_sqrt"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormalBasis.isFrobeniusOrthonormal", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormalBasis", "isFrobeniusOrthonormalBasis_iff.mp"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal", "to": []}
+{"paper": "2106.08119", "from": "trace_eq_zero_of_mem_span", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormalBasis.span_eq", "to": ["IsFrobeniusOrthonormalBasis", "isFrobeniusOrthonormalBasis_iff.mp"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormalBasis.hasNonzeroQuadSolution_iff", "to": ["HasNonzeroQuadSolution", "IsFrobeniusOrthonormalBasis", "IsFrobeniusOrthonormalBasis.span_eq", "hasNonzeroQuadSolution_congr_span"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.hasNonzeroQuadSolution_of_norm_sum_sq_le", "to": ["HasNonzeroQuadSolution", "IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.hasNonzeroQuadSolution_of_norm_sum_sq_le._proof_1_1", "IsFrobeniusOrthonormal.isSymm", "IsFrobeniusOrthonormal.re_polar_fourier_integral_pos", "IsFrobeniusOrthonormal.trace_matrixCombo_mul_self_of_mem_sphere", "barvinokRudelsonEta", "fourier_homog_integral_ne_zero_of_re_polar_pos", "opNorm_matrixCombo_le_one_div_ten_sqrt"]}
+{"paper": "2106.08119", "from": "not_tendsto_zero_scaled_penalty", "to": ["continuous_detInvSqrt_matrixCombo", "detInvSqrt", "matrixCombo", "norm_cexp_neg_I_sum", "quadPenaltyIntegral", "scaled_gaussian_quad_penalty_eq"]}
+{"paper": "2106.08119", "from": "quadEval_def", "to": ["not_integrable_of_inv_pow_le", "quadEval"]}
+{"paper": "2106.08119", "from": "not_integrable_of_inv_pow_le", "to": []}
+{"paper": "2106.08119", "from": "matrixCombo_def", "to": ["matrixCombo"]}
+{"paper": "2106.08119", "from": "isHermitian_matrixCombo", "to": ["isSymm_matrixCombo", "matrixCombo"]}
+{"paper": "2106.08119", "from": "isFrobeniusOrthonormalBasis_iff.mpr", "to": []}
+{"paper": "2106.08119", "from": "isFrobeniusOrthonormal_iff_orthonormal_symmFrobenius", "to": []}
+{"paper": "2106.08119", "from": "sum_sq_eq_of_isFrobeniusOrthonormal_span_eq", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.isSymm", "isFrobeniusOrthonormal_iff_orthonormal_symmFrobenius.mp", "orthonormal_expand_of_mem_span", "sum_sq_eq_of_isFrobeniusOrthonormal_span_eq._simp_1_1"]}
+{"paper": "2106.08119", "from": "isFrobeniusOrthonormalBasis_iff", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormalBasis"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.linearIndependent", "to": []}
+{"paper": "2106.08119", "from": "hasQuadSolution_trace_congr_span", "to": []}
+{"paper": "2106.08119", "from": "fourier_trace_integral_ne_zero_of_re_polar_pos", "to": ["HasQuadSolution", "detInvSqrt", "fourier_integral_eq_toSphere_smul_uniformSphere_integral", "hasQuadSolution_of_fourier_integral_ne_zero", "integrable_norm_detInvSqrt_of_sphere_bounds", "matrixCombo", "toSphere_univ_toReal_pos", "trace_matrixCombo"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.trace_matrixCombo_mul_self_of_mem_sphere", "to": ["IsFrobeniusOrthonormal", "matrixCombo", "trace_sq_matrixCombo_eq_one_of_mem_sphere"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.isSymm", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.re_polar_fourier_integral_pos", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.hasQuadSolution_trace_of_norm_sum_sq_le._proof_1_1", "IsFrobeniusOrthonormal.isSymm", "IsFrobeniusOrthonormal.re_polar_fourier_integral_pos._proof_1_1", "IsFrobeniusOrthonormal.re_polar_fourier_integral_pos._proof_1_2", "IsFrobeniusOrthonormal.re_setIntegral_sphereOmega0_Ioc_ge", "IsFrobeniusOrthonormal.setIntegral_sphereOmega1_Ioc_norm_lt", "IsFrobeniusOrthonormal.setIntegral_sphereOmega2_Ioc_norm_lt", "IsFrobeniusOrthonormal.trace_matrixCombo_mul_self_of_mem_sphere", "Sphere", "barvinokRudelsonEta", "benchIoc", "continuous_radial_fourier_integral_on", "detInvSqrt", "disjoint_sphereOmega01", "disjoint_sphereOmega01_2", "integrableOn_pow_mul_detInvSqrt_mul_cexp_Ioi_zero", "integrable_sphere_of_continuous", "iocCut", "isFrobeniusOrthonormalBasis_iff.mp", "isSymm_matrixCombo", "matrixCombo", "measurableSet_sphereOmega1", "measurableSet_sphereOmega2", "neg_setIntegral_norm_le_re_setIntegral", "opNorm_matrixCombo_le_one_div_ten_sqrt", "polarKer", "sphereMeas", "sphereOmega0", "sphereOmega0_union_sphereOmega1_union_sphereOmega2", "sphereOmega1", "sphereOmega2"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.hasQuadSolution_trace_of_norm_sum_sq_le._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "opNorm_matrixCombo_le_one_div_ten_sqrt", "to": []}
+{"paper": "2106.08119", "from": "isFrobeniusOrthonormalBasis_iff.mp", "to": []}
+{"paper": "2106.08119", "from": "hasNonzeroQuadSolution_congr_span", "to": []}
+{"paper": "2106.08119", "from": "fourier_homog_integral_ne_zero_of_re_polar_pos", "to": ["HasNonzeroQuadSolution", "IsFrobeniusOrthonormal.hasNonzeroQuadSolution_of_norm_sum_sq_le._proof_1_1", "detInvSqrt", "fourier_homog_integral_ne_zero_of_re_polar_pos._proof_1_1", "fourier_integral_eq_toSphere_smul_uniformSphere_integral", "hasNonzeroQuadSolution_of_fourier_integral_ne_zero", "integrable_norm_detInvSqrt_of_sphere_bounds", "matrixCombo", "norm_cexp_neg_I_sum", "scaled_gaussian_quad_penalty_eq", "toSphere_univ_toReal_pos", "trace_matrixCombo", "two_mul_lt_of_integrable_norm_detInvSqrt"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.hasNonzeroQuadSolution_of_norm_sum_sq_le._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "norm_cexp_neg_I_sum", "to": []}
+{"paper": "2106.08119", "from": "scaled_gaussian_quad_penalty_eq", "to": []}
+{"paper": "2106.08119", "from": "quadPenaltyIntegral", "to": ["quadEval"]}
+{"paper": "2106.08119", "from": "continuous_detInvSqrt_matrixCombo", "to": ["continuous_detInvSqrt_comp", "continuous_matrixCombo", "detInvSqrt", "isSymm_matrixCombo", "matrixCombo"]}
+{"paper": "2106.08119", "from": "isSymm_matrixCombo", "to": ["matrixCombo", "matrixCombo_def"]}
+{"paper": "2106.08119", "from": "orthonormal_expand_of_mem_span", "to": []}
+{"paper": "2106.08119", "from": "sum_sq_eq_of_isFrobeniusOrthonormal_span_eq._simp_1_1", "to": []}
+{"paper": "2106.08119", "from": "isFrobeniusOrthonormal_iff_orthonormal_symmFrobenius.mp", "to": []}
+{"paper": "2106.08119", "from": "fourier_integral_eq_toSphere_smul_uniformSphere_integral", "to": ["continuous_detInvSqrt_matrixCombo", "detInvSqrt", "fourier_integral_eq_toSphere_smul_uniformSphere_integral._proof_1_1", "fourier_integral_eq_toSphere_smul_uniformSphere_integral._simp_1_2", "integrable_norm_detInvSqrt_of_sphere_bounds", "matrixCombo", "matrixCombo_smul", "toSphere_univ_toReal_pos"]}
+{"paper": "2106.08119", "from": "trace_matrixCombo", "to": ["matrixCombo"]}
+{"paper": "2106.08119", "from": "integrable_norm_detInvSqrt_of_sphere_bounds", "to": ["continuous_detInvSqrt_matrixCombo", "detInvSqrt", "integrableOn_pow_mul_rpow_Ioi_zero", "integrable_norm_detInvSqrt_of_sphere_bounds._proof_1_1", "isSymm_matrixCombo", "matrixCombo", "matrixCombo_smul", "norm_detInvSqrt_smul_le_rpow"]}
+{"paper": "2106.08119", "from": "toSphere_univ_toReal_pos", "to": ["toSphere_univ_toReal_pos._proof_1_1"]}
+{"paper": "2106.08119", "from": "trace_sq_matrixCombo_eq_one_of_mem_sphere", "to": ["IsFrobeniusOrthonormal", "matrixCombo", "trace_sq_matrixCombo_of_isFrobeniusOrthonormal"]}
+{"paper": "2106.08119", "from": "sphereOmega1", "to": ["matrixCombo", "neg_setIntegral_norm_le_re_setIntegral"]}
+{"paper": "2106.08119", "from": "neg_setIntegral_norm_le_re_setIntegral", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.setIntegral_sphereOmega1_Ioc_norm_lt", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.measureReal_abs_trace_cube_gt_le", "IsFrobeniusOrthonormal.re_polar_fourier_integral_pos._proof_1_1", "barvinokRudelsonEta", "benchIoc", "benchmark_Ioc_pos", "detInvSqrt", "matrixCombo", "measurableSet_sphereOmega1", "setIntegral_radNorm_Ioc_le", "sphereMeas", "sphereOmega1", "three_div_forty_mul_exp_one_eighth_lt"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.re_polar_fourier_integral_pos._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "sphereMeas", "to": []}
+{"paper": "2106.08119", "from": "measurableSet_sphereOmega1", "to": []}
+{"paper": "2106.08119", "from": "sphereOmega2", "to": ["continuous_radial_fourier_integral_on", "matrixCombo"]}
+{"paper": "2106.08119", "from": "continuous_radial_fourier_integral_on", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.setIntegral_sphereOmega2_Ioc_norm_lt", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.isSymm", "IsFrobeniusOrthonormal.schattenNorm_four_matrixCombo_le", "IsFrobeniusOrthonormal.setIntegral_sphereOmega2_Ioc_norm_lt._proof_1_1", "Sphere", "barvinokRudelsonEta", "barvinokRudelsonEta_pos", "benchIoc", "benchmark_Ioc_pos", "continuous_radial_norm_Ioc", "continuous_schattenNorm_four_sphere", "detInvSqrt", "disjoint_sphereOmega01", "integrable_sphere_of_continuous", "iocCut", "isSymm_matrixCombo", "matrixCombo", "measurableSet_sphereOmega2", "polarKer", "radNormKer", "schattenNorm_four_pow_four_eq_trace_of_isSymm", "sphereOmega2"]}
+{"paper": "2106.08119", "from": "benchIoc", "to": []}
+{"paper": "2106.08119", "from": "measurableSet_sphereOmega2", "to": []}
+{"paper": "2106.08119", "from": "disjoint_sphereOmega01", "to": []}
+{"paper": "2106.08119", "from": "polarKer", "to": []}
+{"paper": "2106.08119", "from": "Sphere", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.re_setIntegral_sphereOmega0_Ioc_ge", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.isSymm", "IsFrobeniusOrthonormal.re_polar_fourier_integral_pos._proof_1_2", "IsFrobeniusOrthonormal.re_setIntegral_sphereOmega0_Ioc_ge._proof_1_1", "IsFrobeniusOrthonormal.seven_eighths_le_measureReal_sphereOmega0", "IsFrobeniusOrthonormal.trace_matrixCombo_mul_self_of_mem_sphere", "Sphere", "barvinokRudelsonEta", "benchIoc", "benchmark_Ioc_pos", "continuous_radial_fourier_integral_on", "detInvSqrt", "half_mul_integral_Ioc_le_re_integral_detInvSqrt", "integrable_sphere_of_continuous", "iocCut", "isSymm_matrixCombo", "matrixCombo", "measurableSet_sphereOmega0", "opNorm_matrixCombo_le_one_div_ten_sqrt", "polarKer", "sphereMeas", "sphereOmega0", "trace_pow_eq_sum_eigenvalues_pow_of_isSymm"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.re_polar_fourier_integral_pos._proof_1_2", "to": []}
+{"paper": "2106.08119", "from": "sphereOmega0_union_sphereOmega1_union_sphereOmega2", "to": ["disjoint_sphereOmega01_2", "integrable_sphere_of_continuous", "matrixCombo", "mem_sphereOmega0_iff._simp_1", "mem_sphereOmega1_iff._simp_1", "mem_sphereOmega2_iff._simp_1", "sphereOmega0", "sphereOmega0_union_sphereOmega1_union_sphereOmega2._simp_1_1", "sphereOmega0_union_sphereOmega1_union_sphereOmega2._simp_1_2", "sphereOmega1", "sphereOmega2"]}
+{"paper": "2106.08119", "from": "disjoint_sphereOmega01_2", "to": []}
+{"paper": "2106.08119", "from": "integrable_sphere_of_continuous", "to": []}
+{"paper": "2106.08119", "from": "integrableOn_pow_mul_detInvSqrt_mul_cexp_Ioi_zero", "to": ["continuous_detInvSqrt_smul", "detInvSqrt", "integrableOn_pow_mul_norm_detInvSqrt_Ioi_zero", "iocCut"]}
+{"paper": "2106.08119", "from": "iocCut", "to": []}
+{"paper": "2106.08119", "from": "sphereOmega0", "to": ["matrixCombo"]}
+{"paper": "2106.08119", "from": "fourier_homog_integral_ne_zero_of_re_polar_pos._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "continuous_matrixCombo", "to": ["matrixCombo"]}
+{"paper": "2106.08119", "from": "continuous_detInvSqrt_comp", "to": []}
+{"paper": "2106.08119", "from": "fourier_integral_eq_toSphere_smul_uniformSphere_integral._simp_1_2", "to": []}
+{"paper": "2106.08119", "from": "fourier_integral_eq_toSphere_smul_uniformSphere_integral._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "matrixCombo_smul", "to": ["matrixCombo"]}
+{"paper": "2106.08119", "from": "integrableOn_pow_mul_rpow_Ioi_zero", "to": ["integrableOn_pow_mul_rpow_Ioi_tail"]}
+{"paper": "2106.08119", "from": "norm_detInvSqrt_smul_le_rpow", "to": ["abs_eigenvalues_le_opNorm_of_isHermitian", "detInvSqrt", "integrable_norm_detInvSqrt_of_sphere_bounds._proof_1_1", "norm_detInvSqrt_smul_eq_exp_sum_log", "toSphere_univ_toReal_pos._proof_1_1", "trace_pow_eq_sum_eigenvalues_pow_of_isSymm"]}
+{"paper": "2106.08119", "from": "integrable_norm_detInvSqrt_of_sphere_bounds._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "toSphere_univ_toReal_pos._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "trace_sq_matrixCombo_of_isFrobeniusOrthonormal", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.trace_mul", "benchmark_Ioc_pos", "matrixCombo", "matrixCombo_def", "setIntegral_radNorm_Ioc_le"]}
+{"paper": "2106.08119", "from": "benchmark_Ioc_pos", "to": []}
+{"paper": "2106.08119", "from": "setIntegral_radNorm_Ioc_le", "to": []}
+{"paper": "2106.08119", "from": "three_div_forty_mul_exp_one_eighth_lt", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.measureReal_abs_trace_cube_gt_le", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.integral_sq_trace_cube_matrixCombo_le", "IsFrobeniusOrthonormal.measureReal_abs_trace_cube_gt_le._proof_1_1", "IsFrobeniusOrthonormal.setIntegral_sphereOmega2_Ioc_norm_lt._proof_1_1", "barvinokRudelsonEta", "barvinokRudelsonEta_def", "continuous_schattenNorm_four_sphere", "continuous_trace_pow_matrixCombo_sphere", "matrixCombo", "sphere_markov_sub_le"]}
+{"paper": "2106.08119", "from": "continuous_schattenNorm_four_sphere", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.setIntegral_sphereOmega2_Ioc_norm_lt._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "barvinokRudelsonEta_pos", "to": ["barvinokRudelsonEta", "barvinokRudelsonEta_def"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.schattenNorm_four_matrixCombo_le", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.isSymm", "IsFrobeniusOrthonormal.trace_matrixCombo_mul_self", "continuous_radial_norm_Ioc", "isSymm_matrixCombo", "matrixCombo", "matrixCombo_zero", "opNorm_matrixCombo_le", "schattenNorm_four_le_opNorm_rpow_mul_hs_rpow"]}
+{"paper": "2106.08119", "from": "continuous_radial_norm_Ioc", "to": []}
+{"paper": "2106.08119", "from": "schattenNorm_four_pow_four_eq_trace_of_isSymm", "to": []}
+{"paper": "2106.08119", "from": "radNormKer", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.seven_eighths_le_measureReal_sphereOmega0", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.measureReal_abs_trace_cube_gt_le", "IsFrobeniusOrthonormal.measureReal_trace_pow_four_gt_le", "IsFrobeniusOrthonormal.re_setIntegral_sphereOmega0_Ioc_ge._proof_1_1", "IsFrobeniusOrthonormal.seven_eighths_le_measureReal_sphereOmega0._proof_1_1", "barvinokRudelsonEta", "disjoint_sphereOmega01", "disjoint_sphereOmega01_2", "matrixCombo", "measurableSet_sphereOmega0", "measurableSet_sphereOmega1", "measurableSet_sphereOmega2", "sphereMeas", "sphereOmega0", "sphereOmega0_union_sphereOmega1_union_sphereOmega2", "sphereOmega1", "sphereOmega2"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.re_setIntegral_sphereOmega0_Ioc_ge._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "measurableSet_sphereOmega0", "to": []}
+{"paper": "2106.08119", "from": "half_mul_integral_Ioc_le_re_integral_detInvSqrt", "to": ["detInvSqrt", "half_mul_exp_le_re_detInvSqrt_smul_mul_cexp", "half_mul_integral_Ioc_le_re_integral_detInvSqrt._simp_1_1", "integrableOn_pow_mul_detInvSqrt_mul_cexp_Ioi_zero"]}
+{"paper": "2106.08119", "from": "trace_pow_eq_sum_eigenvalues_pow_of_isSymm", "to": []}
+{"paper": "2106.08119", "from": "mem_sphereOmega0_iff._simp_1", "to": ["matrixCombo", "mem_sphereOmega0_iff", "sphereOmega0"]}
+{"paper": "2106.08119", "from": "mem_sphereOmega2_iff._simp_1", "to": ["matrixCombo", "mem_sphereOmega2_iff", "sphereOmega0_union_sphereOmega1_union_sphereOmega2._simp_1_1", "sphereOmega2"]}
+{"paper": "2106.08119", "from": "sphereOmega0_union_sphereOmega1_union_sphereOmega2._simp_1_1", "to": []}
+{"paper": "2106.08119", "from": "mem_sphereOmega1_iff._simp_1", "to": ["matrixCombo", "mem_sphereOmega1_iff", "sphereOmega0_union_sphereOmega1_union_sphereOmega2._simp_1_2", "sphereOmega1"]}
+{"paper": "2106.08119", "from": "sphereOmega0_union_sphereOmega1_union_sphereOmega2._simp_1_2", "to": []}
+{"paper": "2106.08119", "from": "integrableOn_pow_mul_norm_detInvSqrt_Ioi_zero", "to": ["continuous_detInvSqrt_smul", "detInvSqrt", "integrableOn_pow_mul_rpow_Ioi_tail", "integrableOn_pow_mul_rpow_Ioi_zero", "norm_detInvSqrt_smul_le_rpow"]}
+{"paper": "2106.08119", "from": "continuous_detInvSqrt_smul", "to": []}
+{"paper": "2106.08119", "from": "integrableOn_pow_mul_rpow_Ioi_tail", "to": []}
+{"paper": "2106.08119", "from": "abs_eigenvalues_le_opNorm_of_isHermitian", "to": []}
+{"paper": "2106.08119", "from": "norm_detInvSqrt_smul_eq_exp_sum_log", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.trace_mul", "to": []}
+{"paper": "2106.08119", "from": "continuous_trace_pow_matrixCombo_sphere", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.measureReal_abs_trace_cube_gt_le._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "barvinokRudelsonEta_def", "to": ["barvinokRudelsonEta"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.integral_sq_trace_cube_matrixCombo_le", "to": ["IsFrobeniusOrthonormal", "cubicTrace", "integral_sphere_sum_div", "isEmpty_sphere_zero_fin_zero", "matrixCombo", "sphere_markov_sub_le", "trace_cube_matrixCombo"]}
+{"paper": "2106.08119", "from": "sphere_markov_sub_le", "to": []}
+{"paper": "2106.08119", "from": "schattenNorm_four_le_opNorm_rpow_mul_hs_rpow", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.trace_matrixCombo_mul_self", "to": ["IsFrobeniusOrthonormal", "matrixCombo", "trace_sq_matrixCombo_of_isFrobeniusOrthonormal"]}
+{"paper": "2106.08119", "from": "opNorm_matrixCombo_le", "to": ["matrixCombo", "opNorm_matrixCombo_le_sqrt"]}
+{"paper": "2106.08119", "from": "matrixCombo_zero", "to": ["IsFrobeniusOrthonormal.seven_eighths_le_measureReal_sphereOmega0._proof_1_1", "matrixCombo"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.seven_eighths_le_measureReal_sphereOmega0._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.measureReal_trace_pow_four_gt_le", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.integral_trace_pow_four_matrixCombo_le", "IsFrobeniusOrthonormal.isSymm", "IsFrobeniusOrthonormal.measureReal_trace_pow_four_gt_le._proof_1_1", "barvinokRudelsonEta", "barvinokRudelsonEta_def", "continuous_trace_pow_matrixCombo_sphere", "isSymm_matrixCombo", "matrixCombo", "schattenNorm_four_pow_four_eq_trace_of_isSymm", "sphere_markov_sub_le"]}
+{"paper": "2106.08119", "from": "half_mul_exp_le_re_detInvSqrt_smul_mul_cexp", "to": ["abs_arctan_sub_div_two_add_cube_div_six_le", "abs_eigenvalues_le_opNorm_of_isHermitian", "detInvSqrt", "half_mul_integral_Ioc_le_re_integral_detInvSqrt._simp_1_1", "re_detInvSqrt_smul_mul_cexp_eq"]}
+{"paper": "2106.08119", "from": "half_mul_integral_Ioc_le_re_integral_detInvSqrt._simp_1_1", "to": []}
+{"paper": "2106.08119", "from": "mem_sphereOmega0_iff", "to": ["matrixCombo", "sphereOmega0"]}
+{"paper": "2106.08119", "from": "mem_sphereOmega2_iff", "to": ["matrixCombo", "sphereOmega2"]}
+{"paper": "2106.08119", "from": "mem_sphereOmega1_iff", "to": ["cubicTrace", "integral_sphere_sum_div", "isEmpty_sphere_zero_fin_zero", "matrixCombo", "sphereOmega1", "trace_cube_matrixCombo"]}
+{"paper": "2106.08119", "from": "trace_cube_matrixCombo", "to": []}
+{"paper": "2106.08119", "from": "integral_sphere_sum_div", "to": []}
+{"paper": "2106.08119", "from": "isEmpty_sphere_zero_fin_zero", "to": []}
+{"paper": "2106.08119", "from": "cubicTrace", "to": []}
+{"paper": "2106.08119", "from": "opNorm_matrixCombo_le_sqrt", "to": ["IsFrobeniusOrthonormal.measureReal_trace_pow_four_gt_le._proof_1_1", "isHermitian_matrixCombo", "matrixCombo", "norm_toEuclideanLin_sq_eq_quadEval_sq", "quadEval", "quadEval_def", "quadEval_matrixCombo", "quadEval_sum_left"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.measureReal_trace_pow_four_gt_le._proof_1_1", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.integral_trace_pow_four_matrixCombo_le", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.isSymm", "IsFrobeniusOrthonormal.trace_sum_sq_mul_self_le", "abs_arctan_sub_div_two_add_cube_div_six_le", "integral_sphere_sum_div", "isEmpty_sphere_zero_fin_zero", "matrixCombo", "matrixCombo_def", "matrixCombo_mul_sum", "re_detInvSqrt_smul_mul_cexp_eq", "sum_pairSum4_quarticTrace_le"]}
+{"paper": "2106.08119", "from": "abs_arctan_sub_div_two_add_cube_div_six_le", "to": []}
+{"paper": "2106.08119", "from": "re_detInvSqrt_smul_mul_cexp_eq", "to": []}
+{"paper": "2106.08119", "from": "quadEval_matrixCombo", "to": ["matrixCombo", "matrixCombo_def", "quadEval", "quadEval_smul_left", "quadEval_sum_left"]}
+{"paper": "2106.08119", "from": "quadEval_sum_left", "to": []}
+{"paper": "2106.08119", "from": "norm_toEuclideanLin_sq_eq_quadEval_sq", "to": []}
+{"paper": "2106.08119", "from": "sum_pairSum4_quarticTrace_le", "to": []}
+{"paper": "2106.08119", "from": "matrixCombo_mul_sum", "to": []}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.trace_sum_sq_mul_self_le", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.posSemidef_sum_sq", "IsFrobeniusOrthonormal.trace_sum_sq", "trace_mul_self_le_trace_mul_norm_of_posSemidef"]}
+{"paper": "2106.08119", "from": "quadEval_smul_left", "to": ["quadEval"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.posSemidef_sum_sq", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.isSymm", "posSemidef_sum_sq_of_isSymm"]}
+{"paper": "2106.08119", "from": "trace_mul_self_le_trace_mul_norm_of_posSemidef", "to": ["eigenvalues_le_norm_of_posSemidef"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.trace_sum_sq", "to": ["IsFrobeniusOrthonormal", "IsFrobeniusOrthonormal.trace_mul_self"]}
+{"paper": "2106.08119", "from": "posSemidef_sum_sq_of_isSymm", "to": ["posSemidef_sq_of_isSymm"]}
+{"paper": "2106.08119", "from": "eigenvalues_le_norm_of_posSemidef", "to": ["abs_eigenvalues_le_norm_of_isHermitian"]}
+{"paper": "2106.08119", "from": "IsFrobeniusOrthonormal.trace_mul_self", "to": []}
+{"paper": "2106.08119", "from": "posSemidef_sq_of_isSymm", "to": []}
+{"paper": "2106.08119", "from": "abs_eigenvalues_le_norm_of_isHermitian", "to": []}
