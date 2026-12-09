@@ -1,177 +1,190 @@
-{"paper": "2104.02692", "from": "exact_limit_theorem_upperDensity", "to": ["const_le_limsup_log_restrictedCount_of_upperNaturalDensity", "limsup_log_restrictedCount_upperExtremalSet_le", "pos_of_mem_upperExtremalSet", "setGcd_upperExtremalSet", "upperExtremalSet", "upperNaturalDensity_upperExtremalSet"]}
-{"paper": "2104.02692", "from": "exact_limit_theorem_lowerDensity", "to": ["exists_err_liminf_log_restrictedCount_le_of_lowerDensity", "exists_set_lowerDensity_liminf_ge"]}
 {"paper": "2104.02692", "from": "nathanson_liminf_and_limsup_bounds", "to": ["limsup_log_restrictedCount_div_log_partition_le_one", "one_le_liminf_log_restrictedCount_div_log_partition"]}
-{"paper": "2104.02692", "from": "exists_le_log_restrictedCount_insert_one_Icc", "to": ["one_le_restrictedCount_of_one_mem"]}
-{"paper": "2104.02692", "from": "restrictedCount_le_pow_ncard", "to": []}
-{"paper": "2104.02692", "from": "exists_log_restrictedCount_Icc_sqrt_bounds", "to": []}
-{"paper": "2104.02692", "from": "exists_le_log_restrictedCount_Icc_ceil_sqrt_floor_mul", "to": []}
-{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound", "to": ["exists_pigeonhole_sum_count", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_1", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_2", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_3", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_4", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_5", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_6", "pow_two_le_central_choose_pred"]}
-{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform", "to": ["exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_4", "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_6", "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_7", "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_9", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_1", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_2", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_3", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_5", "restrictedCount_le_Icc_div_of_ge"]}
-{"paper": "2104.02692", "from": "restrictedCount_Icc_one_eq_exactPartsCount", "to": []}
-{"paper": "2104.02692", "from": "choose_le_factorial_mul_exactPartsCount", "to": []}
-{"paper": "2104.02692", "from": "upperNaturalDensity_upperExtremalSet", "to": ["ceil_le_upperExtremalScale", "mem_upperExtremalBlock_iff.mp", "ncard_Icc_cast_eq", "strictMono_upperExtremalScale", "subset_upperExtremalSet", "tendsto_one_div_sqrt_nat", "two_le_upperExtremalScale", "upperExtremalBlock_def", "upperExtremalScale", "upperExtremalSet", "upperExtremalSet_prefixCardIcc_le_eventually"]}
+{"paper": "2104.02692", "from": "le_liminf_log_restrictedCount_div_sqrt", "to": ["isCoboundedUnder_ge_log_restrictedCount_div_sqrt", "le_liminf_log_restrictedCount_div_sqrt_sub_eps", "log_restrictedCount_div_sqrt_nonneg"]}
+{"paper": "2104.02692", "from": "limsup_log_restrictedCount_div_sqrt_le", "to": ["limsup_log_restrictedCount_div_sqrt_le_add_eps"]}
+{"paper": "2104.02692", "from": "exact_limit_theorem_upperDensity", "to": ["const_le_limsup_log_restrictedCount_of_upperNaturalDensity", "limsup_log_restrictedCount_upperExtremalSet_le", "pos_of_mem_upperExtremalSet", "setGcd_upperExtremalSet", "upperExtremalSet", "upperNaturalDensity_upperExtremalSet"]}
 {"paper": "2104.02692", "from": "limsup_log_restrictedCount_upperExtremalSet_le", "to": ["eventually_log_restrictedCount_upperExtremalSet_le", "limsup_div_log_card_partition_floor_le", "upperExtremalSet"]}
-{"paper": "2104.02692", "from": "setGcd_upperExtremalSet", "to": ["mem_upperExtremalBlock_iff.mpr", "setGcd_eq_one_of_mem_and_succ_mem", "setGcd_upperExtremalSet._proof_1_1", "subset_upperExtremalSet", "two_le_upperExtremalScale", "two_le_upperExtremalScale_zero", "two_mul_le_two_pow", "upperExtremalScale", "upperExtremalScale_succ", "upperExtremalScale_zero", "upperExtremalSet"]}
-{"paper": "2104.02692", "from": "upperExtremalSet", "to": ["upperExtremalBlock"]}
-{"paper": "2104.02692", "from": "pos_of_mem_upperExtremalSet", "to": ["mem_upperExtremalBlock_iff.mp", "mem_upperExtremalSet_iff.mp", "upperExtremalScale", "upperExtremalSet"]}
-{"paper": "2104.02692", "from": "const_le_limsup_log_restrictedCount_of_upperNaturalDensity", "to": ["le_limsup_log_restrictedCount_of_upperNaturalDensity"]}
-{"paper": "2104.02692", "from": "exists_err_liminf_log_restrictedCount_le_of_lowerDensity", "to": ["liminf_log_restrictedCount_div_log_partition_le_of_lowerDensity", "tendsto_log_inv_atTop_nhdsGT_zero"]}
+{"paper": "2104.02692", "from": "le_limsup_log_restrictedCount_of_upperNaturalDensity", "to": ["exists_tendsto_zero_pigeonhole_lower_bound"]}
+{"paper": "2104.02692", "from": "exists_upperDensity_limsup_lt_one", "to": ["limsup_log_restrictedCount_upperExtremalSet_le", "pos_of_mem_upperExtremalSet", "setGcd_upperExtremalSet", "upperExtremalSet", "upperExtremal_constant_lt_one_of_le_two_thirds", "upperNaturalDensity_upperExtremalSet"]}
+{"paper": "2104.02692", "from": "exact_limit_theorem_lowerDensity", "to": ["exists_err_liminf_log_restrictedCount_le_of_lowerDensity", "exists_set_lowerDensity_liminf_ge"]}
 {"paper": "2104.02692", "from": "exists_set_lowerDensity_liminf_ge", "to": ["exists_lowerExtremalSet_liminf_ge_sub_log_log", "exists_set_lowerDensity_liminf_ge._proof_1_1", "exists_set_lowerDensity_liminf_ge._proof_1_2", "le_liminf_div_log_card_partition_floor", "lowerAsymptoticDensity_lowerExtremalSet", "lowerExtremalSet", "one_le_restrictedCount_of_one_mem", "one_mem_lowerExtremalSet", "pos_of_mem_lowerExtremalSet", "setGcd_lowerExtremalSet", "tendsto_log_log_div_log_nhdsGT_zero"]}
+{"paper": "2104.02692", "from": "exists_err_liminf_log_restrictedCount_le_of_lowerDensity", "to": ["liminf_log_restrictedCount_div_log_partition_le_of_lowerDensity", "tendsto_log_inv_atTop_nhdsGT_zero"]}
+{"paper": "2104.02692", "from": "exists_lowerDensity_liminf_gt", "to": ["exists_set_lowerDensity_liminf_ge", "tendsto_log_inv_atTop_nhdsGT_zero"]}
+{"paper": "2104.02692", "from": "exists_lowerDensity_liminf_gt_one", "to": ["LowerBoundBridge", "Restricted", "exists_lowerDensity_liminf_gt"]}
+{"paper": "2104.02692", "from": "LowerBoundBridge", "to": []}
+{"paper": "2104.02692", "from": "Restricted", "to": []}
+{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform", "to": ["exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_4", "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_6", "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_7", "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_9", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_1", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_2", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_3", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_5", "restrictedCount_le_Icc_div_of_ge"]}
+{"paper": "2104.02692", "from": "exists_restrictedCount_le_exp_of_ncard_eq", "to": ["exists_log_restrictedCount_mul_ncard_le_uniform", "le_log_log_one_div"]}
+{"paper": "2104.02692", "from": "pigeonhole_counterexample_card_one", "to": ["pigeonhole_counterexample_card_one._proof_1_1"]}
+{"paper": "2104.02692", "from": "pigeonhole_counterexample_vanishing_density", "to": ["injOn_sub_pow_range", "pigeonhole_counterexample_vanishing_density._proof_1_1", "pigeonhole_counterexample_vanishing_density._proof_1_2", "pigeonhole_counterexample_vanishing_density._proof_1_3", "pigeonhole_counterexample_vanishing_density._proof_1_4", "pigeonhole_counterexample_vanishing_density._proof_1_5", "pigeonhole_counterexample_vanishing_density._proof_1_6"]}
+{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound", "to": ["exists_pigeonhole_sum_count", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_1", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_2", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_3", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_4", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_5", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_6", "pow_two_le_central_choose_pred"]}
+{"paper": "2104.02692", "from": "exists_tendsto_zero_pigeonhole_lower_bound", "to": ["UpperBound", "exists_restrictedCount_pigeonhole_lower_bound", "exists_tendsto_zero_pigeonhole_lower_bound._proof_1_1", "exists_tendsto_zero_pigeonhole_lower_bound._proof_1_9", "tendsto_log_div_sqrt_nat"]}
+{"paper": "2104.02692", "from": "UpperBound", "to": []}
 {"paper": "2104.02692", "from": "one_le_liminf_log_restrictedCount_div_log_partition", "to": ["isBoundedUnder_ge_log_restrictedCount_div_sqrt", "le_liminf_log_restrictedCount_div_sqrt", "two_mul_pi_div_sqrt_six"]}
 {"paper": "2104.02692", "from": "limsup_log_restrictedCount_div_log_partition_le_one", "to": ["isBoundedUnder_le_log_restrictedCount_div_sqrt", "limsup_div_log_card_partition_floor_le", "limsup_log_restrictedCount_div_sqrt_le", "log_restrictedCount_nonneg", "two_mul_pi_div_sqrt_six"]}
-{"paper": "2104.02692", "from": "one_le_restrictedCount_of_one_mem", "to": ["exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_4", "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_6", "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_7", "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_9", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_1", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_2", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_3", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_5", "exists_pigeonhole_sum_count", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_1", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_2", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_3", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_4", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_5", "exists_restrictedCount_pigeonhole_lower_bound._proof_1_6", "pow_two_le_central_choose_pred", "restrictedCount_le_Icc_div_of_ge"]}
-{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound._proof_1_1", "to": []}
-{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound._proof_1_4", "to": []}
-{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound._proof_1_6", "to": []}
-{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound._proof_1_2", "to": []}
-{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound._proof_1_5", "to": []}
-{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound._proof_1_3", "to": []}
-{"paper": "2104.02692", "from": "exists_pigeonhole_sum_count", "to": []}
-{"paper": "2104.02692", "from": "pow_two_le_central_choose_pred", "to": []}
-{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_4", "to": []}
-{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_1", "to": []}
-{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_3", "to": []}
-{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_6", "to": []}
-{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_2", "to": []}
-{"paper": "2104.02692", "from": "restrictedCount_le_Icc_div_of_ge", "to": []}
-{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_5", "to": []}
-{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_7", "to": []}
-{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_9", "to": []}
-{"paper": "2104.02692", "from": "two_le_upperExtremalScale", "to": ["strictMono_upperExtremalScale", "two_le_upperExtremalScale_zero", "upperExtremalScale"]}
-{"paper": "2104.02692", "from": "strictMono_upperExtremalScale", "to": ["ncard_Icc_cast_eq", "upperExtremalScale", "upperExtremalScale_succ", "upperExtremalSet_prefixCardIcc_le_eventually"]}
-{"paper": "2104.02692", "from": "upperExtremalSet_prefixCardIcc_le_eventually", "to": []}
-{"paper": "2104.02692", "from": "ncard_Icc_cast_eq", "to": []}
-{"paper": "2104.02692", "from": "upperExtremalScale", "to": ["upperExtremalScale._f"]}
-{"paper": "2104.02692", "from": "subset_upperExtremalSet", "to": ["ceil_le_upperExtremalScale", "mem_upperExtremalBlock_iff.mp", "tendsto_one_div_sqrt_nat", "upperExtremalBlock", "upperExtremalSet", "upperExtremalSet_def"]}
-{"paper": "2104.02692", "from": "ceil_le_upperExtremalScale", "to": []}
-{"paper": "2104.02692", "from": "tendsto_one_div_sqrt_nat", "to": []}
-{"paper": "2104.02692", "from": "mem_upperExtremalBlock_iff.mp", "to": []}
-{"paper": "2104.02692", "from": "upperExtremalBlock_def", "to": ["upperExtremalBlock", "upperExtremalBlock.eq_1", "upperExtremalScale"]}
-{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le", "to": ["disjoint_biUnion_upperExtremalBlock_of_lt_ceil", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_1", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_10", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_11", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_2", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_3", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_4", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_5", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_6", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_7", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_8", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_9", "eventually_upperExtremalScale_lt_ceil_succ", "mem_upperExtremalBlock_iff.mp", "mul_pow_pow_eq_exp_mul_log", "restrictedCount_biUnion_upperExtremalBlock_le", "restrictedCount_upperExtremalSet_le_exp_of_lt_ceil", "strictMono_upperExtremalScale", "sum_restrictedCount_mul_le", "tendsto_upperExtremal_err", "two_le_upperExtremalScale", "upperExtremalBlock", "upperExtremalScale", "upperExtremalScale_succ", "upperExtremalSet", "upperExtremalSet_inter_Icc_of_le_scale"]}
-{"paper": "2104.02692", "from": "limsup_div_log_card_partition_floor_le", "to": ["eventually_two_le_floor_mul", "isCoboundedUnder_le_div_log_card_partition_floor", "mem_upperExtremalBlock_iff.mpr", "tendsto_two_mul_sqrt_div_log_card_partition_floor", "two_mul_le_two_pow"]}
-{"paper": "2104.02692", "from": "two_mul_le_two_pow", "to": []}
-{"paper": "2104.02692", "from": "mem_upperExtremalBlock_iff.mpr", "to": []}
-{"paper": "2104.02692", "from": "upperExtremalScale_zero", "to": ["upperExtremalScale"]}
-{"paper": "2104.02692", "from": "upperExtremalScale_succ", "to": ["upperExtremalScale"]}
-{"paper": "2104.02692", "from": "setGcd_eq_one_of_mem_and_succ_mem", "to": []}
-{"paper": "2104.02692", "from": "two_le_upperExtremalScale_zero", "to": ["setGcd_upperExtremalSet._proof_1_1", "upperExtremalScale"]}
-{"paper": "2104.02692", "from": "setGcd_upperExtremalSet._proof_1_1", "to": []}
-{"paper": "2104.02692", "from": "upperExtremalBlock", "to": ["mem_upperExtremalSet_iff.mp", "upperExtremalScale"]}
-{"paper": "2104.02692", "from": "mem_upperExtremalSet_iff.mp", "to": []}
-{"paper": "2104.02692", "from": "le_limsup_log_restrictedCount_of_upperNaturalDensity", "to": ["exists_tendsto_zero_pigeonhole_lower_bound"]}
-{"paper": "2104.02692", "from": "liminf_log_restrictedCount_div_log_partition_le_of_lowerDensity", "to": ["exists_log_restrictedCount_mul_ncard_le_uniform", "exists_set_lowerDensity_liminf_ge._proof_1_1", "exists_strictMono_pos_tendsto_lowerAsymptoticDensity_Icc", "liminf_div_log_card_partition_floor_le_of_subseq", "log_natCast_nonneg", "tendsto_log_inv_atTop_nhdsGT_zero"]}
-{"paper": "2104.02692", "from": "tendsto_log_inv_atTop_nhdsGT_zero", "to": []}
-{"paper": "2104.02692", "from": "exists_set_lowerDensity_liminf_ge._proof_1_1", "to": []}
-{"paper": "2104.02692", "from": "one_mem_lowerExtremalSet", "to": ["lowerExtremalScale_one", "lowerExtremalSet", "mem_lowerExtremalBlock_iff.mpr", "subset_lowerExtremalSet"]}
-{"paper": "2104.02692", "from": "le_liminf_div_log_card_partition_floor", "to": ["eventually_two_le_floor_mul", "isCoboundedUnder_ge_div_log_card_partition_floor", "tendsto_log_log_div_log_nhdsGT_zero", "tendsto_two_mul_sqrt_div_log_card_partition_floor"]}
-{"paper": "2104.02692", "from": "tendsto_log_log_div_log_nhdsGT_zero", "to": []}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet", "to": ["lowerAsymptoticDensity_eq_liminf_prefixCardIcc", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_1", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_10", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_11", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_12", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_2", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_3", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_4", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_5", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_6", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_9", "lowerExtremalScale", "lowerExtremalScale_pos", "lowerExtremalScale_succ", "lowerExtremalSet", "lowerExtremalSet_ncard_ge_of_ge_scale_two", "mem_lowerExtremalBlock_iff.mp", "mem_lowerExtremalSet_iff.mp", "sqrt_mul_natCast_div_eq", "strictMono_lowerExtremalScale", "tendsto_one_div_sqrt_nat"]}
-{"paper": "2104.02692", "from": "lowerExtremalSet", "to": ["lowerExtremalBlock"]}
-{"paper": "2104.02692", "from": "exists_lowerExtremalSet_liminf_ge_sub_log_log", "to": ["exists_lowerExtremalSet_eventually_le_log_restrictedCount", "le_liminf_div_log_card_partition_floor", "lowerExtremalSet", "one_le_restrictedCount_of_one_mem", "one_mem_lowerExtremalSet"]}
-{"paper": "2104.02692", "from": "setGcd_lowerExtremalSet", "to": ["lowerExtremalSet", "one_mem_lowerExtremalSet", "setGcd_eq_one_of_one_mem"]}
-{"paper": "2104.02692", "from": "pos_of_mem_lowerExtremalSet", "to": ["exists_set_lowerDensity_liminf_ge._proof_1_2", "lowerExtremalScale_pos", "lowerExtremalSet", "mem_lowerExtremalBlock_iff.mp", "mem_lowerExtremalSet_iff.mp"]}
-{"paper": "2104.02692", "from": "exists_set_lowerDensity_liminf_ge._proof_1_2", "to": []}
-{"paper": "2104.02692", "from": "isBoundedUnder_ge_log_restrictedCount_div_sqrt", "to": ["log_restrictedCount_div_sqrt_nonneg"]}
-{"paper": "2104.02692", "from": "le_liminf_log_restrictedCount_div_sqrt", "to": ["isCoboundedUnder_ge_log_restrictedCount_div_sqrt", "le_liminf_log_restrictedCount_div_sqrt_sub_eps", "log_restrictedCount_div_sqrt_nonneg"]}
-{"paper": "2104.02692", "from": "two_mul_pi_div_sqrt_six", "to": []}
-{"paper": "2104.02692", "from": "limsup_log_restrictedCount_div_sqrt_le", "to": ["limsup_log_restrictedCount_div_sqrt_le_add_eps"]}
-{"paper": "2104.02692", "from": "log_restrictedCount_nonneg", "to": []}
-{"paper": "2104.02692", "from": "isBoundedUnder_le_log_restrictedCount_div_sqrt", "to": ["log_restrictedCount_div_sqrt_le", "upperExtremalScale._f"]}
-{"paper": "2104.02692", "from": "upperExtremalScale._f", "to": []}
-{"paper": "2104.02692", "from": "upperExtremalSet_def", "to": ["upperExtremalBlock", "upperExtremalBlock.eq_1", "upperExtremalScale", "upperExtremalSet", "upperExtremalSet.eq_1"]}
-{"paper": "2104.02692", "from": "upperExtremalBlock.eq_1", "to": []}
-{"paper": "2104.02692", "from": "eventually_upperExtremalScale_lt_ceil_succ", "to": ["eventually_log_restrictedCount_upperExtremalSet_le._proof_1_1", "eventually_upperExtremalScale_lt_ceil_succ._proof_1_1", "sq_le_two_mul_two_pow", "strictMono_upperExtremalScale", "upperExtremalScale", "upperExtremalScale_succ"]}
-{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_1", "to": []}
-{"paper": "2104.02692", "from": "disjoint_biUnion_upperExtremalBlock_of_lt_ceil", "to": ["biUnion_upperExtremalBlock_subset_Icc", "disjoint_biUnion_upperExtremalBlock_of_lt_ceil._proof_1_1", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_3", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_5", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_6", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_7", "mem_upperExtremalBlock_iff.mp", "tendsto_upperExtremal_err", "upperExtremalBlock", "upperExtremalScale"]}
-{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_3", "to": []}
-{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_6", "to": []}
-{"paper": "2104.02692", "from": "tendsto_upperExtremal_err", "to": []}
-{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_5", "to": []}
-{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_7", "to": []}
-{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale", "to": ["biUnion_upperExtremalBlock_subset_Icc", "ceil_upperExtremalScale_mono", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_10", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_11", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_2", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_4", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_8", "mem_upperExtremalBlock_iff.mp", "mul_pow_pow_eq_exp_mul_log", "restrictedCount_biUnion_upperExtremalBlock_le", "sum_restrictedCount_mul_le", "upperExtremalBlock", "upperExtremalScale", "upperExtremalSet", "upperExtremalSet_inter_Icc_of_le_scale._proof_1_8", "upperExtremalSet_inter_Icc_of_le_scale._proof_1_9", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_1", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_2", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_3", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_4", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_5", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_6", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_7"]}
-{"paper": "2104.02692", "from": "mul_pow_pow_eq_exp_mul_log", "to": []}
-{"paper": "2104.02692", "from": "restrictedCount_biUnion_upperExtremalBlock_le", "to": []}
-{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_8", "to": []}
-{"paper": "2104.02692", "from": "sum_restrictedCount_mul_le", "to": []}
-{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_2", "to": []}
-{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_10", "to": []}
-{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_11", "to": []}
-{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_4", "to": []}
-{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_9", "to": []}
-{"paper": "2104.02692", "from": "restrictedCount_upperExtremalSet_le_exp_of_lt_ceil", "to": []}
-{"paper": "2104.02692", "from": "eventually_two_le_floor_mul", "to": []}
-{"paper": "2104.02692", "from": "isCoboundedUnder_le_div_log_card_partition_floor", "to": ["eventually_div_log_card_partition_floor_nonneg"]}
-{"paper": "2104.02692", "from": "tendsto_two_mul_sqrt_div_log_card_partition_floor", "to": ["eventually_two_le_floor_mul", "tendsto_log_card_partition_floor_mul_div"]}
-{"paper": "2104.02692", "from": "exists_tendsto_zero_pigeonhole_lower_bound", "to": ["exists_restrictedCount_pigeonhole_lower_bound", "exists_tendsto_zero_pigeonhole_lower_bound._proof_1_1", "exists_tendsto_zero_pigeonhole_lower_bound._proof_1_9", "log_natCast_nonneg", "tendsto_log_div_sqrt_nat"]}
-{"paper": "2104.02692", "from": "log_natCast_nonneg", "to": []}
-{"paper": "2104.02692", "from": "exists_strictMono_pos_tendsto_lowerAsymptoticDensity_Icc", "to": ["exists_strictMono_pos_tendsto_liminf", "lowerAsymptoticDensity_eq_liminf_prefixCardIcc"]}
-{"paper": "2104.02692", "from": "liminf_div_log_card_partition_floor_le_of_subseq", "to": ["eventually_div_log_card_partition_floor_nonneg", "eventually_two_le_floor_mul", "isBoundedUnder_ge_div_log_card_partition_floor", "mem_lowerExtremalBlock_iff.mpr", "tendsto_two_mul_sqrt_div_log_card_partition_floor"]}
-{"paper": "2104.02692", "from": "mem_lowerExtremalBlock_iff.mpr", "to": []}
-{"paper": "2104.02692", "from": "subset_lowerExtremalSet", "to": ["lowerExtremalBlock", "lowerExtremalSet", "lowerExtremalSet_def"]}
-{"paper": "2104.02692", "from": "lowerExtremalScale_one", "to": ["lowerExtremalScale"]}
-{"paper": "2104.02692", "from": "isCoboundedUnder_ge_div_log_card_partition_floor", "to": ["eventually_div_log_card_partition_floor_le", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_1", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_11", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_12", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_2", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_3", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_4", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_5", "lowerExtremalScale", "lowerExtremalScale_succ", "mem_lowerExtremalBlock_iff.mp", "sqrt_mul_natCast_div_eq"]}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_5", "to": []}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_1", "to": []}
-{"paper": "2104.02692", "from": "sqrt_mul_natCast_div_eq", "to": []}
-{"paper": "2104.02692", "from": "lowerExtremalScale_succ", "to": []}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_2", "to": []}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_3", "to": []}
-{"paper": "2104.02692", "from": "mem_lowerExtremalBlock_iff.mp", "to": []}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_4", "to": []}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_12", "to": []}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_11", "to": []}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_eq_liminf_prefixCardIcc", "to": ["lowerAsymptoticDensity_diff_zero"]}
-{"paper": "2104.02692", "from": "lowerExtremalScale_pos", "to": ["lowerExtremalScale", "lowerExtremalSet_ncard_ge_of_ge_scale_two"]}
-{"paper": "2104.02692", "from": "lowerExtremalSet_ncard_ge_of_ge_scale_two", "to": []}
-{"paper": "2104.02692", "from": "strictMono_lowerExtremalScale", "to": ["le_lowerExtremalScale_succ", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_10", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_9", "lowerExtremalScale", "lowerExtremalScale_one", "lowerExtremalScale_succ_succ", "mem_lowerExtremalSet_iff.mp", "strictMono_lowerExtremalScale._proof_1_1"]}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_10", "to": []}
-{"paper": "2104.02692", "from": "mem_lowerExtremalSet_iff.mp", "to": []}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_9", "to": []}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_6", "to": []}
-{"paper": "2104.02692", "from": "lowerExtremalScale", "to": []}
-{"paper": "2104.02692", "from": "lowerExtremalBlock", "to": ["lowerExtremalScale"]}
-{"paper": "2104.02692", "from": "exists_lowerExtremalSet_eventually_le_log_restrictedCount", "to": ["exists_le_log_restrictedCount_insert_one_Icc", "le_log_log_one_div", "lowerExtremalSet", "sixteen_lt_log_inv_of_log_log_ge_four"]}
-{"paper": "2104.02692", "from": "setGcd_eq_one_of_one_mem", "to": []}
 {"paper": "2104.02692", "from": "log_restrictedCount_div_sqrt_nonneg", "to": ["le_liminf_log_restrictedCount_div_sqrt_sub_eps", "log_restrictedCount_nonneg"]}
 {"paper": "2104.02692", "from": "le_liminf_log_restrictedCount_div_sqrt_sub_eps", "to": []}
 {"paper": "2104.02692", "from": "isCoboundedUnder_ge_log_restrictedCount_div_sqrt", "to": ["limsup_log_restrictedCount_div_sqrt_le_add_eps", "log_restrictedCount_div_sqrt_le"]}
 {"paper": "2104.02692", "from": "limsup_log_restrictedCount_div_sqrt_le_add_eps", "to": []}
-{"paper": "2104.02692", "from": "log_restrictedCount_div_sqrt_le", "to": ["eventually_upperExtremalScale_lt_ceil_succ._proof_1_1", "log_restrictedCount_le_log_partition", "sq_le_two_mul_two_pow", "upperExtremalBlock", "upperExtremalSet", "upperExtremalSet.eq_1"]}
-{"paper": "2104.02692", "from": "upperExtremalSet.eq_1", "to": []}
-{"paper": "2104.02692", "from": "sq_le_two_mul_two_pow", "to": []}
-{"paper": "2104.02692", "from": "eventually_upperExtremalScale_lt_ceil_succ._proof_1_1", "to": []}
-{"paper": "2104.02692", "from": "biUnion_upperExtremalBlock_subset_Icc", "to": ["biUnion_upperExtremalBlock_subset_Icc._simp_1_1", "biUnion_upperExtremalBlock_subset_Icc._simp_1_2", "biUnion_upperExtremalBlock_subset_Icc._simp_1_3", "ceil_upperExtremalScale_mono", "disjoint_biUnion_upperExtremalBlock_of_lt_ceil._proof_1_1", "eventually_div_log_card_partition_floor_nonneg", "mem_upperExtremalBlock_iff.mp", "strictMono_upperExtremalScale", "upperExtremalBlock", "upperExtremalScale", "upperExtremalSet_inter_Icc_of_le_scale._proof_1_8", "upperExtremalSet_inter_Icc_of_le_scale._proof_1_9", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_1", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_2", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_3", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_4", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_5", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_6", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_7"]}
-{"paper": "2104.02692", "from": "disjoint_biUnion_upperExtremalBlock_of_lt_ceil._proof_1_1", "to": []}
-{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._simp_1_4", "to": []}
-{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._proof_1_8", "to": []}
-{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._simp_1_1", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalSet", "to": ["upperExtremalBlock"]}
+{"paper": "2104.02692", "from": "setGcd_upperExtremalSet", "to": ["mem_upperExtremalBlock_iff.mpr", "setGcd_eq_one_of_mem_and_succ_mem", "setGcd_upperExtremalSet._proof_1_1", "subset_upperExtremalSet", "two_le_upperExtremalScale", "two_le_upperExtremalScale_zero", "two_mul_le_two_pow", "upperExtremalScale", "upperExtremalScale_succ", "upperExtremalScale_zero", "upperExtremalSet"]}
+{"paper": "2104.02692", "from": "const_le_limsup_log_restrictedCount_of_upperNaturalDensity", "to": ["le_limsup_log_restrictedCount_of_upperNaturalDensity"]}
+{"paper": "2104.02692", "from": "upperNaturalDensity_upperExtremalSet", "to": ["ceil_le_upperExtremalScale", "mem_upperExtremalBlock_iff.mp", "ncard_Icc_cast_eq", "strictMono_upperExtremalScale", "subset_upperExtremalSet", "tendsto_one_div_sqrt_nat", "two_le_upperExtremalScale", "upperExtremalBlock_def", "upperExtremalScale", "upperExtremalSet", "upperExtremalSet_prefixCardIcc_le_eventually"]}
+{"paper": "2104.02692", "from": "pos_of_mem_upperExtremalSet", "to": ["mem_upperExtremalBlock_iff.mp", "mem_upperExtremalSet_iff.mp", "upperExtremalScale", "upperExtremalSet"]}
+{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le", "to": ["disjoint_biUnion_upperExtremalBlock_of_lt_ceil", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_1", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_10", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_11", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_2", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_3", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_4", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_5", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_6", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_7", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_8", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_9", "eventually_upperExtremalScale_lt_ceil_succ", "mem_upperExtremalBlock_iff.mp", "mul_pow_pow_eq_exp_mul_log", "restrictedCount_biUnion_upperExtremalBlock_le", "restrictedCount_upperExtremalSet_le_exp_of_lt_ceil", "strictMono_upperExtremalScale", "sum_restrictedCount_mul_le", "tendsto_upperExtremal_err", "two_le_upperExtremalScale", "upperExtremalBlock", "upperExtremalScale", "upperExtremalScale_succ", "upperExtremalSet", "upperExtremalSet_inter_Icc_of_le_scale"]}
+{"paper": "2104.02692", "from": "limsup_div_log_card_partition_floor_le", "to": ["eventually_two_le_floor_mul", "isCoboundedUnder_le_div_log_card_partition_floor", "tendsto_two_mul_sqrt_div_log_card_partition_floor", "upperExtremal_constant_lt_one_of_le_two_thirds"]}
+{"paper": "2104.02692", "from": "upperExtremal_constant_lt_one_of_le_two_thirds", "to": []}
+{"paper": "2104.02692", "from": "setGcd_lowerExtremalSet", "to": ["lowerExtremalSet", "one_mem_lowerExtremalSet", "setGcd_eq_one_of_one_mem"]}
+{"paper": "2104.02692", "from": "pos_of_mem_lowerExtremalSet", "to": ["lowerExtremalScale_pos", "lowerExtremalSet", "mem_lowerExtremalBlock_iff.mp", "mem_lowerExtremalSet_iff.mp"]}
+{"paper": "2104.02692", "from": "one_mem_lowerExtremalSet", "to": ["lowerExtremalScale_one", "lowerExtremalSet", "mem_lowerExtremalBlock_iff.mpr", "subset_lowerExtremalSet"]}
+{"paper": "2104.02692", "from": "le_liminf_div_log_card_partition_floor", "to": ["eventually_two_le_floor_mul", "isCoboundedUnder_ge_div_log_card_partition_floor", "tendsto_two_mul_sqrt_div_log_card_partition_floor"]}
+{"paper": "2104.02692", "from": "lowerExtremalSet", "to": ["lowerExtremalBlock"]}
+{"paper": "2104.02692", "from": "one_le_restrictedCount_of_one_mem", "to": ["exists_set_lowerDensity_liminf_ge._proof_1_1", "tendsto_log_log_div_log_nhdsGT_zero"]}
+{"paper": "2104.02692", "from": "exists_set_lowerDensity_liminf_ge._proof_1_1", "to": []}
+{"paper": "2104.02692", "from": "tendsto_log_log_div_log_nhdsGT_zero", "to": []}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet", "to": ["exists_set_lowerDensity_liminf_ge._proof_1_2", "lowerAsymptoticDensity_eq_liminf_prefixCardIcc", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_1", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_10", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_11", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_12", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_2", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_3", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_4", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_5", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_6", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_9", "lowerExtremalScale", "lowerExtremalScale_pos", "lowerExtremalScale_succ", "lowerExtremalSet", "lowerExtremalSet_ncard_ge_of_ge_scale_two", "mem_lowerExtremalBlock_iff.mp", "mem_lowerExtremalSet_iff.mp", "sqrt_mul_natCast_div_eq", "strictMono_lowerExtremalScale", "tendsto_one_div_sqrt_nat"]}
+{"paper": "2104.02692", "from": "exists_set_lowerDensity_liminf_ge._proof_1_2", "to": []}
+{"paper": "2104.02692", "from": "exists_lowerExtremalSet_liminf_ge_sub_log_log", "to": ["exists_lowerExtremalSet_eventually_le_log_restrictedCount", "le_liminf_div_log_card_partition_floor", "lowerExtremalSet", "one_le_restrictedCount_of_one_mem", "one_mem_lowerExtremalSet"]}
+{"paper": "2104.02692", "from": "liminf_log_restrictedCount_div_log_partition_le_of_lowerDensity", "to": ["exists_log_restrictedCount_mul_ncard_le_uniform", "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_7", "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_2", "exists_strictMono_pos_tendsto_lowerAsymptoticDensity_Icc", "liminf_div_log_card_partition_floor_le_of_subseq", "log_natCast_nonneg", "restrictedCount_le_Icc_div_of_ge", "tendsto_log_inv_atTop_nhdsGT_zero"]}
+{"paper": "2104.02692", "from": "tendsto_log_inv_atTop_nhdsGT_zero", "to": []}
+{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_2", "to": []}
+{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_7", "to": []}
+{"paper": "2104.02692", "from": "restrictedCount_le_Icc_div_of_ge", "to": []}
+{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_6", "to": []}
+{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_4", "to": []}
+{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._proof_1_9", "to": []}
+{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_3", "to": []}
+{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_5", "to": []}
+{"paper": "2104.02692", "from": "exists_log_restrictedCount_mul_ncard_le_uniform._simp_1_1", "to": []}
+{"paper": "2104.02692", "from": "le_log_log_one_div", "to": []}
+{"paper": "2104.02692", "from": "pigeonhole_counterexample_card_one._proof_1_1", "to": []}
+{"paper": "2104.02692", "from": "injOn_sub_pow_range", "to": []}
+{"paper": "2104.02692", "from": "pigeonhole_counterexample_vanishing_density._proof_1_6", "to": []}
+{"paper": "2104.02692", "from": "pigeonhole_counterexample_vanishing_density._proof_1_3", "to": []}
+{"paper": "2104.02692", "from": "pigeonhole_counterexample_vanishing_density._proof_1_4", "to": []}
+{"paper": "2104.02692", "from": "pigeonhole_counterexample_vanishing_density._proof_1_1", "to": []}
+{"paper": "2104.02692", "from": "pigeonhole_counterexample_vanishing_density._proof_1_5", "to": []}
+{"paper": "2104.02692", "from": "pigeonhole_counterexample_vanishing_density._proof_1_2", "to": []}
+{"paper": "2104.02692", "from": "pow_two_le_central_choose_pred", "to": []}
+{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound._proof_1_3", "to": []}
+{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound._proof_1_5", "to": []}
+{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound._proof_1_1", "to": []}
+{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound._proof_1_4", "to": []}
+{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound._proof_1_6", "to": []}
+{"paper": "2104.02692", "from": "exists_pigeonhole_sum_count", "to": []}
+{"paper": "2104.02692", "from": "exists_restrictedCount_pigeonhole_lower_bound._proof_1_2", "to": []}
+{"paper": "2104.02692", "from": "exists_tendsto_zero_pigeonhole_lower_bound._proof_1_1", "to": []}
+{"paper": "2104.02692", "from": "tendsto_log_div_sqrt_nat", "to": []}
+{"paper": "2104.02692", "from": "exists_tendsto_zero_pigeonhole_lower_bound._proof_1_9", "to": []}
+{"paper": "2104.02692", "from": "isBoundedUnder_ge_log_restrictedCount_div_sqrt", "to": ["log_restrictedCount_div_sqrt_nonneg"]}
+{"paper": "2104.02692", "from": "two_mul_pi_div_sqrt_six", "to": []}
+{"paper": "2104.02692", "from": "log_restrictedCount_nonneg", "to": []}
+{"paper": "2104.02692", "from": "isBoundedUnder_le_log_restrictedCount_div_sqrt", "to": ["log_restrictedCount_div_sqrt_le"]}
+{"paper": "2104.02692", "from": "log_restrictedCount_div_sqrt_le", "to": ["log_restrictedCount_le_log_partition"]}
+{"paper": "2104.02692", "from": "upperExtremalBlock", "to": ["two_mul_le_two_pow", "upperExtremalScale"]}
+{"paper": "2104.02692", "from": "two_mul_le_two_pow", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalScale_succ", "to": ["upperExtremalScale"]}
+{"paper": "2104.02692", "from": "two_le_upperExtremalScale_zero", "to": ["upperExtremalScale"]}
+{"paper": "2104.02692", "from": "upperExtremalScale_zero", "to": ["mem_upperExtremalBlock_iff.mpr", "setGcd_upperExtremalSet._proof_1_1", "upperExtremalScale"]}
+{"paper": "2104.02692", "from": "setGcd_upperExtremalSet._proof_1_1", "to": []}
+{"paper": "2104.02692", "from": "mem_upperExtremalBlock_iff.mpr", "to": []}
+{"paper": "2104.02692", "from": "setGcd_eq_one_of_mem_and_succ_mem", "to": []}
+{"paper": "2104.02692", "from": "subset_upperExtremalSet", "to": ["upperExtremalBlock", "upperExtremalSet", "upperExtremalSet_def"]}
+{"paper": "2104.02692", "from": "upperExtremalScale", "to": ["upperExtremalScale._f"]}
+{"paper": "2104.02692", "from": "two_le_upperExtremalScale", "to": ["mem_upperExtremalBlock_iff.mp", "strictMono_upperExtremalScale", "two_le_upperExtremalScale_zero", "upperExtremalScale", "upperExtremalSet_prefixCardIcc_le_eventually"]}
+{"paper": "2104.02692", "from": "mem_upperExtremalBlock_iff.mp", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalSet_prefixCardIcc_le_eventually", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalBlock_def", "to": ["ncard_Icc_cast_eq", "upperExtremalBlock", "upperExtremalBlock.eq_1", "upperExtremalScale"]}
+{"paper": "2104.02692", "from": "ncard_Icc_cast_eq", "to": []}
+{"paper": "2104.02692", "from": "strictMono_upperExtremalScale", "to": ["ceil_le_upperExtremalScale", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_2", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_5", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_6", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_8", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_9", "mem_upperExtremalSet_iff.mp", "mul_pow_pow_eq_exp_mul_log", "restrictedCount_upperExtremalSet_le_exp_of_lt_ceil", "tendsto_one_div_sqrt_nat", "upperExtremalScale", "upperExtremalScale_succ"]}
+{"paper": "2104.02692", "from": "tendsto_one_div_sqrt_nat", "to": []}
+{"paper": "2104.02692", "from": "ceil_le_upperExtremalScale", "to": []}
+{"paper": "2104.02692", "from": "mem_upperExtremalSet_iff.mp", "to": []}
+{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_8", "to": []}
+{"paper": "2104.02692", "from": "restrictedCount_upperExtremalSet_le_exp_of_lt_ceil", "to": []}
+{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_6", "to": []}
+{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_2", "to": []}
+{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_9", "to": []}
+{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_5", "to": []}
+{"paper": "2104.02692", "from": "mul_pow_pow_eq_exp_mul_log", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale", "to": ["biUnion_upperExtremalBlock_subset_Icc", "ceil_upperExtremalScale_mono", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_11", "mem_upperExtremalBlock_iff.mp", "upperExtremalBlock", "upperExtremalScale", "upperExtremalSet", "upperExtremalSet_inter_Icc_of_le_scale._proof_1_8", "upperExtremalSet_inter_Icc_of_le_scale._proof_1_9", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_1", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_2", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_3", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_4", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_5", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_6", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_7"]}
+{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_11", "to": []}
+{"paper": "2104.02692", "from": "disjoint_biUnion_upperExtremalBlock_of_lt_ceil", "to": ["biUnion_upperExtremalBlock_subset_Icc", "disjoint_biUnion_upperExtremalBlock_of_lt_ceil._proof_1_1", "mem_upperExtremalBlock_iff.mp", "upperExtremalBlock", "upperExtremalScale"]}
+{"paper": "2104.02692", "from": "sum_restrictedCount_mul_le", "to": []}
+{"paper": "2104.02692", "from": "tendsto_upperExtremal_err", "to": []}
+{"paper": "2104.02692", "from": "eventually_upperExtremalScale_lt_ceil_succ", "to": ["eventually_log_restrictedCount_upperExtremalSet_le._proof_1_1", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_10", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_3", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_4", "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_7", "eventually_upperExtremalScale_lt_ceil_succ._proof_1_1", "restrictedCount_biUnion_upperExtremalBlock_le", "sq_le_two_mul_two_pow", "strictMono_upperExtremalScale", "upperExtremalScale", "upperExtremalScale_succ"]}
+{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_4", "to": []}
+{"paper": "2104.02692", "from": "restrictedCount_biUnion_upperExtremalBlock_le", "to": []}
+{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_1", "to": []}
+{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_7", "to": []}
+{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_10", "to": []}
+{"paper": "2104.02692", "from": "eventually_log_restrictedCount_upperExtremalSet_le._proof_1_3", "to": []}
+{"paper": "2104.02692", "from": "isCoboundedUnder_le_div_log_card_partition_floor", "to": ["eventually_div_log_card_partition_floor_nonneg"]}
+{"paper": "2104.02692", "from": "tendsto_two_mul_sqrt_div_log_card_partition_floor", "to": ["eventually_two_le_floor_mul", "tendsto_log_card_partition_floor_mul_div"]}
+{"paper": "2104.02692", "from": "eventually_two_le_floor_mul", "to": []}
+{"paper": "2104.02692", "from": "setGcd_eq_one_of_one_mem", "to": ["mem_lowerExtremalBlock_iff.mp"]}
+{"paper": "2104.02692", "from": "mem_lowerExtremalBlock_iff.mp", "to": []}
+{"paper": "2104.02692", "from": "lowerExtremalScale_pos", "to": ["lowerExtremalScale", "mem_lowerExtremalSet_iff.mp"]}
+{"paper": "2104.02692", "from": "mem_lowerExtremalSet_iff.mp", "to": []}
+{"paper": "2104.02692", "from": "subset_lowerExtremalSet", "to": ["lowerExtremalBlock", "lowerExtremalSet", "lowerExtremalSet_def"]}
+{"paper": "2104.02692", "from": "lowerExtremalScale_one", "to": ["lowerExtremalScale", "mem_lowerExtremalBlock_iff.mpr"]}
+{"paper": "2104.02692", "from": "mem_lowerExtremalBlock_iff.mpr", "to": []}
+{"paper": "2104.02692", "from": "isCoboundedUnder_ge_div_log_card_partition_floor", "to": ["eventually_div_log_card_partition_floor_le"]}
+{"paper": "2104.02692", "from": "lowerExtremalBlock", "to": ["lowerExtremalScale"]}
+{"paper": "2104.02692", "from": "lowerExtremalScale", "to": ["lowerAsymptoticDensity_lowerExtremalSet._proof_1_2"]}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_2", "to": []}
+{"paper": "2104.02692", "from": "strictMono_lowerExtremalScale", "to": ["le_lowerExtremalScale_succ", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_1", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_10", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_12", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_4", "lowerExtremalScale", "lowerExtremalScale_one", "lowerExtremalScale_succ_succ", "lowerExtremalSet_ncard_ge_of_ge_scale_two", "sqrt_mul_natCast_div_eq", "strictMono_lowerExtremalScale._proof_1_1"]}
+{"paper": "2104.02692", "from": "sqrt_mul_natCast_div_eq", "to": []}
+{"paper": "2104.02692", "from": "lowerExtremalSet_ncard_ge_of_ge_scale_two", "to": []}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_4", "to": []}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_10", "to": []}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_1", "to": []}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_12", "to": []}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_9", "to": []}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_5", "to": []}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_11", "to": []}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_6", "to": []}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_eq_liminf_prefixCardIcc", "to": ["lowerAsymptoticDensity_diff_zero", "lowerAsymptoticDensity_lowerExtremalSet._proof_1_3", "lowerExtremalScale", "lowerExtremalScale_succ"]}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_lowerExtremalSet._proof_1_3", "to": []}
+{"paper": "2104.02692", "from": "lowerExtremalScale_succ", "to": []}
+{"paper": "2104.02692", "from": "exists_lowerExtremalSet_eventually_le_log_restrictedCount", "to": ["exists_le_log_restrictedCount_insert_one_Icc", "le_log_log_one_div", "lowerExtremalSet", "sixteen_lt_log_inv_of_log_log_ge_four"]}
+{"paper": "2104.02692", "from": "liminf_div_log_card_partition_floor_le_of_subseq", "to": ["eventually_div_log_card_partition_floor_nonneg", "eventually_two_le_floor_mul", "isBoundedUnder_ge_div_log_card_partition_floor", "tendsto_two_mul_sqrt_div_log_card_partition_floor"]}
+{"paper": "2104.02692", "from": "exists_strictMono_pos_tendsto_lowerAsymptoticDensity_Icc", "to": ["exists_strictMono_pos_tendsto_liminf", "log_natCast_nonneg", "lowerAsymptoticDensity_eq_liminf_prefixCardIcc"]}
+{"paper": "2104.02692", "from": "log_natCast_nonneg", "to": []}
+{"paper": "2104.02692", "from": "log_restrictedCount_le_log_partition", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalSet_def", "to": ["ceil_upperExtremalScale_mono", "upperExtremalBlock", "upperExtremalBlock.eq_1", "upperExtremalScale", "upperExtremalScale._f", "upperExtremalSet", "upperExtremalSet.eq_1", "upperExtremalSet_inter_Icc_of_le_scale._proof_1_8", "upperExtremalSet_inter_Icc_of_le_scale._proof_1_9", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_1", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_2", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_4", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_6", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_7"]}
+{"paper": "2104.02692", "from": "upperExtremalScale._f", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalBlock.eq_1", "to": []}
 {"paper": "2104.02692", "from": "ceil_upperExtremalScale_mono", "to": []}
-{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._simp_1_3", "to": []}
-{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._simp_1_6", "to": []}
-{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._simp_1_2", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._proof_1_8", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._simp_1_4", "to": []}
 {"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._proof_1_9", "to": []}
 {"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._simp_1_7", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._simp_1_6", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._simp_1_2", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._simp_1_1", "to": []}
+{"paper": "2104.02692", "from": "biUnion_upperExtremalBlock_subset_Icc", "to": ["biUnion_upperExtremalBlock_subset_Icc._simp_1_1", "biUnion_upperExtremalBlock_subset_Icc._simp_1_2", "biUnion_upperExtremalBlock_subset_Icc._simp_1_3", "disjoint_biUnion_upperExtremalBlock_of_lt_ceil._proof_1_1", "eventually_div_log_card_partition_floor_nonneg", "eventually_upperExtremalScale_lt_ceil_succ._proof_1_1", "mem_upperExtremalBlock_iff.mp", "sq_le_two_mul_two_pow", "strictMono_upperExtremalScale", "upperExtremalBlock", "upperExtremalScale", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_3", "upperExtremalSet_inter_Icc_of_le_scale._simp_1_5"]}
+{"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._simp_1_3", "to": []}
 {"paper": "2104.02692", "from": "upperExtremalSet_inter_Icc_of_le_scale._simp_1_5", "to": []}
+{"paper": "2104.02692", "from": "disjoint_biUnion_upperExtremalBlock_of_lt_ceil._proof_1_1", "to": []}
+{"paper": "2104.02692", "from": "eventually_upperExtremalScale_lt_ceil_succ._proof_1_1", "to": []}
+{"paper": "2104.02692", "from": "sq_le_two_mul_two_pow", "to": []}
 {"paper": "2104.02692", "from": "eventually_div_log_card_partition_floor_nonneg", "to": []}
-{"paper": "2104.02692", "from": "tendsto_log_card_partition_floor_mul_div", "to": ["exists_tendsto_zero_pigeonhole_lower_bound._proof_1_1", "exists_tendsto_zero_pigeonhole_lower_bound._proof_1_9", "tendsto_log_div_sqrt_nat"]}
-{"paper": "2104.02692", "from": "exists_tendsto_zero_pigeonhole_lower_bound._proof_1_1", "to": []}
-{"paper": "2104.02692", "from": "exists_tendsto_zero_pigeonhole_lower_bound._proof_1_9", "to": []}
-{"paper": "2104.02692", "from": "tendsto_log_div_sqrt_nat", "to": []}
-{"paper": "2104.02692", "from": "exists_strictMono_pos_tendsto_liminf", "to": []}
-{"paper": "2104.02692", "from": "isBoundedUnder_ge_div_log_card_partition_floor", "to": ["eventually_div_log_card_partition_floor_nonneg"]}
+{"paper": "2104.02692", "from": "tendsto_log_card_partition_floor_mul_div", "to": []}
 {"paper": "2104.02692", "from": "lowerExtremalSet_def", "to": ["eventually_div_log_card_partition_floor_le", "lowerExtremalBlock", "lowerExtremalSet", "lowerExtremalSet.eq_1"]}
 {"paper": "2104.02692", "from": "eventually_div_log_card_partition_floor_le", "to": []}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_diff_zero", "to": ["lowerAsymptoticDensity_diff_zero._simp_1_1", "lowerAsymptoticDensity_diff_zero._simp_1_2", "lowerAsymptoticDensity_diff_zero._simp_1_3", "strictMono_lowerExtremalScale._proof_1_1"]}
-{"paper": "2104.02692", "from": "strictMono_lowerExtremalScale._proof_1_1", "to": []}
 {"paper": "2104.02692", "from": "lowerExtremalScale_succ_succ", "to": ["lowerExtremalScale", "lowerExtremalScale_succ"]}
-{"paper": "2104.02692", "from": "le_lowerExtremalScale_succ", "to": ["lowerExtremalScale"]}
-{"paper": "2104.02692", "from": "sixteen_lt_log_inv_of_log_log_ge_four", "to": ["le_log_log_one_div"]}
-{"paper": "2104.02692", "from": "le_log_log_one_div", "to": []}
-{"paper": "2104.02692", "from": "log_restrictedCount_le_log_partition", "to": ["biUnion_upperExtremalBlock_subset_Icc._simp_1_1", "biUnion_upperExtremalBlock_subset_Icc._simp_1_2", "biUnion_upperExtremalBlock_subset_Icc._simp_1_3"]}
-{"paper": "2104.02692", "from": "biUnion_upperExtremalBlock_subset_Icc._simp_1_1", "to": []}
-{"paper": "2104.02692", "from": "biUnion_upperExtremalBlock_subset_Icc._simp_1_3", "to": []}
+{"paper": "2104.02692", "from": "le_lowerExtremalScale_succ", "to": ["lowerExtremalScale", "strictMono_lowerExtremalScale._proof_1_1"]}
+{"paper": "2104.02692", "from": "strictMono_lowerExtremalScale._proof_1_1", "to": []}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_diff_zero", "to": ["lowerAsymptoticDensity_diff_zero._simp_1_1", "lowerAsymptoticDensity_diff_zero._simp_1_2", "lowerAsymptoticDensity_diff_zero._simp_1_3"]}
+{"paper": "2104.02692", "from": "sixteen_lt_log_inv_of_log_log_ge_four", "to": []}
+{"paper": "2104.02692", "from": "exists_le_log_restrictedCount_insert_one_Icc", "to": ["one_le_restrictedCount_of_one_mem"]}
+{"paper": "2104.02692", "from": "isBoundedUnder_ge_div_log_card_partition_floor", "to": ["biUnion_upperExtremalBlock_subset_Icc._simp_1_1", "biUnion_upperExtremalBlock_subset_Icc._simp_1_2", "biUnion_upperExtremalBlock_subset_Icc._simp_1_3", "eventually_div_log_card_partition_floor_nonneg", "exists_strictMono_pos_tendsto_liminf", "upperExtremalBlock", "upperExtremalSet", "upperExtremalSet.eq_1"]}
+{"paper": "2104.02692", "from": "exists_strictMono_pos_tendsto_liminf", "to": []}
+{"paper": "2104.02692", "from": "upperExtremalSet.eq_1", "to": []}
 {"paper": "2104.02692", "from": "biUnion_upperExtremalBlock_subset_Icc._simp_1_2", "to": []}
+{"paper": "2104.02692", "from": "biUnion_upperExtremalBlock_subset_Icc._simp_1_3", "to": []}
+{"paper": "2104.02692", "from": "biUnion_upperExtremalBlock_subset_Icc._simp_1_1", "to": []}
 {"paper": "2104.02692", "from": "lowerExtremalSet.eq_1", "to": []}
 {"paper": "2104.02692", "from": "lowerAsymptoticDensity_diff_zero._simp_1_1", "to": []}
-{"paper": "2104.02692", "from": "lowerAsymptoticDensity_diff_zero._simp_1_2", "to": []}
 {"paper": "2104.02692", "from": "lowerAsymptoticDensity_diff_zero._simp_1_3", "to": []}
+{"paper": "2104.02692", "from": "lowerAsymptoticDensity_diff_zero._simp_1_2", "to": []}

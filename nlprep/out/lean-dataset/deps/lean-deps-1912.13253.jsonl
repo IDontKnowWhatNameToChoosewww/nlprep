@@ -64,44 +64,44 @@
 {"paper": "1912.13253", "from": "exists_mem_fundCircuit_of_subset_closure", "to": []}
 {"paper": "1912.13253", "from": "exists_isBase_indep_of_countable_finitary", "to": []}
 {"paper": "1912.13253", "from": "kTwoNatGraph._proof_4", "to": []}
+{"paper": "1912.13253", "from": "kTwoNatGraph._proof_3", "to": []}
 {"paper": "1912.13253", "from": "kTwoNatGraph._proof_2", "to": []}
-{"paper": "1912.13253", "from": "kTwoNatGraph._proof_1", "to": []}
-{"paper": "1912.13253", "from": "kTwoNatGraph._proof_3", "to": ["kTwoNatGraph.Adj", "kTwoNatGraph.toSimpleGraph"]}
-{"paper": "1912.13253", "from": "kTwoNatGraph.toSimpleGraph", "to": []}
+{"paper": "1912.13253", "from": "kTwoNatGraph._proof_1", "to": ["kTwoNatGraph.Adj"]}
 {"paper": "1912.13253", "from": "kTwoNatGraph.Adj", "to": []}
-{"paper": "1912.13253", "from": "kTwoNatGraph_adj", "to": ["kTwoNatGraph", "kTwoNatGraph.Adj", "kTwoNatGraph.IsLink", "kTwoNatGraph.vertexSet", "kTwoNatGraph_isLink._simp_1"]}
+{"paper": "1912.13253", "from": "kTwoNatGraph_adj", "to": ["isForest_kTwoNatGraph_restrict_iff._simp_1_2", "kTwoNatGraph", "kTwoNatGraph.Adj", "kTwoNatGraph.IsLink", "kTwoNatGraph.restrict", "kTwoNatGraph.toSimpleGraph", "kTwoNatGraph.vertexSet", "kTwoNatGraph_isLink._simp_1"]}
 {"paper": "1912.13253", "from": "kTwoNatGraph.vertexSet", "to": []}
-{"paper": "1912.13253", "from": "kTwoNatFourCycle._proof_4", "to": ["kTwoNatGraph.IsLink", "kTwoNatGraph_isLink"]}
-{"paper": "1912.13253", "from": "kTwoNatFourCycle._proof_3", "to": ["isForest_kTwoNatGraph_restrict_iff._simp_1_4", "kTwoNatGraph.IsLink", "kTwoNatGraph_isLink"]}
-{"paper": "1912.13253", "from": "isForest_kTwoNatGraph_restrict_iff._simp_1_4", "to": []}
-{"paper": "1912.13253", "from": "kTwoNatFourCycle._proof_1", "to": ["kTwoNatGraph.IsLink", "kTwoNatGraph_isLink"]}
-{"paper": "1912.13253", "from": "isCycle_kTwoNatFourCycle", "to": ["isCycle_kTwoNatFourCycle._simp_1_2", "isForest_kTwoNatGraph_restrict_iff._simp_1_3", "kTwoNatFourCycle", "kTwoNatFourCycle._proof_1", "kTwoNatFourCycle._proof_2", "kTwoNatFourCycle._proof_3", "kTwoNatFourCycle._proof_4", "kTwoNatFourCycle.eq_1", "kTwoNatGraph.restrict", "restrict_kTwoNatGraph_isLink_inl", "restrict_kTwoNatGraph_isLink_inr"]}
+{"paper": "1912.13253", "from": "kTwoNatGraph.toSimpleGraph", "to": []}
 {"paper": "1912.13253", "from": "kTwoNatGraph.restrict", "to": []}
-{"paper": "1912.13253", "from": "restrict_kTwoNatGraph_isLink_inl", "to": []}
-{"paper": "1912.13253", "from": "isForest_kTwoNatGraph_restrict_iff._simp_1_3", "to": []}
-{"paper": "1912.13253", "from": "restrict_kTwoNatGraph_isLink_inr", "to": []}
-{"paper": "1912.13253", "from": "kTwoNatFourCycle", "to": ["kTwoNatGraph.Walk"]}
-{"paper": "1912.13253", "from": "kTwoNatFourCycle._proof_2", "to": ["exists_countable_finitary_hasIntersectionProperty_not_isDirectSumOfFiniteRank._proof_1_3", "exists_countable_finitary_hasIntersectionProperty_not_isDirectSumOfFiniteRank._simp_1_1", "exists_countable_finitary_hasIntersectionProperty_not_isDirectSumOfFiniteRank._simp_1_2", "isForest_kTwoNatGraph_restrict_iff._simp_1_2", "kTwoNatGraph.IsLink", "kTwoNatGraph.cycleMatroid", "kTwoNatGraph_isLink"]}
 {"paper": "1912.13253", "from": "isForest_kTwoNatGraph_restrict_iff._simp_1_2", "to": []}
+{"paper": "1912.13253", "from": "kTwoNatFourCycle._proof_1", "to": ["kTwoNatGraph.IsLink", "kTwoNatGraph_isLink"]}
+{"paper": "1912.13253", "from": "kTwoNatFourCycle._proof_4", "to": ["isForest_kTwoNatGraph_restrict_iff._simp_1_4", "kTwoNatGraph.IsLink", "kTwoNatGraph_isLink"]}
+{"paper": "1912.13253", "from": "isForest_kTwoNatGraph_restrict_iff._simp_1_4", "to": []}
+{"paper": "1912.13253", "from": "kTwoNatFourCycle", "to": ["isForest_kTwoNatGraph_restrict_iff._simp_1_3", "kTwoNatGraph.Walk", "restrict_kTwoNatGraph_isLink_inl", "restrict_kTwoNatGraph_isLink_inr"]}
+{"paper": "1912.13253", "from": "isForest_kTwoNatGraph_restrict_iff._simp_1_3", "to": []}
+{"paper": "1912.13253", "from": "restrict_kTwoNatGraph_isLink_inl", "to": []}
+{"paper": "1912.13253", "from": "restrict_kTwoNatGraph_isLink_inr", "to": []}
+{"paper": "1912.13253", "from": "kTwoNatFourCycle._proof_2", "to": ["kTwoNatGraph.IsLink", "kTwoNatGraph_isLink"]}
+{"paper": "1912.13253", "from": "isCycle_kTwoNatFourCycle", "to": ["isCycle_kTwoNatFourCycle._simp_1_2", "kTwoNatFourCycle", "kTwoNatFourCycle._proof_1", "kTwoNatFourCycle._proof_2", "kTwoNatFourCycle._proof_3", "kTwoNatFourCycle._proof_4", "kTwoNatFourCycle.eq_1"]}
+{"paper": "1912.13253", "from": "kTwoNatFourCycle._proof_3", "to": ["exists_countable_finitary_hasIntersectionProperty_not_isDirectSumOfFiniteRank._proof_1_3", "kTwoNatGraph.IsLink", "kTwoNatGraph.cycleMatroid", "kTwoNatGraph_isLink", "kTwoNatMatroid.mapEquiv"]}
 {"paper": "1912.13253", "from": "kTwoNatGraph.cycleMatroid", "to": []}
-{"paper": "1912.13253", "from": "exists_countable_finitary_hasIntersectionProperty_not_isDirectSumOfFiniteRank._simp_1_1", "to": []}
-{"paper": "1912.13253", "from": "exists_countable_finitary_hasIntersectionProperty_not_isDirectSumOfFiniteRank._simp_1_2", "to": []}
+{"paper": "1912.13253", "from": "kTwoNatMatroid.mapEquiv", "to": []}
 {"paper": "1912.13253", "from": "exists_countable_finitary_hasIntersectionProperty_not_isDirectSumOfFiniteRank._proof_1_3", "to": []}
 {"paper": "1912.13253", "from": "kTwoNatMatroid_indep_iff", "to": ["edgeSet_kTwoNatGraph", "isForest_kTwoNatGraph_restrict_iff", "kTwoNatGraph.restrict", "kTwoNatMatroid.Indep", "kTwoNatMatroid_def"]}
-{"paper": "1912.13253", "from": "not_isDirectSumOfFiniteRank_kTwoNatMatroid", "to": ["kTwoNatMatroid.IsDirectSumOfFiniteRank", "not_rankFinite_kTwoNatMatroid"]}
-{"paper": "1912.13253", "from": "kTwoNatMatroid_ground", "to": ["edgeSet_kTwoNatGraph", "kTwoNatGraph", "kTwoNatGraph.IsLink", "kTwoNatMatroid.E", "kTwoNatMatroid.mapEquiv", "kTwoNatMatroid_def", "kTwoTwistEquiv"]}
+{"paper": "1912.13253", "from": "kTwoNatMatroid_ground", "to": ["edgeSet_kTwoNatGraph", "kTwoNatGraph", "kTwoNatMatroid.E", "kTwoNatMatroid_def"]}
 {"paper": "1912.13253", "from": "kTwoTwistEquiv", "to": []}
-{"paper": "1912.13253", "from": "kTwoNatMatroid.mapEquiv", "to": []}
+{"paper": "1912.13253", "from": "exists_countable_finitary_hasIntersectionProperty_not_isDirectSumOfFiniteRank._simp_1_1", "to": []}
+{"paper": "1912.13253", "from": "exists_countable_finitary_hasIntersectionProperty_not_isDirectSumOfFiniteRank._simp_1_2", "to": []}
+{"paper": "1912.13253", "from": "not_isDirectSumOfFiniteRank_kTwoNatMatroid", "to": ["kTwoNatGraph.IsLink", "kTwoNatMatroid.IsDirectSumOfFiniteRank", "not_rankFinite_kTwoNatMatroid"]}
 {"paper": "1912.13253", "from": "kTwoNatGraph.IsLink", "to": []}
 {"paper": "1912.13253", "from": "kTwoNatGraph_isLink._simp_1", "to": ["kTwoNatGraph.IsLink", "kTwoNatGraph_isLink"]}
-{"paper": "1912.13253", "from": "kTwoNatGraph_isLink", "to": ["edgeSet_kTwoNatGraph", "isCycle_kTwoNatFourCycle._simp_1_2", "kTwoNatFourCycle", "kTwoNatFourCycle.eq_1", "kTwoNatGraph.IsLink", "kTwoNatGraph.Walk", "kTwoNatGraph.edgeSet", "kTwoNatMatroid.Indep"]}
+{"paper": "1912.13253", "from": "kTwoNatGraph_isLink", "to": ["edgeSet_kTwoNatGraph", "isCycle_kTwoNatFourCycle._simp_1_2", "kTwoNatFourCycle", "kTwoNatFourCycle.eq_1", "kTwoNatGraph.IsLink", "kTwoNatGraph.Walk", "kTwoNatGraph.edgeSet", "kTwoNatMatroid.E", "kTwoNatMatroid.Indep"]}
+{"paper": "1912.13253", "from": "kTwoNatGraph.Walk", "to": []}
 {"paper": "1912.13253", "from": "isCycle_kTwoNatFourCycle._simp_1_2", "to": []}
 {"paper": "1912.13253", "from": "kTwoNatFourCycle.eq_1", "to": []}
-{"paper": "1912.13253", "from": "kTwoNatGraph.Walk", "to": []}
-{"paper": "1912.13253", "from": "edgeSet_kTwoNatGraph", "to": []}
 {"paper": "1912.13253", "from": "kTwoNatMatroid.Indep", "to": []}
-{"paper": "1912.13253", "from": "kTwoNatMatroid.IsDirectSumOfFiniteRank", "to": []}
-{"paper": "1912.13253", "from": "not_rankFinite_kTwoNatMatroid", "to": ["kTwoNatGraph.edgeSet", "kTwoNatMatroid.E", "kTwoNatMatroid.RankFinite", "kTwoNatMatroid_indep_iff"]}
+{"paper": "1912.13253", "from": "edgeSet_kTwoNatGraph", "to": []}
 {"paper": "1912.13253", "from": "kTwoNatMatroid.E", "to": []}
+{"paper": "1912.13253", "from": "not_rankFinite_kTwoNatMatroid", "to": ["kTwoNatGraph.edgeSet", "kTwoNatMatroid.IsDirectSumOfFiniteRank", "kTwoNatMatroid.RankFinite", "kTwoNatMatroid_indep_iff"]}
+{"paper": "1912.13253", "from": "kTwoNatMatroid.IsDirectSumOfFiniteRank", "to": []}
 {"paper": "1912.13253", "from": "kTwoNatGraph.edgeSet", "to": []}
 {"paper": "1912.13253", "from": "kTwoNatMatroid.RankFinite", "to": []}

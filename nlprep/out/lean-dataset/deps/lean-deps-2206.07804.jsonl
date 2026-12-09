@@ -1,10 +1,108 @@
-{"paper": "2206.07804", "from": "coxeterGroup_isBiautomatic", "to": []}
-{"paper": "2206.07804", "from": "uniformBuildingLattice_isBiautomatic", "to": []}
-{"paper": "2206.07804", "from": "key_lemma", "to": []}
-{"paper": "2206.07804", "from": "exists_isGreatest_voraciousCandidates", "to": []}
-{"paper": "2206.07804", "from": "exists_rightWeakLE_dist_le_wallSeparatesVertices", "to": []}
-{"paper": "2206.07804", "from": "exists_bound_length_voraciousProjection_inv_mul", "to": []}
-{"paper": "2206.07804", "from": "voraciousProjection_rightWeakLE_of_between", "to": []}
-{"paper": "2206.07804", "from": "voraciousLanguage_left_fellow_traveller", "to": []}
-{"paper": "2206.07804", "from": "accepts_voraciousWordFSA", "to": []}
-{"paper": "2206.07804", "from": "isRegular_voraciousLanguage", "to": []}
+{"paper": "2206.07804", "from": "coxeterGroup_isBiautomatic", "to": ["exists_mem_voraciousLanguage_wordProd_eq", "finite_voraciousLanguage_fiber", "isRegular_voraciousLanguage", "isSymmetricGeneratingSet_range_simple", "prod_map_simple", "voraciousLanguage", "voraciousLanguage_left_fellow_traveller", "voraciousLanguage_right_fellow_traveller", "wordLength_range_simple_le_length"]}
+{"paper": "2206.07804", "from": "uniformBuildingLattice_isBiautomatic", "to": ["exists_mem_voraciousLanguage_wordProd_eq", "isReduced_of_mem_voraciousLanguage", "isRegular_voraciousLanguage", "map_mem_voraciousLanguage_of_isDiagramAutomorphism", "voraciousLanguage_left_fellow_traveller", "voraciousLanguage_right_fellow_traveller"]}
+{"paper": "2206.07804", "from": "key_lemma", "to": ["IsGeometricFundamentalDomain", "IsSharpAngled", "fin2_eq", "isReflection_ne_one", "key_lemma._proof_1_3", "key_lemma._proof_1_4", "key_lemma._simp_1_1", "key_lemma._simp_1_2", "not_wallSeparatesFromWall_of_wallsIntersect_gen", "reindex_isReflection_iff"]}
+{"paper": "2206.07804", "from": "exists_isGreatest_voraciousCandidates", "to": ["exists_isGreatest_voraciousCandidates._proof_1_3", "exists_upper_bound_voraciousCandidates", "one_mem_voraciousCandidates", "voraciousCandidates"]}
+{"paper": "2206.07804", "from": "exists_rightWeakLE_dist_le_wallSeparatesVertices", "to": ["abs_dualRepresentation_single_le_of_wallVertexDist_le", "exists_rightWeakLE_dist_le_wallSeparatesVertices._proof_1_1", "exists_rightWeakLE_dist_le_wallSeparatesVertices._proof_1_2", "exists_rightWeakLE_dist_le_wallSeparatesVertices._proof_1_3", "exists_rightWeakLE_dist_le_wallSeparatesVertices._proof_1_4", "finite_setOf_abs_dualRepresentation_single_le_of_one_le", "one_le_sumDual_of_mem_posGeometricRoots", "sumDual"]}
+{"paper": "2206.07804", "from": "exists_bound_length_voraciousProjection_inv_mul", "to": ["exists_bound_length_voraciousProjection_inv_mul._proof_1_1", "exists_bound_length_voraciousProjection_inv_mul._proof_1_2", "exists_bound_length_voraciousProjection_inv_mul._proof_1_3", "exists_bound_length_voraciousProjection_inv_mul._proof_1_4", "exists_rightWeakLE_dist_le_wallSeparatesVertices", "minimalWall_rightWeakLE_of_mem", "rightWeakLE_voraciousProjection_of_mem", "voraciousCandidates", "voraciousProjection", "voraciousProjection_rightWeakLE"]}
+{"paper": "2206.07804", "from": "voraciousProjection_rightWeakLE_of_between", "to": ["rightWeakLE_voraciousProjection_of_mem", "voraciousProjection", "voraciousProjection_mem", "voraciousProjection_rightWeakLE", "wallSeparatesFromWall_of_rightWeakLE"]}
+{"paper": "2206.07804", "from": "voraciousLanguage_left_fellow_traveller", "to": ["exists_bound_length_voraciousProjection_inv_mul", "length_mul_simple_ne", "voraciousLanguage", "voraciousLanguage_left_fellow_traveller._simp_1_1", "voraciousLanguage_left_fellow_traveller._simp_1_3", "voraciousLanguage_left_fellow_traveller_aux", "voraciousLanguage_right_fellow_traveller_of_lt"]}
+{"paper": "2206.07804", "from": "accepts_voraciousWordFSA", "to": ["acceptsFrom_empty_image_val", "acceptsFrom_snoc_nonempty", "accepts_voraciousWordFSA._proof_1_10", "accepts_voraciousWordFSA._proof_1_2", "accepts_voraciousWordFSA._simp_1_1", "accepts_voraciousWordFSA._simp_1_3", "accepts_voraciousWordFSA._simp_1_5", "accepts_voraciousWordFSA._simp_1_6", "accepts_voraciousWordFSA._simp_1_9", "cons_mem_voraciousLanguage_iff", "edgeLabel_of_voraciousProjection", "exists_finset_extremalWalls_image_eq", "isReduced_of_mem_voraciousLanguage", "minimalWalls_one", "rightWeakLE_mul_of_edge_cond", "voraciousLanguage", "voraciousProjection", "voraciousProjection_mul_eq_of_edge_cond", "voraciousProjection_ne_self", "voraciousWordFSA"]}
+{"paper": "2206.07804", "from": "isRegular_voraciousLanguage", "to": ["accepts_voraciousWordFSA", "finite_voraciousWordFSA_edgeLabel", "voraciousLanguage", "voraciousWordFSA"]}
+{"paper": "2206.07804", "from": "finite_voraciousLanguage_fiber", "to": ["finite_voraciousLanguage_fiber._proof_1_10", "finite_voraciousLanguage_fiber._proof_1_11", "finite_voraciousLanguage_fiber._proof_1_9", "finite_voraciousLanguage_fiber._simp_1_7", "finite_voraciousLanguage_fiber._simp_1_8", "isReduced_of_mem_voraciousLanguage", "length_eq_of_mem_voraciousLanguage", "voraciousLanguage", "wordLength_range_simple_le_length"]}
+{"paper": "2206.07804", "from": "wordLength_range_simple_le_length", "to": []}
+{"paper": "2206.07804", "from": "voraciousLanguage_right_fellow_traveller", "to": ["exists_bound_length_voraciousProjection_inv_mul", "isSymmetricGeneratingSet_range_simple", "length_mul_simple_ne", "prod_map_simple", "voraciousLanguage", "voraciousLanguage_right_fellow_traveller._simp_1_1", "voraciousLanguage_right_fellow_traveller._simp_1_3", "voraciousLanguage_right_fellow_traveller_of_lt"]}
+{"paper": "2206.07804", "from": "isSymmetricGeneratingSet_range_simple", "to": []}
+{"paper": "2206.07804", "from": "prod_map_simple", "to": []}
+{"paper": "2206.07804", "from": "exists_mem_voraciousLanguage_wordProd_eq", "to": ["cons_mem_voraciousLanguage_iff", "exists_mem_voraciousLanguage_wordProd_eq._proof_1_1", "exists_mem_voraciousLanguage_wordProd_eq._proof_1_2", "exists_mem_voraciousLanguage_wordProd_eq._proof_1_3", "exists_mem_voraciousLanguage_wordProd_eq._proof_1_4", "length_eq_of_mem_voraciousLanguage", "length_voraciousProjection_lt", "nil_mem_voraciousLanguage", "voraciousLanguage", "voraciousProjection", "voraciousProjection_rightWeakLE"]}
+{"paper": "2206.07804", "from": "voraciousLanguage", "to": ["IsVoraciousWord"]}
+{"paper": "2206.07804", "from": "map_mem_voraciousLanguage_of_isDiagramAutomorphism", "to": ["cons_mem_voraciousLanguage_iff", "length_voraciousProjection_inv_mul_pos", "map_mem_voraciousLanguage_of_isDiagramAutomorphism._proof_1_1", "nil_mem_voraciousLanguage._simp_1", "voraciousLanguage", "voraciousProjection", "voraciousProjection_diagramAut"]}
+{"paper": "2206.07804", "from": "isReduced_of_mem_voraciousLanguage", "to": ["cons_mem_voraciousLanguage_iff", "isReduced_of_mem_voraciousLanguage._proof_1_1", "isReduced_of_mem_voraciousLanguage._proof_1_10", "isReduced_of_mem_voraciousLanguage._proof_1_9", "isReduced_of_mem_voraciousLanguage._simp_1_2", "isReduced_of_mem_voraciousLanguage._simp_1_4", "isReduced_of_mem_voraciousLanguage._simp_1_5", "isReduced_of_mem_voraciousLanguage._simp_1_8", "length_voraciousProjection_inv_mul_pos", "reindex_isReflection_iff", "voraciousLanguage", "voraciousProjection", "voraciousProjection_rightWeakLE"]}
+{"paper": "2206.07804", "from": "reindex_isReflection_iff", "to": []}
+{"paper": "2206.07804", "from": "isReflection_ne_one", "to": []}
+{"paper": "2206.07804", "from": "IsGeometricFundamentalDomain", "to": []}
+{"paper": "2206.07804", "from": "IsSharpAngled", "to": []}
+{"paper": "2206.07804", "from": "fin2_eq", "to": ["exists_upper_bound_voraciousCandidates", "key_lemma._proof_1_3", "key_lemma._proof_1_4", "key_lemma._simp_1_1", "key_lemma._simp_1_2", "not_wallSeparatesFromWall_of_wallsIntersect_gen"]}
+{"paper": "2206.07804", "from": "key_lemma._proof_1_3", "to": []}
+{"paper": "2206.07804", "from": "not_wallSeparatesFromWall_of_wallsIntersect_gen", "to": []}
+{"paper": "2206.07804", "from": "key_lemma._proof_1_4", "to": []}
+{"paper": "2206.07804", "from": "key_lemma._simp_1_2", "to": []}
+{"paper": "2206.07804", "from": "key_lemma._simp_1_1", "to": []}
+{"paper": "2206.07804", "from": "exists_upper_bound_voraciousCandidates", "to": []}
+{"paper": "2206.07804", "from": "one_mem_voraciousCandidates", "to": ["exists_isGreatest_voraciousCandidates._proof_1_3", "voraciousCandidates"]}
+{"paper": "2206.07804", "from": "exists_isGreatest_voraciousCandidates._proof_1_3", "to": []}
+{"paper": "2206.07804", "from": "voraciousCandidates", "to": ["exists_rightWeakLE_dist_le_wallSeparatesVertices._proof_1_1", "exists_rightWeakLE_dist_le_wallSeparatesVertices._proof_1_2", "exists_rightWeakLE_dist_le_wallSeparatesVertices._proof_1_3", "exists_rightWeakLE_dist_le_wallSeparatesVertices._proof_1_4", "finite_setOf_abs_dualRepresentation_single_le_of_one_le", "one_le_sumDual_of_mem_posGeometricRoots", "sumDual"]}
+{"paper": "2206.07804", "from": "exists_rightWeakLE_dist_le_wallSeparatesVertices._proof_1_4", "to": []}
+{"paper": "2206.07804", "from": "exists_rightWeakLE_dist_le_wallSeparatesVertices._proof_1_1", "to": []}
+{"paper": "2206.07804", "from": "one_le_sumDual_of_mem_posGeometricRoots", "to": []}
+{"paper": "2206.07804", "from": "sumDual", "to": []}
+{"paper": "2206.07804", "from": "exists_rightWeakLE_dist_le_wallSeparatesVertices._proof_1_3", "to": []}
+{"paper": "2206.07804", "from": "exists_rightWeakLE_dist_le_wallSeparatesVertices._proof_1_2", "to": []}
+{"paper": "2206.07804", "from": "finite_setOf_abs_dualRepresentation_single_le_of_one_le", "to": []}
+{"paper": "2206.07804", "from": "abs_dualRepresentation_single_le_of_wallVertexDist_le", "to": []}
+{"paper": "2206.07804", "from": "rightWeakLE_voraciousProjection_of_mem", "to": ["exists_isGreatest_voraciousCandidates", "voraciousCandidates", "voraciousProjection"]}
+{"paper": "2206.07804", "from": "voraciousProjection", "to": ["exists_bound_length_voraciousProjection_inv_mul._proof_1_2", "exists_bound_length_voraciousProjection_inv_mul._proof_1_3", "exists_bound_length_voraciousProjection_inv_mul._proof_1_4", "minimalWall_rightWeakLE_of_mem"]}
+{"paper": "2206.07804", "from": "minimalWall_rightWeakLE_of_mem", "to": []}
+{"paper": "2206.07804", "from": "exists_bound_length_voraciousProjection_inv_mul._proof_1_4", "to": []}
+{"paper": "2206.07804", "from": "exists_bound_length_voraciousProjection_inv_mul._proof_1_3", "to": []}
+{"paper": "2206.07804", "from": "exists_bound_length_voraciousProjection_inv_mul._proof_1_2", "to": []}
+{"paper": "2206.07804", "from": "voraciousProjection_rightWeakLE", "to": ["exists_bound_length_voraciousProjection_inv_mul._proof_1_1", "voraciousProjection", "voraciousProjection_mem"]}
+{"paper": "2206.07804", "from": "exists_bound_length_voraciousProjection_inv_mul._proof_1_1", "to": []}
+{"paper": "2206.07804", "from": "voraciousProjection_mem", "to": ["acceptsFrom_empty_image_val", "acceptsFrom_snoc_nonempty", "exists_isGreatest_voraciousCandidates", "length_mul_simple_ne", "minimalWalls_one", "voraciousCandidates", "voraciousLanguage_left_fellow_traveller._simp_1_1", "voraciousLanguage_left_fellow_traveller._simp_1_3", "voraciousLanguage_left_fellow_traveller_aux", "voraciousLanguage_right_fellow_traveller_of_lt", "voraciousProjection", "wallSeparatesFromWall_of_rightWeakLE"]}
+{"paper": "2206.07804", "from": "wallSeparatesFromWall_of_rightWeakLE", "to": []}
+{"paper": "2206.07804", "from": "voraciousLanguage_left_fellow_traveller._simp_1_3", "to": []}
+{"paper": "2206.07804", "from": "voraciousLanguage_left_fellow_traveller._simp_1_1", "to": []}
+{"paper": "2206.07804", "from": "voraciousLanguage_left_fellow_traveller_aux", "to": []}
+{"paper": "2206.07804", "from": "length_mul_simple_ne", "to": []}
+{"paper": "2206.07804", "from": "voraciousLanguage_right_fellow_traveller_of_lt", "to": []}
+{"paper": "2206.07804", "from": "minimalWalls_one", "to": []}
+{"paper": "2206.07804", "from": "acceptsFrom_snoc_nonempty", "to": []}
+{"paper": "2206.07804", "from": "acceptsFrom_empty_image_val", "to": []}
+{"paper": "2206.07804", "from": "cons_mem_voraciousLanguage_iff", "to": ["IsVoraciousWord", "IsVoraciousWord.eq_def", "accepts_voraciousWordFSA._proof_1_10", "accepts_voraciousWordFSA._simp_1_1", "accepts_voraciousWordFSA._simp_1_5", "cons_mem_voraciousLanguage_iff._proof_1_1", "edgeLabel_of_voraciousProjection", "length_voraciousProjection_inv_mul_pos", "voraciousLanguage", "voraciousProjection", "voraciousProjection_rightWeakLE"]}
+{"paper": "2206.07804", "from": "accepts_voraciousWordFSA._simp_1_5", "to": []}
+{"paper": "2206.07804", "from": "accepts_voraciousWordFSA._simp_1_1", "to": []}
+{"paper": "2206.07804", "from": "edgeLabel_of_voraciousProjection", "to": []}
+{"paper": "2206.07804", "from": "accepts_voraciousWordFSA._proof_1_10", "to": []}
+{"paper": "2206.07804", "from": "voraciousProjection_ne_self", "to": ["accepts_voraciousWordFSA._simp_1_9", "ne_self_of_mem_voraciousCandidates", "voraciousProjection", "voraciousProjection_mem"]}
+{"paper": "2206.07804", "from": "accepts_voraciousWordFSA._simp_1_9", "to": []}
+{"paper": "2206.07804", "from": "voraciousWordFSA", "to": ["accepts_voraciousWordFSA._simp_1_3", "accepts_voraciousWordFSA._simp_1_6", "exists_finset_extremalWalls_image_eq", "voraciousProjection"]}
+{"paper": "2206.07804", "from": "accepts_voraciousWordFSA._simp_1_3", "to": []}
+{"paper": "2206.07804", "from": "accepts_voraciousWordFSA._simp_1_6", "to": []}
+{"paper": "2206.07804", "from": "exists_finset_extremalWalls_image_eq", "to": []}
+{"paper": "2206.07804", "from": "accepts_voraciousWordFSA._proof_1_2", "to": []}
+{"paper": "2206.07804", "from": "rightWeakLE_mul_of_edge_cond", "to": []}
+{"paper": "2206.07804", "from": "voraciousProjection_mul_eq_of_edge_cond", "to": []}
+{"paper": "2206.07804", "from": "finite_voraciousWordFSA_edgeLabel", "to": ["exists_bound_length_voraciousProjection_inv_mul", "finite_voraciousLanguage_fiber._proof_1_10", "finite_voraciousLanguage_fiber._proof_1_9", "finite_voraciousLanguage_fiber._simp_1_7", "voraciousWordFSA"]}
+{"paper": "2206.07804", "from": "finite_voraciousLanguage_fiber._simp_1_7", "to": []}
+{"paper": "2206.07804", "from": "finite_voraciousLanguage_fiber._proof_1_10", "to": []}
+{"paper": "2206.07804", "from": "finite_voraciousLanguage_fiber._proof_1_9", "to": []}
+{"paper": "2206.07804", "from": "length_eq_of_mem_voraciousLanguage", "to": ["exists_mem_voraciousLanguage_wordProd_eq._proof_1_2", "exists_mem_voraciousLanguage_wordProd_eq._proof_1_4", "finite_voraciousLanguage_fiber._proof_1_11", "finite_voraciousLanguage_fiber._simp_1_8", "isReduced_of_mem_voraciousLanguage", "voraciousLanguage", "voraciousLanguage_right_fellow_traveller._simp_1_1", "voraciousLanguage_right_fellow_traveller._simp_1_3"]}
+{"paper": "2206.07804", "from": "finite_voraciousLanguage_fiber._proof_1_11", "to": []}
+{"paper": "2206.07804", "from": "finite_voraciousLanguage_fiber._simp_1_8", "to": []}
+{"paper": "2206.07804", "from": "voraciousLanguage_right_fellow_traveller._simp_1_1", "to": []}
+{"paper": "2206.07804", "from": "voraciousLanguage_right_fellow_traveller._simp_1_3", "to": []}
+{"paper": "2206.07804", "from": "exists_mem_voraciousLanguage_wordProd_eq._proof_1_2", "to": []}
+{"paper": "2206.07804", "from": "exists_mem_voraciousLanguage_wordProd_eq._proof_1_4", "to": []}
+{"paper": "2206.07804", "from": "length_voraciousProjection_lt", "to": ["voraciousProjection", "voraciousProjection_ne_self", "voraciousProjection_rightWeakLE"]}
+{"paper": "2206.07804", "from": "nil_mem_voraciousLanguage", "to": ["IsVoraciousWord", "IsVoraciousWord.eq_def", "exists_mem_voraciousLanguage_wordProd_eq._proof_1_1", "exists_mem_voraciousLanguage_wordProd_eq._proof_1_3", "length_voraciousProjection_inv_mul_pos", "map_mem_voraciousLanguage_of_isDiagramAutomorphism._proof_1_1", "voraciousLanguage", "voraciousProjection"]}
+{"paper": "2206.07804", "from": "exists_mem_voraciousLanguage_wordProd_eq._proof_1_3", "to": []}
+{"paper": "2206.07804", "from": "exists_mem_voraciousLanguage_wordProd_eq._proof_1_1", "to": []}
+{"paper": "2206.07804", "from": "IsVoraciousWord", "to": []}
+{"paper": "2206.07804", "from": "map_mem_voraciousLanguage_of_isDiagramAutomorphism._proof_1_1", "to": []}
+{"paper": "2206.07804", "from": "length_voraciousProjection_inv_mul_pos", "to": []}
+{"paper": "2206.07804", "from": "nil_mem_voraciousLanguage._simp_1", "to": ["nil_mem_voraciousLanguage", "voraciousLanguage"]}
+{"paper": "2206.07804", "from": "voraciousProjection_diagramAut", "to": ["isReduced_of_mem_voraciousLanguage._proof_1_1", "isReduced_of_mem_voraciousLanguage._proof_1_10", "isReduced_of_mem_voraciousLanguage._proof_1_9", "isReduced_of_mem_voraciousLanguage._simp_1_2", "isReduced_of_mem_voraciousLanguage._simp_1_4", "isReduced_of_mem_voraciousLanguage._simp_1_5", "isReduced_of_mem_voraciousLanguage._simp_1_8", "mem_voraciousCandidates._simp_1", "rightWeakLE_voraciousProjection_of_mem", "voraciousCandidates", "voraciousProjection", "voraciousProjection_diagramAut._simp_1_5", "voraciousProjection_mem"]}
+{"paper": "2206.07804", "from": "isReduced_of_mem_voraciousLanguage._simp_1_4", "to": []}
+{"paper": "2206.07804", "from": "isReduced_of_mem_voraciousLanguage._proof_1_9", "to": []}
+{"paper": "2206.07804", "from": "isReduced_of_mem_voraciousLanguage._simp_1_5", "to": []}
+{"paper": "2206.07804", "from": "isReduced_of_mem_voraciousLanguage._simp_1_2", "to": []}
+{"paper": "2206.07804", "from": "isReduced_of_mem_voraciousLanguage._simp_1_8", "to": []}
+{"paper": "2206.07804", "from": "isReduced_of_mem_voraciousLanguage._proof_1_10", "to": []}
+{"paper": "2206.07804", "from": "isReduced_of_mem_voraciousLanguage._proof_1_1", "to": []}
+{"paper": "2206.07804", "from": "IsVoraciousWord.eq_def", "to": ["IsVoraciousWord", "cons_mem_voraciousLanguage_iff._proof_1_1", "voraciousProjection"]}
+{"paper": "2206.07804", "from": "cons_mem_voraciousLanguage_iff._proof_1_1", "to": []}
+{"paper": "2206.07804", "from": "ne_self_of_mem_voraciousCandidates", "to": ["ne_self_of_mem_voraciousCandidates._proof_1_10", "ne_self_of_mem_voraciousCandidates._simp_1_3", "voraciousCandidates"]}
+{"paper": "2206.07804", "from": "mem_voraciousCandidates._simp_1", "to": ["mem_voraciousCandidates", "voraciousCandidates", "voraciousProjection_diagramAut._simp_1_5"]}
+{"paper": "2206.07804", "from": "voraciousProjection_diagramAut._simp_1_5", "to": []}
+{"paper": "2206.07804", "from": "ne_self_of_mem_voraciousCandidates._simp_1_3", "to": []}
+{"paper": "2206.07804", "from": "ne_self_of_mem_voraciousCandidates._proof_1_10", "to": []}
+{"paper": "2206.07804", "from": "mem_voraciousCandidates", "to": ["voraciousCandidates"]}

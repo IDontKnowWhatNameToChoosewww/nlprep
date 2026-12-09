@@ -1,41 +1,308 @@
 {"paper": "2204.10309", "from": "exists_isClosedHalfSpace_cover_sSup_gaussian", "to": []}
 {"paper": "2204.10309", "from": "exists_isClosedHalfSpace_cover_sSup_of_hasLaw_gaussian", "to": []}
 {"paper": "2204.10309", "from": "lean", "to": []}
-{"paper": "2204.10309", "from": "isPSmall_selector_excursion", "to": []}
-{"paper": "2204.10309", "from": "exists_const_isPSmall_selector_excursion", "to": []}
-{"paper": "2204.10309", "from": "isPSmall_selector_strict_excursion", "to": []}
-{"paper": "2204.10309", "from": "exists_const_isPSmall_selector_strict_excursion", "to": []}
-{"paper": "2204.10309", "from": "isPSmall_selector_excursion_ennreal", "to": []}
-{"paper": "2204.10309", "from": "exists_const_isPSmall_selector_excursion_ennreal", "to": []}
-{"paper": "2204.10309", "from": "exists_empirical_halfSpace_cover", "to": []}
-{"paper": "2204.10309", "from": "exists_const_empirical_halfSpace_cover", "to": []}
-{"paper": "2204.10309", "from": "selector_setBernoulli_expectation_ge_of_not_isPSmall", "to": []}
-{"paper": "2204.10309", "from": "exists_const_selector_setBernoulli_expectation_ge", "to": []}
-{"paper": "2204.10309", "from": "exists_const_isPSmall_selector_excursion_iff", "to": []}
-{"paper": "2204.10309", "from": "selector_uniformSubset_expectation_ge", "to": []}
-{"paper": "2204.10309", "from": "exists_selector_uniformSubset_expectation_ge", "to": []}
-{"paper": "2204.10309", "from": "selector_clamped_uniformSubset_expectation_ge", "to": []}
-{"paper": "2204.10309", "from": "exists_selector_clamped_uniformSubset_expectation_ge", "to": []}
-{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment", "to": []}
-{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment", "to": []}
-{"paper": "2204.10309", "from": "minSelectorFragmentIndex_nonneg_of_bad", "to": []}
-{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq", "to": []}
-{"paper": "2204.10309", "from": "sum_badUniformSubsets_selectorCover_pow_le", "to": []}
-{"paper": "2204.10309", "from": "exists_selector_covering_cost_bound", "to": []}
-{"paper": "2204.10309", "from": "hasMultisetCoverOfCostLe_multinomial_excursion", "to": []}
-{"paper": "2204.10309", "from": "exists_const_hasMultisetCoverOfCostLe_multinomial_excursion", "to": []}
-{"paper": "2204.10309", "from": "hasMultisetCoverOfCostLe_multinomial_strict_excursion", "to": []}
-{"paper": "2204.10309", "from": "hasMultisetCoverOfCostLe_multinomial_excursion_ennreal", "to": []}
-{"paper": "2204.10309", "from": "exists_const_hasMultisetCoverOfCostLe_multinomial_excursion_ennreal", "to": []}
-{"paper": "2204.10309", "from": "exists_const_hasMultisetCoverOfCostLe_multinomial_excursion_iff", "to": []}
-{"paper": "2204.10309", "from": "multiset_multinomial_expectation_ge", "to": []}
-{"paper": "2204.10309", "from": "multiset_multinomial_expectation_ge_of_const_mul", "to": []}
-{"paper": "2204.10309", "from": "multiset_multinomial_lintegral_ge", "to": []}
-{"paper": "2204.10309", "from": "exists_multiset_multinomial_expectation_ge", "to": []}
-{"paper": "2204.10309", "from": "sup_multisetScaleSlice_sub_eq_minMultisetFragment", "to": []}
-{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment", "to": []}
-{"paper": "2204.10309", "from": "minMultisetFragmentIndex_nonneg_of_bad", "to": []}
-{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq", "to": []}
-{"paper": "2204.10309", "from": "sum_badMultisets_multisetCover_const_mul_le", "to": []}
-{"paper": "2204.10309", "from": "sum_badMultisets_multisetCover_exp_mul_le", "to": []}
-{"paper": "2204.10309", "from": "exists_multiset_covering_cost_bound", "to": []}
+{"paper": "2204.10309", "from": "isPSmall_selector_excursion", "to": ["IsPSmall", "isPSmall_selector_excursion_of_expectation_ge", "selector_setBernoulli_expectation_ge_of_not_isPSmall"]}
+{"paper": "2204.10309", "from": "exists_const_isPSmall_selector_excursion", "to": ["IsPSmall", "isPSmall_selector_excursion"]}
+{"paper": "2204.10309", "from": "isPSmall_selector_strict_excursion", "to": ["IsPSmall", "isPSmall_selector_strict_excursion_of_expectation_ge", "selector_setBernoulli_expectation_ge_of_not_isPSmall"]}
+{"paper": "2204.10309", "from": "exists_const_isPSmall_selector_strict_excursion", "to": ["IsPSmall", "isPSmall_selector_strict_excursion"]}
+{"paper": "2204.10309", "from": "isPSmall_selector_excursion_ennreal", "to": ["IsPSmall", "IsPSmall.mono", "isPSmall_selector_excursion", "selector_sSup_nonneg"]}
+{"paper": "2204.10309", "from": "exists_const_isPSmall_selector_excursion_ennreal", "to": ["IsPSmall", "isPSmall_selector_excursion_ennreal"]}
+{"paper": "2204.10309", "from": "exists_empirical_halfSpace_cover", "to": ["HasMultisetCoverOfCostLe.mono", "exists_discretized_multiset_excursion_reduction", "exists_pruned_multisetCover_of_hasMultisetCoverOfCostLe", "hasMultisetCoverOfCostLe_multinomial_excursion", "isMultisetCover_def", "multisetSphere", "pushforwardSimplex"]}
+{"paper": "2204.10309", "from": "exists_const_empirical_halfSpace_cover", "to": ["exists_empirical_halfSpace_cover"]}
+{"paper": "2204.10309", "from": "selector_setBernoulli_expectation_ge_of_not_isPSmall", "to": ["IsPSmall", "integral_sSup_inter_le_integral_sSup", "isPSmall_empty", "selector_setBernoulli_inter_expectation_ge_of_not_isPSmall"]}
+{"paper": "2204.10309", "from": "exists_const_selector_setBernoulli_expectation_ge", "to": ["IsPSmall", "selector_setBernoulli_expectation_ge_of_not_isPSmall"]}
+{"paper": "2204.10309", "from": "exists_const_isPSmall_selector_excursion_iff", "to": ["IsPSmall", "isPSmall_selector_excursion_of_expectation_ge", "selector_setBernoulli_expectation_ge_of_isPSmall_excursion"]}
+{"paper": "2204.10309", "from": "selector_uniformSubset_expectation_ge", "to": ["IsPSmall", "IsPSmall.of_forall_exists_subset", "badUniformSubsets", "exists_preprocessed_selector_family", "isPSmall_empty", "one_half_lt_card_mul_of_not_isPSmall", "uniformSubsetMeasure"]}
+{"paper": "2204.10309", "from": "exists_selector_uniformSubset_expectation_ge", "to": ["IsPSmall", "selector_uniformSubset_expectation_ge", "uniformSubsetMeasure"]}
+{"paper": "2204.10309", "from": "selector_clamped_uniformSubset_expectation_ge", "to": ["IsPSmall", "integral_uniformSubsetMeasure", "isPSmall_empty", "selector_uniformSubset_expectation_ge", "uniformSubsetMeasure"]}
+{"paper": "2204.10309", "from": "exists_selector_clamped_uniformSubset_expectation_ge", "to": ["IsPSmall", "selector_clamped_uniformSubset_expectation_ge", "uniformSubsetMeasure"]}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment", "to": ["IsSelectorFeasible", "IsSelectorFragment", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._proof_1_13", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._proof_1_4", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_1", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_12", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_2", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_3", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_5", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_6", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_7", "disjoint_selectorScaleSlice", "hundred_neg_zpow_antitone", "isSelectorFragment_minSelectorFragment", "mem_selectorScaleSlice_iff._simp_1", "minSelectorFragment", "minSelectorFragmentIndex", "selectorScaleCard", "selectorScaleSlice", "sum_indicator_selectorScaleSlice_inter"]}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment", "to": ["IsSelectorFeasible", "IsSelectorFragment", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment", "disjoint_selectorScaleSlice", "filter_range_le_nat", "isSelectorFragment_minSelectorFragment", "minSelectorFragment", "minSelectorFragmentIndex", "ncard_biUnion_finset_disjoint", "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_10", "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_12", "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_13", "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_14", "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_3", "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_4", "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_1", "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_11", "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_2", "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_5", "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_6", "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_7", "selectorScaleCard", "selectorScaleSlice", "sum_nonneg_of_tail_weighted_nonneg"]}
+{"paper": "2204.10309", "from": "minSelectorFragmentIndex_nonneg_of_bad", "to": ["biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment", "isSelectorFragment_minSelectorFragment", "isSelectorFragment_sdiff", "minSelectorFragment", "minSelectorFragmentIndex", "minSelectorFragmentIndex_nonneg_of_bad._proof_1_1", "minSelectorFragmentIndex_nonneg_of_bad._proof_1_4", "minSelectorFragmentIndex_nonneg_of_bad._proof_1_7", "minSelectorFragmentIndex_nonneg_of_bad._simp_1_2", "minSelectorFragmentIndex_nonneg_of_bad._simp_1_3", "minSelectorFragmentIndex_nonneg_of_bad._simp_1_5", "minSelectorFragmentIndex_nonneg_of_bad._simp_1_6", "selectorScaleCard", "selectorScaleSlice", "sum_selectorScaleSlice_indicator_inter_eq"]}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq", "to": ["IsSelectorFragment", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment", "filter_range_le_nat", "filter_range_le_pred_nat", "hundred_neg_zpow_antitone", "isSelectorFragment_minSelectorFragment", "minSelectorFragment", "minSelectorFragmentIndex", "ncard_biUnion_selectorScaleSlice", "selectorScaleCard", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_1", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_11", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_12", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_2", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_3", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_4", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_5", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_6", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_7", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._simp_1_10", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._simp_1_8", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._simp_1_9", "selectorScaleSlice"]}
+{"paper": "2204.10309", "from": "sum_badUniformSubsets_selectorCover_pow_le", "to": ["IsLegalScaleCard", "badUniformSubsets", "mem_selectorCover_iff.mp", "minSelectorFragment_subset_sdiff", "selASet", "selProfSet", "selURange", "selZRange", "selectorCover", "selectorCover_pair_mem_target", "selectorScaleCard", "selector_target_sum_le", "sum_badUniformSubsets_selectorCover_pow_le._simp_1_3", "sum_badUniformSubsets_selectorCover_pow_le._simp_1_4"]}
+{"paper": "2204.10309", "from": "exists_selector_covering_cost_bound", "to": ["IsLegalScaleCard", "badUniformSubsets", "selectorCover", "selectorScaleCard", "sum_badUniformSubsets_selectorCover_pow_le"]}
+{"paper": "2204.10309", "from": "hasMultisetCoverOfCostLe_multinomial_excursion", "to": ["HasMultisetCoverOfCostLe", "hasMultisetCoverOfCostLe_multinomial_excursion_of_expectation_ge", "multiset_multinomial_single_expectation_ge"]}
+{"paper": "2204.10309", "from": "exists_const_hasMultisetCoverOfCostLe_multinomial_excursion", "to": ["HasMultisetCoverOfCostLe", "hasMultisetCoverOfCostLe_multinomial_excursion"]}
+{"paper": "2204.10309", "from": "hasMultisetCoverOfCostLe_multinomial_strict_excursion", "to": ["HasMultisetCoverOfCostLe", "hasMultisetCoverOfCostLe_multinomial_strict_excursion_of_expectation_ge", "multiset_multinomial_single_expectation_ge"]}
+{"paper": "2204.10309", "from": "hasMultisetCoverOfCostLe_multinomial_excursion_ennreal", "to": ["HasMultisetCoverOfCostLe", "HasMultisetCoverOfCostLe.mono", "HasMultisetCoverOfCostLe.mono_cost", "HasMultisetCoverOfCostLe.of_finset", "HasMultisetCoverOfCostLe.union", "biSup_ofReal_eq_ofReal_sSup", "biSup_ofReal_image_eq", "hasMultisetCoverOfCostLe_multinomial_excursion", "isMultisetCover_def", "multisetTermWeight", "multisetTermWeight_def", "multiset_sSup_nonneg"]}
+{"paper": "2204.10309", "from": "exists_const_hasMultisetCoverOfCostLe_multinomial_excursion_ennreal", "to": ["HasMultisetCoverOfCostLe", "hasMultisetCoverOfCostLe_multinomial_excursion_ennreal"]}
+{"paper": "2204.10309", "from": "exists_const_hasMultisetCoverOfCostLe_multinomial_excursion_iff", "to": ["HasMultisetCoverOfCostLe", "hasMultisetCoverOfCostLe_multinomial_excursion_of_expectation_ge", "multiset_multinomial_single_expectation_ge_of_excursion_bddAbove"]}
+{"paper": "2204.10309", "from": "multiset_multinomial_expectation_ge", "to": ["HasMultisetCoverOfCostLe", "ceil_exp_one_add_one", "multiset_multinomial_expectation_ge_of_const_mul"]}
+{"paper": "2204.10309", "from": "multiset_multinomial_expectation_ge_of_const_mul", "to": ["HasMultisetCoverOfCostLe", "exists_good_multisets_of_not_hasMultisetCoverOfCostLe"]}
+{"paper": "2204.10309", "from": "multiset_multinomial_lintegral_ge", "to": ["HasMultisetCoverOfCostLe", "ceil_exp_one_add_one", "multiset_multinomial_lintegral_ge_of_const_mul"]}
+{"paper": "2204.10309", "from": "exists_multiset_multinomial_expectation_ge", "to": ["HasMultisetCoverOfCostLe", "multiset_multinomial_expectation_ge"]}
+{"paper": "2204.10309", "from": "sup_multisetScaleSlice_sub_eq_minMultisetFragment", "to": ["IsMultisetFeasible", "IsMultisetFragment", "decCoord", "decCoord_le", "decCoord_of_ne", "decCoord_self", "hundred_neg_zpow_antitone", "inf_multisetScaleSlice_eq_zero", "isMultisetFragment_minMultisetFragment", "minMultisetFragment", "minMultisetFragmentIndex", "multisetScaleCard", "multisetScaleSlice", "multisetScaleSlice_apply", "sum_decCoord_add_one", "sum_minMultisetFragment_le", "sum_multisetScaleSlice_inf_mul", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_1", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_2", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_3", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_4", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_5", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_6", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_7", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_8"]}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment", "to": ["IsMultisetFeasible", "IsMultisetFragment", "filter_range_le_nat", "inf_multisetScaleSlice_eq_zero", "isMultisetFragment_minMultisetFragment", "minMultisetFragment", "minMultisetFragmentIndex", "multisetScaleCard", "multisetScaleCard_def", "multisetScaleSlice", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_10", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_11", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_3", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_4", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_5", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_6", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_7", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_9", "nine_tenths_sum_le_sum_minMultisetFragment._simp_1_1", "nine_tenths_sum_le_sum_minMultisetFragment._simp_1_2", "nine_tenths_sum_le_sum_minMultisetFragment._simp_1_8", "sum_nonneg_of_tail_weighted_nonneg", "sup_multisetScaleSlice_eq_sum", "sup_multisetScaleSlice_sub_eq_minMultisetFragment"]}
+{"paper": "2204.10309", "from": "minMultisetFragmentIndex_nonneg_of_bad", "to": ["isMultisetFragment_minMultisetFragment", "isMultisetFragment_sub", "minMultisetFragment", "minMultisetFragmentIndex", "minMultisetFragmentIndex_nonneg_of_bad._proof_1_1", "minMultisetFragmentIndex_nonneg_of_bad._proof_1_4", "minMultisetFragmentIndex_nonneg_of_bad._proof_1_7", "minMultisetFragmentIndex_nonneg_of_bad._simp_1_2", "minMultisetFragmentIndex_nonneg_of_bad._simp_1_3", "minMultisetFragmentIndex_nonneg_of_bad._simp_1_5", "minMultisetFragmentIndex_nonneg_of_bad._simp_1_6", "multisetScaleCard", "multisetScaleSlice", "multisetScaleSlice_le", "sum_multisetScaleSlice_inf_mul_eq", "sup_multisetScaleSlice_sub_eq_minMultisetFragment"]}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq", "to": ["IsMultisetFeasible", "IsMultisetFragment", "filter_range_le_nat", "filter_range_le_pred_nat", "hundred_neg_zpow_antitone", "isMultisetFragment_minMultisetFragment", "minMultisetFragment", "minMultisetFragmentIndex", "multisetScaleCard", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_1", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_11", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_12", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_2", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_3", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_4", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_5", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_6", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_7", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._simp_1_10", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._simp_1_8", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._simp_1_9", "multisetScaleSlice", "sum_sup_multisetScaleSlice", "sup_multisetScaleSlice_sub_eq_minMultisetFragment"]}
+{"paper": "2204.10309", "from": "sum_badMultisets_multisetCover_const_mul_le", "to": ["IsLegalScaleCard", "badMultisets", "choose_le_two_pow", "factorial_div_mul_pow_le_inv_pow", "mem_badMultisets_iff.mp", "mem_multURange", "multAVec", "multProfSet", "multURange", "multinomialWeightReal_mul_multisetTermWeight_eq", "multisetCover", "multisetCover_pair_mem_target", "multisetScaleCard", "multisetSphere", "multisetTermWeight", "multiset_target_sum_le", "sum_multAVec_le"]}
+{"paper": "2204.10309", "from": "sum_badMultisets_multisetCover_exp_mul_le", "to": ["IsLegalScaleCard", "badMultisets", "mem_badMultisets_iff.mp", "multisetCover", "multisetScaleCard", "multisetTermWeight", "sum_badMultisets_multisetCover_const_mul_le"]}
+{"paper": "2204.10309", "from": "exists_multiset_covering_cost_bound", "to": ["IsLegalScaleCard", "badMultisets", "multisetCover", "multisetScaleCard", "multisetTermWeight", "sum_badMultisets_multisetCover_exp_mul_le"]}
+{"paper": "2204.10309", "from": "isPSmall_selector_excursion_of_expectation_ge", "to": ["IsPSmall", "IsPSmall.mono", "isPSmall_selector_strict_excursion_of_expectation_ge"]}
+{"paper": "2204.10309", "from": "IsPSmall", "to": ["IsSetCover"]}
+{"paper": "2204.10309", "from": "isPSmall_selector_strict_excursion_of_expectation_ge", "to": ["IsPSmall", "isPSmall_empty", "selector_sSup_nonneg"]}
+{"paper": "2204.10309", "from": "IsPSmall.mono", "to": ["IsPSmall", "IsPSmall.of_forall_exists_subset", "selector_sSup_nonneg"]}
+{"paper": "2204.10309", "from": "selector_sSup_nonneg", "to": []}
+{"paper": "2204.10309", "from": "isMultisetCover_def", "to": ["IsMultisetCover"]}
+{"paper": "2204.10309", "from": "exists_pruned_multisetCover_of_hasMultisetCoverOfCostLe", "to": ["HasMultisetCoverOfCostLe", "IsMultisetCover", "exists_discretized_multiset_excursion_reduction", "exists_pruned_multisetCover_of_hasMultisetCoverOfCostLe._proof_1_1", "exists_pruned_multisetCover_of_hasMultisetCoverOfCostLe._proof_1_2", "multisetTermWeight", "multisetTermWeight_le_of_eq_or_zero"]}
+{"paper": "2204.10309", "from": "exists_discretized_multiset_excursion_reduction", "to": []}
+{"paper": "2204.10309", "from": "pushforwardSimplex", "to": []}
+{"paper": "2204.10309", "from": "HasMultisetCoverOfCostLe.mono", "to": ["HasMultisetCoverOfCostLe", "HasMultisetCoverOfCostLe.of_forall_exists_le"]}
+{"paper": "2204.10309", "from": "multisetSphere", "to": []}
+{"paper": "2204.10309", "from": "selector_setBernoulli_inter_expectation_ge_of_not_isPSmall", "to": ["IsPSmall", "one_div_four_mul_integral_uniformSubsetMeasure_min_le_integral_setBernoulli", "one_half_lt_card_mul_of_not_isPSmall", "selector_clamped_uniformSubset_expectation_ge", "uniformSubsetMeasure"]}
+{"paper": "2204.10309", "from": "isPSmall_empty", "to": ["IsPSmall", "integral_sSup_inter_le_integral_sSup", "isSetCover_empty_right"]}
+{"paper": "2204.10309", "from": "integral_sSup_inter_le_integral_sSup", "to": []}
+{"paper": "2204.10309", "from": "selector_setBernoulli_expectation_ge_of_isPSmall_excursion", "to": ["IsPSmall", "integral_sSup_inter_le_integral_sSup", "isPSmall_empty", "selector_setBernoulli_inter_expectation_ge_of_isPSmall_excursion"]}
+{"paper": "2204.10309", "from": "badUniformSubsets", "to": []}
+{"paper": "2204.10309", "from": "one_half_lt_card_mul_of_not_isPSmall", "to": ["IsPSmall"]}
+{"paper": "2204.10309", "from": "exists_preprocessed_selector_family", "to": ["IsLegalScaleCard", "exists_dyadic_scale_reduction", "exists_legal_scale_reduction", "selectorScaleCard"]}
+{"paper": "2204.10309", "from": "IsPSmall.of_forall_exists_subset", "to": ["IsPSmall", "IsSetCover.of_forall_exists_subset"]}
+{"paper": "2204.10309", "from": "uniformSubsetMeasure", "to": []}
+{"paper": "2204.10309", "from": "integral_uniformSubsetMeasure", "to": ["integral_uniformSubsetMeasure._simp_1_1", "uniformSubsetMeasure", "uniformSubsetMeasure_real_singleton"]}
+{"paper": "2204.10309", "from": "minSelectorFragmentIndex", "to": ["IsSelectorFragment"]}
+{"paper": "2204.10309", "from": "isSelectorFragment_minSelectorFragment", "to": ["IsSelectorFragment", "minSelectorFragment", "minSelectorFragmentIndex"]}
+{"paper": "2204.10309", "from": "IsSelectorFeasible", "to": ["biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._proof_1_13", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_6", "selectorScaleCard", "selectorScaleSlice"]}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._proof_1_13", "to": []}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_6", "to": []}
+{"paper": "2204.10309", "from": "mem_selectorScaleSlice_iff._simp_1", "to": ["mem_selectorScaleSlice_iff", "selectorScaleSlice"]}
+{"paper": "2204.10309", "from": "hundred_neg_zpow_antitone", "to": ["hundred_neg_zpow_antitone._proof_1_1"]}
+{"paper": "2204.10309", "from": "disjoint_selectorScaleSlice", "to": ["hundred_neg_zpow_inj.mp", "selectorScaleSlice"]}
+{"paper": "2204.10309", "from": "IsSelectorFragment", "to": ["IsSelectorFeasible", "selectorScaleCard"]}
+{"paper": "2204.10309", "from": "sum_indicator_selectorScaleSlice_inter", "to": ["selectorScaleSlice", "sum_indicator_eq_sum_toFinset"]}
+{"paper": "2204.10309", "from": "selectorScaleCard", "to": ["biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._proof_1_4", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_1", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_12", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_2", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_7", "selectorScaleSlice"]}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._proof_1_4", "to": []}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_7", "to": []}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_1", "to": []}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_12", "to": []}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_2", "to": []}
+{"paper": "2204.10309", "from": "selectorScaleSlice", "to": ["biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_3", "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_5"]}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_3", "to": []}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_sdiff_eq_minSelectorFragment._simp_1_5", "to": []}
+{"paper": "2204.10309", "from": "minSelectorFragment", "to": ["IsSelectorFragment", "minSelectorFragmentIndex", "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_12", "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_13", "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_3", "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_1", "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_11", "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_5"]}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_3", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_5", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_11", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_1", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_12", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_13", "to": []}
+{"paper": "2204.10309", "from": "filter_range_le_nat", "to": ["filter_range_le_nat._proof_1_3", "filter_range_le_nat._simp_1_1", "filter_range_le_nat._simp_1_2"]}
+{"paper": "2204.10309", "from": "sum_nonneg_of_tail_weighted_nonneg", "to": ["sum_nonneg_of_tail_weighted_nonneg._proof_1_3", "sum_nonneg_of_tail_weighted_nonneg._proof_1_5", "sum_nonneg_of_tail_weighted_nonneg._simp_1_1", "sum_nonneg_of_tail_weighted_nonneg._simp_1_2", "sum_nonneg_of_tail_weighted_nonneg._simp_1_4"]}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_2", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_4", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_10", "to": []}
+{"paper": "2204.10309", "from": "ncard_biUnion_finset_disjoint", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_6", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment._proof_1_14", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_ncard_minSelectorFragment._simp_1_7", "to": []}
+{"paper": "2204.10309", "from": "minSelectorFragmentIndex_nonneg_of_bad._proof_1_4", "to": []}
+{"paper": "2204.10309", "from": "isSelectorFragment_sdiff", "to": ["IsSelectorFragment", "filter_range_le_nat", "isSelectorFragment_sdiff._proof_1_1", "isSelectorFragment_sdiff._proof_1_5", "isSelectorFragment_sdiff._simp_1_2", "isSelectorFragment_sdiff._simp_1_3", "isSelectorFragment_sdiff._simp_1_4", "minSelectorFragmentIndex_nonneg_of_bad._proof_1_1", "minSelectorFragmentIndex_nonneg_of_bad._proof_1_7", "minSelectorFragmentIndex_nonneg_of_bad._simp_1_2", "minSelectorFragmentIndex_nonneg_of_bad._simp_1_3", "minSelectorFragmentIndex_nonneg_of_bad._simp_1_5", "minSelectorFragmentIndex_nonneg_of_bad._simp_1_6", "selectorScaleCard", "selectorScaleSlice", "sum_selectorScaleCard_eq_ncard"]}
+{"paper": "2204.10309", "from": "minSelectorFragmentIndex_nonneg_of_bad._simp_1_5", "to": []}
+{"paper": "2204.10309", "from": "minSelectorFragmentIndex_nonneg_of_bad._proof_1_7", "to": []}
+{"paper": "2204.10309", "from": "minSelectorFragmentIndex_nonneg_of_bad._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "minSelectorFragmentIndex_nonneg_of_bad._simp_1_3", "to": []}
+{"paper": "2204.10309", "from": "minSelectorFragmentIndex_nonneg_of_bad._simp_1_2", "to": []}
+{"paper": "2204.10309", "from": "minSelectorFragmentIndex_nonneg_of_bad._simp_1_6", "to": []}
+{"paper": "2204.10309", "from": "sum_selectorScaleSlice_indicator_inter_eq", "to": ["hundred_neg_zpow_inj.mp", "mem_selectorScaleSlice_iff._simp_1", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_1", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_11", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_12", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_2", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_3", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_4", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_5", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_7", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._simp_1_10", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._simp_1_8", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._simp_1_9", "selectorScaleSlice", "sum_selectorScaleSlice_indicator_inter_eq._proof_1_1"]}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_11", "to": []}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_12", "to": []}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_2", "to": []}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._simp_1_9", "to": []}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_4", "to": []}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_3", "to": []}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_5", "to": []}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._simp_1_10", "to": []}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._simp_1_8", "to": []}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_7", "to": []}
+{"paper": "2204.10309", "from": "filter_range_le_pred_nat", "to": ["filter_range_le_pred_nat._proof_1_3", "filter_range_le_pred_nat._simp_1_1", "filter_range_le_pred_nat._simp_1_2"]}
+{"paper": "2204.10309", "from": "ncard_biUnion_selectorScaleSlice", "to": ["disjoint_selectorScaleSlice", "ncard_biUnion_finset_disjoint", "selectorScaleCard", "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_6", "selectorScaleSlice"]}
+{"paper": "2204.10309", "from": "selectorScaleCard_pos_of_minSelectorFragmentIndex_eq._proof_1_6", "to": []}
+{"paper": "2204.10309", "from": "selZRange", "to": []}
+{"paper": "2204.10309", "from": "mem_selectorCover_iff.mp", "to": []}
+{"paper": "2204.10309", "from": "selector_target_sum_le", "to": []}
+{"paper": "2204.10309", "from": "minSelectorFragment_subset_sdiff", "to": ["IsSelectorFragment", "minSelectorFragment", "minSelectorFragmentIndex", "selASet", "selProfSet", "selectorCover_pair_mem_target", "sum_badUniformSubsets_selectorCover_pow_le._simp_1_3", "sum_badUniformSubsets_selectorCover_pow_le._simp_1_4"]}
+{"paper": "2204.10309", "from": "selProfSet", "to": []}
+{"paper": "2204.10309", "from": "selASet", "to": []}
+{"paper": "2204.10309", "from": "selectorCover_pair_mem_target", "to": []}
+{"paper": "2204.10309", "from": "sum_badUniformSubsets_selectorCover_pow_le._simp_1_4", "to": []}
+{"paper": "2204.10309", "from": "sum_badUniformSubsets_selectorCover_pow_le._simp_1_3", "to": []}
+{"paper": "2204.10309", "from": "selectorCover", "to": ["minSelectorFragment", "selURange"]}
+{"paper": "2204.10309", "from": "selURange", "to": []}
+{"paper": "2204.10309", "from": "IsLegalScaleCard", "to": []}
+{"paper": "2204.10309", "from": "multiset_multinomial_single_expectation_ge", "to": ["HasMultisetCoverOfCostLe", "multiset_multinomial_expectation_ge", "nonempty_of_not_hasMultisetCoverOfCostLe", "one_div_mul_pow_eleven_le_integral_multinomial"]}
+{"paper": "2204.10309", "from": "HasMultisetCoverOfCostLe", "to": ["IsMultisetCover", "multisetTermWeight"]}
+{"paper": "2204.10309", "from": "hasMultisetCoverOfCostLe_multinomial_excursion_of_expectation_ge", "to": ["HasMultisetCoverOfCostLe", "HasMultisetCoverOfCostLe.mono", "hasMultisetCoverOfCostLe_multinomial_strict_excursion_of_expectation_ge"]}
+{"paper": "2204.10309", "from": "hasMultisetCoverOfCostLe_multinomial_strict_excursion_of_expectation_ge", "to": ["HasMultisetCoverOfCostLe", "multiset_sSup_nonneg", "nonempty_of_not_hasMultisetCoverOfCostLe"]}
+{"paper": "2204.10309", "from": "HasMultisetCoverOfCostLe.mono_cost", "to": ["HasMultisetCoverOfCostLe"]}
+{"paper": "2204.10309", "from": "multisetTermWeight_def", "to": ["biSup_ofReal_eq_ofReal_sSup", "multisetTermWeight"]}
+{"paper": "2204.10309", "from": "biSup_ofReal_eq_ofReal_sSup", "to": []}
+{"paper": "2204.10309", "from": "HasMultisetCoverOfCostLe.union", "to": ["HasMultisetCoverOfCostLe", "biSup_ofReal_image_eq", "multisetTermWeight", "multiset_sSup_nonneg"]}
+{"paper": "2204.10309", "from": "multiset_sSup_nonneg", "to": []}
+{"paper": "2204.10309", "from": "biSup_ofReal_image_eq", "to": []}
+{"paper": "2204.10309", "from": "HasMultisetCoverOfCostLe.of_finset", "to": ["HasMultisetCoverOfCostLe", "IsMultisetCover", "multisetTermWeight", "multisetTermWeight_nonneg", "tsum_coe_finset_eq_sum"]}
+{"paper": "2204.10309", "from": "multisetTermWeight", "to": []}
+{"paper": "2204.10309", "from": "multiset_multinomial_single_expectation_ge_of_excursion_bddAbove", "to": ["HasMultisetCoverOfCostLe", "ceil_exp_one_add_one", "exists_good_multisets_of_not_hasMultisetCoverOfCostLe", "nonempty_of_not_hasMultisetCoverOfCostLe", "single_expectation_ge_of_excursion_core"]}
+{"paper": "2204.10309", "from": "ceil_exp_one_add_one", "to": []}
+{"paper": "2204.10309", "from": "exists_good_multisets_of_not_hasMultisetCoverOfCostLe", "to": []}
+{"paper": "2204.10309", "from": "multiset_multinomial_lintegral_ge_of_const_mul", "to": ["HasMultisetCoverOfCostLe", "exists_good_multisets_of_not_hasMultisetCoverOfCostLe", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_6"]}
+{"paper": "2204.10309", "from": "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_6", "to": []}
+{"paper": "2204.10309", "from": "minMultisetFragmentIndex", "to": ["IsMultisetFragment"]}
+{"paper": "2204.10309", "from": "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_5", "to": []}
+{"paper": "2204.10309", "from": "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_8", "to": []}
+{"paper": "2204.10309", "from": "inf_multisetScaleSlice_eq_zero", "to": ["hundred_neg_zpow_inj.mp", "multisetScaleSlice", "multisetScaleSlice_apply"]}
+{"paper": "2204.10309", "from": "multisetScaleSlice_apply", "to": ["multisetScaleSlice"]}
+{"paper": "2204.10309", "from": "multisetScaleSlice", "to": []}
+{"paper": "2204.10309", "from": "sum_minMultisetFragment_le", "to": ["IsMultisetFragment", "minMultisetFragment", "minMultisetFragmentIndex"]}
+{"paper": "2204.10309", "from": "sum_multisetScaleSlice_inf_mul", "to": ["multisetScaleSlice", "multisetScaleSlice_apply", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_7"]}
+{"paper": "2204.10309", "from": "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_7", "to": []}
+{"paper": "2204.10309", "from": "minMultisetFragment", "to": ["IsMultisetFragment", "minMultisetFragmentIndex"]}
+{"paper": "2204.10309", "from": "IsMultisetFragment", "to": ["IsMultisetFeasible", "decCoord_of_ne", "multisetScaleCard"]}
+{"paper": "2204.10309", "from": "decCoord_of_ne", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard", "to": ["decCoord", "decCoord_le", "multisetScaleSlice", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_1"]}
+{"paper": "2204.10309", "from": "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "decCoord", "to": []}
+{"paper": "2204.10309", "from": "decCoord_le", "to": []}
+{"paper": "2204.10309", "from": "isMultisetFragment_minMultisetFragment", "to": ["IsMultisetFragment", "minMultisetFragment", "minMultisetFragmentIndex", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_2", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_3"]}
+{"paper": "2204.10309", "from": "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_2", "to": []}
+{"paper": "2204.10309", "from": "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_3", "to": []}
+{"paper": "2204.10309", "from": "IsMultisetFeasible", "to": ["decCoord_self", "multisetScaleCard", "multisetScaleSlice", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_10", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_11", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_3", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_6", "nine_tenths_sum_le_sum_minMultisetFragment._simp_1_1", "nine_tenths_sum_le_sum_minMultisetFragment._simp_1_8", "sum_decCoord_add_one", "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_4"]}
+{"paper": "2204.10309", "from": "decCoord_self", "to": []}
+{"paper": "2204.10309", "from": "sup_multisetScaleSlice_sub_eq_minMultisetFragment._proof_1_4", "to": []}
+{"paper": "2204.10309", "from": "sum_decCoord_add_one", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_10", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_6", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment._simp_1_1", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_11", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_3", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment._simp_1_8", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard_def", "to": ["multisetScaleCard", "multisetScaleSlice", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_7"]}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_7", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_4", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment._simp_1_2", "to": []}
+{"paper": "2204.10309", "from": "sup_multisetScaleSlice_eq_sum", "to": ["minMultisetFragmentIndex_nonneg_of_bad._simp_1_5", "minMultisetFragmentIndex_nonneg_of_bad._simp_1_6", "multisetScaleSlice", "multisetScaleSlice_le", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_5", "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_9", "slice_eq_zero_of_ne"]}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_9", "to": []}
+{"paper": "2204.10309", "from": "nine_tenths_sum_le_sum_minMultisetFragment._proof_1_5", "to": []}
+{"paper": "2204.10309", "from": "minMultisetFragmentIndex_nonneg_of_bad._simp_1_5", "to": []}
+{"paper": "2204.10309", "from": "minMultisetFragmentIndex_nonneg_of_bad._simp_1_6", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleSlice_le", "to": ["minMultisetFragmentIndex_nonneg_of_bad._proof_1_4", "minMultisetFragmentIndex_nonneg_of_bad._proof_1_7", "minMultisetFragmentIndex_nonneg_of_bad._simp_1_3", "multisetScaleSlice", "multisetScaleSlice_apply", "multisetScaleSlice_le._proof_1_1", "multisetScaleSlice_le._proof_1_2"]}
+{"paper": "2204.10309", "from": "minMultisetFragmentIndex_nonneg_of_bad._proof_1_7", "to": []}
+{"paper": "2204.10309", "from": "minMultisetFragmentIndex_nonneg_of_bad._proof_1_4", "to": []}
+{"paper": "2204.10309", "from": "minMultisetFragmentIndex_nonneg_of_bad._simp_1_3", "to": []}
+{"paper": "2204.10309", "from": "sum_multisetScaleSlice_inf_mul_eq", "to": ["multisetScaleSlice", "multisetScaleSlice_apply", "slice_eq_zero_of_ne", "sum_multisetScaleSlice_inf_mul_eq._proof_1_1"]}
+{"paper": "2204.10309", "from": "isMultisetFragment_sub", "to": ["IsMultisetFragment", "filter_range_le_nat", "isMultisetFragment_sub._proof_1_1", "isMultisetFragment_sub._proof_1_2", "isMultisetFragment_sub._proof_1_6", "isMultisetFragment_sub._simp_1_3", "isMultisetFragment_sub._simp_1_4", "isMultisetFragment_sub._simp_1_5", "minMultisetFragmentIndex_nonneg_of_bad._proof_1_1", "minMultisetFragmentIndex_nonneg_of_bad._simp_1_2", "multisetScaleCard", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_1", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_11", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_12", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_2", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_3", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_4", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_5", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_7", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._simp_1_10", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._simp_1_8", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._simp_1_9", "multisetScaleSlice", "multisetScaleSlice_le", "sum_multisetScaleCard_eq_sum"]}
+{"paper": "2204.10309", "from": "minMultisetFragmentIndex_nonneg_of_bad._simp_1_2", "to": []}
+{"paper": "2204.10309", "from": "minMultisetFragmentIndex_nonneg_of_bad._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._simp_1_9", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_3", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_2", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_4", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_12", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_7", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_5", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_11", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._simp_1_10", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._simp_1_8", "to": []}
+{"paper": "2204.10309", "from": "sum_sup_multisetScaleSlice", "to": ["mem_badMultisets_iff.mp", "mem_multURange", "multisetScaleCard", "multisetScaleCard_def", "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_6", "multisetScaleSlice", "sup_multisetScaleSlice_eq_sum"]}
+{"paper": "2204.10309", "from": "multisetScaleCard_pos_of_minMultisetFragmentIndex_eq._proof_1_6", "to": []}
+{"paper": "2204.10309", "from": "mem_multURange", "to": []}
+{"paper": "2204.10309", "from": "mem_badMultisets_iff.mp", "to": []}
+{"paper": "2204.10309", "from": "sum_multAVec_le", "to": []}
+{"paper": "2204.10309", "from": "multAVec", "to": []}
+{"paper": "2204.10309", "from": "multisetCover", "to": ["choose_le_two_pow", "factorial_div_mul_pow_le_inv_pow", "minMultisetFragment", "multProfSet", "multURange", "multinomialWeightReal_mul_multisetTermWeight_eq", "multisetCover_pair_mem_target", "multiset_target_sum_le"]}
+{"paper": "2204.10309", "from": "multURange", "to": []}
+{"paper": "2204.10309", "from": "multinomialWeightReal_mul_multisetTermWeight_eq", "to": []}
+{"paper": "2204.10309", "from": "multProfSet", "to": []}
+{"paper": "2204.10309", "from": "multiset_target_sum_le", "to": []}
+{"paper": "2204.10309", "from": "choose_le_two_pow", "to": []}
+{"paper": "2204.10309", "from": "multisetCover_pair_mem_target", "to": []}
+{"paper": "2204.10309", "from": "factorial_div_mul_pow_le_inv_pow", "to": []}
+{"paper": "2204.10309", "from": "badMultisets", "to": ["multisetSphere"]}
+{"paper": "2204.10309", "from": "IsSetCover", "to": []}
+{"paper": "2204.10309", "from": "IsMultisetCover", "to": ["exists_pruned_multisetCover_of_hasMultisetCoverOfCostLe._proof_1_1"]}
+{"paper": "2204.10309", "from": "exists_pruned_multisetCover_of_hasMultisetCoverOfCostLe._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "multisetTermWeight_le_of_eq_or_zero", "to": ["exists_pruned_multisetCover_of_hasMultisetCoverOfCostLe._proof_1_2", "multisetTermWeight", "multisetTermWeight_def", "one_le_pow_div_factorial_of_le"]}
+{"paper": "2204.10309", "from": "exists_pruned_multisetCover_of_hasMultisetCoverOfCostLe._proof_1_2", "to": []}
+{"paper": "2204.10309", "from": "HasMultisetCoverOfCostLe.of_forall_exists_le", "to": ["HasMultisetCoverOfCostLe", "IsMultisetCover.of_forall_exists_le"]}
+{"paper": "2204.10309", "from": "one_div_four_mul_integral_uniformSubsetMeasure_min_le_integral_setBernoulli", "to": ["one_div_four_mul_integral_uniformSubsetMeasure_min_le_integral_setBernoulli._proof_1_1", "sSup_sum_indicator_nonneg", "uniformSubsetMeasure"]}
+{"paper": "2204.10309", "from": "isSetCover_empty_right", "to": ["IsSetCover"]}
+{"paper": "2204.10309", "from": "selector_setBernoulli_inter_expectation_ge_of_isPSmall_excursion", "to": ["IsPSmall", "IsPSmall.mono", "integral_selector_sSup_pos_iff", "isPSmall_empty"]}
+{"paper": "2204.10309", "from": "exists_dyadic_scale_reduction", "to": ["exists_dyadic_scale_reduction._proof_1_1", "exists_dyadic_scale_reduction._proof_1_2", "exists_dyadic_scale_reduction._proof_1_3", "exists_dyadic_scale_reduction._proof_1_4", "exists_dyadic_scale_reduction._proof_1_5", "exists_dyadic_scale_reduction._proof_1_6", "exists_dyadic_scale_reduction._proof_1_7"]}
+{"paper": "2204.10309", "from": "exists_legal_scale_reduction", "to": ["IsLegalScaleCard", "exists_legal_scale_subset", "sSup_image_indicator_le", "selectorScaleCard", "selectorScaleCard_def", "selectorScaleSlice_eq_of_scale"]}
+{"paper": "2204.10309", "from": "IsSetCover.of_forall_exists_subset", "to": ["IsSetCover", "IsSetCover.trans"]}
+{"paper": "2204.10309", "from": "uniformSubsetMeasure_real_singleton", "to": ["integral_uniformSubsetMeasure._simp_1_1", "uniformSubsetMeasure", "uniformSubsetMeasure_singleton"]}
+{"paper": "2204.10309", "from": "integral_uniformSubsetMeasure._simp_1_1", "to": []}
+{"paper": "2204.10309", "from": "mem_selectorScaleSlice_iff", "to": ["filter_range_le_nat._proof_1_3", "hundred_neg_zpow_antitone._proof_1_1", "hundred_neg_zpow_inj.mp", "selectorScaleSlice", "sum_indicator_eq_sum_toFinset"]}
+{"paper": "2204.10309", "from": "hundred_neg_zpow_antitone._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "hundred_neg_zpow_inj.mp", "to": []}
+{"paper": "2204.10309", "from": "sum_indicator_eq_sum_toFinset", "to": []}
+{"paper": "2204.10309", "from": "filter_range_le_nat._proof_1_3", "to": []}
+{"paper": "2204.10309", "from": "filter_range_le_nat._simp_1_2", "to": []}
+{"paper": "2204.10309", "from": "filter_range_le_nat._simp_1_1", "to": []}
+{"paper": "2204.10309", "from": "sum_nonneg_of_tail_weighted_nonneg._simp_1_1", "to": []}
+{"paper": "2204.10309", "from": "sum_nonneg_of_tail_weighted_nonneg._proof_1_3", "to": []}
+{"paper": "2204.10309", "from": "sum_nonneg_of_tail_weighted_nonneg._simp_1_4", "to": []}
+{"paper": "2204.10309", "from": "sum_nonneg_of_tail_weighted_nonneg._proof_1_5", "to": []}
+{"paper": "2204.10309", "from": "sum_nonneg_of_tail_weighted_nonneg._simp_1_2", "to": []}
+{"paper": "2204.10309", "from": "isSelectorFragment_sdiff._proof_1_5", "to": []}
+{"paper": "2204.10309", "from": "isSelectorFragment_sdiff._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "sum_selectorScaleCard_eq_ncard", "to": ["biUnion_selectorScaleSlice_eq", "filter_range_le_pred_nat._proof_1_3", "filter_range_le_pred_nat._simp_1_1", "filter_range_le_pred_nat._simp_1_2", "isSelectorFragment_sdiff._simp_1_2", "isSelectorFragment_sdiff._simp_1_3", "isSelectorFragment_sdiff._simp_1_4", "ncard_biUnion_selectorScaleSlice", "nonempty_of_not_hasMultisetCoverOfCostLe", "one_div_mul_pow_eleven_le_integral_multinomial", "selectorScaleCard", "sum_selectorScaleSlice_indicator_inter_eq._proof_1_1"]}
+{"paper": "2204.10309", "from": "isSelectorFragment_sdiff._simp_1_3", "to": []}
+{"paper": "2204.10309", "from": "isSelectorFragment_sdiff._simp_1_2", "to": []}
+{"paper": "2204.10309", "from": "isSelectorFragment_sdiff._simp_1_4", "to": []}
+{"paper": "2204.10309", "from": "sum_selectorScaleSlice_indicator_inter_eq._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "filter_range_le_pred_nat._proof_1_3", "to": []}
+{"paper": "2204.10309", "from": "filter_range_le_pred_nat._simp_1_2", "to": []}
+{"paper": "2204.10309", "from": "filter_range_le_pred_nat._simp_1_1", "to": []}
+{"paper": "2204.10309", "from": "one_div_mul_pow_eleven_le_integral_multinomial", "to": []}
+{"paper": "2204.10309", "from": "nonempty_of_not_hasMultisetCoverOfCostLe", "to": []}
+{"paper": "2204.10309", "from": "multisetTermWeight_nonneg", "to": ["isMultisetFragment_sub._proof_1_2", "isMultisetFragment_sub._proof_1_6", "isMultisetFragment_sub._simp_1_3", "isMultisetFragment_sub._simp_1_5", "multisetScaleSlice_le._proof_1_1", "multisetScaleSlice_le._proof_1_2", "multisetTermWeight", "single_expectation_ge_of_excursion_core", "slice_eq_zero_of_ne", "sum_multisetScaleSlice_inf_mul_eq._proof_1_1", "tsum_coe_finset_eq_sum"]}
+{"paper": "2204.10309", "from": "tsum_coe_finset_eq_sum", "to": []}
+{"paper": "2204.10309", "from": "single_expectation_ge_of_excursion_core", "to": []}
+{"paper": "2204.10309", "from": "slice_eq_zero_of_ne", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleSlice_le._proof_1_2", "to": []}
+{"paper": "2204.10309", "from": "multisetScaleSlice_le._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "sum_multisetScaleSlice_inf_mul_eq._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "isMultisetFragment_sub._simp_1_5", "to": []}
+{"paper": "2204.10309", "from": "isMultisetFragment_sub._proof_1_6", "to": []}
+{"paper": "2204.10309", "from": "isMultisetFragment_sub._proof_1_2", "to": []}
+{"paper": "2204.10309", "from": "isMultisetFragment_sub._simp_1_3", "to": []}
+{"paper": "2204.10309", "from": "sum_multisetScaleCard_eq_sum", "to": ["isMultisetFragment_sub._proof_1_1", "isMultisetFragment_sub._simp_1_4", "multisetScaleCard", "sum_sup_multisetScaleSlice", "sup_multisetScaleSlice_eq"]}
+{"paper": "2204.10309", "from": "isMultisetFragment_sub._simp_1_4", "to": []}
+{"paper": "2204.10309", "from": "isMultisetFragment_sub._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "one_le_pow_div_factorial_of_le", "to": []}
+{"paper": "2204.10309", "from": "IsMultisetCover.of_forall_exists_le", "to": ["IsMultisetCover", "IsMultisetCover.trans", "one_div_four_mul_integral_uniformSubsetMeasure_min_le_integral_setBernoulli._proof_1_1", "sSup_sum_indicator_nonneg"]}
+{"paper": "2204.10309", "from": "sSup_sum_indicator_nonneg", "to": []}
+{"paper": "2204.10309", "from": "one_div_four_mul_integral_uniformSubsetMeasure_min_le_integral_setBernoulli._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "integral_selector_sSup_pos_iff", "to": ["exists_dyadic_scale_reduction._proof_1_1", "exists_dyadic_scale_reduction._proof_1_2", "exists_dyadic_scale_reduction._proof_1_3", "exists_dyadic_scale_reduction._proof_1_4", "exists_dyadic_scale_reduction._proof_1_5", "exists_dyadic_scale_reduction._proof_1_6", "exists_dyadic_scale_reduction._proof_1_7", "exists_legal_scale_subset", "integral_selector_sSup_pos_iff._simp_1_3", "integral_selector_sSup_pos_iff._simp_1_4", "mul_selector_sSup_univ_le_integral", "sSup_image_indicator_le"]}
+{"paper": "2204.10309", "from": "exists_dyadic_scale_reduction._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "exists_dyadic_scale_reduction._proof_1_6", "to": []}
+{"paper": "2204.10309", "from": "exists_dyadic_scale_reduction._proof_1_3", "to": []}
+{"paper": "2204.10309", "from": "exists_dyadic_scale_reduction._proof_1_2", "to": []}
+{"paper": "2204.10309", "from": "exists_dyadic_scale_reduction._proof_1_4", "to": []}
+{"paper": "2204.10309", "from": "exists_dyadic_scale_reduction._proof_1_7", "to": []}
+{"paper": "2204.10309", "from": "exists_dyadic_scale_reduction._proof_1_5", "to": []}
+{"paper": "2204.10309", "from": "exists_legal_scale_subset", "to": []}
+{"paper": "2204.10309", "from": "sSup_image_indicator_le", "to": []}
+{"paper": "2204.10309", "from": "selectorScaleCard_def", "to": ["selectorScaleCard", "selectorScaleSlice"]}
+{"paper": "2204.10309", "from": "selectorScaleSlice_eq_of_scale", "to": ["hundred_neg_zpow_inj.mp", "mem_selectorScaleSlice_iff._simp_1", "selectorScaleSlice"]}
+{"paper": "2204.10309", "from": "IsSetCover.trans", "to": ["IsSetCover"]}
+{"paper": "2204.10309", "from": "uniformSubsetMeasure_singleton", "to": ["ncard_setOf_ncard_eq", "uniformSubsetMeasure", "uniformSubsetMeasure_def", "uniformSubsetMeasure_singleton._simp_1_1", "uniformSubsetMeasure_singleton._simp_1_2", "uniformSubsetMeasure_singleton._simp_1_3", "uniformSubsetMeasure_singleton._simp_1_4"]}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_eq", "to": ["biUnion_selectorScaleSlice_eq._proof_1_7", "biUnion_selectorScaleSlice_eq._simp_1_1", "biUnion_selectorScaleSlice_eq._simp_1_2", "mem_selectorScaleSlice_iff._simp_1", "selectorScaleSlice"]}
+{"paper": "2204.10309", "from": "sup_multisetScaleSlice_eq", "to": ["multisetScaleSlice", "multisetScaleSlice_apply", "slice_eq_zero_of_ne", "sup_multisetScaleSlice_eq._proof_1_1", "sup_multisetScaleSlice_eq_sum"]}
+{"paper": "2204.10309", "from": "IsMultisetCover.trans", "to": ["IsMultisetCover", "integral_selector_sSup_pos_iff._simp_1_3", "integral_selector_sSup_pos_iff._simp_1_4", "mul_selector_sSup_univ_le_integral"]}
+{"paper": "2204.10309", "from": "integral_selector_sSup_pos_iff._simp_1_3", "to": []}
+{"paper": "2204.10309", "from": "integral_selector_sSup_pos_iff._simp_1_4", "to": []}
+{"paper": "2204.10309", "from": "mul_selector_sSup_univ_le_integral", "to": []}
+{"paper": "2204.10309", "from": "uniformSubsetMeasure_def", "to": ["uniformSubsetMeasure", "uniformSubsetMeasure_singleton._simp_1_2", "uniformSubsetMeasure_singleton._simp_1_3", "uniformSubsetMeasure_singleton._simp_1_4"]}
+{"paper": "2204.10309", "from": "uniformSubsetMeasure_singleton._simp_1_3", "to": []}
+{"paper": "2204.10309", "from": "uniformSubsetMeasure_singleton._simp_1_4", "to": []}
+{"paper": "2204.10309", "from": "uniformSubsetMeasure_singleton._simp_1_2", "to": []}
+{"paper": "2204.10309", "from": "ncard_setOf_ncard_eq", "to": ["biUnion_selectorScaleSlice_eq._proof_1_7", "biUnion_selectorScaleSlice_eq._simp_1_1", "biUnion_selectorScaleSlice_eq._simp_1_2", "natCard_setOf_ncard_eq", "uniformSubsetMeasure_singleton._simp_1_1"]}
+{"paper": "2204.10309", "from": "uniformSubsetMeasure_singleton._simp_1_1", "to": []}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_eq._proof_1_7", "to": []}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_eq._simp_1_1", "to": []}
+{"paper": "2204.10309", "from": "biUnion_selectorScaleSlice_eq._simp_1_2", "to": []}
+{"paper": "2204.10309", "from": "sup_multisetScaleSlice_eq._proof_1_1", "to": []}
+{"paper": "2204.10309", "from": "natCard_setOf_ncard_eq", "to": []}

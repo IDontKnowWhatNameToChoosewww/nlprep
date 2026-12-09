@@ -59,6 +59,11 @@ def main(argv=None):
         r"^(?:theorem|def|abbrev|lemma|instance|structure|inductive) "
         + re.escape(ns) + r"([A-Za-z0-9_\.']+)", re.M)
 
+    def clean(n):
+        # a declaration may print as `foo.{u_1, u_2}`; keep the bare name
+        n = n.split("{")[0]
+        return n.rstrip(".")
+
     def parse(out):
         # split the batch output on declaration headers
         starts = list(DECL_START.finditer(out))
@@ -66,8 +71,8 @@ def main(argv=None):
         for i, m in enumerate(starts):
             end = starts[i + 1].start() if i + 1 < len(starts) else len(out)
             ch = out[m.start():end]
-            name = ns + m.group(1)
-            refs = {ns + x for x in
+            name = ns + clean(m.group(1))
+            refs = {ns + clean(x) for x in
                     re.findall(re.escape(ns) + r"([A-Za-z0-9_\.']+)", ch)}
             refs.discard(name)
             res[name] = refs
