@@ -33,10 +33,18 @@ def parse_table(pid):
         if len(cells) >= 2:
             # tables differ: the declaration column is whichever holds the
             # most backticked identifiers (some tables end with "Axiom profile")
-            def n_ticks(c):
-                return len(re.findall(r"`[A-Za-z_][A-Za-z0-9_\\.']*`", c))
+            def n_declish(c):
+                # a declaration name is snake_case (has "_" or is all lower);
+                # a module name is CamelCase (e.g. LowerBoundBridge)
+                names = re.findall(r"`([A-Za-z_][A-Za-z0-9_\\.']*)`", c)
+                n = 0
+                for x in names:
+                    short = x.rsplit(".", 1)[-1]
+                    if "_" in short or short.islower():
+                        n += 1
+                return n
             rest = cells[1:]
-            decl_cell = max(rest, key=n_ticks) if rest else ""
+            decl_cell = max(rest, key=n_declish) if rest else ""
             rows.append((cells[0], decl_cell))
             started = True
     return rows[1:] if rows else []
@@ -80,6 +88,32 @@ def paper_envs(pid):
                 break
         out.append((i + 1, m.group(1), label))
     return out
+
+DECL_RE = re.compile(
+    r"(?:^|\n)\s*(?:(?:private|protected|noncomputable|scoped|local)\s+)*"
+    r"(?:@\[[^\]]*\]\s+)?(theorem|lemma|def|abbrev|structure|inductive|"
+    r"instance|class)\s+([A-Za-z_][A-Za-z0-9_\.']*)")
+
+
+def real_decls(pid):
+    """Declaration names that actually exist in the paper's Lean files."""
+    year = 2000 + int(pid[:2])
+    base = os.path.join(ROOT, "formal-papers-%d" % year, "arxiv", pid, "Papers")
+    if not os.path.isdir(base):
+        return set()
+    subs = [d for d in os.listdir(base) if os.path.isdir(os.path.join(base, d))]
+    if not subs:
+        return set()
+    d = os.path.join(base, subs[0])
+    names = set()
+    for f in os.listdir(d):
+        if not f.endswith(".lean"):
+            continue
+        text = open(os.path.join(d, f), encoding="utf-8").read()
+        for m in DECL_RE.finditer(text):
+            names.add(m.group(2).split(".")[-1])
+    return names
+
 
 def props(pid):
     run = "/tmp/align13/%s" % pid
@@ -128,7 +162,8 @@ for pid in IDS:
             continue
         decls = [d.split(".")[-1] for d in
                  re.findall(r"`([A-Za-z_][A-Za-z0-9_\.']*)`", cell)]
-        decls = [d for d in decls if len(d) > 3]
+        real = real_decls(pid)
+        decls = [d for d in decls if len(d) > 3 and (not real or d in real)]
         line = None
         m = LINE.search(src)
         if m:
