@@ -1,0 +1,1961 @@
+{
+ "groups": [
+  {
+   "group": "g0",
+   "members": [
+    "integrableOn_pow_mul_exp_neg_sq_div_four",
+    "integrableOn_pow_mul_rpow_Ioi_half",
+    "integrableOn_pow_mul_rpow_Ioi_tail"
+   ]
+  },
+  {
+   "group": "g1",
+   "members": [
+    "integral_Ioi_pow_mul_exp_neg_sq_div_four"
+   ]
+  },
+  {
+   "group": "g2",
+   "members": [
+    "stirling_le_integral_Ioi_pow_mul_exp_neg_sq_div_four"
+   ]
+  },
+  {
+   "group": "g3",
+   "members": [
+    "integral_Ioi_tail_pow_mul_exp_neg_sq_div_four_le"
+   ]
+  },
+  {
+   "group": "g4",
+   "members": [
+    "le_integral_Ioc_pow_mul_exp_neg_sq_div_four"
+   ]
+  },
+  {
+   "group": "g5",
+   "members": [
+    "exists_tame_symm_matrix_of_two_le"
+   ]
+  },
+  {
+   "group": "g6",
+   "members": [
+    "quadEval"
+   ]
+  },
+  {
+   "group": "g7",
+   "members": [
+    "quadEval_def"
+   ]
+  },
+  {
+   "group": "g8",
+   "members": [
+    "quadEval_zero_left"
+   ]
+  },
+  {
+   "group": "g9",
+   "members": [
+    "quadEval_zero_right"
+   ]
+  },
+  {
+   "group": "g10",
+   "members": [
+    "quadEval_add_left"
+   ]
+  },
+  {
+   "group": "g11",
+   "members": [
+    "quadEval_neg_left"
+   ]
+  },
+  {
+   "group": "g12",
+   "members": [
+    "quadEval_sub_left"
+   ]
+  },
+  {
+   "group": "g13",
+   "members": [
+    "quadEval_smul_left"
+   ]
+  },
+  {
+   "group": "g14",
+   "members": [
+    "quadEval_sum_left"
+   ]
+  },
+  {
+   "group": "g15",
+   "members": [
+    "quadEval_smul_right"
+   ]
+  },
+  {
+   "group": "g16",
+   "members": [
+    "quadEval_neg_right"
+   ]
+  },
+  {
+   "group": "g17",
+   "members": [
+    "quadEval_one"
+   ]
+  },
+  {
+   "group": "g18",
+   "members": [
+    "quadEval_eq_dotProduct_mulVec"
+   ]
+  },
+  {
+   "group": "g19",
+   "members": [
+    "quadEval_conj_transpose",
+    "quadEval_conj_transpose_nonsing_inv"
+   ]
+  },
+  {
+   "group": "g20",
+   "members": [
+    "trace_mul_vecMulVec_self"
+   ]
+  },
+  {
+   "group": "g21",
+   "members": [
+    "continuous_quadEval"
+   ]
+  },
+  {
+   "group": "g22",
+   "members": [
+    "HasQuadSolution"
+   ]
+  },
+  {
+   "group": "g23",
+   "members": [
+    "hasQuadSolution_def"
+   ]
+  },
+  {
+   "group": "g24",
+   "members": [
+    "hasQuadSolution_iff"
+   ]
+  },
+  {
+   "group": "g25",
+   "members": [
+    "HasNonzeroQuadSolution"
+   ]
+  },
+  {
+   "group": "g26",
+   "members": [
+    "hasNonzeroQuadSolution_def"
+   ]
+  },
+  {
+   "group": "g27",
+   "members": [
+    "hasNonzeroQuadSolution_iff"
+   ]
+  },
+  {
+   "group": "g28",
+   "members": [
+    "HasPSDRelaxation"
+   ]
+  },
+  {
+   "group": "g29",
+   "members": [
+    "hasPSDRelaxation_def"
+   ]
+  },
+  {
+   "group": "g30",
+   "members": [
+    "hasPSDRelaxation_iff"
+   ]
+  },
+  {
+   "group": "g31",
+   "members": [
+    "HasNontrivialPSDRelaxation"
+   ]
+  },
+  {
+   "group": "g32",
+   "members": [
+    "hasNontrivialPSDRelaxation_def"
+   ]
+  },
+  {
+   "group": "g33",
+   "members": [
+    "hasNontrivialPSDRelaxation_iff"
+   ]
+  },
+  {
+   "group": "g34",
+   "members": [
+    "HasQuadSolution.hasPSDRelaxation"
+   ]
+  },
+  {
+   "group": "g35",
+   "members": [
+    "HasNonzeroQuadSolution.hasNontrivialPSDRelaxation"
+   ]
+  },
+  {
+   "group": "g36",
+   "members": [
+    "HasNontrivialPSDRelaxation.hasPSDRelaxation"
+   ]
+  },
+  {
+   "group": "g37",
+   "members": [
+    "quadEval_eq_trace_of_mem_span"
+   ]
+  },
+  {
+   "group": "g38",
+   "members": [
+    "hasQuadSolution_trace_congr_span"
+   ]
+  },
+  {
+   "group": "g39",
+   "members": [
+    "quadEval_eq_zero_of_mem_span"
+   ]
+  },
+  {
+   "group": "g40",
+   "members": [
+    "hasNonzeroQuadSolution_congr_span"
+   ]
+  },
+  {
+   "group": "g41",
+   "members": [
+    "matrixCombo"
+   ]
+  },
+  {
+   "group": "g42",
+   "members": [
+    "matrixCombo_def"
+   ]
+  },
+  {
+   "group": "g43",
+   "members": [
+    "matrixCombo_zero"
+   ]
+  },
+  {
+   "group": "g44",
+   "members": [
+    "matrixCombo_add"
+   ]
+  },
+  {
+   "group": "g45",
+   "members": [
+    "matrixCombo_neg"
+   ]
+  },
+  {
+   "group": "g46",
+   "members": [
+    "matrixCombo_sub"
+   ]
+  },
+  {
+   "group": "g47",
+   "members": [
+    "matrixCombo_smul"
+   ]
+  },
+  {
+   "group": "g48",
+   "members": [
+    "matrixCombo_mem_span"
+   ]
+  },
+  {
+   "group": "g49",
+   "members": [
+    "isSymm_matrixCombo"
+   ]
+  },
+  {
+   "group": "g50",
+   "members": [
+    "isHermitian_matrixCombo"
+   ]
+  },
+  {
+   "group": "g51",
+   "members": [
+    "IsFrobeniusOrthonormal.trace_matrixCombo_mul_self",
+    "IsFrobeniusOrthonormal.trace_matrixCombo_mul_self_of_mem_sphere",
+    "trace_matrixCombo"
+   ]
+  },
+  {
+   "group": "g52",
+   "members": [
+    "quadEval_matrixCombo"
+   ]
+  },
+  {
+   "group": "g53",
+   "members": [
+    "continuous_matrixCombo"
+   ]
+  },
+  {
+   "group": "g54",
+   "members": [
+    "IsFrobeniusOrthonormal"
+   ]
+  },
+  {
+   "group": "g55",
+   "members": [
+    "isFrobeniusOrthonormal_iff",
+    "isFrobeniusOrthonormal_iff_orthonormal_symmFrobenius",
+    "isFrobeniusOrthonormal_iff_pairwise"
+   ]
+  },
+  {
+   "group": "g56",
+   "members": [
+    "IsFrobeniusOrthonormal.isSymm"
+   ]
+  },
+  {
+   "group": "g57",
+   "members": [
+    "IsFrobeniusOrthonormal.isHermitian"
+   ]
+  },
+  {
+   "group": "g58",
+   "members": [
+    "IsFrobeniusOrthonormal.trace_mul",
+    "IsFrobeniusOrthonormal.trace_mul_self"
+   ]
+  },
+  {
+   "group": "g59",
+   "members": [
+    "IsFrobeniusOrthonormal.trace_mul_of_ne"
+   ]
+  },
+  {
+   "group": "g60",
+   "members": [
+    "IsFrobeniusOrthonormal.linearIndependent"
+   ]
+  },
+  {
+   "group": "g61",
+   "members": [
+    "trace_sq_matrixCombo_eq_one_of_mem_sphere",
+    "trace_sq_matrixCombo_of_isFrobeniusOrthonormal"
+   ]
+  },
+  {
+   "group": "g62",
+   "members": [
+    "IsFrobeniusOrthonormalBasis"
+   ]
+  },
+  {
+   "group": "g63",
+   "members": [
+    "isFrobeniusOrthonormalBasis_def"
+   ]
+  },
+  {
+   "group": "g64",
+   "members": [
+    "isFrobeniusOrthonormalBasis_iff"
+   ]
+  },
+  {
+   "group": "g65",
+   "members": [
+    "IsFrobeniusOrthonormalBasis.isFrobeniusOrthonormal"
+   ]
+  },
+  {
+   "group": "g66",
+   "members": [
+    "IsFrobeniusOrthonormalBasis.span_eq"
+   ]
+  },
+  {
+   "group": "g67",
+   "members": [
+    "IsFrobeniusOrthonormalBasis.hasQuadSolution_trace_iff"
+   ]
+  },
+  {
+   "group": "g68",
+   "members": [
+    "IsFrobeniusOrthonormalBasis.hasNonzeroQuadSolution_iff"
+   ]
+  },
+  {
+   "group": "g69",
+   "members": [
+    "exists_isFrobeniusOrthonormalBasis",
+    "exists_isFrobeniusOrthonormalBasis_norm_sum_sq_le_iff"
+   ]
+  },
+  {
+   "group": "g70",
+   "members": [
+    "orthonormal_expand_of_mem_span"
+   ]
+  },
+  {
+   "group": "g71",
+   "members": [
+    "sum_sq_eq_of_isFrobeniusOrthonormal_span_eq"
+   ]
+  },
+  {
+   "group": "g72",
+   "members": [
+    "exists_hasQuadSolution_fin_two"
+   ]
+  },
+  {
+   "group": "g73",
+   "members": [
+    "exists_hasPSDRelaxation_and_not_hasQuadSolution_fin_two"
+   ]
+  },
+  {
+   "group": "g74",
+   "members": [
+    "exists_hasNonzeroQuadSolution_fin_two"
+   ]
+  },
+  {
+   "group": "g75",
+   "members": [
+    "exists_not_hasNonzeroQuadSolution_fin_two"
+   ]
+  },
+  {
+   "group": "g76",
+   "members": [
+    "exists_isFrobeniusOrthonormal_fin_two"
+   ]
+  },
+  {
+   "group": "g77",
+   "members": [
+    "exists_not_isFrobeniusOrthonormal_fin_two"
+   ]
+  },
+  {
+   "group": "g78",
+   "members": [
+    "detInvSqrt"
+   ]
+  },
+  {
+   "group": "g79",
+   "members": [
+    "detInvSqrt_def"
+   ]
+  },
+  {
+   "group": "g80",
+   "members": [
+    "detInvSqrt_of_isHermitian"
+   ]
+  },
+  {
+   "group": "g81",
+   "members": [
+    "detInvSqrt_of_isSymm"
+   ]
+  },
+  {
+   "group": "g82",
+   "members": [
+    "norm_one_sub_I_mul_cpow_neg_half"
+   ]
+  },
+  {
+   "group": "g83",
+   "members": [
+    "gaussian_integral_one_sub_I_mul"
+   ]
+  },
+  {
+   "group": "g84",
+   "members": [
+    "integrable_exp_neg_half_norm_sq",
+    "integrable_exp_neg_mul_norm_pow_four",
+    "integrable_exp_neg_mul_norm_sq"
+   ]
+  },
+  {
+   "group": "g85",
+   "members": [
+    "norm_cexp_quadEval_sub_half_norm_sq"
+   ]
+  },
+  {
+   "group": "g86",
+   "members": [
+    "integrable_cexp_quadEval_sub_half_norm_sq"
+   ]
+  },
+  {
+   "group": "g87",
+   "members": [
+    "gaussian_integral_eq_prod_of_eigenvectors"
+   ]
+  },
+  {
+   "group": "g88",
+   "members": [
+    "detInvSqrt_eq_gaussian_integral"
+   ]
+  },
+  {
+   "group": "g89",
+   "members": [
+    "detInvSqrt_eq_prod_of_eigenvectors"
+   ]
+  },
+  {
+   "group": "g90",
+   "members": [
+    "norm_detInvSqrt_eq_prod_of_eigenvectors"
+   ]
+  },
+  {
+   "group": "g91",
+   "members": [
+    "detInvSqrt_smul_of_isHermitian",
+    "detInvSqrt_smul_of_isSymm"
+   ]
+  },
+  {
+   "group": "g92",
+   "members": [
+    "norm_detInvSqrt_smul_le_exp_fourth_moment",
+    "norm_detInvSqrt_smul_of_isHermitian",
+    "norm_detInvSqrt_smul_of_isSymm"
+   ]
+  },
+  {
+   "group": "g93",
+   "members": [
+    "detInvSqrt_zero"
+   ]
+  },
+  {
+   "group": "g94",
+   "members": [
+    "norm_detInvSqrt_of_isHermitian",
+    "norm_detInvSqrt_of_isSymm"
+   ]
+  },
+  {
+   "group": "g95",
+   "members": [
+    "norm_detInvSqrt_pos_of_isSymm"
+   ]
+  },
+  {
+   "group": "g96",
+   "members": [
+    "detInvSqrt_ne_zero_of_isSymm"
+   ]
+  },
+  {
+   "group": "g97",
+   "members": [
+    "norm_detInvSqrt_le_one"
+   ]
+  },
+  {
+   "group": "g98",
+   "members": [
+    "continuous_detInvSqrt_comp"
+   ]
+  },
+  {
+   "group": "g99",
+   "members": [
+    "continuous_detInvSqrt_matrixCombo"
+   ]
+  },
+  {
+   "group": "g100",
+   "members": [
+    "norm_toEuclideanLin_sq_eq_quadEval_sq"
+   ]
+  },
+  {
+   "group": "g101",
+   "members": [
+    "opNorm_matrixCombo_le",
+    "opNorm_matrixCombo_le_rpow_of_mem_sphere",
+    "opNorm_matrixCombo_le_sqrt",
+    "opNorm_matrixCombo_le_sqrt_of_mem_sphere"
+   ]
+  },
+  {
+   "group": "g102",
+   "members": [
+    "IsFrobeniusOrthonormal.schattenNorm_four_matrixCombo_le"
+   ]
+  },
+  {
+   "group": "g103",
+   "members": [
+    "IsFrobeniusOrthonormal.sum_eigenvalues_pow_four_matrixCombo_le"
+   ]
+  },
+  {
+   "group": "g104",
+   "members": [
+    "IsFrobeniusOrthonormal.trace_pow_four_matrixCombo_le"
+   ]
+  },
+  {
+   "group": "g105",
+   "members": [
+    "isEmpty_sphere_zero_fin_zero",
+    "isEmpty_sphere_zero_fin_zero"
+   ]
+  },
+  {
+   "group": "g106",
+   "members": [
+    "integrable_sphere_of_continuous",
+    "integrable_sphere_of_continuous"
+   ]
+  },
+  {
+   "group": "g107",
+   "members": [
+    "lipschitzWith_schattenNorm_four_matrixCombo"
+   ]
+  },
+  {
+   "group": "g108",
+   "members": [
+    "IsFrobeniusOrthonormal.integral_schattenNorm_four_matrixCombo_le"
+   ]
+  },
+  {
+   "group": "g109",
+   "members": [
+    "IsFrobeniusOrthonormal.measureReal_schattenNorm_four_matrixCombo_ge_le"
+   ]
+  },
+  {
+   "group": "g110",
+   "members": [
+    "exists_isFrobeniusOrthonormal_eigenvalue_bounds_fin_three"
+   ]
+  },
+  {
+   "group": "g111",
+   "members": [
+    "trace_transpose_mul_self_nonneg"
+   ]
+  },
+  {
+   "group": "g112",
+   "members": [
+    "trace_mul_self_nonneg_of_isSymm"
+   ]
+  },
+  {
+   "group": "g113",
+   "members": [
+    "trace_pow_four_nonneg_of_isSymm"
+   ]
+  },
+  {
+   "group": "g114",
+   "members": [
+    "abs_rpow_four_eq_pow_four_of_isSymm"
+   ]
+  },
+  {
+   "group": "g115",
+   "members": [
+    "schattenNorm_two_of_isSymm"
+   ]
+  },
+  {
+   "group": "g116",
+   "members": [
+    "schattenNorm_four_eq_trace_rpow_of_isSymm"
+   ]
+  },
+  {
+   "group": "g117",
+   "members": [
+    "schattenNorm_four_of_isSymm"
+   ]
+  },
+  {
+   "group": "g118",
+   "members": [
+    "schattenNorm_four_pow_four_eq_trace_of_isSymm"
+   ]
+  },
+  {
+   "group": "g119",
+   "members": [
+    "schattenNorm_four_pow_four_of_isSymm"
+   ]
+  },
+  {
+   "group": "g120",
+   "members": [
+    "abs_schattenNorm_four_sub_le"
+   ]
+  },
+  {
+   "group": "g121",
+   "members": [
+    "sum_eigenvalues_pow_four_le_sq_opNorm_mul_trace"
+   ]
+  },
+  {
+   "group": "g122",
+   "members": [
+    "schattenNorm_four_le_opNorm_rpow_mul_hs_rpow"
+   ]
+  },
+  {
+   "group": "g123",
+   "members": [
+    "IsFrobeniusOrthonormal.sum_sq_trace_mul_le"
+   ]
+  },
+  {
+   "group": "g124",
+   "members": [
+    "integral_sphere_sum_div"
+   ]
+  },
+  {
+   "group": "g125",
+   "members": [
+    "cubicTrace"
+   ]
+  },
+  {
+   "group": "g126",
+   "members": [
+    "cubicTrace_cycle"
+   ]
+  },
+  {
+   "group": "g127",
+   "members": [
+    "cubicTrace_rev"
+   ]
+  },
+  {
+   "group": "g128",
+   "members": [
+    "cubicTrace_swap_12"
+   ]
+  },
+  {
+   "group": "g129",
+   "members": [
+    "cubicTrace_swap_23"
+   ]
+  },
+  {
+   "group": "g130",
+   "members": [
+    "matrixCombo_mul_sum"
+   ]
+  },
+  {
+   "group": "g131",
+   "members": [
+    "trace_cube_matrixCombo"
+   ]
+  },
+  {
+   "group": "g132",
+   "members": [
+    "sum_pairSum4_cubicTrace_cross",
+    "sum_pairSum4_cubicTrace_diag"
+   ]
+  },
+  {
+   "group": "g133",
+   "members": [
+    "sum_pairSum6_cubicTrace"
+   ]
+  },
+  {
+   "group": "g134",
+   "members": [
+    "sum_sq_cubicTrace_all_le",
+    "sum_sq_cubicTrace_diag_le"
+   ]
+  },
+  {
+   "group": "g135",
+   "members": [
+    "IsFrobeniusOrthonormal.integral_sq_trace_cube_matrixCombo_le"
+   ]
+  },
+  {
+   "group": "g136",
+   "members": [
+    "IsFrobeniusOrthonormal.integral_sq_sum_eigenvalues_cube_le"
+   ]
+  },
+  {
+   "group": "g137",
+   "members": [
+    "trace_alternating_four_le_trace_sq_mul_sq"
+   ]
+  },
+  {
+   "group": "g138",
+   "members": [
+    "sum_pairSum4_quarticTrace_le"
+   ]
+  },
+  {
+   "group": "g139",
+   "members": [
+    "IsFrobeniusOrthonormal.integral_trace_pow_four_matrixCombo_le"
+   ]
+  },
+  {
+   "group": "g140",
+   "members": [
+    "IsFrobeniusOrthonormal.integral_sum_eigenvalues_pow_four_le"
+   ]
+  },
+  {
+   "group": "g141",
+   "members": [
+    "norm_cexp_neg_I_sum"
+   ]
+  },
+  {
+   "group": "g142",
+   "members": [
+    "shifted_charIntegral_eq_detInvSqrt"
+   ]
+  },
+  {
+   "group": "g143",
+   "members": [
+    "fourier_gaussian_euclidean"
+   ]
+  },
+  {
+   "group": "g144",
+   "members": [
+    "gaussian_quad_penalty_eq_fourier_integral",
+    "gaussian_quad_penalty_eq_re_fourier_integral"
+   ]
+  },
+  {
+   "group": "g145",
+   "members": [
+    "quadPenaltyIntegral"
+   ]
+  },
+  {
+   "group": "g146",
+   "members": [
+    "quadPenaltyIntegral_def"
+   ]
+  },
+  {
+   "group": "g147",
+   "members": [
+    "scaled_gaussian_quad_penalty_eq"
+   ]
+  },
+  {
+   "group": "g148",
+   "members": [
+    "not_tendsto_zero_scaled_penalty"
+   ]
+  },
+  {
+   "group": "g149",
+   "members": [
+    "integrable_norm_detInvSqrt_matrixCombo_iff",
+    "integrable_norm_detInvSqrt_of_sphere_bounds"
+   ]
+  },
+  {
+   "group": "g150",
+   "members": [
+    "gaussian_quad_penalty_integrable"
+   ]
+  },
+  {
+   "group": "g151",
+   "members": [
+    "tail_quad_penalty_le"
+   ]
+  },
+  {
+   "group": "g152",
+   "members": [
+    "exists_half_quadEval_eq_of_fourier_integral_ne_zero"
+   ]
+  },
+  {
+   "group": "g153",
+   "members": [
+    "hasQuadSolution_of_fourier_integral_ne_zero"
+   ]
+  },
+  {
+   "group": "g154",
+   "members": [
+    "not_integrable_of_inv_pow_le"
+   ]
+  },
+  {
+   "group": "g155",
+   "members": [
+    "two_mul_lt_of_integrable_norm_detInvSqrt"
+   ]
+  },
+  {
+   "group": "g156",
+   "members": [
+    "hasNonzeroQuadSolution_of_fourier_integral_ne_zero"
+   ]
+  },
+  {
+   "group": "g157",
+   "members": [
+    "exists_ne_zero_half_quadEval_eq_zero_of_fourier_integral_ne_zero"
+   ]
+  },
+  {
+   "group": "g158",
+   "members": [
+    "eig_smul_diagonal"
+   ]
+  },
+  {
+   "group": "g159",
+   "members": [
+    "detInvSqrt_smul_diagonal"
+   ]
+  },
+  {
+   "group": "g160",
+   "members": [
+    "norm_detInvSqrt_smul_diagonal"
+   ]
+  },
+  {
+   "group": "g161",
+   "members": [
+    "exists_fourier_criterion_witness_fin_three"
+   ]
+  },
+  {
+   "group": "g162",
+   "members": [
+    "not_integrable_norm_detInvSqrt_diag_one_neg_one_zero"
+   ]
+  },
+  {
+   "group": "g163",
+   "members": [
+    "trace_pow_eq_sum_eigenvalues_pow_of_isSymm"
+   ]
+  },
+  {
+   "group": "g164",
+   "members": [
+    "abs_eigenvalues_le_opNorm_of_isHermitian"
+   ]
+  },
+  {
+   "group": "g165",
+   "members": [
+    "norm_detInvSqrt_smul_eq_exp_sum_log"
+   ]
+  },
+  {
+   "group": "g166",
+   "members": [
+    "continuous_detInvSqrt_smul"
+   ]
+  },
+  {
+   "group": "g167",
+   "members": [
+    "norm_detInvSqrt_smul_le_rpow"
+   ]
+  },
+  {
+   "group": "g168",
+   "members": [
+    "hasDerivAt_neg_inv_mul_one_add_sq_rpow"
+   ]
+  },
+  {
+   "group": "g169",
+   "members": [
+    "tendsto_neg_inv_mul_one_add_sq_rpow_atTop"
+   ]
+  },
+  {
+   "group": "g170",
+   "members": [
+    "pow_sub_one_mul_rpow_le_deriv_majorant"
+   ]
+  },
+  {
+   "group": "g171",
+   "members": [
+    "majorant_comp_ten_mul_sqrt"
+   ]
+  },
+  {
+   "group": "g172",
+   "members": [
+    "integrableOn_pow_mul_rpow_Ioi_zero"
+   ]
+  },
+  {
+   "group": "g173",
+   "members": [
+    "integrableOn_pow_mul_detInvSqrt_mul_cexp_Ioi_zero",
+    "integrableOn_pow_mul_norm_detInvSqrt_Ioi_tail",
+    "integrableOn_pow_mul_norm_detInvSqrt_Ioi_zero"
+   ]
+  },
+  {
+   "group": "g174",
+   "members": [
+    "tail_prefactor_lt"
+   ]
+  },
+  {
+   "group": "g175",
+   "members": [
+    "ten_mul_four_fifths_rpow_lt_exp_neg_three"
+   ]
+  },
+  {
+   "group": "g176",
+   "members": [
+    "integral_Ioi_pow_mul_norm_detInvSqrt_lt"
+   ]
+  },
+  {
+   "group": "g177",
+   "members": [
+    "sub_half_sq_le_log_one_add"
+   ]
+  },
+  {
+   "group": "g178",
+   "members": [
+    "exp_neg_sq_div_four_le_norm_detInvSqrt_smul"
+   ]
+  },
+  {
+   "group": "g179",
+   "members": [
+    "integral_Ioc_pow_mul_norm_detInvSqrt_le"
+   ]
+  },
+  {
+   "group": "g180",
+   "members": [
+    "one_sub_I_mul_cpow_neg_half_mul_cexp"
+   ]
+  },
+  {
+   "group": "g181",
+   "members": [
+    "re_detInvSqrt_smul_mul_cexp_eq"
+   ]
+  },
+  {
+   "group": "g182",
+   "members": [
+    "abs_arctan_sub_div_two_add_cube_div_six_le"
+   ]
+  },
+  {
+   "group": "g183",
+   "members": [
+    "half_mul_exp_le_re_detInvSqrt_smul_mul_cexp"
+   ]
+  },
+  {
+   "group": "g184",
+   "members": [
+    "half_mul_integral_Ioc_le_re_integral_detInvSqrt"
+   ]
+  },
+  {
+   "group": "g185",
+   "members": [
+    "Sphere"
+   ]
+  },
+  {
+   "group": "g186",
+   "members": [
+    "sphereMeas"
+   ]
+  },
+  {
+   "group": "g187",
+   "members": [
+    "iocCut"
+   ]
+  },
+  {
+   "group": "g188",
+   "members": [
+    "polarKer"
+   ]
+  },
+  {
+   "group": "g189",
+   "members": [
+    "radNormKer"
+   ]
+  },
+  {
+   "group": "g190",
+   "members": [
+    "benchIoc"
+   ]
+  },
+  {
+   "group": "g191",
+   "members": [
+    "norm_sum_sq_pos"
+   ]
+  },
+  {
+   "group": "g192",
+   "members": [
+    "opNorm_matrixCombo_le_one_div_ten_sqrt"
+   ]
+  },
+  {
+   "group": "g193",
+   "members": [
+    "continuous_trace_pow_matrixCombo_sphere"
+   ]
+  },
+  {
+   "group": "g194",
+   "members": [
+    "continuous_schattenNorm_four_sphere"
+   ]
+  },
+  {
+   "group": "g195",
+   "members": [
+    "integrable_sphere_of_continuous"
+   ]
+  },
+  {
+   "group": "g196",
+   "members": [
+    "benchmark_Ioc_pos"
+   ]
+  },
+  {
+   "group": "g197",
+   "members": [
+    "norm_polarKer"
+   ]
+  },
+  {
+   "group": "g198",
+   "members": [
+    "sphere_markov_sub_le"
+   ]
+  },
+  {
+   "group": "g199",
+   "members": [
+    "IsFrobeniusOrthonormal.measureReal_abs_trace_cube_gt_le"
+   ]
+  },
+  {
+   "group": "g200",
+   "members": [
+    "IsFrobeniusOrthonormal.measureReal_abs_sum_eigenvalues_cube_gt_le"
+   ]
+  },
+  {
+   "group": "g201",
+   "members": [
+    "IsFrobeniusOrthonormal.measureReal_trace_pow_four_gt_le"
+   ]
+  },
+  {
+   "group": "g202",
+   "members": [
+    "IsFrobeniusOrthonormal.measureReal_sum_eigenvalues_pow_four_gt_le"
+   ]
+  },
+  {
+   "group": "g203",
+   "members": [
+    "sphereOmega0"
+   ]
+  },
+  {
+   "group": "g204",
+   "members": [
+    "sphereOmega0_def"
+   ]
+  },
+  {
+   "group": "g205",
+   "members": [
+    "mem_sphereOmega0_iff"
+   ]
+  },
+  {
+   "group": "g206",
+   "members": [
+    "sphereOmega1"
+   ]
+  },
+  {
+   "group": "g207",
+   "members": [
+    "sphereOmega1_def"
+   ]
+  },
+  {
+   "group": "g208",
+   "members": [
+    "mem_sphereOmega1_iff"
+   ]
+  },
+  {
+   "group": "g209",
+   "members": [
+    "sphereOmega2"
+   ]
+  },
+  {
+   "group": "g210",
+   "members": [
+    "sphereOmega2_def"
+   ]
+  },
+  {
+   "group": "g211",
+   "members": [
+    "mem_sphereOmega2_iff"
+   ]
+  },
+  {
+   "group": "g212",
+   "members": [
+    "measurableSet_sphereOmega0"
+   ]
+  },
+  {
+   "group": "g213",
+   "members": [
+    "measurableSet_sphereOmega1"
+   ]
+  },
+  {
+   "group": "g214",
+   "members": [
+    "measurableSet_sphereOmega2"
+   ]
+  },
+  {
+   "group": "g215",
+   "members": [
+    "disjoint_sphereOmega01",
+    "disjoint_sphereOmega01_2"
+   ]
+  },
+  {
+   "group": "g216",
+   "members": [
+    "sphereOmega0_union_sphereOmega1_union_sphereOmega2"
+   ]
+  },
+  {
+   "group": "g217",
+   "members": [
+    "IsFrobeniusOrthonormal.seven_eighths_le_measureReal_sphereOmega0"
+   ]
+  },
+  {
+   "group": "g218",
+   "members": [
+    "continuous_sphere_integral_of_bound"
+   ]
+  },
+  {
+   "group": "g219",
+   "members": [
+    "continuous_detInvSqrt_smul_sphere"
+   ]
+  },
+  {
+   "group": "g220",
+   "members": [
+    "continuous_radial_fourier_integral_on"
+   ]
+  },
+  {
+   "group": "g221",
+   "members": [
+    "continuous_radial_norm_Ioc"
+   ]
+  },
+  {
+   "group": "g222",
+   "members": [
+    "setIntegral_radNorm_Ioc_le"
+   ]
+  },
+  {
+   "group": "g223",
+   "members": [
+    "setIntegral_biUnion_le_sum"
+   ]
+  },
+  {
+   "group": "g224",
+   "members": [
+    "IsFrobeniusOrthonormal.re_setIntegral_sphereOmega0_Ioc_ge"
+   ]
+  },
+  {
+   "group": "g225",
+   "members": [
+    "IsFrobeniusOrthonormal.setIntegral_sphereOmega1_Ioc_norm_lt"
+   ]
+  },
+  {
+   "group": "g226",
+   "members": [
+    "IsFrobeniusOrthonormal.setIntegral_sphereOmega2_Ioc_norm_lt"
+   ]
+  },
+  {
+   "group": "g227",
+   "members": [
+    "neg_setIntegral_norm_le_re_setIntegral"
+   ]
+  },
+  {
+   "group": "g228",
+   "members": [
+    "IsFrobeniusOrthonormal.re_polar_fourier_integral_pos"
+   ]
+  },
+  {
+   "group": "g229",
+   "members": [
+    "IsFrobeniusOrthonormal.hasQuadSolution_trace_of_norm_sum_sq_le",
+    "hasQuadSolution_trace_of_exists_orthonormalBasis_le",
+    "hasQuadSolution_trace_of_forall_orthonormalBasis_le"
+   ]
+  },
+  {
+   "group": "g230",
+   "members": [
+    "IsFrobeniusOrthonormal.hasNonzeroQuadSolution_of_norm_sum_sq_le"
+   ]
+  },
+  {
+   "group": "g231",
+   "members": [
+    "exists_eta_hasQuadSolution_trace",
+    "exists_eta_hasQuadSolution_trace_of_forall_orthonormalBasis"
+   ]
+  },
+  {
+   "group": "g232",
+   "members": [
+    "trace_eq_zero_of_mem_span"
+   ]
+  },
+  {
+   "group": "g233",
+   "members": [
+    "hasNonzeroQuadSolution_of_forall_orthonormalBasis_le"
+   ]
+  },
+  {
+   "group": "g234",
+   "members": [
+    "hasNonzeroQuadSolution_of_exists_orthonormalBasis_le"
+   ]
+  },
+  {
+   "group": "g235",
+   "members": [
+    "exists_eta_hasNonzeroQuadSolution",
+    "exists_eta_hasNonzeroQuadSolution_of_forall_orthonormalBasis"
+   ]
+  },
+  {
+   "group": "g236",
+   "members": [
+    "isSymm_conj_transpose"
+   ]
+  },
+  {
+   "group": "g237",
+   "members": [
+    "isUnit_det_of_posDef_eq_mul_transpose"
+   ]
+  },
+  {
+   "group": "g238",
+   "members": [
+    "hasQuadSolution_conj_of_psd_basis"
+   ]
+  },
+  {
+   "group": "g239",
+   "members": [
+    "hasQuadSolution_of_psd_relaxation"
+   ]
+  },
+  {
+   "group": "g240",
+   "members": [
+    "hasQuadSolution_of_posDef_relaxation"
+   ]
+  },
+  {
+   "group": "g241",
+   "members": [
+    "hasNonzeroQuadSolution_of_posDef_relaxation"
+   ]
+  },
+  {
+   "group": "g242",
+   "members": [
+    "exists_main_theorems_witness_fin_three"
+   ]
+  },
+  {
+   "group": "g243",
+   "members": [
+    "toSphere_univ_toReal_pos"
+   ]
+  },
+  {
+   "group": "g244",
+   "members": [
+    "fourier_integral_eq_toSphere_smul_uniformSphere_integral"
+   ]
+  },
+  {
+   "group": "g245",
+   "members": [
+    "fourier_trace_integral_ne_zero_of_re_polar_pos"
+   ]
+  },
+  {
+   "group": "g246",
+   "members": [
+    "fourier_homog_integral_ne_zero_of_re_polar_pos"
+   ]
+  },
+  {
+   "group": "g247",
+   "members": [
+    "barvinokRudelsonEta"
+   ]
+  },
+  {
+   "group": "g248",
+   "members": [
+    "barvinokRudelsonEta_def"
+   ]
+  },
+  {
+   "group": "g249",
+   "members": [
+    "barvinokRudelsonEta_pos"
+   ]
+  },
+  {
+   "group": "g250",
+   "members": [
+    "rpow_half_le_one_div_ten_sqrt"
+   ]
+  },
+  {
+   "group": "g251",
+   "members": [
+    "sqrt_eta_div_le_one_div_ten_sqrt"
+   ]
+  },
+  {
+   "group": "g252",
+   "members": [
+    "three_div_forty_mul_exp_one_eighth_lt"
+   ]
+  },
+  {
+   "group": "g253",
+   "members": [
+    "peeling_threshold_shift_le"
+   ]
+  },
+  {
+   "group": "g254",
+   "members": [
+    "peeling_exponent_le_neg_five_sq"
+   ]
+  },
+  {
+   "group": "g255",
+   "members": [
+    "eight_div_three_le_exp_one"
+   ]
+  },
+  {
+   "group": "g256",
+   "members": [
+    "exp_neg_five_lt_inv_101"
+   ]
+  },
+  {
+   "group": "g257",
+   "members": [
+    "one_sub_mul_sum_Icc_pow"
+   ]
+  },
+  {
+   "group": "g258",
+   "members": [
+    "sum_Icc_exp_neg_five_sq_le_geom",
+    "sum_Icc_exp_neg_five_sq_lt"
+   ]
+  },
+  {
+   "group": "g259",
+   "members": [
+    "tsum_succ_exp_neg_five_sq_lt"
+   ]
+  },
+  {
+   "group": "g260",
+   "members": [
+    "benchmark_quarter_sub_tail_pos"
+   ]
+  },
+  {
+   "group": "g261",
+   "members": [
+    "exists_traceless_orthonormal_triple_norm_sum_sq_le"
+   ]
+  },
+  {
+   "group": "g262",
+   "members": [
+    "trace_conj_transpose_eq_trace_mul_mul_transpose"
+   ]
+  },
+  {
+   "group": "g263",
+   "members": [
+    "quadEval_toEuclideanLin_of_conj_transpose"
+   ]
+  },
+  {
+   "group": "g264",
+   "members": [
+    "HasQuadSolution.of_conj_transpose"
+   ]
+  },
+  {
+   "group": "g265",
+   "members": [
+    "toEuclideanLin_comp_apply"
+   ]
+  },
+  {
+   "group": "g266",
+   "members": [
+    "toEuclideanLin_nonsing_inv_cancel_left",
+    "toEuclideanLin_nonsing_inv_cancel_right"
+   ]
+  },
+  {
+   "group": "g267",
+   "members": [
+    "quadEval_nonsing_inv_toEuclideanLin_of_eq"
+   ]
+  },
+  {
+   "group": "g268",
+   "members": [
+    "hasQuadSolution_conj_transpose_iff"
+   ]
+  },
+  {
+   "group": "g269",
+   "members": [
+    "hasNonzeroQuadSolution_conj_transpose_iff"
+   ]
+  },
+  {
+   "group": "g270",
+   "members": [
+    "exists_conj_transpose_nonzero_reduction_of_posDef",
+    "exists_conj_transpose_trace_reduction_of_posDef"
+   ]
+  },
+  {
+   "group": "g271",
+   "members": [
+    "forall_quadEval_sum_smul_iff"
+   ]
+  },
+  {
+   "group": "g272",
+   "members": [
+    "hasQuadSolution_sum_smul_iff"
+   ]
+  },
+  {
+   "group": "g273",
+   "members": [
+    "hasNonzeroQuadSolution_sum_smul_iff"
+   ]
+  },
+  {
+   "group": "g274",
+   "members": [
+    "IsFrobeniusOrthonormalBasis.linearIndependent_left"
+   ]
+  },
+  {
+   "group": "g275",
+   "members": [
+    "linearIndependent_iff_exists_isFrobeniusOrthonormalBasis"
+   ]
+  },
+  {
+   "group": "g276",
+   "members": [
+    "isFrobeniusOrthonormalBasis_toMatrix_orthonormalBasis"
+   ]
+  },
+  {
+   "group": "g277",
+   "members": [
+    "orthonormalBasis_span_symmFrobenius_iff"
+   ]
+  },
+  {
+   "group": "g278",
+   "members": [
+    "IsFrobeniusOrthonormalBasis.sum_sq_eq"
+   ]
+  },
+  {
+   "group": "g279",
+   "members": [
+    "posSemidef_sq_of_isSymm"
+   ]
+  },
+  {
+   "group": "g280",
+   "members": [
+    "posSemidef_sum_sq_of_isSymm"
+   ]
+  },
+  {
+   "group": "g281",
+   "members": [
+    "IsFrobeniusOrthonormal.posSemidef_sum_sq"
+   ]
+  },
+  {
+   "group": "g282",
+   "members": [
+    "IsFrobeniusOrthonormal.trace_sum_sq",
+    "IsFrobeniusOrthonormal.trace_sum_sq_mul_self_le"
+   ]
+  },
+  {
+   "group": "g283",
+   "members": [
+    "abs_eigenvalues_le_norm_of_isHermitian"
+   ]
+  },
+  {
+   "group": "g284",
+   "members": [
+    "eigenvalues_le_norm_of_posSemidef"
+   ]
+  },
+  {
+   "group": "g285",
+   "members": [
+    "trace_le_mul_norm_of_posSemidef"
+   ]
+  },
+  {
+   "group": "g286",
+   "members": [
+    "trace_mul_self_le_trace_mul_norm_of_posSemidef"
+   ]
+  },
+  {
+   "group": "g287",
+   "members": [
+    "IsFrobeniusOrthonormal.cast_le_mul_norm_sum_sq"
+   ]
+  },
+  {
+   "group": "g288",
+   "members": [
+    "IsFrobeniusOrthonormal.lt_of_norm_sum_sq_le_div",
+    "IsFrobeniusOrthonormal.lt_of_norm_sum_sq_lt_one"
+   ]
+  },
+  {
+   "group": "g289",
+   "members": [
+    "IsFrobeniusOrthonormal.sq_div_le_of_norm_sum_sq_le_div"
+   ]
+  },
+  {
+   "group": "g290",
+   "members": [
+    "quadEval_eq_sum_mul_coord"
+   ]
+  },
+  {
+   "group": "g291",
+   "members": [
+    "integrable_coord_mul_stdGaussian"
+   ]
+  },
+  {
+   "group": "g292",
+   "members": [
+    "integral_coord_mul_stdGaussian"
+   ]
+  },
+  {
+   "group": "g293",
+   "members": [
+    "integrable_quadEval_stdGaussian"
+   ]
+  },
+  {
+   "group": "g294",
+   "members": [
+    "integral_quadEval_stdGaussian"
+   ]
+  },
+  {
+   "group": "g295",
+   "members": [
+    "measurable_gaussianDensityENNReal"
+   ]
+  },
+  {
+   "group": "g296",
+   "members": [
+    "integrable_quadEval_mul_exp_neg_norm_sq_div_two"
+   ]
+  },
+  {
+   "group": "g297",
+   "members": [
+    "gaussian_density_integral_quadEval"
+   ]
+  }
+ ],
+ "candidates": [
+  {
+   "sid": "s3",
+   "decl": "exists_eta_hasQuadSolution_trace",
+   "from": "scan"
+  },
+  {
+   "sid": "s31",
+   "decl": "HasQuadSolution.hasPSDRelaxation",
+   "from": "scan"
+  },
+  {
+   "sid": "s34",
+   "decl": "exists_hasPSDRelaxation_and_not_hasQuadSolution_fin_two",
+   "from": "scan"
+  },
+  {
+   "sid": "s39",
+   "decl": "trace_conj_transpose_eq_trace_mul_mul_transpose",
+   "from": "scan"
+  },
+  {
+   "sid": "s41",
+   "decl": "HasQuadSolution.of_conj_transpose",
+   "from": "scan"
+  },
+  {
+   "sid": "s43",
+   "decl": "hasQuadSolution_conj_transpose_iff",
+   "from": "scan"
+  },
+  {
+   "sid": "s51",
+   "decl": "hasQuadSolution_sum_smul_iff",
+   "from": "scan"
+  },
+  {
+   "sid": "s57",
+   "decl": "sum_sq_eq_of_isFrobeniusOrthonormal_span_eq",
+   "from": "scan"
+  },
+  {
+   "sid": "s96",
+   "decl": "HasQuadSolution.hasPSDRelaxation",
+   "from": "scan"
+  },
+  {
+   "sid": "s97",
+   "decl": "hasQuadSolution_of_psd_relaxation",
+   "from": "scan"
+  },
+  {
+   "sid": "s128",
+   "decl": "exists_isFrobeniusOrthonormalBasis",
+   "from": "scan"
+  },
+  {
+   "sid": "s130",
+   "decl": "hasQuadSolution_of_fourier_integral_ne_zero",
+   "from": "scan"
+  },
+  {
+   "sid": "s134",
+   "decl": "fourier_integral_eq_toSphere_smul_uniformSphere_integral",
+   "from": "scan"
+  },
+  {
+   "sid": "s137",
+   "decl": "integral_Ioi_pow_mul_norm_detInvSqrt_lt",
+   "from": "scan"
+  },
+  {
+   "sid": "s138",
+   "decl": "integrable_norm_detInvSqrt_of_sphere_bounds",
+   "from": "scan"
+  },
+  {
+   "sid": "s144",
+   "decl": "trace_sq_matrixCombo_eq_one_of_mem_sphere",
+   "from": "scan"
+  },
+  {
+   "sid": "s152",
+   "decl": "half_mul_integral_Ioc_le_re_integral_detInvSqrt",
+   "from": "scan"
+  },
+  {
+   "sid": "s157",
+   "decl": "IsFrobeniusOrthonormal.seven_eighths_le_measureReal_sphereOmega0",
+   "from": "scan"
+  },
+  {
+   "sid": "s166",
+   "decl": "integral_quadEval_stdGaussian",
+   "from": "scan"
+  },
+  {
+   "sid": "s203",
+   "decl": "abs_schattenNorm_four_sub_le",
+   "from": "scan"
+  },
+  {
+   "sid": "s204",
+   "decl": "schattenNorm_four_le_opNorm_rpow_mul_hs_rpow",
+   "from": "scan"
+  },
+  {
+   "sid": "s206",
+   "decl": "trace_mul_self_le_trace_mul_norm_of_posSemidef",
+   "from": "scan"
+  },
+  {
+   "sid": "s208",
+   "decl": "IsFrobeniusOrthonormal.trace_sum_sq_mul_self_le",
+   "from": "scan"
+  },
+  {
+   "sid": "s212",
+   "decl": "IsFrobeniusOrthonormal.sum_sq_trace_mul_le",
+   "from": "scan"
+  },
+  {
+   "sid": "s268",
+   "decl": "trace_sq_matrixCombo_eq_one_of_mem_sphere",
+   "from": "scan"
+  },
+  {
+   "sid": "s271",
+   "decl": "integral_Ioi_pow_mul_exp_neg_sq_div_four",
+   "from": "scan"
+  }
+ ]
+}
