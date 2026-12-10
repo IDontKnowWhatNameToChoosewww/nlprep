@@ -1,0 +1,2347 @@
+[
+ {
+  "name": "integrableOn_pow_mul_exp_neg_sq_div_four",
+  "kind": "theorem",
+  "file": "BenchmarkIntegral.lean",
+  "line": 77,
+  "statement": "(m : ℕ) : IntegrableOn (fun τ : ℝ ↦ τ ^ (m - 1) * Real.exp (-τ ^ 2 / 4)) (Ioi (0 : ℝ)) volume"
+ },
+ {
+  "name": "integral_Ioi_pow_mul_exp_neg_sq_div_four",
+  "kind": "theorem",
+  "file": "BenchmarkIntegral.lean",
+  "line": 86,
+  "statement": "{m : ℕ} (hm : 1 ≤ m) : ∫ τ in Ioi (0 : ℝ), τ ^ (m - 1) * Real.exp (-τ ^ 2 / 4) = (2 : ℝ) ^ (m - 1) * Real.Gamma ((m : ℝ) / 2)"
+ },
+ {
+  "name": "stirling_le_integral_Ioi_pow_mul_exp_neg_sq_div_four",
+  "kind": "theorem",
+  "file": "BenchmarkIntegral.lean",
+  "line": 107,
+  "statement": "{m : ℕ} (hm : 1 ≤ m) : (m : ℝ) ^ ((m : ℝ) / 2) * Real.sqrt (Real.pi / (m : ℝ)) * (2 / Real.exp 1) ^ ((m : ℝ) / 2) ≤ ∫ τ in Ioi (0 : ℝ), τ ^ (m - 1) * Real.exp (-τ ^ 2 / 4)"
+ },
+ {
+  "name": "integral_Ioi_tail_pow_mul_exp_neg_sq_div_four_le",
+  "kind": "theorem",
+  "file": "BenchmarkIntegral.lean",
+  "line": 144,
+  "statement": "{m : ℕ} (hm : 2 ≤ m) : ∫ τ in Ioi (5 * Real.sqrt (m : ℝ)), τ ^ (m - 1) * Real.exp (-τ ^ 2 / 4) ≤ Real.sqrt (2 * Real.pi / ((m : ℝ) - 1)) * (2 : ℝ) ^ m * (m : ℝ) ^ ((m : ℝ) / 2) * Real.exp (-25 * ((m : ℝ) - 1) / 8)"
+ },
+ {
+  "name": "le_integral_Ioc_pow_mul_exp_neg_sq_div_four",
+  "kind": "theorem",
+  "file": "BenchmarkIntegral.lean",
+  "line": 221,
+  "statement": "{m : ℕ} (hm : 2 ≤ m) : (m : ℝ) ^ ((m : ℝ) / 2) * Real.sqrt (Real.pi / (m : ℝ)) * (2 / Real.exp 1) ^ ((m : ℝ) / 2) - Real.sqrt (2 * Real.pi / ((m : ℝ) - 1)) * (2 : ℝ) ^ m * (m : ℝ) ^ ((m : ℝ) / 2) * Real.exp (-25 * ((m : ℝ) - 1) / 8) ≤ ∫ τ in Ioc (0 : ℝ) (5 * Real.sqrt (m : ℝ)), τ ^ (m - 1) * Real.exp (-τ ^ 2 / 4)"
+ },
+ {
+  "name": "exists_tame_symm_matrix_of_two_le",
+  "kind": "theorem",
+  "file": "BenchmarkIntegral.lean",
+  "line": 244,
+  "statement": "{m : ℕ} (hm : 2 ≤ m) : ∃ (N : ℕ) (A : Matrix (Fin N) (Fin N) ℝ), 2 ≤ N ∧ A.IsSymm ∧ (A * A).trace = 1 ∧ ‖A‖ ≤ 1 / (10 * Real.sqrt (m : ℝ)) ∧ |(A ^ 3).trace| ≤ 1 / (25 * (m : ℝ) ^ (3 / 2 : ℝ)) ∧ (A ^ 4).trace ≤ 1 / (625 * (m : ℝ) ^ 2)"
+ },
+ {
+  "name": "quadEval",
+  "kind": "def",
+  "file": "Defs.lean",
+  "line": 83,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : ℝ"
+ },
+ {
+  "name": "quadEval_def",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 87,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : quadEval Q x = ⟪Q.toEuclideanLin x, x⟫_ℝ"
+ },
+ {
+  "name": "quadEval_zero_left",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 91,
+  "statement": "{n : ℕ} (x : EuclideanSpace ℝ (Fin n)) : quadEval (0 : Matrix (Fin n) (Fin n) ℝ) x = 0"
+ },
+ {
+  "name": "quadEval_zero_right",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 95,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) : quadEval Q 0 = 0"
+ },
+ {
+  "name": "quadEval_add_left",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 99,
+  "statement": "{n : ℕ} (Q₁ Q₂ : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : quadEval (Q₁ + Q₂) x = quadEval Q₁ x + quadEval Q₂ x"
+ },
+ {
+  "name": "quadEval_neg_left",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 104,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : quadEval (-Q) x = -quadEval Q x"
+ },
+ {
+  "name": "quadEval_sub_left",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 108,
+  "statement": "{n : ℕ} (Q₁ Q₂ : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : quadEval (Q₁ - Q₂) x = quadEval Q₁ x - quadEval Q₂ x"
+ },
+ {
+  "name": "quadEval_smul_left",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 113,
+  "statement": "{n : ℕ} (r : ℝ) (Q : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : quadEval (r • Q) x = r * quadEval Q x"
+ },
+ {
+  "name": "quadEval_sum_left",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 118,
+  "statement": "{ι : Type*} {n : ℕ} (s : Finset ι) (Q : ι → Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : quadEval (∑ i ∈ s, Q i) x = ∑ i ∈ s, quadEval (Q i) x"
+ },
+ {
+  "name": "quadEval_smul_right",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 127,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) (r : ℝ) (x : EuclideanSpace ℝ (Fin n)) : quadEval Q (r • x) = r ^ 2 * quadEval Q x"
+ },
+ {
+  "name": "quadEval_neg_right",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 133,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : quadEval Q (-x) = quadEval Q x"
+ },
+ {
+  "name": "quadEval_one",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 138,
+  "statement": "{n : ℕ} (x : EuclideanSpace ℝ (Fin n)) : quadEval (1 : Matrix (Fin n) (Fin n) ℝ) x = ‖x‖ ^ 2"
+ },
+ {
+  "name": "quadEval_eq_dotProduct_mulVec",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 142,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : quadEval Q x = x.ofLp ⬝ᵥ (Q *ᵥ x.ofLp)"
+ },
+ {
+  "name": "quadEval_conj_transpose",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 148,
+  "statement": "{n : ℕ} (Q T : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : quadEval (Tᵀ * Q * T) x = quadEval Q (T.toEuclideanLin x)"
+ },
+ {
+  "name": "trace_mul_vecMulVec_self",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 154,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : (Q * vecMulVec x.ofLp x.ofLp).trace = quadEval Q x"
+ },
+ {
+  "name": "continuous_quadEval",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 166,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) : Continuous (quadEval Q)"
+ },
+ {
+  "name": "HasQuadSolution",
+  "kind": "def",
+  "file": "Defs.lean",
+  "line": 172,
+  "statement": "{ι : Type*} {n : ℕ} (Q : ι → Matrix (Fin n) (Fin n) ℝ) (α : ι → ℝ) : Prop"
+ },
+ {
+  "name": "hasQuadSolution_def",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 176,
+  "statement": "{ι : Type*} {n : ℕ} (Q : ι → Matrix (Fin n) (Fin n) ℝ) (α : ι → ℝ) : HasQuadSolution Q α = ∃ x : EuclideanSpace ℝ (Fin n), ∀ i, quadEval (Q i) x = α i"
+ },
+ {
+  "name": "hasQuadSolution_iff",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 180,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} {α : ι → ℝ} : HasQuadSolution Q α ↔ ∃ x : EuclideanSpace ℝ (Fin n), ∀ i, quadEval (Q i) x = α i"
+ },
+ {
+  "name": "HasNonzeroQuadSolution",
+  "kind": "def",
+  "file": "Defs.lean",
+  "line": 185,
+  "statement": "{ι : Type*} {n : ℕ} (Q : ι → Matrix (Fin n) (Fin n) ℝ) : Prop"
+ },
+ {
+  "name": "hasNonzeroQuadSolution_def",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 189,
+  "statement": "{ι : Type*} {n : ℕ} (Q : ι → Matrix (Fin n) (Fin n) ℝ) : HasNonzeroQuadSolution Q = ∃ x : EuclideanSpace ℝ (Fin n), x ≠ 0 ∧ ∀ i, quadEval (Q i) x = 0"
+ },
+ {
+  "name": "hasNonzeroQuadSolution_iff",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 194,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} : HasNonzeroQuadSolution Q ↔ ∃ x : EuclideanSpace ℝ (Fin n), x ≠ 0 ∧ ∀ i, quadEval (Q i) x = 0"
+ },
+ {
+  "name": "HasPSDRelaxation",
+  "kind": "def",
+  "file": "Defs.lean",
+  "line": 199,
+  "statement": "{ι : Type*} {n : ℕ} (Q : ι → Matrix (Fin n) (Fin n) ℝ) (α : ι → ℝ) : Prop"
+ },
+ {
+  "name": "hasPSDRelaxation_def",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 204,
+  "statement": "{ι : Type*} {n : ℕ} (Q : ι → Matrix (Fin n) (Fin n) ℝ) (α : ι → ℝ) : HasPSDRelaxation Q α = ∃ X : Matrix (Fin n) (Fin n) ℝ, X.PosSemidef ∧ ∀ i, (Q i * X).trace = α i"
+ },
+ {
+  "name": "hasPSDRelaxation_iff",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 209,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} {α : ι → ℝ} : HasPSDRelaxation Q α ↔ ∃ X : Matrix (Fin n) (Fin n) ℝ, X.PosSemidef ∧ ∀ i, (Q i * X).trace = α i"
+ },
+ {
+  "name": "HasNontrivialPSDRelaxation",
+  "kind": "def",
+  "file": "Defs.lean",
+  "line": 214,
+  "statement": "{ι : Type*} {n : ℕ} (Q : ι → Matrix (Fin n) (Fin n) ℝ) : Prop"
+ },
+ {
+  "name": "hasNontrivialPSDRelaxation_def",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 218,
+  "statement": "{ι : Type*} {n : ℕ} (Q : ι → Matrix (Fin n) (Fin n) ℝ) : HasNontrivialPSDRelaxation Q = ∃ X : Matrix (Fin n) (Fin n) ℝ, X.PosSemidef ∧ X ≠ 0 ∧ ∀ i, (Q i * X).trace = 0"
+ },
+ {
+  "name": "hasNontrivialPSDRelaxation_iff",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 223,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} : HasNontrivialPSDRelaxation Q ↔ ∃ X : Matrix (Fin n) (Fin n) ℝ, X.PosSemidef ∧ X ≠ 0 ∧ ∀ i, (Q i * X).trace = 0"
+ },
+ {
+  "name": "HasQuadSolution.hasPSDRelaxation",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 228,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} {α : ι → ℝ} (h : HasQuadSolution Q α) : HasPSDRelaxation Q α"
+ },
+ {
+  "name": "HasNonzeroQuadSolution.hasNontrivialPSDRelaxation",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 238,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} (h : HasNonzeroQuadSolution Q) : HasNontrivialPSDRelaxation Q"
+ },
+ {
+  "name": "HasNontrivialPSDRelaxation.hasPSDRelaxation",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 249,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} (h : HasNontrivialPSDRelaxation Q) : HasPSDRelaxation Q 0"
+ },
+ {
+  "name": "quadEval_eq_trace_of_mem_span",
+  "kind": "lemma",
+  "file": "Defs.lean",
+  "line": 256,
+  "statement": "{ι : Type*} {n : ℕ} {P : ι → Matrix (Fin n) (Fin n) ℝ} {x : EuclideanSpace ℝ (Fin n)} (hx : ∀ i, quadEval (P i) x = (P i).trace) {M : Matrix (Fin n) (Fin n) ℝ} (hmem : M ∈ Submodule.span ℝ (Set.range P)) : quadEval M x = M.trace"
+ },
+ {
+  "name": "hasQuadSolution_trace_congr_span",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 266,
+  "statement": "{ι κ : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} {A : κ → Matrix (Fin n) (Fin n) ℝ} (hspan : Submodule.span ℝ (Set.range Q) = Submodule.span ℝ (Set.range A)) : HasQuadSolution Q (fun i ↦ (Q i).trace) ↔ HasQuadSolution A (fun j ↦ (A j).trace)"
+ },
+ {
+  "name": "quadEval_eq_zero_of_mem_span",
+  "kind": "lemma",
+  "file": "Defs.lean",
+  "line": 278,
+  "statement": "{ι : Type*} {n : ℕ} {P : ι → Matrix (Fin n) (Fin n) ℝ} {x : EuclideanSpace ℝ (Fin n)} (hx : ∀ i, quadEval (P i) x = 0) {M : Matrix (Fin n) (Fin n) ℝ} (hmem : M ∈ Submodule.span ℝ (Set.range P)) : quadEval M x = 0"
+ },
+ {
+  "name": "hasNonzeroQuadSolution_congr_span",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 288,
+  "statement": "{ι κ : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} {A : κ → Matrix (Fin n) (Fin n) ℝ} (hspan : Submodule.span ℝ (Set.range Q) = Submodule.span ℝ (Set.range A)) : HasNonzeroQuadSolution Q ↔ HasNonzeroQuadSolution A"
+ },
+ {
+  "name": "matrixCombo",
+  "kind": "def",
+  "file": "Defs.lean",
+  "line": 306,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (t : EuclideanSpace ℝ (Fin m)) : Matrix (Fin n) (Fin n) ℝ"
+ },
+ {
+  "name": "matrixCombo_def",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 310,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (t : EuclideanSpace ℝ (Fin m)) : matrixCombo A t = ∑ i : Fin m, t i • A i"
+ },
+ {
+  "name": "matrixCombo_zero",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 314,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) : matrixCombo A 0 = 0"
+ },
+ {
+  "name": "matrixCombo_add",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 318,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (t₁ t₂ : EuclideanSpace ℝ (Fin m)) : matrixCombo A (t₁ + t₂) = matrixCombo A t₁ + matrixCombo A t₂"
+ },
+ {
+  "name": "matrixCombo_neg",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 324,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (t : EuclideanSpace ℝ (Fin m)) : matrixCombo A (-t) = -matrixCombo A t"
+ },
+ {
+  "name": "matrixCombo_sub",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 328,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (t₁ t₂ : EuclideanSpace ℝ (Fin m)) : matrixCombo A (t₁ - t₂) = matrixCombo A t₁ - matrixCombo A t₂"
+ },
+ {
+  "name": "matrixCombo_smul",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 334,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (r : ℝ) (t : EuclideanSpace ℝ (Fin m)) : matrixCombo A (r • t) = r • matrixCombo A t"
+ },
+ {
+  "name": "matrixCombo_mem_span",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 339,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (t : EuclideanSpace ℝ (Fin m)) : matrixCombo A t ∈ Submodule.span ℝ (Set.range A)"
+ },
+ {
+  "name": "isSymm_matrixCombo",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 345,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ i, (A i).IsSymm) (t : EuclideanSpace ℝ (Fin m)) : (matrixCombo A t).IsSymm"
+ },
+ {
+  "name": "isHermitian_matrixCombo",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 351,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ i, (A i).IsSymm) (t : EuclideanSpace ℝ (Fin m)) : (matrixCombo A t).IsHermitian"
+ },
+ {
+  "name": "trace_matrixCombo",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 356,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (t : EuclideanSpace ℝ (Fin m)) : (matrixCombo A t).trace = ∑ i : Fin m, t i * (A i).trace"
+ },
+ {
+  "name": "quadEval_matrixCombo",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 361,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (t : EuclideanSpace ℝ (Fin m)) (x : EuclideanSpace ℝ (Fin n)) : quadEval (matrixCombo A t) x = ∑ i : Fin m, t i * quadEval (A i) x"
+ },
+ {
+  "name": "continuous_matrixCombo",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 368,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) : Continuous (matrixCombo A)"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal",
+  "kind": "def",
+  "file": "Defs.lean",
+  "line": 372,
+  "statement": "{ι : Type*} {n : ℕ} (A : ι → Matrix (Fin n) (Fin n) ℝ) : Prop"
+ },
+ {
+  "name": "isFrobeniusOrthonormal_iff",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 377,
+  "statement": "{ι : Type*} [DecidableEq ι] {n : ℕ} {A : ι → Matrix (Fin n) (Fin n) ℝ} : IsFrobeniusOrthonormal A ↔ (∀ i, (A i).IsSymm) ∧ ∀ i j, (A i * A j).trace = if i = j then 1 else 0"
+ },
+ {
+  "name": "isFrobeniusOrthonormal_iff_pairwise",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 385,
+  "statement": "{ι : Type*} {n : ℕ} {A : ι → Matrix (Fin n) (Fin n) ℝ} : IsFrobeniusOrthonormal A ↔ (∀ i, (A i).IsSymm) ∧ (∀ i, (A i * A i).trace = 1) ∧ Pairwise fun i j ↦ (A i * A j).trace = 0"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.isSymm",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 398,
+  "statement": "{ι : Type*} {n : ℕ} {A : ι → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (i : ι) : (A i).IsSymm"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.isHermitian",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 403,
+  "statement": "{ι : Type*} {n : ℕ} {A : ι → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (i : ι) : (A i).IsHermitian"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.trace_mul_self",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 408,
+  "statement": "{ι : Type*} {n : ℕ} {A : ι → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (i : ι) : (A i * A i).trace = 1"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.trace_mul_of_ne",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 413,
+  "statement": "{ι : Type*} {n : ℕ} {A : ι → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) {i j : ι} (hij : i ≠ j) : (A i * A j).trace = 0"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.trace_mul",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 418,
+  "statement": "{ι : Type*} [DecidableEq ι] {n : ℕ} {A : ι → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (i j : ι) : (A i * A j).trace = if i = j then 1 else 0"
+ },
+ {
+  "name": "isFrobeniusOrthonormal_iff_orthonormal_symmFrobenius",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 423,
+  "statement": "{ι : Type*} {n : ℕ} {A : ι → Matrix (Fin n) (Fin n) ℝ} : IsFrobeniusOrthonormal A ↔ ∃ hA : ∀ i, (A i).IsSymm, Orthonormal ℝ (fun i ↦ SymmFrobenius.ofIsSymm (A i) (hA i))"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.linearIndependent",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 438,
+  "statement": "{ι : Type*} {n : ℕ} {A : ι → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : LinearIndependent ℝ A"
+ },
+ {
+  "name": "trace_sq_matrixCombo_of_isFrobeniusOrthonormal",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 446,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (w : EuclideanSpace ℝ (Fin m)) : (matrixCombo A w * matrixCombo A w).trace = ‖w‖ ^ 2"
+ },
+ {
+  "name": "trace_sq_matrixCombo_eq_one_of_mem_sphere",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 465,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) {w : EuclideanSpace ℝ (Fin m)} (hw : w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1) : (matrixCombo A w * matrixCombo A w).trace = 1"
+ },
+ {
+  "name": "IsFrobeniusOrthonormalBasis",
+  "kind": "def",
+  "file": "Defs.lean",
+  "line": 473,
+  "statement": "{m n : ℕ} (Q A : Fin m → Matrix (Fin n) (Fin n) ℝ) : Prop"
+ },
+ {
+  "name": "isFrobeniusOrthonormalBasis_def",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 477,
+  "statement": "{m n : ℕ} (Q A : Fin m → Matrix (Fin n) (Fin n) ℝ) : IsFrobeniusOrthonormalBasis Q A = (IsFrobeniusOrthonormal A ∧ Submodule.span ℝ (Set.range A) = Submodule.span ℝ (Set.range Q))"
+ },
+ {
+  "name": "isFrobeniusOrthonormalBasis_iff",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 483,
+  "statement": "{m n : ℕ} {Q A : Fin m → Matrix (Fin n) (Fin n) ℝ} : IsFrobeniusOrthonormalBasis Q A ↔ IsFrobeniusOrthonormal A ∧ Submodule.span ℝ (Set.range A) = Submodule.span ℝ (Set.range Q)"
+ },
+ {
+  "name": "IsFrobeniusOrthonormalBasis.isFrobeniusOrthonormal",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 489,
+  "statement": "{m n : ℕ} {Q A : Fin m → Matrix (Fin n) (Fin n) ℝ} (h : IsFrobeniusOrthonormalBasis Q A) : IsFrobeniusOrthonormal A"
+ },
+ {
+  "name": "IsFrobeniusOrthonormalBasis.span_eq",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 494,
+  "statement": "{m n : ℕ} {Q A : Fin m → Matrix (Fin n) (Fin n) ℝ} (h : IsFrobeniusOrthonormalBasis Q A) : Submodule.span ℝ (Set.range A) = Submodule.span ℝ (Set.range Q)"
+ },
+ {
+  "name": "IsFrobeniusOrthonormalBasis.hasQuadSolution_trace_iff",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 500,
+  "statement": "{m n : ℕ} {Q A : Fin m → Matrix (Fin n) (Fin n) ℝ} (h : IsFrobeniusOrthonormalBasis Q A) : HasQuadSolution Q (fun i ↦ (Q i).trace) ↔ HasQuadSolution A (fun i ↦ (A i).trace)"
+ },
+ {
+  "name": "IsFrobeniusOrthonormalBasis.hasNonzeroQuadSolution_iff",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 507,
+  "statement": "{m n : ℕ} {Q A : Fin m → Matrix (Fin n) (Fin n) ℝ} (h : IsFrobeniusOrthonormalBasis Q A) : HasNonzeroQuadSolution Q ↔ HasNonzeroQuadSolution A"
+ },
+ {
+  "name": "exists_isFrobeniusOrthonormalBasis",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 514,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (hli : LinearIndependent ℝ Q) : ∃ A : Fin m → Matrix (Fin n) (Fin n) ℝ, IsFrobeniusOrthonormalBasis Q A"
+ },
+ {
+  "name": "orthonormal_expand_of_mem_span",
+  "kind": "lemma",
+  "file": "Defs.lean",
+  "line": 549,
+  "statement": "{m : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {a : Fin m → E} (ha : Orthonormal ℝ a) {v : E} (hv : v ∈ Submodule.span ℝ (Set.range a)) : v = ∑ j : Fin m, ⟪a j, v⟫_ℝ • a j"
+ },
+ {
+  "name": "sum_sq_eq_of_isFrobeniusOrthonormal_span_eq",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 561,
+  "statement": "{m n : ℕ} {A B : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hB : IsFrobeniusOrthonormal B) (hspan : Submodule.span ℝ (Set.range A) = Submodule.span ℝ (Set.range B)) : ∑ i : Fin m, A i ^ 2 = ∑ i : Fin m, B i ^ 2"
+ },
+ {
+  "name": "exists_hasQuadSolution_fin_two",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 625,
+  "statement": ": ∃ (Q : Fin 2 → Matrix (Fin 2) (Fin 2) ℝ) (α : Fin 2 → ℝ), (∀ i, (Q i).IsSymm) ∧ HasQuadSolution Q α"
+ },
+ {
+  "name": "exists_hasPSDRelaxation_and_not_hasQuadSolution_fin_two",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 636,
+  "statement": ": ∃ (Q : Fin 3 → Matrix (Fin 2) (Fin 2) ℝ) (α : Fin 3 → ℝ), (∀ i, (Q i).IsSymm) ∧ HasPSDRelaxation Q α ∧ ¬ HasQuadSolution Q α"
+ },
+ {
+  "name": "exists_hasNonzeroQuadSolution_fin_two",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 668,
+  "statement": ": ∃ Q : Fin 1 → Matrix (Fin 2) (Fin 2) ℝ, (∀ i, (Q i).IsSymm) ∧ HasNonzeroQuadSolution Q"
+ },
+ {
+  "name": "exists_not_hasNonzeroQuadSolution_fin_two",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 679,
+  "statement": ": ∃ Q : Fin 1 → Matrix (Fin 2) (Fin 2) ℝ, (∀ i, (Q i).IsSymm) ∧ ¬ HasNonzeroQuadSolution Q"
+ },
+ {
+  "name": "exists_isFrobeniusOrthonormal_fin_two",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 690,
+  "statement": ": ∃ A : Fin 2 → Matrix (Fin 2) (Fin 2) ℝ, IsFrobeniusOrthonormal A"
+ },
+ {
+  "name": "exists_not_isFrobeniusOrthonormal_fin_two",
+  "kind": "theorem",
+  "file": "Defs.lean",
+  "line": 698,
+  "statement": ": ∃ A : Fin 2 → Matrix (Fin 2) (Fin 2) ℝ, (∀ i, (A i).IsSymm) ∧ ¬ IsFrobeniusOrthonormal A"
+ },
+ {
+  "name": "detInvSqrt",
+  "kind": "def",
+  "file": "DetInvSqrt.lean",
+  "line": 71,
+  "statement": "{n : ℕ} (S : Matrix (Fin n) (Fin n) ℝ) : ℂ"
+ },
+ {
+  "name": "detInvSqrt_def",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 79,
+  "statement": "{n : ℕ} (S : Matrix (Fin n) (Fin n) ℝ) : detInvSqrt S = if hS : S.IsHermitian then ∏ j : Fin n, ((1 : ℂ) - Complex.I * (hS.eigenvalues j : ℂ)) ^ (-(1 / 2 : ℂ)) else 0"
+ },
+ {
+  "name": "detInvSqrt_of_isHermitian",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 84,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsHermitian) : detInvSqrt S = ∏ j : Fin n, ((1 : ℂ) - Complex.I * (hS.eigenvalues j : ℂ)) ^ (-(1 / 2 : ℂ))"
+ },
+ {
+  "name": "detInvSqrt_of_isSymm",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 91,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsSymm) : detInvSqrt S = ∏ j : Fin n, ((1 : ℂ) - Complex.I * ((isHermitian_iff_isSymm.mpr hS).eigenvalues j : ℂ)) ^ (-(1 / 2 : ℂ))"
+ },
+ {
+  "name": "norm_one_sub_I_mul_cpow_neg_half",
+  "kind": "lemma",
+  "file": "DetInvSqrt.lean",
+  "line": 98,
+  "statement": "(r : ℝ) : ‖((1 : ℂ) - Complex.I * (r : ℂ)) ^ (-(1 / 2 : ℂ))‖ = (1 + r ^ 2) ^ (-(1 / 4 : ℝ))"
+ },
+ {
+  "name": "gaussian_integral_one_sub_I_mul",
+  "kind": "lemma",
+  "file": "DetInvSqrt.lean",
+  "line": 107,
+  "statement": "(r : ℝ) : ∫ y : ℝ, Complex.exp (-(((1 : ℂ) - Complex.I * (r : ℂ)) / 2) * (y : ℂ) ^ 2) = ((2 * Real.pi : ℝ) : ℂ) ^ (1 / 2 : ℂ) * ((1 : ℂ) - Complex.I * (r : ℂ)) ^ (-(1 / 2 : ℂ))"
+ },
+ {
+  "name": "integrable_exp_neg_half_norm_sq",
+  "kind": "lemma",
+  "file": "DetInvSqrt.lean",
+  "line": 132,
+  "statement": "{n : ℕ} : Integrable (fun x : EuclideanSpace ℝ (Fin n) ↦ Real.exp (-(‖x‖ ^ 2 / 2))) volume"
+ },
+ {
+  "name": "norm_cexp_quadEval_sub_half_norm_sq",
+  "kind": "lemma",
+  "file": "DetInvSqrt.lean",
+  "line": 151,
+  "statement": "{n : ℕ} (S : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : ‖Complex.exp ((Complex.I / 2) * (quadEval S x : ℂ) - ((‖x‖ ^ 2 / 2 : ℝ) : ℂ))‖ = Real.exp (-(‖x‖ ^ 2 / 2))"
+ },
+ {
+  "name": "integrable_cexp_quadEval_sub_half_norm_sq",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 159,
+  "statement": "{n : ℕ} (S : Matrix (Fin n) (Fin n) ℝ) : Integrable (fun x : EuclideanSpace ℝ (Fin n) ↦ Complex.exp ((Complex.I / 2) * (quadEval S x : ℂ) - ((‖x‖ ^ 2 / 2 : ℝ) : ℂ))) volume"
+ },
+ {
+  "name": "gaussian_integral_eq_prod_of_eigenvectors",
+  "kind": "lemma",
+  "file": "DetInvSqrt.lean",
+  "line": 172,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (e : OrthonormalBasis (Fin n) ℝ (EuclideanSpace ℝ (Fin n))) (μ : Fin n → ℝ) (heig : ∀ j, S.toEuclideanLin (e j) = μ j • e j) : ((2 * Real.pi : ℝ) : ℂ) ^ (-(n : ℂ) / 2) * ∫ x : EuclideanSpace ℝ (Fin n), Complex.exp ((Complex.I / 2) * (quadEval S x : ℂ) - ((‖x‖ ^ 2 / 2 : ℝ) : ℂ)) = ∏ j : Fin n, ((1 : ℂ) - Complex.I * (μ j : ℂ)) ^ (-(1 / 2 : ℂ))"
+ },
+ {
+  "name": "detInvSqrt_eq_gaussian_integral",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 225,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsSymm) : detInvSqrt S = ((2 * Real.pi : ℝ) : ℂ) ^ (-(n : ℂ) / 2) * ∫ x : EuclideanSpace ℝ (Fin n), Complex.exp ((Complex.I / 2) * (quadEval S x : ℂ) - ((‖x‖ ^ 2 / 2 : ℝ) : ℂ))"
+ },
+ {
+  "name": "detInvSqrt_eq_prod_of_eigenvectors",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 241,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsSymm) (e : OrthonormalBasis (Fin n) ℝ (EuclideanSpace ℝ (Fin n))) (μ : Fin n → ℝ) (heig : ∀ j, S.toEuclideanLin (e j) = μ j • e j) : detInvSqrt S = ∏ j : Fin n, ((1 : ℂ) - Complex.I * (μ j : ℂ)) ^ (-(1 / 2 : ℂ))"
+ },
+ {
+  "name": "norm_detInvSqrt_eq_prod_of_eigenvectors",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 249,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsSymm) (e : OrthonormalBasis (Fin n) ℝ (EuclideanSpace ℝ (Fin n))) (μ : Fin n → ℝ) (heig : ∀ j, S.toEuclideanLin (e j) = μ j • e j) : ‖detInvSqrt S‖ = ∏ j : Fin n, (1 + μ j ^ 2) ^ (-(1 / 4 : ℝ))"
+ },
+ {
+  "name": "detInvSqrt_smul_of_isHermitian",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 258,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsHermitian) (τ : ℝ) : detInvSqrt (τ • S) = ∏ j : Fin n, ((1 : ℂ) - Complex.I * ((τ * hS.eigenvalues j : ℝ) : ℂ)) ^ (-(1 / 2 : ℂ))"
+ },
+ {
+  "name": "detInvSqrt_smul_of_isSymm",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 268,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsSymm) (τ : ℝ) : detInvSqrt (τ • S) = ∏ j : Fin n, ((1 : ℂ) - Complex.I * ((τ * (isHermitian_iff_isSymm.mpr hS).eigenvalues j : ℝ) : ℂ)) ^ (-(1 / 2 : ℂ))"
+ },
+ {
+  "name": "norm_detInvSqrt_smul_of_isHermitian",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 276,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsHermitian) (τ : ℝ) : ‖detInvSqrt (τ • S)‖ = ∏ j : Fin n, (1 + hS.eigenvalues j ^ 2 * τ ^ 2) ^ (-(1 / 4 : ℝ))"
+ },
+ {
+  "name": "norm_detInvSqrt_smul_of_isSymm",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 285,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsSymm) (τ : ℝ) : ‖detInvSqrt (τ • S)‖ = ∏ j : Fin n, (1 + (isHermitian_iff_isSymm.mpr hS).eigenvalues j ^ 2 * τ ^ 2) ^ (-(1 / 4 : ℝ))"
+ },
+ {
+  "name": "detInvSqrt_zero",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 292,
+  "statement": "{n : ℕ} : detInvSqrt (0 : Matrix (Fin n) (Fin n) ℝ) = 1"
+ },
+ {
+  "name": "norm_detInvSqrt_of_isHermitian",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 297,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsHermitian) : ‖detInvSqrt S‖ = ∏ j : Fin n, (1 + hS.eigenvalues j ^ 2) ^ (-(1 / 4 : ℝ))"
+ },
+ {
+  "name": "norm_detInvSqrt_of_isSymm",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 303,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsSymm) : ‖detInvSqrt S‖ = ∏ j : Fin n, (1 + (isHermitian_iff_isSymm.mpr hS).eigenvalues j ^ 2) ^ (-(1 / 4 : ℝ))"
+ },
+ {
+  "name": "norm_detInvSqrt_pos_of_isSymm",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 309,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsSymm) : 0 < ‖detInvSqrt S‖"
+ },
+ {
+  "name": "detInvSqrt_ne_zero_of_isSymm",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 315,
+  "statement": "{n : ℕ} {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.IsSymm) : detInvSqrt S ≠ 0"
+ },
+ {
+  "name": "norm_detInvSqrt_le_one",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 319,
+  "statement": "{n : ℕ} (S : Matrix (Fin n) (Fin n) ℝ) : ‖detInvSqrt S‖ ≤ 1"
+ },
+ {
+  "name": "continuous_detInvSqrt_comp",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 332,
+  "statement": "{X : Type*} [TopologicalSpace X] [FirstCountableTopology X] {n : ℕ} {g : X → Matrix (Fin n) (Fin n) ℝ} (hg : Continuous g) (hSymm : ∀ x, (g x).IsSymm) : Continuous fun x ↦ detInvSqrt (g x)"
+ },
+ {
+  "name": "continuous_detInvSqrt_matrixCombo",
+  "kind": "theorem",
+  "file": "DetInvSqrt.lean",
+  "line": 357,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ i, (A i).IsSymm) : Continuous fun t : EuclideanSpace ℝ (Fin m) ↦ detInvSqrt (matrixCombo A t)"
+ },
+ {
+  "name": "norm_toEuclideanLin_sq_eq_quadEval_sq",
+  "kind": "lemma",
+  "file": "EigenvalueBounds.lean",
+  "line": 70,
+  "statement": "{n : ℕ} {M : Matrix (Fin n) (Fin n) ℝ} (hM : M.IsSymm) (v : EuclideanSpace ℝ (Fin n)) : ‖M.toEuclideanLin v‖ ^ 2 = quadEval (M ^ 2) v"
+ },
+ {
+  "name": "opNorm_matrixCombo_le_sqrt",
+  "kind": "theorem",
+  "file": "EigenvalueBounds.lean",
+  "line": 75,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ i, (A i).IsSymm) (x : EuclideanSpace ℝ (Fin m)) : ‖matrixCombo A x‖ ≤ Real.sqrt ‖∑ i : Fin m, A i ^ 2‖ * ‖x‖"
+ },
+ {
+  "name": "opNorm_matrixCombo_le",
+  "kind": "theorem",
+  "file": "EigenvalueBounds.lean",
+  "line": 116,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ i, (A i).IsSymm) (x : EuclideanSpace ℝ (Fin m)) : ‖matrixCombo A x‖ ≤ ‖∑ i : Fin m, A i ^ 2‖ ^ (1 / 2 : ℝ) * ‖x‖"
+ },
+ {
+  "name": "opNorm_matrixCombo_le_rpow_of_mem_sphere",
+  "kind": "theorem",
+  "file": "EigenvalueBounds.lean",
+  "line": 123,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ i, (A i).IsSymm) {w : EuclideanSpace ℝ (Fin m)} (hw : w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1) : ‖matrixCombo A w‖ ≤ ‖∑ i : Fin m, A i ^ 2‖ ^ (1 / 2 : ℝ)"
+ },
+ {
+  "name": "opNorm_matrixCombo_le_sqrt_of_mem_sphere",
+  "kind": "theorem",
+  "file": "EigenvalueBounds.lean",
+  "line": 131,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ i, (A i).IsSymm) {w : EuclideanSpace ℝ (Fin m)} (hw : w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1) : ‖matrixCombo A w‖ ≤ Real.sqrt ‖∑ i : Fin m, A i ^ 2‖"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.trace_matrixCombo_mul_self",
+  "kind": "theorem",
+  "file": "EigenvalueBounds.lean",
+  "line": 139,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (x : EuclideanSpace ℝ (Fin m)) : (matrixCombo A x * matrixCombo A x).trace = ‖x‖ ^ 2"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.trace_matrixCombo_mul_self_of_mem_sphere",
+  "kind": "theorem",
+  "file": "EigenvalueBounds.lean",
+  "line": 147,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) {w : EuclideanSpace ℝ (Fin m)} (hw : w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1) : (matrixCombo A w * matrixCombo A w).trace = 1"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.schattenNorm_four_matrixCombo_le",
+  "kind": "theorem",
+  "file": "EigenvalueBounds.lean",
+  "line": 155,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (x : EuclideanSpace ℝ (Fin m)) : Matrix.schattenNorm 4 (matrixCombo A x) ≤ ‖∑ i : Fin m, A i ^ 2‖ ^ (1 / 4 : ℝ) * ‖x‖"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.sum_eigenvalues_pow_four_matrixCombo_le",
+  "kind": "theorem",
+  "file": "EigenvalueBounds.lean",
+  "line": 185,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) {w : EuclideanSpace ℝ (Fin m)} (hw : w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1) : ∑ j : Fin n, (isHermitian_iff_isSymm.mpr (isSymm_matrixCombo hA.isSymm w)).eigenvalues j ^ 4 ≤ ‖∑ i : Fin m, A i ^ 2‖"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.trace_pow_four_matrixCombo_le",
+  "kind": "theorem",
+  "file": "EigenvalueBounds.lean",
+  "line": 202,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) {w : EuclideanSpace ℝ (Fin m)} (hw : w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1) : (matrixCombo A w ^ 4).trace ≤ ‖∑ i : Fin m, A i ^ 2‖"
+ },
+ {
+  "name": "isEmpty_sphere_zero_fin_zero",
+  "kind": "lemma",
+  "file": "EigenvalueBounds.lean",
+  "line": 217,
+  "statement": ": IsEmpty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 0)) 1)"
+ },
+ {
+  "name": "integrable_sphere_of_continuous",
+  "kind": "lemma",
+  "file": "EigenvalueBounds.lean",
+  "line": 224,
+  "statement": "{m : ℕ} {f : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1 → ℝ} (hf : Continuous f) : Integrable f (TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m)))"
+ },
+ {
+  "name": "lipschitzWith_schattenNorm_four_matrixCombo",
+  "kind": "lemma",
+  "file": "EigenvalueBounds.lean",
+  "line": 231,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : LipschitzWith (Real.toNNReal (‖∑ i : Fin m, A i ^ 2‖ ^ (1 / 4 : ℝ))) (fun x : EuclideanSpace ℝ (Fin m) ↦ Matrix.schattenNorm 4 (matrixCombo A x))"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.integral_schattenNorm_four_matrixCombo_le",
+  "kind": "theorem",
+  "file": "EigenvalueBounds.lean",
+  "line": 244,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : ∫ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, Matrix.schattenNorm 4 (matrixCombo A w.1) ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m)) ≤ (3 / ((m : ℝ) + 2) * ‖∑ i : Fin m, A i ^ 2‖) ^ (1 / 4 : ℝ)"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.measureReal_schattenNorm_four_matrixCombo_ge_le",
+  "kind": "theorem",
+  "file": "EigenvalueBounds.lean",
+  "line": 283,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) {δ : ℝ} (hδ : 0 ≤ δ) : (TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m))).real {w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1 | (3 / ((m : ℝ) + 2) * ‖∑ i : Fin m, A i ^ 2‖) ^ (1 / 4 : ℝ) + δ ≤ Matrix.schattenNorm 4 (matrixCombo A w.1)} ≤ Real.exp (-δ ^ 2 * ((m : ℝ) - 1) / (2 * ‖∑ i : Fin m, A i ^ 2‖ ^ (1 / 2 : ℝ)))"
+ },
+ {
+  "name": "exists_isFrobeniusOrthonormal_eigenvalue_bounds_fin_three",
+  "kind": "theorem",
+  "file": "EigenvalueBounds.lean",
+  "line": 327,
+  "statement": ": ∃ A : Fin 3 → Matrix (Fin 3) (Fin 3) ℝ, IsFrobeniusOrthonormal A ∧ ‖∑ i : Fin 3, A i ^ 2‖ = 1 ∧ (∫ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ((matrixCombo A w.1 ^ 3).trace) ^ 2 ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin 3))) ≤ 24 / 7 ∧ (∫ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, (matrixCombo A w.1 ^ 4).trace ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin 3))) = 3 / 5 ∧ (TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin 3))).real {w : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 | (3 / 5 : ℝ) ^ (1 / 4 : ℝ) + 1 ≤ Matrix.schattenNorm 4 (matrixCombo A w.1)} ≤ Real.exp (-1) ∧ Real.exp (-1) < 1"
+ },
+ {
+  "name": "trace_transpose_mul_self_nonneg",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 74,
+  "statement": "{n : Type*} [Fintype n] (M : Matrix n n ℝ) : 0 ≤ (Mᵀ * M).trace"
+ },
+ {
+  "name": "trace_mul_self_nonneg_of_isSymm",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 81,
+  "statement": "{n : Type*} [Fintype n] {A : Matrix n n ℝ} (hA : A.IsSymm) : 0 ≤ (A * A).trace"
+ },
+ {
+  "name": "trace_pow_four_nonneg_of_isSymm",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 85,
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (hA : A.IsSymm) : 0 ≤ (A ^ 4).trace"
+ },
+ {
+  "name": "abs_rpow_four_eq_pow_four_of_isSymm",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 90,
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (hA : A.IsSymm) : (CFC.abs A) ^ (4 : ℝ) = A ^ 4"
+ },
+ {
+  "name": "schattenNorm_two_of_isSymm",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 100,
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (hA : A.IsSymm) : Matrix.schattenNorm 2 A = Real.sqrt (A * A).trace"
+ },
+ {
+  "name": "schattenNorm_four_eq_trace_rpow_of_isSymm",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 107,
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (hA : A.IsSymm) : Matrix.schattenNorm 4 A = ((A ^ 4).trace) ^ (1 / 4 : ℝ)"
+ },
+ {
+  "name": "schattenNorm_four_of_isSymm",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 114,
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (hA : A.IsSymm) : Matrix.schattenNorm 4 A = (∑ j : n, (isHermitian_iff_isSymm.mpr hA).eigenvalues j ^ 4) ^ (1 / 4 : ℝ)"
+ },
+ {
+  "name": "schattenNorm_four_pow_four_eq_trace_of_isSymm",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 123,
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (hA : A.IsSymm) : Matrix.schattenNorm 4 A ^ 4 = (A ^ 4).trace"
+ },
+ {
+  "name": "schattenNorm_four_pow_four_of_isSymm",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 131,
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (hA : A.IsSymm) : Matrix.schattenNorm 4 A ^ 4 = ∑ j : n, (isHermitian_iff_isSymm.mpr hA).eigenvalues j ^ 4"
+ },
+ {
+  "name": "abs_schattenNorm_four_sub_le",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 140,
+  "statement": "{m n : Type*} [Fintype m] [Fintype n] [DecidableEq n] (A B : Matrix m n ℝ) : |Matrix.schattenNorm 4 A - Matrix.schattenNorm 4 B| ≤ Matrix.schattenNorm 4 (A - B)"
+ },
+ {
+  "name": "sum_eigenvalues_pow_four_le_sq_opNorm_mul_trace",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 155,
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (hA : A.IsSymm) : ∑ j : n, (isHermitian_iff_isSymm.mpr hA).eigenvalues j ^ 4 ≤ ‖A‖ ^ 2 * (A * A).trace"
+ },
+ {
+  "name": "schattenNorm_four_le_opNorm_rpow_mul_hs_rpow",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 170,
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (hA : A.IsSymm) : Matrix.schattenNorm 4 A ≤ ‖A‖ ^ (1 / 2 : ℝ) * (Real.sqrt (A * A).trace) ^ (1 / 2 : ℝ)"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.sum_sq_trace_mul_le",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 188,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (B : Matrix (Fin n) (Fin n) ℝ) : ∑ i : Fin m, (A i * B).trace ^ 2 ≤ (Bᵀ * B).trace"
+ },
+ {
+  "name": "isEmpty_sphere_zero_fin_zero",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 221,
+  "statement": ": IsEmpty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 0)) 1)"
+ },
+ {
+  "name": "integrable_sphere_of_continuous",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 228,
+  "statement": "{m : ℕ} {f : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1 → ℝ} (hf : Continuous f) : Integrable f (TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m)))"
+ },
+ {
+  "name": "integral_sphere_sum_div",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 235,
+  "statement": "{m : ℕ} {ι : Type*} [Fintype ι] (f : ι → Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1 → ℝ) (g : ι → ℝ) (D : ℝ) (hf : ∀ i, Continuous (f i)) (hg : ∀ i, ∫ w, f i w ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m)) = g i / D) : (∫ w, (∑ i : ι, f i w) ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m))) = (∑ i : ι, g i) / D"
+ },
+ {
+  "name": "cubicTrace",
+  "kind": "def",
+  "file": "EigenvalueMoments.lean",
+  "line": 246,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (i j k : Fin m) : ℝ"
+ },
+ {
+  "name": "cubicTrace_cycle",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 249,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (i j k : Fin m) : cubicTrace A j k i = cubicTrace A i j k"
+ },
+ {
+  "name": "cubicTrace_rev",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 255,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ r, (A r).IsSymm) (i j k : Fin m) : cubicTrace A k j i = cubicTrace A i j k"
+ },
+ {
+  "name": "cubicTrace_swap_12",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 262,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ r, (A r).IsSymm) (i j k : Fin m) : cubicTrace A j i k = cubicTrace A i j k"
+ },
+ {
+  "name": "cubicTrace_swap_23",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 267,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ r, (A r).IsSymm) (i j k : Fin m) : cubicTrace A i k j = cubicTrace A i j k"
+ },
+ {
+  "name": "matrixCombo_mul_sum",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 272,
+  "statement": "{m n : ℕ} {κ : Type*} [Fintype κ] (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin m)) (c : κ → ℝ) (M : κ → Matrix (Fin n) (Fin n) ℝ) : matrixCombo A x * ∑ p : κ, c p • M p = ∑ q : Fin m × κ, (x q.1 * c q.2) • (A q.1 * M q.2)"
+ },
+ {
+  "name": "trace_cube_matrixCombo",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 282,
+  "statement": "{m n : ℕ} (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin m)) : (matrixCombo A x ^ 3).trace = ∑ i₁ : Fin m, ∑ i₂ : Fin m, ∑ i₃ : Fin m, cubicTrace A i₁ i₂ i₃ * (x i₁ * x i₂ * x i₃)"
+ },
+ {
+  "name": "sum_pairSum4_cubicTrace_diag",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 299,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ r, (A r).IsSymm) : ∑ i₃ : Fin m, ∑ i₄ : Fin m, ∑ i₅ : Fin m, ∑ i₆ : Fin m, (∑ i₁ : Fin m, cubicTrace A i₁ i₁ i₃) * cubicTrace A i₄ i₅ i₆ * pairSum4 i₃ i₄ i₅ i₆ = 3 * ∑ k : Fin m, (∑ i : Fin m, cubicTrace A i i k) ^ 2"
+ },
+ {
+  "name": "sum_pairSum4_cubicTrace_cross",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 342,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ r, (A r).IsSymm) : ∑ i₁ : Fin m, ∑ i₂ : Fin m, ∑ i₃ : Fin m, ∑ i₅ : Fin m, ∑ i₆ : Fin m, cubicTrace A i₁ i₂ i₃ * cubicTrace A i₁ i₅ i₆ * pairSum4 i₂ i₃ i₅ i₆ = (∑ k : Fin m, (∑ i : Fin m, cubicTrace A i i k) ^ 2) + 2 * ∑ i₁ : Fin m, ∑ i₂ : Fin m, ∑ i₃ : Fin m, cubicTrace A i₁ i₂ i₃ ^ 2"
+ },
+ {
+  "name": "sum_pairSum6_cubicTrace",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 381,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ r, (A r).IsSymm) : ∑ i₁ : Fin m, ∑ i₂ : Fin m, ∑ i₃ : Fin m, ∑ i₄ : Fin m, ∑ i₅ : Fin m, ∑ i₆ : Fin m, (cubicTrace A i₁ i₂ i₃ * cubicTrace A i₄ i₅ i₆) * pairSum6 i₁ i₂ i₃ i₄ i₅ i₆ = 9 * (∑ k : Fin m, (∑ i : Fin m, cubicTrace A i i k) ^ 2) + 6 * ∑ i₁ : Fin m, ∑ i₂ : Fin m, ∑ i₃ : Fin m, cubicTrace A i₁ i₂ i₃ ^ 2"
+ },
+ {
+  "name": "sum_sq_cubicTrace_diag_le",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 442,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : ∑ k : Fin m, (∑ i : Fin m, cubicTrace A i i k) ^ 2 ≤ ((∑ i : Fin m, A i ^ 2) * ∑ i : Fin m, A i ^ 2).trace"
+ },
+ {
+  "name": "sum_sq_cubicTrace_all_le",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 457,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : ∑ i₁ : Fin m, ∑ i₂ : Fin m, ∑ i₃ : Fin m, cubicTrace A i₁ i₂ i₃ ^ 2 ≤ ((∑ i : Fin m, A i ^ 2) * ∑ i : Fin m, A i ^ 2).trace"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.integral_sq_trace_cube_matrixCombo_le",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 481,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : ∫ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, ((matrixCombo A w.1 ^ 3).trace) ^ 2 ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m)) ≤ 120 / (((m : ℝ) + 2) * ((m : ℝ) + 4)) * ‖∑ i : Fin m, A i ^ 2‖"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.integral_sq_sum_eigenvalues_cube_le",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 545,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : ∫ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, (∑ j : Fin n, (isHermitian_iff_isSymm.mpr (isSymm_matrixCombo hA.isSymm w.1)).eigenvalues j ^ 3) ^ 2 ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m)) ≤ 120 / (((m : ℝ) + 2) * ((m : ℝ) + 4)) * ‖∑ i : Fin m, A i ^ 2‖"
+ },
+ {
+  "name": "trace_alternating_four_le_trace_sq_mul_sq",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 564,
+  "statement": "{n : ℕ} {X Y : Matrix (Fin n) (Fin n) ℝ} (hX : X.IsSymm) (hY : Y.IsSymm) : (X * Y * X * Y).trace ≤ (X ^ 2 * Y ^ 2).trace"
+ },
+ {
+  "name": "sum_pairSum4_quarticTrace_le",
+  "kind": "lemma",
+  "file": "EigenvalueMoments.lean",
+  "line": 586,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ r, (A r).IsSymm) : ∑ i₁ : Fin m, ∑ i₂ : Fin m, ∑ i₃ : Fin m, ∑ i₄ : Fin m, (A i₁ * A i₂ * A i₃ * A i₄).trace * pairSum4 i₁ i₂ i₃ i₄ ≤ 3 * ((∑ i : Fin m, A i ^ 2) * ∑ i : Fin m, A i ^ 2).trace"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.integral_trace_pow_four_matrixCombo_le",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 619,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : ∫ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, (matrixCombo A w.1 ^ 4).trace ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m)) ≤ 3 / ((m : ℝ) + 2) * ‖∑ i : Fin m, A i ^ 2‖"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.integral_sum_eigenvalues_pow_four_le",
+  "kind": "theorem",
+  "file": "EigenvalueMoments.lean",
+  "line": 680,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : ∫ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, (∑ j : Fin n, (isHermitian_iff_isSymm.mpr (isSymm_matrixCombo hA.isSymm w.1)).eigenvalues j ^ 4) ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m)) ≤ 3 / ((m : ℝ) + 2) * ‖∑ i : Fin m, A i ^ 2‖"
+ },
+ {
+  "name": "integrable_exp_neg_mul_norm_sq",
+  "kind": "theorem",
+  "file": "FourierCriterion.lean",
+  "line": 64,
+  "statement": "{d : ℕ} {c : ℝ} (hc : 0 < c) : Integrable (fun x : EuclideanSpace ℝ (Fin d) ↦ Real.exp (-c * ‖x‖ ^ 2)) volume"
+ },
+ {
+  "name": "norm_cexp_neg_I_sum",
+  "kind": "lemma",
+  "file": "FourierCriterion.lean",
+  "line": 73,
+  "statement": "{m : ℕ} (α : Fin m → ℝ) (t : EuclideanSpace ℝ (Fin m)) : ‖Complex.exp (-Complex.I * ∑ i : Fin m, (α i * t i : ℝ))‖ = 1"
+ },
+ {
+  "name": "shifted_charIntegral_eq_detInvSqrt",
+  "kind": "theorem",
+  "file": "FourierCriterion.lean",
+  "line": 79,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (α : Fin m → ℝ) (t : EuclideanSpace ℝ (Fin m)) : ((2 * Real.pi : ℝ) : ℂ) ^ (-(n : ℂ) / 2) * ∫ x : EuclideanSpace ℝ (Fin n), Complex.exp (Complex.I * ∑ i : Fin m, (t i : ℂ) * ((quadEval (Q i) x / 2 - α i : ℝ) : ℂ)) * ((Real.exp (-‖x‖ ^ 2 / 2) : ℝ) : ℂ) = detInvSqrt (matrixCombo Q t) * Complex.exp (-Complex.I * ∑ i : Fin m, (α i * t i : ℝ))"
+ },
+ {
+  "name": "fourier_gaussian_euclidean",
+  "kind": "lemma",
+  "file": "FourierCriterion.lean",
+  "line": 110,
+  "statement": "{m : ℕ} (u : Fin m → ℝ) {σ : ℝ} (hσ : 0 < σ) : ∫ t : EuclideanSpace ℝ (Fin m), Complex.exp (Complex.I * ∑ i : Fin m, (t i : ℂ) * (u i : ℂ)) * ((Real.exp (-‖t‖ ^ 2 / (2 * σ ^ 2)) : ℝ) : ℂ) = ((σ ^ m * (2 * Real.pi) ^ ((m : ℝ) / 2) : ℝ) : ℂ) * ((Real.exp (-(σ ^ 2 / 2) * ∑ i : Fin m, u i ^ 2) : ℝ) : ℂ)"
+ },
+ {
+  "name": "gaussian_quad_penalty_eq_fourier_integral",
+  "kind": "theorem",
+  "file": "FourierCriterion.lean",
+  "line": 140,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (α : Fin m → ℝ) {σ : ℝ} (hσ : 0 < σ) : (((2 * Real.pi) ^ (-(n : ℝ) / 2) * ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(σ ^ 2 / 2) * ∑ i : Fin m, (quadEval (Q i) x / 2 - α i) ^ 2) * Real.exp (-‖x‖ ^ 2 / 2) : ℝ) : ℂ) = ((σ ^ m * (2 * Real.pi) ^ ((m : ℝ) / 2) : ℝ) : ℂ)⁻¹ * ∫ t : EuclideanSpace ℝ (Fin m), detInvSqrt (matrixCombo Q t) * Complex.exp (-Complex.I * ∑ i : Fin m, (α i * t i : ℝ)) * ((Real.exp (-‖t‖ ^ 2 / (2 * σ ^ 2)) : ℝ) : ℂ)"
+ },
+ {
+  "name": "gaussian_quad_penalty_eq_re_fourier_integral",
+  "kind": "theorem",
+  "file": "FourierCriterion.lean",
+  "line": 207,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (α : Fin m → ℝ) {σ : ℝ} (hσ : 0 < σ) : (2 * Real.pi) ^ (-(n : ℝ) / 2) * ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(σ ^ 2 / 2) * ∑ i : Fin m, (quadEval (Q i) x / 2 - α i) ^ 2) * Real.exp (-‖x‖ ^ 2 / 2) = (σ ^ m * (2 * Real.pi) ^ ((m : ℝ) / 2))⁻¹ * (∫ t : EuclideanSpace ℝ (Fin m), detInvSqrt (matrixCombo Q t) * Complex.exp (-Complex.I * ∑ i : Fin m, (α i * t i : ℝ)) * ((Real.exp (-‖t‖ ^ 2 / (2 * σ ^ 2)) : ℝ) : ℂ)).re"
+ },
+ {
+  "name": "quadPenaltyIntegral",
+  "kind": "def",
+  "file": "FourierCriterion.lean",
+  "line": 224,
+  "statement": "{m n : ℕ} (Q : Fin m → Matrix (Fin n) (Fin n) ℝ) (α : Fin m → ℝ) (σ : ℝ) : ℝ"
+ },
+ {
+  "name": "quadPenaltyIntegral_def",
+  "kind": "theorem",
+  "file": "FourierCriterion.lean",
+  "line": 231,
+  "statement": "{m n : ℕ} (Q : Fin m → Matrix (Fin n) (Fin n) ℝ) (α : Fin m → ℝ) (σ : ℝ) : quadPenaltyIntegral Q α σ = ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(σ ^ 2 / 2) * ∑ i : Fin m, (quadEval (Q i) x / 2 - α i) ^ 2) * Real.exp (-‖x‖ ^ 2 / 2)"
+ },
+ {
+  "name": "scaled_gaussian_quad_penalty_eq",
+  "kind": "lemma",
+  "file": "FourierCriterion.lean",
+  "line": 239,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (α : Fin m → ℝ) {σ : ℝ} (hσ : 0 < σ) : ((σ ^ m * quadPenaltyIntegral Q α σ : ℝ) : ℂ) = (((2 * Real.pi) ^ (((n : ℝ) - (m : ℝ)) / 2) : ℝ) : ℂ) * ∫ t : EuclideanSpace ℝ (Fin m), detInvSqrt (matrixCombo Q t) * Complex.exp (-Complex.I * ∑ i : Fin m, (α i * t i : ℝ)) * ((Real.exp (-‖t‖ ^ 2 / (2 * σ ^ 2)) : ℝ) : ℂ)"
+ },
+ {
+  "name": "not_tendsto_zero_scaled_penalty",
+  "kind": "theorem",
+  "file": "FourierCriterion.lean",
+  "line": 270,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (α : Fin m → ℝ) (hInt : Integrable (fun t : EuclideanSpace ℝ (Fin m) ↦ ‖detInvSqrt (matrixCombo Q t)‖) volume) (hNe : ∫ t : EuclideanSpace ℝ (Fin m), detInvSqrt (matrixCombo Q t) * Complex.exp (-Complex.I * ∑ i : Fin m, (α i * t i : ℝ)) ≠ 0) : ¬ Tendsto (fun k : ℕ ↦ ((k : ℝ) + 1) ^ m * quadPenaltyIntegral Q α ((k : ℝ) + 1)) atTop (𝓝 0)"
+ },
+ {
+  "name": "integrable_norm_detInvSqrt_matrixCombo_iff",
+  "kind": "theorem",
+  "file": "FourierCriterion.lean",
+  "line": 327,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) : Integrable (fun t : EuclideanSpace ℝ (Fin m) ↦ ‖detInvSqrt (matrixCombo Q t)‖) volume ↔ Integrable (fun t : EuclideanSpace ℝ (Fin m) ↦ detInvSqrt (matrixCombo Q t)) volume"
+ },
+ {
+  "name": "gaussian_quad_penalty_integrable",
+  "kind": "theorem",
+  "file": "FourierCriterion.lean",
+  "line": 335,
+  "statement": "{m n : ℕ} (Q : Fin m → Matrix (Fin n) (Fin n) ℝ) (α : Fin m → ℝ) (σ : ℝ) {a : ℝ} (ha : 0 < a) : Integrable (fun x : EuclideanSpace ℝ (Fin n) ↦ Real.exp (-(σ ^ 2 / 2) * ∑ i : Fin m, (quadEval (Q i) x / 2 - α i) ^ 2) * Real.exp (-‖x‖ ^ 2 / a)) volume"
+ },
+ {
+  "name": "tail_quad_penalty_le",
+  "kind": "lemma",
+  "file": "FourierCriterion.lean",
+  "line": 352,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (α : Fin m → ℝ) (hInt : Integrable (fun t : EuclideanSpace ℝ (Fin m) ↦ ‖detInvSqrt (matrixCombo Q t)‖) volume) {ρ σ : ℝ} (hρ : 0 ≤ ρ) (hσ : 0 < σ) : σ ^ m * ∫ x in (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) ρ)ᶜ, Real.exp (-(σ ^ 2 / 2) * ∑ i : Fin m, (quadEval (Q i) x / 2 - α i) ^ 2) * Real.exp (-‖x‖ ^ 2 / 2) ≤ Real.exp (-ρ ^ 2 / 4) * (Real.sqrt 2 ^ n * (2 : ℝ)⁻¹ ^ m * ((2 * Real.pi) ^ (((n : ℝ) - (m : ℝ)) / 2) * ∫ t : EuclideanSpace ℝ (Fin m), ‖detInvSqrt (matrixCombo Q t)‖))"
+ },
+ {
+  "name": "exists_half_quadEval_eq_of_fourier_integral_ne_zero",
+  "kind": "theorem",
+  "file": "FourierCriterion.lean",
+  "line": 424,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (α : Fin m → ℝ) (hInt : Integrable (fun t : EuclideanSpace ℝ (Fin m) ↦ ‖detInvSqrt (matrixCombo Q t)‖) volume) (hNe : ∫ t : EuclideanSpace ℝ (Fin m), detInvSqrt (matrixCombo Q t) * Complex.exp (-Complex.I * ∑ i : Fin m, (α i * t i : ℝ)) ≠ 0) : ∃ x : EuclideanSpace ℝ (Fin n), ∀ i, quadEval (Q i) x / 2 = α i"
+ },
+ {
+  "name": "hasQuadSolution_of_fourier_integral_ne_zero",
+  "kind": "theorem",
+  "file": "FourierCriterion.lean",
+  "line": 509,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (β : Fin m → ℝ) (hInt : Integrable (fun t : EuclideanSpace ℝ (Fin m) ↦ ‖detInvSqrt (matrixCombo Q t)‖) volume) (hNe : ∫ t : EuclideanSpace ℝ (Fin m), detInvSqrt (matrixCombo Q t) * Complex.exp (-Complex.I * ∑ i : Fin m, (β i / 2 * t i : ℝ)) ≠ 0) : HasQuadSolution Q β"
+ },
+ {
+  "name": "not_integrable_of_inv_pow_le",
+  "kind": "lemma",
+  "file": "HomogeneousCriterion.lean",
+  "line": 67,
+  "statement": "{m : ℕ} (hm : 1 ≤ m) {f : EuclideanSpace ℝ (Fin m) → ℝ} {a : ℝ} (ha : 0 < a) (hge : ∀ t, 1 ≤ ‖t‖ → a * (‖t‖ ^ m)⁻¹ ≤ f t) : ¬ Integrable f volume"
+ },
+ {
+  "name": "two_mul_lt_of_integrable_norm_detInvSqrt",
+  "kind": "theorem",
+  "file": "HomogeneousCriterion.lean",
+  "line": 134,
+  "statement": "{m n : ℕ} (hm : 1 ≤ m) {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (hInt : Integrable (fun t : EuclideanSpace ℝ (Fin m) ↦ ‖detInvSqrt (matrixCombo Q t)‖) volume) : 2 * m < n"
+ },
+ {
+  "name": "integrable_exp_neg_mul_norm_pow_four",
+  "kind": "lemma",
+  "file": "HomogeneousCriterion.lean",
+  "line": 193,
+  "statement": "{n : ℕ} {c : ℝ} (hc : 0 < c) : Integrable (fun y : EuclideanSpace ℝ (Fin n) ↦ Real.exp (-c * ‖y‖ ^ 4)) volume"
+ },
+ {
+  "name": "hasNonzeroQuadSolution_of_fourier_integral_ne_zero",
+  "kind": "theorem",
+  "file": "HomogeneousCriterion.lean",
+  "line": 201,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (hmn : m < n) (hInt : Integrable (fun t : EuclideanSpace ℝ (Fin m) ↦ ‖detInvSqrt (matrixCombo Q t)‖) volume) (hNe : ∫ t : EuclideanSpace ℝ (Fin m), detInvSqrt (matrixCombo Q t) ≠ 0) : HasNonzeroQuadSolution Q"
+ },
+ {
+  "name": "exists_ne_zero_half_quadEval_eq_zero_of_fourier_integral_ne_zero",
+  "kind": "theorem",
+  "file": "HomogeneousCriterion.lean",
+  "line": 304,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (hmn : m < n) (hInt : Integrable (fun t : EuclideanSpace ℝ (Fin m) ↦ ‖detInvSqrt (matrixCombo Q t)‖) volume) (hNe : ∫ t : EuclideanSpace ℝ (Fin m), detInvSqrt (matrixCombo Q t) ≠ 0) : ∃ x : EuclideanSpace ℝ (Fin n), x ≠ 0 ∧ ∀ i, quadEval (Q i) x / 2 = 0"
+ },
+ {
+  "name": "eig_smul_diagonal",
+  "kind": "lemma",
+  "file": "HomogeneousCriterion.lean",
+  "line": 322,
+  "statement": "{n : ℕ} (d : Fin n → ℝ) (τ : ℝ) (j : Fin n) : (τ • diagonal d).toEuclideanLin (EuclideanSpace.basisFun (Fin n) ℝ j) = (τ * d j) • EuclideanSpace.basisFun (Fin n) ℝ j"
+ },
+ {
+  "name": "detInvSqrt_smul_diagonal",
+  "kind": "lemma",
+  "file": "HomogeneousCriterion.lean",
+  "line": 330,
+  "statement": "{n : ℕ} (d : Fin n → ℝ) (τ : ℝ) : detInvSqrt (τ • diagonal d) = ∏ j : Fin n, ((1 : ℂ) - Complex.I * ((τ * d j : ℝ) : ℂ)) ^ (-(1 / 2 : ℂ))"
+ },
+ {
+  "name": "norm_detInvSqrt_smul_diagonal",
+  "kind": "lemma",
+  "file": "HomogeneousCriterion.lean",
+  "line": 336,
+  "statement": "{n : ℕ} (d : Fin n → ℝ) (τ : ℝ) : ‖detInvSqrt (τ • diagonal d)‖ = ∏ j : Fin n, (1 + (τ * d j) ^ 2) ^ (-(1 / 4 : ℝ))"
+ },
+ {
+  "name": "exists_fourier_criterion_witness_fin_three",
+  "kind": "theorem",
+  "file": "HomogeneousCriterion.lean",
+  "line": 341,
+  "statement": ": ∃ Q : Fin 1 → Matrix (Fin 3) (Fin 3) ℝ, (∀ i, (Q i).IsSymm) ∧ (∀ i, (Q i).trace = 0) ∧ Integrable (fun t : EuclideanSpace ℝ (Fin 1) ↦ ‖detInvSqrt (matrixCombo Q t)‖) volume ∧ ∫ t : EuclideanSpace ℝ (Fin 1), detInvSqrt (matrixCombo Q t) ≠ 0 ∧ HasQuadSolution Q 0 ∧ HasNonzeroQuadSolution Q"
+ },
+ {
+  "name": "not_integrable_norm_detInvSqrt_diag_one_neg_one_zero",
+  "kind": "theorem",
+  "file": "HomogeneousCriterion.lean",
+  "line": 439,
+  "statement": ": ¬ Integrable (fun t : EuclideanSpace ℝ (Fin 1) ↦ ‖detInvSqrt (matrixCombo (fun _ : Fin 1 ↦ diagonal ![1, -1, 0]) t)‖) volume"
+ },
+ {
+  "name": "trace_pow_eq_sum_eigenvalues_pow_of_isSymm",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 76,
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (hA : A.IsSymm) (k : ℕ) : (A ^ k).trace = ∑ j : n, (isHermitian_iff_isSymm.mpr hA).eigenvalues j ^ k"
+ },
+ {
+  "name": "abs_eigenvalues_le_opNorm_of_isHermitian",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 83,
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (hA : A.IsHermitian) (j : n) : |hA.eigenvalues j| ≤ ‖A‖"
+ },
+ {
+  "name": "norm_detInvSqrt_smul_eq_exp_sum_log",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 97,
+  "statement": "{n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian) (τ : ℝ) : ‖detInvSqrt (τ • A)‖ = Real.exp (-(1 / 4 : ℝ) * ∑ j : Fin n, Real.log (1 + hA.eigenvalues j ^ 2 * τ ^ 2))"
+ },
+ {
+  "name": "continuous_detInvSqrt_smul",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 113,
+  "statement": "{n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) : Continuous fun τ : ℝ ↦ detInvSqrt (τ • A)"
+ },
+ {
+  "name": "norm_detInvSqrt_smul_le_rpow",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 117,
+  "statement": "{m n : ℕ} (hm : 1 ≤ m) {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) (hHS : (A * A).trace = 1) (hOp : ‖A‖ ≤ 1 / (10 * Real.sqrt (m : ℝ))) (τ : ℝ) : ‖detInvSqrt (τ • A)‖ ≤ (1 + τ ^ 2 / (100 * (m : ℝ))) ^ ((1 - 100 * (m : ℝ)) / 4)"
+ },
+ {
+  "name": "hasDerivAt_neg_inv_mul_one_add_sq_rpow",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 158,
+  "statement": "{q : ℝ} (hq : 1 < q) (s : ℝ) : HasDerivAt (fun u : ℝ ↦ -(1 / (q - 1)) * (1 + u ^ 2) ^ (1 - q)) ((1 + s ^ 2) ^ (-q) * (2 * s)) s"
+ },
+ {
+  "name": "tendsto_neg_inv_mul_one_add_sq_rpow_atTop",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 168,
+  "statement": "{q : ℝ} (hq : 1 < q) : Tendsto (fun u : ℝ ↦ -(1 / (q - 1)) * (1 + u ^ 2) ^ (1 - q)) atTop (𝓝 0)"
+ },
+ {
+  "name": "pow_sub_one_mul_rpow_le_deriv_majorant",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 175,
+  "statement": "{m : ℕ} (hm : 1 ≤ m) {s : ℝ} (hs : 1 / 2 ≤ s) : s ^ (m - 1) * (1 + s ^ 2) ^ ((1 - 100 * (m : ℝ)) / 4) ≤ (1 + s ^ 2) ^ (-((98 * (m : ℝ) + 1) / 4)) * (2 * s)"
+ },
+ {
+  "name": "integrableOn_pow_mul_rpow_Ioi_half",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 191,
+  "statement": "{m : ℕ} (hm : 1 ≤ m) : IntegrableOn (fun s : ℝ ↦ s ^ (m - 1) * (1 + s ^ 2) ^ ((1 - 100 * (m : ℝ)) / 4)) (Ioi (1 / 2 : ℝ)) volume"
+ },
+ {
+  "name": "majorant_comp_ten_mul_sqrt",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 209,
+  "statement": "{m : ℕ} (hm : 1 ≤ m) (s : ℝ) : ((10 * Real.sqrt (m : ℝ)) * s) ^ (m - 1) * (1 + ((10 * Real.sqrt (m : ℝ)) * s) ^ 2 / (100 * (m : ℝ))) ^ ((1 - 100 * (m : ℝ)) / 4) = (10 * Real.sqrt (m : ℝ)) ^ (m - 1) * (s ^ (m - 1) * (1 + s ^ 2) ^ ((1 - 100 * (m : ℝ)) / 4))"
+ },
+ {
+  "name": "integrableOn_pow_mul_rpow_Ioi_tail",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 219,
+  "statement": "{m : ℕ} (hm : 1 ≤ m) : IntegrableOn (fun τ : ℝ ↦ τ ^ (m - 1) * (1 + τ ^ 2 / (100 * (m : ℝ))) ^ ((1 - 100 * (m : ℝ)) / 4)) (Ioi (5 * Real.sqrt (m : ℝ))) volume"
+ },
+ {
+  "name": "integrableOn_pow_mul_rpow_Ioi_zero",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 229,
+  "statement": "{m : ℕ} (hm : 1 ≤ m) : IntegrableOn (fun τ : ℝ ↦ τ ^ (m - 1) * (1 + τ ^ 2 / (100 * (m : ℝ))) ^ ((1 - 100 * (m : ℝ)) / 4)) (Ioi (0 : ℝ)) volume"
+ },
+ {
+  "name": "integrableOn_pow_mul_norm_detInvSqrt_Ioi_zero",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 244,
+  "statement": "{m n : ℕ} (hm : 1 ≤ m) {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) (hHS : (A * A).trace = 1) (hOp : ‖A‖ ≤ 1 / (10 * Real.sqrt (m : ℝ))) : IntegrableOn (fun τ : ℝ ↦ τ ^ (m - 1) * ‖detInvSqrt (τ • A)‖) (Ioi (0 : ℝ)) volume"
+ },
+ {
+  "name": "integrableOn_pow_mul_norm_detInvSqrt_Ioi_tail",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 259,
+  "statement": "{m n : ℕ} (hm : 1 ≤ m) {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) (hHS : (A * A).trace = 1) (hOp : ‖A‖ ≤ 1 / (10 * Real.sqrt (m : ℝ))) : IntegrableOn (fun τ : ℝ ↦ τ ^ (m - 1) * ‖detInvSqrt (τ • A)‖) (Ioi (5 * Real.sqrt (m : ℝ))) volume"
+ },
+ {
+  "name": "integrableOn_pow_mul_detInvSqrt_mul_cexp_Ioi_zero",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 269,
+  "statement": "{m n : ℕ} (hm : 1 ≤ m) {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) (hHS : (A * A).trace = 1) (hOp : ‖A‖ ≤ 1 / (10 * Real.sqrt (m : ℝ))) : IntegrableOn (fun τ : ℝ ↦ ((τ : ℂ) ^ (m - 1)) * detInvSqrt (τ • A) * Complex.exp (-Complex.I * (τ : ℂ) * (A.trace : ℂ) / 2)) (Ioi (0 : ℝ)) volume"
+ },
+ {
+  "name": "tail_prefactor_lt",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 291,
+  "statement": "{m : ℕ} (hm : 2 ≤ m) : (4 / (98 * (m : ℝ) - 3)) * (4 / 5 : ℝ) ^ (-(3 / 4 : ℝ)) < 1 / (20 * (m : ℝ))"
+ },
+ {
+  "name": "ten_mul_four_fifths_rpow_lt_exp_neg_three",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 302,
+  "statement": ": 10 * (4 / 5 : ℝ) ^ (49 / 2 : ℝ) < Real.exp (-3)"
+ },
+ {
+  "name": "integral_Ioi_pow_mul_norm_detInvSqrt_lt",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 319,
+  "statement": "{m n : ℕ} (hm : 2 ≤ m) {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) (hHS : (A * A).trace = 1) (hOp : ‖A‖ ≤ 1 / (10 * Real.sqrt (m : ℝ))) : ∫ τ in Ioi (5 * Real.sqrt (m : ℝ)), τ ^ (m - 1) * ‖detInvSqrt (τ • A)‖ < (1 / (20 * (m : ℝ))) * (m : ℝ) ^ ((m : ℝ) / 2) * Real.exp (-3 * (m : ℝ))"
+ },
+ {
+  "name": "sub_half_sq_le_log_one_add",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 387,
+  "statement": "{u : ℝ} (hu : 0 ≤ u) : u - u ^ 2 / 2 ≤ Real.log (1 + u)"
+ },
+ {
+  "name": "exp_neg_sq_div_four_le_norm_detInvSqrt_smul",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 403,
+  "statement": "{n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) (hHS : (A * A).trace = 1) (τ : ℝ) : Real.exp (-τ ^ 2 / 4) ≤ ‖detInvSqrt (τ • A)‖"
+ },
+ {
+  "name": "norm_detInvSqrt_smul_le_exp_fourth_moment",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 417,
+  "statement": "{n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) (hHS : (A * A).trace = 1) (τ : ℝ) : ‖detInvSqrt (τ • A)‖ ≤ Real.exp (-τ ^ 2 / 4 + (τ ^ 4 / 8) * ∑ j : Fin n, (isHermitian_iff_isSymm.mpr hA).eigenvalues j ^ 4)"
+ },
+ {
+  "name": "integral_Ioc_pow_mul_norm_detInvSqrt_le",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 436,
+  "statement": "{m n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) (hHS : (A * A).trace = 1) : ∫ τ in Ioc (0 : ℝ) (5 * Real.sqrt (m : ℝ)), τ ^ (m - 1) * ‖detInvSqrt (τ • A)‖ ≤ Real.exp ((625 * (m : ℝ) ^ 2 / 8) * ∑ j : Fin n, (isHermitian_iff_isSymm.mpr hA).eigenvalues j ^ 4) * ∫ τ in Ioc (0 : ℝ) (5 * Real.sqrt (m : ℝ)), τ ^ (m - 1) * Real.exp (-τ ^ 2 / 4)"
+ },
+ {
+  "name": "one_sub_I_mul_cpow_neg_half_mul_cexp",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 466,
+  "statement": "(x : ℝ) : ((1 : ℂ) - Complex.I * (x : ℂ)) ^ (-(1 / 2 : ℂ)) * Complex.exp (-Complex.I * (x : ℂ) / 2) = Complex.exp (((-(1 / 4 : ℝ) * Real.log (1 + x ^ 2) : ℝ) : ℂ) + (((Real.arctan x - x) / 2 : ℝ) : ℂ) * Complex.I)"
+ },
+ {
+  "name": "re_detInvSqrt_smul_mul_cexp_eq",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 487,
+  "statement": "{n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian) (τ : ℝ) : (detInvSqrt (τ • A) * Complex.exp (-Complex.I * (τ : ℂ) * (A.trace : ℂ) / 2)).re = ‖detInvSqrt (τ • A)‖ * Real.cos (∑ j : Fin n, (Real.arctan (τ * hA.eigenvalues j) - τ * hA.eigenvalues j) / 2)"
+ },
+ {
+  "name": "abs_arctan_sub_div_two_add_cube_div_six_le",
+  "kind": "lemma",
+  "file": "IntegralBounds.lean",
+  "line": 514,
+  "statement": "{x : ℝ} (hx : |x| ≤ 1 / 2) : |(Real.arctan x - x) / 2 + x ^ 3 / 6| ≤ x ^ 4 / 20"
+ },
+ {
+  "name": "half_mul_exp_le_re_detInvSqrt_smul_mul_cexp",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 546,
+  "statement": "{m n : ℕ} (hm : 1 ≤ m) {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) (hHS : (A * A).trace = 1) (hOp : ‖A‖ ≤ 1 / (10 * Real.sqrt (m : ℝ))) (h3 : |∑ j : Fin n, (isHermitian_iff_isSymm.mpr hA).eigenvalues j ^ 3| ≤ 1 / (25 * (m : ℝ) ^ (3 / 2 : ℝ))) (h4 : ∑ j : Fin n, (isHermitian_iff_isSymm.mpr hA).eigenvalues j ^ 4 ≤ 1 / (625 * (m : ℝ) ^ 2)) {τ : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 5 * Real.sqrt (m : ℝ)) : (1 / 2 : ℝ) * Real.exp (-τ ^ 2 / 4) ≤ (detInvSqrt (τ • A) * Complex.exp (-Complex.I * (τ : ℂ) * (A.trace : ℂ) / 2)).re"
+ },
+ {
+  "name": "half_mul_integral_Ioc_le_re_integral_detInvSqrt",
+  "kind": "theorem",
+  "file": "IntegralBounds.lean",
+  "line": 615,
+  "statement": "{m n : ℕ} (hm : 1 ≤ m) {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) (hHS : (A * A).trace = 1) (hOp : ‖A‖ ≤ 1 / (10 * Real.sqrt (m : ℝ))) (h3 : |∑ j : Fin n, (isHermitian_iff_isSymm.mpr hA).eigenvalues j ^ 3| ≤ 1 / (25 * (m : ℝ) ^ (3 / 2 : ℝ))) (h4 : ∑ j : Fin n, (isHermitian_iff_isSymm.mpr hA).eigenvalues j ^ 4 ≤ 1 / (625 * (m : ℝ) ^ 2)) : (1 / 2 : ℝ) * (∫ τ in Ioc (0 : ℝ) (5 * Real.sqrt (m : ℝ)), τ ^ (m - 1) * Real.exp (-τ ^ 2 / 4)) ≤ (∫ τ in Ioc (0 : ℝ) (5 * Real.sqrt (m : ℝ)), ((τ : ℂ) ^ (m - 1)) * detInvSqrt (τ • A) * Complex.exp (-Complex.I * (τ : ℂ) * (A.trace : ℂ) / 2)).re"
+ },
+ {
+  "name": "Sphere",
+  "kind": "abbrev",
+  "file": "MainResults.lean",
+  "line": 53,
+  "statement": "(m : ℕ) : Type"
+ },
+ {
+  "name": "sphereMeas",
+  "kind": "abbrev",
+  "file": "MainResults.lean",
+  "line": 55,
+  "statement": "(m : ℕ) : Measure (Sphere m)"
+ },
+ {
+  "name": "iocCut",
+  "kind": "abbrev",
+  "file": "MainResults.lean",
+  "line": 57,
+  "statement": "(m : ℕ) : Set ℝ"
+ },
+ {
+  "name": "polarKer",
+  "kind": "abbrev",
+  "file": "MainResults.lean",
+  "line": 58,
+  "statement": "(m : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) (τ : ℝ) : ℂ"
+ },
+ {
+  "name": "radNormKer",
+  "kind": "abbrev",
+  "file": "MainResults.lean",
+  "line": 61,
+  "statement": "(m : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) (τ : ℝ) : ℝ"
+ },
+ {
+  "name": "benchIoc",
+  "kind": "abbrev",
+  "file": "MainResults.lean",
+  "line": 63,
+  "statement": "(m : ℕ) : ℝ"
+ },
+ {
+  "name": "norm_sum_sq_pos",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 65,
+  "statement": "(hm : 1 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : 0 < ‖∑ i : Fin m, A i ^ 2‖"
+ },
+ {
+  "name": "opNorm_matrixCombo_le_one_div_ten_sqrt",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 71,
+  "statement": "(hm : 1 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) {w : EuclideanSpace ℝ (Fin m)} (hw : w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1) : ‖matrixCombo A w‖ ≤ 1 / (10 * Real.sqrt (m : ℝ))"
+ },
+ {
+  "name": "continuous_trace_pow_matrixCombo_sphere",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 78,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) (k : ℕ) : Continuous fun w : Sphere m ↦ (matrixCombo A w.1 ^ k).trace"
+ },
+ {
+  "name": "continuous_schattenNorm_four_sphere",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 83,
+  "statement": "{A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : Continuous fun w : Sphere m ↦ Matrix.schattenNorm 4 (matrixCombo A w.1)"
+ },
+ {
+  "name": "integrable_sphere_of_continuous",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 91,
+  "statement": "{G : Type*} [NormedAddCommGroup G] {f : Sphere m → G} (hf : Continuous f) : Integrable f (sphereMeas m)"
+ },
+ {
+  "name": "benchmark_Ioc_pos",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 95,
+  "statement": "(hm : 3 ≤ m) : 0 < benchIoc m"
+ },
+ {
+  "name": "norm_polarKer",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 100,
+  "statement": "(M : Matrix (Fin n) (Fin n) ℝ) {τ : ℝ} (hτ : 0 ≤ τ) : ‖polarKer m M τ‖ = radNormKer m M τ"
+ },
+ {
+  "name": "sphere_markov_sub_le",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 108,
+  "statement": "{s : Set (Sphere m)} {f : Sphere m → ℝ} (hf_cont : Continuous f) (hf_nn : ∀ w, 0 ≤ f w) {ε B : ℝ} (hε : 0 < ε) (hsub : s ⊆ {w | ε ≤ f w}) (hint : ∫ w, f w ∂sphereMeas m ≤ ε * B) : (sphereMeas m).real s ≤ B"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.measureReal_abs_trace_cube_gt_le",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 115,
+  "statement": "(hm : 3 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : (TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m))).real {w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1 | 1 / (25 * (m : ℝ) ^ (3 / 2 : ℝ)) < |(matrixCombo A w.1 ^ 3).trace|} ≤ 3 / 40"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.measureReal_abs_sum_eigenvalues_cube_gt_le",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 139,
+  "statement": "(hm : 3 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : (TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m))).real {w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1 | 1 / (25 * (m : ℝ) ^ (3 / 2 : ℝ)) < |∑ j : Fin n, (isHermitian_iff_isSymm.mpr (isSymm_matrixCombo hA.isSymm w.1)).eigenvalues j ^ 3|} ≤ 3 / 40"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.measureReal_trace_pow_four_gt_le",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 151,
+  "statement": "(hm : 3 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : (TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m))).real {w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1 | 1 / (625 * (m : ℝ) ^ 2) < (matrixCombo A w.1 ^ 4).trace} ≤ 3 / 1600"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.measureReal_sum_eigenvalues_pow_four_gt_le",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 171,
+  "statement": "(hm : 3 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : (TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m))).real {w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1 | 1 / (625 * (m : ℝ) ^ 2) < ∑ j : Fin n, (isHermitian_iff_isSymm.mpr (isSymm_matrixCombo hA.isSymm w.1)).eigenvalues j ^ 4} ≤ 3 / 1600"
+ },
+ {
+  "name": "sphereOmega0",
+  "kind": "def",
+  "file": "MainResults.lean",
+  "line": 183,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1)"
+ },
+ {
+  "name": "sphereOmega0_def",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 189,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) : sphereOmega0 A = {w | |(matrixCombo A w.1 ^ 3).trace| ≤ 1 / (25 * (m : ℝ) ^ (3 / 2 : ℝ)) ∧ (matrixCombo A w.1 ^ 4).trace ≤ 1 / (625 * (m : ℝ) ^ 2)}"
+ },
+ {
+  "name": "mem_sphereOmega0_iff",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 193,
+  "statement": "{A : Fin m → Matrix (Fin n) (Fin n) ℝ} {w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1} : w ∈ sphereOmega0 A ↔ |(matrixCombo A w.1 ^ 3).trace| ≤ 1 / (25 * (m : ℝ) ^ (3 / 2 : ℝ)) ∧ (matrixCombo A w.1 ^ 4).trace ≤ 1 / (625 * (m : ℝ) ^ 2)"
+ },
+ {
+  "name": "sphereOmega1",
+  "kind": "def",
+  "file": "MainResults.lean",
+  "line": 198,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1)"
+ },
+ {
+  "name": "sphereOmega1_def",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 204,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) : sphereOmega1 A = {w | 1 / (25 * (m : ℝ) ^ (3 / 2 : ℝ)) < |(matrixCombo A w.1 ^ 3).trace| ∧ (matrixCombo A w.1 ^ 4).trace ≤ 1 / (625 * (m : ℝ) ^ 2)}"
+ },
+ {
+  "name": "mem_sphereOmega1_iff",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 208,
+  "statement": "{A : Fin m → Matrix (Fin n) (Fin n) ℝ} {w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1} : w ∈ sphereOmega1 A ↔ 1 / (25 * (m : ℝ) ^ (3 / 2 : ℝ)) < |(matrixCombo A w.1 ^ 3).trace| ∧ (matrixCombo A w.1 ^ 4).trace ≤ 1 / (625 * (m : ℝ) ^ 2)"
+ },
+ {
+  "name": "sphereOmega2",
+  "kind": "def",
+  "file": "MainResults.lean",
+  "line": 213,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1)"
+ },
+ {
+  "name": "sphereOmega2_def",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 218,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) : sphereOmega2 A = {w | 1 / (625 * (m : ℝ) ^ 2) < (matrixCombo A w.1 ^ 4).trace}"
+ },
+ {
+  "name": "mem_sphereOmega2_iff",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 221,
+  "statement": "{A : Fin m → Matrix (Fin n) (Fin n) ℝ} {w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1} : w ∈ sphereOmega2 A ↔ 1 / (625 * (m : ℝ) ^ 2) < (matrixCombo A w.1 ^ 4).trace"
+ },
+ {
+  "name": "measurableSet_sphereOmega0",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 225,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) : MeasurableSet (sphereOmega0 A)"
+ },
+ {
+  "name": "measurableSet_sphereOmega1",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 231,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) : MeasurableSet (sphereOmega1 A)"
+ },
+ {
+  "name": "measurableSet_sphereOmega2",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 236,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) : MeasurableSet (sphereOmega2 A)"
+ },
+ {
+  "name": "disjoint_sphereOmega01",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 239,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) : Disjoint (sphereOmega0 A) (sphereOmega1 A)"
+ },
+ {
+  "name": "disjoint_sphereOmega01_2",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 242,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) : Disjoint (sphereOmega0 A ∪ sphereOmega1 A) (sphereOmega2 A)"
+ },
+ {
+  "name": "sphereOmega0_union_sphereOmega1_union_sphereOmega2",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 246,
+  "statement": "(A : Fin m → Matrix (Fin n) (Fin n) ℝ) : sphereOmega0 A ∪ sphereOmega1 A ∪ sphereOmega2 A = Set.univ"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.seven_eighths_le_measureReal_sphereOmega0",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 257,
+  "statement": "(hm : 3 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : 7 / 8 ≤ (TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m))).real (sphereOmega0 A)"
+ },
+ {
+  "name": "continuous_sphere_integral_of_bound",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 277,
+  "statement": "{G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] (hm : 1 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) {s : Set ℝ} (hs_meas : MeasurableSet s) (hs : s ⊆ Set.Ioi (0 : ℝ)) {F : Sphere m → ℝ → G} (hF_cont : Continuous (Function.uncurry F)) (hF_norm : ∀ w, ∀ τ : ℝ, 0 ≤ τ → ‖F w τ‖ ≤ radNormKer m (matrixCombo A w.1) τ) : Continuous fun w ↦ ∫ τ in s, F w τ"
+ },
+ {
+  "name": "continuous_detInvSqrt_smul_sphere",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 298,
+  "statement": "{A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : Continuous fun p : Sphere m × ℝ ↦ detInvSqrt (p.2 • matrixCombo A p.1.1)"
+ },
+ {
+  "name": "continuous_radial_fourier_integral_on",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 305,
+  "statement": "(hm : 1 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) (s : Set ℝ) (hs_meas : MeasurableSet s) (hs : s ⊆ Set.Ioi (0 : ℝ)) : Continuous fun w : Sphere m ↦ ∫ τ in s, polarKer m (matrixCombo A w.1) τ"
+ },
+ {
+  "name": "continuous_radial_norm_Ioc",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 318,
+  "statement": "(hm : 1 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : Continuous fun w : Sphere m ↦ ∫ τ in iocCut m, radNormKer m (matrixCombo A w.1) τ"
+ },
+ {
+  "name": "setIntegral_radNorm_Ioc_le",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 326,
+  "statement": "(hm : 3 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) {Ω : Set (Sphere m)} (hΩ : MeasurableSet Ω) {c : ℝ} (hc : ∀ w ∈ Ω, (matrixCombo A w.1 ^ 4).trace ≤ c / (625 * (m : ℝ) ^ 2)) : ∫ w in Ω, (∫ τ in iocCut m, radNormKer m (matrixCombo A w.1) τ) ∂sphereMeas m ≤ (sphereMeas m).real Ω * (Real.exp (c / 8) * benchIoc m)"
+ },
+ {
+  "name": "setIntegral_biUnion_le_sum",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 345,
+  "statement": "{f : Sphere m → ℝ} (hf : Integrable f (sphereMeas m)) (hf_nn : ∀ w, 0 ≤ f w) (t : Finset ℕ) {s : ℕ → Set (Sphere m)} (hs : ∀ k ∈ t, MeasurableSet (s k)) : ∫ w in ⋃ k ∈ t, s k, f w ∂sphereMeas m ≤ ∑ k ∈ t, ∫ w in s k, f w ∂sphereMeas m"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.re_setIntegral_sphereOmega0_Ioc_ge",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 362,
+  "statement": "(hm : 3 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : (7 / 16 : ℝ) * (∫ τ in Set.Ioc (0 : ℝ) (5 * Real.sqrt (m : ℝ)), τ ^ (m - 1) * Real.exp (-τ ^ 2 / 4)) ≤ (∫ w in sphereOmega0 A, (∫ τ in Set.Ioc (0 : ℝ) (5 * Real.sqrt (m : ℝ)), ((τ : ℂ) ^ (m - 1)) * detInvSqrt (τ • matrixCombo A w.1) * Complex.exp (-Complex.I * (τ : ℂ) * ((matrixCombo A w.1).trace : ℂ) / 2)) ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m))).re"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.setIntegral_sphereOmega1_Ioc_norm_lt",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 395,
+  "statement": "(hm : 3 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : ∫ w in sphereOmega1 A, (∫ τ in Set.Ioc (0 : ℝ) (5 * Real.sqrt (m : ℝ)), τ ^ (m - 1) * ‖detInvSqrt (τ • matrixCombo A w.1)‖) ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m)) < (1 / 10 : ℝ) * ∫ τ in Set.Ioc (0 : ℝ) (5 * Real.sqrt (m : ℝ)), τ ^ (m - 1) * Real.exp (-τ ^ 2 / 4)"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.setIntegral_sphereOmega2_Ioc_norm_lt",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 415,
+  "statement": "(hm : 3 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : ∫ w in sphereOmega2 A, (∫ τ in Set.Ioc (0 : ℝ) (5 * Real.sqrt (m : ℝ)), τ ^ (m - 1) * ‖detInvSqrt (τ • matrixCombo A w.1)‖) ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m)) < (1 / 100 : ℝ) * ∫ τ in Set.Ioc (0 : ℝ) (5 * Real.sqrt (m : ℝ)), τ ^ (m - 1) * Real.exp (-τ ^ 2 / 4)"
+ },
+ {
+  "name": "neg_setIntegral_norm_le_re_setIntegral",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 510,
+  "statement": "(hm : 1 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) {Ω : Set (Sphere m)} (hΩ : MeasurableSet Ω) : -(∫ w in Ω, (∫ τ in iocCut m, radNormKer m (matrixCombo A w.1) τ) ∂sphereMeas m) ≤ (∫ w in Ω, (∫ τ in iocCut m, polarKer m (matrixCombo A w.1) τ) ∂sphereMeas m).re"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.re_polar_fourier_integral_pos",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 532,
+  "statement": "(hm : 3 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : 0 < (∫ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, (∫ τ in Set.Ioi (0 : ℝ), ((τ : ℂ) ^ (m - 1)) * detInvSqrt (τ • matrixCombo A w.1) * Complex.exp (-Complex.I * (τ : ℂ) * ((matrixCombo A w.1).trace : ℂ) / 2)) ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m))).re"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.hasQuadSolution_trace_of_norm_sum_sq_le",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 600,
+  "statement": "(hm : 3 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : HasQuadSolution A (fun i ↦ (A i).trace)"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.hasNonzeroQuadSolution_of_norm_sum_sq_le",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 611,
+  "statement": "(hm : 3 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (htr : ∀ i, (A i).trace = 0) (hOpSum : ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : HasNonzeroQuadSolution A"
+ },
+ {
+  "name": "hasQuadSolution_trace_of_forall_orthonormalBasis_le",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 623,
+  "statement": "(hm : 3 ≤ m) {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (hli : LinearIndependent ℝ Q) (hBasis : ∀ A, IsFrobeniusOrthonormalBasis Q A → ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : HasQuadSolution Q (fun i ↦ (Q i).trace)"
+ },
+ {
+  "name": "hasQuadSolution_trace_of_exists_orthonormalBasis_le",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 633,
+  "statement": "(hm : 3 ≤ m) {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (hBasis : ∃ A, IsFrobeniusOrthonormalBasis Q A ∧ ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : HasQuadSolution Q (fun i ↦ (Q i).trace)"
+ },
+ {
+  "name": "exists_eta_hasQuadSolution_trace",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 641,
+  "statement": ": ∃ η : ℝ, 0 < η ∧ ∀ {m n : ℕ}, 3 ≤ m → ∀ {Q : Fin m → Matrix (Fin n) (Fin n) ℝ}, (∀ i, (Q i).IsSymm) → (∃ A, IsFrobeniusOrthonormalBasis Q A ∧ ‖∑ i : Fin m, A i ^ 2‖ ≤ η / (m : ℝ)) → HasQuadSolution Q (fun i ↦ (Q i).trace)"
+ },
+ {
+  "name": "exists_eta_hasQuadSolution_trace_of_forall_orthonormalBasis",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 649,
+  "statement": ": ∃ η : ℝ, 0 < η ∧ ∀ {m n : ℕ}, 3 ≤ m → ∀ {Q : Fin m → Matrix (Fin n) (Fin n) ℝ}, (∀ i, (Q i).IsSymm) → LinearIndependent ℝ Q → (∀ A, IsFrobeniusOrthonormalBasis Q A → ‖∑ i : Fin m, A i ^ 2‖ ≤ η / (m : ℝ)) → HasQuadSolution Q (fun i ↦ (Q i).trace)"
+ },
+ {
+  "name": "trace_eq_zero_of_mem_span",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 657,
+  "statement": "{ι : Type*} {Q : ι → Matrix (Fin n) (Fin n) ℝ} (htr : ∀ i, (Q i).trace = 0) {M : Matrix (Fin n) (Fin n) ℝ} (hmem : M ∈ Submodule.span ℝ (Set.range Q)) : M.trace = 0"
+ },
+ {
+  "name": "hasNonzeroQuadSolution_of_forall_orthonormalBasis_le",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 666,
+  "statement": "(hm : 3 ≤ m) {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (hli : LinearIndependent ℝ Q) (htr : ∀ i, (Q i).trace = 0) (hBasis : ∀ A, IsFrobeniusOrthonormalBasis Q A → ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : HasNonzeroQuadSolution Q"
+ },
+ {
+  "name": "hasNonzeroQuadSolution_of_exists_orthonormalBasis_le",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 679,
+  "statement": "(hm : 3 ≤ m) {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (htr : ∀ i, (Q i).trace = 0) (hBasis : ∃ A, IsFrobeniusOrthonormalBasis Q A ∧ ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : HasNonzeroQuadSolution Q"
+ },
+ {
+  "name": "exists_eta_hasNonzeroQuadSolution",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 687,
+  "statement": ": ∃ η : ℝ, 0 < η ∧ ∀ {m n : ℕ}, 3 ≤ m → ∀ {Q : Fin m → Matrix (Fin n) (Fin n) ℝ}, (∀ i, (Q i).IsSymm) → (∀ i, (Q i).trace = 0) → (∃ A, IsFrobeniusOrthonormalBasis Q A ∧ ‖∑ i : Fin m, A i ^ 2‖ ≤ η / (m : ℝ)) → HasNonzeroQuadSolution Q"
+ },
+ {
+  "name": "exists_eta_hasNonzeroQuadSolution_of_forall_orthonormalBasis",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 695,
+  "statement": ": ∃ η : ℝ, 0 < η ∧ ∀ {m n : ℕ}, 3 ≤ m → ∀ {Q : Fin m → Matrix (Fin n) (Fin n) ℝ}, (∀ i, (Q i).IsSymm) → LinearIndependent ℝ Q → (∀ i, (Q i).trace = 0) → (∀ A, IsFrobeniusOrthonormalBasis Q A → ‖∑ i : Fin m, A i ^ 2‖ ≤ η / (m : ℝ)) → HasNonzeroQuadSolution Q"
+ },
+ {
+  "name": "isSymm_conj_transpose",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 703,
+  "statement": "{Q : Matrix (Fin n) (Fin n) ℝ} (hQ : Q.IsSymm) (T : Matrix (Fin n) (Fin n) ℝ) : (Tᵀ * Q * T).IsSymm"
+ },
+ {
+  "name": "isUnit_det_of_posDef_eq_mul_transpose",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 708,
+  "statement": "{X T : Matrix (Fin n) (Fin n) ℝ} (hX : X.PosDef) (hfac : X = T * Tᵀ) : IsUnit T.det"
+ },
+ {
+  "name": "hasQuadSolution_conj_of_psd_basis",
+  "kind": "lemma",
+  "file": "MainResults.lean",
+  "line": 712,
+  "statement": "(hm : 3 ≤ m) {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} {α : Fin m → ℝ} (hQ : ∀ i, (Q i).IsSymm) {X T : Matrix (Fin n) (Fin n) ℝ} (hfac : X = T * Tᵀ) (htr : ∀ i, (Q i * X).trace = α i) (hBasis : ∃ A, IsFrobeniusOrthonormalBasis (fun i ↦ Tᵀ * Q i * T) A ∧ ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : HasQuadSolution (fun i ↦ Tᵀ * Q i * T) α"
+ },
+ {
+  "name": "hasQuadSolution_of_psd_relaxation",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 722,
+  "statement": "(hm : 3 ≤ m) {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} {α : Fin m → ℝ} (hQ : ∀ i, (Q i).IsSymm) {X T : Matrix (Fin n) (Fin n) ℝ} (hfac : X = T * Tᵀ) (htr : ∀ i, (Q i * X).trace = α i) (hBasis : ∃ A, IsFrobeniusOrthonormalBasis (fun i ↦ Tᵀ * Q i * T) A ∧ ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : HasQuadSolution Q α"
+ },
+ {
+  "name": "hasQuadSolution_of_posDef_relaxation",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 731,
+  "statement": "(hm : 3 ≤ m) {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} {α : Fin m → ℝ} (hQ : ∀ i, (Q i).IsSymm) {X T : Matrix (Fin n) (Fin n) ℝ} (hX : X.PosDef) (hfac : X = T * Tᵀ) (htr : ∀ i, (Q i * X).trace = α i) (hBasis : ∃ A, IsFrobeniusOrthonormalBasis (fun i ↦ Tᵀ * Q i * T) A ∧ ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : HasQuadSolution Q α"
+ },
+ {
+  "name": "hasNonzeroQuadSolution_of_posDef_relaxation",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 741,
+  "statement": "(hm : 3 ≤ m) {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) {X T : Matrix (Fin n) (Fin n) ℝ} (hX : X.PosDef) (hfac : X = T * Tᵀ) (htr : ∀ i, (Q i * X).trace = 0) (hBasis : ∃ A, IsFrobeniusOrthonormalBasis (fun i ↦ Tᵀ * Q i * T) A ∧ ‖∑ i : Fin m, A i ^ 2‖ ≤ barvinokRudelsonEta / (m : ℝ)) : HasNonzeroQuadSolution Q"
+ },
+ {
+  "name": "exists_main_theorems_witness_fin_three",
+  "kind": "theorem",
+  "file": "MainResults.lean",
+  "line": 753,
+  "statement": ": ∃ (N : ℕ) (Q : Fin 3 → Matrix (Fin N) (Fin N) ℝ), 3 < N ∧ (∀ i : Fin 3, (Q i).IsSymm) ∧ LinearIndependent ℝ Q ∧ (∀ i : Fin 3, (Q i).trace = 0) ∧ (∃ A, IsFrobeniusOrthonormalBasis Q A ∧ ‖∑ i : Fin 3, A i ^ 2‖ ≤ barvinokRudelsonEta / 3) ∧ (∀ A, IsFrobeniusOrthonormalBasis Q A → ‖∑ i : Fin 3, A i ^ 2‖ ≤ barvinokRudelsonEta / 3) ∧ HasQuadSolution Q (fun i ↦ (Q i).trace) ∧ HasNonzeroQuadSolution Q"
+ },
+ {
+  "name": "toSphere_univ_toReal_pos",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 73,
+  "statement": "{m : ℕ} (hm : 1 ≤ m) : 0 < ((MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin m))).toSphere Set.univ).toReal"
+ },
+ {
+  "name": "integrable_norm_detInvSqrt_of_sphere_bounds",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 82,
+  "statement": "{m n : ℕ} (hm : 1 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ i, (A i).IsSymm) (hHS : ∀ w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, (matrixCombo A w * matrixCombo A w).trace = 1) (hOp : ∀ w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, ‖matrixCombo A w‖ ≤ 1 / (10 * Real.sqrt (m : ℝ))) : Integrable (fun t : EuclideanSpace ℝ (Fin m) ↦ ‖detInvSqrt (matrixCombo A t)‖) MeasureTheory.volume"
+ },
+ {
+  "name": "fourier_integral_eq_toSphere_smul_uniformSphere_integral",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 120,
+  "statement": "{m n : ℕ} (hm : 1 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ i, (A i).IsSymm) (hHS : ∀ w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, (matrixCombo A w * matrixCombo A w).trace = 1) (hOp : ∀ w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, ‖matrixCombo A w‖ ≤ 1 / (10 * Real.sqrt (m : ℝ))) (α : Fin m → ℝ) : ∫ t : EuclideanSpace ℝ (Fin m), detInvSqrt (matrixCombo A t) * Complex.exp (-Complex.I * ∑ i : Fin m, (α i * t i : ℝ)) = ((MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin m))).toSphere Set.univ).toReal • ∫ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, (∫ τ in Set.Ioi (0 : ℝ), ((τ : ℂ) ^ (m - 1)) * detInvSqrt (τ • matrixCombo A w.1) * Complex.exp (-Complex.I * (τ : ℂ) * ∑ i : Fin m, (α i * w.1 i : ℝ))) ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m))"
+ },
+ {
+  "name": "fourier_trace_integral_ne_zero_of_re_polar_pos",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 168,
+  "statement": "{m n : ℕ} (hm : 1 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ i, (A i).IsSymm) (hHS : ∀ w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, (matrixCombo A w * matrixCombo A w).trace = 1) (hOp : ∀ w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, ‖matrixCombo A w‖ ≤ 1 / (10 * Real.sqrt (m : ℝ))) (hRe : 0 < (∫ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, (∫ τ in Set.Ioi (0 : ℝ), ((τ : ℂ) ^ (m - 1)) * detInvSqrt (τ • matrixCombo A w.1) * Complex.exp (-Complex.I * (τ : ℂ) * ((matrixCombo A w.1).trace : ℂ) / 2)) ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m))).re) : HasQuadSolution A (fun i ↦ (A i).trace)"
+ },
+ {
+  "name": "fourier_homog_integral_ne_zero_of_re_polar_pos",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 196,
+  "statement": "{m n : ℕ} (hm : 1 ≤ m) {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ i, (A i).IsSymm) (htr : ∀ i, (A i).trace = 0) (hHS : ∀ w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, (matrixCombo A w * matrixCombo A w).trace = 1) (hOp : ∀ w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, ‖matrixCombo A w‖ ≤ 1 / (10 * Real.sqrt (m : ℝ))) (hRe : 0 < (∫ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1, (∫ τ in Set.Ioi (0 : ℝ), ((τ : ℂ) ^ (m - 1)) * detInvSqrt (τ • matrixCombo A w.1) * Complex.exp (-Complex.I * (τ : ℂ) * ((matrixCombo A w.1).trace : ℂ) / 2)) ∂TauCeti.Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin m))).re) : HasNonzeroQuadSolution A"
+ },
+ {
+  "name": "barvinokRudelsonEta",
+  "kind": "def",
+  "file": "PolarIntegral.lean",
+  "line": 231,
+  "statement": ": ℝ"
+ },
+ {
+  "name": "barvinokRudelsonEta_def",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 234,
+  "statement": ": barvinokRudelsonEta = (10 : ℝ)⁻¹ ^ 6"
+ },
+ {
+  "name": "barvinokRudelsonEta_pos",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 237,
+  "statement": ": 0 < barvinokRudelsonEta"
+ },
+ {
+  "name": "rpow_half_le_one_div_ten_sqrt",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 241,
+  "statement": "{m : ℕ} (hm : 1 ≤ m) {s : ℝ} (hs0 : 0 ≤ s) (hs : s ≤ barvinokRudelsonEta / (m : ℝ)) : s ^ (1 / 2 : ℝ) ≤ 1 / (10 * Real.sqrt (m : ℝ))"
+ },
+ {
+  "name": "sqrt_eta_div_le_one_div_ten_sqrt",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 253,
+  "statement": "{m : ℕ} (hm : 1 ≤ m) {s : ℝ} (hs0 : 0 ≤ s) (hs : s ≤ barvinokRudelsonEta / (m : ℝ)) : Real.sqrt s ≤ 1 / (10 * Real.sqrt (m : ℝ))"
+ },
+ {
+  "name": "three_div_forty_mul_exp_one_eighth_lt",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 259,
+  "statement": ": (3 / 40 : ℝ) * Real.exp (1 / 8) < 1 / 10"
+ },
+ {
+  "name": "peeling_threshold_shift_le",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 268,
+  "statement": "{m k : ℕ} (hm : 1 ≤ m) (hk : 1 ≤ k) : (3 / ((m : ℝ) + 2) * (barvinokRudelsonEta / (m : ℝ))) ^ (1 / 4 : ℝ) + (k : ℝ) / (8 * Real.sqrt (m : ℝ)) ≤ (k : ℝ) / (5 * Real.sqrt (m : ℝ))"
+ },
+ {
+  "name": "peeling_exponent_le_neg_five_sq",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 295,
+  "statement": "{m k : ℕ} (hm : 3 ≤ m) (hk1 : 1 ≤ k) (hk_hi : (k : ℝ) ≤ 5 * (barvinokRudelsonEta * (m : ℝ)) ^ (1 / 4 : ℝ)) {s : ℝ} (hs_pos : 0 < s) (hs_le : s ≤ barvinokRudelsonEta / (m : ℝ)) : ((k : ℝ) + 1) ^ 4 / 8 - ((k : ℝ) / (8 * Real.sqrt (m : ℝ))) ^ 2 * ((m : ℝ) - 1) / (2 * s ^ (1 / 2 : ℝ)) ≤ -5 * (k : ℝ) ^ 2"
+ },
+ {
+  "name": "eight_div_three_le_exp_one",
+  "kind": "lemma",
+  "file": "PolarIntegral.lean",
+  "line": 353,
+  "statement": ": (8 / 3 : ℝ) ≤ Real.exp 1"
+ },
+ {
+  "name": "exp_neg_five_lt_inv_101",
+  "kind": "lemma",
+  "file": "PolarIntegral.lean",
+  "line": 358,
+  "statement": ": Real.exp (-5) < 1 / 101"
+ },
+ {
+  "name": "one_sub_mul_sum_Icc_pow",
+  "kind": "lemma",
+  "file": "PolarIntegral.lean",
+  "line": 365,
+  "statement": "{r : ℝ} (K : ℕ) : (1 - r) * ∑ k ∈ Finset.Icc 1 K, r ^ k = r - r ^ (K + 1)"
+ },
+ {
+  "name": "sum_Icc_exp_neg_five_sq_le_geom",
+  "kind": "lemma",
+  "file": "PolarIntegral.lean",
+  "line": 371,
+  "statement": "(K : ℕ) : ∑ k ∈ Finset.Icc 1 K, Real.exp (-5 * (k : ℝ) ^ 2) ≤ Real.exp (-5) / (1 - Real.exp (-5))"
+ },
+ {
+  "name": "sum_Icc_exp_neg_five_sq_lt",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 387,
+  "statement": "(K : ℕ) : ∑ k ∈ Finset.Icc 1 K, Real.exp (-5 * (k : ℝ) ^ 2) < 1 / 100"
+ },
+ {
+  "name": "tsum_succ_exp_neg_five_sq_lt",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 393,
+  "statement": ": (∑' k : ℕ, Real.exp (-5 * ((k + 1 : ℕ) : ℝ) ^ 2)) < 1 / 100"
+ },
+ {
+  "name": "benchmark_quarter_sub_tail_pos",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 411,
+  "statement": "{m : ℕ} (hm : 3 ≤ m) : 0 < (1 / 4 : ℝ) * (∫ τ in Set.Ioc (0 : ℝ) (5 * Real.sqrt (m : ℝ)), τ ^ (m - 1) * Real.exp (-τ ^ 2 / 4)) - (1 / (20 * (m : ℝ))) * (m : ℝ) ^ ((m : ℝ) / 2) * Real.exp (-3 * (m : ℝ))"
+ },
+ {
+  "name": "exists_traceless_orthonormal_triple_norm_sum_sq_le",
+  "kind": "theorem",
+  "file": "PolarIntegral.lean",
+  "line": 511,
+  "statement": ": ∃ (N : ℕ) (A : Fin 3 → Matrix (Fin N) (Fin N) ℝ), 3 < N ∧ IsFrobeniusOrthonormal A ∧ (∀ i : Fin 3, (A i).trace = 0) ∧ ‖∑ i : Fin 3, A i ^ 2‖ ≤ barvinokRudelsonEta / 3"
+ },
+ {
+  "name": "trace_conj_transpose_eq_trace_mul_mul_transpose",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 113,
+  "statement": "{n : ℕ} (Q T : Matrix (Fin n) (Fin n) ℝ) : (Tᵀ * Q * T).trace = (Q * (T * Tᵀ)).trace"
+ },
+ {
+  "name": "quadEval_toEuclideanLin_of_conj_transpose",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 119,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} {α : ι → ℝ} {T : Matrix (Fin n) (Fin n) ℝ} {y : EuclideanSpace ℝ (Fin n)} (hy : ∀ i, quadEval (Tᵀ * Q i * T) y = α i) (i : ι) : quadEval (Q i) (T.toEuclideanLin y) = α i"
+ },
+ {
+  "name": "HasQuadSolution.of_conj_transpose",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 127,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} {α : ι → ℝ} {T : Matrix (Fin n) (Fin n) ℝ} (h : HasQuadSolution (fun i ↦ Tᵀ * Q i * T) α) : HasQuadSolution Q α"
+ },
+ {
+  "name": "toEuclideanLin_comp_apply",
+  "kind": "lemma",
+  "file": "Relaxation.lean",
+  "line": 137,
+  "statement": "{n : ℕ} (A B : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : A.toEuclideanLin (B.toEuclideanLin x) = (A * B).toEuclideanLin x"
+ },
+ {
+  "name": "toEuclideanLin_nonsing_inv_cancel_right",
+  "kind": "lemma",
+  "file": "Relaxation.lean",
+  "line": 142,
+  "statement": "{n : ℕ} {T : Matrix (Fin n) (Fin n) ℝ} (hT : IsUnit T.det) (x : EuclideanSpace ℝ (Fin n)) : T.toEuclideanLin ((T⁻¹).toEuclideanLin x) = x"
+ },
+ {
+  "name": "toEuclideanLin_nonsing_inv_cancel_left",
+  "kind": "lemma",
+  "file": "Relaxation.lean",
+  "line": 148,
+  "statement": "{n : ℕ} {T : Matrix (Fin n) (Fin n) ℝ} (hT : IsUnit T.det) (y : EuclideanSpace ℝ (Fin n)) : (T⁻¹).toEuclideanLin (T.toEuclideanLin y) = y"
+ },
+ {
+  "name": "quadEval_conj_transpose_nonsing_inv",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 154,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) {T : Matrix (Fin n) (Fin n) ℝ} (hT : IsUnit T.det) (x : EuclideanSpace ℝ (Fin n)) : quadEval (Tᵀ * Q * T) ((T⁻¹).toEuclideanLin x) = quadEval Q x"
+ },
+ {
+  "name": "quadEval_nonsing_inv_toEuclideanLin_of_eq",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 162,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} {α : ι → ℝ} {T : Matrix (Fin n) (Fin n) ℝ} (hT : IsUnit T.det) {x : EuclideanSpace ℝ (Fin n)} (hx : ∀ i, quadEval (Q i) x = α i) (i : ι) : quadEval (Tᵀ * Q i * T) ((T⁻¹).toEuclideanLin x) = α i"
+ },
+ {
+  "name": "hasQuadSolution_conj_transpose_iff",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 171,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} {α : ι → ℝ} {T : Matrix (Fin n) (Fin n) ℝ} (hT : IsUnit T.det) : HasQuadSolution (fun i ↦ Tᵀ * Q i * T) α ↔ HasQuadSolution Q α"
+ },
+ {
+  "name": "hasNonzeroQuadSolution_conj_transpose_iff",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 182,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} {T : Matrix (Fin n) (Fin n) ℝ} (hT : IsUnit T.det) : HasNonzeroQuadSolution (fun i ↦ Tᵀ * Q i * T) ↔ HasNonzeroQuadSolution Q"
+ },
+ {
+  "name": "exists_conj_transpose_trace_reduction_of_posDef",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 197,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} {α : ι → ℝ} {X : Matrix (Fin n) (Fin n) ℝ} (hX : X.PosDef) (htr : ∀ i, (Q i * X).trace = α i) : ∃ T : Matrix (Fin n) (Fin n) ℝ, IsUnit T.det ∧ T.IsSymm ∧ X = T * Tᵀ ∧ (∀ i, (Tᵀ * Q i * T).trace = α i) ∧ (HasQuadSolution Q α ↔ HasQuadSolution (fun i ↦ Tᵀ * Q i * T) (fun i ↦ (Tᵀ * Q i * T).trace))"
+ },
+ {
+  "name": "exists_conj_transpose_nonzero_reduction_of_posDef",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 221,
+  "statement": "{ι : Type*} {n : ℕ} {Q : ι → Matrix (Fin n) (Fin n) ℝ} {X : Matrix (Fin n) (Fin n) ℝ} (hX : X.PosDef) (htr : ∀ i, (Q i * X).trace = 0) : ∃ T : Matrix (Fin n) (Fin n) ℝ, IsUnit T.det ∧ T.IsSymm ∧ X = T * Tᵀ ∧ (∀ i, (Tᵀ * Q i * T).trace = 0) ∧ (HasNonzeroQuadSolution Q ↔ HasNonzeroQuadSolution (fun i ↦ Tᵀ * Q i * T))"
+ },
+ {
+  "name": "forall_quadEval_sum_smul_iff",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 236,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} {α : Fin m → ℝ} {M : Matrix (Fin m) (Fin m) ℝ} (hM : IsUnit M.det) (x : EuclideanSpace ℝ (Fin n)) : (∀ i, quadEval (∑ j, M i j • Q j) x = ∑ j, M i j * α j) ↔ ∀ j, quadEval (Q j) x = α j"
+ },
+ {
+  "name": "hasQuadSolution_sum_smul_iff",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 255,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} {α : Fin m → ℝ} {M : Matrix (Fin m) (Fin m) ℝ} (hM : IsUnit M.det) : HasQuadSolution (fun i ↦ ∑ j, M i j • Q j) (fun i ↦ ∑ j, M i j * α j) ↔ HasQuadSolution Q α"
+ },
+ {
+  "name": "hasNonzeroQuadSolution_sum_smul_iff",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 265,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} {M : Matrix (Fin m) (Fin m) ℝ} (hM : IsUnit M.det) : HasNonzeroQuadSolution (fun i ↦ ∑ j, M i j • Q j) ↔ HasNonzeroQuadSolution Q"
+ },
+ {
+  "name": "IsFrobeniusOrthonormalBasis.linearIndependent_left",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 282,
+  "statement": "{m n : ℕ} {Q A : Fin m → Matrix (Fin n) (Fin n) ℝ} (h : IsFrobeniusOrthonormalBasis Q A) : LinearIndependent ℝ Q"
+ },
+ {
+  "name": "linearIndependent_iff_exists_isFrobeniusOrthonormalBasis",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 293,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) : LinearIndependent ℝ Q ↔ ∃ A : Fin m → Matrix (Fin n) (Fin n) ℝ, IsFrobeniusOrthonormalBasis Q A"
+ },
+ {
+  "name": "isFrobeniusOrthonormalBasis_toMatrix_orthonormalBasis",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 301,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (b : OrthonormalBasis (Fin m) ℝ ↥(Submodule.span ℝ (Set.range fun i ↦ SymmFrobenius.ofIsSymm (Q i) (hQ i)))) : IsFrobeniusOrthonormalBasis Q (fun i ↦ (b i : SymmFrobenius (Fin n)).toMatrix)"
+ },
+ {
+  "name": "orthonormalBasis_span_symmFrobenius_iff",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 333,
+  "statement": "{m n : ℕ} {Q A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) : (∃ b : OrthonormalBasis (Fin m) ℝ ↥(Submodule.span ℝ (Set.range fun i ↦ SymmFrobenius.ofIsSymm (Q i) (hQ i))), ∀ i, (b i : SymmFrobenius (Fin n)).toMatrix = A i) ↔ IsFrobeniusOrthonormalBasis Q A"
+ },
+ {
+  "name": "IsFrobeniusOrthonormalBasis.sum_sq_eq",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 373,
+  "statement": "{m n : ℕ} {Q A₁ A₂ : Fin m → Matrix (Fin n) (Fin n) ℝ} (h₁ : IsFrobeniusOrthonormalBasis Q A₁) (h₂ : IsFrobeniusOrthonormalBasis Q A₂) : ∑ i : Fin m, A₁ i ^ 2 = ∑ i : Fin m, A₂ i ^ 2"
+ },
+ {
+  "name": "exists_isFrobeniusOrthonormalBasis_norm_sum_sq_le_iff",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 382,
+  "statement": "{m n : ℕ} {Q : Fin m → Matrix (Fin n) (Fin n) ℝ} (hQ : ∀ i, (Q i).IsSymm) (B : ℝ) : (∃ A, IsFrobeniusOrthonormalBasis Q A ∧ ‖∑ i, A i ^ 2‖ ≤ B) ↔ (LinearIndependent ℝ Q ∧ ∀ A, IsFrobeniusOrthonormalBasis Q A → ‖∑ i, A i ^ 2‖ ≤ B)"
+ },
+ {
+  "name": "posSemidef_sq_of_isSymm",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 403,
+  "statement": "{n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) : (A ^ 2).PosSemidef"
+ },
+ {
+  "name": "posSemidef_sum_sq_of_isSymm",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 410,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ i, (A i).IsSymm) : (∑ i : Fin m, A i ^ 2).PosSemidef"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.posSemidef_sum_sq",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 417,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : (∑ i : Fin m, A i ^ 2).PosSemidef"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.trace_sum_sq",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 424,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : (∑ i : Fin m, A i ^ 2).trace = (m : ℝ)"
+ },
+ {
+  "name": "abs_eigenvalues_le_norm_of_isHermitian",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 435,
+  "statement": "{n : ℕ} {B : Matrix (Fin n) (Fin n) ℝ} (hB : B.IsHermitian) (j : Fin n) : |hB.eigenvalues j| ≤ ‖B‖"
+ },
+ {
+  "name": "eigenvalues_le_norm_of_posSemidef",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 451,
+  "statement": "{n : ℕ} {B : Matrix (Fin n) (Fin n) ℝ} (hB : B.PosSemidef) (j : Fin n) : hB.isHermitian.eigenvalues j ≤ ‖B‖"
+ },
+ {
+  "name": "trace_le_mul_norm_of_posSemidef",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 458,
+  "statement": "{n : ℕ} {B : Matrix (Fin n) (Fin n) ℝ} (hB : B.PosSemidef) : B.trace ≤ (n : ℝ) * ‖B‖"
+ },
+ {
+  "name": "trace_mul_self_le_trace_mul_norm_of_posSemidef",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 469,
+  "statement": "{n : ℕ} {B : Matrix (Fin n) (Fin n) ℝ} (hB : B.PosSemidef) : (B * B).trace ≤ B.trace * ‖B‖"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.trace_sum_sq_mul_self_le",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 485,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : ((∑ i, A i ^ 2) * (∑ i, A i ^ 2)).trace ≤ (m : ℝ) * ‖∑ i, A i ^ 2‖"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.cast_le_mul_norm_sum_sq",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 494,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) : (m : ℝ) ≤ (n : ℝ) * ‖∑ i, A i ^ 2‖"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.lt_of_norm_sum_sq_lt_one",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 501,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hm : 1 ≤ m) (hnorm : ‖∑ i, A i ^ 2‖ < 1) : m < n"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.sq_div_le_of_norm_sum_sq_le_div",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 518,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) {η : ℝ} (hη : 0 < η) (hnorm : ‖∑ i, A i ^ 2‖ ≤ η / (m : ℝ)) : (m : ℝ) ^ 2 / η ≤ (n : ℝ)"
+ },
+ {
+  "name": "IsFrobeniusOrthonormal.lt_of_norm_sum_sq_le_div",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 538,
+  "statement": "{m n : ℕ} {A : Fin m → Matrix (Fin n) (Fin n) ℝ} (hA : IsFrobeniusOrthonormal A) (hm : 1 ≤ m) {η : ℝ} (hη : η < (m : ℝ)) (hnorm : ‖∑ i, A i ^ 2‖ ≤ η / (m : ℝ)) : m < n"
+ },
+ {
+  "name": "quadEval_eq_sum_mul_coord",
+  "kind": "lemma",
+  "file": "Relaxation.lean",
+  "line": 554,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) : quadEval Q = fun x : EuclideanSpace ℝ (Fin n) ↦ ∑ i : Fin n, ∑ j : Fin n, Q i j * (x i * x j)"
+ },
+ {
+  "name": "integrable_coord_mul_stdGaussian",
+  "kind": "lemma",
+  "file": "Relaxation.lean",
+  "line": 562,
+  "statement": "{n : ℕ} (i j : Fin n) : Integrable (fun x : EuclideanSpace ℝ (Fin n) ↦ x i * x j) (stdGaussian (EuclideanSpace ℝ (Fin n)))"
+ },
+ {
+  "name": "integral_coord_mul_stdGaussian",
+  "kind": "lemma",
+  "file": "Relaxation.lean",
+  "line": 573,
+  "statement": "{n : ℕ} (i j : Fin n) : ∫ x : EuclideanSpace ℝ (Fin n), x i * x j ∂stdGaussian (EuclideanSpace ℝ (Fin n)) = if i = j then 1 else 0"
+ },
+ {
+  "name": "integrable_quadEval_stdGaussian",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 586,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) : Integrable (quadEval Q) (stdGaussian (EuclideanSpace ℝ (Fin n)))"
+ },
+ {
+  "name": "integral_quadEval_stdGaussian",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 594,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) : ∫ x : EuclideanSpace ℝ (Fin n), quadEval Q x ∂stdGaussian (EuclideanSpace ℝ (Fin n)) = Q.trace"
+ },
+ {
+  "name": "measurable_gaussianDensityENNReal",
+  "kind": "lemma",
+  "file": "Relaxation.lean",
+  "line": 615,
+  "statement": "(n : ℕ) : Measurable fun x : EuclideanSpace ℝ (Fin n) ↦ ENNReal.ofReal ((2 * Real.pi) ^ (-(n : ℝ) / 2) * Real.exp (-‖x‖ ^ 2 / 2))"
+ },
+ {
+  "name": "integrable_quadEval_mul_exp_neg_norm_sq_div_two",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 620,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) : Integrable (fun x : EuclideanSpace ℝ (Fin n) ↦ quadEval Q x * Real.exp (-‖x‖ ^ 2 / 2)) volume"
+ },
+ {
+  "name": "gaussian_density_integral_quadEval",
+  "kind": "theorem",
+  "file": "Relaxation.lean",
+  "line": 640,
+  "statement": "{n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) : (2 * Real.pi) ^ (-(n : ℝ) / 2) * ∫ x : EuclideanSpace ℝ (Fin n), quadEval Q x * Real.exp (-‖x‖ ^ 2 / 2) = Q.trace"
+ }
+]
