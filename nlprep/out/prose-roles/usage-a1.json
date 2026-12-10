@@ -1,0 +1,618 @@
+{
+ "imports": [
+  [
+   "Mathlib.Analysis.Real.Pi.Bounds",
+   3
+  ],
+  [
+   "TauCeti.Analysis.Matrix.Spectrum",
+   3
+  ],
+  [
+   "PaperLib.Probability.Distributions.UniformSphereMoments",
+   2
+  ],
+  [
+   "Mathlib.Analysis.Complex.ExponentialBounds",
+   2
+  ],
+  [
+   "PaperLib.Analysis.SpecialFunctions.StirlingGamma",
+   1
+  ],
+  [
+   "PaperLib.Probability.GaussianTail.MillsRatio",
+   1
+  ],
+  [
+   "Mathlib.MeasureTheory.Integral.Gamma",
+   1
+  ],
+  [
+   "Mathlib.Analysis.Matrix.Order",
+   1
+  ],
+  [
+   "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+   1
+  ],
+  [
+   "Mathlib.MeasureTheory.Integral.Pi",
+   1
+  ],
+  [
+   "PaperLib.Analysis.Matrix.NumericalRange",
+   1
+  ],
+  [
+   "PaperLib.Probability.Concentration.UniformSphereExt",
+   1
+  ],
+  [
+   "Mathlib.Analysis.Convex.Integral",
+   1
+  ],
+  [
+   "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform",
+   1
+  ],
+  [
+   "Mathlib.Analysis.CStarAlgebra.Matrix",
+   1
+  ],
+  [
+   "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+   1
+  ],
+  [
+   "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+   1
+  ],
+  [
+   "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+   1
+  ],
+  [
+   "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+   1
+  ],
+  [
+   "Mathlib.MeasureTheory.Integral.Bochner.Set",
+   1
+  ]
+ ],
+ "n_identifiers": 1716,
+ "items": [
+  {
+   "sid": "s4",
+   "concepts": [
+    "complexity"
+   ],
+   "covered": [],
+   "verdict": "no-trace",
+   "detail": {
+    "complexity": []
+   },
+   "text": "The condition can be checked in polynomial time and is satisfied, for example, for random MATH14 provided MATH15 for an absolute constant MATH16."
+  },
+  {
+   "sid": "s17",
+   "concepts": [],
+   "covered": [],
+   "verdict": "no-trace",
+   "detail": {},
+   "text": "In fact, testing the feasibility of an arbitrary system of real polynomial equations can be easily reduced to testing the feasibility of a system (REF10)."
+  },
+  {
+   "sid": "s32",
+   "concepts": [
+    "converse"
+   ],
+   "covered": [],
+   "verdict": "no-trace",
+   "detail": {
+    "converse": []
+   },
+   "text": "If MATH58, then the converse is true: if the system (REF24) has a solution then so does (REF25), see, for example, Section II.13 of REF26."
+  },
+  {
+   "sid": "s33",
+   "concepts": [],
+   "covered": [],
+   "verdict": "no-trace",
+   "detail": {},
+   "text": "For MATH59 the system (REF27) may have solutions while (REF28) may be infeasible."
+  },
+  {
+   "sid": "s38",
+   "concepts": [],
+   "covered": [],
+   "verdict": "no-trace",
+   "detail": {},
+   "text": "Since MATH64, we can write MATH65 for an MATH66 matrix MATH67."
+  },
+  {
+   "sid": "s42",
+   "concepts": [
+    "trace"
+   ],
+   "covered": [
+    "trace"
+   ],
+   "verdict": "probably-covered",
+   "detail": {
+    "trace": [
+     {
+      "symbol": "trace",
+      "file": "BenchmarkIntegral.lean",
+      "line": 251,
+      "decl": "exists_tame_symm_matrix_of_two_le"
+     },
+     {
+      "symbol": "Matrix.trace",
+      "file": "Defs.lean",
+      "line": 160,
+      "decl": "trace_mul_vecMulVec_self"
+     },
+     {
+      "symbol": "Matrix.trace",
+      "file": "Defs.lean",
+      "line": 653,
+      "decl": "exists_hasPSDRelaxation_and_not_hasQuadSolution_fin_two"
+     },
+     {
+      "symbol": "M.trace",
+      "file": "Defs.lean",
+      "line": 261,
+      "decl": "quadEval_eq_trace_of_mem_span"
+     },
+     {
+      "symbol": "M.trace",
+      "file": "MainResults.lean",
+      "line": 61,
+      "decl": "polarKer"
+     }
+    ]
+   },
+   "text": "We note that MATH75."
+  },
+  {
+   "sid": "s71",
+   "concepts": [
+    "operator-norm",
+    "eigenvalue"
+   ],
+   "covered": [
+    "operator-norm",
+    "eigenvalue"
+   ],
+   "verdict": "probably-covered",
+   "detail": {
+    "operator-norm": [
+     {
+      "symbol": "l2_opNorm_diagonal",
+      "file": "BenchmarkIntegral.lean",
+      "line": 268,
+      "decl": "exists_tame_symm_matrix_of_two_le"
+     },
+     {
+      "symbol": "l2_opNorm_diagonal",
+      "file": "PolarIntegral.lean",
+      "line": 573,
+      "decl": "exists_traceless_orthonormal_triple_norm_sum_sq_le"
+     },
+     {
+      "symbol": "hH.numericalRadius_eq_l2_opNorm",
+      "file": "EigenvalueBounds.lean",
+      "line": 84,
+      "decl": "opNorm_matrixCombo_le_sqrt"
+     },
+     {
+      "symbol": "Matrix.norm_le_l2_opNorm_of_mem_numericalRange",
+      "file": "EigenvalueBounds.lean",
+      "line": 107,
+      "decl": "opNorm_matrixCombo_le_sqrt"
+     },
+     {
+      "symbol": "Matrix.l2_opNorm_diagonal",
+      "file": "EigenvalueBounds.lean",
+      "line": 356,
+      "decl": "exists_isFrobeniusOrthonormal_eigenvalue_bounds_fin_three"
+     }
+    ],
+    "eigenvalue": [
+     {
+      "symbol": "hS.eigenvalues",
+      "file": "DetInvSqrt.lean",
+      "line": 78,
+      "decl": "detInvSqrt"
+     },
+     {
+      "symbol": "hS.eigenvalues",
+      "file": "DetInvSqrt.lean",
+      "line": 84,
+      "decl": "detInvSqrt_def"
+     },
+     {
+      "symbol": "eigenvalues",
+      "file": "DetInvSqrt.lean",
+      "line": 96,
+      "decl": "detInvSqrt_of_isSymm"
+     },
+     {
+      "symbol": "eigenvalues",
+      "file": "DetInvSqrt.lean",
+      "line": 274,
+      "decl": "detInvSqrt_smul_of_isSymm"
+     },
+     {
+      "symbol": "hH.eigenvectorBasis",
+      "file": "DetInvSqrt.lean",
+      "line": 238,
+      "decl": "detInvSqrt_eq_gaussian_integral"
+     }
+    ]
+   },
+   "text": "Note that the operator norm of the matrix MATH143 is its largest eigenvalue."
+  },
+  {
+   "sid": "s91",
+   "concepts": [
+    "psd"
+   ],
+   "covered": [
+    "psd"
+   ],
+   "verdict": "probably-covered",
+   "detail": {
+    "psd": [
+     {
+      "symbol": "SymmFrobenius.posSemidef_toMatrix_outerSelf",
+      "file": "Defs.lean",
+      "line": 237,
+      "decl": "HasQuadSolution.hasPSDRelaxation"
+     },
+     {
+      "symbol": "SymmFrobenius.posSemidef_toMatrix_outerSelf",
+      "file": "Defs.lean",
+      "line": 247,
+      "decl": "HasNonzeroQuadSolution.hasNontrivialPSDRelaxation"
+     },
+     {
+      "symbol": "Matrix.nonneg_iff_posSemidef.mp",
+      "file": "Relaxation.lean",
+      "line": 211,
+      "decl": "exists_conj_transpose_trace_reduction_of_posDef"
+     },
+     {
+      "symbol": "hX.posSemidef.nonneg",
+      "file": "Relaxation.lean",
+      "line": 212,
+      "decl": "exists_conj_transpose_trace_reduction_of_posDef"
+     },
+     {
+      "symbol": "hX.posSemidef.sqrt_mul_transpose_sqrt.symm",
+      "file": "Relaxation.lean",
+      "line": 213,
+      "decl": "exists_conj_transpose_trace_reduction_of_posDef"
+     }
+    ]
+   },
+   "text": "From Section REF60, we deduce the following metric property of MATH173: There is an absolute constant MATH174 such that if MATH175 is a random affine subspace with MATH176 containing the identity matr"
+  },
+  {
+   "sid": "s99",
+   "concepts": [],
+   "covered": [],
+   "verdict": "no-trace",
+   "detail": {},
+   "text": "It is known that if there is a solution MATH192, then there is a solution MATH193 with an additional constraint MATH194."
+  },
+  {
+   "sid": "s113",
+   "concepts": [
+    "eigenvalue",
+    "determinant"
+   ],
+   "covered": [
+    "eigenvalue",
+    "determinant"
+   ],
+   "verdict": "probably-covered",
+   "detail": {
+    "eigenvalue": [
+     {
+      "symbol": "hS.eigenvalues",
+      "file": "DetInvSqrt.lean",
+      "line": 78,
+      "decl": "detInvSqrt"
+     },
+     {
+      "symbol": "hS.eigenvalues",
+      "file": "DetInvSqrt.lean",
+      "line": 84,
+      "decl": "detInvSqrt_def"
+     },
+     {
+      "symbol": "eigenvalues",
+      "file": "DetInvSqrt.lean",
+      "line": 96,
+      "decl": "detInvSqrt_of_isSymm"
+     },
+     {
+      "symbol": "eigenvalues",
+      "file": "DetInvSqrt.lean",
+      "line": 274,
+      "decl": "detInvSqrt_smul_of_isSymm"
+     },
+     {
+      "symbol": "hH.eigenvectorBasis",
+      "file": "DetInvSqrt.lean",
+      "line": 238,
+      "decl": "detInvSqrt_eq_gaussian_integral"
+     }
+    ],
+    "determinant": [
+     {
+      "symbol": "hdet",
+      "file": "FourierCriterion.lean",
+      "line": 289,
+      "decl": "not_tendsto_zero_scaled_penalty"
+     },
+     {
+      "symbol": "hdet_ge",
+      "file": "HomogeneousCriterion.lean",
+      "line": 179,
+      "decl": "two_mul_lt_of_integrable_norm_detInvSqrt"
+     },
+     {
+      "symbol": "T.det",
+      "file": "MainResults.lean",
+      "line": 710,
+      "decl": "isUnit_det_of_posDef_eq_mul_transpose"
+     },
+     {
+      "symbol": "T.det",
+      "file": "Relaxation.lean",
+      "line": 145,
+      "decl": "toEuclideanLin_nonsing_inv_cancel_right"
+     },
+     {
+      "symbol": "hX.det_pos",
+      "file": "MainResults.lean",
+      "line": 712,
+      "decl": "isUnit_det_of_posDef_eq_mul_transpose"
+     }
+    ]
+   },
+   "text": "Since the eigenvalues MATH224 of the linear combination MATH225 are real, we have MATH226."
+  },
+  {
+   "sid": "s141",
+   "concepts": [
+    "trace",
+    "determinant"
+   ],
+   "covered": [
+    "trace",
+    "determinant"
+   ],
+   "verdict": "probably-covered",
+   "detail": {
+    "trace": [
+     {
+      "symbol": "trace",
+      "file": "BenchmarkIntegral.lean",
+      "line": 251,
+      "decl": "exists_tame_symm_matrix_of_two_le"
+     },
+     {
+      "symbol": "Matrix.trace",
+      "file": "Defs.lean",
+      "line": 160,
+      "decl": "trace_mul_vecMulVec_self"
+     },
+     {
+      "symbol": "Matrix.trace",
+      "file": "Defs.lean",
+      "line": 653,
+      "decl": "exists_hasPSDRelaxation_and_not_hasQuadSolution_fin_two"
+     },
+     {
+      "symbol": "M.trace",
+      "file": "Defs.lean",
+      "line": 261,
+      "decl": "quadEval_eq_trace_of_mem_span"
+     },
+     {
+      "symbol": "M.trace",
+      "file": "MainResults.lean",
+      "line": 61,
+      "decl": "polarKer"
+     }
+    ],
+    "determinant": [
+     {
+      "symbol": "hdet",
+      "file": "FourierCriterion.lean",
+      "line": 289,
+      "decl": "not_tendsto_zero_scaled_penalty"
+     },
+     {
+      "symbol": "hdet_ge",
+      "file": "HomogeneousCriterion.lean",
+      "line": 179,
+      "decl": "two_mul_lt_of_integrable_norm_detInvSqrt"
+     },
+     {
+      "symbol": "T.det",
+      "file": "MainResults.lean",
+      "line": 710,
+      "decl": "isUnit_det_of_posDef_eq_mul_transpose"
+     },
+     {
+      "symbol": "T.det",
+      "file": "Relaxation.lean",
+      "line": 145,
+      "decl": "toEuclideanLin_nonsing_inv_cancel_right"
+     },
+     {
+      "symbol": "hX.det_pos",
+      "file": "MainResults.lean",
+      "line": 712,
+      "decl": "isUnit_det_of_posDef_eq_mul_transpose"
+     }
+    ]
+   },
+   "text": "A simple calculation yields MATH262, see the derivation in REF110."
+  },
+  {
+   "sid": "s154",
+   "concepts": [],
+   "covered": [],
+   "verdict": "no-trace",
+   "detail": {},
+   "text": "Moreover, in Lemmas REF114 and REF115 we bound the expectations MATH280."
+  },
+  {
+   "sid": "s200",
+   "concepts": [
+    "operator-norm",
+    "eigenvalue"
+   ],
+   "covered": [
+    "operator-norm",
+    "eigenvalue"
+   ],
+   "verdict": "probably-covered",
+   "detail": {
+    "operator-norm": [
+     {
+      "symbol": "l2_opNorm_diagonal",
+      "file": "BenchmarkIntegral.lean",
+      "line": 268,
+      "decl": "exists_tame_symm_matrix_of_two_le"
+     },
+     {
+      "symbol": "l2_opNorm_diagonal",
+      "file": "PolarIntegral.lean",
+      "line": 573,
+      "decl": "exists_traceless_orthonormal_triple_norm_sum_sq_le"
+     },
+     {
+      "symbol": "hH.numericalRadius_eq_l2_opNorm",
+      "file": "EigenvalueBounds.lean",
+      "line": 84,
+      "decl": "opNorm_matrixCombo_le_sqrt"
+     },
+     {
+      "symbol": "Matrix.norm_le_l2_opNorm_of_mem_numericalRange",
+      "file": "EigenvalueBounds.lean",
+      "line": 107,
+      "decl": "opNorm_matrixCombo_le_sqrt"
+     },
+     {
+      "symbol": "Matrix.l2_opNorm_diagonal",
+      "file": "EigenvalueBounds.lean",
+      "line": 356,
+      "decl": "exists_isFrobeniusOrthonormal_eigenvalue_bounds_fin_three"
+     }
+    ],
+    "eigenvalue": [
+     {
+      "symbol": "hS.eigenvalues",
+      "file": "DetInvSqrt.lean",
+      "line": 78,
+      "decl": "detInvSqrt"
+     },
+     {
+      "symbol": "hS.eigenvalues",
+      "file": "DetInvSqrt.lean",
+      "line": 84,
+      "decl": "detInvSqrt_def"
+     },
+     {
+      "symbol": "eigenvalues",
+      "file": "DetInvSqrt.lean",
+      "line": 96,
+      "decl": "detInvSqrt_of_isSymm"
+     },
+     {
+      "symbol": "eigenvalues",
+      "file": "DetInvSqrt.lean",
+      "line": 274,
+      "decl": "detInvSqrt_smul_of_isSymm"
+     },
+     {
+      "symbol": "hH.eigenvectorBasis",
+      "file": "DetInvSqrt.lean",
+      "line": 238,
+      "decl": "detInvSqrt_eq_gaussian_integral"
+     }
+    ]
+   },
+   "text": "If, in addition, MATH369 is symmetric with eigenvalues MATH370, we have MATH371 while for the operator norm we have MATH372."
+  },
+  {
+   "sid": "s209",
+   "concepts": [
+    "psd"
+   ],
+   "covered": [
+    "psd"
+   ],
+   "verdict": "probably-covered",
+   "detail": {
+    "psd": [
+     {
+      "symbol": "SymmFrobenius.posSemidef_toMatrix_outerSelf",
+      "file": "Defs.lean",
+      "line": 237,
+      "decl": "HasQuadSolution.hasPSDRelaxation"
+     },
+     {
+      "symbol": "SymmFrobenius.posSemidef_toMatrix_outerSelf",
+      "file": "Defs.lean",
+      "line": 247,
+      "decl": "HasNonzeroQuadSolution.hasNontrivialPSDRelaxation"
+     },
+     {
+      "symbol": "Matrix.nonneg_iff_posSemidef.mp",
+      "file": "Relaxation.lean",
+      "line": 211,
+      "decl": "exists_conj_transpose_trace_reduction_of_posDef"
+     },
+     {
+      "symbol": "hX.posSemidef.nonneg",
+      "file": "Relaxation.lean",
+      "line": 212,
+      "decl": "exists_conj_transpose_trace_reduction_of_posDef"
+     },
+     {
+      "symbol": "hX.posSemidef.sqrt_mul_transpose_sqrt.symm",
+      "file": "Relaxation.lean",
+      "line": 213,
+      "decl": "exists_conj_transpose_trace_reduction_of_posDef"
+     }
+    ]
+   },
+   "text": "We also remark that MATH387 for any two MATH388 symmetric positive semidefinite matrices."
+  },
+  {
+   "sid": "s214",
+   "concepts": [],
+   "covered": [],
+   "verdict": "no-trace",
+   "detail": {},
+   "text": "Namely, for integer MATH399, we have MATH400 and MATH401 see, for example, REF150."
+  },
+  {
+   "sid": "s215",
+   "concepts": [],
+   "covered": [],
+   "verdict": "no-trace",
+   "detail": {},
+   "text": "In particular, we will use the following values: MATH402."
+  }
+ ]
+}
