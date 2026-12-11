@@ -27,6 +27,10 @@ STATUS = "_status.jsonl"
 
 ENDPOINT = "https://export.arxiv.org/e-print/"
 
+# the pipeline only reads text; figures are 90% of the payload
+KEEP = {".tex", ".sty", ".cls", ".bbl", ".bib", ".bst", ".clo", ".cfg",
+        ".def", ".fd", ".ldf", ".dtx", ".ins", ".tikz"}
+
 
 class RateLimiter:
     """Global token bucket: at most `rate` requests per second."""
@@ -62,7 +66,11 @@ def extract(payload, folder):
         try:
             with tarfile.open(fileobj=io.BytesIO(payload), mode="r:gz") as tar:
                 for m in tar.getmembers():
-                    if m.isfile() and not m.name.startswith("/"):
+                    if not m.isfile() or m.name.startswith("/"):
+                        continue
+                    if os.path.splitext(m.name)[1].lower() not in KEEP:
+                        continue
+                    if True:
                         target = os.path.join(folder, m.name)
                         os.makedirs(os.path.dirname(target), exist_ok=True)
                         with tar.extractfile(m) as src, open(target, "wb") as dst:
@@ -116,7 +124,21 @@ def main(argv=None):
     ap.add_argument("--rate", type=float, default=1.7)
     ap.add_argument("--status", action="store_true",
                     help="only report the status ledger and exit")
+    ap.add_argument("--clean", action="store_true",
+                    help="remove non-text files from already-downloaded papers")
     a = ap.parse_args(argv)
+
+    if a.clean:
+        removed = kept = 0
+        for dirpath, _, files in os.walk(a.out):
+            for f in files:
+                if os.path.splitext(f)[1].lower() in KEEP:
+                    kept += 1
+                    continue
+                os.remove(os.path.join(dirpath, f))
+                removed += 1
+        print("clean: removed %d, kept %d" % (removed, kept))
+        return 0
 
     if a.status:
         path = os.path.join(a.out, STATUS)
