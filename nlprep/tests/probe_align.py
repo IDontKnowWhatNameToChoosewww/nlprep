@@ -92,6 +92,20 @@ def main():
     check("候选来源标对",
           {c["from"] for c in cand} == {"scan", "seed"})
 
+    # 每批落盘与续跑：给出 done 集合时不该再问模型
+    class NoModel:
+        pass
+    decls_ids = [{"name": "d1", "statement": "x = y"}]
+    pairs = [{"sid": "s1", "decl": "d1", "from": "scan"}]
+    got = pa.judge_pairs(pairs, {"s1": "text"}, decls_ids, {},
+                         done={("s1", "d1")})
+    check("已判过的对不再重复问", got == [], "got=%s" % got)
+
+    import io as _io
+    sink = _io.StringIO()
+    got2 = pa.judge_pairs([], {"": ""}, decls_ids, {}, sink=sink)
+    check("没有待判时 sink 不写东西", got2 == [] and sink.getvalue() == "")
+
     print()
     if FAILED:
         print("RED: %d %s" % (len(FAILED), FAILED))

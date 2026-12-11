@@ -201,19 +201,30 @@ def expand(text, fmap):
     return re.sub(r"\b(?:MATH|REF)\d+\b", sub, text or "")
 
 
-def call_model(cfg, user, system=JUDGE_SYSTEM, timeout=600):
-    """One request; returns the parsed item list, or [] when the reply is unusable."""
+def call_model(cfg, user, system=JUDGE_SYSTEM, timeout=600, attempts=3,
+               max_tokens=2000):
+    """One request, retried on timeout; returns parsed items, or [] if unusable."""
     import urllib.request
     url = cfg["base"].rstrip("/") + "/chat/completions"
-    payload = {"model": cfg["model"], "temperature": 0, "max_tokens": 8000,
+    payload = {"model": cfg["model"], "temperature": 0,
+               "max_tokens": max_tokens,
                "messages": [{"role": "system", "content": system},
                             {"role": "user", "content": user}]}
     req = urllib.request.Request(
         url, data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json",
                  "Authorization": "Bearer " + cfg["key"]})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        out = json.loads(r.read().decode())
+    out = None
+    for i in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                out = json.loads(r.read().decode())
+            break
+        except Exception as exc:  # noqa: BLE001
+            print("   调用失败（%s），重试 %d/%d"
+                  % (type(exc).__name__, i + 1, attempts), flush=True)
+    if out is None:
+        return []
     text = (out.get("choices") or [{}])[0].get("message", {}).get("content", "")
     for cand in (text, (re.search(r"\{.*\}", text, re.S) or
                         type("x", (), {"group": lambda *_: ""})()).group(0)):
@@ -224,10 +235,19 @@ def call_model(cfg, user, system=JUDGE_SYSTEM, timeout=600):
     return []
 
 
-def judge_pairs(pairs, texts, decls, cfg, batch=10, limit=None):
-    """Label every candidate pair, one model call per batch."""
+def judge_pairs(pairs, texts, decls, cfg, batch=3, limit=None, sink=None,
+                done=()):
+    """Label the candidate pairs, one model call per batch.
+
+    Rows are written to ``sink`` and flushed as each batch finishes, so an
+    interrupted run keeps what it already judged.  ``done`` holds the pairs
+    already labelled in an earlier run; those are skipped, which makes the call
+    resumable.
+    """
     by_name = {d["name"]: d for d in decls}
-    todo = pairs[:limit] if limit else pairs
+    todo = [p for p in pairs if (p["sid"], p["decl"]) not in done]
+    if limit:
+        todo = todo[:limit]
     out = []
     for i in range(0, len(todo), batch):
         part = todo[i:i + batch]
@@ -240,13 +260,26 @@ def judge_pairs(pairs, texts, decls, cfg, batch=10, limit=None):
                             p["decl"], d.get("statement", "")))
         items = call_model(cfg, "\n\n".join(lines))
         got = {str(it.get("id")): it for it in items}
+        rows = []
         for p in part:
             key = p["sid"] + "|" + p["decl"]
             # 模型常把 id 只回成 sid，两种都收
             it = got.get(key) or got.get(p["sid"]) or {}
-            out.append(dict(p, label=parse_label(it.get("label")) or "unknown",
-                            why=it.get("why") or "", quote=it.get("quote") or ""))
-        print("   批次 %d–%d：%d 条" % (i + 1, i + len(part), len(items)),
+            rows.append(dict(p,
+                             label=parse_label(it.get("label")) or "unknown",
+                             why=it.get("why") or "",
+                             quote=it.get("quote") or ""))
+        out.extend(rows)
+        if sink is not None:
+            for r in rows:
+                sink.write(json.dumps(r, ensure_ascii=False) + "\n")
+            sink.flush()
+            try:
+                os.fsync(sink.fileno())
+            except (OSError, AttributeError):
+                pass
+        print("   批次 %d–%d：模型返回 %d 条，累计落盘 %d/%d"
+              % (i + 1, i + len(part), len(items), len(out), len(todo)),
               flush=True)
     return out
 
@@ -302,8 +335,8 @@ def main(argv=None):
     pairs = build_candidates(load_jsonl(a.candidates))
     print()
     print("候选对 %d（第一级扫描产出）" % len(pairs))
-    print("第二级需判定 %d 对，按每批 10 对约 %d 次调用"
-          % (len(pairs), (len(pairs) + 9) // 10))
+    print("第二级需判定 %d 对，按每批 3 对约 %d 次调用"
+          % (len(pairs), (len(pairs) + 2) // 3))
 
     os.makedirs(a.out, exist_ok=True)
     json.dump({"groups": groups, "candidates": pairs},
@@ -338,12 +371,15 @@ def main(argv=None):
         cfg["model"] = a.model
     print()
     print("第二级判定：模型 %s" % cfg["model"])
-    labelled = judge_pairs(pairs, texts, decls, cfg,
-                           limit=a.limit or None)
     lp = os.path.join(a.out, "align-labelled.jsonl")
-    with open(lp, "w", encoding="utf-8") as fh:
-        for p in labelled:
-            fh.write(json.dumps(p, ensure_ascii=False) + "\n")
+    existing = load_jsonl(lp)
+    done = {(r.get("sid"), r.get("decl")) for r in existing}
+    if existing:
+        print("已有 %d 条判定，接着跑没判过的" % len(existing))
+    with open(lp, "a", encoding="utf-8") as sink:
+        fresh = judge_pairs(pairs, texts, decls, cfg,
+                            limit=a.limit or None, sink=sink, done=done)
+    labelled = existing + fresh
     c = collections.Counter(p["label"] for p in labelled)
     print("标签分布：%s" % c.most_common())
     claimed, retired = retire(labelled, groups)
