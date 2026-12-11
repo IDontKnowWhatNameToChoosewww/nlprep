@@ -1828,8 +1828,23 @@
  ],
  "candidates": [
   {
+   "sid": "s2",
+   "decl": "hasQuadSolution_of_psd_relaxation",
+   "from": "scan"
+  },
+  {
    "sid": "s3",
    "decl": "exists_eta_hasQuadSolution_trace",
+   "from": "scan"
+  },
+  {
+   "sid": "s3",
+   "decl": "exists_eta_hasQuadSolution_trace_of_forall_orthonormalBasis",
+   "from": "scan"
+  },
+  {
+   "sid": "s29",
+   "decl": "hasPSDRelaxation_def",
    "from": "scan"
   },
   {
@@ -1838,13 +1853,33 @@
    "from": "scan"
   },
   {
+   "sid": "s32",
+   "decl": "hasQuadSolution_of_psd_relaxation",
+   "from": "scan"
+  },
+  {
+   "sid": "s33",
+   "decl": "exists_hasPSDRelaxation_and_not_hasQuadSolution_fin_two",
+   "from": "scan"
+  },
+  {
    "sid": "s34",
    "decl": "exists_hasPSDRelaxation_and_not_hasQuadSolution_fin_two",
    "from": "scan"
   },
   {
+   "sid": "s38",
+   "decl": "posSemidef_sq_of_isSymm",
+   "from": "scan"
+  },
+  {
    "sid": "s39",
    "decl": "trace_conj_transpose_eq_trace_mul_mul_transpose",
+   "from": "scan"
+  },
+  {
+   "sid": "s40",
+   "decl": "quadEval_toEuclideanLin_of_conj_transpose",
    "from": "scan"
   },
   {
@@ -1858,13 +1893,48 @@
    "from": "scan"
   },
   {
+   "sid": "s45",
+   "decl": "exists_conj_transpose_nonzero_reduction_of_posDef",
+   "from": "scan"
+  },
+  {
+   "sid": "s45",
+   "decl": "exists_conj_transpose_trace_reduction_of_posDef",
+   "from": "scan"
+  },
+  {
    "sid": "s51",
    "decl": "hasQuadSolution_sum_smul_iff",
    "from": "scan"
   },
   {
    "sid": "s57",
+   "decl": "IsFrobeniusOrthonormalBasis.sum_sq_eq",
+   "from": "scan"
+  },
+  {
+   "sid": "s57",
    "decl": "sum_sq_eq_of_isFrobeniusOrthonormal_span_eq",
+   "from": "scan"
+  },
+  {
+   "sid": "s58",
+   "decl": "IsFrobeniusOrthonormalBasis.sum_sq_eq",
+   "from": "scan"
+  },
+  {
+   "sid": "s58",
+   "decl": "sum_sq_eq_of_isFrobeniusOrthonormal_span_eq",
+   "from": "scan"
+  },
+  {
+   "sid": "s75",
+   "decl": "exists_isFrobeniusOrthonormalBasis",
+   "from": "scan"
+  },
+  {
+   "sid": "s75",
+   "decl": "exists_isFrobeniusOrthonormalBasis_norm_sum_sq_le_iff",
    "from": "scan"
   },
   {
@@ -1878,18 +1948,43 @@
    "from": "scan"
   },
   {
-   "sid": "s128",
-   "decl": "exists_isFrobeniusOrthonormalBasis",
+   "sid": "s104",
+   "decl": "hasQuadSolution_of_psd_relaxation",
    "from": "scan"
   },
   {
-   "sid": "s130",
-   "decl": "hasQuadSolution_of_fourier_integral_ne_zero",
+   "sid": "s114",
+   "decl": "detInvSqrt",
+   "from": "scan"
+  },
+  {
+   "sid": "s114",
+   "decl": "detInvSqrt_def",
+   "from": "scan"
+  },
+  {
+   "sid": "s114",
+   "decl": "detInvSqrt_zero",
+   "from": "scan"
+  },
+  {
+   "sid": "s115",
+   "decl": "quadEval_def",
+   "from": "scan"
+  },
+  {
+   "sid": "s116",
+   "decl": "detInvSqrt_def",
    "from": "scan"
   },
   {
    "sid": "s134",
-   "decl": "fourier_integral_eq_toSphere_smul_uniformSphere_integral",
+   "decl": "scaled_gaussian_quad_penalty_eq",
+   "from": "scan"
+  },
+  {
+   "sid": "s136",
+   "decl": "integral_Ioi_pow_mul_norm_detInvSqrt_lt",
    "from": "scan"
   },
   {
@@ -1899,7 +1994,27 @@
   },
   {
    "sid": "s138",
-   "decl": "integrable_norm_detInvSqrt_of_sphere_bounds",
+   "decl": "integrableOn_pow_mul_detInvSqrt_mul_cexp_Ioi_zero",
+   "from": "scan"
+  },
+  {
+   "sid": "s138",
+   "decl": "integrableOn_pow_mul_norm_detInvSqrt_Ioi_tail",
+   "from": "scan"
+  },
+  {
+   "sid": "s138",
+   "decl": "integrableOn_pow_mul_norm_detInvSqrt_Ioi_zero",
+   "from": "scan"
+  },
+  {
+   "sid": "s138",
+   "decl": "scaled_gaussian_quad_penalty_eq",
+   "from": "scan"
+  },
+  {
+   "sid": "s141",
+   "decl": "one_sub_I_mul_cpow_neg_half_mul_cexp",
    "from": "scan"
   },
   {
@@ -1908,8 +2023,48 @@
    "from": "scan"
   },
   {
+   "sid": "s144",
+   "decl": "trace_sq_matrixCombo_of_isFrobeniusOrthonormal",
+   "from": "scan"
+  },
+  {
+   "sid": "s146",
+   "decl": "half_mul_exp_le_re_detInvSqrt_smul_mul_cexp",
+   "from": "scan"
+  },
+  {
+   "sid": "s149",
+   "decl": "mem_sphereOmega0_iff",
+   "from": "scan"
+  },
+  {
+   "sid": "s149",
+   "decl": "sphereOmega0_def",
+   "from": "scan"
+  },
+  {
+   "sid": "s150",
+   "decl": "IsFrobeniusOrthonormal.schattenNorm_four_matrixCombo_le",
+   "from": "scan"
+  },
+  {
    "sid": "s152",
    "decl": "half_mul_integral_Ioc_le_re_integral_detInvSqrt",
+   "from": "scan"
+  },
+  {
+   "sid": "s154",
+   "decl": "IsFrobeniusOrthonormal.integral_sq_sum_eigenvalues_cube_le",
+   "from": "scan"
+  },
+  {
+   "sid": "s154",
+   "decl": "IsFrobeniusOrthonormal.integral_sum_eigenvalues_pow_four_le",
+   "from": "scan"
+  },
+  {
+   "sid": "s157",
+   "decl": "IsFrobeniusOrthonormal.re_setIntegral_sphereOmega0_Ioc_ge",
    "from": "scan"
   },
   {
@@ -1918,8 +2073,43 @@
    "from": "scan"
   },
   {
+   "sid": "s158",
+   "decl": "neg_setIntegral_norm_le_re_setIntegral",
+   "from": "scan"
+  },
+  {
+   "sid": "s159",
+   "decl": "IsFrobeniusOrthonormal.measureReal_schattenNorm_four_matrixCombo_ge_le",
+   "from": "scan"
+  },
+  {
+   "sid": "s161",
+   "decl": "IsFrobeniusOrthonormal.setIntegral_sphereOmega1_Ioc_norm_lt",
+   "from": "scan"
+  },
+  {
+   "sid": "s161",
+   "decl": "IsFrobeniusOrthonormal.setIntegral_sphereOmega2_Ioc_norm_lt",
+   "from": "scan"
+  },
+  {
+   "sid": "s166",
+   "decl": "gaussian_density_integral_quadEval",
+   "from": "scan"
+  },
+  {
    "sid": "s166",
    "decl": "integral_quadEval_stdGaussian",
+   "from": "scan"
+  },
+  {
+   "sid": "s200",
+   "decl": "schattenNorm_two_of_isSymm",
+   "from": "scan"
+  },
+  {
+   "sid": "s201",
+   "decl": "schattenNorm_four_of_isSymm",
    "from": "scan"
   },
   {
@@ -1933,8 +2123,23 @@
    "from": "scan"
   },
   {
+   "sid": "s204",
+   "decl": "sum_eigenvalues_pow_four_le_sq_opNorm_mul_trace",
+   "from": "scan"
+  },
+  {
    "sid": "s206",
    "decl": "trace_mul_self_le_trace_mul_norm_of_posSemidef",
+   "from": "scan"
+  },
+  {
+   "sid": "s208",
+   "decl": "IsFrobeniusOrthonormal.posSemidef_sum_sq",
+   "from": "scan"
+  },
+  {
+   "sid": "s208",
+   "decl": "IsFrobeniusOrthonormal.trace_sum_sq",
    "from": "scan"
   },
   {
@@ -1948,8 +2153,28 @@
    "from": "scan"
   },
   {
+   "sid": "s217",
+   "decl": "matrixCombo_def",
+   "from": "scan"
+  },
+  {
+   "sid": "s267",
+   "decl": "matrixCombo_def",
+   "from": "scan"
+  },
+  {
    "sid": "s268",
    "decl": "trace_sq_matrixCombo_eq_one_of_mem_sphere",
+   "from": "scan"
+  },
+  {
+   "sid": "s268",
+   "decl": "trace_sq_matrixCombo_of_isFrobeniusOrthonormal",
+   "from": "scan"
+  },
+  {
+   "sid": "s269",
+   "decl": "quadPenaltyIntegral_def",
    "from": "scan"
   },
   {
