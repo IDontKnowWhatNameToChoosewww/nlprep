@@ -12,6 +12,7 @@ script can be re-run to resume.
 
 import argparse
 import gzip
+import json
 import io
 import os
 import shutil
@@ -21,6 +22,8 @@ import threading
 import time
 import urllib.error
 import urllib.request
+
+STATUS = "_status.jsonl"
 
 ENDPOINT = "https://export.arxiv.org/e-print/"
 
@@ -111,7 +114,22 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--rate", type=float, default=1.7)
+    ap.add_argument("--status", action="store_true",
+                    help="only report the status ledger and exit")
     a = ap.parse_args(argv)
+
+    if a.status:
+        path = os.path.join(a.out, STATUS)
+        if not os.path.exists(path):
+            print("no status ledger at", path)
+            return 0
+        from collections import Counter
+        c = Counter()
+        for line in open(path, encoding="utf-8"):
+            if line.strip():
+                c[json.loads(line)["status"]] += 1
+        print("status:", dict(c))
+        return 0
 
     ids = [x.strip() for x in open(a.ids, encoding="utf-8") if x.strip()]
     ids = [x for x in ids if not x.startswith("#")]
@@ -133,6 +151,10 @@ def main(argv=None):
             status = fetch(pid, a.out, limiter)
             with lock:
                 counts[status] += 1
+                with open(os.path.join(a.out, STATUS), "a",
+                          encoding="utf-8") as fh:
+                    fh.write(json.dumps({"id": pid, "status": status,
+                                         "at": time.time()}) + "\n")
                 done = sum(counts.values())
                 if done % 200 == 0:
                     print("done %d/%d  %s" % (done, len(ids), counts), flush=True)

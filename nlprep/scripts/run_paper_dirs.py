@@ -19,6 +19,10 @@ import shutil
 import subprocess
 import sys
 import threading
+import json
+import time
+
+STATUS = "_status.jsonl"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -78,7 +82,22 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--timeout", type=int, default=300)
+    ap.add_argument("--status", action="store_true",
+                    help="only report the status ledger and exit")
     a = ap.parse_args(argv)
+
+    if a.status:
+        path = os.path.join(a.out_root, STATUS)
+        if not os.path.exists(path):
+            print("no status ledger at", path)
+            return 0
+        from collections import Counter
+        c = Counter()
+        for line in open(path, encoding="utf-8"):
+            if line.strip():
+                c[json.loads(line)["status"]] += 1
+        print("status:", dict(c))
+        return 0
 
     ids = sorted(d for d in os.listdir(a.tex_root)
                  if os.path.isdir(os.path.join(a.tex_root, d)))
@@ -101,6 +120,10 @@ def main(argv=None):
             status = run_paper(pid, a.tex_root, a.out_root, a.timeout)
             with lock:
                 counts[status] = counts.get(status, 0) + 1
+                with open(os.path.join(a.out_root, STATUS), "a",
+                          encoding="utf-8") as fh:
+                    fh.write(json.dumps({"id": pid, "status": status,
+                                         "at": time.time()}) + "\n")
                 done = sum(counts.values())
                 if done % 100 == 0:
                     print("done %d/%d  %s" % (done, len(ids), counts), flush=True)
