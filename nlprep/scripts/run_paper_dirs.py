@@ -52,7 +52,8 @@ def pick_tex(folder):
 def run_paper(pid, tex_root, out_root, timeout, build_graph=True):
     src = os.path.join(tex_root, pid)
     out = os.path.join(out_root, pid)
-    graph = os.path.join(out_root, pid + ".graph.jsonl")
+    # inside the run dir: doc_graph writes definitions.jsonl next to the graph
+    graph = os.path.join(out, "graph.jsonl")
     if not build_graph:
         # resume on the split outputs instead of the graph
         if os.path.exists(os.path.join(out, "selection.jsonl")):
